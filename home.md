@@ -2,7 +2,7 @@
 title: Ryzom Core
 description: MMORPG Engine
 published: true
-date: 2019-11-24T11:51:53.417Z
+date: 2019-11-24T11:53:52.688Z
 tags: 
 ---
 
@@ -12,42 +12,42 @@ Ryzom Core is an open source framework for developing MMORPGs, published under t
 
 ## About
 
-* (Project Structure)[/project_structure]
-* [[Games]]
+* [Project Structure](/project_structure)
+* [Games](/games)
 
 ## Setting up
-* [[Setting up]]
+* [Setting up](/setting_up)
 
 ## Development
 
-* [[Code Dependencies]]
-* [[Code Compatibility Target]]
-* [[NeL 3ds Max Plugins]]
-* [[Compile on Ubuntu]]
-* [[PHP Errors]]
-* [[Windows Compatibility Targets]]
-* [[Bumping the NeL version]]
+* [Code Dependencies](/code_dependencies)
+* [Code Compatibility Target](/code_compatibility_target)
+* [NeL 3ds Max Plugins](/nel_3dsmax_plugins)
+* [Compile on Ubuntu](/compile_on_ubuntu)
+* [PHP Errors](/php_errors)
+* [Windows Compatibility Targets](/windows_compatibility_targets)
+* [Bumping the NeL version](/bumping_the_nel_version)
 
 ## NeL
 
-* [[NeL Misc]]
+* [NeL Misc](/nel_misc)
 
 ## Ryzom Services
 
-* [[Ryzom Frontend Service]]
+* [Ryzom Frontend Service](/ryzom_frontend_service)
 
 ## Pipeline
 
-* [[Building Game Data]]
-* [[Land Export Notes]]
+* [Building Game Data](/building_game_data)
+* [Land Export Notes](/land_export_notes)
 
 ## Web
 
-* [[LEMP]]
+* [LEMP](/lemp)
 
 ## Archive 
 
-* [[Archive]]
+* [Archive](/archive)
 
 ## Operational
 
