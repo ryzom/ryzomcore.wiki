@@ -2,7 +2,7 @@
 title: Ryzom Core
 description: MMORPG Engine
 published: true
-date: 2019-11-24T12:14:38.002Z
+date: 2019-11-24T12:16:51.499Z
 tags: 
 ---
 
@@ -12,7 +12,7 @@ Ryzom Core is an open source framework for developing MMORPGs, published under t
 
 ## About
 
-* [Project Structure](/project_structure)
+* [Project Structure](project_structure)
 * [Games](/games)
 
 ## Setting up
