@@ -1,0 +1,22 @@
+---
+title: NeL 3ds Max Plugins
+description: 
+published: true
+date: 2019-11-24T12:02:36.186Z
+tags: 
+---
+
+# Compatibility
+
+| Plugin | 3ds Max version | Visual C++ version | Unicode | Builds | Tested version |
+| --- | --- | --- | --- | --- | --- |
+| max9 | 9, 2008 | 8.0 (2005) | No | | |
+| max2009 | 2009 | 8.0 (2005) | No | | |
+| max2010 | 2010, 2011 | 9.0 (2008) | No | Yes | 0.12 |
+| max2012 | 2012 | 9.0 (2008) | No | | |
+| max2013 | 2013, 2014 | 10.0 (2010) | Yes | | |
+| max2015 | 2015, 2016 | 11.0 (2012) | Yes | | |
+| max2017 | 2017 | 14.x (2015, 2017, 2019) | Yes | | |
+| max2018 | 2018 | 14.x (2015, 2017, 2019) | Yes | | |
+| max2019 | 2019 | 14.x (2015, 2017, 2019) | Yes | | |
+| max2020 | 2020 | 14.x (2015, 2017, 2019) | Yes | Yes | |
