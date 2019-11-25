@@ -2,7 +2,7 @@
 title: Service Layout
 description: An overview of services used in a production system
 published: true
-date: 2019-11-25T03:12:56.208Z
+date: 2019-11-25T03:14:23.072Z
 tags: 
 ---
 
@@ -37,6 +37,8 @@ A domain is a collection of shards. Several services are shared between multiple
 * **Admin Service**: One service. Provides web admin tool with direct administrative access to all shards in this domain.
 
 ## Shard
+
+A shard could either be a mainland shard, or a ring shard. Shard composition is explained further.
 
 * **Shard Services**: All other services for a single shard. Spread over as many servers as needed.
 
