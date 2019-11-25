@@ -2,7 +2,7 @@
 title: Service Layout
 description: An overview of services used in a production system
 published: true
-date: 2019-11-25T05:26:33.638Z
+date: 2019-11-25T08:11:52.865Z
 tags: 
 ---
 
@@ -33,7 +33,7 @@ For anything on the global level, you only need to run one service. Services at 
 
 A domain is a collection of shards. Several services are shared between multiple shards.
 
-* **Web Login**: One PHP server per domain. (Shouldn't this be global too?)
+* **Web Login**: One PHP server per domain. This is not part of the global level, as it directly interacts with the SU of the domain, and domain database.
 * **Web IG**: One PHP server per domain. In-game forums and mail for all the shards within this domain.
 * **Shard Unifier**: One set of services per domain. Connects all shards together.
 * **Admin Service**: One service per domain. Provides web admin tool with direct administrative access to all shards in this domain.
