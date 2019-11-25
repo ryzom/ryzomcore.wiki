@@ -2,7 +2,7 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2019-11-25T05:37:07.287Z
+date: 2019-11-25T06:24:08.136Z
 tags: 
 ---
 
@@ -24,7 +24,7 @@ Main library handling system abstraction. Implements threading, file serializati
 * File Serialization
 * Threading, Coroutines, and Mutexes
 * Resource Localization
-* Hashing
+* Hashing and Cryptography
 * Smart Pointers
 * Unicode
 * Commands, and Variables
