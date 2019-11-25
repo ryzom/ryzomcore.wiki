@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2019-11-25T07:09:13.252Z
+date: 2019-11-25T07:09:40.461Z
 tags: 
 ---
 
@@ -198,7 +198,7 @@ tags:
 [LinuxFullStaticClient_19366009](LinuxFullStaticClient_19366009)
 [List-of-Brick-Parameters_884857](List-of-Brick-Parameters_884857)
 [List-of-External-Libraries_24248322](List-of-External-Libraries_24248322)
-[Localization-system-in-Ryzom_9076737](Localization-system-in-Ryzom_9076737) [/leveldesign/localization_system](Localization System)
+[Localization-system-in-Ryzom_9076737](Localization-system-in-Ryzom_9076737) [Localization System](/leveldesign/localization_system)
 [Logging-Displayers_19366034](Logging-Displayers_19366034)
 [Logging_19366032](Logging_19366032)
 [Making-custom-loading-screens-with-progress-indicator_5505028](Making-custom-loading-screens-with-progress-indicator_5505028)
