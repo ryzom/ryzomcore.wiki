@@ -2,13 +2,13 @@
 title: Ryzom Core
 description: MMORPG Engine
 published: true
-date: 2019-11-24T12:17:18.342Z
+date: 2019-11-25T02:01:45.228Z
 tags: 
 ---
 
 # Ryzom Core
 
-Ryzom Core is an open source framework for developing MMORPGs, published under the AGPLv3 license.
+Ryzom Core is an open source framework for developing MMORPGs, built upon NeL, the Nevrax Library, and published under the AGPLv3 license.
 
 ## About
 
