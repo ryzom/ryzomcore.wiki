@@ -2,9 +2,11 @@
 title: How to create collisions in a landscape
 description: 
 published: true
-date: 2019-11-25T01:58:54.320Z
+date: 2019-11-25T01:59:47.794Z
 tags: 
 ---
+
+_Archived from https://web.archive.org/web/20030609155621/http://www.nevrax.org/docs/contrib/creating_landscape_collisions.html_
 
 During the build-gamedata process, NeL patches automatically generate a collision layer.
 To insert a mesh into your landscape and have your character collide it, you have to manually add collision informations.
