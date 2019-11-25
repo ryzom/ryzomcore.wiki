@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2019-11-25T07:10:19.619Z
+date: 2019-11-25T08:34:09.279Z
 tags: 
 ---
 
@@ -216,7 +216,7 @@ tags:
 [NeL-Net_19365924](NeL-Net_19365924)
 [NeL-Pacs_884869](NeL-Pacs_884869)
 [NeL-Sound_884867](NeL-Sound_884867)
-[NLSOUND-Music-Implementation-Notes_19366043](NLSOUND-Music-Implementation-Notes_19366043)
+[NLSOUND-Music-Implementation-Notes_19366043](NLSOUND-Music-Implementation-Notes_19366043) ➜ [NeL Sound Music Implementation Notes](/nel/sound/music_implementation)
 [Object-Viewer-Qt_884885](Object-Viewer-Qt_884885)
 [Object-Viewer_884883](Object-Viewer_884883)
 [Official-Ryzom-client-for-Ubuntu-and-Debian_19366048](Official-Ryzom-client-for-Ubuntu-and-Debian_19366048)
