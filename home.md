@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2019-11-25T05:24:09.563Z
+date: 2019-11-25T05:24:29.978Z
 tags: 
 ---
 
@@ -16,7 +16,7 @@ The **Ryzom Core open-source community** can be reached through IRC at [#ryzom](
 
 Support for the **Ryzom game**, operated by Winch Gate, as well as the **Ryzom Forge** team, can be reached through [Ryzom.Chat](chat.ryzom.com).
 
-## Repositories
+## Download
 
 * **Source Code**: [Ryzom Core Git](https://github.com/ryzom/ryzomcore)
 * **Graphics**: [Ryzom Core Git](https://github.com/ryzom/ryzomcore-assets), [Ryzom Forge Git](https://gitlab.com/ryzom/ryzom-data)
