@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2019-11-25T01:14:19.874Z
+date: 2019-11-25T01:14:37.728Z
 tags: 
 ---
 
@@ -10,8 +10,8 @@ _Archived from https://web.archive.org/web/20030505230219/http://www.nevrax.org/
 
 # NeL General Documentation
 
-* [Introduction to NeL](../features_nel)
-* [Nel FAQ](../faq)
+* [Introduction to NeL](./features_nel)
+* [Nel FAQ](faq)
 * [Programmer's guide](../writing)
 * [Nel Coding and presentation conventions](../codinghowto)
 * [License](../gpl)
