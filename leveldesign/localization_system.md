@@ -2,7 +2,7 @@
 title: Localization System
 description: How to translate for level programmers.
 published: true
-date: 2019-11-25T06:48:26.289Z
+date: 2019-11-25T06:52:16.691Z
 tags: 
 ---
 
@@ -16,7 +16,7 @@ As you can see in the diagram, there are four kind of file that makes the locali
 
 File formats are discussed below.
 
-# Language code
+# Language Code
 
 Language in Ryzom are identified by there language code as defined in [ISO 639-1](http://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) plus a country code defined in [ISO 3166](http://en.wikipedia.org/wiki/ISO_3166) **if necessary**.
 
@@ -28,31 +28,30 @@ Chinese can be written in two forms: traditional or simplified. Nonetheless, the
 
 So, we must append a country code to indicate witch form of written Chinese we discuss. The language code for simplified Chinese become ‘hz-CN’ (i.e. Chinese language, Chinese country), and for traditional Chinese, it is ‘hz’ only because all other Chinese speaking country (Taiwan, Hong Kong, ? ) use the traditional Chinese.
 
-# Identifier definition
+# Identifier Definition
 
-Translated strings are associated to identifier. Identifiers are textual string that must follow the C identifier constraint with a little difference.
+Translated strings are associated to identifier. Identifiers are textual strings that must follow the C symbol constraints with little difference.
 
-A C identifier must consist only of the following caracteres: ‘A-Z’, ‘a-z’, ‘0-9’, ‘@‘ and ‘_’. Real C identifier can’t start with a number, string identifier can.
+A C identifier must consist only of the following characters: ‘A-Z’, ‘a-z’, ‘0-9’, ‘@‘ and ‘\_’. Real C symbols can’t start with a number, string identifiers can.
 
-Some good identifier:
+Some good identifiers:
 
+```
 This_is_a_good_identifier
-
 ThisIsAGoodIdentifier
-
 _This@is@notherGoodId
-
 1234_is_a_goodId
-
 This_Is_Good_1234
+```
 
-Some bad identifier:
+Some bad identifiers:
 
-This is a **bad** identifier
-
+```
+This is a bad identifier
 é#()|{[_IdBAD
+```
 
-# File formats
+# File Formats
 
 There are three different translation file formats. But only two need to be learned ;-)
 
@@ -64,23 +63,21 @@ The file is a list of identifiant to string association (also called value strin
 
 Text layout is free; you can jump line and indent as you want.
 
+```
 identifiant1 [textual value]
-
 identifiant2 [other textual value]
+```
 
 This file can contain C style comments.
 
-**// This is a single line comment. Continue until end of line**
-
+```
+// This is a single line comment. Continue until end of line
 identifiant1 [textual value]
-
-**/* This is**
-
-**a multiline**
-
-**comment */**
-
-identifiant2 **/* multiline comment here ! */** [other textual value]
+/* This is
+a multiline
+comment */
+identifiant2 /* multiline comment here ! */ [other textual value]
+```
 
 Textual value can be formated for readability. New line and tab are removed in the final string value.
 
