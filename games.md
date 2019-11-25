@@ -2,7 +2,7 @@
 title: Games
 description: Games created using NeL or the Ryzom Core
 published: true
-date: 2019-11-25T05:09:14.605Z
+date: 2019-11-25T05:10:39.469Z
 tags: 
 ---
 
@@ -29,6 +29,12 @@ Source: https://github.com/ryzom/tux-target
 
 Technical demo for NeL. Developed in 2003 by Nevrax.
 
+## War of Honor
+
+Tank shooting game. Commercially developed and published by a Chinese company called *Ice Game* around 2004. Did not honor the GPL. No longer available.
+
+Web: https://web.archive.org/web/20070202030818/http://www.woh.com.cn/
+
 # Canceled or on hold
 
 ## Talaus Online
@@ -44,12 +50,6 @@ Web: https://web.archive.org/web/20051217220952/http://www.neverborn.net/
 Fantasy MMORPG. Independently developed by NeL community member *sfb*, *Ironic Entertainment*. Canceled.
 
 Web: https://web.archive.org/web/20141217131317/http://ironicentertainment.org/
-
-## War of Honor
-
-Tank shooting game. Commercially developed and published by a Chinese company called *Ice Game* around 2004. Did not honor the GPL. No longer available.
-
-Web: https://web.archive.org/web/20070202030818/http://www.woh.com.cn/
 
 ## Tempest in the Aether
 
