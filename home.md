@@ -2,7 +2,7 @@
 title: Ryzom Core
 description: MMORPG Engine
 published: true
-date: 2019-11-25T04:44:43.256Z
+date: 2019-11-25T04:48:56.212Z
 tags: 
 ---
 
@@ -19,6 +19,12 @@ Support for the **Ryzom game**, operated by Winch Gate, as well as the **Ryzom F
 # Getting Started
 
 This page is a work in progress. Please look through the archives on the left. The following is a loose collection of notes.
+
+## Repositories
+
+* **Source Code**: [Ryzom Core Git](https://github.com/ryzom/ryzomcore)
+* **Graphics**: [Ryzom Core Git](https://github.com/ryzom/ryzomcore-assets), [Ryzom Forge Git](https://gitlab.com/ryzom/ryzom-data)
+* **Leveldesign**: [Ryzom Core Git](https://github.com/ryzom/ryzomcore-data)
 
 ## About
 
