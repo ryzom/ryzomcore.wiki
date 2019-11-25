@@ -2,7 +2,7 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2019-11-25T05:35:48.789Z
+date: 2019-11-25T05:37:07.287Z
 tags: 
 ---
 
@@ -13,6 +13,29 @@ The Nevrax Library (NeL) is an open source game engine. It was originally develo
 ## NeL Misc
 
 Main library handling system abstraction. Implements threading, file serialization, and other common features.
+
+### Responsibilities
+
+* Vector Math Library
+* Bitmap Loading and Saving
+* Memory Allocators
+* Logging
+* Performance Timers
+* File Serialization
+* Threading, Coroutines, and Mutexes
+* Resource Localization
+* Hashing
+* Smart Pointers
+* Unicode
+* Commands, and Variables
+* Configuration Files
+* Debug Window
+
+### Concerns
+
+Thread classes are virtual for no reason.
+
+Debug windows depend on GUI libraries directly. A standard interface and plugin mechanism would work better.
 
 ## NeL Net
 
