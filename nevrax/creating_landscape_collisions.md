@@ -2,7 +2,7 @@
 title: How to create collisions in a landscape
 description: 
 published: true
-date: 2019-11-25T01:58:25.052Z
+date: 2019-11-25T01:58:54.320Z
 tags: 
 ---
 
@@ -21,11 +21,14 @@ You need the following configuration:
 * The build_gamedata package, and especially:
   * the /build_gamedata/bin/build_indoor_rbank.exe tool
   * the /build_gamedata/processes/rbank/build_indoor_rbank.cfg configuration file with the following options
-    * Merge = 1;
-    * MergePath = "smooth/";
-    * MergeInputPrefix = "snowballs";
-    * OutputPath = "retrievers/";
-    * MergeOutputPrefix = "snowballs";
+  
+```
+Merge = 1;
+MergePath = "smooth/";
+MergeInputPrefix = "snowballs";
+OutputPath = "retrievers/";
+MergeOutputPrefix = "snowballs";
+```
 
 Backup your original Snowballs files : some of them will be changed by this process.
 Copy the original snowball.gr and snowballs.rbank files from /snowballs/data/pacs/ into /build_gamedata/processes/rbank/smooth/
