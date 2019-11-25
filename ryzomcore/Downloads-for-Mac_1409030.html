@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Downloads for Mac</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Downloads_24248367.html">Downloads</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Downloads for Mac
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 17, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="DownloadsforMac-MacOSXBinaries">Mac OS X Binaries</h1><ul class="toc right" style="margin-left: 12.0px;"><li><a href="http://dev.ryzom.com/projects/ryzom/wiki/MacBinaries#Mac-OS-X-Binaries" style="text-decoration: none;" class="external-link" rel="nofollow">Mac OS X Binaries</a><ul><li style="margin-left: 1.5em;"><a href="http://dev.ryzom.com/projects/ryzom/wiki/MacBinaries#Ryzom-Core-Client-for-Mac-OS-X" style="text-decoration: none;" class="external-link" rel="nofollow">Ryzom Core Client for Mac OS X</a><ul><li style="margin-left: 1.5em;"><a href="http://dev.ryzom.com/projects/ryzom/wiki/MacBinaries#Download" style="text-decoration: none;" class="external-link" rel="nofollow">Download</a></li><li style="margin-left: 1.5em;"><a href="http://dev.ryzom.com/projects/ryzom/wiki/MacBinaries#Game-data" style="text-decoration: none;" class="external-link" rel="nofollow">Game data</a></li><li style="margin-left: 1.5em;"><a href="http://dev.ryzom.com/projects/ryzom/wiki/MacBinaries#Config-files" style="text-decoration: none;" class="external-link" rel="nofollow">Config files</a></li><li style="margin-left: 1.5em;"><a href="http://dev.ryzom.com/projects/ryzom/wiki/MacBinaries#Known-issues" style="text-decoration: none;" class="external-link" rel="nofollow">Known issues</a></li></ul></li><li style="margin-left: 1.5em;"><a href="http://dev.ryzom.com/projects/ryzom/wiki/MacBinaries#Georges-Editor-Qt-for-Mac-OS-X" style="text-decoration: none;" class="external-link" rel="nofollow">Georges Editor Qt for Mac OS X</a></li><li style="margin-left: 1.5em;"><a href="http://dev.ryzom.com/projects/ryzom/wiki/MacBinaries#Object-Viewer-Qt-for-Mac-OS-X" style="text-decoration: none;" class="external-link" rel="nofollow">Object Viewer Qt for Mac OS X</a></li></ul></li></ul><h2 id="DownloadsforMac-RyzomCoreClientforMacOSX">Ryzom Core Client for Mac OS X</h2><h3 id="DownloadsforMac-Download">Download</h3><p><strong><a class="external-link" href="http://files.rtti.de/ryzom-core-client-0.8.0.1649-ALsoft.app.zip" style="text-decoration: none;" rel="nofollow">http://files.rtti.de/ryzom-core-client-0.8.0.1649-ALsoft.app.zip</a></strong></p><ul><li>Requires Mac OS X 10.6 64bit</li><li>Requires game data (see below)</li></ul><p> </p><p><strong><a class="external-link" href="http://kervala.net/download/ryzom_2.0.0.zip" style="text-decoration: none;" rel="nofollow">http://kervala.net/download/ryzom_2.0.0.zip</a></strong></p><ul><li>Ryzom 2.0.0 (revision 2693)</li><li>Requires Mac OS X 10.6 64bit</li><li>After unzipping it, you just have to double click on ryzom_updater to update data. You can then launch the game double clicking on Ryzom.</li></ul><h3 id="DownloadsforMac-Gamedata">Game data</h3><p>To download or update the client's game data, open <code>Terminal.app</code>, create a <code>Resources</code> directory (if not already there), <code>cd</code> into the app bundle and run<code>rsync</code>:</p><pre>mkdir ryzom_client.app/Contents/Resources
+cd ryzom_client.app/Contents/Resources
+rsync -rtzv --progress --stats www.ryzom.com::ryzom/data data
+rsync -rtzv --progress --stats www.ryzom.com::ryzom/client_default.cfg .
+</pre><p> </p><p>If you already have the ryzom game data on your computer, you may just want to <code>ln -s</code> the data directory into the app bundle.</p><h3 id="DownloadsforMac-Configfiles">Config files</h3><p>The client stores config files, logs, screenshots and similar things in &quot;<code>~/Library/Application Support/Ryzom</code>&quot;. <br/>After running the client the first time, you will find several files like <code>client.cfg</code> and <code>client.log</code> in this directory.</p><p>If you want to use your existing character config files from your windows or linux client, move them from the &quot;<code>save</code>&quot; directory in your original Ryzom client directory into <code>~/Library/Application Support/Ryzom/save/</code></p><h3 id="DownloadsforMac-Knownissues">Known issues</h3><p>Find Mac related issues here:</p><p>     <div class="jim-error-message jim-error-message-table">
+        <table class="aui">
+            <tbody>
+                                <tr></tr>
+
+                <tr>
+                                        <th>type</th>
+                                        <th>key</th>
+                                        <th>summary</th>
+                                        <th>assignee</th>
+                                        <th>reporter</th>
+                                        <th>priority</th>
+                                        <th>status</th>
+                                        <th>resolution</th>
+                                        <th>created</th>
+                                        <th>updated</th>
+                                        <th>due</th>
+                                    </tr>
+
+                <tr>
+                    <td colspan="11">
+                        <div class="aui-message aui-message-warning">
+                            <p class="message">
+                                <span class="icon-in-pdf"></span>
+                                JIRA project doesn&#39;t exist or you don&#39;t have permission to view it.
+                            </p>
+                             <a class="jira-link" href="https://ryzomcore.atlassian.net/secure/IssueNavigator.jspa?reset=true&amp;jqlQuery=project%20=%20RC%20AND%20component%20=%20%22OS:%20Mac%22%20AND%20status%20in%20%28Open,%20%22In%20Progress%22,%20Reopened%29&amp;tempMax=1000&amp;src=confmacro">View these issues in JIRA</a>                         </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</p><h2 id="DownloadsforMac-GeorgesEditorQtforMacOSX">Georges Editor Qt for Mac OS X</h2><p><strong><a class="external-link" href="http://files.rtti.de/georges_editor_qt-rev-1241.zip" style="text-decoration: none;" rel="nofollow">http://files.rtti.de/georges_editor_qt-rev-1241.zip</a></strong></p><ul><li>Requires Mac OS X 10.6 64bit</li></ul><p><a name="Object-Viewer-Qt-for-Mac-OS-X" style="text-decoration: none;" rel="nofollow"></a><span style="color: rgb(72,72,72);"> </span></p><h2 id="DownloadsforMac-ObjectViewerQtforMacOSX">Object Viewer Qt for Mac OS X</h2><p><strong><a class="external-link" href="http://files.rtti.de/object_viewer_qt-rev-1240.zip" style="text-decoration: none;" rel="nofollow">http://files.rtti.de/object_viewer_qt-rev-1240.zip</a></strong></p><ul><li>Requires Mac OS X 10.6 64bit</li></ul>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

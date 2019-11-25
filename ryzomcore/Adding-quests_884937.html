@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Adding quests</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Adding quests
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 11, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="Addingquests-AddingQuests">Adding Quests</h1><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648314404 {padding: 0px;}
+div.rbtoc1574648314404 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648314404 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648314404'>
+<ul class='toc-indentation'>
+<li><a href='#Addingquests-AddingQuests'>Adding Quests</a>
+<ul class='toc-indentation'>
+<li><a href='#Addingquests-Step1:AddingaNPC'>Step 1: Adding a NPC</a>
+<ul class='toc-indentation'>
+<li><a href='#Addingquests-StepA:OpenWorldEditor'>Step A: Open World Editor</a></li>
+<li><a href='#Addingquests-StepB:AddingPrimitivestoyourproject'>Step B: Adding Primitives to your project</a></li>
+<li><a href='#Addingquests-StepC:AddingourfirstNPC'>Step C: Adding our first NPC</a></li>
+<li><a href='#Addingquests-StepD:Possiblestep'>Step D: Possible step</a></li>
+<li><a href='#Addingquests-StepE:EditingtheServerandClientconfigfiles'>Step E: Editing the Server and Client config files</a></li>
+</ul>
+</li>
+<li><a href='#Addingquests-Step2:AddingaPlace'>Step 2: Adding a Place</a>
+<ul class='toc-indentation'>
+<li><a href='#Addingquests-StepA:Gettingready'>Step A: Getting ready</a></li>
+<li><a href='#Addingquests-StepB:Addingyourplace'>Step B: Adding your place</a></li>
+<li><a href='#Addingquests-StepC:DefiningtheBoundaries'>Step C: Defining the Boundaries</a></li>
+<li><a href='#Addingquests-StepD:AddingtheHuntingGroundstotheServer'>Step D: Adding the Hunting Grounds to the Server</a></li>
+</ul>
+</li>
+<li><a href='#Addingquests-Step3:AddingaQuest'>Step 3: Adding a Quest</a>
+<ul class='toc-indentation'>
+<li><a href='#Addingquests-StepA:GettingSetup'>Step A: Getting Setup</a></li>
+</ul>
+</li>
+<li><a href='#Addingquests-FurtherLearning'>Further Learning</a>
+<ul class='toc-indentation'>
+<li><a href='#Addingquests-AssignmentA:'>Assignment A:</a></li>
+<li><a href='#Addingquests-AssignmentB:'>Assignment B:</a></li>
+<li><a href='#Addingquests-AssignmentC:'>Assignment C:</a></li>
+</ul>
+</li>
+<li><a href='#Addingquests-AdvancedGuidesonCreatingQuests'>Advanced Guides on Creating Quests</a></li>
+</ul>
+</li>
+</ul>
+</div></p><p>In this guide I will show you how to do 3 things. We will start off by adding a NPC Quest giver, we will then add a location (Hunting Grounds), and then we will create a quest to go and find the hunting grounds.</p><p><span style="color: rgb(72,72,72);">The main 3 Objectives are:</span></p><ol><li>Adding a NPC</li><li>Adding a Place</li><li>Adding a Quest</li></ol><p>We will start by adding a NPC</p><h2 id="Addingquests-Step1:AddingaNPC">Step 1: Adding a NPC</h2><h3 id="Addingquests-StepA:OpenWorldEditor">Step A: Open World Editor</h3><p>The first thing we need to do is get our world Editor ready for use.<br/>(If this is your first time using the world editor please see this article - <a href="Using-the-World-Editor_884846.html" data-linked-resource-id="884846" data-linked-resource-version="4" data-linked-resource-type="page">Using the World Editor</a> for information on how to get the World Editor setup for use)</p><p>Once the world editor is successfully open go to file and open up your newbieland project. Again if this is your first time in the World Editor then on the right hand side of the WE (World Editor) you will be left with just your newbieland.land file open. We are going to now add some primitives to our project.</p><h3 id="Addingquests-StepB:AddingPrimitivestoyourproject">Step B: Adding Primitives to your project</h3><p>In the menu under project click on add Primitive.</p><p>For this guide we are going to be using:<br/>urban_newbieland.primitive - (contains the NPCs for Newbieland)<br/>region_newbieland.primitive - (Contains the regions and places for Newbieland)</p><h3 id="Addingquests-StepC:AddingourfirstNPC">Step C: Adding our first NPC</h3><p>For our Quest Giver NPC we will be coping chiang_the_strong also known as Ryzom Core Welcomer in the open shard.</p><p>Expand urban_newbieland.primitive, rangers_starting_city, important_npcs, and ranger_leader</p><p>Right click on ranger_leader and click on Add npc_bot in the menu that comes up.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884937/1081379.png" data-image-src="attachments/884937/1081379.png" data-unresolved-comment-count="0" data-linked-resource-id="1081379" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="2zoxnk8.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884937" data-linked-resource-container-version="2" data-media-id="0b18a5bd-4b9e-46dd-902a-dc99647b7e14" data-media-type="file"></span></p><p>you will be presented with a properties box enter the following values:</p><p>name: <br/>quest_guide_npc</p><p>equipment:<br/>CHANDS : 1<br/>CBODY : 3<br/>CLEGS : 3<br/>CFEETS : 3<br/>CARMS : 1</p><p>sheetclient:<br/>company_of_the_drill_loge_master_z_h_b1</p><p>Once these values have been entered click ok.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884937/1081378.png" data-image-src="attachments/884937/1081378.png" data-unresolved-comment-count="0" data-linked-resource-id="1081378" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="2jfbqr5.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884937" data-linked-resource-container-version="2" data-media-id="0869a643-32d7-4925-95a5-438228bf2e1e" data-media-type="file"></span><br/><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884937/1081377.png" data-image-src="attachments/884937/1081377.png" data-unresolved-comment-count="0" data-linked-resource-id="1081377" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="1sf7uu.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884937" data-linked-resource-container-version="2" data-media-id="637cd612-88ad-4e31-b6a4-0b171cb757c1" data-media-type="file"></span></p><p>Now you can save your project and exit the World Editor.</p><h3 id="Addingquests-StepD:Possiblestep">Step D: Possible step</h3><p>On my computer I edited the directory structure and so I have to copy the files that the World Editor uses and paste them into the folder that the Server gets it's files from. I am not sure if this is a needed step with the default directory structure. The server loads newbieland.worldedit from &quot;\code\ryzom\tools\leveldesign\install\continents\newbieland\newbieland.worldedit&quot; So you can copy your edited newbieland.worldedit file to there for testing.</p><h3 id="Addingquests-StepE:EditingtheServerandClientconfigfiles">Step E: Editing the Server and Client config files</h3><p>Next in order to give our NPC a name in the client we have to edit some files.</p><p>In your server folder open the data_shard/language<br/>(my path is - C:\Users\Empire Games\Desktop\RoH Dev. Server\data_shard\language)</p><p>In the language folder there are 2 files we are going to have to edit for our NPC Quest Giver.</p><p>The first file is bot_names which should look something like this:</p><p>*HASH_VALUE bot name translated name sheet_name <br/>_819E5006E9093123 chiang_the_strong $gn_chiang_the_strong$</p><p>We are now going to add a new line:</p><p>_819E5096F9093123 quest_guide_npc $gn_quest_guide_npc$</p><p>We give it a new Hash value, we enter the same name we gave the NPC in the world editor and we create a Variable that represents the NPC.</p><ul><li>Note this document is a tabbed spaced document so make sure you tab the space and not use the space bar. Also where it has 4 columns and we only use 3 make sure there is a extra tab at the end.</li></ul><p>Next file we are going to edit is title_words_en. Find the line that says:<br/>_E6246190EB474375 gn_chiang_the_strong Ryzom Core Welcomer</p><p>First value again is a hash value, 2nd value is the Variable we created in bot_names and the 3rd value is the name of the NPC as displayed in the client to the players.</p><p>So we are now going to create a new line:<br/>_E6246190EB474375 gn_quest_guide_npc Quest Giver</p><p>Now save the file and the server is ready to be started up.</p><ul><li>Note: There are further Client side files that will need to be edited to get the name to be displayed but that will be for another Guide.</li></ul><p>You should now be able to see your NPC Quest Giver in the location that you placed him. Congrats on placing your first NPC!</p><h2 id="Addingquests-Step2:AddingaPlace">Step 2: Adding a Place</h2><h3 id="Addingquests-StepA:Gettingready">Step A: Getting ready</h3><p>Now that you have successfully added a NPC Quest Giver lets add our Hunting Grounds.</p><p>Start up your World Editor and open your newbieland project again.</p><p>This time we will be working with region_newbieland.primitive so expand that folder.</p><p>In there is a folder called newbieland expand that folder as well.</p><p>You are now all set to start adding your Hunting Grounds.</p><h3 id="Addingquests-StepB:Addingyourplace">Step B: Adding your place</h3><p>Right click on the newbieland folder and click on Add Place.</p><p>This will bring up a Properties window. Set the following values:</p><p>name: region_newbieland_hunting_grounds</p><p>Then click ok.</p><p>You are now ready to define the boundaries of the Hunting Grounds.</p><h3 id="Addingquests-StepC:DefiningtheBoundaries">Step C: Defining the Boundaries</h3><p>Click on your new place (region_newbieland_hunting_grounds) and press the space bar. This will take you into edit points mode. Then press F11 which will take you into add points mode. You then are able to click on your map where ever you want the hunting grounds to go in order to set your boundaries. You need at least 3 points but can have as many points as you want in order to set the boundaries just the way you want them to be.</p><p>You now have your Hunting Grounds Defined.</p><p>Save your newbieland project and exit the World Editor.</p><h3 id="Addingquests-StepD:AddingtheHuntingGroundstotheServer">Step D: Adding the Hunting Grounds to the Server</h3><p>We now need to edit some server config files (Since the Hunting Grounds are from Ryzom their information is already in the config files however we will go through this step any ways).</p><p>Open up data_shard/language again.</p><p>Open place_words_en in a text editor.</p><p>If you did a search of the document for region_newbieland_hunting_grounds you would find the following line:</p><p>_D88CD76935E9BC0D region_newbieland_hunting_grounds Hunting grounds the</p><p>First value is the Hash value, 2nd is the name of the place you put in the world editor and the 3rd value is the name of the place as it would be seen in the client.</p><p>Now since that line is already in the file you can exit out of there. Start up your server and client and explore your world until you come to the location where you placed your hunting grounds. As you cross over into the hunting grounds it should say on your screen you have entered the Hunting Grounds or something similar.</p><p>Congrats on adding your first place!</p><h2 id="Addingquests-Step3:AddingaQuest">Step 3: Adding a Quest</h2><h3 id="Addingquests-StepA:GettingSetup">Step A: Getting Setup</h3><p>You should now have a NPC Quest Giver and a place that you want players to go and find. Now we must create the Quest to have the player go in search of the Hunting Grounds.</p><h2 id="Addingquests-FurtherLearning">Further Learning</h2><p>These assignments are to help you learn more complex techniques for making Quests more enjoyable. If you have a problem figuring out a concept here then look below at the Advanced Guides section.</p><h3 id="Addingquests-AssignmentA:">Assignment A:</h3><p>Edit the Quest we created in Step 3 and add the pre-action Add add_compass so that the Hunting Grounds will appear on the compass at the start of the Quest.</p><h3 id="Addingquests-AssignmentB:">Assignment B:</h3><p>Create a 2nd quest and make the first Quest a pre_requisite for the 2nd Quest.</p><h3 id="Addingquests-AssignmentC:">Assignment C:</h3><p>Edit the Quest we created in Step 3 and this time add the post-action Add recv_XP so that your Magic skill gets 1000 XP. <br/><strong>Hint:</strong> You will need to search through your Server files to see what the Variable for Magic is.</p><h2 id="Addingquests-AdvancedGuidesonCreatingQuests">Advanced Guides on Creating Quests</h2><p>I will be creating some more advanced guides on how to improve the Quests and make them more complex. Check back here for further guides.</p>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884937/1081377.png">1sf7uu.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884937/1081378.png">2jfbqr5.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884937/1081379.png">2zoxnk8.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

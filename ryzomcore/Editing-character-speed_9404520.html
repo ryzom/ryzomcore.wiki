@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Editing character speed</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Editing character speed
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> inarus</span>, last modified on Jun 09, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648327247 {padding: 0px;}
+div.rbtoc1574648327247 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648327247 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648327247'>
+<ul class='toc-indentation'>
+<li><a href='#Editingcharacterspeed-Introduction'>Introduction</a></li>
+<li><a href='#Editingcharacterspeed-Clientside'>Client side</a></li>
+<li><a href='#Editingcharacterspeed-Serverside'>Server side</a>
+<ul class='toc-indentation'>
+<li><a href='#Editingcharacterspeed-Warnings'>Warnings</a></li>
+</ul>
+</li>
+</ul>
+</div></p><h1 id="Editingcharacterspeed-Introduction">Introduction</h1><p>In this tutorial we will increase the running speed by 3 times, it is quite the same to modify walking speed.</p><p>By default, to move faster in Ryzom Core you only need to make some modifications in the client, not in the server.</p><p>This behaviour could allow <span style="line-height: 1.4285715;">player to cheat quite easly, with such tools like &quot;</span><a href="http://www.cheatengine.org/" style="line-height: 1.4285715;" class="external-link" rel="nofollow">cheat engine</a><span style="line-height: 1.4285715;">&quot;. </span></p><p>Ryzom Core include an option that help to detect cheaters, and prevent palyers to move faster. If you choose to use this option and to accelerate players you have to make some modifications server side.</p><h1 id="Editingcharacterspeed-Clientside">Client side</h1><p>We assume that $RYZOM_HOME contain the path to your Ryzom Core directory</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>Linux - Set variable - Example</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: true; theme: Confluence" data-theme="Confluence">RYZOM_HOME=/home/username/ryzomecore/</pre>
+</div></div><p>Edit the c++ file : <span style="line-height: 1.4285715;">$RYZOM_HOME/</span><span style="line-height: 1.4285715;">code/ryzom/client/src/client_cfg.cpp</span></p><p><span style="line-height: 1.4285715;">Find this line :</span></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>client_cfg.cpp</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: true; first-line: 337; theme: Confluence" data-theme="Confluence">	Run					= 6.0f;						// Default Velocity for the Run.</pre>
+</div></div><p>We want to increase running speed  by 3 times, so we modify 6.0f in 18.0f</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>client_cfg.cpp - Speed 3x</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: true; first-line: 337; theme: Confluence" data-theme="Confluence">	Run					= 18.0f;						// Default Velocity for the Run.</pre>
+</div></div><p>Then you can compile again ryzom core.</p><p>Start your shard, connect to it using the ryzom_client(.exe) file generated during the compilation.</p><p>Now you run 3 times faster. If you are not sure that your character is faster, it is probably not. The speed difference is really obvious.</p><h1 id="Editingcharacterspeed-Serverside">Server side</h1><p>If you want to make sure that player can't cheat too easly on there running speed you can activate a position checker.</p><p>Edit the config file : <span>$RYZOM_HOME/</span><span>code/ryzom/server/gpm_service.cfg</span></p><p>Add these lines at the end of the file</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>gpm_service.cfg</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: true; theme: Confluence" data-theme="Confluence">// Custom line to restrict 
+CheckPlayerSpeed = 1; // Any players that move too fast are sent back. Default value 0 (OFF)
+SecuritySpeedFactor = 3.5; // Define the value for &#39;too fast&#39;. Default value 1.5</pre>
+</div></div><p>If you experience some kind of &quot;back in time&quot; while running, you should increase the value for <span style="line-height: 1.4285715;">SecuritySpeedFactor.</span></p><h3 id="Editingcharacterspeed-Warnings">Warnings</h3><ul><li style="list-style-type: none;background-image: none;"><ul><li>The <span style="line-height: 1.4285715;">CheckPlayerSpeed might be designed for debug purpose only according to $RYZOM_HOME/code/ryzom/server/src/gpm_service/variables.cpp</span></li></ul></li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: true; theme: Confluence" data-theme="Confluence">NLMISC_VARIABLE(bool, CheckPlayerSpeed, &quot;Allow checking player speed -- debug only!&quot;);</pre>
+</div></div><ul><li style="list-style-type: none;background-image: none;"><ul><li>I assume that increase of SecuritySpeedFastor might not be the best way to check player speed. It must be better to find which .cpp or .h file define speed server side.</li></ul></li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>Unsuccessfully try to modify statistic.cpp</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: true; theme: Confluence" data-theme="Confluence">CurrentRunSpeed= BaseRunSpeed= 6.0f;</pre>
+</div></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

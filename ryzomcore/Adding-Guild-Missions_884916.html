@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Adding Guild Missions</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Adding Guild Missions
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 25, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="AddingGuildMissions-AddingGuildMission">Adding Guild Mission</h1><div class="contextual" title="Edit this section"><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648307209 {padding: 0px;}
+div.rbtoc1574648307209 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648307209 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648307209'>
+<ul class='toc-indentation'>
+<li><a href='#AddingGuildMissions-AddingGuildMission'>Adding Guild Mission</a>
+<ul class='toc-indentation'>
+<li><a href='#AddingGuildMissions-AddingaNPCtocreateanewguild'>Adding a NPC to create a new guild</a></li>
+<li><a href='#AddingGuildMissions-Creatinganewprimitive'>Creating a new primitive</a></li>
+<li><a href='#AddingGuildMissions-Whatarewegonnado?'>What are we gonna do ?</a></li>
+<li><a href='#AddingGuildMissions-Createanewguildmission'>Create a new guild mission</a>
+<ul class='toc-indentation'>
+<li><a href='#AddingGuildMissions-Properties'>Properties</a></li>
+<li><a href='#AddingGuildMissions-Pre-requisites'>Pre-requisites</a></li>
+<li><a href='#AddingGuildMissions-Preactions'>Pre actions</a></li>
+<li><a href='#AddingGuildMissions-Objectives'>Objectives</a></li>
+<li><a href='#AddingGuildMissions-Postactions'>Post actions</a></li>
+</ul>
+</li>
+<li><a href='#AddingGuildMissions-Createanewsolomissionforguildmembers'>Create a new solo mission for guild members</a>
+<ul class='toc-indentation'>
+<li><a href='#AddingGuildMissions-Properties.1'>Properties</a></li>
+<li><a href='#AddingGuildMissions-Pre-requisites.1'>Pre-requisites</a></li>
+<li><a href='#AddingGuildMissions-Preactions.1'>Pre actions</a></li>
+<li><a href='#AddingGuildMissions-Objectives.1'>Objectives</a></li>
+<li><a href='#AddingGuildMissions-Postactions.1'>Post actions</a></li>
+</ul>
+</li>
+<li><a href='#AddingGuildMissions-Compilethemission'>Compile the mission</a></li>
+<li><a href='#AddingGuildMissions-Testthemission'>Test the mission</a>
+<ul class='toc-indentation'>
+<li><a href='#AddingGuildMissions-Video'>Video</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div></div><h2 id="AddingGuildMissions-AddingaNPCtocreateanewguild">Adding a NPC to create a new guild</h2><p>To pick up guild missions you must be in a guild, so first of all you may wonder how to create a new guild. To create a new NPC please refer <a href="Adding-quests_884937.html" data-linked-resource-id="884937" data-linked-resource-version="2" data-linked-resource-type="page">Adding quests</a> for more information. It functions as the fundamentals for adding missions. </p><p>Once you created your new NPC, open its properties window and set the <em>chat_parameters</em> to:</p><p><code>shop:guild_creator<br/>menu: MENU_WHOAMI WHOAMI_GUILD_CLERK</code></p><p>Now, you're NPC will be able to create a new guild for you.</p><p><strong>Notice:</strong><span style="color: rgb(72,72,72);"> Creating a guild can be expensive, if you don't have enough money you can:</span></p><ul><li>Open the <em>entities_game_service_default.cfg</em> file and change the variable <em>GuildCreationCost</em> to 0, which gives you <em>GuildCreationCost = 0;</em>.</li><li>Or you can use a command to give you some money: /a Money 1000000 (execute this command in the chat dialog)</li></ul><h2 id="AddingGuildMissions-Creatinganewprimitive">Creating a new primitive</h2><p>To add a mission we must open a world and add a primitive to it (you can also use an existing primitive, the steps are the same, but in this article we will create a new primitive).<br/>To add a primitive go to <em>Project -&gt; New Primitive</em> and create your primitive. Your should now have a new primitive in the tree on the right of the world editor.</p><h2 id="AddingGuildMissions-Whatarewegonnado?">What are we gonna do ?</h2><p>We are gonna create a new guild mission and a new solo mission that some guild members will have to complete. <br/>Only the guild leader will be able to pick this mission.</p><p><span style="color: rgb(72,72,72);">The objectives of this mission are:</span></p><ul><li>2 guild members will have to complete a solo mission</li><li>The guild members will have to kill a total of 2 yubos</li></ul><p>Each member will earn 50 gold and the guild will earn 100 gold.</p><p>The objective of the solo mission is to kill 1 yubo. The reward of this mission is 20 gold.</p><h2 id="AddingGuildMissions-Createanewguildmission">Create a new guild mission</h2><p>Now that you have a primitive, do a right click on it and select <em>Add missions_editor</em>.<br/>You will have a new item in the tree, do a right click on the new item (a mission_editor item) and select <em>Add mission_tree</em></p><p>Here is what you should have in your tree (i set the title of the mission tree to <em>GUILD_MISSION</em>)</p><p> </p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884916/1081363.png?width=300" data-image-src="attachments/884916/1081363.png" data-unresolved-comment-count="0" data-linked-resource-id="1081363" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="create_guild_mission.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884916" data-linked-resource-container-version="5" data-media-id="c85cbcc5-0559-4407-9b08-76867df64d9c" data-media-type="file"></span></p><h3 id="AddingGuildMissions-Properties">Properties</h3><p>Now that you have a mission tree it's time to set its properties.<br/>Fill the properties of the mission tree like this (double click on the mission tree to see the properties window):</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884916/1081364.png?width=300" data-image-src="attachments/884916/1081364.png" data-unresolved-comment-count="0" data-linked-resource-id="1081364" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="guild_mission_properties.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884916" data-linked-resource-container-version="5" data-media-id="4115c051-a6b3-4d46-ad38-65e35ab06de6" data-media-type="file"></span></p><ul><li>The name is just the name you want to set for the world editor.</li><li>The audience must be <em>Guild</em> because it's a guild mission.</li><li>I set the giver primitive to <em>urban_newbieland.primitive</em> because i want a NPC from the urban_newbieland primitive to give us the mission. If you don't have this primitive you can learn how to create a new NPC that gives mission in this article: <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/Adding_Quests" style="text-decoration: none;" rel="nofollow">Adding Quests</a>.</li><li>I set the mission category to <em>Killing</em>.</li><li>I set mission description to: <em>GUILD_MISSION_DESC</em>. The mission description must be a language code that you must add to the language files.<em>GUILD_MISSION_DESC</em> does not exist in those files so the description of the mission will simply be <em>GUILD_MISSION_DESC</em>.</li><li>I set the mission giver to: <em>$givervar@fullname$</em>. We will see later what it means.</li><li>I set the mission title to: <em>GUILD_MISSION_TITLE</em>. (Same remark that for the mission description).</li><li>You don't see it in the screenshot but i checked the <em>replayable</em> radio box to allow us to complete this mission several times.</li></ul><p>I told you to set the mission giver to: <em>$givervar@fullname$</em>. It's actually a variable that contains the name of the NPC that will give the mission.<br/>Do a right click on the <em>variables</em> item in the tree and select <em>Add var_npc</em>.<br/>Fill the window like this:</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884916/1081366.png?width=300" data-image-src="attachments/884916/1081366.png" data-unresolved-comment-count="0" data-linked-resource-id="1081366" data-linked-resource-version="2" data-linked-resource-type="attachment" data-linked-resource-default-alias="guild_mission_var.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884916" data-linked-resource-container-version="5" data-media-id="e088a28e-29a9-4953-a8c8-61afabc4b3ef" data-media-type="file"></span></p><p>The NPC is a NPC from the urban_newbieland primitive so if you don't have it, just fill the form with the NPC you have.</p><h3 id="AddingGuildMissions-Pre-requisites">Pre-requisites</h3><p>In the pre-requisite form just set the <em>require_guild_grade</em> to <em>Leader</em>, and check the <em>require_guild_membership</em> radio box.<br/>It means that only the leader of the guild will be able to pick up the mission.</p><h3 id="AddingGuildMissions-Preactions">Pre actions</h3><p>First of all, you must add a step. Do a right click on the mission tree and select <em>Add step</em>.<br/>You must have these new items in your tree:</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884916/1081367.png" data-image-src="attachments/884916/1081367.png" data-unresolved-comment-count="0" data-linked-resource-id="1081367" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="guild_mission_step.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884916" data-linked-resource-container-version="5" data-media-id="c1773c33-fef0-457b-ba18-71739dc7b6c7" data-media-type="file"></span></p><p>Because one of the objectives of this mission is to complete another mission twice (by 2 guild members), we must spawn this mission in the guild members' quest journal.<br/>To do so, we will add a new pre-action that will spawn the mission.<br/>Do a right click on <em>pre_actions</em> and select <em>Add spawn_mission</em>.</p><p>Fill the form like this:</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884916/1081368.png?width=300" data-image-src="attachments/884916/1081368.png" data-unresolved-comment-count="0" data-linked-resource-id="1081368" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="guild_mission_spawn_mission.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884916" data-linked-resource-container-version="5" data-media-id="e4474059-565c-41fb-b179-b2da52246c3c" data-media-type="file"></span></p><ul><li>I set the giver name to: <em>chiang_the_strong</em> because the mission i want to spawn is given by him.</li><li>I checked <em>guild</em> because i want the mission to be spawned for each guild member connected.</li><li>I set the mission name to: <em>SOLO_GUILD_MISSION</em> because the solo mission will have this name.</li></ul><h3 id="AddingGuildMissions-Objectives">Objectives</h3><p>We will have 2 objectives for this mission.<br/>The first one will be to do the solo mission twice (by 2 guild members) and the second one will be to kill 2 yubos.</p><p>Do a right click on the <em>objectives</em> item and select <em>Add do_mission</em>.</p><p>Fill the form like this:</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884916/1081369.png?width=300" data-image-src="attachments/884916/1081369.png" data-unresolved-comment-count="0" data-linked-resource-id="1081369" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="guild_mission_do_mission.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884916" data-linked-resource-container-version="5" data-media-id="c5a3a238-bfbf-43c5-8e48-2d5308773547" data-media-type="file"></span></p><ul><li>For the mission names put: <em>SOLO_GUILD_MISSION 2</em>. It means that the objective is to complete the mission called <em>SOLO_GUILD_MISSION</em> 2 times and that's what we want here.</li><li>I set the overload objective to <em>MIS_DO_MISSION</em>. <em>MIS_DO_MISSION</em> is a language code and the text of this code will be displayed as a replacement of the objective text.</li></ul><p>Now we have to create the second objective.<br/>Do a right click on the <em>objectives</em> item and select <em>Add kill</em>.</p><p>Fill the form like this:</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884916/1081370.png?width=300" data-image-src="attachments/884916/1081370.png" data-unresolved-comment-count="0" data-linked-resource-id="1081370" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="guild_mission_kill.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884916" data-linked-resource-container-version="5" data-media-id="b69d596c-6afc-4852-8aa8-96a92d621a53" data-media-type="file"></span></p><ul><li>Set fauna/quantity to: <em>chdfa1 2</em> . It means that the objective is to kill 2 creatures with the code <em>chdfa1</em> (it's the yubos).</li></ul><h3 id="AddingGuildMissions-Postactions">Post actions</h3><p>Now that we set the objectives we need to add some rewards.<br/>We will add a money reward for each member of the guild, and another money reward for the guild inventory.</p><p>First we are gonna add the money reward for the guild. Do a right click on the <em>post_actions</em> item and select <em>Add recv_money</em>.</p><p>Fill the form like this:</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884916/1081365.png?width=300" data-image-src="attachments/884916/1081365.png" data-unresolved-comment-count="0" data-linked-resource-id="1081365" data-linked-resource-version="2" data-linked-resource-type="attachment" data-linked-resource-default-alias="guild_mission_recv_money_guild.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884916" data-linked-resource-container-version="5" data-media-id="6ede2b62-2a09-4a00-aaa3-9798ddf5a1b6" data-media-type="file"></span></p><ul><li>We set the amount to: <em>100</em>.</li><li>We check the <em>guild</em> option, which means that the money must be delivered in the guild inventory.</li></ul><p>We now do the exact same thing for the second money reward (for each guild member).<br/>This time we set the amount to 50 and we DON'T check the <em>guild</em> option.</p><h2 id="AddingGuildMissions-Createanewsolomissionforguildmembers">Create a new solo mission for guild members</h2><p>Now that we have a guild mission that spawns a solo mission for each guild member connected, we must create this solo mission.<br/>To do so, do a right click on the missions editor and select <em>Add mission_tree</em>.</p><h3 id="AddingGuildMissions-Properties.1">Properties</h3><p>We must now define the properties of this mission.</p><p>Fill the form like this:</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884916/1081372.png?width=300" data-image-src="attachments/884916/1081372.png" data-unresolved-comment-count="0" data-linked-resource-id="1081372" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="solo_mission_properties.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884916" data-linked-resource-container-version="5" data-media-id="b33423c5-46be-4998-80f6-b0f6d08e5d0c" data-media-type="file"></span></p><ul><li>Set the name to: <em>SOLO_GUILD_MISSION</em> because that's the name we used in the guild mission to spawn the solo mission and for the<em>do_mission</em> objective.</li><li>The audience is now <em>solo</em> because it's a solo mission.</li><li>I also set the giver primitive to: <em>urban_newbieland.primitive</em> because my NPC is in this primitive.</li><li>I set <em>Killing</em> for the category.</li><li>I set <em>SOLO_GUILD_MISSION_DESC</em> for the mission description.</li><li>I set the mission giver to: <em>$givervar@fullname$</em>. (We will set this variable like we set the previous one for the guild mission).</li><li>I set the title to: <em>SOLO_GUILD_MISSION_TITLE</em>.</li><li>I checked <em>not_proposed</em> because i don't want to see this mission in the mission list of the giver NPC.</li><li>I set <em>replayable</em> because i want to be able to replay this mission.</li></ul><p>As for the guild mission we will set a new variable for the NPC name. So do a right click on the <em>variables</em> item and select <em>Add var_npc</em>.</p><p>Fill the window like this:</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884916/1081366.png?width=300" data-image-src="attachments/884916/1081366.png" data-unresolved-comment-count="0" data-linked-resource-id="1081366" data-linked-resource-version="2" data-linked-resource-type="attachment" data-linked-resource-default-alias="guild_mission_var.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884916" data-linked-resource-container-version="5" data-media-id="e088a28e-29a9-4953-a8c8-61afabc4b3ef" data-media-type="file"></span></p><p>The NPC is a NPC from the urban_newbieland primitive so if you don't have it, just fill the form with the NPC you have.</p><h3 id="AddingGuildMissions-Pre-requisites.1">Pre-requisites</h3><p>There is nothing special to set for the pre-requisites of this mission.</p><h3 id="AddingGuildMissions-Preactions.1">Pre actions</h3><p>There is no pre-action for this mission.</p><h3 id="AddingGuildMissions-Objectives.1">Objectives</h3><p>The objective is to kill one yubo. So do a right click on the <em>objectives</em> item and select <em>Add kill</em>.</p><p>Fill the form like this:</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884916/1081374.png?width=300" data-image-src="attachments/884916/1081374.png" data-unresolved-comment-count="0" data-linked-resource-id="1081374" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="solo_mission_objective.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884916" data-linked-resource-container-version="5" data-media-id="215d4cdb-2dd3-4094-a6ae-a0ad522a9828" data-media-type="file"></span></p><ul><li>I set fauna/quantity to: <em>chdfa1 1</em> because we want to kill 1 yubo (defined by the code chdfa1).</li></ul><h3 id="AddingGuildMissions-Postactions.1">Post actions</h3><p>The reward of this mission will be 20 gold.<br/>So do a right click on the <em>post_actions</em> item and select <em>Add recv_money</em>.</p><p>Just set the amount to 20 and DON'T check the <em>guild</em> option because we are not in a guild mission.</p><h2 id="AddingGuildMissions-Compilethemission">Compile the mission</h2><p>Now that we have created our missions, we need to compile them.</p><p>Open the mission compiler.<br/>Set the path to your primitives folder in the first field.<br/>You should see your primitive in the list on the left.<br/>Select your primitive and click on the <em>&gt;&gt;</em> button. Your primitive will move to the right list.</p><p>You should see something like this (maybe you don't have all the primitives i have but it's not important):</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884916/1081375.png?width=300" data-image-src="attachments/884916/1081375.png" data-unresolved-comment-count="0" data-linked-resource-id="1081375" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="mission_compiler.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884916" data-linked-resource-container-version="5" data-media-id="edabd43b-e6d5-4820-88b0-f4a204154dc5" data-media-type="file"></span></p><p>No click on <em>VALIDATE</em> and then click on <em>COMPILE</em>. If everything is correct the mission should be compiled.</p><h2 id="AddingGuildMissions-Testthemission">Test the mission</h2><p>Now to test your mission, put your primitive in the primitives folder used by your server (for more information on how to set your own server see this link: <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/EverythingWindows" style="text-decoration: none;" rel="nofollow">Set your server</a>), and launch your server.<br/>Be careful. Because the NPC i chose to give my missions is in the urban_newbieland primitive, the mission script is in this primitive, not in the primitive i created, so be sure you also added the urban_newbieland primitive in the primitives folder of the server if your mission giver is in the urban_newbieland primitive.</p><h3 id="AddingGuildMissions-Video">Video</h3><p>Here is a video showing these guild missions:</p><p><iframe class="youtube-player" type="text/html" style="width: 400px; height: 300px"
+	src="//www.youtube.com/embed/irT5vIU7x9Q?wmode=opaque" frameborder="0">
+</iframe>
+    
+</p>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884916/1081363.png">create_guild_mission.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884916/1081364.png">guild_mission_properties.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884916/1081371.png">guild_mission_recv_money_guild.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884916/1081373.png">guild_mission_var.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884916/1081367.png">guild_mission_step.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884916/1081368.png">guild_mission_spawn_mission.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884916/1081369.png">guild_mission_do_mission.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884916/1081370.png">guild_mission_kill.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884916/1081365.png">guild_mission_recv_money_guild.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884916/1081372.png">solo_mission_properties.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884916/1081366.png">guild_mission_var.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884916/1081374.png">solo_mission_objective.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884916/1081375.png">mission_compiler.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

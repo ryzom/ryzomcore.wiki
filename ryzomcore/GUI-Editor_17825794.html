@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : GUI Editor</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : GUI Editor
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> dfighter1985</span>, last modified on Dec 13, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p>( Work in progress )</p><p> </p><p><strong>Installation:</strong></p><ul><li>Build and install just like the other Object Viewer Qt ( OVQT ) plug-ins. So build Qt tools, and make install on Unix / run INSTALL project in Visual Studio on Windows.</li><li>Copy the <strong>widgets</strong> and <strong>project_files</strong> directories to your OVQT folder.</li><li>Start up OVQT.</li><li>Add your Ryzom client's data directory to in tools – settings – Search recurse paths.</li></ul><p> </p><p><strong>Usage:</strong></p><p style="margin-left: 30.0px;">Note:<br/>Since individual Ryzom / Nel GUI XML files unusable in themselves ( they inter-depend on each others. In fact there are 3 sets of them, and they are loaded / used as 3 separate units. These can be set in client_default.cfg in the Ryzom directory / folder ), the GUI Editor uses project files, that define a set of XML files that should all be parsed as a unit. It also defines the texture atlas used, and the master group that should be activated ( it's basically a set of widgets that are visible ).</p><p><br/>Click File – Open, navigate to the project_files directory you copied during installation, and double-click login.xml.<br/>This is a project file, that defines the XMLs, texture atlas, and master group for the Ryzom login screen.</p><p> </p><p style="margin-left: 30.0px;">Note:<br/>For now only the login screen is supported from Ryzom, because the character selection screen and the ingame UI have widgets that couldn't yet be moved out of the Ryzom game, due to it being too deeply coupled with it. However it also is worth mentioning that the GUI Editor tool was not meant to be a Ryzom GUI Editor, it was meant as an editor tool for the Nel GUI Library.</p><p> </p><p>If all goes well you should now see the Ryzom login screen in the middle of the screen.<br/>On the left side in the “widget hierarchy” panel you can see the hierarchy of the loaded GUI definition. You can select individual widgets of it by either clicking on them in the middle, or double clicking them in this panel.<br/>On the right side you can see the properties of the currently selected widget. You can modify them, or You can also add / remove widgets as you wish using the menus.<br/>You should see the effect right away in the middle!</p><p> </p><p style="margin-left: 30.0px;">Note:<br/>When you are done modifying you need to re-save the GUI using save-as, as the GUI Editor can only make an all-in-one XML file, it CANNOT save back into the individual GUI XML files!</p><p>Once you are done saving, you should either copy the resulting GUI file ( it has an ui_ prefix in the filename ) to your Ryzom data directory which is already added as a recursive search path, or you should add your project directory as a search path in the OVQT settings.</p><p> </p><p><strong>Adding the created / modified GUI files to Ryzom:</strong></p><p><br/>As previously mentioned the GUI XML files are defined in batches in client-default.cfg.<br/>You can just change the batch related to the login screen and then Ryzom should load your modified / created GUI.</p><p> </p><p>For example:<br/>If you modify the following part</p><p> </p><p>XMLLoginInterfaceFiles = {<br/> &quot;login_config.xml&quot;,<br/>&quot;login_widgets.xml&quot;,<br/>&quot;login_main.xml&quot;,<br/>&quot;login_keys.xml&quot;,<br/>};</p><p>to</p><p>XMLLoginInterfaceFiles = {<br/>&quot;ui_mylogin.xml&quot;<br/>};</p><p>AND you place ui_mylogin.xml somewhere in the data directory of Ryzom, it will load ui_mylogin.xml instead of the original login GUI.</p><p> </p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Adding Camera Animations</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Adding Camera Animations
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 11, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="AddingCameraAnimations-Addingcameraanimationsinmissions">Adding camera animations in missions</h1><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648297937 {padding: 0px;}
+div.rbtoc1574648297937 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648297937 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648297937'>
+<ul class='toc-indentation'>
+<li><a href='#AddingCameraAnimations-Addingcameraanimationsinmissions'>Adding camera animations in missions</a>
+<ul class='toc-indentation'>
+<li><a href='#AddingCameraAnimations-Prerequisites'>Prerequisites</a></li>
+<li><a href='#AddingCameraAnimations-Createthecameraanimation'>Create the camera animation</a>
+<ul class='toc-indentation'>
+<li><a href='#AddingCameraAnimations-Static'>Static</a></li>
+<li><a href='#AddingCameraAnimations-Goto'>Go to</a></li>
+<li><a href='#AddingCameraAnimations-Followentity'>Follow entity</a></li>
+<li><a href='#AddingCameraAnimations-Turnaround'>Turn around</a></li>
+<li><a href='#AddingCameraAnimations-Return'>Return</a></li>
+</ul>
+</li>
+<li><a href='#AddingCameraAnimations-Addthecameraanimationtothemission'>Add the camera animation to the mission</a></li>
+</ul>
+</li>
+</ul>
+</div></p><h2 id="AddingCameraAnimations-Prerequisites">Prerequisites</h2><p><span style="color: rgb(72,72,72);">To be able to create new camera animations and add them in mission scripts you first have to know how to create new missions. Here are 2 articles to help you with this:</span></p><ul><li><a href="Adding-Guild-Missions_884916.html" data-linked-resource-id="884916" data-linked-resource-version="5" data-linked-resource-type="page">Adding a guild mission</a></li><li><a href="Adding-quests_884937.html" data-linked-resource-id="884937" data-linked-resource-version="2" data-linked-resource-type="page">Adding quests</a></li></ul><h2 id="AddingCameraAnimations-Createthecameraanimation">Create the camera animation</h2><p>First, you have to open the World editor and create or open a primitive (the camera animation and the mission that refers to it must be in the same primitive).</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884948/1081387.png?width=300" data-image-src="attachments/884948/1081387.png" data-unresolved-comment-count="0" data-linked-resource-id="1081387" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="1_world_editor.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884948" data-linked-resource-container-version="2" data-media-id="babd71f5-17a6-42aa-9a7a-3aa10eccfc77" data-media-type="file"></span></p><p>Now, to create a new camera animation you must create a <em>camera_animation_editor</em> . This node can contain several camera animations.<br/>So do a right click on your primitive and click: <em>Add_camera_animation_editor</em></p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884948/1081388.png?width=300" data-image-src="attachments/884948/1081388.png" data-unresolved-comment-count="0" data-linked-resource-id="1081388" data-linked-resource-version="2" data-linked-resource-type="attachment" data-linked-resource-default-alias="8_add_camera_animation_to_mission.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884948" data-linked-resource-container-version="2" data-media-id="db633a04-83f3-4cd0-80e7-8a7d51a24011" data-media-type="file"></span></p><p>As I said, a <em>camera_animation_editor</em> node can contain several camera animations. These animations are defined by a <em>camera_animation_tree</em> node that you can create by doing a right click on your <em>camera_animation_editor</em> and clicking on: <em>Add_camera_animation_tree</em></p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884948/1081389.png?width=300" data-image-src="attachments/884948/1081389.png" data-unresolved-comment-count="0" data-linked-resource-id="1081389" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="3_create_new_camera_animation_tree.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884948" data-linked-resource-container-version="2" data-media-id="e2a88fe1-77fe-46df-a52e-84ebd958c7ca" data-media-type="file"></span></p><p>Double click on the newly created camera animation tree and set its name to the name you want your camera animation to have. This name will be used in the mission script to refer to this camera animation.<br/>Say we named our camera animation <em>MY_CAMERA_ANIMATION</em></p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884948/1081390.png?width=300" data-image-src="attachments/884948/1081390.png" data-unresolved-comment-count="0" data-linked-resource-id="1081390" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="4_rename_camera_animation_tree.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884948" data-linked-resource-container-version="2" data-media-id="0b4fe2b7-d0bc-485b-b5ab-d3f2799b2222" data-media-type="file"></span></p><p>Now that we have a new camera animation we have to add it some steps to tell it how it should move. Do a right click on the <em>camera_animation_tree</em>node and choose the type of movement you want. You can add as many steps as you wish. They will be executed one after the other, keeping the order they have in the <em>camera_animation_tree</em> node.</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884948/1081391.png?width=300" data-image-src="attachments/884948/1081391.png" data-unresolved-comment-count="0" data-linked-resource-id="1081391" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="5_choose_animation_you_want.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884948" data-linked-resource-container-version="2" data-media-id="d28c5603-b94e-4e30-bc98-2a8578d7496b" data-media-type="file"></span></p><p>As you can see, there are several types of movements. I will explain what they do, and what are their parameters:</p><h3 id="AddingCameraAnimations-Static">Static</h3><p>The static movement is a movement that does not change the position of the camera but only (if you want) the point it's looking at.</p><p><span style="color: rgb(72,72,72);">The parameters are:</span></p><ul><li><strong>duration:</strong> The duration of the movement.</li><li><strong>look_at_position:</strong> The point the camera will look at during the movement. It will start at the actual look at position and will move to the specified look at position during the specified duration.</li><li><strong>text:</strong> The text written at the bottom of the screen during this movement.</li></ul><h3 id="AddingCameraAnimations-Goto">Go to</h3><p>This movement goes to a specified position (or entity) during the specified duration.</p><p><span style="color: rgb(72,72,72);">The parameters are:</span></p><ul><li><strong>duration:</strong> The duration of the movement.</li><li><strong>look_at_position:</strong> The point the camera will look at during the movement. It will start at the actual look at position and will move to the specified look at position during the specified duration.</li><li><strong>text:</strong> The text written at the bottom of the screen during this movement.</li><li><strong>end_position:</strong> The position (or entity) we will go to during the movement.</li></ul><h3 id="AddingCameraAnimations-Followentity">Follow entity</h3><p>This movement follows an entity during the specified duration.</p><p><span style="color: rgb(72,72,72);">The parameters are:</span></p><ul><li><strong>duration:</strong> The duration of the movement.</li><li><strong>look_at_position:</strong> The point the camera will look at during the movement. It will start at the actual look at position and will move to the specified look at position during the specified duration.</li><li><strong>text:</strong> The text written at the bottom of the screen during this movement.</li><li><strong>entity_to_follow:</strong> The entity to follow during the movement.</li><li><strong>distance_to_entity:</strong> The distance of the camera to the entity.</li></ul><h3 id="AddingCameraAnimations-Turnaround">Turn around</h3><p>This movement turns around a point or an entity during the specified duration and with the specified speed.</p><p><span style="color: rgb(72,72,72);">The parameters are:</span></p><ul><li><strong>duration:</strong> The duration of the movement.</li><li><strong>look_at_position:</strong> The point the camera will look at during the movement. It will start at the actual look at position and will move to the specified look at position during the specified duration.</li><li><strong>text:</strong> The text written at the bottom of the screen during this movement.</li><li><strong>distance_to_point:</strong> The distance to the point (or entity) to turn around to.</li><li><strong>point_to_turn_around:</strong> The position of the point (or entity) to turn around to.</li><li><strong>speed:</strong> The speed of the movement.</li></ul><h3 id="AddingCameraAnimations-Return">Return</h3><p>This movement returns to the starting position during the specified duration.</p><p><span style="color: rgb(72,72,72);">The parameters are:</span></p><ul><li><strong>duration:</strong> The duration of the movement.</li></ul><p>Now that we have added movements to our camera animation, we can add for each movement a sound trigger (action that plays a sound) and/or camera modifiers. Do a right click on the movement for which you want to add a sound trigger and/or a camera modifier and choose what you want to add.</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884948/1081392.png?width=300" data-image-src="attachments/884948/1081392.png" data-unresolved-comment-count="0" data-linked-resource-id="1081392" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="6_can_add_modifiers_and_sound_triggers.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884948" data-linked-resource-container-version="2" data-media-id="4efee2b9-50ac-4d6e-bea8-83d0dfd7b73e" data-media-type="file"></span></p><p>For the moment there is only the shake camera modifier which is a modifier that shakes the camera during the movement. Its parameter is the strength of the shake.</p><p>Here is an example of a camera animation:</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884948/1081393.png" data-image-src="attachments/884948/1081393.png" data-unresolved-comment-count="0" data-linked-resource-id="1081393" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="7_possible_result.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884948" data-linked-resource-container-version="2" data-media-id="3ec46077-ba7e-4dd5-8d22-97d17639e728" data-media-type="file"></span></p><h2 id="AddingCameraAnimations-Addthecameraanimationtothemission">Add the camera animation to the mission</h2><p>Now that we've created our camera animation called <em>MY_CAMERA_ANIMATION</em> we have to add it in a mission as a pre action and/or a post action. To do so, just create or open a mission and do a right click on the <em>pre_actions</em> or <em>post_actions</em> node. Then you can choose: <em>Add_camera_animation</em> to add a camera animation.</p><p><em>Note that you can also add sound triggers in mission actions.</em></p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884948/1081388.png?width=300" data-image-src="attachments/884948/1081388.png" data-unresolved-comment-count="0" data-linked-resource-id="1081388" data-linked-resource-version="2" data-linked-resource-type="attachment" data-linked-resource-default-alias="8_add_camera_animation_to_mission.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884948" data-linked-resource-container-version="2" data-media-id="db633a04-83f3-4cd0-80e7-8a7d51a24011" data-media-type="file"></span></p><p>Finally, double click on the <em>camera_animation</em> you just created and set the <em>animation_name</em> parameter to the name of the camera animation you created earlier. In my case it was <em>MY_CAMERA_ANIMATION</em></p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/884948/1081395.png?width=300" data-image-src="attachments/884948/1081395.png" data-unresolved-comment-count="0" data-linked-resource-id="1081395" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="9_set_camera_animation_properties.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884948" data-linked-resource-container-version="2" data-media-id="3669aeac-a790-4474-be51-90f744529d6f" data-media-type="file"></span></p><p>You can now compile the mission to generate the mission script and you're done ! The camera animation will be played during the mission <em>pre_actions</em>or <em>post_actions</em> depending of what you specified.</p>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884948/1081387.png">1_world_editor.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884948/1081394.png">8_add_camera_animation_to_mission.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884948/1081389.png">3_create_new_camera_animation_tree.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884948/1081390.png">4_rename_camera_animation_tree.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884948/1081391.png">5_choose_animation_you_want.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884948/1081392.png">6_can_add_modifiers_and_sound_triggers.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884948/1081393.png">7_possible_result.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884948/1081388.png">8_add_camera_animation_to_mission.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884948/1081395.png">9_set_camera_animation_properties.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

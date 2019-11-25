@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : World Editor</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : World Editor
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 12, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="WorldEditor-WorldEditor">World Editor</h1><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648363176 {padding: 0px;}
+div.rbtoc1574648363176 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648363176 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648363176'>
+<ul class='toc-indentation'>
+<li><a href='#WorldEditor-WorldEditor'>World Editor</a>
+<ul class='toc-indentation'>
+<li><a href='#WorldEditor-Createlandscape'>Create landscape</a></li>
+<li><a href='#WorldEditor-Displaycollisions'>Display collisions</a></li>
+<li><a href='#WorldEditor-DisplayPACScollisions'>Display PACS collisions</a></li>
+<li><a href='#WorldEditor-Placeobjects'>Place objects</a></li>
+<li><a href='#WorldEditor-Placezones'>Place zones</a></li>
+<li><a href='#WorldEditor-PlaceAI'>Place AI</a></li>
+<li><a href='#WorldEditor-Placerawmaterial(deposits)'>Place raw material (deposits)</a></li>
+<li><a href='#WorldEditor-Createmissions'>Create missions</a></li>
+</ul>
+</li>
+</ul>
+</div></p><p>World Editor is the main tools used to create an online universe. It is used to:</p><ul><li>Create the landscape</li><li>Place the objects on the landscape (shops, rock, ...)</li><li>Place the AI (monster, npc) on the landscape</li><li>Draw zones/paths for the AI</li><li>Draw zones for raw material (forage) on the landscape</li><li>Create and place missions</li></ul><p>There's a small <a href="Using-the-World-Editor_884846.html" data-linked-resource-id="884846" data-linked-resource-version="4" data-linked-resource-type="page">tutorial on how to use the World Editor</a></p><p>The major current drawback is that the tools only works on Windows. It also uses local file system so it's hard to collaborate on the same part in the same time.</p><p>A long term goal is to rewrite this tool using web technology.</p><h2 id="WorldEditor-Createlandscape">Create landscape</h2><p>Ryzom Core uses a tailing system for the landscape. Tiles are 160 meters by 160 meters and define a basic element you can place on your universe. Then you can create the universe by painting with the mouse.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884881/1081406.jpg" data-image-src="attachments/884881/1081406.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081406" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="we_1.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884881" data-linked-resource-container-version="3" data-media-id="e1f64c84-b725-42e3-81f4-3e9ded2c1e7c" data-media-type="file"></span></p><h2 id="WorldEditor-Displaycollisions">Display collisions</h2><p>You can see the server collision. Blue means the space is available and red show the borders. The small circles on the following screenshot are the trees.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884881/1081407.jpg" data-image-src="attachments/884881/1081407.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081407" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="we_2.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884881" data-linked-resource-container-version="3" data-media-id="fa665726-e897-4ba4-89c6-9acec4404ec1" data-media-type="file"></span></p><h2 id="WorldEditor-DisplayPACScollisions">Display PACS collisions</h2><p>You can also see the PACS collision that is used on the client side to detect collision. It uses some detailed geometries to have exact collisions. The system use <a class="external-link" href="http://en.wikipedia.org/wiki/Contour_line" style="text-decoration: none;" rel="nofollow">contour line</a> based on the altitude of the map. Green contour means the player can pass, red lines are collisions.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884881/1081408.jpg" data-image-src="attachments/884881/1081408.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081408" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="we_3.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884881" data-linked-resource-container-version="3" data-media-id="537009f6-e8e5-4b1e-93b2-171cc9f0d859" data-media-type="file"></span></p><h2 id="WorldEditor-Placeobjects">Place objects</h2><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884881/1081409.jpg" data-image-src="attachments/884881/1081409.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081409" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="we_4.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884881" data-linked-resource-container-version="3" data-media-id="1c3c6cb3-b02c-4ba4-a8cf-b56dd8be61a5" data-media-type="file"></span></p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884881/1081410.jpg" data-image-src="attachments/884881/1081410.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081410" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="we_8.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884881" data-linked-resource-container-version="3" data-media-id="18683a20-06eb-4c13-a873-56476ab878b9" data-media-type="file"></span></p><h2 id="WorldEditor-Placezones">Place zones</h2><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884881/1081411.jpg" data-image-src="attachments/884881/1081411.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081411" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="we_5.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884881" data-linked-resource-container-version="3" data-media-id="7be643cf-0e83-4ae1-ba3c-8b7dcad49989" data-media-type="file"></span></p><h2 id="WorldEditor-PlaceAI">Place AI</h2><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884881/1081412.jpg" data-image-src="attachments/884881/1081412.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081412" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="we_6.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884881" data-linked-resource-container-version="3" data-media-id="eafb9942-18d9-4d05-9118-c9ba8dc452bf" data-media-type="file"></span></p><h2 id="WorldEditor-Placerawmaterial(deposits)">Place raw material (deposits)</h2><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884881/1081413.jpg" data-image-src="attachments/884881/1081413.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081413" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="we_7.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884881" data-linked-resource-container-version="3" data-media-id="63436260-8692-4139-b045-735f32fec84f" data-media-type="file"></span></p><h2 id="WorldEditor-Createmissions">Create missions</h2><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884881/1081414.jpg" data-image-src="attachments/884881/1081414.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081414" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="we_9.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884881" data-linked-resource-container-version="3" data-media-id="21fc232e-f39d-4a29-9f03-75bad3514f38" data-media-type="file"></span></p>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884881/1081406.jpg">we_1.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884881/1081407.jpg">we_2.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884881/1081408.jpg">we_3.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884881/1081409.jpg">we_4.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884881/1081410.jpg">we_8.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884881/1081411.jpg">we_5.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884881/1081412.jpg">we_6.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884881/1081413.jpg">we_7.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884881/1081414.jpg">we_9.jpg</a> (image/jpeg)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

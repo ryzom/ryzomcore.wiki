@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : InstallingLandBuiltWithPipeline</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Leveldesign-Guide_24248361.html">Leveldesign Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : InstallingLandBuiltWithPipeline
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Marisa Giancarla</span>, last modified by <span class='editor'> Jan Boon</span> on Jul 12, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648425179 {padding: 0px;}
+div.rbtoc1574648425179 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648425179 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648425179'>
+<ul class='toc-indentation'>
+<li><a href='#InstallingLandBuiltWithPipeline-Installinglandbuiltwiththepipeline'>Installing land built with the pipeline</a>
+<ul class='toc-indentation'>
+<li><a href='#InstallingLandBuiltWithPipeline-Buildinglandscape'>Building landscape</a></li>
+<li><a href='#InstallingLandBuiltWithPipeline-Codechangesrequired'>Code changes required</a></li>
+<li><a href='#InstallingLandBuiltWithPipeline-Serversettings'>Server settings</a></li>
+</ul>
+</li>
+</ul>
+</div></p><div class="wiki wiki-page"><h1 id="InstallingLandBuiltWithPipeline-Installinglandbuiltwiththepipeline">Installing land built with the pipeline</h1><p>This article is the sequel to <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/BuildNewLandWithPipeline?parent=InstallingLandBuiltWithPipeline" rel="nofollow">BuildNewLandWithPipeline</a>.</p><a name="Copying-the-built-files" rel="nofollow"></a><h3 id="InstallingLandBuiltWithPipeline-Buildinglandscape">Building landscape</h3><ul><li>Run the script</li></ul><pre>all_dev.bat<a name="Code-changes-required" rel="nofollow"></a></pre><h3 id="InstallingLandBuiltWithPipeline-Codechangesrequired">Code changes required</h3><p>Unfortunately Ryzom core has the continents hard-coded, so you will have to edit the source code to make your new land work.<br/>I included my changes here as a .diff file, if your land is not called &quot;developerland&quot;, you will have to mass replace &quot;developerland&quot; to your land's name.</p><p><a class="external-link" href="http://dev.ryzom.com/attachments/download/1275" rel="nofollow">developerland.diff</a></p><a name="Server-settings" rel="nofollow"></a><h3 id="InstallingLandBuiltWithPipeline-Serversettings">Server settings</h3><p>You will have to edit the following files</p><pre>ai_service.cfg
+entities_game_service.cfg
+used_continents.cfg
+</pre><p>Replace all references to &quot;newbieland&quot; to your land's name.</p></div><div class="attachments"><p><a class="external-link" href="http://dev.ryzom.com/attachments/download/1275/developerland.diff?class=icon+icon-attachment" rel="nofollow">developerland.diff</a> - Patch to make developerland work <span class="size">(9.3 kB)</span> <a href="http://dev.ryzom.com/attachments/1275/developerland.diff" class="external-link" rel="nofollow"><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" alt="Magnifier" src="http://dev.ryzom.com/images/magnifier.png?1333567362" data-image-src="http://dev.ryzom.com/images/magnifier.png?1333567362"></span></a> <span class="author" style="color: rgb(136,136,136);">dfighter, 03/25/2011 09:04 pm</span></p></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

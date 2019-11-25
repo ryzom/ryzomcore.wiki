@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Adding Game Entities</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Adding Game Entities
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 25, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="AddingGameEntities-AddingGameEntities(Armor,Spellsetc.)">Adding Game Entities (Armor, Spells etc.)</h1><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648302196 {padding: 0px;}
+div.rbtoc1574648302196 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648302196 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648302196'>
+<ul class='toc-indentation'>
+<li><a href='#AddingGameEntities-AddingGameEntities(Armor,Spellsetc.)'>Adding Game Entities (Armor, Spells etc.)</a>
+<ul class='toc-indentation'>
+<li><a href='#AddingGameEntities-Description'>Description</a></li>
+<li><a href='#AddingGameEntities-Prerequisites'>Prerequisites</a></li>
+<li><a href='#AddingGameEntities-AddingArmor'>Adding Armor</a>
+<ul class='toc-indentation'>
+<li><a href='#AddingGameEntities-Filenamingconstraints'>File naming constraints </a></li>
+<li><a href='#AddingGameEntities-Fileextension,SkillFamilies,Iconsetc.'>File extension, Skill Families, Icons etc.</a></li>
+<li><a href='#AddingGameEntities-CreatingArmorSItem'>Creating Armor SItem</a></li>
+<li><a href='#AddingGameEntities-CreatingArmorSBrick'>Creating Armor SBrick</a></li>
+<li><a href='#AddingGameEntities-Makeitavailableonserverandclient'>Make it available on server and client</a></li>
+<li><a href='#AddingGameEntities-TutorialVideos'>Tutorial Videos</a></li>
+<li><a href='#AddingGameEntities-Addarmortomerchant'>Add armor to merchant</a></li>
+<li><a href='#AddingGameEntities-TutorialVideos.1'>Tutorial Videos</a></li>
+<li><a href='#AddingGameEntities-Addcraftingplantotrainer(todo)'>Add crafting plan to trainer (todo)</a></li>
+</ul>
+</li>
+<li><a href='#AddingGameEntities-AddingSpells'>Adding Spells</a>
+<ul class='toc-indentation'>
+<li><a href='#AddingGameEntities-Addcoldspell'>Add cold spell</a></li>
+<li><a href='#AddingGameEntities-Addhealspell'>Add heal spell</a></li>
+<li><a href='#AddingGameEntities-Addsapcredit'>Add sap credit</a></li>
+<li><a href='#AddingGameEntities-Addbombeffect'>Add bomb effect</a></li>
+<li><a href='#AddingGameEntities-Addremovalbrick'>Add removal brick</a></li>
+<li><a href='#AddingGameEntities-Addspelltotrainer'>Add spell to trainer</a></li>
+<li><a href='#AddingGameEntities-Makingspellsvisibleinskilltree(todo)'>Making spells visible in skill tree (todo)</a></li>
+</ul>
+</li>
+<li><a href='#AddingGameEntities-Troubleshooting'>Troubleshooting</a></li>
+</ul>
+</li>
+</ul>
+</div></p><h2 id="AddingGameEntities-Description">Description</h2><p>After hours and hours of staring at the xml files and browsing restless through the georges editor, i finally could shed some light into the mysteries of entity creation in <a href="Ryzom-Core-Home_360451.html" data-linked-resource-id="360451" data-linked-resource-version="19" data-linked-resource-type="page">Ryzom Core</a>. There is still much to learn but this is a good point to start to share my knowledge i gathered so far.</p><p>So what we're going to do is creating an armor item including a <a href="http://en.ryzomnomnom.com/wiki/Crafting#Stanzas_and_Plans" class="external-link" rel="nofollow">crafting plan</a> and<a href="http://en.ryzomnomnom.com/wiki/Magic" class="external-link" rel="nofollow"> two spells (Heal &amp; Dmg)</a> plus some more <a href="http://en.ryzomnomnom.com/wiki/Malus" class="external-link" rel="nofollow">spell credits</a>. We're going to put them on both server (shard) and client. Finally, we are adding them to some corresponding merchants &amp; trainer (<a href="http://en.wikipedia.org/wiki/Non-player_character" class="external-link" rel="nofollow">NPC</a>).</p><blockquote style="margin-left: 2.4em;"><p><strong>Note 1</strong>: For the sake of simplicity in this guide I oriented myself at the old spells and armor. Of Course, the goal of <a href="Ryzom-Core-Home_360451.html" data-linked-resource-id="360451" data-linked-resource-version="19" data-linked-resource-type="page">Ryzom Core</a> is <strong>not</strong> to rebuild the original Ryzom. But in my opinion it will take some time till we have e.g. some truly new spells as this also relies heavily on source code additions. Until then it should be ok if we create some more samples to get to known with the whole process.</p></blockquote><blockquote style="margin-left: 2.4em;"><p><strong>Note 2</strong>: Personally i think the current georges editor has much potential, but most times im kind of overwhelmed by the masses of editable informations.<br/>So i switched to just open the actual xml files and edit them. I decided to do it for this guide as well which also saves me from making a lot of screenshots :) But of course you are welcome to do it all in the offical Nel tool!</p></blockquote><p>If you don't like to read, videos are available </p><ul><li><a href="#AddingGameEntities-TutorialVideos">Create armor, craft plan, implement</a></li><li><a href="#AddingGameEntities-TutorialVideos.1">Add item to a merchant</a></li></ul><h2 id="AddingGameEntities-Prerequisites">Prerequisites</h2><p><span style="color: rgb(72,72,72);">Here is a small list with stuff you should have ready for things to work.</span></p><ul><li><strong>Get the source</strong><br/><a href="Getting-Source_884833.html" data-linked-resource-id="884833" data-linked-resource-version="4" data-linked-resource-type="page">Look here for more</a> information</li></ul><blockquote style="margin-left: 2.4em;"><p><strong>Note</strong>: For windows there are some prebuild binaries for everything (client, server, nel tools, ryzom tools). Look at <a href="Downloads-for-Windows_1409026.html" data-linked-resource-id="1409026" data-linked-resource-version="30" data-linked-resource-type="page">Downloads for Windows</a> to find out more.</p></blockquote><ul><li><strong>Client / Server</strong><br/>Well this should be clear but of course you need a working client to test the additions and a working server with access to it as we have to add files on it. There are a bunch of tutorials in the wiki for the plattform of your choice. E.g.:<br/><ul><li><a href="Build-Source-on-Linux_884840.html" data-linked-resource-id="884840" data-linked-resource-version="20" data-linked-resource-type="page">Linux</a></li><li><a href="Build-Source-on-Mac_884844.html" data-linked-resource-id="884844" data-linked-resource-version="14" data-linked-resource-type="page">Mac OS X</a></li><li><a href="Build-Source-on-Windows_884838.html" data-linked-resource-id="884838" data-linked-resource-version="11" data-linked-resource-type="page">Windows</a></li></ul></li></ul><ul><li><strong>Char with admin rights</strong><br/>Create a character on your server and grant it some privileges. <br/>This can be done by using the EGS (<a href="Ryzom-Service-Architecture_884873.html" data-linked-resource-id="884873" data-linked-resource-version="1" data-linked-resource-type="page">Entity Game Service</a> - part of the server) command &quot;<code>setPriv 1 :DEV:</code>&quot; when the corresponding user is logged into the Client, or by directly altering the corresponding table entry for your character in the mysql database on the server.</li></ul><blockquote style="margin-left: 2.4em;"><p><strong>Note</strong>: If you have more than one character on your server you need to change the EGS command to &quot;<code>setPriv x :DEV:</code>&quot; where x is the id of the char found in the mysql database</p></blockquote><ul><li><strong>NeL tool &quot;make_sheet_id&quot;</strong> <br/>This tool is needed to create the <strong>sheet_id.bin</strong> file which is residing in <strong>$RYZOM_HOME/code/ryzom/common/data_leveldesign/leveldesign/Game_elem</strong>. Therefore build it and make it ready for use. It can be found in <strong>$RYZOM_HOME/code/nel/tools/misc/make_sheet_id</strong>.<br/>Use it with the following syntax to build your sheet_id.bin (also produce sheets.txt) :</li></ul><blockquote style="margin-left: 2.4em;"><p><code>make_sheet_id_r -oL:/leveldesign/game_elem/sheet_id.bin L:/leveldesign/game_elem L:/leveldesign/game_element L:/leveldesign/world</code></p></blockquote><blockquote style="margin-left: 2.4em;"><p><strong>Note</strong>: To get working make_sheet_id tool you need set allowed extensions or simply just delete or comment <em>ExtensionsAllowed = { &quot;sample_config&quot; };</em> line in <strong>$RYZOM_HOME/code/nel/tools/misc/make_sheet_id.cfg</strong></p></blockquote><p style="margin-left: 30.0px;"> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>Linux</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: true; theme: Confluence" data-theme="Confluence"> $RYZOM_HOME/code/build/bin/make_sheet_id -o$RYZOM_HOME/code/ryzom/common/data_leveldesign/leveldesign/Game_elem/sheet_id.bin $RYZOM_HOME/code/ryzom/common/data_leveldesign/leveldesign/Game_elem/ $RYZOM_HOME/code/ryzom/common/data_leveldesign/leveldesign/World</pre>
+</div></div><p style="margin-left: 30.0px;"> </p><ul><li><strong>Ryzom tool &quot;sheets_packer&quot;</strong></li></ul><p style="margin-left: 30.0px;">This tool is needed to build the <strong>.packed_sheets</strong> files from the contents in your leveldesign directory. It can be found <strong>$RYZOM_HOME/code/ryzom/tools/sheets_packer</strong>. Build it and make it ready for use. When executing, it will default create the .packed_sheets in <strong>$RYZOM_HOME/code/ryzom/client/data</strong>.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>Linux</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: true; theme: Confluence" data-theme="Confluence">cp $RYZOM_HOME/code/build/bin/sheets_packer $RYZOM_HOME/code/ryzom/tools/sheets_packer
+cd $RYZOM_HOME/code/ryzom/tools/sheets_packer
+./sheets_packer
+cd $RYZOM_HOME</pre>
+</div></div><p> </p><ul><li><p><strong>Ryzom assets</strong><br/>Its really nice to have the ryzom media assets available. E.g. the Interfaces directory contains all the icons for spells and stuff. You could search for them online at <a class="external-link" href="http://media.ryzom.com/" style="text-decoration: none;" rel="nofollow">http://media.ryzom.com/</a> but having them locally is much faster. Bear in mind that all assets, if extracted, are like 11GB in 26k files.</p><div class="confluence-information-macro confluence-information-macro-tip"><span class="aui-icon aui-icon-small aui-iconfont-approve confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>For <strong>linux</strong> command lines : we assume tthat the path to your asset is set in $ASSETS_PATH</p></div></div></li></ul><ul><li><strong>bnps</strong><br/>For creating armor its nice to have some of the bnps available unpacked to look for nice shapes you want to use. Download the <a class="external-link" href="http://sourceforge.net/projects/ryzom/" style="text-decoration: none;" rel="nofollow">Open Ryzom Client</a> extract it and look into the data directory. There you will find all the .bnp files. Use the NeL tool <strong>bnp_make</strong> to unpack the files. The easiest way to do so is to copy the desired bnp and the executable in a directory and using following command. This will create a directory with the name of the file and unpack all contents there.</li></ul><blockquote style="margin-left: 2.4em;"><p><code>bnp_make /u desired_bnp.bnp</code></p></blockquote><ul><li><p><strong>sbrick_words_en.txt / skill_words_en.txt / item_words_en.txt</strong></p><p><span style="line-height: 1.4285715;">It comes in handy if you have these files open. The first three can be found in the </span><strong style="line-height: 1.4285715;">$RYZOM_HOME/code/ryzom/server/data_shard/language</strong><span style="line-height: 1.4285715;"> directory. They are needed later to find the correct skill families and item names (more on that below).</span></p><p><span style="line-height: 1.4285715;"><br/></span></p></li><li><span style="line-height: 1.4285715;"><strong> sheets.txt</strong></span><br/><span style="line-height: 1.4285715;">This file gets created if you repack your sheets with the mentioned sheets_packer tool. It contains a human readable overview of the contents of the sheet_id.bin and can be used to find out correct file naming as we're orienting on the original ryzom file scheme. It lies in the same directory as the sheet_id.bin.</span></li></ul><h2 id="AddingGameEntities-AddingArmor">Adding Armor</h2><h3 id="AddingGameEntities-Filenamingconstraints">File naming constraints </h3><p>Each craftable item needs a .sitem file which defines the characteristics of the item and a .sbrick file which defines the crafting plan for the item (eg which material is used). As kaetemi already stated in his <a href="Add-Armor-Part-Item_884934.html" data-linked-resource-id="884934" data-linked-resource-version="2" data-linked-resource-type="page">armor example</a>: &quot;Craftable items <strong><u>MUST</u></strong> be prefixed with &quot;ic&quot;, bricks for crafting MUST be prefixed with &quot;bc&quot;&quot;. As we orient ourselves to the ryzom naming scheme there are some more rules to learn. But more on this in the next paragraph</p><h3 id="AddingGameEntities-Fileextension,SkillFamilies,Iconsetc.">File extension, Skill Families, Icons etc.</h3><ul><li>To get correct .sitem file naming we are looking into the item_words_en.txt (in the <strong>$RYZOM_HOME/code/ryzom/server/data_shard/language</strong> directory)</li><li>To get correct .sbrick file naming we are looking into the sbrick_words_en.txt (in the <strong>$RYZOM_HOME/code/ryzom/server/data_shard/language</strong> directory)</li><li>We can double check with the sheets.txt if the file names are appearing there (in the <strong>$RYZOM_HOME/code/ryzom/common/data_leveldesign/leveldesign/Game_elem </strong>directory)</li></ul><p>Below is a table with some examples for the naming scheme for matis armor .sitems and there corresponding .sbricks . There is a lot more to discover if you skim through these files but this should be sufficent to get the idea.</p><p> </p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><th colspan="2" style="text-align: left;" class="confluenceTh"><strong> SItem</strong></th><th class="highlight-red confluenceTh" data-highlight-colour="red"> </th><th colspan="2" style="text-align: left;margin-left: 60.0px;" class="confluenceTh"><strong> SBrick</strong></th></tr><tr><th class="confluenceTh"><strong><em>filename</em></strong></th><th class="confluenceTh"><strong><em>description</em></strong></th><th class="highlight-red confluenceTh" data-highlight-colour="red"><strong><em><br/></em></strong></th><th class="confluenceTh"><strong><em>filename</em></strong></th><th class="confluenceTh"><strong><em>description</em></strong></th></tr><tr><td class="confluenceTd"><strong>icmalb</strong></td><td class="confluenceTd">item craftable matis light boots</td><th class="highlight-red confluenceTh" data-highlight-colour="red"><strong><br/></strong></th><td class="confluenceTd"><strong>bcmaea01</strong></td><td class="confluenceTd">Heavy Boots - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmalv <span class="confluence-anchor-link" id="AddingGameEntities-icmalv"></span></strong></td><td class="confluenceTd">item craftable matis light vest</td><th class="highlight-red confluenceTh" data-highlight-colour="red"><strong><br/></strong></th><td class="confluenceTd"><strong>bcmaea02</strong></td><td class="confluenceTd">Heavy Gloves - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmalg</strong></td><td class="confluenceTd">item craftable matis light gloves</td><th class="highlight-red confluenceTh" data-highlight-colour="red"><strong><br/></strong></th><td class="confluenceTd"><strong>bcmaea03</strong></td><td class="confluenceTd">Heavy Helmet - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmalp</strong></td><td class="confluenceTd">item craftable matis light pants</td><th class="highlight-red confluenceTh" data-highlight-colour="red"><strong><br/></strong></th><td class="confluenceTd"><strong>bcmaea04</strong></td><td class="confluenceTd">Heavy Pants - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmals</strong></td><td class="confluenceTd">item craftable matis light sleeves</td><th class="highlight-red confluenceTh" data-highlight-colour="red"><strong><br/></strong></th><td class="confluenceTd"><strong>bcmaea05</strong></td><td class="confluenceTd">Heavy Sleeves - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmamb</strong></td><td class="confluenceTd">item craftable matis medium boots</td><th class="highlight-red confluenceTh" data-highlight-colour="red"> </th><td class="confluenceTd"><strong>bcmaea06</strong></td><td class="confluenceTd">Heavy Vest - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmamv</strong></td><td class="confluenceTd">item craftable matis medium vest</td><th class="highlight-red confluenceTh" data-highlight-colour="red"> </th><td class="confluenceTd"><strong>bcmaea07</strong></td><td class="confluenceTd">Light Boots - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmamg</strong></td><td class="confluenceTd">item craftable matis medium gloves</td><th class="highlight-red confluenceTh" data-highlight-colour="red"> </th><td class="confluenceTd"><strong>bcmaea08</strong></td><td class="confluenceTd">Light Gloves - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmamp</strong></td><td class="confluenceTd">item craftable matis medium pants</td><th class="highlight-red confluenceTh" data-highlight-colour="red"> </th><td class="confluenceTd"><strong>bcmaea09</strong></td><td class="confluenceTd">Light Pants - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmams</strong></td><td class="confluenceTd">item craftable matis medium sleeves</td><th class="highlight-red confluenceTh" data-highlight-colour="red"> </th><td class="confluenceTd"><strong>bcmaea10</strong></td><td class="confluenceTd">Light Sleeves - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmahb</strong></td><td class="confluenceTd">item craftable matis heavy boots</td><th class="highlight-red confluenceTh" data-highlight-colour="red"> </th><td class="confluenceTd"><strong>bcmaea11</strong></td><td class="confluenceTd">Light Vest - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmahv</strong></td><td class="confluenceTd">item craftable matis heavy vest</td><th class="highlight-red confluenceTh" data-highlight-colour="red"> </th><td class="confluenceTd"><strong>bcmaea12</strong></td><td class="confluenceTd">Medium Boots - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmahg</strong></td><td class="confluenceTd">item craftable matis heavy gloves</td><th class="highlight-red confluenceTh" data-highlight-colour="red"> </th><td class="confluenceTd"><strong>bcmaea13</strong></td><td class="confluenceTd">Medium Gloves - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmahp</strong></td><td class="confluenceTd">item craftable matis heavy pants</td><th class="highlight-red confluenceTh" data-highlight-colour="red"> </th><td class="confluenceTd"><strong>bcmaea14</strong></td><td class="confluenceTd">Medium Pants - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmahs</strong></td><td class="confluenceTd">item craftable matis heavy sleeves</td><th class="highlight-red confluenceTh" data-highlight-colour="red"> </th><td class="confluenceTd"><strong>bcmaea15</strong></td><td class="confluenceTd">Medium Sleeves - Basic Quality</td></tr><tr><td class="confluenceTd"><strong>icmahh</strong></td><td class="confluenceTd">item craftable matis heavy head</td><th class="highlight-red confluenceTh" data-highlight-colour="red"> </th><td class="confluenceTd"><strong>bcmaea16</strong></td><td class="confluenceTd">Medium Vest - Basic Quality</td></tr></tbody></table></div><div class="confluence-information-macro confluence-information-macro-tip"><span class="aui-icon aui-icon-small aui-iconfont-approve confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p><span>The character combination in front is equal to the FamilyId defined in each .sbrick file</span></p></div></div><p> </p><p>For the crafting plans we need to know the corresponding skills involved</p><ul><li>To get the correct skill family we are looking into skill_words_en.txt (in the <strong>$RYZOM_HOME/code/ryzom/server/data_shard/language</strong> directory)</li></ul><p>Below is a table with some example skills we are going to use and there skill family. This should give you an sufficent idea.</p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><th class="confluenceTh"><em>skill familyId</em></th><th class="confluenceTh"><em>skill description</em></th></tr><tr><td class="confluenceTd">SCALBEM</td><td class="confluenceTd">Master Light Boots Crafting</td></tr><tr><td class="confluenceTd">SCALGEM</td><td class="confluenceTd">Master Light Gloves Crafting</td></tr><tr><td class="confluenceTd">SCALPEM</td><td class="confluenceTd">Master Light Pants Crafting</td></tr><tr><td class="confluenceTd">SCALSEM</td><td class="confluenceTd">Master Light Sleeves Crafting</td></tr><tr><td class="confluenceTd">SCALVEM</td><td class="confluenceTd">Master Light Vest Crafting</td></tr><tr><td class="confluenceTd">SCAMBEM</td><td class="confluenceTd">Master Medium Boots Crafting</td></tr><tr><td class="confluenceTd">SCAMGEM</td><td class="confluenceTd">Master Medium Gloves Crafting</td></tr><tr><td class="confluenceTd">SCAMPEM</td><td class="confluenceTd">Master Medium Pants Crafting</td></tr><tr><td class="confluenceTd">SCAMSEM</td><td class="confluenceTd">Master Medium Sleeves Crafting</td></tr><tr><td class="confluenceTd">SCAMVEM</td><td class="confluenceTd">Master Medium Vest Crafting</td></tr><tr><td class="confluenceTd">SCAHBEM</td><td class="confluenceTd">Master Heavy Boots Crafting</td></tr><tr><td class="confluenceTd">SCAHGEM</td><td class="confluenceTd">Master Heavy Gloves Crafting</td></tr><tr><td class="confluenceTd">SCAHHEM</td><td class="confluenceTd">Master Heavy Helmet Crafting</td></tr><tr><td class="confluenceTd">SCAHPEM</td><td class="confluenceTd">Master Heavy Pants Crafting</td></tr><tr><td class="confluenceTd">SCAHSEM</td><td class="confluenceTd">Master Heavy Sleeves Crafting</td></tr><tr><td class="confluenceTd">SCAHVEM</td><td class="confluenceTd">Master Heavy Vest Crafting</td></tr></tbody></table></div><p>Throughout the existing .sbricks i found they always use the master skill, although there are familyIds for e.g. the expert skill. Im adapting this remembering that even in original ryzom they got this strange info message that you can`t gain any more XP in the master skill lvl when killing low mobs even though you not yet reached that master skill.</p><p>All items, skills and plans etc. need an icon to show ingame. Here is a short list, find others in the ryzom_assets:</p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><th class="confluenceTh"><em>icon</em></th><th class="confluenceTh"><em>description</em></th></tr><tr><td class="confluenceTd">AR_botte.tga</td><td class="confluenceTd">icon for boots</td></tr><tr><td class="confluenceTd">AR_hand.tga</td><td class="confluenceTd">icon for gloves</td></tr><tr><td class="confluenceTd">AR_pantabotte.tga</td><td class="confluenceTd">icon for pants</td></tr><tr><td class="confluenceTd">AR_armpad.tga</td><td class="confluenceTd">icon for sleeves</td></tr><tr><td class="confluenceTd">AR_gilet.tga <span class="confluence-anchor-link" id="AddingGameEntities-AR_gilet"></span></td><td class="confluenceTd">icon for vest</td></tr><tr><td class="confluenceTd">AR_helmet.tga</td><td class="confluenceTd">icon for helmet</td></tr><tr><td class="confluenceTd">BK_matis.tga</td><td class="confluenceTd">matis background</td></tr><tr><td class="confluenceTd">BK_fyros.tga</td><td class="confluenceTd">fyros background</td></tr><tr><td class="confluenceTd">BK_tryker.tga</td><td class="confluenceTd">tryker background</td></tr><tr><td class="confluenceTd">BK_zorai.tga</td><td class="confluenceTd">zorai background</td></tr></tbody></table></div><h3 id="AddingGameEntities-CreatingArmorSItem">Creating Armor SItem</h3><p>So first we are looking for some nice armor to add. For this step you need to unpack the <code>characters_shapes.bnp</code>. Now skim through the .shape files with the Nel object viewer or the new <a class="external-link" href="http://code.google.com/p/object-viewer-qt" style="text-decoration: none;" rel="nofollow">object_viewer_qt</a> until you find a pleasing one. If you want the shape to have textures provide them from the ryzom assets. They can be found in e.g. <strong>$ASSETS_PATH/Stuff/Matis/Agents/_textures/Actors</strong></p><div class="confluence-information-macro confluence-information-macro-tip"><span class="aui-icon aui-icon-small aui-iconfont-approve confluence-information-macro-icon"></span><div class="confluence-information-macro-body">.shape files are in .bnp files in ryzom client</div></div><div><div class="confluence-information-macro confluence-information-macro-warning"><span class="aui-icon aui-icon-small aui-iconfont-error confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>WARNING : Next command lines are time consumming and disk space consumming !!</p><p>ryzom client size is aroung 7.2Gb after bnp extraction !</p></div></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>Linux - extract all client ".bnp" files</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: true; theme: Confluence" data-theme="Confluence">find $CLIENT_HOME | grep -P &quot;\.bnp$&quot; | sed -r &#39;s@(.*)@&#39;&quot;$RYZOM_HOME&quot;&#39;/code/build/bin/bnp_make /u \1@g;/./!d&#39; &gt; /tmp/toto
+var=`wc -l /tmp/toto | sed -r &quot;s/([0-9]+).*/\1/&quot;`
+for i in `seq 1 $var`;do toto=`head -n $i /tmp/toto | tail -n 1`; `$toto` ;done</pre>
+</div></div><p> </p></div><div><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884951/1081396.png" data-image-src="attachments/884951/1081396.png" data-unresolved-comment-count="0" data-linked-resource-id="1081396" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="shape.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884951" data-linked-resource-container-version="32" data-media-id="02d6281f-b375-4f51-a633-9e8f72c78200" data-media-type="file"></span>File view with <a href="Object-Viewer-Qt_884885.html" data-linked-resource-id="884885" data-linked-resource-version="5" data-linked-resource-type="page">object viever qt (ovqt)</a></div><p> </p><p>As my toon is matis and female im choosing <code>MA_HOF_armor00_gilet.shape</code> (MA = Matis; HOF = Homin Female). The male shape would be <code>MA_HOM_armor00_gilet.shape (can be found in </code><strong><span style="line-height: 1.4285715;">$CLIENT_HOME</span></strong><span style="line-height: 1.4285715;"><strong>/data/characters_shapes/ </strong>corresponding to characters_shapes.bnp)</span></p><p>Ok so now its time to actually write the georges files.</p><p>Switch over to your leveldesign directory to the corresponding sitem armor folder. </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>Linux</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: true; theme: Confluence" data-theme="Confluence">cd $RYZOM_HOME/code/ryzom/common/data_leveldesign/leveldesign/game_element/sitem/armor/matis/light_armor</pre>
+</div></div><p>There you'll find the already provided matis light armor boots file</p><p><code>icmalb.sitem</code></p><p>We are lazy and just copy this file. Now rename it according to your desired item (<a href="#AddingGameEntities-Filenamingconstraints">see filenaming above</a>). As i want to have a matis light vest i'll name it <a href="#AddingGameEntities-icmalv">icmalv<code>.sitem</code></a></p><p>Open it and you should see something like this:</p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class=" code-title">icmalb.sitem</b>
+  <span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span>
+  <span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar"> 
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: true; theme: Confluence; collapse: true" data-theme="Confluence">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;FORM Revision=&quot;$Revision: 1.4 $&quot; State=&quot;modified&quot;&gt;
+    &lt;PARENT Filename=&quot;_gma_l.sitem&quot;/&gt;
+    &lt;STRUCT&gt;
+        &lt;STRUCT Name=&quot;basics&quot;&gt;
+            &lt;ATOM Name=&quot;name&quot; Value=&quot;matis light boots&quot;/&gt;
+            &lt;ATOM Name=&quot;ItemType&quot; Value=&quot;Light boots&quot;/&gt;
+            &lt;STRUCT Name=&quot;EquipmentInfo&quot;&gt;
+                &lt;ARRAY Name=&quot;EquipmentSlots&quot;&gt;
+                    &lt;ATOM Value=&quot;Feet&quot;/&gt;
+                &lt;/ARRAY&gt;
+            &lt;/STRUCT&gt;
+            &lt;ATOM Name=&quot;CraftPlan&quot; Value=&quot;bcmaea07.sbrick&quot;/&gt;
+        &lt;/STRUCT&gt;
+        &lt;STRUCT Name=&quot;3d&quot;&gt;
+            &lt;ATOM Name=&quot;shape&quot; Value=&quot;MA_HOM_civil01_bottes.shape&quot;/&gt;
+            &lt;ATOM Name=&quot;shape_female&quot; Value=&quot;MA_HOF_civil01_bottes.shape&quot;/&gt;
+            &lt;ATOM Name=&quot;map_variant&quot; Value=&quot;Low Quality&quot;/&gt;
+            &lt;ATOM Name=&quot;icon&quot; Value=&quot;AR_botte.tga&quot;/&gt;
+            &lt;ATOM Name=&quot;icon background&quot; Value=&quot;BK_matis.tga&quot;/&gt;
+        &lt;/STRUCT&gt;
+        &lt;STRUCT Name=&quot;faber&quot;&gt;
+            &lt;ATOM Name=&quot;Tool type&quot; Value=&quot;ArmorTool&quot;/&gt;
+        &lt;/STRUCT&gt;
+    &lt;/STRUCT&gt;
+    &lt;LOG&gt;Default one&lt;/LOG&gt;
+&lt;/FORM&gt; </pre> 
+ </div>
+</div><p> </p><p>As you can see there's also a parent defined which declares some standard matis armor values. We dont need it at the moment but if you want to have a look at it you'll find the file at <code>leveldesign/game_element/sitem/armor/_parent/matis</code></p><p><span style="color: rgb(72,72,72);">So now we need to change the values to match a vest (already modified file provided below) :</span></p><ul><li>change the &quot;<code>EquipmentSlot</code>&quot; from <code>Value=&quot;Feet&quot;</code> to <code>Value=&quot;Chest&quot; (line 10)</code></li><li>change the &quot;<code>CraftPlan</code>&quot; to &quot;<code>bcmaea11.sbrick</code>&quot;. This is the needed corresponding sbrick file i mentioned earlier. We will create it later. (line 13) <span class="confluence-anchor-link" id="AddingGameEntities-bcmaea11"></span></li><li>change &quot;<code>shape</code>&quot; and &quot;<code>shape_female</code>&quot; to the shape names we found out earlier (<code>MA_HOM_armor00_gilet.shape</code> and <code>MA_HOF_armor00_gilet.shape</code>) (lines 16 ; 17)</li><li>change &quot;<code>icon</code>&quot; to &quot;<code>AR_gilet.tga</code>&quot; (<a href="#AddingGameEntities-AR_gilet">see icons above</a>) (line 19)</li><li>if you like you can add another &quot;<code>ATOM</code>&quot; below &quot;<code>icon background</code>&quot; in the &quot;<code>3D</code>&quot; &quot;<code>STRUCT</code>&quot;. Name it &quot;<code>color</code>&quot; and give it the value &quot;<code>White</code>&quot; (Black, Beige, Green, Red, Turquoise, Blue, Violet are also available) (between lines 20-21)</li><li>save the file which should now look something like this:</li></ul><p><span class="confluence-anchor-link" id="AddingGameEntities-icmalv"></span></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class=" code-title">icmalv.sitem</b>
+  <span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span>
+  <span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar"> 
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: true; theme: Confluence; collapse: true" data-theme="Confluence">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;FORM Revision=&quot;$Revision: 1.0 $&quot; State=&quot;modified&quot;&gt;
+    &lt;PARENT Filename=&quot;_gma_l.sitem&quot;/&gt;
+    &lt;STRUCT&gt;
+        &lt;STRUCT Name=&quot;basics&quot;&gt;
+            &lt;ATOM Name=&quot;name&quot; Value=&quot;matis light vest&quot;/&gt;
+            &lt;ATOM Name=&quot;ItemType&quot; Value=&quot;Light vest&quot;/&gt;
+            &lt;STRUCT Name=&quot;EquipmentInfo&quot;&gt;
+                &lt;ARRAY Name=&quot;EquipmentSlots&quot;&gt;
+                    &lt;ATOM Value=&quot;Chest&quot;/&gt;
+                &lt;/ARRAY&gt;
+            &lt;/STRUCT&gt;
+            &lt;ATOM Name=&quot;CraftPlan&quot; Value=&quot;bcmaea11.sbrick&quot;/&gt;
+        &lt;/STRUCT&gt;
+        &lt;STRUCT Name=&quot;3d&quot;&gt;
+            &lt;ATOM Name=&quot;shape&quot; Value=&quot;MA_HOM_armor00_gilet.shape&quot;/&gt;
+            &lt;ATOM Name=&quot;shape_female&quot; Value=&quot;MA_HOF_armor00_gilet.shape&quot;/&gt;
+            &lt;ATOM Name=&quot;map_variant&quot; Value=&quot;Low Quality&quot;/&gt;
+            &lt;ATOM Name=&quot;icon&quot; Value=&quot;AR_gilet.tga&quot;/&gt;
+            &lt;ATOM Name=&quot;icon background&quot; Value=&quot;BK_matis.tga&quot;/&gt;
+            &lt;ATOM Name=&quot;color&quot; Value=&quot;White&quot;/&gt;
+        &lt;/STRUCT&gt;
+        &lt;STRUCT Name=&quot;faber&quot;&gt;
+            &lt;ATOM Name=&quot;Tool type&quot; Value=&quot;ArmorTool&quot;/&gt;
+        &lt;/STRUCT&gt;
+    &lt;/STRUCT&gt;
+    &lt;LOG&gt;created by aquiles&lt;/LOG&gt;
+&lt;/FORM&gt; </pre> 
+ </div>
+</div><p> </p><h3 id="AddingGameEntities-CreatingArmorSBrick">Creating Armor SBrick</h3><p><span style="color: rgb(72,72,72);">So far so good! Now we need to add the brick for crafting. Have a look into the sbrick folder</span></p><p><span style="color: rgb(72,72,72);"> </span></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>Linux</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: true; theme: Confluence" data-theme="Confluence">ls $RYZOM_HOME/code/ryzom/common/data_leveldesign/leveldesign/game_element/sbrick/craft/effect/armor/matis/light_armor</pre>
+</div></div><p>Remember, we changed <code>bcmaea07.sbrick</code> into bcmaea11.sbrick on the .stiem file (<a href="#AddingGameEntities-bcmaea11">see above</a>).</p><p>So the craft plan for icmalv<code>.sitem will be</code> bcmaea11.sbrick. We will start from <span>bcmaea07.sbrick to build bcmaea11.sbrick</span></p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class=" code-title">bcmaea07.sbrick</b>
+  <span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span>
+  <span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar"> 
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: true; theme: Confluence; collapse: true" data-theme="Confluence">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;FORM Revision=&quot;$Revision: 1.22 $&quot; State=&quot;modified&quot;&gt;
+  &lt;STRUCT&gt;
+    &lt;STRUCT Name=&quot;Basics&quot;&gt;
+      &lt;ATOM Name=&quot;FamilyId&quot; Value=&quot;BCMAEA&quot;/&gt;
+      &lt;ATOM Name=&quot;IndexInFamily&quot; Value=&quot;1&quot;/&gt;
+      &lt;ATOM Name=&quot;SPCost&quot; Value=&quot;30&quot;/&gt;
+      &lt;ATOM Name=&quot;LearnRequiresOneOfSkills&quot; Value=&quot;SC 0&quot;/&gt;
+      &lt;ATOM Name=&quot;Action Nature&quot; Value=&quot;CRAFT&quot;/&gt;
+      &lt;ATOM Name=&quot;Skill&quot; Value=&quot;SCALBEM&quot;/&gt;
+      &lt;ATOM Name=&quot;LearnRequiresBricks&quot; Value=&quot;bcpa10.sbrick&quot;/&gt;
+      &lt;ATOM Name=&quot;CivRestriction&quot; Value=&quot;matis&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Client&quot;&gt;
+      &lt;ATOM Name=&quot;Icon&quot; Value=&quot;AR_botte.tga&quot;/&gt;
+      &lt;ATOM Name=&quot;IconBack&quot; Value=&quot;BK_matis_brick.tga&quot;/&gt;
+      &lt;ATOM Name=&quot;IconOver&quot; Value=&quot;FP_over.tga&quot;/&gt;
+      &lt;ATOM Name=&quot;IconOver2&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;faber&quot;&gt;
+      &lt;ATOM Name=&quot;Tool type&quot; Value=&quot;ArmorTool&quot;/&gt;
+      &lt;ATOM Name=&quot;Item Max Level&quot; Value=&quot;100&quot;/&gt;
+      &lt;STRUCT Name=&quot;Create&quot;&gt;
+        &lt;ATOM Name=&quot;Crafted Item&quot; Value=&quot;icmalb.sitem&quot;/&gt;
+        &lt;ATOM Name=&quot;Nb built items&quot; Value=&quot;1&quot;/&gt;
+        &lt;ATOM Name=&quot;MP 1&quot; Value=&quot;Raw Material for Clothes&quot;/&gt;
+        &lt;ATOM Name=&quot;Quantity 1&quot; Value=&quot;2&quot;/&gt;
+        &lt;ATOM Name=&quot;MP 2&quot; Value=&quot;Raw Material for Armor interior coating&quot;/&gt;
+        &lt;ATOM Name=&quot;Quantity 2&quot; Value=&quot;2&quot;/&gt;
+        &lt;ATOM Name=&quot;MP 3&quot; Value=&quot;Raw Material for Armor interior stuffing&quot;/&gt;
+        &lt;ATOM Name=&quot;Quantity 3&quot; Value=&quot;1&quot;/&gt;
+        &lt;ATOM Name=&quot;MP 4&quot; Value=&quot;Raw Material for Armor clip&quot;/&gt;
+        &lt;ATOM Name=&quot;Quantity 4&quot; Value=&quot;1&quot;/&gt;
+        &lt;ATOM Name=&quot;MP 5&quot;/&gt;
+        &lt;ATOM Name=&quot;Quantity 5&quot; Value=&quot;0&quot;/&gt;
+      &lt;/STRUCT&gt;
+    &lt;/STRUCT&gt;
+  &lt;/STRUCT&gt;
+&lt;LOG&gt;Default one&lt;/LOG&gt;
+&lt;/FORM&gt;</pre> 
+ </div>
+</div><p> </p><p><span style="color: rgb(72,72,72);">Again we are going to change it now to resemble a vest craft plan</span></p><ul><li>change IndexInFamily to 11 as this is the 11th item in the BCMAEA family (line 6)</li><li>change Skill to SCALVEM (Master Light Vest Crafting) (line 10)</li><li>change icon to AR_gilet.tga (line 15)</li><li>change &quot;Crafted Item&quot; to <a href="#AddingGameEntities-icmalv">icmalv.sitem</a> (line 24)</li><li>for simplicity i shortened the raw material list :)</li></ul><p>Finally your file should look something like this:</p><p> </p><div class="code panel pdl" style="border-width: 1px;">
+ <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">
+  <b class=" code-title">bcmaea11.sbrick</b>
+  <span class="collapse-source expand-control" style="display:none;"><span class="expand-control-icon icon">&nbsp;</span><span class="expand-control-text">Expand source</span></span>
+  <span class="collapse-spinner-wrapper"></span>
+ </div>
+ <div class="codeContent panelContent pdl hide-toolbar"> 
+  <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: true; theme: Confluence; collapse: true" data-theme="Confluence">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;FORM Revision=&quot;$Revision: 1.0 $&quot; State=&quot;modified&quot;&gt;
+  &lt;STRUCT&gt;
+    &lt;STRUCT Name=&quot;Basics&quot;&gt;
+      &lt;ATOM Name=&quot;FamilyId&quot; Value=&quot;BCMAEA&quot;/&gt;
+      &lt;ATOM Name=&quot;IndexInFamily&quot; Value=&quot;11&quot;/&gt;
+      &lt;ATOM Name=&quot;SPCost&quot; Value=&quot;30&quot;/&gt;
+      &lt;ATOM Name=&quot;LearnRequiresOneOfSkills&quot; Value=&quot;SC 0&quot;/&gt;
+      &lt;ATOM Name=&quot;Action Nature&quot; Value=&quot;CRAFT&quot;/&gt;
+      &lt;ATOM Name=&quot;Skill&quot; Value=&quot;SCALVEM&quot;/&gt;
+      &lt;ATOM Name=&quot;LearnRequiresBricks&quot; Value=&quot;bcpa10.sbrick&quot;/&gt;
+      &lt;ATOM Name=&quot;CivRestriction&quot; Value=&quot;matis&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Client&quot;&gt;
+      &lt;ATOM Name=&quot;Icon&quot; Value=&quot;AR_gilet.tga&quot;/&gt;
+      &lt;ATOM Name=&quot;IconBack&quot; Value=&quot;BK_matis_brick.tga&quot;/&gt;
+      &lt;ATOM Name=&quot;IconOver&quot; Value=&quot;FP_over.tga&quot;/&gt;
+      &lt;ATOM Name=&quot;IconOver2&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;faber&quot;&gt;
+      &lt;ATOM Name=&quot;Tool type&quot; Value=&quot;ArmorTool&quot;/&gt;
+      &lt;ATOM Name=&quot;Item Max Level&quot; Value=&quot;100&quot;/&gt;
+      &lt;STRUCT Name=&quot;Create&quot;&gt;
+        &lt;ATOM Name=&quot;Crafted Item&quot; Value=&quot;icmalv.sitem&quot;/&gt;
+        &lt;ATOM Name=&quot;Nb built items&quot; Value=&quot;1&quot;/&gt;
+        &lt;ATOM Name=&quot;MP 1&quot; Value= &quot;Raw Material for Clothes&quot;/&gt;
+        &lt;ATOM Name=&quot;Quantity 1&quot; Value=&quot;2&quot;/&gt;
+      &lt;/STRUCT&gt;
+    &lt;/STRUCT&gt;
+  &lt;/STRUCT&gt;
+  &lt;LOG&gt;created by aquiles&lt;/LOG&gt;
+&lt;/FORM&gt;</pre> 
+ </div>
+</div><p> </p><h3 id="AddingGameEntities-Makeitavailableonserverandclient">Make it available on server and client</h3><p> </p><div><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884951/1081397.png" data-image-src="attachments/884951/1081397.png" data-unresolved-comment-count="0" data-linked-resource-id="1081397" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="light_armor_set.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884951" data-linked-resource-container-version="32" data-media-id="71be5e35-ddd7-43b7-9189-d2555c77520c" data-media-type="file"></span></div><p> </p><p>Well, we have come a long way :) Now its time to test it!</p><p> </p><p> </p><ul><li>Build the sheet_id.bin with the make_sheet_id tool and copy it to the user dir in your game client dir</li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>Linux - make_sheet</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: true; theme: Confluence" data-theme="Confluence">$RYZOM_HOME/code/build/bin/make_sheet_id -o$RYZOM_HOME/code/ryzom/common/data_leveldesign/leveldesign/Game_elem/sheet_id.bin $RYZOM_HOME/code/ryzom/common/data_leveldesign/leveldesign/Game_elem/ $RYZOM_HOME/code/ryzom/common/data_leveldesign/leveldesign/World
+mkdir -p $CLIENT_HOME/user/
+cp $RYZOM_HOME/code/ryzom/common/data_leveldesign/leveldesign/Game_elem/sheet_id.bin $CLIENT_HOME/user/</pre>
+</div></div><p> </p><ul><li>Create new .packed_sheets files to send to client.</li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>Linux - sheets_packer </b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: true; theme: Confluence" data-theme="Confluence">cp $RYZOM_HOME/code/build/bin/sheets_packer $RYZOM_HOME/code/ryzom/tools/sheets_packer
+cd $RYZOM_HOME/code/ryzom/tools/sheets_packer
+./sheets_packer
+cp visual_slot.tab $RYZOM_HOME/code/ryzom/common/data_common/visual_slot.tab
+cp visual_slot.tab $CLIENT_HOME/user/
+cp $RYZOM_HOME/code/ryzom/client/data/*.packed_sheets $CLIENT_HOME/user/</pre>
+</div></div><p> </p><ul><li>Remove .packed_sheets from the server. </li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>Linux</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: true; theme: Confluence" data-theme="Confluence">rm -f $RYZOM_HOME/code/ryzom/server/data_shard/*.packed_sheets</pre>
+</div></div><p> </p><ul><li>Restart server</li></ul><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>Linux</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: true; theme: Confluence" data-theme="Confluence">shard start</pre>
+</div></div><p>Make sure the two files we created are existing in the correct dir in your leveldesign dir and that they contain the content i explained before</p><p><span><br/></span></p><p><span>start your client and let him connect to your server</span></p><p>when ingame select your char and type the following command into the chat</p><p> </p><p>/a createItemInBag icmalv.sitem 1 25</p><p> </p><p>you should now have the new item in your inventory, congratz :D</p><h3 id="AddingGameEntities-TutorialVideos"><strong>Tutorial Videos</strong></h3><p>Part 1</p><p><iframe class="youtube-player" type="text/html" style="width: 400px; height: 300px"
+	src="//www.youtube.com/embed/xNoBDkQfR3Y?wmode=opaque" frameborder="0">
+</iframe>
+    
+</p><p><br/>Part 2</p><p><iframe class="youtube-player" type="text/html" style="width: 400px; height: 300px"
+	src="//www.youtube.com/embed/pCjZeiVR3ao?wmode=opaque" frameborder="0">
+</iframe>
+    
+</p><p><br/>Part 3</p><p><iframe class="youtube-player" type="text/html" style="width: 400px; height: 300px"
+	src="//www.youtube.com/embed/g83L1unNEA8?wmode=opaque" frameborder="0">
+</iframe>
+    
+</p><h3 id="AddingGameEntities-Addarmortomerchant">Add armor to merchant</h3><p>Let's say we want to add our previously created vest to the existing light armor mechant.</p><p>Edit $RYZOM_HOME/code/ryzom/common/data_leveldesign/primitives/newbieland/urban_newbieland.primitive and search for :</p><p> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;PROPERTY TYPE=&quot;string_array&quot;&gt;
+  &lt;NAME&gt;chat_parameters&lt;/NAME&gt;
+  &lt;STRING&gt;shop : NEWBIELAND_LARMOR_ALL&lt;/STRING&gt;
+  &lt;STRING&gt;item : icmalb.sitem 10&lt;/STRING&gt;
+  &lt;STRING&gt;item : icmalb.sitem 20&lt;/STRING&gt;
+  &lt;STRING&gt;item : icmalb.sitem 50&lt;/STRING&gt;
+  &lt;STRING&gt;item : icfalb.sitem 10&lt;/STRING&gt;
+  &lt;STRING&gt;item : icfalb.sitem 20&lt;/STRING&gt;
+  &lt;STRING&gt;item : icfalb.sitem 50&lt;/STRING&gt;
+  &lt;STRING&gt;item : ictalb.sitem 10&lt;/STRING&gt;
+  &lt;STRING&gt;item : ictalb.sitem 20&lt;/STRING&gt;
+  &lt;STRING&gt;item : ictalb.sitem 50&lt;/STRING&gt;
+  &lt;STRING&gt;item : iczalb.sitem 10&lt;/STRING&gt;
+  &lt;STRING&gt;item : iczalb.sitem 20&lt;/STRING&gt;
+  &lt;STRING&gt;item : iczalb.sitem 50&lt;/STRING&gt;
+&lt;/PROPERTY&gt;</pre>
+</div></div><p> </p><p>That's the list of items, the merchant is already selling.</p><p>We will add our vest to the end of the list:</p><blockquote style="margin-left: 2.4em;"><p>&lt;STRING&gt;item : icmalv.sitem 10&lt;/STRING&gt;</p></blockquote><p>The number following the sitem is the level of the item.</p><ul><li>Save the file and place it on your server</li><li>Start your server</li><li>Your vest should be available in the light armor merchant list</li></ul><h3 id="AddingGameEntities-TutorialVideos.1"><strong>Tutorial Videos</strong></h3><p>Full Video</p><p><iframe class="youtube-player" type="text/html" style="width: 400px; height: 300px"
+	src="//www.youtube.com/embed/cZ_mkTkQPgo?wmode=opaque" frameborder="0">
+</iframe>
+    
+</p><h3 id="AddingGameEntities-Addcraftingplantotrainer(todo)">Add crafting plan to trainer (todo)</h3><p>Todo</p><h2 id="AddingGameEntities-AddingSpells">Adding Spells</h2><p> </p><div><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884951/1081398.png" data-image-src="attachments/884951/1081398.png" data-unresolved-comment-count="0" data-linked-resource-id="1081398" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="edit_acid1.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884951" data-linked-resource-container-version="32" data-media-id="10f5b422-eb68-4fb3-97ab-2ff95f9153b6" data-media-type="file"></span></div><p> </p><p><span style="color: rgb(72,72,72);">As for the current system a spell consists of different components:</span></p><ul><li>The general type (heal, damage, affliction etc.)</li><li>An effect type for that general type (e.g. cold and acid are dmg spell effects)</li><li>The explicit spell level component (eventually while leveling you can e.g. replace your old boring acid damage spell lvl 4 with the brand new lvl 5)</li><li>Options for the spell like area damage or ricochet</li><li>Credits to equal the costs of the spell (common credits are Mana (SAP as with ryzom ;) ) or cast time etc.)</li></ul><h3 id="AddingGameEntities-Addcoldspell">Add cold spell</h3><p>So lets start with something easy. Fortunately WinchGate provided us with an example acid spell which we will take as guideance.</p><p>So first head over to your sbrick dir.</p><p>We already have the general damage spell component which is defined in the <code>bmpa01.sbrick</code>file but as we are going to do another damage spell, we can ignore it for now.</p><p><strong>Creating the cold damage spell effect</strong></p><p>The acid spell effect is defined in the <code>bmoetea01.sbrick</code> file. Copy it, name it <code>bmoetea02.sbrick </code>and open it so we can change it accordingly to the cold effect. You should see something like this:</p><p> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;FORM Revision=&quot;$Revision: 1.3 $&quot; State=&quot;modified&quot;&gt;
+  &lt;STRUCT&gt;
+    &lt;STRUCT Name=&quot;Basics&quot;&gt;
+      &lt;ATOM Name=&quot;FamilyId&quot; Value=&quot;BMOETEA&quot;/&gt;
+      &lt;ATOM Name=&quot;SabrinaCost&quot; Value=&quot;0&quot;/&gt;
+      &lt;ATOM Name=&quot;SPCost&quot; Value=&quot;37&quot;/&gt;
+      &lt;ATOM Name=&quot;LearnRequiresOneOfSkills&quot; Value=&quot;SM 0&quot;/&gt;
+      &lt;ATOM Name=&quot;Action Nature&quot; Value=&quot;OFFENSIVE_MAGIC&quot;/&gt;
+      &lt;ATOM Name=&quot;Skill&quot; Value=&quot;SMOEAEM&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Client&quot;&gt;
+      &lt;ATOM Name=&quot;Icon&quot; Value=&quot;ICO_Acid.tga&quot;/&gt;
+      &lt;ATOM Name=&quot;IconBack&quot; Value=&quot;EF_Back.tga&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Parameter&quot;&gt;
+      &lt;ATOM Name=&quot;f0&quot; Value=&quot;BMOETMA&quot;/&gt;
+    &lt;/STRUCT&gt;
+  &lt;/STRUCT&gt;
+&lt;/FORM&gt;</pre>
+</div></div><p> </p><ul><li>Change Icon to <code>ICO_Cold.tga</code></li><li>Change the <code>f0 Parameter</code> to BMOETMC family since this is going to be a cold spell effect</li></ul><pre>Note: Offensive Magic Damage families in ryzom so far are 
+* BMOETMA    Acid Damage
+* BMOETMC    Cold Damage
+* BMOETMR    Rot Damage
+* BMOETME    Electricity Damage
+* BMOETMF    Fire Damage
+* BMOETMP    Poison Damage
+* BMOETMS    Shockwave Damage
+</pre><p><strong>Creating the cold damage component</strong></p><p>The provided acid spell damage is defined in the <code>bmoetma00003.sbrick</code> file. Copy it, name it <code>bmoetmc00005.sbrick</code> and open it so we change it accordingly to the cold damage. You should see something like this:</p><p> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;FORM Revision=&quot;$Revision: 1.12 $&quot; State=&quot;modified&quot;&gt;
+  &lt;STRUCT&gt;
+    &lt;STRUCT Name=&quot;Basics&quot;&gt;
+      &lt;ATOM Name=&quot;FamilyId&quot; Value=&quot;BMOETMA&quot;/&gt;
+      &lt;ATOM Name=&quot;IndexInFamily&quot; Value=&quot;1&quot;/&gt;
+      &lt;ATOM Name=&quot;SabrinaCost&quot; Value=&quot;3&quot;/&gt;
+      &lt;ATOM Name=&quot;SPCost&quot; Value=&quot;7&quot;/&gt;
+      &lt;ATOM Name=&quot;Property 0&quot; Value=&quot;MA: moet&quot;/&gt;
+      &lt;ATOM Name=&quot;Property 1&quot; Value=&quot;MA_DMG: 15: 0: 0&quot;/&gt;
+      &lt;ATOM Name=&quot;Property 2&quot; Value=&quot;MA_DMG_TYPE: acid&quot;/&gt;
+      &lt;ATOM Name=&quot;Property 4&quot; Value=&quot;SET_BEHAVIOUR:CAST_ACID&quot;/&gt;
+      &lt;ATOM Name=&quot;Property 5&quot; Value=&quot;MA_END&quot;/&gt;
+      &lt;ATOM Name=&quot;LearnRequiresOneOfSkills&quot; Value=&quot;SM 0&quot;/&gt;
+      &lt;ATOM Name=&quot;Action Nature&quot; Value=&quot;OFFENSIVE_MAGIC&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Client&quot;&gt;
+      &lt;ATOM Name=&quot;Icon&quot; Value=&quot;ICO_Power.tga&quot;/&gt;
+      &lt;ATOM Name=&quot;IconBack&quot; Value=&quot;PA_Back.tga&quot;/&gt;
+    &lt;/STRUCT&gt;
+  &lt;/STRUCT&gt;
+&lt;/FORM&gt;</pre>
+</div></div><p> </p><p> </p><div><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884951/1081399.png" data-image-src="attachments/884951/1081399.png" data-unresolved-comment-count="0" data-linked-resource-id="1081399" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="edit_cold1.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884951" data-linked-resource-container-version="32" data-media-id="fac303ac-5643-4b33-a827-70c7722e9599" data-media-type="file"></span></div><p> </p><ul><li>Change the <code>FamilyId</code> to the cold family which is BMOETMC</li><li>Since this is the first level of our new cold spell leave the familyIndex at 1. If you add more later remember to increment this number</li><li>Change the sabrina costs as you like, ill leave it at 3 so i can create the spell with the existing spell credits</li><li><code>Property 1</code> defines how much damage the spell does to which value. The order is hp:sap:sta</li><li>Change <code>Property 2</code> to MA_DMG_TYPE: cold</li><li>Change <code>Property 4</code> to SET_BEHAVIOUR:CAST_COLD</li></ul><p>Time to test it!</p><p> </p><div><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884951/1081400.png" data-image-src="attachments/884951/1081400.png" data-unresolved-comment-count="0" data-linked-resource-id="1081400" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="cast_cold1.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884951" data-linked-resource-container-version="32" data-media-id="4c3840e5-5fa3-4663-ab67-5550ca07c4e7" data-media-type="file"></span></div><p> </p><ul><li>Build the sheet_id.bin with the make_sheet_id tool and copy it to the user dir in your game client dir</li><li>Build the .packed_sheets with the sheets_packer and copy it to the same location</li><li>Copy your newly created sheets on the server and delete all .packed_sheets from the server/data_shard dir if existing</li><li>Make sure the two files we created are existing in the correct dir in your leveldesign dir and that they contain the content i explained before</li><li>Start your server</li><li>Start your client and let him connect to your server</li><li>When ingame select your char and type the following command into the chat</li></ul><blockquote style="margin-left: 2.4em;"><p>/a learnBrick bmoetea02.sbrick</p><p>/a learnBrick bmoetmc00005.sbrick</p></blockquote><ul><li>You should now be able to create a cold damage spell, congratz :D</li></ul><h3 id="AddingGameEntities-Addhealspell">Add heal spell</h3><p>So now we are going to add something more complex. For the heal spell we need to define a new generic spell type, the new spell effect and the actual spell level.</p><p>Switch to your sbrick folder and find the <code>bmpa01.sbrick</code> file, copy it and rename it to <code>bmpa04.brick</code>. This file will define the new generic type for heal spells. Open it and it should look something like this:</p><p> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;FORM Revision=&quot;$Revision: 1.0 $&quot; State=&quot;modified&quot;&gt;
+  &lt;STRUCT&gt;
+    &lt;STRUCT Name=&quot;Basics&quot;&gt;
+      &lt;ATOM Name=&quot;FamilyId&quot; Value=&quot;BMPA&quot;/&gt;
+      &lt;ATOM Name=&quot;SabrinaCost&quot; Value=&quot;0&quot;/&gt;
+      &lt;ATOM Name=&quot;LearnRequiresOneOfSkills&quot; Value=&quot;SM 0&quot;/&gt;
+      &lt;ATOM Name=&quot;Action Nature&quot; Value=&quot;OFFENSIVE_MAGIC&quot;/&gt;
+      &lt;ATOM Name=&quot;MinCastTime&quot; Value=&quot;28&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Client&quot;&gt;
+      &lt;ATOM Name=&quot;Icon&quot; Value=&quot;ICO_Atysian.tga&quot;/&gt;
+      &lt;ATOM Name=&quot;IconBack&quot; Value=&quot;MP_Back_Offensive.tga&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Mandatory&quot;&gt;
+      &lt;ATOM Name=&quot;f0&quot; Value=&quot;BMOETEA&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Optional&quot;&gt;
+      &lt;ATOM Name=&quot;f0&quot; Value=&quot;BMOF&quot;/&gt;
+      &lt;ATOM Name=&quot;f1&quot; Value=&quot;BMOG&quot;/&gt;
+      &lt;ATOM Name=&quot;f2&quot; Value=&quot;BMOH&quot;/&gt;
+      &lt;ATOM Name=&quot;f3&quot; Value=&quot;BMOV&quot;/&gt;
+	    &lt;ATOM Name=&quot;f4&quot; Value=&quot;BMOR&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Credit&quot;&gt;
+      &lt;ATOM Name=&quot;f0&quot; Value=&quot;BMCA&quot;/&gt;
+      &lt;ATOM Name=&quot;f1&quot; Value=&quot;BMCR&quot;/&gt;
+      &lt;ATOM Name=&quot;f2&quot; Value=&quot;BMCC&quot;/&gt;
+      &lt;ATOM Name=&quot;f3&quot; Value=&quot;BMCP&quot;/&gt;
+    &lt;/STRUCT&gt;
+  &lt;/STRUCT&gt;
+  &lt;LOG/&gt;&lt;/FORM&gt;</pre>
+</div></div><p> </p><ul><li>Change the <code>Action Nature</code> to <code>CURATIVE_MAGIC</code> which is the coded family for heal spells.</li><li>If you want you can change the <code>MinCastTime</code>. The old value <code>28</code> means it will take 2.8s to cast this spell. A value of <code>20</code> would mean 2.0s cast time.</li><li>Change the <code>Icon</code> to <code>ICO_Celestial.tga</code></li><li>Change <code>IconBack</code> to <code>MP_Back_Curative.tga</code></li><li>Change the <code>f0</code> atom from <code>Mandatory</code> to <code>BMDHTEA</code> which is the heal effect family</li><li>I did remove the <code>f3</code> atom from <code>Optional</code> because it is the Vampirism efecct which doesnt make sense for a heal spell; i think this was said somewhere in the source code too</li></ul><p><strong>Creating the heal spell effect</strong></p><p>Now find the <code>bmoetea01.sbrick</code> file, copy and rename it to <code>bmdhtea01.sbrick</code>. The content of this file which previously defined the acid spell effect will now be adjusted to define a heal hp spell effect. Open it and it should look something like this:</p><p> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;FORM Revision=&quot;$Revision: 1.0 $&quot; State=&quot;modified&quot;&gt;
+  &lt;STRUCT&gt;
+    &lt;STRUCT Name=&quot;Basics&quot;&gt;
+      &lt;ATOM Name=&quot;FamilyId&quot; Value=&quot;BMOETEA&quot;/&gt;
+      &lt;ATOM Name=&quot;SabrinaCost&quot; Value=&quot;0&quot;/&gt;
+      &lt;ATOM Name=&quot;SPCost&quot; Value=&quot;37&quot;/&gt;
+      &lt;ATOM Name=&quot;LearnRequiresOneOfSkills&quot; Value=&quot;SM 0&quot;/&gt;
+      &lt;ATOM Name=&quot;Action Nature&quot; Value=&quot;OFFENSIVE_MAGIC&quot;/&gt;
+      &lt;ATOM Name=&quot;Skill&quot; Value=&quot;SMOEAEM&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Client&quot;&gt;
+      &lt;ATOM Name=&quot;Icon&quot; Value=&quot;ICO_Acid.tga&quot;/&gt;
+      &lt;ATOM Name=&quot;IconBack&quot; Value=&quot;EF_Back.tga&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Parameter&quot;&gt;
+      &lt;ATOM Name=&quot;f0&quot; Value=&quot;BMOETMA&quot;/&gt;
+    &lt;/STRUCT&gt;
+  &lt;/STRUCT&gt;
+&lt;/FORM&gt;</pre>
+</div></div><p> </p><ul><li>Change the <code>FamilyId</code> to <code>BMDHTEA</code></li><li>Change the <code>Action Nature</code> to <code>CURATIVE_MAGIC</code></li><li>Change the <code>Skill</code> to <code>SMDHAEM</code></li><li>Change the <code>Icon</code> to <code>ICO_Heal.tga</code></li><li>Change the <code>f0</code> Parameter to <code>BMDHTMP</code></li></ul><p><strong>Creating the heal level component</strong></p><p>Now find the <code>bmoetma00003.sbrick</code> file, copy and rename it to <code>bmdhtmp00005.sbrick</code>. The content of this file which previously defined the acid spell level will now be adjusted to define the heal hp spell level. Open it and it should look something like this:</p><p> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;FORM Revision=&quot;$Revision: 1.0 $&quot; State=&quot;modified&quot;&gt;
+  &lt;STRUCT&gt;
+    &lt;STRUCT Name=&quot;Basics&quot;&gt;
+      &lt;ATOM Name=&quot;FamilyId&quot; Value=&quot;BMOETMA&quot;/&gt;
+      &lt;ATOM Name=&quot;IndexInFamily&quot; Value=&quot;1&quot;/&gt;
+      &lt;ATOM Name=&quot;SabrinaCost&quot; Value=&quot;3&quot;/&gt;
+      &lt;ATOM Name=&quot;SPCost&quot; Value=&quot;7&quot;/&gt;
+      &lt;ATOM Name=&quot;Property 0&quot; Value=&quot;MA: moet&quot;/&gt;
+      &lt;ATOM Name=&quot;Property 1&quot; Value=&quot;MA_DMG: 15: 0: 0&quot;/&gt;
+      &lt;ATOM Name=&quot;Property 2&quot; Value=&quot;MA_DMG_TYPE: acid&quot;/&gt;
+      &lt;ATOM Name=&quot;Property 4&quot; Value=&quot;SET_BEHAVIOUR:CAST_ACID&quot;/&gt;
+      &lt;ATOM Name=&quot;Property 5&quot; Value=&quot;MA_END&quot;/&gt;
+      &lt;ATOM Name=&quot;LearnRequiresOneOfSkills&quot; Value=&quot;SM 0&quot;/&gt;
+      &lt;ATOM Name=&quot;Action Nature&quot; Value=&quot;OFFENSIVE_MAGIC&quot;/&gt;
+      &lt;ATOM Name=&quot;MinCastTime&quot; Value=&quot;30&quot;/&gt;
+      &lt;ATOM Name=&quot;MaxCastTime&quot; Value=&quot;130&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Client&quot;&gt;
+      &lt;ATOM Name=&quot;Icon&quot; Value=&quot;ICO_Power.tga&quot;/&gt;
+      &lt;ATOM Name=&quot;IconBack&quot; Value=&quot;PA_Back.tga&quot;/&gt;
+    &lt;/STRUCT&gt;
+  &lt;/STRUCT&gt;
+&lt;/FORM&gt;</pre>
+</div></div><p> </p><ul><li>Change the <code>FamilyId</code> to <code>BMDHTMP</code></li><li>Change the <code>Property 0</code> to <code>MA: mdht</code></li><li>Change the <code>Property 1</code> to <code>MA_HEAL: 15: 0: 0</code></li><li>Delete the <code>Property 2</code>, we dont need a dmg type</li><li>Change the <code>Property 4</code> to <code>SET_BEHAVIOUR:CAST_HEALHP</code></li><li>Change the <code>Action Nature</code> to <code>CURATIVE_MAGIC</code></li></ul><p>Time to test it!</p><ul><li>Build the sheet_id.bin with the make_sheet_id tool and copy it to the user dir in your game client dir</li><li>Build the .packed_sheets with the sheets_packer and copy it to the same location</li><li>Copy your newly created sheets on the server and delete all .packed_sheets from the server/data_shard dir if existing</li><li>Make sure the three files we created are existing in the correct dir in your leveldesign dir and that they contain the content i explained before</li><li>Start your server</li><li>Start your client and let him connect to your server</li><li>When ingame select your char and type the following command into the chat</li></ul><blockquote style="margin-left: 2.4em;"><p>/a learnBrick bmpa04.sbrick</p><p>/a learnBrick bmdhtea01.sbrick</p><p>/a learnBrick bmdhtmp00005.sbrick</p></blockquote><ul><li>You should now be able to create a heal spell, congratz :D</li></ul><h3 id="AddingGameEntities-Addsapcredit">Add sap credit</h3><p>Ryzom Core provides a sap credit 2 defined in <code>bmca00002.sbrick</code>.<br/>Let's create a sap credit 5.</p><p>Copy the previous file and name it <code>bmca00005.sbrick</code>.<br/>Then open it to create the desire sap credit.</p><p>You should see something like this:</p><p> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;FORM Revision=&quot;$Revision: 1.17 $&quot; State=&quot;modified&quot;&gt;
+  &lt;STRUCT&gt;
+    &lt;STRUCT Name=&quot;Basics&quot;&gt;
+      &lt;ATOM Name=&quot;FamilyId&quot; Value=&quot;BMCA&quot;/&gt;
+      &lt;ATOM Name=&quot;IndexInFamily&quot; Value=&quot;2&quot;/&gt;
+      &lt;ATOM Name=&quot;SabrinaCost&quot; Value=&quot;-2&quot;/&gt;
+      &lt;ATOM Name=&quot;SPCost&quot; Value=&quot;3&quot;/&gt;
+      &lt;ATOM Name=&quot;Property 1&quot; Value=&quot;SAP: 7&quot;/&gt;
+      &lt;ATOM Name=&quot;LearnRequiresOneOfSkills&quot; Value=&quot;SM 0&quot;/&gt;
+      &lt;ATOM Name=&quot;Action Nature&quot; Value=&quot;UNKNOWN&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Client&quot;&gt;
+      &lt;ATOM Name=&quot;Icon&quot; Value=&quot;ICO_Sap.tga&quot;/&gt;
+      &lt;ATOM Name=&quot;IconBack&quot; Value=&quot;CP_Back.tga&quot;/&gt;
+      &lt;ATOM Name=&quot;IconOver&quot; Value=&quot;CP_Over_More.tga&quot;/&gt;
+    &lt;/STRUCT&gt;
+  &lt;/STRUCT&gt;
+&lt;/FORM&gt;</pre>
+</div></div><p> </p><p> </p><div><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884951/1081401.png" data-image-src="attachments/884951/1081401.png" data-unresolved-comment-count="0" data-linked-resource-id="1081401" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="sap_credit.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884951" data-linked-resource-container-version="32" data-media-id="86196792-e559-43ac-b5f4-c1a3e8e12e6e" data-media-type="file"></span></div><p> </p><ul><li>Change the <code>IndexInFamily</code> to <code>5</code>, that's the 5th credit in the family</li><li>Change the <code>SabrinaCost</code> to <code>-5</code>, the value of the credit</li><li>Change the <code>Property 1</code> to <code>SAP: 10</code>, the sap cost of the credit</li></ul><p>Time to test it!</p><ul><li>Build the sheet_id.bin with make_sheet_id, copy it to your client user folder</li><li>Build the .packed_sheets with sheets_packer, copy everything in the same folder</li><li>Copy your newly created sheets on the server and delete all .packed_sheets from code/ryzom/server/data_shard</li><li>Place the new brick in your server</li><li>Start your server</li><li>Connect your client to your server</li></ul><ul><li>Type the following command in your client</li></ul><blockquote style="margin-left: 2.4em;"><p>/a learnBrick bmca00005.sbrick</p></blockquote><ul><li>You should have a new sap credit available now.</li></ul><h3 id="AddingGameEntities-Addbombeffect">Add bomb effect</h3><p>The bomb effect allows us to hit multiple targets.</p><p>Let's create our own file this time.</p><p>We will use an existing sheet name.<br/>Create a new file and name it <code>bmof00040.sbrick</code>.</p><p>Then paste the following content:</p><p> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;FORM Revision=&quot;$Revision: 1.0 $&quot; State=&quot;modified&quot;&gt;
+  &lt;STRUCT&gt;
+    &lt;STRUCT Name=&quot;Basics&quot;&gt;
+      &lt;ATOM Name=&quot;FamilyId&quot; Value=&quot;BMOF&quot;/&gt;
+      &lt;ATOM Name=&quot;IndexInFamily&quot; Value=&quot;1&quot;/&gt;
+      &lt;ATOM Name=&quot;SabrinaCost&quot; Value=&quot;0&quot;/&gt;
+      &lt;ATOM Name=&quot;SPCost&quot; Value=&quot;7&quot;/&gt;
+      &lt;ATOM Name=&quot;Property 0&quot; Value=&quot;AREA_BOMB: 20: 0.9: 5&quot;/&gt;
+      &lt;ATOM Name=&quot;Property 1&quot; Value=&quot;AREA_TARGETS: 0.9: 5&quot;/&gt;
+      &lt;ATOM Name=&quot;LearnRequiresOneOfSkills&quot; Value=&quot;SM 0&quot;/&gt;
+      &lt;ATOM Name=&quot;Action Nature&quot; Value=&quot;UNKNOWN&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Client&quot;&gt;
+      &lt;ATOM Name=&quot;Icon&quot; Value=&quot;ICO_Bomb.tga&quot;/&gt;
+      &lt;ATOM Name=&quot;IconBack&quot; Value=&quot;OP_Back.tga&quot;/&gt;
+    &lt;/STRUCT&gt;
+  &lt;/STRUCT&gt;
+&lt;/FORM&gt;</pre>
+</div></div><p> </p><p> </p><div><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884951/1081402.png" data-image-src="attachments/884951/1081402.png" data-unresolved-comment-count="0" data-linked-resource-id="1081402" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="bomb_effect.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884951" data-linked-resource-container-version="32" data-media-id="dc80b389-5091-46cb-ac7e-23b18d214410" data-media-type="file"></span></div><p> </p><p>Let's try to understand the syntax.</p><ul><li>Set the <code>FamilyId</code> to <code>BMOF</code>, that's the base name of the sheet family</li><li>Set the <code>IndexInFamily</code> to <code>1</code>, it's the 1st effect in the family</li><li>Set the <code>SabrinaCost</code> to <code>0</code>,<br/>we are setting the sap cost of the effect to <code>0</code>, that way we don't need more sap credits</li><li>Set the <code>Property 0</code> to <code>AREA_BOMB: 20: 0.9: 5</code>,<br/>the syntax <code>AREA_BOMB: Radius: MinFactor: MaxTargets</code></li><li>Set the <code>Property 1</code> to <code>AREA_TARGETS: 0.9: 5</code>,<br/>the syntax <code>AREA_TARGETS: TargetFactor: MaxTargets</code></li><li>Set the <code>Action Nature</code> to <code>UNKNOWN</code>,<br/>the bomb effect can be use with both the acid spell and the healing spell</li><li>Set the <code>Icon</code> to <code>ICO_Bomb.tga</code>, the foreground icon</li><li>Set the <code>IconBack</code> to <code>OP_Back.tga</code>, the background icon</li></ul><p> </p><div><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884951/1081403.png" data-image-src="attachments/884951/1081403.png" data-unresolved-comment-count="0" data-linked-resource-id="1081403" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="bomb_effect2.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884951" data-linked-resource-container-version="32" data-media-id="8122fc8e-17f9-43a9-bb0e-cb1655273617" data-media-type="file"></span></div><p> </p><p>Time to test it!</p><ul><li>Build the sheet_id.bin with make_sheet_id,<br/>copy it to your client user folder</li><li>Build the .packed_sheets with sheets_packer,<br/>copy everything in the same folder</li><li>Copy your newly created sheets on the server and delete all .packed_sheets from<br/>code/ryzom/server/data_shard</li><li>Place the new brick in your server</li><li>Start your server</li><li>Connect your client to your server</li></ul><ul><li>Type the following command in your client</li></ul><blockquote style="margin-left: 2.4em;"><p>/a learnBrick bmof00040.sbrick</p></blockquote><ul><li>You should have a bomb effect available now.</li></ul><h3 id="AddingGameEntities-Addremovalbrick">Add removal brick</h3><p>We need a brick to remove the stanzas in our actions.</p><p>We will create a dummy brick for that purpose.<br/>Create a new file and name it <code>big_remove.sbrick</code>.</p><p>Then paste the following content:</p><p> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;FORM Revision=&quot;$Revision: 1.0 $&quot; State=&quot;modified&quot;&gt;
+  &lt;STRUCT&gt;
+    &lt;STRUCT Name=&quot;Client&quot;&gt;
+      &lt;ATOM Name=&quot;Icon&quot; Value=&quot;No_Action.tga&quot;/&gt;
+    &lt;/STRUCT&gt;
+  &lt;/STRUCT&gt;
+&lt;/FORM&gt;</pre>
+</div></div><p> </p><p> </p><div><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884951/1081404.png" data-image-src="attachments/884951/1081404.png" data-unresolved-comment-count="0" data-linked-resource-id="1081404" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="removal_brick.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884951" data-linked-resource-container-version="32" data-media-id="a659525e-bee6-4187-a069-ada0b7f13655" data-media-type="file"></span></div><p> </p><ul><li>Set the <code>Icon</code> to <code>No_Action.tga</code>, the icon of our dummy brick</li></ul><p>Time to test it!</p><ul><li>Build the sheet_id.bin with make_sheet_id,<br/>copy it to your client user folder</li><li>Build the .packed_sheets with sheets_packer,<br/>copy everything in the same folder</li><li>Copy your newly created sheets on the server and delete all .packed_sheets from<br/>code/ryzom/server/data_shard</li><li>Place the new brick in your server</li><li>Start your server</li><li>Connect your client to your server</li></ul><ul><li>Type the following command in your client</li></ul><blockquote style="margin-left: 2.4em;"><p>/a learnBrick big_remove.sbrick</p></blockquote><ul><li>Now you've got a removal brick.</li></ul><h3 id="AddingGameEntities-Addspelltotrainer">Add spell to trainer</h3><p>Let's add the cold spell (previously defined) to a trainer.</p><p>First, we will create a new sphrase.<br/>Create a new file and name it <code>abm_mt_cold_00005.sphrase</code>.</p><p>Then paste the following content:</p><p> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;FORM Revision=&quot;$Revision: 1.0 $&quot; State=&quot;modified&quot;&gt;
+  &lt;STRUCT&gt;
+    &lt;ATOM Name=&quot;brick 0&quot; Value=&quot;bmpa01.sbrick&quot;/&gt;
+    &lt;ATOM Name=&quot;brick 1&quot; Value=&quot;bmoetea02.sbrick&quot;/&gt;
+    &lt;ATOM Name=&quot;brick 2&quot; Value=&quot;bmoetmc00005.sbrick&quot;/&gt;
+    &lt;ATOM Name=&quot;brick 3&quot; Value=&quot;bmcr00001.sbrick&quot;/&gt;
+    &lt;ATOM Name=&quot;brick 4&quot; Value=&quot;bmca00002.sbrick&quot;/&gt;
+  &lt;/STRUCT&gt;
+&lt;/FORM&gt;</pre>
+</div></div><p> </p><p>Let's try to understand the sphrase format.</p><p>A sphrase is a list of sbrick.<br/>We will list all the sbrick (spell, credit, effect, etc) that we need.</p><p><span style="color: rgb(72,72,72);">We will learn all of them at once:</span></p><ul><li>bmpa01.sbrick General damage spell component</li><li>bmoetea02.sbrick Cold spell effect</li><li>bmoetmc00005.sbrick Cold spell damage</li><li>bmcr00001.sbrick Range credit</li><li>bmca00002.sbrick Sap credit</li></ul><p>Now that we have something to learn, let's add the trainer.</p><p>You can use either the World Editor or edit the primitive yourself.</p><p>If you don't know how to use the World Editor, have a look at the <a href="Using-the-World-Editor_884846.html" data-linked-resource-id="884846" data-linked-resource-version="4" data-linked-resource-type="page">Using the World Editor</a> article.</p><p>With the World Editor, open code/ryzom/common/data_leveldesign/primitives/newbieland/urban_newbieland.primitive.<br/>Add a npc_group and call it <code>nb_trainers</code>.</p><p>In that groupe, add a <code>npc_bot</code> and enter the following properties:<br/><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884951/1081405.png" data-image-src="attachments/884951/1081405.png" data-unresolved-comment-count="0" data-linked-resource-id="1081405" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="trainer.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884951" data-linked-resource-container-version="32" data-media-id="0dedd3f4-fc89-4bbb-b6a5-87fc3b953feb" data-media-type="file"></span></p><p>In chat_parameters, we will list all the sphrase we want.</p><p>You can move your trainer wherever you want.</p><p>Save the primitive.</p><p>Alternatively, if you don't want to use the World Editor.</p><p>Open code/ryzom/common/data_leveldesign/primitives/newbieland/urban_newbieland.primitive and add the following content:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">        &lt;CHILD TYPE=&quot;CPrimNode&quot;&gt;
+          &lt;PROPERTY TYPE=&quot;string&quot;&gt;
+            &lt;NAME&gt;class&lt;/NAME&gt;
+            &lt;STRING&gt;npc_group&lt;/STRING&gt;
+          &lt;/PROPERTY&gt;
+          &lt;PROPERTY TYPE=&quot;string&quot;&gt;
+            &lt;NAME&gt;name&lt;/NAME&gt;
+            &lt;STRING&gt;nb_trainers&lt;/STRING&gt;
+          &lt;/PROPERTY&gt;
+          &lt;CHILD TYPE=&quot;CPrimNode&quot;&gt;
+            &lt;PROPERTY TYPE=&quot;string&quot;&gt;
+              &lt;NAME&gt;class&lt;/NAME&gt;
+              &lt;STRING&gt;npc_group_parameters&lt;/STRING&gt;
+            &lt;/PROPERTY&gt;
+            &lt;PROPERTY TYPE=&quot;string&quot;&gt;
+              &lt;NAME&gt;name&lt;/NAME&gt;
+              &lt;STRING&gt;parameters&lt;/STRING&gt;
+            &lt;/PROPERTY&gt;
+          &lt;/CHILD&gt;
+          &lt;CHILD TYPE=&quot;CPrimAlias&quot;&gt;
+            &lt;ALIAS VALUE=&quot;1260&quot;/&gt;
+            &lt;PROPERTY TYPE=&quot;string&quot;&gt;
+              &lt;NAME&gt;class&lt;/NAME&gt;
+              &lt;STRING&gt;alias&lt;/STRING&gt;
+            &lt;/PROPERTY&gt;
+            &lt;PROPERTY TYPE=&quot;string&quot;&gt;
+              &lt;NAME&gt;name&lt;/NAME&gt;
+              &lt;STRING&gt;alias&lt;/STRING&gt;
+            &lt;/PROPERTY&gt;
+          &lt;/CHILD&gt;
+          &lt;CHILD TYPE=&quot;CPrimPoint&quot;&gt;
+            &lt;PT X=&quot;10313.020508&quot; Y=&quot;-11731.011719&quot; Z=&quot;0.000000&quot;/&gt;
+            &lt;PROPERTY TYPE=&quot;string_array&quot;&gt;
+              &lt;NAME&gt;chat_parameters&lt;/NAME&gt;
+              &lt;STRING&gt;phrase : abm_mt_cold_00005.sphrase&lt;/STRING&gt;
+            &lt;/PROPERTY&gt;
+            &lt;PROPERTY TYPE=&quot;string&quot;&gt;
+              &lt;NAME&gt;class&lt;/NAME&gt;
+              &lt;STRING&gt;npc_bot&lt;/STRING&gt;
+            &lt;/PROPERTY&gt;
+            &lt;PROPERTY TYPE=&quot;string_array&quot;&gt;
+              &lt;NAME&gt;equipment&lt;/NAME&gt;
+              &lt;STRING&gt;CHANDS : 1&lt;/STRING&gt;
+              &lt;STRING&gt;CBODY : 3&lt;/STRING&gt;
+              &lt;STRING&gt;CLEGS : 3&lt;/STRING&gt;
+              &lt;STRING&gt;CFEETS : 3&lt;/STRING&gt;
+              &lt;STRING&gt;CARMS : 1&lt;/STRING&gt;
+            &lt;/PROPERTY&gt;
+            &lt;PROPERTY TYPE=&quot;string&quot;&gt;
+              &lt;NAME&gt;is_stuck&lt;/NAME&gt;
+              &lt;STRING&gt;true&lt;/STRING&gt;
+            &lt;/PROPERTY&gt;
+            &lt;PROPERTY TYPE=&quot;string&quot;&gt;
+              &lt;NAME&gt;name&lt;/NAME&gt;
+              &lt;STRING&gt;nbland_trainer_magic$fct_m_trainer$&lt;/STRING&gt;
+            &lt;/PROPERTY&gt;
+            &lt;PROPERTY TYPE=&quot;string&quot;&gt;
+              &lt;NAME&gt;sheet_client&lt;/NAME&gt;
+              &lt;STRING&gt;company_of_the_drill_loge_master_z_h_b1&lt;/STRING&gt;
+            &lt;/PROPERTY&gt;
+            &lt;CHILD TYPE=&quot;CPrimAlias&quot;&gt;
+              &lt;ALIAS VALUE=&quot;1261&quot;/&gt;
+              &lt;PROPERTY TYPE=&quot;string&quot;&gt;
+                &lt;NAME&gt;class&lt;/NAME&gt;
+                &lt;STRING&gt;alias&lt;/STRING&gt;
+              &lt;/PROPERTY&gt;
+              &lt;PROPERTY TYPE=&quot;string&quot;&gt;
+                &lt;NAME&gt;name&lt;/NAME&gt;
+                &lt;STRING&gt;alias&lt;/STRING&gt;
+              &lt;/PROPERTY&gt;
+            &lt;/CHILD&gt;
+          &lt;/CHILD&gt;
+        &lt;/CHILD&gt;</pre>
+</div></div><p> </p><p>after the following lines (the merchant group):</p><p> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">              &lt;ALIAS VALUE=&quot;146&quot;/&gt;
+              &lt;PROPERTY TYPE=&quot;string&quot;&gt;
+                &lt;NAME&gt;class&lt;/NAME&gt;
+                &lt;STRING&gt;alias&lt;/STRING&gt;
+              &lt;/PROPERTY&gt;
+              &lt;PROPERTY TYPE=&quot;string&quot;&gt;
+                &lt;NAME&gt;name&lt;/NAME&gt;
+                &lt;STRING&gt;alias&lt;/STRING&gt;
+              &lt;/PROPERTY&gt;
+            &lt;/CHILD&gt;
+          &lt;/CHILD&gt;
+        &lt;/CHILD&gt;</pre>
+</div></div><p> </p><p> </p><p>Time to test it!</p><ul><li>Place the new sphrase in your server somewhere in code/ryzom/common/data_leveldesign/leveldesign/game_element/sphrase</li><li>Update code/ryzom/common/data_leveldesign/primitives/newbieland/urban_newbieland.primitive on your server</li><li>Start your server</li><li>Connect your client to your server</li></ul><ul><li>Your trainer should appear next to the tower.</li></ul><h3 id="AddingGameEntities-Makingspellsvisibleinskilltree(todo)">Making spells visible in skill tree (todo)</h3><p>Todo</p><h2 id="AddingGameEntities-Troubleshooting">Troubleshooting</h2><p>If not everything is working as expected enable debug infos for the EGS service on your server. Set the following parameters in EGS. Now when trying to create a armor or learn some bricks you should get some more infos in the EGS output to find the error. Of course you can also ask me in irc.</p><ul><li>EGS commands<ul><li>VerboseBrickManagerInfo 1</li><li>VerboseBrickManagerDbg 1</li><li>DisableNLDebug 0</li></ul></li></ul>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884951/1081396.png">shape.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884951/1081397.png">light_armor_set.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884951/1081398.png">edit_acid1.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884951/1081399.png">edit_cold1.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884951/1081400.png">cast_cold1.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884951/1081401.png">sap_credit.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884951/1081402.png">bomb_effect.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884951/1081403.png">bomb_effect2.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884951/1081404.png">removal_brick.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884951/1081405.png">trainer.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

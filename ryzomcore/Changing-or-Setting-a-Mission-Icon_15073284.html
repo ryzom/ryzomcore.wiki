@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Changing or Setting a Mission Icon</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Creating-Your-Own-Game-Using-Ryzom-Core_884852.html">Creating Your Own Game Using Ryzom Core</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Changing or Setting a Mission Icon
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 22, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p>The <em style="line-height: 1.4285715;">Mission Icon</em> is the icon that is to the left of the mission title in missions dialog. Ryzom Core ships the default <em style="line-height: 1.4285715;">generic_generic</em> mission for you. You can use the mission icon to easily and visually denote categories of missions when players are looking at the mission dialog. There are two primary steps to defining or changing a mission icon for a mission tree. The first step is to define the <em style="line-height: 1.4285715;">mission_icon</em> sheet. You can see an example in the repository as <em style="line-height: 1.4285715;">generic_generic.mission_icon</em> and is in your <em style="line-height: 1.4285715;">leveldesign/Game_elem/mission</em> folder. The second part is to associate the mission icon with the mission tree.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" alt="Changing the mission icon" src="attachments/15073284/15237123.jpg" data-image-src="attachments/15073284/15237123.jpg" data-unresolved-comment-count="0" data-linked-resource-id="15237123" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="journal.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="15073284" data-linked-resource-container-version="4" data-media-id="1bb9ca8b-9d43-486c-8747-d5ac1fadc2b1" data-media-type="file" title="Changing the mission icon"></span></p><h2 id="ChangingorSettingaMissionIcon-DefiningtheMissionIcon">Defining the Mission Icon</h2><p>First you will need to create or open a new mission icon sheet. In the source tree it is in <em>code/ryzom/common/data_leveldesign/leveldesign/Game_elem/mission</em> or <em>L:/leveldesign/mission</em> for Windows-based content creators. There are only three components for creating the icon:</p><ul><li>MainIconBg</li><li>MainIconFg</li><li>SmallIcon</li></ul><p>The first two, MainIconBg and MainIconFg, combine to make the icon seen in the mission dialog or journal. Ryzom Core provides a number of default options for you to choose from in the asset database, specifically in: <em>W:\database\interfaces\v3_items</em>. Here are some examples:</p><p><strong>MainIconBg</strong>:</p><ul><li><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073284/15237126.png" data-image-src="attachments/15073284/15237126.png" data-unresolved-comment-count="0" data-linked-resource-id="15237126" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="BK_generic.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15073284" data-linked-resource-container-version="4" data-media-id="4d178f52-c543-45ea-95c5-3625bc597c70" data-media-type="file"></span><br/>BK_fyros</li><li><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073284/15237125.png" data-image-src="attachments/15073284/15237125.png" data-unresolved-comment-count="0" data-linked-resource-id="15237125" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="BK_mission.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15073284" data-linked-resource-container-version="4" data-media-id="78111ee9-7cbb-46a2-8cbf-8c3df41f1652" data-media-type="file"></span><br/>BK_mission</li><li><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073284/15237126.png" data-image-src="attachments/15073284/15237126.png" data-unresolved-comment-count="0" data-linked-resource-id="15237126" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="BK_generic.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15073284" data-linked-resource-container-version="4" data-media-id="4d178f52-c543-45ea-95c5-3625bc597c70" data-media-type="file"></span><br/>BK_generic</li></ul><p><strong>MainIconFg</strong>:</p><ul><li><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073284/15237127.png" data-image-src="attachments/15073284/15237127.png" data-unresolved-comment-count="0" data-linked-resource-id="15237127" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ICO_Task_Craft.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15073284" data-linked-resource-container-version="4" data-media-id="22f82a97-b577-42f8-9be1-78e6b031eb5f" data-media-type="file"></span><br/>ICO_Task_Craft</li><li><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073284/15237128.png" data-image-src="attachments/15073284/15237128.png" data-unresolved-comment-count="0" data-linked-resource-id="15237128" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ICO_Task_Generic.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15073284" data-linked-resource-container-version="4" data-media-id="89105bdd-a484-4f18-bfa4-6c47920b5305" data-media-type="file"></span><br/>ICO_Task_Generic</li><li><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073284/15237129.png" data-image-src="attachments/15073284/15237129.png" data-unresolved-comment-count="0" data-linked-resource-id="15237129" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ICO_Task_Forage.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15073284" data-linked-resource-container-version="4" data-media-id="212e28bb-d9cf-4c18-87ff-befe6518ea36" data-media-type="file"></span><br/>ICO_Task_Forage</li></ul><p>The SmallTask is a tiny representation of the mission task icon:</p><ul><li><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073284/15237130.png" data-image-src="attachments/15073284/15237130.png" data-unresolved-comment-count="0" data-linked-resource-id="15237130" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Small_Task_Craft.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15073284" data-linked-resource-container-version="4" data-media-id="8745878f-f67a-40ac-96e7-c2b73fb5023b" data-media-type="file"></span><br/>Small_Task_Craft</li><li><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073284/15237131.png" data-image-src="attachments/15073284/15237131.png" data-unresolved-comment-count="0" data-linked-resource-id="15237131" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Small_Task_Generic.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15073284" data-linked-resource-container-version="4" data-media-id="ce595cac-a0c7-4652-99ff-5b6d9e6ef495" data-media-type="file"></span><br/>Small_Task_Generic</li><li><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073284/15237132.png" data-image-src="attachments/15073284/15237132.png" data-unresolved-comment-count="0" data-linked-resource-id="15237132" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Small_Task_Forage.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15073284" data-linked-resource-container-version="4" data-media-id="3468f94e-d111-46a0-84f4-0f875abb3df1" data-media-type="file"></span><br/>Small_Task_Forage</li></ul><p>Here's what an example <em>mission_icon</em> looks like:</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073284/15237121.png" data-image-src="attachments/15073284/15237121.png" data-unresolved-comment-count="0" data-linked-resource-id="15237121" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="mission_icon_editor.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15073284" data-linked-resource-container-version="4" data-media-id="e21830df-0809-448d-9d54-73581e4c3226" data-media-type="file"></span></p><div class="confluence-information-macro confluence-information-macro-tip"><span class="aui-icon aui-icon-small aui-iconfont-approve confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>It's &quot;common practice&quot; in Ryzom Core to use the .tga file extension. These icon files on the file system are actually PNGs but will be converted in the pipeline to an optimized format. The Ryzom Core client remaps .tga internally to the optimized formats.</p></div></div><p> </p><h2 id="ChangingorSettingaMissionIcon-AssociatingaMissionIcon">Associating a Mission Icon</h2><p>The next step is to change the mission icon on your mission tree. This is a fairly trivial process if you're familiar with editing missions. You navigate to the mission tree in World Editor, open its properties and locate the <em>mission_icon</em> property. The icon created or changed in the previous section will have a file name like <em>generic_generic.mission_icon</em> or <em>generic_fight.mission_icon</em>. The mission tree editor assumes that you're referencing a mission_icon sheet, so you need only enter <em>generic_generic</em> for example:</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073284/15237122.png" data-image-src="attachments/15073284/15237122.png" data-unresolved-comment-count="0" data-linked-resource-id="15237122" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="mission_tree_icon.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15073284" data-linked-resource-container-version="4" data-media-id="e6139150-e395-4702-8da4-1968c6f0d041" data-media-type="file"></span></p><div class="confluence-information-macro confluence-information-macro-note"><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>It is important to note that this icon is set on the mission tree and not on individual steps, so every step in your mission will have this icon in the player's journal.</p></div></div><div class="confluence-information-macro confluence-information-macro-tip"><span class="aui-icon aui-icon-small aui-iconfont-approve confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>Don't include the <em>.mission_icon</em> file extension in this field - Ryzom Core already knows to add this!</p></div></div>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073284/15237121.png">mission_icon_editor.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073284/15237122.png">mission_tree_icon.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073284/15237123.jpg">journal.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073284/15237124.png">BK_fyros.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073284/15237125.png">BK_mission.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073284/15237126.png">BK_generic.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073284/15237127.png">ICO_Task_Craft.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073284/15237128.png">ICO_Task_Generic.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073284/15237129.png">ICO_Task_Forage.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073284/15237130.png">Small_Task_Craft.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073284/15237131.png">Small_Task_Generic.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073284/15237132.png">Small_Task_Forage.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

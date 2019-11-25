@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Using the World Editor</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Leveldesign-Guide_24248361.html">Leveldesign Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Using the World Editor
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 23, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><strong>NOTE</strong> : complete guide for World Editor : <a href="World-Editor_884881.html" data-linked-resource-id="884881" data-linked-resource-version="3" data-linked-resource-type="page">World Editor</a></p><p> </p><p>First you need to <a href="Getting-Source_884833.html" data-linked-resource-id="884833" data-linked-resource-version="4" data-linked-resource-type="page">get the source to have the primitives</a>.</p><p><a class="external-link" href="https://sourceforge.net/projects/ryzom/files/ryzom_leveldesign_install.7z/download" style="text-decoration: none;" rel="nofollow">Download the compiled level design tools with the necessary data</a>.</p><p>Run the following commands to create <code>l:</code> and <code>r:</code> drives for easy setup (if not already done). <br/>(In the following, <code>x:</code> is a placeholder for the letter of your hard drive)</p><pre>subst r: &quot;x:\path\to\your\ryzom\source\checkout&quot; 
+subst l: &quot;r:\code\ryzom\common\data_leveldesign&quot; 
+</pre><p><br/><span style="color: rgb(72,72,72);">For simplicity sake here is an example of what your subst r: will look like:</span></p><pre>subst r: &quot;c:\ryzom\source&quot; 
+</pre><p><br/><span style="color: rgb(72,72,72);">This will create a new virtual disk next to your hard drive containing the ryzom files for easy access.</span><br/><span style="color: rgb(72,72,72);">The path &quot;c:\ryzom\source&quot; will vary depending on what directory you cloned your source to.</span><br/><span style="color: rgb(72,72,72);">subst l: you can simply copy and paste if you cloned your source to &quot;c:\Ryzom&quot; which is what most people do.</span></p><p>Extract the archive in the <code>r:\code\ryzom\tools\leveldesign\install</code> directory. It should override the current file.</p><p>In <code>r:\code\ryzom\tools\leveldesign\install</code>, you should see and launch <code>world_editor_r.exe</code>.</p><p>Select <code>File-&gt;Open...</code> and in <code>r:\code\ryzom\tools\leveldesign\install\world_editor_continents</code> choose <code>newbieland.worldedit</code>. It'll load the landscape.</p><p>Now you can load the primitive which are basically some xml files that describe where and what is on the landscape (ai, mission, objects, deposits and more).</p><p>In <code>Project-&gt;Add Primitives</code>, go in <code>r:\code\ryzom\common\data_leveldesign\primitives\newbieland</code> and select for example<code>urban_newbieland.primitive</code>.</p><p>You should see:</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884846/15237152.png" data-image-src="attachments/884846/15237152.png" data-unresolved-comment-count="0" data-linked-resource-id="15237152" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="we_nb_1.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884846" data-linked-resource-container-version="4" data-media-id="677375ef-5f6a-40a7-8e6d-062cee27d257" data-media-type="file"></span></p><p>The blue squares in the landscape are the position of the 3 bots that you can see in the <a href="Open-Shard_884850.html" data-linked-resource-id="884850" data-linked-resource-version="3" data-linked-resource-type="page">Open Shard</a>.</p><h1 id="UsingtheWorldEditor-Errata.">Errata.</h1><p>Using the current Mercurial, the following is different from the guide above:</p><ul><li>You must copy the following files from <code>L:\leveldesign\world_editor_files</code> to <code>R:\code\ryzom\tools\leveldesign\install</code><ul><li>world_editor_classes.xml</li><li>world_editor_primitive_configuration.xml</li></ul></li></ul>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884846/15237152.png">we_nb_1.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

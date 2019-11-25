@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : NeL Net</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Developer-Guide_24248353.html">Developer Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : NeL Net
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648413501 {padding: 0px;}
+div.rbtoc1574648413501 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648413501 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648413501'>
+<ul class='toc-indentation'>
+<li><a href='#NeLNet-Introduction'>Introduction</a>
+<ul class='toc-indentation'>
+<li><a href='#NeLNet-MissionStatement'>Mission Statement</a></li>
+</ul>
+</li>
+<li><a href='#NeLNet-Statementofrequirements'>Statement of requirements</a>
+<ul class='toc-indentation'>
+<li><a href='#NeLNet-Client-&gt;Servercommunication'>Client -&gt; Server communication</a></li>
+<li><a href='#NeLNet-Server-&gt;Clientcommunication'>Server -&gt; Client communication</a></li>
+<li><a href='#NeLNet-Inter-Processcommunicationacrossservers'>Inter-Process communication across servers</a></li>
+<li><a href='#NeLNet-Ontheflybackupmanagement'>On the fly backup management</a></li>
+<li><a href='#NeLNet-Generalrequirements'>General requirements</a></li>
+<li><a href='#NeLNet-Login/logoutmanagement'>Login/ logout management</a></li>
+<li><a href='#NeLNet-Accountmanagement'>Account management</a></li>
+</ul>
+</li>
+<li><a href='#NeLNet-Technicaldesigndetails'>Technical design details</a>
+<ul class='toc-indentation'>
+<li><a href='#NeLNet-Designoutline'>Design outline</a></li>
+<li><a href='#NeLNet-Layer0'>Layer 0</a></li>
+<li><a href='#NeLNet-Layer1'>Layer 1</a></li>
+<li><a href='#NeLNet-Layer2'>Layer 2</a></li>
+<li><a href='#NeLNet-Layer3'>Layer 3</a></li>
+<li><a href='#NeLNet-Layer4'>Layer 4</a></li>
+</ul>
+</li>
+<li><a href='#NeLNet-SystemServices'>System Services</a>
+<ul class='toc-indentation'>
+<li><a href='#NeLNet-TheNamingService'>The Naming Service</a></li>
+</ul>
+</li>
+<li><a href='#NeLNet-TheServiceSkeleton'>The Service Skeleton</a></li>
+</ul>
+</div></p><h2 id="NeLNet-Introduction">Introduction</h2><p>This documents presents 'NeL Net', the NeL network library.</p><p>The NeL Net comprises code libraries for inter-server communication and server-client communication. It also provides implementations of the service executables required by the higher level layers of the code libraries.</p><p><a name="Mission-Statement" rel="nofollow"></a></p><h3 id="NeLNet-MissionStatement">Mission Statement</h3><p>The first objective of NeL Net is to provide a complete data transfer system that abstracts system specific code and provides mechanisms for complete control of bandwidth usage by the application code.</p><p>NeL Net has a further objective of providing a complete toolkit, comprising further layers of library code and core service implementations, for the development of performance critical distributed program systems for massively multi user universe servers.</p><p>The current feature requirement list for NeL Net corresponds to the application architecture for Nevrax' first product. This notably includes the requirement for a centralised login validation system at a separate geographical location from the universe servers.</p><p>Nevrax is currently developing a TCP/IP implementation of the low level network layers. A UDP implementation may be developed at a later date.</p><p><a name="Statement-of-requirements" rel="nofollow"></a></p><h2 id="NeLNet-Statementofrequirements">Statement of requirements</h2><p>The Network library addresses the following problems:</p><p><a name="Client-Server-communication" rel="nofollow"></a></p><h3 id="NeLNet-Client-&gt;Servercommunication">Client -&gt; Server communication</h3><ul><li>The product code (also referred to as app code) on the Client needs to be able to pass blocks of information to the network layer for communication to the server. The network code is responsible for ensuring that the blocks of data arrive complete server-side. In the majority of cases the blocks of data from the client will be significantly smaller than the maximum packet size, which means that the network code should not need to split data blocks across network packets.</li><li>In order for the app code to control the flow of data to the server, the network code should buffer sends until either an app-definable time has elapsed or an app-definable packet size has been reached.</li><li>Note: The information sent from the client to the server will generally be small in size, typically representing player actions such as movement.</li></ul><p><a name="Server-Client-communication" rel="nofollow"></a></p><h3 id="NeLNet-Server-&gt;Clientcommunication">Server -&gt; Client communication</h3><ul><li>The app code on the Server needs to be able to pass blocks of information to the network layer for communication to the client. This problem is exactly the same as the Client -&gt; Server problem, described above.</li><li>The app code is responsible for limiting the amount of data sent to each player each second by prioritising the information to be dispatched. In order to achieve this, the network code should buffer sends until the app code explicitly requests a buffer flush. The network API should provide the app code with the means of tracking the growth of the output buffer.</li><li>Note: The information sent from the server to the client will often be large in size, as the server must inform the player of changes of state and position of all other characters and objects in the player's vicinity.</li></ul><p><a name="Inter-Process-communication-across-servers" rel="nofollow"></a></p><h3 id="NeLNet-Inter-Processcommunicationacrossservers">Inter-Process communication across servers</h3><ul><li>The different processes that make up the game need to be able to send messages to each other to request or exchange information.</li><li>There needs to be a transparent routing mechanism that locates the services to which messages are addressed and dispatches them.</li><li>There needs to be a standard framework that handles the queue of incoming messages and manages the dispatch of messages to different modules within a process. (e.g. A process that manages a set of AI controlled characters may have one module that handles incoming environment information, another that treats other processes' information requests, and so on).</li></ul><p><a name="On-the-fly-backup-management" rel="nofollow"></a></p><h3 id="NeLNet-Ontheflybackupmanagement">On the fly backup management</h3><ul><li>There needs to be a reliable centralised system for backing up and retrieving world data.</li><li>The system must be capable of treating large volumes of data as 'transactions'. This means that if a server goes down - when it comes back up transactions will never be 'half complete'. Any transactions that had been begun but not finished must be automatically undone.</li><li>The backup system must be capable of managing a 'backup schedule' under which it sends backup requests to scheduled processes and treats the return data.</li><li>The backup system must be capable of handling spontaneous backups from different processes (particularly the player management processes who are capable of backing up players at any time).</li><li>The backup system will be called upon to retrieve player data whenever a player logs in. This operation must be reasonably fast.</li><li>The backup system will be called upon to supply data to each system at system initialisation time. The backup system should supply such systems with their complete data sets.</li></ul><p><a name="General-requirements" rel="nofollow"></a></p><h3 id="NeLNet-Generalrequirements">General requirements</h3><ul><li>The app code is responsible for network traffic and must be capable of much lower level access to the Network library than the above requirements suggest.</li></ul><p><a name="Login-logout-management" rel="nofollow"></a></p><h3 id="NeLNet-Login/logoutmanagement">Login/ logout management</h3><ul><li>The product that Nevrax is developing handles multiple instances of the game world running on different server sets (known as 'Shards') with a single centralised login manager.</li><li>The login manager must:<ul><li>Receive login requests from client machines</li><li>Validate login requests with the account management system</li><li>Provide the client with the active shard list</li><li>Negotiate a connection with the shard of the client's choice</li><li>Dispatch the shard's IP address and a unique login key to the client</li></ul></li><li>The login manager must refuse attempts to login multiple times under the same user account. This implies that the login manager must be warned when players log out.</li><li>The login system should include client and shard modules that provide a high level interface to the login manager, encapsulating communication.</li></ul><p><a name="Account-management" rel="nofollow"></a></p><h3 id="NeLNet-Accountmanagement">Account management</h3><ul><li>No choice has been made as to what solution to take to account management at NeL.</li><li>It is sufficient to know that we need a standard API for the account management system capable of validating logins.</li></ul><p><a name="Technical-design-details" rel="nofollow"></a></p><h2 id="NeLNet-Technicaldesigndetails">Technical design details</h2><p><a name="Design-outline" rel="nofollow"></a></p><h3 id="NeLNet-Designoutline">Design outline</h3><p>The NeL network library provides a single solution which caters for all of the Server -&gt; Client, Client -&gt; Server and Inter-Process communication requirements.</p><p>This solution is structured as a number of layers that are stacked on top of each other. The API gives the app programmers direct access to all of the layers.</p><p>There is a program skeleton for the programs within a shard who are capable of communicating with each other via layer 5 messages. Programs of this form are referred to as 'Services'.</p><p>The backup system is a standalone service (a service being a process which exposes a standard message interface) which will encapsulate a 3rd party database.</p><p>The login manager and account manager are standalone programs at an isolated site.</p><p>In a nutshell the network support layers include:</p><p>Layer 4 (Top Layer) Inter-Service message addressing layer. Handles routing of messages to services, encapsulating connection to naming service and handling of lost connections.<br/>Layer 3 Message management layer. (Handling of asynchronous message passing, and callbacks)<br/>Layer 2 Serialised data management layer. Supports the standard serial() mechanism provided by NeL for handling data streams.<br/>Layer 1 Data block management layer. (buffering and structuring of data with generic serialization system). Also provides multi-threading listening system for services.<br/>Layer 0 (Bottom Layer) Data transfer layer. Abstraction of the network API and links (PC may be across a network, or local messaging)</p><p><a name="Layer-0" rel="nofollow"></a></p><h3 id="NeLNet-Layer0">Layer 0</h3><p>Layer 0 includes the following classes:</p><ul><li>CSock : Base interface and behavior definition for hierarchical descendents</li><li>CTcpSock : Implementation of a socket class for the TCP/IP protocol</li><li>CUdpSock : Implementation of a socket class for the UDP protocol</li></ul><p><a name="Layer-1" rel="nofollow"></a></p><h3 id="NeLNet-Layer1">Layer 1</h3><p>Layer 1 includes the following classes:</p><ul><li>CBufNetBase : Buffer functionality common to client and server</li><li>CBufClient : Implements client-specific buffer functionality</li><li>CBufServer : Implements server-specific buffer functionality</li></ul><p><a name="Layer-2" rel="nofollow"></a></p><h3 id="NeLNet-Layer2">Layer 2</h3><p>Layer 2 includes the following classes:</p><ul><li>CStreamNetBase : Stream functionality common to client and server</li><li>CStreamClient : Client-specific stream functionality</li><li>CStreamServer : Server-specific stream functionality</li></ul><p><a name="Layer-3" rel="nofollow"></a></p><h3 id="NeLNet-Layer3">Layer 3</h3><p>Layer 3 includes the following classes:</p><ul><li>CCallbackNetBase : Functionality common to client and server</li><li>CCallbackClient : Client-specific functionality</li><li>CCallbackServer : Server-specific functionality</li></ul><p><a name="Layer-4" rel="nofollow"></a></p><h3 id="NeLNet-Layer4">Layer 4</h3><p>Document under construction</p><p><a name="System-Services" rel="nofollow"></a></p><h2 id="NeLNet-SystemServices">System Services</h2><p>The following system services are provided as part of NeL. For each of these services there exists an API class that may be instantiated in any app-specific service in order to encapsulate the system service's functionality.</p><p><a name="The-Naming-Service" rel="nofollow"></a></p><h3 id="NeLNet-TheNamingService">The Naming Service</h3><p>A standalone program used by all services to reference each other.</p><ul><li>All services connect to the naming service when they are initialised. They inform the naming service of their name and whereabouts.</li><li>The naming service is capable of informing any service of the whereabouts of any other service.</li></ul><p>API class: CNamingClient</p><ul><li>Generates dynamic port numbers</li><li>Registers the application service's name with the naming service.</li><li>Retrieves the IP address and port number for a named service.</li><li>See technical documentation for details</li></ul><p><a name="The-Service-Skeleton" rel="nofollow"></a></p><h2 id="NeLNet-TheServiceSkeleton">The Service Skeleton</h2><p>The network library presents a generic service skeleton, which includes the base functions of a distributed service. At initialisation time it performs the following:</p><ul><li>Reads and interprets configuration file and command line parameters</li><li>Redirects the system signals to NeL handler routines</li><li>Creates and registers callbacks for network layer 3</li><li>Sets up the service's 'listen' socket</li><li>Registers itself with the Naming Service</li></ul><p>The skeleton also handles exceptions and housekeeping when the program exits (whether cleanly or not)</p><p> </p><p> </p><p> </p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

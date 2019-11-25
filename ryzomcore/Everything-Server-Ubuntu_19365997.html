@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Everything Server Ubuntu</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Shard-Services_24248351.html">Shard Services</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Everything Server Ubuntu
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Marisa Giancarla</span> on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <div class="wiki wiki-page"><p><strong><em><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648412973 {padding: 0px;}
+div.rbtoc1574648412973 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648412973 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648412973'>
+<ul class='toc-indentation'>
+<li><a href='#EverythingServerUbuntu-InstallUbuntuserver'>Install Ubuntu server</a></li>
+<li><a href='#EverythingServerUbuntu-GetPackages&amp;Sources'>Get Packages &amp; Sources</a></li>
+<li><a href='#EverythingServerUbuntu-BuildRyzomOpenShardserver'>Build Ryzom OpenShard server</a></li>
+<li><a href='#EverythingServerUbuntu-ConfigureRyzomOpenShardserver'>Configure Ryzom OpenShard server</a></li>
+<li><a href='#EverythingServerUbuntu-ConfigureApache2WebServer&amp;MySQLDatabase'>Configure Apache2 Web Server &amp; MySQL Database</a></li>
+<li><a href='#EverythingServerUbuntu-RuntheShard'>Run the Shard</a></li>
+<li><a href='#EverythingServerUbuntu-Ressources'>Ressources</a></li>
+</ul>
+</div></em></strong></p><p><strong><em>This article aims at building and running a Ryzom <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/OpenShard?parent=EverythingServerUbuntu" rel="nofollow">OpenShard</a> server on ubuntu.</em></strong></p><a name="Install-Ubuntu-server" rel="nofollow"></a><h2 id="EverythingServerUbuntu-InstallUbuntuserver">Install Ubuntu server</h2>Ubuntu Server 32bit 10.10 Maverick: <a class="external-link" href="http://mirror.ovh.net/ubuntu-releases/10.10/ubuntu-10.10-server-i386.iso" rel="nofollow">http://mirror.ovh.net/ubuntu-releases/10.10/ubuntu-10.10-server-i386.iso</a><br/>If help needed, see: <a class="external-link" href="https://help.ubuntu.com/10.10/serverguide/C/installation.html" rel="nofollow">https://help.ubuntu.com/10.10/serverguide/C/installation.html</a><br/>It can be setup in a virtual machine, like VirtualBox: <a class="external-link" href="https://help.ubuntu.com/community/VirtualBox" rel="nofollow">https://help.ubuntu.com/community/VirtualBox</a><ul><li>user: ryzom</li><li>packages choice: ssh</li></ul><a name="Get-Packages-38-Sources" rel="nofollow"></a><h2 id="EverythingServerUbuntu-GetPackages&amp;Sources">Get Packages &amp; Sources</h2><p>Update repository information and packages:</p><blockquote style="margin-left: 2.4em;"><pre>sudo apt-get update; sudo apt-get upgrade</pre></blockquote><p>At this point, if the kernel was update, you should consider rebooting:</p><blockquote style="margin-left: 2.4em;"><pre>sudo reboot</pre></blockquote><p>Install needed tools and libs to compile and run the server.(The MySQL root password will be prompt and will be needed later to log in phpmyadmin):</p><blockquote style="margin-left: 2.4em;"><pre>sudo apt-get install nano cmake bison build-essential boost-build mercurial screen apache2 mysql-server phpmyadmin rrdtool \
+libgl1-mesa-dev libopenal-dev libogg-dev libvorbis-dev libluabind-dev libfreetype6-dev \
+libpng12-dev libjpeg62-dev libx11-dev libxxf86vm-dev libxrandr-dev libxrender-dev \
+libcurl4-openssl-dev libxmu-dev libexpat1-dev libxml2-dev libmysqlclient-dev zlib1g-dev</pre></blockquote><p>Download and install libwww:</p><blockquote style="margin-left: 2.4em;"><pre>mkdir /home/source &amp;&amp; cd /home/source
+wget http://mirror.ovh.net/ubuntu//pool/universe/w/w3c-libwww/libwww-ssl0_5.4.0-11build2_i386.deb
+wget http://mirror.ovh.net/ubuntu//pool/universe/w/w3c-libwww/libwww-dev_5.4.0-11build2_i386.deb
+sudo dpkg -i libwww-dev_5.4.0-11build2_i386.deb libwww-ssl0_5.4.0-11build2_i386.deb</pre></blockquote><p>Download and build luabind:</p><blockquote style="margin-left: 2.4em;"><pre>wget http://ovh.dl.sourceforge.net/project/luabind/luabind/0.9/luabind-0.9.tar.gz
+tar xvfz luabind-0.9.tar.gz
+cd luabind-0.9
+sudo bjam --prefix=/usr/local install</pre></blockquote><p>Download ryzom source code:</p><blockquote style="margin-left: 2.4em;"><pre>mkdir /home/ryzom &amp;&amp; cd /home
+hg clone http://ryzom.hg.sourceforge.net:8000/hgroot/ryzom/ryzom
+</pre></blockquote><a name="Build-Ryzom-OpenShard-server" rel="nofollow"></a><h2 id="EverythingServerUbuntu-BuildRyzomOpenShardserver">Build Ryzom OpenShard server</h2><p>Set environment variable to bash:</p><blockquote style="margin-left: 2.4em;"><pre>echo &quot;export RYHOME=/home/ryzom/code&quot; &gt;&gt; /home/.bashrc
+echo &quot;export RYZOM_PATH=/home/ryzom/code/ryzom&quot; &gt;&gt; /home/.bashrc
+echo &quot;export PATH=\$PATH:\$RYZOM_PATH/tools/scripts/linux&quot; &gt;&gt; /home/.bashrc
+. /home/.bashrc
+</pre></blockquote><p>Configuration option are set to build only nel &amp; server (in static: <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/BuildForLinuxCmake#Server-Chain-Crashing" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/BuildForLinuxCmake#Server-Chain-Crashing</a>see also <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/CMakeOptions?parent=EverythingServerUbuntu" rel="nofollow">CMakeOptions</a>):</p><blockquote style="margin-left: 2.4em;"><pre>mkdir $RYHOME/build &amp;&amp; cd $RYHOME/build
+cmake -DWITH_NEL=ON -DWITH_RYZOM_SERVER=ON -DWITH_STATIC=ON -DWITH_STATIC_DRIVERS=ON \
+-DWITH_RYZOM_CLIENT=OFF -DWITH_DRIVER_OPENGL=OFF -DWITH_DRIVER_OPENAL=OFF -DWITH_SOUND=OFF \
+-DWITH_NEL_TOOLS=OFF -DWITH_RYZOM_TOOLS=OFF -DWITH_NEL_TESTS=OFF -DWITH_NEL_SAMPLES=OFF ..</pre></blockquote><p>Build and install:</p><blockquote style="margin-left: 2.4em;"><pre>make -j3
+sudo make install</pre></blockquote><p>Copy the compiled binaries to their proper locations:</p><blockquote style="margin-left: 2.4em;"><pre>cp $RYHOME/build/bin/ryzom_admin_service $RYZOM_PATH/server/src/ryzom_admin_service/ryzom_admin_service
+cp $RYHOME/build/bin/ryzom_ai_service $RYZOM_PATH/server/src/ai_service/ai_service
+cp $RYHOME/build/bin/ryzom_backup_service $RYZOM_PATH/server/src/backup_service/backup_service
+cp $RYHOME/build/bin/ryzom_dynamic_scenario_service $RYZOM_PATH/server/src/dynamic_scenario_service/dynamic_scenario_service
+cp $RYHOME/build/bin/ryzom_entities_game_service $RYZOM_PATH/server/src/entities_game_service/entities_game_service
+cp $RYHOME/build/bin/ryzom_frontend_service $RYZOM_PATH/server/src/frontend_service/frontend_service
+cp $RYHOME/build/bin/ryzom_gpm_service $RYZOM_PATH/server/src/gpm_service/gpm_service
+cp $RYHOME/build/bin/ryzom_ios_service $RYZOM_PATH/server/src/input_output_service/input_output_service
+cp $RYHOME/build/bin/ryzom_log_analyser_service $RYZOM_PATH/server/src/log_analyser_service/log_analyser_service
+cp $RYHOME/build/bin/ryzom_logger_service $RYZOM_PATH/server/src/logger_service/logger_service
+cp $RYHOME/build/bin/ryzom_mail_forum_service $RYZOM_PATH/server/src/mail_forum_service/mail_forum_service
+cp $RYHOME/build/bin/ryzom_mirror_service $RYZOM_PATH/server/src/mirror_service/mirror_service
+cp $RYHOME/build/bin/ryzom_naming_service $RYZOM_PATH/server/src/ryzom_naming_service/ryzom_naming_service
+cp $RYHOME/build/bin/ryzom_pd_support_service $RYZOM_PATH/server/src/pd_support_service/pd_support_service
+cp $RYHOME/build/bin/ryzom_persistant_data_service $RYZOM_PATH/server/src/persistant_data_service/persistant_data_service
+cp $RYHOME/build/bin/ryzom_reference_builder_service $RYZOM_PATH/server/src/pd_reference_builder/pd_reference_builder
+cp $RYHOME/build/bin/ryzom_session_browser_service $RYZOM_PATH/server/src/session_browser_server/session_browser_server
+cp $RYHOME/build/bin/ryzom_shard_unifier_service $RYZOM_PATH/server/src/shard_unifier_service/shard_unifier_service
+cp $RYHOME/build/bin/ryzom_tick_service $RYZOM_PATH/server/src/tick_service/tick_service
+cp $RYHOME/build/bin/ryzom_welcome_service $RYZOM_PATH/server/src/ryzom_welcome_service/ryzom_welcome_service</pre></blockquote><a name="Configure-Ryzom-OpenShard-server" rel="nofollow"></a><h2 id="EverythingServerUbuntu-ConfigureRyzomOpenShardserver">Configure Ryzom OpenShard server</h2><p>Fix shell problems:</p><blockquote style="margin-left: 2.4em;"><pre>sed -i 's:/bin/sh:/bin/bash:g' $RYZOM_PATH/tools/scripts/linux/shard
+sed -i 's:/bin/sh:/bin/bash:g' $RYZOM_PATH/server/shard.screen.rc</pre></blockquote><p>Edit different files to match our server configuration :</p><p><strong>FSListenHost = &quot;your.server.ip.adress&quot;;</strong></p><blockquote style="margin-left: 2.4em;"><pre>nano $RYZOM_PATH/server/frontend_service.cfg</pre></blockquote><p><strong>define('NELTOOL_SYSTEMBASE','/home/ryzom/code/ryzom/tools/server/admin/');</strong></p><blockquote style="margin-left: 2.4em;"><pre>nano $RYZOM_PATH/tools/server/admin/config.php</pre></blockquote><p><strong>$LogRelativePath = './logs';</strong></p><blockquote style="margin-left: 2.4em;"><pre>nano $RYZOM_PATH/tools/server/www/login/config.php</pre></blockquote><p>Create missing directory and set permissions:</p><blockquote style="margin-left: 2.4em;"><pre>mkdir $RYZOM_PATH/server/save_shard/rrd_graphs/
+mkdir $RYZOM_PATH/tools/server/www/login/logs/
+chmod o+w $RYZOM_PATH/tools/server/www/login/logs/
+chmod o+w $RYZOM_PATH/tools/server/admin/graphs_output</pre></blockquote><blockquote style="margin-left: 2.4em;"><pre>cp -r $RYZOM_PATH/tools/server/admin/templates/default $RYZOM_PATH/tools/server/admin/templates/default_c
+chmod o+w $RYZOM_PATH/tools/server/admin/templates/default_c</pre></blockquote><a name="Configure-Apache2-Web-Server-38-MySQL-Database" rel="nofollow"></a><h2 id="EverythingServerUbuntu-ConfigureApache2WebServer&amp;MySQLDatabase">Configure Apache2 Web Server &amp; MySQL Database</h2><p>Replace the content with: <a class="external-link" href="http://dev.ryzom.com/attachments/1150/default" rel="nofollow">http://dev.ryzom.com/attachments/1150/default</a></p><blockquote style="margin-left: 2.4em;"><pre>sudo nano /etc/apache2/sites-available/default</pre></blockquote><p>Restart apache2 service:</p><blockquote style="margin-left: 2.4em;"><pre>sudo service apache2 restart</pre></blockquote><p>Then, go to: <a class="external-link" href="http://your.server.ip.adress/phpmyadmin" rel="nofollow">http://your.server.ip.adress/phpmyadmin</a> and import <a class="external-link" href="http://dev.ryzom.com/attachments/1151/ryzom.sql" rel="nofollow">http://dev.ryzom.com/attachments/1151/ryzom.sql</a> to setup the database.</p><a name="Run-the-Shard" rel="nofollow"></a><h2 id="EverythingServerUbuntu-RuntheShard">Run the Shard</h2><blockquote style="margin-left: 2.4em;"><pre>shard start</pre></blockquote><ul><li>The <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/Shard?parent=EverythingServerUbuntu" rel="nofollow">Shard</a> is running in screen, so you can monitor each of the running service by: CTRL+A, N</li><li>Alternatively, you can use the web-<a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/Admin?parent=EverythingServerUbuntu" rel="nofollow">Admin</a> interface: <a class="external-link" href="http://your.server.ip.adress/" rel="nofollow">http://your.server.ip.adress</a> (default login: guest/guest or admin/guest)</li></ul>To stop the Shard:<ul><li>detached screen by pressing CTRL+A, D</li></ul><blockquote style="margin-left: 2.4em;"><pre>shard stop</pre></blockquote><a name="Ressources" rel="nofollow"></a><h2 id="EverythingServerUbuntu-Ressources">Ressources</h2><ul><li><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/Admin?parent=EverythingServerUbuntu" rel="nofollow">Admin</a></li><li><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/Shard?parent=EverythingServerUbuntu" rel="nofollow">Shard</a></li><li><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/OpenShard?parent=EverythingServerUbuntu" rel="nofollow">OpenShard</a></li><li><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/ShardCommands?parent=EverythingServerUbuntu" rel="nofollow">ShardCommands</a></li><li><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/ConnectingShardFromInternetAndLAN?parent=EverythingServerUbuntu" rel="nofollow">ConnectingShardFromInternetAndLAN</a></li><li><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/ServiceArchitecture?parent=EverythingServerUbuntu" rel="nofollow">ServiceArchitecture</a></li><li><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/ClientConnectErrors?parent=EverythingServerUbuntu" rel="nofollow">ClientConnectErrors</a></li><li>Wrote using: <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/EverythingServerDebian5?parent=EverythingServerUbuntu" rel="nofollow">EverythingServerDebian5</a>, <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/ConfigureForLinux?parent=EverythingServerUbuntu" rel="nofollow">ConfigureForLinux</a>, <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/BuildForLinuxCmake?parent=EverythingServerUbuntu" rel="nofollow">BuildForLinuxCmake</a> and <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/CMakeOptions?parent=EverythingServerUbuntu" rel="nofollow">CMakeOptions</a></li></ul></div><div class="attachments"><p><a class="external-link" href="http://dev.ryzom.com/attachments/download/1150/default?class=icon+icon-attachment" rel="nofollow">default</a> - /etc/apache2/sites-available/default | Web server config <span class="size">(1.1 kB)</span> <span class="author" style="color: rgb(136,136,136);">JulFX, 12/20/2010 01:05 pm</span></p><p><a class="external-link" href="http://dev.ryzom.com/attachments/download/1151/ryzom.sql?class=icon+icon-attachment" rel="nofollow">ryzom.sql</a> - ryzom.sql | Database to import in phpmyadmin <span class="size">(46.6 kB)</span> <span class="author" style="color: rgb(136,136,136);">JulFX, 12/20/2010 01:05 pm</span></p></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Plugins Management for AMS</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Web-Services_24248349.html">Web Services</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Account-Management-System_13729793.html">Account Management System</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Plugins Management for AMS
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Shubham Meena</span> on Aug 18, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="PluginsManagementforAMS-AMSpluginRequirementsandfunctionalities.">AMS plugin Requirements and functionalities.</h1><p>The following are AMS Plugin Requirements and functionalities for users and developers.</p><h2 id="PluginsManagementforAMS-PluginManagement:FilesincludedintheAMS">Plugin Management: Files included in the AMS</h2><p>These are the files that must be in the plugins folder: <br/> –&gt; . <strong>info</strong> – This file contains the information related to plugins and is described in below section. <br/> –&gt; <strong>Plugin_Name.php</strong> – This file contains the hooks for the plugins . For more info related to hooks see last section: creating hooks.</p><h2 id="PluginsManagementforAMS-PluginManagement:SupportableExtensions">Plugin Management: Supportable Extensions</h2><p>Plugin management system always looks for the Plugins which are compressed with .zip extension.If the uploaded plugin is not a file type of &quot;zip/application&quot;, it throws an error and stops updloading.</p><h2 id="PluginsManagementforAMS-PluginManagement:.infoFile">Plugin Management: .info File</h2><p>Plugins always with a .info file inside it which contains the information related to plugins which will be displayed below, otherwise installation will not proceed further. <br/> <strong>-----—</strong> Content of the .info File-------— <br/> <strong>PluginName</strong> = Sample Plugin <br/> <strong>Description</strong> = Sample Plugin shows sample <br/> <strong>Version</strong> = 1.0.0 <br/> <strong>TemplatePath</strong> = Path to the template <br/> <strong>Type</strong> = Manual or Automatic <br/> <br/> If this is an update there must be a field in the .info file <br/> <strong>UpdateInfo</strong> = what is updated?</p><h2 id="PluginsManagementforAMS-PluginManagement:Versioning">Plugin Management: Versioning</h2><p>For all plugins we have used semantic versioning <br/> –&gt;Format: X.Y.Z ,X-&gt;Major, Y-&gt;Minor, Z-&gt;Patch <br/> –&gt;change in the X Y &amp; Z values refer the type of change in the plugin. <br/> –&gt;for initial development only Minor an Patch MUST be 0. <br/> –&gt;if there is bug fix then there MUST be an increment in the Z value. <br/> –&gt;if there is change in the functionality or addition of new functionality <br/> –&gt;then there MUST be an increment in the Y value. <br/> –&gt;When there is increment in the X value , Y and Z MUST be 0. <br/> –&gt;comparing if there is some change <br/> –&gt;For more info refer: <a href="https://semver.org" class="external-link" rel="nofollow">https://semver.org</a></p><h2 id="PluginsManagementforAMS-PluginManagement:NamingConventions">Plugin Management: Naming Conventions</h2><p>–&gt; The plugin folder and hooks file must have same names in the format <br/> -—&gt; Plugin Folder name = &quot;Sample_Plugin&quot; <br/> -—&gt; Plugin hooks file = &quot;Sample_Plugin.php&quot; <br/> –&gt; All the fields in the .info file must follow the pattern as written in sample above.</p><h2 id="PluginsManagementforAMS-PluginManagement:InstallingNewplugins">Plugin Management: Installing New plugins</h2><p>To install a plugin we have to upload the plugin compressed with zip extension.There is an option to Install Plugin in the AMS plugins template which redirects the admin to the uploading pannel. Here, in uploading pannel user uploads the plugin which he want to install and an option to install will occur when uploads finished. Now, admin select the option to install plugin , AMS starts checking for the .info file and compare names for the plugin folder with hook file. If all successfully completed without error your plugin is installed.</p><h2 id="PluginsManagementforAMS-PluginManagement:ActivatePlugin">Plugin Management: Activate Plugin</h2><p>When a plugin is installed now you can perform many actions on it, one of them is Activate plugin. When admin selects Activate Plugin option , AMS start executing hooks available in the Plugin.</p><h2 id="PluginsManagementforAMS-PluginManagement:DeactivatePlugin">Plugin Management: Deactivate Plugin</h2><p>When the admin wants to deactivate a running Plugin , Deactivate Plugin option can help him out.</p><h2 id="PluginsManagementforAMS-PluginManagement:DeletePlugin">Plugin Management: Delete Plugin</h2><p>When a admin want to Delete a plugin from the AMS , he must have to check if the plugin is activated or not. <br/> if active then to use delete option he must have to deactivate that plugin. <br/> if inactive then the delete option is already there.</p><h2 id="PluginsManagementforAMS-PluginManagement:InstallUpdate">Plugin Management: Install Update</h2><p>If admin wants to install the update follow the following steps: <br/> –&gt; Modify the changes or write the code which need to be added. <br/> –&gt; Improve the Versioning by following the Versioning sections. <br/> –&gt; Add a field 'UpdateInfo' (as described above in .info file section) in the .info file. <br/> –&gt; compress the plugin again with zip extension and upload it in the Install Plugin part. <br/> <br/> When the upload is validated , the update is added to the updates template with proper information provided. If admin wants to apply update to the plugin , he have to select the Update option.</p><h1 id="PluginsManagementforAMS-CreatingPluginsforAMS:">Creating Plugins for AMS:</h1><h2 id="PluginsManagementforAMS-CreatingLocalandGlobalVariables">Creating Local and Global Variables</h2><p><strong>Global</strong> <strong>Variables:</strong> <br/> –&gt; These variables are defined to store the Global information or information that are usable Globally in AMS. <br/> –&gt; These must be an array to store data with key =&gt; value pair. <br/> –&gt; This is the only variable which is returned after going through all hooks. <br/> –&gt; Sample: <br/> <br/> <strong>$return_set</strong> <strong>=</strong> <strong>array()</strong>; <br/> <br/> All the information that hooks return will store in it to use with smarty loader or other functionalities. <br/> –&gt; Field that must be defined to display in menu bar : <br/> <br/> <strong>$return_set</strong>[ <strong>'menu_display'</strong>] <strong>=</strong> <strong>'Name</strong> <strong>to</strong> <strong>display</strong> <strong>in</strong> <strong>menu</strong> <strong>bar'</strong> <br/> <br/> <br/> <strong>Local</strong> <strong>Variables:</strong> <br/> –&gt; These variables are defined to store the local information or information that are usable in hooks. <br/> –&gt; It is used to store values which we get from GET and POST requests. <br/> –&gt; These must be an array to store data with key =&gt; value pair. <br/> –&gt; Sample: <br/> <br/> <strong>$var_set</strong> <strong>=</strong> <strong>array()</strong>; <br/> <br/> All the information that needs to be usable in hooks is stored in this local array.</p><h2 id="PluginsManagementforAMS-CreatingGlobalHooks">Creating Global Hooks</h2><p><strong>Defining</strong> <strong>Hooks:</strong> <br/> –&gt; Hooks are defined as <strong>$PluginName_hook_task()</strong>. <br/> –&gt; Where <strong>$PluginName</strong> must be same as the file name in which hooks are defined. <br/> Example: <br/> –&gt; <strong>Display</strong> <strong>hook:</strong> <br/> <br/> <strong>function</strong> <strong>PluginName_hook_display()</strong> <br/> <strong>{</strong> <br/> <strong>$return_set</strong>[ <strong>'menu_display'</strong>] <strong>=</strong> <strong>'PluginName'</strong> <br/> <strong>}</strong> <br/> <br/> –&gt; For creating hooks for storing and fetching data from databases. You have to define hook like <strong>$PluginName_hook_store_db()</strong> or <strong>$PluginName_hook_get_db()</strong>, Then create the object of the <a class="el" title="Handles the database connections. " rel="nofollow">DBLayer</a> class present in AMS libraries.</p><p><br/> <strong>–&gt;</strong> <strong>One</strong> <strong>Global</strong> <strong>hook</strong> <strong>must</strong> <strong>always</strong> <strong>be</strong> <strong>in</strong> <strong>hooks</strong> <strong>list</strong> <strong>that</strong> <strong>will</strong> <strong>return</strong> <strong>the</strong> <strong>Global</strong> <strong>variables</strong>.</p><h2 id="PluginsManagementforAMS-CreatingLocalHooks">Creating Local Hooks</h2><p><strong>Defining</strong> <strong>Hooks:</strong> <br/> –&gt; Hooks are defined as <strong>hook_task</strong>( <strong>$param</strong>, ..). <br/> –&gt; Where <strong>$param</strong> must be the values stored in Local variables. <br/> Example: <br/> –&gt; <strong>cron</strong> <strong>hook:</strong> <br/> <br/> <strong>function</strong> <strong>hook_set_cron</strong>( <strong>$var_set['connection</strong>'], <strong><strong>$var_set['</strong>path</strong>'], <strong><strong>$var_set['</strong>handle']</strong>, <strong><strong>$var_set['</strong>cron_file']</strong> ) <br/> <strong>{</strong> <br/> ... <strong>statements</strong> ...... <br/> <strong>}</strong> <br/> <br/> –&gt; Local hooks are created to set or use values from GET and POST request or stored values stored in local variables. <br/> –&gt; Local hooks are called according to requests made by the server.(for more info see sample apps at the end of this section)</p><h2 id="PluginsManagementforAMS-PluginsAlreadyinstalledwithAMS">Plugins Already installed with AMS</h2><p>These plugins are already installed with AMS:<br/> <strong>–&gt;</strong> <strong><a class="el" rel="nofollow">Achievements</a></strong><br/> <strong>–&gt;</strong> <strong><a class="el" rel="nofollow">API_key_management</a></strong></p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

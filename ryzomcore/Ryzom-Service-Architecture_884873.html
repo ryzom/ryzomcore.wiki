@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Ryzom Service Architecture</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Ryzom Service Architecture
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span> on Oct 11, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="RyzomServiceArchitecture-ServiceArchitecture">Service Architecture</h1><h2 id="RyzomServiceArchitecture-Terminology">Terminology</h2><ul><li><strong>Server</strong>: We often use this word to refer to physical server.</li><li><strong>Shard</strong>: This is an instance of the Ryzom universe. Currently, we have 3 shards, one for the French community, one for the German one and the last one for people who speak English. All shards are independent and there's almost no link between shards.</li><li><strong>Service</strong>: A service is an executable, that is running on Servers. For example, we have a service that manage the AI. We can create heterogeneous shards with some Windows server and GNU/Linux server where some service will run on the Windows and other on the GNU/Linux.</li></ul><p>The architecture is completely modular. In 2004, a Ryzom shard ran on 8 servers and now with the power of new computer we can run the same shard on a unique server.</p><h2 id="RyzomServiceArchitecture-RyzomServices">Ryzom Services</h2><p>Here is a list of what the services do in Ryzom:</p><ul><li><strong>AES (Admin Executor Service)</strong> : There's one AES per physical server. It manages the shard by launching other services on the server, kill them, get some information about the services.</li><li><strong>AS (Admin Service)</strong> : There's one AS that coordinate all AES. It's the central point to get/send command to AES.</li><li><strong>AIS (AI Service)</strong> : We can have one or more AIS per shard. The goal of this service is to handle the AI in Ryzom. An AIS is responsible for a geographic area. For example, in Ryzom, we have 6 AIS, one per continent.</li><li><strong>BMS (Backup Manager Service)</strong> : There's 2 BMS (a master and a slave) for all the shards. They manage the saving/loading of data like player characters, guilds... Data are saved in the hard disk using specific file format.</li><li><strong>EGS (Entities Game Service)</strong> : One per shard. It manages all players state, game play rules, missions, items, guilds, ... It's a central point service.</li><li><strong>GPMS (Global Position Manager Service)</strong> : One per shard. It knows where all entities (players, ai) are and check collision.</li><li><strong>IOS (Input Output Service)</strong> : One per shard. Manage all chats, texts, localizations...</li><li><strong>NS (Naming Service)</strong> : One per shard. It's a low level service that coordinate all other services. It knows which services are launched, on which port, it's like a yellow page.</li><li><strong>WS (Welcome Service)</strong> : One per shard. Used in the login process, this service check and route the player to the good FES.</li><li><strong>TS (Tick Service)</strong> : One per shard. A simple service that manage the game time and sync all services.</li><li><strong>MS (Mirror Service)</strong> : One per server. A service that use shared memory and communication to sync data across servers so all services can access quickly to all necessary information.</li><li><strong>SU (Shard Unifier Service)</strong> : One. Manage the things that are not related to a specific shard. For example, teleporting a player from a shard to another shard. Also manage the login of players.</li><li><strong>FES (Front End Service)</strong> : One or more per shard. It's the interface with the Ryzom client. It handles the messages and route them to the necessary service. If you have 2 FES on a shard, clients connection will be spread equally on both service.</li><li><strong>SBS (Session Browser Service)</strong> : Same number as FES. It manages sessions (mainly used by the Ring).</li><li><strong>MFS (Mail Forum Service)</strong></li><li><strong>LGS (LogGer Service)</strong></li><li><strong>DSS (Dynamic Scenario Service)</strong></li><li><strong>PDSS (Persistent Data Service)</strong> : Create some archive to backup regularly the stored files that contains player character information and also be able to extract some information to do some stats or tests. (not use)</li><li><strong>MOS (MOnitor Service)</strong> (not use)</li><li><strong>LAS (Log Analyser Service)</strong> (not use)</li><li><strong>RBS (Reference Builder Service)</strong> (not use)</li></ul>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Adding In Game Titles</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Adding In Game Titles
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 11, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="AddingInGameTitles-AddingTitles">Adding Titles</h1><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648313367 {padding: 0px;}
+div.rbtoc1574648313367 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648313367 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648313367'>
+<ul class='toc-indentation'>
+<li><a href='#AddingInGameTitles-AddingTitles'>Adding Titles</a>
+<ul class='toc-indentation'>
+<li><a href='#AddingInGameTitles-AddingTitleTranslationEntries'>Adding Title Translation Entries</a></li>
+<li><a href='#AddingInGameTitles-UpdatingtheUnblockSheet'>Updating the Unblock Sheet</a></li>
+<li><a href='#AddingInGameTitles-UpdateCode'>Update Code</a></li>
+</ul>
+</li>
+</ul>
+</div></p><p>Adding in-game titles to Ryzom Core is a pretty simple process. In the course of this article we'll ignore the translation pipeline and modify the language files directly.</p><p>Titles are comprised of two primary components:</p><ul><li>An entry in the translation words file: <em>title_words_XX.txt</em></li><li>An entry in unblock.titles sheet.</li></ul><h2 id="AddingInGameTitles-AddingTitleTranslationEntries">Adding Title Translation Entries</h2><p>The first step is to determine the unique string that will identify your title. For example perhaps you want to be able to grant key members of your community a special title that lets new players know they can ask that person for help. Lets call this new title <em>pc_master_helper</em>. The translation language files for titles are pretty simple. They have three columns:</p><ol><li>title_id</li><li>name</li><li>women_name</li></ol><p>The third column, <em>women_name</em>, is optional. This is used for titles in which the gender of the title-bearer affects the title content. These files are <strong>tab-delimited</strong> files with the column names at the top. They can be edited in a piece of software such as <em>Microsoft Excel</em> or <em>LibreOffice Calc</em>. You can also use the <em>Ryzom Translation Manager</em> plugin. </p><div class="confluence-information-macro confluence-information-macro-warning"><span class="aui-icon aui-icon-small aui-iconfont-error confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>The text may contain unicode characters, such as in the foreign langauge files like <em>ru</em>, and the editor must be capable of saving <a href="http://en.wikipedia.org/wiki/UTF-8" class="external-link" rel="nofollow">UTF-8</a> files.</p></div></div><p> </p><p>To continue with our example we would add a new title to the end of the file like this:</p><pre>title_id        name    women_name
+pc_master_helper    Master Helper
+</pre><p> </p><p>If you are not using the full translation pipeline (Translation Manager, Translation Tool and/or WebTT) then you will want to edit the <em>wk</em> file and the <em>en</em>file plus any other languages you are presently supporting (e.g. fr, ru, de, etc.)</p><h2 id="AddingInGameTitles-UpdatingtheUnblockSheet">Updating the Unblock Sheet</h2><p>In addition to defining the title string(s) you will also need to create an entry in the unblock sheet to define how these titles are unlocked and made available to players. The primary sheet is called <em>unblock.titles</em> and is typically located in<em>code/ryzom/common/data_leveldesign/leveldesign/game_element/xp_table</em>. It is not required that this sheet exists here, just that it is somewhere in the<em>game_element</em> tree.</p><p>There is a huge variety of ways that a title can be unblocked:</p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><strong>Unlock Keyword</strong></td><td class="confluenceTd"><strong>Description</strong></td></tr><tr><td class="confluenceTd">SkillsNeeded</td><td class="confluenceTd">Limits to skill level specified. List of skill family and level combinations</td></tr><tr><td class="confluenceTd">BricksNeeded</td><td class="confluenceTd">Limits to the list of bricks. Space delimited list of brick sheet names.</td></tr><tr><td class="confluenceTd">ItemsNeeded</td><td class="confluenceTd">Limits to the items listed. Items are listed in pairs of sheet name and quality.</td></tr><tr><td class="confluenceTd">MinFames</td><td class="confluenceTd">Limits to minimum fame levels. Faction and fame level combinations.</td></tr><tr><td class="confluenceTd">MaxFames</td><td class="confluenceTd">Limits to maximum fame levels. Faction and fame level combinations.</td></tr><tr><td class="confluenceTd">CivNeeded</td><td class="confluenceTd">Limits to civ allegiances.</td></tr><tr><td class="confluenceTd">CultNeeded</td><td class="confluenceTd">Limits to cult allegiances.</td></tr><tr><td class="confluenceTd">CharOldness</td><td class="confluenceTd">Limits based on character age. Time in seconds since 1970 (epoch.)</td></tr><tr><td class="confluenceTd">CharPlayedTime</td><td class="confluenceTd">Limits based on character time played. Time in seconds since 1970 (epoch.)</td></tr><tr><td class="confluenceTd">AccountOldness</td><td class="confluenceTd">Limits based on account age. Time in seconds since 1970 (epoch.)</td></tr><tr><td class="confluenceTd">AuthorRating</td><td class="confluenceTd">Limits based on Ring author ratings.</td></tr><tr><td class="confluenceTd">AMRating</td><td class="confluenceTd">Limits based on Ring AM ratings.</td></tr><tr><td class="confluenceTd">OrganizerRating</td><td class="confluenceTd">Limits based on Ring organizaer ratings.</td></tr><tr><td class="confluenceTd">Reserved</td><td class="confluenceTd">Limits use entirely.</td></tr></tbody></table></div><p>Lets say that we'll going to assign a brick to allow a player to use the new title, &quot;Master Helper.&quot; Creating the <em>sbrick</em>, which should be located in <em>code/ryzom/common/data_leveldesign/leveldesign/game_element/sbrick/title</em> is a pretty trivial matter. In the EGS console you can use the <em>learnBrick</em>command to 'teach' an entity the brick. Assuming we made <em>pc_master_helper.sbrick</em> here's what the entry in <em>unblock.titles</em> would look like:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;STRUCT&gt;
+    &lt;!-- This value references the title_id in the translation worksheet. --&gt;
+    &lt;ATOM Name=&quot;Title&quot; Value=&quot;pc_master_helper&quot;/&gt;
+    
+    &lt;!-- This value references the sbrick sheet. --&gt;
+    &lt;ATOM Name=&quot;BricksNeeded&quot; Value=&quot;pc_master_helper&quot;/&gt;
+&lt;/STRUCT&gt; </pre>
+</div></div><p> </p><h2 id="AddingInGameTitles-UpdateCode">Update Code</h2><p>You can use pre-generated title strings like <em>Title00066</em> but failing that you will have to add an entry into <em>ECharacterTitle</em> in the<em>code/ryzom/common/src/game_share/character_title.h</em> file. The title <strong>must</strong> be added <strong>to the end</strong> of the enum and the enum name must match the <em>title_id</em>.</p><div class="confluence-information-macro confluence-information-macro-note"><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>We have opened an issue with the goal of eliminating this hard-coded requirement.</p></div></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

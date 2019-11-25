@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Building land created with the world editor using the build pipeline ( WIP )</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Leveldesign-Guide_24248361.html">Leveldesign Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Building land created with the world editor using the build pipeline ( WIP )
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified by <span class='editor'> Tim Weatherford</span> on Mar 30, 2018
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648425159 {padding: 0px;}
+div.rbtoc1574648425159 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648425159 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648425159'>
+<ul class='toc-indentation'>
+<li><a href='#Buildinglandcreatedwiththeworldeditorusingthebuildpipeline(WIP)-1.Setup'>1. Setup</a></li>
+<li><a href='#Buildinglandcreatedwiththeworldeditorusingthebuildpipeline(WIP)-1a.)MovingExecutables'>1a.) Moving Executables</a></li>
+<li><a href='#Buildinglandcreatedwiththeworldeditorusingthebuildpipeline(WIP)-2.)Building'>2.) Building</a></li>
+</ul>
+</div></p><p><br/></p><p>This article is the sequel to <a href="https://ryzomcore.atlassian.net/wiki/spaces/RC/pages/19365953/Adding+new+land" rel="nofollow">CreatingNewLand</a>, it explains how to build the land you created using the build pipeline.</p><p><br/></p><h3 id="Buildinglandcreatedwiththeworldeditorusingthebuildpipeline(WIP)-1.Setup">1. Setup</h3><p>a.) Go to R:\code\ryzom\tools\build_gamedata\workspace\continents and create a new sub-directory with the same name as your land.<br/>b.) Copy all the .py and .cfg files from R:\code\ryzom\tools\build_gamedata\workspace\continents\newbieland to this new sub-directory.<br/>c.) Change all references to &quot;newbieland&quot; in those files to your land's name ( you can for example mass replace the word &quot;newbieland&quot; ).<br/>d.) Open process.py with an editor.<br/>e.) Find the line &quot;ZoneRegions += [ [ &quot;65_bz&quot; ] + [ &quot;77_cs&quot; ] ]&quot; and change the &quot;65_bz&quot; and &quot;77_cs&quot; values to the zone values you wrote down in the previous howto in II.2.f.) Remember to type lowercase letters!<br/>f.) Find the lines &quot;RbankZoneUl = &quot;65_BZ&quot; and &quot;RbankZoneDr = &quot;77_CS&quot;. Change the values to the same as above, but with uppercase!<br/>g.) Open properties_base.cfg with an editor.<br/>h.) Find the option &quot;sun_center&quot; and change the coordinates to your land's center coordinates in the world editor.<br/>i.) Go to R:\code\ryzom\tools\build_gamedata\workspace and open projects.py with an editor.<br/>j.) Find and duplicate the line starting with &quot;ProjectsToProcess += [ &quot;continents/newbieland&quot; ] &quot;. The duplicate must come after the original one.<br/>k.) Edit the duplicate, change the word &quot;newbieland&quot; to your land's name.<br/>l.) Find and duplicate the lines</p><pre>InstallShardDataCollisionsDirectories += [ &quot;newbieland_ai&quot; ]
+InstallShardDataCollisionsDirectories += [ &quot;newbieland_ig&quot; ]
+InstallShardDataCollisionsDirectories += [ &quot;newbieland_pacs&quot; ]
+</pre><p>( they must come after the original ones )</p><p>m.) Edit the duplicate, change all the words &quot;newbieland&quot; to your land's name.<br/>o.) Find and duplicate the lines</p><pre>ICNewbieland = { }
+ICNewbieland[&quot;Name&quot;] = &quot;newbieland&quot; 
+ICNewbieland[&quot;UnpackTo&quot;] = None
+ICNewbieland[&quot;IsOptional&quot;] = 1
+ICNewbieland[&quot;IsIncremental&quot;] = 1
+ICNewbieland[&quot;Packages&quot;] = [ ]
+ICNewbieland[&quot;Packages&quot;] += [ [ &quot;newbieland_zones&quot;, [ ] ] ]
+ICNewbieland[&quot;Packages&quot;] += [ [ &quot;newbieland_shapes&quot;, [ ] ] ]
+ICNewbieland[&quot;Packages&quot;] += [ [ &quot;newbieland_pacs&quot;, [ ] ] ]
+ICNewbieland[&quot;Packages&quot;] += [ [ &quot;newbieland_maps&quot;, [ ] ] ]
+ICNewbieland[&quot;Packages&quot;] += [ [ &quot;newbieland_ig&quot;, [ ] ] ]
+InstallClientData += [ ICNewbieland ]
+</pre><p>( the duplicate must come after the original )</p><p>p.) Edit the duplicates, change all the words &quot;newbieland&quot; and &quot;Newbieland&quot;, to your land's name.<br/>q.) Copy the &quot;zoneligos&quot; and &quot;zones&quot; subdirectories from R:\code\ryzom\tools\leveldesign\install\continents\newbieland to W:\Database\Landscape\ligo\jungle<br/>r.) Copy your .land file from R:\code\ryzom\tools\leveldesign\install\continents\&lt;landname&gt; directory to W:\Database\Landscape\ligo\jungle<br/>s.) Run R:\code\nel\tools\build_gamedata\0_setup.py so the pipeline can set up the new project for the new land</p><p><br/></p><h3 id="Buildinglandcreatedwiththeworldeditorusingthebuildpipeline(WIP)-1a.)MovingExecutables">1a.) Moving Executables</h3><p>To successfuly build the data, a couple of executable files must be copied.</p><p>Copy the following files from R:\code\build\bin\Release to R:\code\nel\tools\build_gamedata</p><p><em>If certain files do not end with _r.exe, add it yourself.</em></p><pre>ai_build_wmap_r.exe
+anim_builder_r.exe
+bnp_maker_r.exe
+build_clod_bank_r.exe
+build_coldtex_r.exe
+build_coarse_mesh_r.exe
+build_far_bank_r.exe
+build_ig_boxes_r.exe
+build_indoor_rbank_r.exe
+build_interface_r.exe
+build_rbank_r.exe
+build_shadow_skin_r.exe
+exec_timeout_r.exe
+get_neighbors_r.exe
+hls_bank_make_r.exe
+ig_add_r.exe
+ig_elevation_r.exe
+ig_lighter_r.exe
+lightmap_optimizer_r.exe
+make_sheet_id_r.exe (This file can be found inside the make_sheet folder)
+panoply_maker_r.exe
+prim_export_r.exe
+tga_cut_r.exe
+tga2dds_r.exe
+zone_dependencies_r.exe
+zone_ig_lighter_r.exe
+zone_lighter_r.exe
+zone_welder_r.exe
+</pre><p>Then you will have to do a search for the following files are copy them to the same folder listed above.</p><pre>ai_build_wmap.cfg
+bnp-make-frontend.cfg
+build_ig_boxes.cfg
+build_indoor_rbank.cfg
+build_rbank.cfg
+ig_elevation.cfg
+make_sheet_id.cfg
+prim_export.cfg
+properties.cfg
+zone_lighter.cfg
+</pre><p><br/></p><h3 id="Buildinglandcreatedwiththeworldeditorusingthebuildpipeline(WIP)-2.)Building">2.) Building</h3><p>a.) Run R:\code\nel\tools\build_gamedata\export_build_install.py ( this is gonna take a long while ).</p><p>You may now move on to <a href="https://ryzomcore.atlassian.net/wiki/spaces/RC/pages/19366005/InstallingLandBuiltWithPipeline" rel="nofollow">Installing land built with the pipeline (WIP)</a></p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

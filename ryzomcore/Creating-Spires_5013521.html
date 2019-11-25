@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Creating Spires</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Creating-Your-Own-Game-Using-Ryzom-Core_884852.html">Creating Your Own Game Using Ryzom Core</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Creating Spires
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Feb 19, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648380493 {padding: 0px;}
+div.rbtoc1574648380493 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648380493 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648380493'>
+<ul class='toc-indentation'>
+<li><a href='#CreatingSpires-AboutSpires'>About Spires</a>
+<ul class='toc-indentation'>
+<li><a href='#CreatingSpires-PvPFlag'>PvP Flag</a></li>
+<li><a href='#CreatingSpires-ClaimingTerritories'>Claiming Territories</a></li>
+<li><a href='#CreatingSpires-SummoningaSpire'>Summoning a Spire</a></li>
+<li><a href='#CreatingSpires-LinkingRegions'>Linking Regions</a></li>
+<li><a href='#CreatingSpires-Spireslevels'>Spires levels</a></li>
+<li><a href='#CreatingSpires-Miscellaneous'>Miscellaneous</a>
+<ul class='toc-indentation'>
+<li><a href='#CreatingSpires-Respawn'>Respawn</a></li>
+<li><a href='#CreatingSpires-Teleportationtickets'>Teleportation tickets</a></li>
+<li><a href='#CreatingSpires-NPCGuards'>NPC Guards</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href='#CreatingSpires-CreatingSpires'>Creating Spires</a></li>
+</ul>
+</div></p><h1 id="CreatingSpires-AboutSpires">About Spires</h1><p>From a post entitled: <em>Global Faction PvP - Claiming Territories For Your Faction</em></p><div class="confluence-information-macro confluence-information-macro-note"><p class="title">Game Related Content</p><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p> A good chunk of this, especially the information about NPC guards, is related the the Ryzom game content and does not necessarily apply to the code available through Ryzom Core!</p></div></div><p> </p><p>All over the currently known territories of Atys, towers will be erected by those who want to claim lands for their own faction. Owning or loosing a land won't be without consequences, as the towers will grant special advantages to the members of the corresponding faction...</p><h2 id="CreatingSpires-PvPFlag">PvP Flag</h2><p>The first thing to keep in mind is the role of the PvP flag. You will only be affected by the rules and effects described in this document if you choose to enable it. This way, if you don't want to participate in the PvP conflict, you will be able to stay out of it – you will only be affected by the availability of respawn points and teleport tickets. However, there will be an interesting difference: there will be large battles all over the territory, which you will be able to watch safely.</p><h2 id="CreatingSpires-ClaimingTerritories">Claiming Territories</h2><p style="text-align: center;"><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" width="500" confluence-query-params="effects=border-simple,blur-border" src="attachments/5013521/5144581.jpg?effects=border-simple,blur-border&amp;width=500" data-image-src="attachments/5013521/5144581.jpg" data-unresolved-comment-count="0" data-linked-resource-id="5144581" data-linked-resource-version="2" data-linked-resource-type="attachment" data-linked-resource-default-alias="mapspiresfyros1.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="5013521" data-linked-resource-container-version="2" data-media-id="8688b623-7fc4-4992-b820-fe35b2730b18" data-media-type="file"></span><br/><em>Picture A – Example of the Fyros Land</em></p><p>We see on picture A that there is a base per region; their purpose is to host spires summoned by you. There is one base per region. Each base has a specific effect when activated by a faction (examples: bonus in melee damage, in Sap regeneration rate, etc.). This effect is automatically active in the whole region as soon as the spire has been taken, and will positively affect all PvP-flagged players of the faction which owns the spire, and negatively affect all PvP-flagged players of the opposing faction.</p><h2 id="CreatingSpires-SummoningaSpire">Summoning a Spire</h2><p>During a faction war, factions can create a spire on each base. It will give the control of the region to the faction which has summoned it. Once the spire in place, the region is considered as belonging to the faction owning the spire. Active altars and TP tickets in the region are only those of the faction who took control over that region.</p><p>To summon a spire, you will have to spend faction points gained by killing enemy players during faction wars or by destroying opposing spires. Faction points are centralized on a global pool. There are different kinds of spires with different effects (regeneration rates, characteristics, power, etc.) and unique spires (with a effect on resists, dodge/parry, etc.) available for the faction owning the most spires in all territories.</p><p>Each spire has many HP and a very high regeneration rate. There is a fixed global amount of HPs for all spires, distributed among all of them – the more spires you own, the less HP each of them has, thus making it increasingly defend to defend them.</p><h2 id="CreatingSpires-LinkingRegions">Linking Regions</h2><p>On <em>Picture A</em> you will notice a red line linking the spires numbered 1, 2, 3, 4 and 5: the same faction owns the five spires of five contiguous regions: Outlaw Canyon &gt; Sawdust Mines &gt; Savage Dunes &gt; Scorched Corridor &gt; Dunes of Exile.</p><p>When two spires belonging to the same faction are linked (contiguous regions) their effects are spread in all linked regions. On <em>Picture A</em> since the line is 1-2-3-4-5 all effects are active in the five regions of that line.</p><h2 id="CreatingSpires-Spireslevels">Spires levels</h2><p>Each active spire on a base is automatically <em>“level 1”</em>.</p><p>As you construct more spires their level will increase (see the table below) and the effect of these spires becomes stronger. If the number of owned spires decreases the spires' level will automatically decrease accordingly.</p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><th class="confluenceTh">Spire Leve</th><th class="confluenceTh">Spires Required</th></tr><tr><td class="confluenceTd">Level 1</td><td class="confluenceTd">1 spire</td></tr><tr><td class="confluenceTd">Level 2</td><td class="confluenceTd">5 spires</td></tr><tr><td class="confluenceTd">Level 3</td><td class="confluenceTd">15 spires</td></tr><tr><td class="confluenceTd">Level 4</td><td class="confluenceTd">25 spires</td></tr><tr><td class="confluenceTd">Level 5</td><td class="confluenceTd">35 spires</td></tr></tbody></table></div><p><br/><span style="font-size: 10.0pt;line-height: 13.0pt;">In Picture B, the opposing faction has captured the Scorched Corridor (2), breaking the 1-2-3-4-5 line. The line becomes only 3-4-5 (losing the effects from 1 and 2), and 1 becomes isolated (losing the four extra effects).</span></p><p style="text-align: center;"><span style="font-size: 10.0pt;line-height: 13.0pt;"> </span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" width="500" confluence-query-params="effects=border-simple,blur-border" src="attachments/5013521/5144583.jpg?effects=border-simple,blur-border&amp;width=500" data-image-src="attachments/5013521/5144583.jpg" data-unresolved-comment-count="0" data-linked-resource-id="5144583" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="mapspiresfyros2.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="5013521" data-linked-resource-container-version="2" data-media-id="2f206a6e-a49f-43af-8ce0-0d9d07c7756b" data-media-type="file"></span><br/><em>Picture B – Losing a base.</em></p><h2 id="CreatingSpires-Miscellaneous">Miscellaneous</h2><h3 id="CreatingSpires-Respawn">Respawn</h3><p>It is impossible to respawn in a region owned by an opposing faction. It is possible to respawn in a neutral region, a region controlled by one’s faction, or in one’s own capital.</p><h3 id="CreatingSpires-Teleportationtickets">Teleportation tickets</h3><p>It is impossible to use TP tickets when their destination is an area owned by an opposing faction. It is possible to use TP tickets in neutral areas, areas controlled by one’s faction, or in capitals.</p><h3 id="CreatingSpires-NPCGuards">NPC Guards</h3><p>Next to each spire there are 6 NPC guards and also officers in charge of warning the faction using a dedicated channel when a spire is under attack, destroyed or spawned. The level of these NPC guards doesn’t depend on the level of the area:</p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><th class="confluenceTh">Guard Type</th><th class="confluenceTh">Level</th></tr><tr><td class="confluenceTd">Elite Warrior</td><td class="confluenceTd"><span>250 (Defense 50)</span></td></tr><tr><td class="confluenceTd">Warrior</td><td class="confluenceTd"><span>250 (Defense 50)</span></td></tr><tr><td class="confluenceTd">Warrior</td><td class="confluenceTd"><span>250 (Defense 50)</span></td></tr><tr><td class="confluenceTd">Magician</td><td class="confluenceTd"><span>250 (Defense 50)</span></td></tr><tr><td class="confluenceTd">Magician</td><td class="confluenceTd"><span>250 (Defense 50)</span></td></tr><tr><td class="confluenceTd">Magician</td><td class="confluenceTd"><span>250 (Defense 50)</span></td></tr></tbody></table></div><h1 id="CreatingSpires-CreatingSpires">Creating Spires</h1><p>Spires are created at the root level of a primitive in World Editor and have a <em>point</em> associated with them.</p><p>Spires have the following properties:</p><ul><li>name</li><li>effect</li><li>neighbours</li><li>sheet_socle</li><li>sheet_spire</li></ul><p>Valid Effects:</p><ul><li>TotemStatsHP</li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemStatsSap</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemStatsSta</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemStatsFoc</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemRegenHP</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemRegenSap</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemRegenSta</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemRegenFoc</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemHarvestAgg</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemHarvestQty</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemHarvestZRs</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemCraftSuc</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemCombatRes</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemCombatPar</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemCombatCri</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemCombatMagOff</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemCombatMagDef</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemCombatMROff</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemCombatMRSpd</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemCombatDS</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemCombatArm</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemCombatPoZ</span></li><li><span style="font-size: 10.0pt;line-height: 13.0pt;">TotemMiscMov</span></li></ul><p><span style="font-size: 10.0pt;line-height: 13.0pt;">The <em>neighbours</em> are a list of the names of neighboring spires.</span></p><p>The <em>sheet_socle</em> parameter defines the default sheet for the spire - the default look.</p><p><span style="font-size: 10.0pt;line-height: 13.0pt;"><br/></span></p>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/5013521/5144582.jpg">mapspiresfyros1.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/5013521/5144581.jpg">mapspiresfyros1.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/5013521/5144583.jpg">mapspiresfyros2.jpg</a> (image/jpeg)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

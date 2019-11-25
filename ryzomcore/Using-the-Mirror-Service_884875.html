@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Using the Mirror Service</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Using the Mirror Service
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 11, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648363098 {padding: 0px;}
+div.rbtoc1574648363098 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648363098 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648363098'>
+<ul class='toc-indentation'>
+<li><a href='#UsingtheMirrorService-Summary'>Summary</a></li>
+<li><a href='#UsingtheMirrorService-DataSetsAvailable'>Data Sets Available</a></li>
+<li><a href='#UsingtheMirrorService-ConnectingaServicetoMS'>Connecting a Service to MS</a>
+<ul class='toc-indentation'>
+<li><a href='#UsingtheMirrorService-Callbacks'>Callbacks</a>
+<ul class='toc-indentation'>
+<li><a href='#UsingtheMirrorService-MirrorReadyCallbacks'>Mirror Ready Callbacks</a></li>
+</ul>
+</li>
+<li><a href='#UsingtheMirrorService-RetrievingDataSets'>Retrieving Data Sets</a></li>
+<li><a href='#UsingtheMirrorService-DeclaringProperties'>Declaring Properties</a></li>
+</ul>
+</li>
+<li><a href='#UsingtheMirrorService-UsingaDataSet'>Using a Data Set</a></li>
+<li><a href='#UsingtheMirrorService-Troubleshooting'>Troubleshooting</a></li>
+</ul>
+</div></p><h2 id="UsingtheMirrorService-Summary">Summary</h2><p>The Mirror Service is responsible for replicating data sets between multiple heterogeneous services. The <em>CMirror</em> class makes it possible for a service to share, access and modify the values of any property of any entity in a shard.</p><p>A property belongs to one dataset (see <em>CMirroredDataSet</em>) and is stored and addresses using a <em>TPropertyIndex</em>. An entity added in a dataset is stored and addressed using a <em>TDataSetRow</em>.</p><p>The mirror system handles the sharing of entities and the sharing of properties between services, using shared memory for services on the same physical machine, and network communication for remote services. It handles the notification (if required) of the service when a value has changed or an entity has been added or removed.</p><p>Several services are allowed to create distinct entities that have the same type (i.e. that will have the same dataset(s)). In a dataset, each service will have a specific range of rows to avoid conflicts. See <em>declareEntityTypeOwner()</em>, <em>addEntity()</em>, <em>removeEntity()</em>.</p><p>The datasets are loaded at <em>init()</em>. They can be browsed using <em>dsBegin()</em> and <em>dsEnd()</em>, and a specific dataset can be retrieved by name, <em>getDataSet()</em>.</p><p>The recommended way to use this class is to declare a <em>CMirror</em> object as a member of an instanciated singleton class. However, if you use it by declaring a static <em>CMirror</em> object, you must not forget to call the <em>release()</em> method in your release code.</p><h2 id="UsingtheMirrorService-DataSetsAvailable">Data Sets Available</h2><p>There are only three primary datasets available in Ryzom Core by default.</p><ul><li>pet</li><li>fame</li><li>fe_temp</li></ul><h2 id="UsingtheMirrorService-ConnectingaServicetoMS">Connecting a Service to MS</h2><h3 id="UsingtheMirrorService-Callbacks">Callbacks</h3><p>There are a number of callbacks available through the mirror system. Listed below are the available callbacks with example names. You are not required to use the callback name <em>cbMirrorIsReadyForInit</em> for example.</p><ul><li>(Required) <em>cbMirrorIsReadyForInit</em> - A callback that will be executed when the mirror is ready (level 1.)</li><li>(Optional) <em>cbMirrorReadyForAddEntity</em> - A callback that will be executed when the mirror is ready (level 2.)</li><li>(Required) <em>cbUpdate</em> - A callback that will be called for each game cycle (tick.)</li><li>(Optional) <em>cbSync</em> - A callback that will be called for each tick sync (first game cycle value)</li><li>(Optional) <em>cbRelease</em> - A callback that will be called when the service has requested to exit <strong>and</strong> it's okay to remove entities.</li><li>(Required) <em>cbProcessMirrorUpdates</em> - This callback will process the notifications of entity and property changes.</li></ul><h4 id="UsingtheMirrorService-MirrorReadyCallbacks">Mirror Ready Callbacks</h4><p>There are two stages that the mirror is ready at. These are referred to as &quot;level 1&quot; and &quot;level 2&quot; readiness.</p><p>At <em>level 1</em> readiness the mirror class is ready for dataset initialization. This means identifying the entity types your service owns, the data sets you're registered for and the properties and types of property access your service desires. All of this activity must take place in your <em>cbMirrorIsReadyForInit</em>function/callback.</p><p>The callback type is defined as:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">typedef void (*TMirrorReadyCallback) (CMirror*); </pre>
+</div></div><p> </p><p> </p><p>At <em>level 2</em> readiness the mirror class is ready for the management of entities such as adding entities. All of this activity should take place in your <br/><em>cbMirrorReadyForAddEntity</em> function/callback.</p><p>The callback type is also defined as:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">typedef void (*TMirrorReadyCallback) (CMirror*); </pre>
+</div></div><p> </p><p> </p><p>An implementation for a level 1 mirror raedy callback would look like this:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">void cbMirrorIsReady( CMirror *mirror ) { } </pre>
+</div></div><p> </p><h3 id="UsingtheMirrorService-RetrievingDataSets">Retrieving Data Sets</h3><h3 id="UsingtheMirrorService-DeclaringProperties">Declaring Properties</h3><p>You must declare what properties on a dataset that you are interested in, what your level of interest in these properties is and finally how you want notifications on property changes to be exchanged. The first parameter is self explanatory - it is a string that identifies the property name. The second parameter is a bitwise container which has a number of options:</p><ul><li><strong>PSOWriteOnly</strong> - Although it is rare use this flag if your service needs to only write some values and is not interested in the other values possibly changes by another service. This flag is incompatible with <em>PSOReadOnly</em> and <em>PSOReadWrite</em> for obvious reasons as well as<em>PSONotifyChanges</em>. You must use this flag with caution and only if the services that can write the property do not handle the same rows!</li><li><strong>PSOReadOnly</strong> - Use this flag if the service will never need modify the value of the property.</li><li><strong>PSOReadWrite</strong> - Use this flag if the service will modify and read changes of the property.</li><li><strong>PSONotifyChanges</strong> - Use this flag if the service will need to be notified when a value has been changed by another service, using the notification methods. The callback used here will be your equivalent to <em>cbProcessMirrorUpdates</em> (explained above.) <em>POSReadWrite</em> will send/receive changes to properties but this flag will actually allow you to receive notification that something else has changed them.</li><li><strong>PSOMonitorAssignment</strong> - Use this flag is you need extra debugging help and are in NL_DEBUG mode. The value will be displayed every time a property value is assigned in the mirror.</li></ul><p>The third parameter is a means for grouping all notifications for properties. The default is a blank string which means that all ungrouped properties will be notified at the same time. If you want to group certain property notifications together or want a specific property to send notifications on its own you would set this string.</p><p>Here is an example of declaring properties at <em>level 1</em> readiness:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">void cbMirrorIsReady( CMirror *mirror )
+{
+    // This mirror properties are checked a each ticks
+    CMirrors::DataSet = &amp;(CMirrors::Mirror.getDataSet(&quot;fe_temp&quot;));
+    CMirrors::DataSet-&gt;declareProperty( &quot;X&quot;, PSOReadOnly | PSONotifyChanges, &quot;X&quot; );
+    CMirrors::DataSet-&gt;declareProperty( &quot;Y&quot;, PSOReadOnly | PSONotifyChanges, &quot;X&quot; );
+    CMirrors::DataSet-&gt;declareProperty( &quot;Z&quot;, PSOReadOnly | PSONotifyChanges, &quot;X&quot; );
+    CMirrors::DataSet-&gt;declareProperty( &quot;Theta&quot;, PSOReadOnly | PSONotifyChanges, &quot;X&quot; );
+} </pre>
+</div></div><p> </p><h2 id="UsingtheMirrorService-UsingaDataSet">Using a Data Set</h2><p>TODO</p><h2 id="UsingtheMirrorService-Troubleshooting">Troubleshooting</h2><ul><li>displayMSTrackers</li></ul><p>This command provides in depth information about which services are connected to the MS, what datasets they are subscribed too and the type of access they have to each property in the dataset.</p><ul><li>displayClientServices</li></ul><p>This command provides a summary of services connected to the MS and their current status.</p><ul><li>displayRemoteMS</li></ul><p>This will list any remote MS instance that are communicating with the active one.</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

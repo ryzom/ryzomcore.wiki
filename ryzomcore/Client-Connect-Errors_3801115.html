@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Client Connect Errors</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Developer-Guide_24248353.html">Developer Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Client Connect Errors
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 25, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648413183 {padding: 0px;}
+div.rbtoc1574648413183 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648413183 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648413183'>
+<ul class='toc-indentation'>
+<li><a href='#ClientConnectErrors-Atlauncherror:nel_drv_direct3d_winisnotuptodate'>At launch error: nel_drv_direct3d_win is not up to date</a></li>
+<li><a href='#ClientConnectErrors-Noneoftheaccounts/charactersyoucreateshowupinthedatabase'>None of the accounts/characters you create show up in the database</a></li>
+<li><a href='#ClientConnectErrors-Emptyanswerfromserver(errorcode62)'>Empty answer from server (error code 62)</a></li>
+<li><a href='#ClientConnectErrors-Thelog-inserverisinmaintenance,pleasetrylater(3003)'>The log-in server is in maintenance, please try later (3003)</a></li>
+<li><a href='#ClientConnectErrors-Thedatabaseserverisinmaintenance,pleasetrylater(3004)Thedatabaseserverisinmaintenance,pleasetrylater(3005)Thedatabaseserverisinmaintenance,pleasetrylater(3006)'>The database server is in maintenance, please try later (3004) The database server is in maintenance, please try later (3005) The database server is in maintenance, please try later (3006)</a></li>
+<li><a href='#ClientConnectErrors-Error(4xxx)'>Error (4xxx)</a></li>
+<li><a href='#ClientConnectErrors-Invalidaccount(2101)'>Invalid account (2101)</a></li>
+<li><a href='#ClientConnectErrors-Clientloopingbeforecharacterselection'>Client looping before character selection</a></li>
+</ul>
+</div></p><h2 id="ClientConnectErrors-Atlauncherror:nel_drv_direct3d_winisnotuptodate">At launch error: nel_drv_direct3d_win is not up to date</h2><p>Before even trying to connect to the shard, you might get an error similar to the one above that says you should request a new version. To fix this:</p><ul><li>Open up PATH/code/nel/lib (where PATH is the path to where you installed the server source)</li><li>Copy the files &quot;nel_drv_direct3d_win_r.dll&quot;, &quot;nel_drv_opengl_win_r.dll&quot;, and &quot;nel_drv_fmod_win_r.dll&quot;</li><li>Paste the files in the root directory of the Ryzom client</li></ul><h2 id="ClientConnectErrors-Noneoftheaccounts/charactersyoucreateshowupinthedatabase">None of the accounts/characters you create show up in the database</h2><p>There is <strong>no</strong> error message for this.</p><div class="confluence-information-macro confluence-information-macro-note"><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>If you are using <em>client_ryzom_r.exe</em> provided in the client archive, it connects to<em> Open Shard</em> ignoring what you set for <em>StartupHost</em>. It's probably why you don't see users in your database. They're being created in the <em>Open Shard</em> database.</p></div></div><p> </p><p>Symptoms of this error are:</p><ul><li>You can play through the client, even when your server is down</li><li>Your characters/users do not show up in the database, but you can still access them in each session.</li><li>Your server does not show your client's connection, even if all your configs are correct</li></ul><p>This occurs when you are not DIRECTLY following the instructions on <a href="Build-Source-on-Windows_884838.html" data-linked-resource-id="884838" data-linked-resource-version="11" data-linked-resource-type="page">Build Source on Windows</a>.</p><p>This error occurs when you use the <em>client_ryzom_r.exe</em> provided in the client archive rather than using the version in <em>PATH/code/build/bin/</em> (where PATH is the path where your source is installed)</p><p>Note: Using the version packaged with the source may cause the at-launch error described above.</p><p><a name="Empty-answer-from-server-error-code-62" rel="nofollow"></a><span style="color: rgb(72,72,72);"> </span></p><h2 id="ClientConnectErrors-Emptyanswerfromserver(errorcode62)">Empty answer from server (error code 62)</h2><p>Apache is showing mysql_connect() or mysql_pconnect() error in the log.<br/>The MySQL module is disabled.</p><p>Edit php.ini and uncomment:</p><blockquote style="margin-left: 2.4em;"><p>extension=mysql.so</p></blockquote><p>You will find php.ini on Ubuntu 10.04 by default here: /etc/php5/apache2/php.ini</p><h2 id="ClientConnectErrors-Thelog-inserverisinmaintenance,pleasetrylater(3003)">The log-in server is in maintenance, please try later (3003)</h2><p>PHP login script on your web server can't connect to <em>Ryzom Login Server</em> (which is a module integrated in <em>Shard Unifier Service</em>).<br/>Check code/ryzom/tools/server/www/login/r2_login_*.log for details.</p><ul><li>Windows 7 and Windows Vista have some problems resolving localhost to 127.0.0.1 (<a class="external-link" href="http://forums.mysql.com/read.php?52,294772,295149#msg-295149" rel="nofollow">http://forums.mysql.com/read.php?52,294772,295149#msg-295149</a>), so if you are using one of them, you'll need to change every localhost to 127.0.0.1 in all config files and SQL dabatases.</li></ul><ul><li>Check if you set up tables correctly (check if login_address in domain table contains your server address)</li></ul><pre>mysql -ushard nel
+SELECT * FROM domain;
+</pre><p>If it shows <em>open:49998</em> in login_address or there's an error connecting to the database, check <a href="Configure-Linux-Web-Services_884905.html" data-linked-resource-id="884905" data-linked-resource-version="45" data-linked-resource-type="page">Configure Linux Web Services</a> and reference the sections on configuring MySQL and Apache/PHP.</p><ul><li>Check client_default.cfg</li></ul><p>If you built the client in debug mode, replace:</p><blockquote style="margin-left: 2.4em;"><p>Application = { &quot;ryzom_open&quot;, &quot;./ryzom_client_r.exe&quot;, &quot;./&quot; };</p></blockquote><p>with:</p><blockquote style="margin-left: 2.4em;"><p>Application = { &quot;ryzom_open&quot;, &quot;./ryzom_client_d.exe&quot;, &quot;./&quot; };</p></blockquote><ul><li>If SU with LS module is working, you should see these lines (among others) in shard_unifier_service.log:</li></ul><pre>SU-0 module_manager.cpp 759 cmdHandler_createModule : Creating module 'ls' of class 'LoginService' with params 'ring_db(host=localhost user=shard password= base=) web(port=49998) nel_db(host=localhost user= password= base=nel)'
+SU-0 login_service.cpp 190 onModuleUp : LS : adding WS 'localhost:3955:ws'
+</pre><ul><li>If you don't see these lines, restart SU and check again.</li><li>If you still don't see them, add this at the end of shard_unifier_service.cfg, restart SU and check logs for debug messages.</li></ul><pre>DisableNLDebug = 0;</pre><p><a name="The-database-server-is-in-maintenance-please-try-later-3004The-database-server-is-in-maintenance-please-try-later-3005The-database-server-is-in-maintenance-please-try-later-3006" rel="nofollow"></a><span style="color: rgb(72,72,72);"> </span></p><h2 id="ClientConnectErrors-Thedatabaseserverisinmaintenance,pleasetrylater(3004)Thedatabaseserverisinmaintenance,pleasetrylater(3005)Thedatabaseserverisinmaintenance,pleasetrylater(3006)">The database server is in maintenance, please try later (3004)<br/>The database server is in maintenance, please try later (3005)<br/>The database server is in maintenance, please try later (3006)</h2><p>PHP login script on your web server can't connect to the database.<br/>3004 - mysql_connect failed<br/>3005 - mysql_select_db failed<br/>3006 - mysql_query failed</p><ul><li>Check if MySQL server is working.</li></ul><ul><li>Check if you can login to the mysql server with user shard and have access to the databases</li></ul><pre>mysql -ushard nel
+mysql -ushard ring_open
+</pre><ul><li>Check if you set up tables correctly (check if login_address in domain table contains your server address)</li></ul><pre>SELECT * FROM domain;
+mysql -ushard nel
+</pre><p>If there's a problem connecting to database, check <a href="Configure-Linux-Web-Services_884905.html" data-linked-resource-id="884905" data-linked-resource-version="45" data-linked-resource-type="page">Configure Linux Web Services</a> and reference the sections on configuring MySQL and Apache/PHP.</p><h2 id="ClientConnectErrors-Error(4xxx)">Error (4xxx)</h2><p>Error 4xxx are related to Ring and shouldn't occur. If it does, check your MySQL config.</p><p><br/>You can try the following config:<br/><a class="external-link" href="https://docs.google.com/leaf?id=0B3LX3q7MsUEGNjdkMTJlZDItMzZlNy00Y2M0LTg0ODctMGI5MTExNjEzNTlk" rel="nofollow">https://docs.google.com/leaf?id=0B3LX3q7MsUEGNjdkMTJlZDItMzZlNy00Y2M0LTg0ODctMGI5MTExNjEzNTlk</a></p><h2 id="ClientConnectErrors-Invalidaccount(2101)">Invalid account (2101)</h2><ul><li>If it's not your first connect to the running shard it probably means that your SU lost connection to MySQL. Restart SU service.</li></ul><h2 id="ClientConnectErrors-Clientloopingbeforecharacterselection">Client looping before character selection</h2><blockquote style="margin-left: 2.4em;"><p>2010/07/13 19:47:42 INF 104 client_ryzom_r.exe network_connection.cpp 646 CNetworkConnection::connect : CNET[014D8610]: Connecting to 'open.ryzom.com:47851' with cookie ''0C01A8C0|6AB47002|00000001''</p></blockquote><blockquote style="margin-left: 2.4em;"><p>2010/07/13 19:52:12 INF d94 client_ryzom_r.exe network_connection.cpp 1005 CNetworkConnection::sendSystemLogin : CNET[014D8610]: sent LOGIN cookie='0C01A8C0|7BF89003|00000001'</p></blockquote><blockquote style="margin-left: 2.4em;"><p>2010/07/13 19:52:12 INF d94 client_ryzom_r.exe network_connection.cpp 1005 CNetworkConnection::sendSystemLogin : CNET[014D8610]: sent LOGIN cookie='0C01A8C0|7BF89003|00000001'</p></blockquote><p>Edit .../code/ryzom/server/frontend_service.cfg</p><blockquote style="margin-left: 2.4em;"><p>FSListenHost = &quot;open.ryzom.com&quot;;</p></blockquote><p>Replace open.ryzom.com by your server domain name</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

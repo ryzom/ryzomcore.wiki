@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Build Qt with STLport on Windows</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Building-Object-Viewet-Qt-with-STLport-on-Windows_15925276.html">Building Object Viewet Qt with STLport on Windows</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Build Qt with STLport on Windows
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span> on Oct 28, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p>Thank you to Kervala.</p><p>For this howto, i will use the Windows XP folder Program Files.<br/>Replace it for Windows Vista or 7.</p><h2 id="BuildQtwithSTLportonWindows-Whatyouneed">What you need</h2><ul><li>Microsoft Visual Studio C++ 2008 Express Editions with SP1</li></ul><blockquote style="margin-left: 2.4em;"><p><a class="external-link" href="http://www.microsoft.com/downloads/details.aspx?FamilyID=f3fbb04e-92c2-4701-b4ba-92e26e408569&amp;displaylang=en" rel="nofollow">http://www.microsoft.com/downloads/details.aspx?FamilyID=f3fbb04e-92c2-4701-b4ba-92e26e408569&amp;displaylang=en</a></p></blockquote><p>Download vcsetup.exe</p><ul><li>Microsoft .NET Framework 4</li></ul><blockquote style="margin-left: 2.4em;"><p><a class="external-link" href="http://www.microsoft.com/downloads/details.aspx?familyid=9cfb2d51-5ff4-4491-b0e5-b386f32c0992&amp;displaylang=en" rel="nofollow">http://www.microsoft.com/downloads/details.aspx?familyid=9cfb2d51-5ff4-4491-b0e5-b386f32c0992&amp;displaylang=en</a></p></blockquote><ul><li>Microsoft Windows SDK</li></ul><blockquote style="margin-left: 2.4em;"><p><a class="external-link" href="http://www.microsoft.com/downloads/details.aspx?FamilyID=6b6c21d2-2006-4afa-9702-529fa782d63b&amp;displaylang=en" rel="nofollow">http://www.microsoft.com/downloads/details.aspx?FamilyID=6b6c21d2-2006-4afa-9702-529fa782d63b&amp;displaylang=en</a></p></blockquote><p>Working too with Windows XP SP2</p><ul><li>Qt lib source for Windows (VS2008)</li></ul><blockquote style="margin-left: 2.4em;"><p><a class="external-link" href="http://get.qt.nokia.com/qt/source/qt-everywhere-opensource-src-4.7.4.zip" rel="nofollow">http://get.qt.nokia.com/qt/source/qt-everywhere-opensource-src-4.7.4.zip</a></p></blockquote><ul><li>stlport (ryzom core external lib)</li></ul><blockquote style="margin-left: 2.4em;"><p><a class="external-link" href="https://sourceforge.net/projects/ryzom/files/external_stlport.7z/download" rel="nofollow">https://sourceforge.net/projects/ryzom/files/external_stlport.7z/download</a></p></blockquote><p>I will assume that you install stlport in c:\external_stlport</p><p>Download and install all.</p><h2 id="BuildQtwithSTLportonWindows-Setupeverything">Set up everything</h2><ul><li>Microsoft Windows SDK settings</li></ul><p>Copy c:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\SetEnv.cmd to c:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\SetEnvWithStlport.cmd</p><p>Edit c:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\SetEnvWithStlport.cmd</p><p>Edit the following lines and add your path to stlport :</p><blockquote style="margin-left: 2.4em;"><p>SET &quot;VCIncludes=c:\external_stlport\include\stlport;c:\external_stlport\include;%VCINSTALLDIR%INCLUDE&quot;</p></blockquote><blockquote style="margin-left: 2.4em;"><p>SET &quot;LIB=c:\external_stlport\lib;%VCLibraries%;%OSLibraries%;%FxTools%;%LIB%&quot;</p></blockquote><blockquote style="margin-left: 2.4em;"><p>SET &quot;LIB=c:\external_stlport\lib64;%VCLibraries%\amd64;%OSLibraries%\X64;%LIB%&quot;</p></blockquote><ul><li>Qt settings</li></ul><p>Edit the system variable PATH and add :</p><blockquote style="margin-left: 2.4em;"><p>c:\Qt\4.7.4\bin</p></blockquote><p>Create a systeme variable QTLIB with the following value :</p><blockquote style="margin-left: 2.4em;"><p>c:\Qt\4.7.4\lib</p></blockquote><p>If you're using Qt less than 4.8 (it's fixed in Qt 4.8+), you have to edit c:\Qt\4.7.4\src\3rdparty\clucene\src\CLucene\config\CompilerMsvc.h and comment 4 lines as following :</p><blockquote style="margin-left: 2.4em;"><p>//#if (_MSC_VER &lt; 1310)</p></blockquote><blockquote style="margin-left: 2.4em;"><p>#define CL_NS_HASHING(func) std::func //the namespace is different on VC 7.0</p></blockquote><blockquote style="margin-left: 2.4em;"><p>//#else</p></blockquote><blockquote style="margin-left: 2.4em;"><p>// #define CL_NS_HASHING(func) stdext::func</p></blockquote><blockquote style="margin-left: 2.4em;"><p>//#endif</p></blockquote><h2 id="BuildQtwithSTLportonWindows-Build">Build</h2><ul><li>Build qmake with stl (not stlport)</li></ul><p>Open a MSDOS console</p><p>Go to Qt folder :</p><blockquote style="margin-left: 2.4em;"><p>cd c:\Qt\4.7.4\</p></blockquote><p>Load default SDK environment :</p><blockquote style="margin-left: 2.4em;"><p>c:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\SetEnv.cmd</p></blockquote><p>Configure Qt :</p><blockquote style="margin-left: 2.4em;"><p>configure</p></blockquote><p>As soon as qmake is built, stop the process with CTRL + C</p><ul><li>Build qt lib with stlport</li></ul><p>Open a MSDOS console</p><p>Go to Qt folder :</p><blockquote style="margin-left: 2.4em;"><p>cd c:\Qt\4.7.4\</p></blockquote><p>Load SDK environment with stlport :</p><blockquote style="margin-left: 2.4em;"><p>c:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\SetEnvWithStlport.cmd</p></blockquote><p>Clean the previous config</p><blockquote style="margin-left: 2.4em;"><p>nmake confclean</p></blockquote><p>Configure Qt for stlport :</p><blockquote style="margin-left: 2.4em;"><p>configure -no-qmake -no-qt3support -qt-zlib -qt-libpng -qt-libmng -qt-libtiff -qt-libjpeg -openssl -I c:\external_stlport\include\openssl -no-exceptions -no-rtti -no-style-cde -no-style-motif -no-style-cleanlooks -no-style-plastique</p></blockquote><p>Replace c:\external_stlport\include\openssl with your own path in the command line.</p><p>Build all except qmake :</p><blockquote style="margin-left: 2.4em;"><p>nmake</p></blockquote><p>It takes hours to build the lib.</p><p>You will find a compact version of the result here : <a href="Downloads-for-Windows_1409026.html" data-linked-resource-id="1409026" data-linked-resource-version="30" data-linked-resource-type="page">Downloads for Windows</a></p><h2 id="BuildQtwithSTLportonWindows-Knownissues">Known issues</h2><blockquote style="margin-left: 2.4em;"><p>qt/4.7.4/src/corelib/global/qglobal.h (2391): error C2039: 'dynamic_cast_will_always_fail_because_rtti_is_disabled': is not a member of 'global namespace '</p></blockquote><p>Edit Qt\4.7.4\src\corelib\global\qglobal.h and replace:</p><blockquote style="margin-left: 2.4em;"><p>return T::dynamic_cast_will_always_fail_because_rtti_is_disabled;</p></blockquote><p>with:</p><blockquote style="margin-left: 2.4em;"><p>return 0;</p></blockquote><blockquote style="margin-left: 2.4em;"><p>qdeclarative.cpp (355): error C3861: 'isspace': identifier not found</p></blockquote><p>Edit Qt\4.7.4\tools\linguist\lupdate\qdeclarative.cpp and the following include:</p><blockquote style="margin-left: 2.4em;"><p>#include &lt;cctype&gt;</p></blockquote><blockquote style="margin-left: 2.4em;"><p>cppcodemarker.cpp (950): error C3861: 'isalpha': identifier not found</p></blockquote><p>Edit Qt\4.7.4\tools\qdoc3\cppcodemarker.cpp and the following include:</p><blockquote style="margin-left: 2.4em;"><p>#include &lt;cctype&gt;</p></blockquote>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

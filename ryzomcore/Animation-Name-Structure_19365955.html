@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Animation Name Structure</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Artist-Guide_24248359.html">Artist Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Animation Name Structure
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span> on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648413952 {padding: 0px;}
+div.rbtoc1574648413952 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648413952 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648413952'>
+<ul class='toc-indentation'>
+<li><a href='#AnimationNameStructure-Equipmentcategories'>Equipment categories</a></li>
+<li><a href='#AnimationNameStructure-IdleAnimations'>Idle Animations</a></li>
+<li><a href='#AnimationNameStructure-Emotes'>Emotes</a></li>
+<li><a href='#AnimationNameStructure-States'>States</a></li>
+<li><a href='#AnimationNameStructure-Non-implementedstates'>Non-implemented states</a></li>
+<li><a href='#AnimationNameStructure-Non-implementedemotes'>Non-implemented emotes</a></li>
+<li><a href='#AnimationNameStructure-Non-implementedfacialanimations'>Non-implemented facial animations</a></li>
+<li><a href='#AnimationNameStructure-Non-implementedpseudo-jumpingrelatedanimations'>Non-implemented pseudo-jumping related animations</a></li>
+</ul>
+</div></p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd">Common animation filename structure</td><td class="confluenceTd">RACE_GENDER_...</td></tr><tr><td class="confluenceTd">Idle and run animations</td><td class="confluenceTd">RACE_GENDER_Equipment_...</td></tr><tr><td class="confluenceTd">Combat animations</td><td class="confluenceTd">RACE_GENDER_Co_Equipment_...</td></tr><tr><td class="confluenceTd">First person animations</td><td class="confluenceTd">RACE_GENDER_First_...</td></tr><tr><td class="confluenceTd">First person combat animations</td><td class="confluenceTd">RACE_GENDER_Co_Equipment_..._1stperson</td></tr><tr><td class="confluenceTd">Mounted animations</td><td class="confluenceTd">RACE_GENDER_..._monture</td></tr><tr><td class="confluenceTd">Healing magic animations</td><td class="confluenceTd">RACE_GENDER_Cur_...</td></tr><tr><td class="confluenceTd">Offensive magic animations</td><td class="confluenceTd">RACE_GENDER_Off_...</td></tr><tr><td class="confluenceTd">Defensive affliction magic animations</td><td class="confluenceTd">RACE_GENDER_Deb_...</td></tr><tr><td class="confluenceTd">Offensive affliction magic animations</td><td class="confluenceTd">RACE_GENDER_Inc_...</td></tr></tbody></table></div><p><a name="Equipment-categories" rel="nofollow"></a></p><h2 id="AnimationNameStructure-Equipmentcategories">Equipment categories</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd">A1m, A</td><td class="confluenceTd">Sword equipped in right hand, left hand empty (1 main épée; one handed sword)</td></tr><tr><td class="confluenceTd">A1mD, Ad</td><td class="confluenceTd">Sword equipped in right hand, dagger equipped in left hand (1 main épée + dague; dual wield sword+dagger)</td></tr><tr><td class="confluenceTd">A2m</td><td class="confluenceTd">Long sword equipped in right hand, uses two hand slots (2 mains épée; two handed sword)</td></tr><tr><td class="confluenceTd">AB</td><td class="confluenceTd">Sword equipped in right hand, shield equipped in left hand (bouclier)</td></tr><tr><td class="confluenceTd">D</td><td class="confluenceTd">Dagger equipped in right hand, left hand empty (dague)</td></tr><tr><td class="confluenceTd">Fu</td><td class="confluenceTd">Two handed range weapon equipped</td></tr><tr><td class="confluenceTd">Fus</td><td class="confluenceTd">Two handed bowrifle equipped</td></tr><tr><td class="confluenceTd">Gr</td><td class="confluenceTd">Grenades equipped or throwing grenades without equipment in hands, may possibly include shield (not in game)</td></tr><tr><td class="confluenceTd">L2m</td><td class="confluenceTd">Two handed pike equipped (lance 2 mains)</td></tr><tr><td class="confluenceTd">Mn</td><td class="confluenceTd">No equipments (mains; hand combat)</td></tr><tr><td class="confluenceTd">P, Pa</td><td class="confluenceTd">Pistol or bowpistol equipped</td></tr></tbody></table></div><p><a name="Idle-Animations" rel="nofollow"></a></p><h2 id="AnimationNameStructure-IdleAnimations">Idle Animations</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd">Idle</td><td class="confluenceTd">Globally generic idle pose. May be specific per race and/or gender if you supply all the necessary transition animations or if you have entirely seperate animation sets per race and gender.</td></tr><tr><td class="confluenceTd">Idle1</td><td class="confluenceTd">Equipment specific idle pose. Requires a transitional animation from the generic idle pose.</td></tr></tbody></table></div><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd">Idle_To_Idle1</td><td class="confluenceTd">Transition from generic idle pose to equipment specific idle pose. Played backwards when used in the other direction</td></tr></tbody></table></div><p><a name="Emotes" rel="nofollow"></a></p><h2 id="AnimationNameStructure-Emotes">Emotes</h2><p>Emotes accessible trough player command.</p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd">Emot, Emote</td><td class="confluenceTd">Emote without any equipment.</td></tr><tr><td class="confluenceTd">Emot_A</td><td class="confluenceTd">Emote adjusted for any type of large equipment in the right hand.</td></tr></tbody></table></div><p>All emotes start from the generic Idle animation pose.</p><p>Emot_A may or may not be actually implemented in game.</p><p>There is no forseen seperate animation for left handed equipment.</p><p>Equipment may become temporarily invisible during emotes if necessary.</p><p><a name="States" rel="nofollow"></a></p><h2 id="AnimationNameStructure-States">States</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd">Init</td><td class="confluenceTd">Transition from Idle to state loop</td></tr><tr><td class="confluenceTd">Loop</td><td class="confluenceTd">State loop</td></tr><tr><td class="confluenceTd">End</td><td class="confluenceTd">Transition from state loop to Idle</td></tr></tbody></table></div><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd">Assi</td><td class="confluenceTd">Sitting down</td></tr><tr><td class="confluenceTd">Bijoutier</td><td class="confluenceTd">Crafting jewels</td></tr><tr><td class="confluenceTd">Couture</td><td class="confluenceTd">Crafting armor</td></tr></tbody></table></div><p><a name="Non-implemented-states" rel="nofollow"></a></p><h2 id="AnimationNameStructure-Non-implementedstates">Non-implemented states</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd">Train, Training</td><td class="confluenceTd">Animations for training skills</td></tr><tr><td class="confluenceTd">Bienveillant</td><td class="confluenceTd">Magic animation, includes mounted</td></tr><tr><td class="confluenceTd">Dressage</td><td class="confluenceTd">Pet taming</td></tr><tr><td class="confluenceTd">Banniere</td><td class="confluenceTd">Flag placement, hold in hands</td></tr><tr><td class="confluenceTd">Drapeau</td><td class="confluenceTd">Flag placement, leave standing</td></tr><tr><td class="confluenceTd">Escalier</td><td class="confluenceTd">Movement animations up and down stairs</td></tr><tr><td class="confluenceTd">Cuisine</td><td class="confluenceTd">Cooking animations, female, includes some kitchenware</td></tr></tbody></table></div><p><a name="Non-implemented-emotes" rel="nofollow"></a></p><h2 id="AnimationNameStructure-Non-implementedemotes">Non-implemented emotes</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd">Dandiner</td><td class="confluenceTd">Macho showoff, includes hair waving and everything</td></tr></tbody></table></div><p><a name="Non-implemented-facial-animations" rel="nofollow"></a></p><h2 id="AnimationNameStructure-Non-implementedfacialanimations">Non-implemented facial animations</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd">Emo</td><td class="confluenceTd">Emoticon animation targets</td></tr></tbody></table></div><p><a name="Non-implemented-pseudo-jumping-related-animations" rel="nofollow"></a></p><h2 id="AnimationNameStructure-Non-implementedpseudo-jumpingrelatedanimations">Non-implemented pseudo-jumping related animations</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd">JumpToWater</td><td class="confluenceTd">Jumping off a cliff, transition Idle to Fall_In_Water</td></tr><tr><td class="confluenceTd">Fall_In_Water</td><td class="confluenceTd">Falling downwards, loop</td></tr><tr><td class="confluenceTd">PloufInWater</td><td class="confluenceTd">Plouf in water, transition Fall_In_Water to Swim_Idle</td></tr></tbody></table></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

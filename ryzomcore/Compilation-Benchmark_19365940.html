@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Compilation Benchmark</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-Code_24248347.html">Build Source Code</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Compilation Benchmark
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span> on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648406171 {padding: 0px;}
+div.rbtoc1574648406171 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648406171 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648406171'>
+<ul class='toc-indentation'>
+<li><a href='#CompilationBenchmark-YriclGentoo'>Yricl Gentoo</a>
+<ul class='toc-indentation'>
+<li><a href='#CompilationBenchmark-Client'>Client</a></li>
+</ul>
+</li>
+<li><a href='#CompilationBenchmark-vl'>vl</a>
+<ul class='toc-indentation'>
+<li><a href='#CompilationBenchmark-MacOSX10.6.4'>Mac OS X 10.6.4</a></li>
+<li><a href='#CompilationBenchmark-Ubuntu10.04LTS'>Ubuntu 10.04 LTS</a></li>
+</ul>
+</li>
+<li><a href='#CompilationBenchmark-vl.1'>vl</a>
+<ul class='toc-indentation'>
+<li><a href='#CompilationBenchmark-Ubuntu7.10Computer:DediboxV1-2GHzVIAC7processor(1core)with128KBcache-1GbRAMCompiler:gccversion4.1.3'>Ubuntu 7.10 Computer: Dedibox V1 - 2GHz VIA C7 processor (1 core) with 128KB cache - 1Gb RAM Compiler: gcc version 4.1.3</a></li>
+<li><a href='#CompilationBenchmark-Ubuntu8.04.4LTSonaVirtualBoxonseven'>Ubuntu 8.04.4 LTS on a Virtual Box on seven</a></li>
+</ul>
+</li>
+<li><a href='#CompilationBenchmark-rti'>rti</a></li>
+<li><a href='#CompilationBenchmark-kervala'>kervala</a></li>
+<li><a href='#CompilationBenchmark-Lukan'>Lukan</a></li>
+</ul>
+</div></p><p>If you want to share your computer specs and timing you had with it to compile NeL and Ryzom. Use &quot;time make&quot; to have the timing.</p><p><a name="Yricl-Gentoo" rel="nofollow"></a></p><h2 id="CompilationBenchmark-YriclGentoo">Yricl Gentoo</h2><p>Portage 2.2.0_alpha134 (default/linux/amd64/10.0/desktop/kde, gcc-4.7.1, glibc-2.15-r3, 3.5.4-gentoo x86_64) =================================================================<br/>System uname: Linux-3.5.4-gentoo-x86_64-Intel-R-_Core-TM-2_Duo_CPU_E8400_@_3.00GHz-with-gentoo-2.2<br/>Timestamp of tree: Fri, 28 Sep 2012 06:00:01 +0000<br/>app-shells/bash: 4.2_p37<br/>dev-java/java-config: 2.1.12<br/>dev-lang/python: 2.7.3-r2, 3.2.3-r1<br/>dev-util/cmake: 2.8.9<br/>dev-util/pkgconfig: 0.27.1<br/>sys-apps/baselayout: 2.2<br/>sys-apps/openrc: 0.10.5<br/>sys-apps/sandbox: 2.6<br/>sys-devel/autoconf: 2.13, 2.69<br/>sys-devel/automake: 1.11.6, 1.12.4<br/>sys-devel/binutils: 2.22.90<br/>sys-devel/gcc: 4.7.1<br/>sys-devel/gcc-config: 1.7.3<br/>sys-devel/libtool: 2.4.2<br/>sys-devel/make: 3.82-r3<br/>sys-kernel/linux-headers: 3.5 (virtual/os-headers)<br/>sys-libs/glibc: 2.15-r3<br/>Repositories: gentoo gamerlay-stable kde AzP monoverlay<br/>Installed sets: @gstreamer, @monkde, @ryzom</p><p><a name="Client" rel="nofollow"></a></p><h3 id="CompilationBenchmark-Client">Client</h3><p>Compilation of Client with:</p><pre>CXXFLAGS=&quot;-O2 -march=native -pipe -s -floop-interchange -floop-strip-mine -floop-block&quot; make -j3
+</pre><p>real 23m19.849s<br/>user 41m5.144s<br/>sys 1m49.568s</p><p><a name="vl" rel="nofollow"></a></p><h2 id="CompilationBenchmark-vl">vl</h2><p>Computer: <a class="external-link" href="http://www.apple.com/macbookpro/specs.html" rel="nofollow">MacBook Pro</a> - 2.66GHz Intel Core i7 processor (2 core) with 4MB shared L3 cache - 4Gb RAM - SSD hard drive</p><p><a name="Mac-OS-X-1064" rel="nofollow"></a></p><h3 id="CompilationBenchmark-MacOSX10.6.4">Mac OS X 10.6.4</h3><p>Compiler: gcc version 4.2.1 (Apple Inc. build 5664)</p><p>Compilation of NeL with:</p><pre>cmake -G &quot;Unix Makefiles&quot; -DCMAKE_BUILD_TYPE:string=Release -DWITH_COCOA:BOOL=ON -DWITH_TESTS:BOOL=OFF
+</pre><ul><li>make: real 18m2.176s user 16m4.615s sys 1m39.583s</li><li>make -j2: real 10m23.777s user 18m31.231s sys 1m493855s</li><li>make -j4: real <strong>8m6.921</strong> user 27m43.770s sys 2m29.056s</li><li>make -j6: real 8m14.677 user 28m15.047 sys 2m32.185s</li></ul><p>Compilation of NeL with:</p><pre>cmake -G &quot;Unix Makefiles&quot; -DCMAKE_BUILD_TYPE:string=Release -DWITH_COCOA:BOOL=ON -DWITH_TESTS:BOOL=OFF -DWITH_SAMPLES:BOOL=OFF -DWITH_TOOLS:BOOL=OFF ..
+</pre><ul><li>make -j4: real <strong>6m51.037s</strong> user 23m10.235s sys 2m4.684s</li></ul><p>Compilation of Ryzom with:</p><pre>cmake -G &quot;Unix Makefiles&quot; -DCMAKE_BUILD_TYPE:string=Release -DWITH_COCOA:BOOL=ON -DWITH_TOOLS:BOOL=OFF -DWITH_SERVER:BOOL=OFF ..
+</pre><ul><li>make -j4: real <strong>10m28.644s</strong> user 37m7.800s sys 2m51.144s</li></ul><p><a name="Ubuntu-1004-LTS" rel="nofollow"></a></p><h3 id="CompilationBenchmark-Ubuntu10.04LTS">Ubuntu 10.04 LTS</h3><p>Compiler: gcc version 4.4.3</p><p>Compilation of NeL with:</p><pre>cmake -DCMAKE_BUILD_TYPE:string=Release -DWITH_TESTS:BOOL=OFF
+</pre><ul><li>make -j4: real <strong>6m1.109</strong> user 21m36.105s sys 1m17.733s</li></ul><p>Compilation of Ryzom with:</p><pre>cmake -DCMAKE_BUILD_TYPE:string=Release -DWITH_TOOLS:BOOL=OFF -DWITH_SERVER:BOOL=OFF ..
+</pre><ul><li>make -j4: real <strong>7m30.065s</strong> user 27m17.030s sys 1m28.250s</li></ul><p><a name="vl-2" rel="nofollow"></a></p><h2 id="CompilationBenchmark-vl.1">vl</h2><p><a name="Ubuntu-710Computer-Dedibox-V1-2GHz-VIA-C7-processor-1-core-with-128KB-cache-1Gb-RAMCompiler-gcc-version-413" rel="nofollow"></a></p><h3 id="CompilationBenchmark-Ubuntu7.10Computer:DediboxV1-2GHzVIAC7processor(1core)with128KBcache-1GbRAMCompiler:gccversion4.1.3">Ubuntu 7.10<br/>Computer: Dedibox V1 - 2GHz VIA C7 processor (1 core) with 128KB cache - 1Gb RAM<br/>Compiler: gcc version 4.1.3</h3><p>Compilation of NeL with:</p><pre>cmake -DWITH_TESTS=OFF -DWITH_SAMPLES=OFF -DWITH_TOOLS=OFF ..
+</pre><ul><li>make -j2: real <strong>62m12.838s</strong> user 58m37.434s sys 2m24.937s</li></ul><p>Compilation of Ryzom with:</p><pre>cmake -DWITH_TOOLS=OFF -DWITH_SERVER=OFF ..
+</pre><ul><li>make -j1: real <strong>124m30.065s</strong></li></ul><div class="contextual" title="Edit this section"><a href="http://dev.ryzom.com/projects/ryzom/wiki/CompilationBenchmark/edit?section=9" class="external-link" rel="nofollow"><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" alt="Edit" src="http://dev.ryzom.com/images/edit.png?1315470360" data-image-src="http://dev.ryzom.com/images/edit.png?1315470360"></span></a></div><p><a name="Ubuntu-8044-LTS-on-a-Virtual-Box-on-seven" rel="nofollow"></a></p><h3 id="CompilationBenchmark-Ubuntu8.04.4LTSonaVirtualBoxonseven">Ubuntu 8.04.4 LTS on a Virtual Box on seven</h3><p>Computer: Intel Core 2 Duo E8400 @ 3GHz (2 cores) - 4GB RAM - 10000RPM hard drive</p><p>Compiler: gcc version 4.2.4</p><p>Compilation of NeL with:</p><pre>cmake -DWITH_TESTS=OFF -DWITH_SAMPLES=OFF -DWITH_TOOLS=OFF ..
+</pre><ul><li>make -j1: real <strong>23m9.307s</strong> user 14m33.595s sys 5m45.086s</li></ul><p>Compilation of Ryzom with:</p><pre>cmake -DWITH_TOOLS=OFF -DWITH_SERVER=OFF ..
+</pre><ul><li>make -j1: real <strong>45mn</strong></li></ul><p><a name="rti" rel="nofollow"></a></p><h2 id="CompilationBenchmark-rti">rti</h2><p>Computer: MacBook Pro (2007) - 2.4GHz Intel Core 2 Duo processor (2 core) with 4MB shared L2 cache - 4Gb RAM - 5400rpm hard drive</p><p>Compiler: gcc version 4.2.1 (Apple Inc. build 5664)</p><p>Compilation of NeL with:</p><pre>cmake -G &quot;Unix Makefiles&quot; -DCMAKE_BUILD_TYPE:string=Release -DWITH_COCOA:BOOL=ON -DWITH_TESTS:BOOL=OFF
+</pre><ul><li>make -j3 1475.77s user 175.71s system 165% cpu <strong>16:36.08</strong> total</li></ul><p><a name="kervala" rel="nofollow"></a></p><h2 id="CompilationBenchmark-kervala">kervala</h2><p>Computer: Intel Core 2 Quad Q8300 @ 2.50GHz (4 cores) with 4MB shared L2 cache - 4GB RAM - 10000RPM hard drive</p><p>Compiler: gcc (Ubuntu 4.4.3-4ubuntu5) 4.4.3</p><p>Compilation of NeL with:</p><pre>cmake ../nel -DWITH_TESTS=OFF
+</pre><ul><li>make: 946.91 user 68.86 system <strong>17:01.47</strong> elapsed 99% CPU</li><li>make -j4: 1097.52 user 90.30 system <strong>5:14.01</strong> elapsed 378% CPU</li></ul><pre>cmake ../nel -DWITH_TESTS=OFF -DWITH_PCH=OFF
+</pre><ul><li>make: 1170.02 user 73.72 system <strong>20:45.48</strong> elapsed 99% CPU</li><li>make -j4: 1323.94 user 97.35 system <strong>6:13.42</strong> elapsed 380% CPU</li></ul><p>Compilation of Ryzom Core client with:</p><pre>cmake ../ryzom -DWITH_TESTS=OFF -DWITH_SERVER=OFF
+</pre><ul><li>make -j4: 1638.67 user 118.56 system <strong>7:48.15</strong> elapsed 375% CPU</li></ul><pre>cmake ../ryzom -DWITH_TOOLS=OFF -DWITH_SERVER=OFF
+</pre><ul><li>make -j6: 1496.15 user 109.41 system <strong>7:25.82</strong> elapsed 360% CPU</li></ul><p><a name="Lukan" rel="nofollow"></a></p><h2 id="CompilationBenchmark-Lukan">Lukan</h2><p>Ubuntu 10.04 LTS <br/>System Info : <a class="external-link" href="http://www.thumbprintpro.com/homelukanryzom_sysinfo.txt" rel="nofollow">http://www.thumbprintpro.com/homelukanryzom_sysinfo.txt</a></p><pre>used ccmake
+
+CMAKE_BUILD_TYPE=RELEASE FINAL_VERSION=ON WITH_NEL_TOOLS=OFF WITH_NEL_TESTS=OFF WITH_RYZOM_TOOLS=OFF WITH_RYZOM_CLIENT=OFF WITH_QT=OFF  WITH_STATIC=ON WITH_STATIC_DRIVERS=ON
+</pre><ul><li>time make -j2 : real : 389m28.851s user : 364m54.264s sys : 17m24.069s</li></ul><p>Windows 7 x64 Professional<br/>System Info : <a class="external-link" href="http://www.notebookforums.com/reviews/display-laptop.php?item_id=688" rel="nofollow">http://www.notebookforums.com/reviews/display-laptop.php?item_id=688</a></p><pre>used cmake-gui
+
+FINAL_VERSION=OFF WITH_DRIVER_DIRECT3D=ON WITH_DRIVER_DSOUND=ON WITH_STATIC=ON
+</pre><p> </p><ul><li>VS2008 build: Total Time : 73 minutes 45.8236 seconds</li></ul><p> </p><p> </p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

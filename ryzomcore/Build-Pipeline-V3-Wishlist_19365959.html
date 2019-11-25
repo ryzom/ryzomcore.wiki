@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Build Pipeline V3 Wishlist</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Trash_24248357.html">Trash</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Gamedata-Build-Pipeline_19365957.html">Gamedata Build Pipeline</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Build Pipeline V3 Wishlist
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648431654 {padding: 0px;}
+div.rbtoc1574648431654 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648431654 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648431654'>
+<ul class='toc-indentation'>
+<li><a href='#BuildPipelineV3Wishlist-Wishlist'>Wishlist</a></li>
+<li><a href='#BuildPipelineV3Wishlist-Documentation'>Documentation</a></li>
+</ul>
+</div></p><p> </p><p>The current &quot;V2&quot; Python-based build pipeline is, in terms of structure, a 1:1 copy of the original (bat+sh+...) build pipeline.<br/>Differences are mainly the removal of many hard coded directories into clearly separated configuration files, as well as stabilization fixes for ensuring all 3ds Max exports run without requiring manual interventions.<br/>In it's current state all configuration files are simply in Python script, for development simplicity.</p><p><a name="Wishlist" rel="nofollow"></a></p><h2 id="BuildPipelineV3Wishlist-Wishlist">Wishlist</h2><ul><li>Configuration files should be in an easy to read format for external GUI support. <del>JSON looks like a good candidate.</del> (Using georges sheets allows to use existing gui for configuration.)<ul><li>There must be a method for parenting configuration files to avoid duplicate configuration data.</li><li>A method for configuring post-configuration modifier scripts to run, to fill in macros, and to fill in configuration fields that can be gathered from data files such as sheets where possible.</li></ul></li><li>Tools must be modified to allow passing a filelist, instead of requiring to copy files into a single folder.</li><li>Export and build will be merged into a single main script, with processes separated by category (misc/3d/leveldesign/etc) instead.<ul><li>I disagree with this suggestion. I don't see the benefit in reduction of flexibility. If nothing else use export_build_install.py with <em>ipj</em>, <em>epj</em>, <em>ipc</em> and <em>epc</em>. If you want a variant that excludes the 'install' step then we can create an export_build.py.<ul><li>RE: The distinction between export and build is for most processes in the pipeline just a matter of working order, and not relevant. A lot of export builds, a lot of build exports.</li></ul></li></ul></li><li>Improve methods for data inclusions across projects, to avoid requiring to configure certain folders twice.</li><li>A verify script which purely outputs the synchronization state of the build output.</li><li>All input and output must have metadata generated and associated with it, listing build input and output dependencies, and timestamps.</li><li>In the client_dev, folders such as data_common and gamedev which are currently copied 1:1 to w:\install\ by the pipeline, should be linked directly trough the cfg, and should not be copied.</li><li>A step that creates a <del>distributable client</del> (already have this) and server each in there own subfolder that can can just be zipped and ran</li><li><del>rather then use tga2dds.exe use a png2dds so map_panoply is unnecessary (saves a lot of build time and ~10gb space)</del> (Panoply generates multiple tga files, this suggestion is invalid.)<ul><li>I'm not sure why a 'png2dds' would save time and eliminate panoply?</li></ul></li><li>use DXT1 rather then DXT5 (DXT5 is only needed when you need alpha transitions)</li><li>multithreaded (And on multiple machines!)</li><li>3dsMax will be interfaced with using the COM Server interface. This allows us to monitor the progress.</li></ul><p><a name="Documentation" rel="nofollow"></a></p><h2 id="BuildPipelineV3Wishlist-Documentation">Documentation</h2><p><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/Pipeline" rel="nofollow">Pipeline</a></p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

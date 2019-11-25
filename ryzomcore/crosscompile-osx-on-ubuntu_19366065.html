@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : crosscompile osx on ubuntu</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-Code_24248347.html">Build Source Code</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-on-Mac_884844.html">Build Source on Mac</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : crosscompile osx on ubuntu
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified on Feb 01, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p>    1  sudo apt-get update<br/>    2  sudo apt-get upgrade<br/>    3  wget <a href="https://launchpad.net/~flosoft/+archive/cross-apple/+build/2439127/+files/apple-uni-sdk-10.6_20110407-0.flosoft1_amd64.deb" class="external-link" rel="nofollow">https://launchpad.net/~flosoft/+archive/cross-apple/+build/2439127/+files/apple-uni-sdk-10.6_20110407-0.flosoft1_amd64.deb</a><br/>    4  hg clone <a href="http://crosstool-ng.org/hg/crosstool-ng" class="external-link" rel="nofollow">http://crosstool-ng.org/hg/crosstool-ng</a><br/>    5  sudo apt-get install mercurial<br/>    6  hg clone <a href="http://crosstool-ng.org/hg/crosstool-ng" class="external-link" rel="nofollow">http://crosstool-ng.org/hg/crosstool-ng</a><br/>    7  cd crosstool-ng<br/>    8  ./bootstrap<br/>    9  ./configure --enable-local<br/>   10  ls<br/>   11  ./bootstrap<br/>   12  ls<br/>   13  sudo apt-get install autoconf<br/>   14  ./bootstrap<br/>   15  ./configure --enable-local<br/>   16  sudo apt-get install clang<br/>   17  ./configure --enable-local<br/>   18  sudo apt-get install gperf<br/>   19  ./configure --enable-local<br/>   20  sudo apt-get install bison<br/>   21  ./configure --enable-local<br/>   22  sudo apt-get install flex<br/>   23  ./configure --enable-local<br/>   24  sudo apt-get install makeinfo<br/>   25  sudo apt-get install textinfo<br/>   26  sudo apt-get install texinfo<br/>   27  ./configure --enable-local<br/>   28  sudo apt-get install gawk<br/>   29  ./configure --enable-local<br/>   30  sudo apt-get install make<br/>   31  ./configure --enable-local<br/>   32  sudo apt-get install libtool<br/>   33  ./configure --enable-local<br/>   34  sudo apt-get install ncurses<br/>   35  sudo apt-get install libncurses5-dev<br/>   36  ./configure --enable-local<br/>   37  nano ~/.bashrc<br/>   38  nano history<br/>   39  history<br/>   40  make -j5<br/>   41  ./ct-ng help<br/>   42  ./ct-ng menuconfig<br/>   43  ./ct-ng build<br/>   44  sudo apt-get install gcc<br/>   45  ./ct-ng build<br/>   46  sudo apt-get install g++<br/>   47  ./ct-ng build<br/>   48  ./ct-ng menuconfig<br/>   49  cd ..<br/>   50  ls<br/>   51  deb -i apple-uni-sdk-10.6_20110407-0.flosoft1_amd64.deb<br/>   52  dpkg -i apple-uni-sdk-10.6_20110407-0.flosoft1_amd64.deb<br/>   53  sudo dpkg -i apple-uni-sdk-10.6_20110407-0.flosoft1_amd64.deb<br/>   54  ./ct-ng menuconfig<br/>   55  ls<br/>   56  cd crosstool-ng/<br/>   57  cd ..<br/>   58  cd x-tools/<br/>   59  ls<br/>   60  cd ..<br/>   61  cd crosstool-ng/<br/>   62  ls<br/>   63  ./ct-ng menuconfig<br/>   64  nano configure<br/>   65  ./bootstrap<br/>   66  ./configure --enable-local<br/>   67  make -j6<br/>   68* ./ct-ng h<br/>   69  cd ..<br/>   70  rm -rf crosstool-ng/<br/>   71  git clone <a href="https://github.com/diorcety/crosstool-ng/tree/cctools-llvm" class="external-link" rel="nofollow">https://github.com/diorcety/crosstool-ng/tree/cctools-llvm</a><br/>   72  hg clone <a href="https://github.com/diorcety/crosstool-ng/tree/cctools-llvm" class="external-link" rel="nofollow">https://github.com/diorcety/crosstool-ng/tree/cctools-llvm</a><br/>   73  apt-get install git<br/>   74  sudo apt-get install git<br/>   75  git clone <a href="https://github.com/diorcety/crosstool-ng/tree/cctools-llvm" class="external-link" rel="nofollow">https://github.com/diorcety/crosstool-ng/tree/cctools-llvm</a><br/>   76  sudo apt-get install svn<br/>   77  sudo apt-get install subversion<br/>   78  svn co <a href="https://github.com/diorcety/crosstool-ng.git" class="external-link" rel="nofollow">https://github.com/diorcety/crosstool-ng.git</a><br/>   79  cd crosstool-ng.git/<br/>   80  ls<br/>   81  cd trunk/<br/>   82  ls<br/>   83  ./bootstrap<br/>   84  ./configure<br/>   85  make<br/>   86  ./ct-ng menuconfig<br/>   87  ./configure --enable-local<br/>   88  make<br/>   89  ./ct-ng menuconfig<br/>   90  cd ..<br/>   91  ls<br/>   92  cd branches/<br/>   93  ls<br/>   94  cd darwin<br/>   95  ls<br/>   96  ./bootstrap<br/>   97  ./configure --enable-local<br/>   98  ./ct-ng menuconfig<br/>   99  make -j6<br/>  100  ./ct-ng menuconfig<br/>  101  ./configure --help<br/>  102  cd docs/<br/>  103  ls<br/>  104  nano 1\ -\ Introduction.txt<br/>  105  nano 2\ -\ Installing\ crosstool-NG.txt<br/>  106  cd ..<br/>  107  ls<br/>  108  cd trunk/<br/>  109  ls<br/>  110  ls config/kernel<br/>  111  cd ..<br/>  112  cd branches/<br/>  113  ls<br/>  114  cd cctools-<br/>  115  cd cctools-llvm/<br/>  116  ls<br/>  117  ./bootstrap<br/>  118  ./configure --enable-local<br/>  119  make -j6<br/>  120  ./ct-ng menuconfig<br/>  121  cd ..<br/>  122  ls<br/>  123  ls x-tools/alphaev4-unknown-elf/<br/>  124  ls x-tools/alphaev4-unknown-elf/bin/<br/>  125  ls x-tools/alphaev4-unknown-elf/lib<br/>  126  ls x-tools/alphaev4-unknown-elf/lib64<br/>  127  ls x-tools/alphaev4-unknown-elf/lib64/<br/>  128  ls x-tools/alphaev4-unknown-elf/alphaev4-unknown-elf/<br/>  129  ls<br/>  130  cd crosstool-ng.git/<br/>  131  ls<br/>  132  cd branches/<br/>  133  ls<br/>  134  cd ..<br/>  135  cd trunk/<br/>  136  ls<br/>  137  ./ct-ng menuconfig<br/>  138  cd ..<br/>  139  cd branches/cctools-llvm/<br/>  140  ls<br/>  141  ls $HOMe<br/>  142  ls $HOME<br/>  143  ./configure --prefix=$HOME/ct-ng-build<br/>  144  make<br/>  145  make install<br/>  146  cd ..<br/>  147  ls<br/>  148  cd ct-ng-build/<br/>  149  ls<br/>  150  ls bin/<br/>  151  export PATH=&quot;${PATH}&quot;:$HOME/ct-ng-build<br/>  152  cd ..<br/>  153  mkdir $HOME/ct-ng-final<br/>  154  cd ct-ng-final/<br/>  155  ls<br/>  156  ct-ng list-samples<br/>  157  cd..<br/>  158  cd ..<br/>  159  ls ct-ng-build/<br/>  160  ls ct-ng-build/bin/<br/>  161  nano ~/.bashrc<br/>  162  echo $PATH<br/>  163  ct-ng<br/>  164  export PATH=&quot;${PATH}&quot;:$HOME/ct-ng-build/bin<br/>  165  ct-ng<br/>  166  ls<br/>  167  cd ct-ng-final/<br/>  168  ls<br/>  169  ct-ng list-samples<br/>  170  ct-ng i686-apple-darwin10<br/>  171  ls<br/>  172  nano config.gen/<br/>  173  nano config<br/>  174  ls<br/>  175  ls config<br/>  176  ls config/binutils<br/>  177  ls<br/>  178  ls config.gen/<br/>  179  ls<br/>  180  ct-ng list-samples<br/>  181  ls<br/>  182  ls config<br/>  183  ls config/arch/<br/>  184  ls cc<br/>  185  nano .config<br/>  186  ls<br/>  187  cd ..<br/>  188  ls<br/>  189  ls x-tools/<br/>  190  ls x-tools/alphaev4-unknown-elf/<br/>  191  cd ct-ng-final/<br/>  192  nano .config<br/>  193  ls<br/>  194  ct-ng build<br/>  195  mkdir /home/taadmin/src<br/>  196  ct-ng build<br/>  197  nano build.log<br/>  198  ct-ng list-samples<br/>  199  ct-ng ct-ng i686-apple-darwin11<br/>  200  ct-ng i686-apple-darwin11<br/>  201  ct-ng build<br/>  202  ct-ng help<br/>  203  ct-ng menuconfig<br/>  204  ct-ng i686-apple-darwin10<br/>  205  ct-ng menuconfig<br/>  206  ct-ng build<br/>  207  ct-ng menuconfig<br/>  208  ls $HOME<br/>  209  ls $HOME\x-tools<br/>  210  ls \$HOME/<br/>  211  cd ..<br/>  212  ls x-tools/<br/>  213  ls x-tools/i686-apple-darwin10/<br/>  214* ls x-tools/i686-apple-darwin10/<br/>  215  cd ct-ng-final/<br/>  216  ct-ng menuconfig<br/>  217  ct-ng build<br/>  218  nano build.log<br/>  219  apt-get remove g++<br/>  220  sudo apt-get remove g++<br/>  221  sudo apt-get remove gcc<br/>  222  ct-ng build<br/>  223  ct-ng menuconfig<br/>  224  ls \$HOME/x-tools<br/>  225  ls $HOME/x-tools<br/>  226  cd ..<br/>  227  ls<br/>  228  rm -rf x-tools/<br/>  229  dpkg -i apple-uni-sdk-10.6_20110407-0.flosoft1_amd64.deb<br/>  230  sudo dpkg -i apple-uni-sdk-10.6_20110407-0.flosoft1_amd64.deb<br/>  231  ls<br/>  232  sudo dpkg -i -R apple-uni-sdk-10.6_20110407-0.flosoft1_amd64.deb<br/>  233  ls<br/>  234  sudo dpkg -u apple-uni-sdk-10.6_20110407-0.flosoft1_amd64.deb<br/>  235  dpkg -l | grep 'apple'<br/>  236  sudo dpkg -r apple-uni-sdk-10.6<br/>  237  sudo dpkg -i apple-uni-sdk-10.6_20110407-0.flosoft1_amd64.deb<br/>  238  ls<br/>  239  sudo dpkg -c apple-uni-sdk-10.6_20110407-0.flosoft1_amd64.deb<br/>  240  cd ..<br/>  241  wget <a href="http://adcdownload.apple.com/Developer_Tools/xcode_4.2_for_lion_21264/installxcode_42_lion.dmg" class="external-link" rel="nofollow">http://adcdownload.apple.com/Developer_Tools/xcode_4.2_for_lion_21264/installxcode_42_lion.dmg</a><br/>  242  history</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

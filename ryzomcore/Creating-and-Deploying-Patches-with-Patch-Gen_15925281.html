@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Creating and Deploying Patches with Patch Gen</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Creating and Deploying Patches with Patch Gen
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified by <span class='editor'> Jan Boon</span> on Jul 22, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="CreatingandDeployingPatcheswithPatchGen-Thispagedescribesthemanualprocedureforreferenceonly.Itisautomatedbythebuildpipelinescripts."><strong>This page describes the manual procedure for reference only. It is automated by the build pipeline scripts.</strong></h1><p> </p><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648317583 {padding: 0px;}
+div.rbtoc1574648317583 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648317583 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648317583'>
+<ul class='toc-indentation'>
+<li><a href='#CreatingandDeployingPatcheswithPatchGen-Thispagedescribesthemanualprocedureforreferenceonly.Itisautomatedbythebuildpipelinescripts.'>This page describes the manual procedure for reference only. It is automated by the build pipeline scripts.</a>
+<ul class='toc-indentation'>
+<li><a href='#CreatingandDeployingPatcheswithPatchGen-GenerateNewProduct'>Generate New Product</a></li>
+<li><a href='#CreatingandDeployingPatcheswithPatchGen-DirectoryLayout'>Directory Layout</a></li>
+<li><a href='#CreatingandDeployingPatcheswithPatchGen-Generatepatch'>Generate patch</a></li>
+<li><a href='#CreatingandDeployingPatcheswithPatchGen-XMLFile'>XML File</a></li>
+<li><a href='#CreatingandDeployingPatcheswithPatchGen-ExternalTools'>External Tools</a></li>
+<li><a href='#CreatingandDeployingPatcheswithPatchGen-PatchGenerated'>Patch Generated</a></li>
+<li><a href='#CreatingandDeployingPatcheswithPatchGen-BuildClientforPatching'>Build Client for Patching</a></li>
+<li><a href='#CreatingandDeployingPatcheswithPatchGen-PatchUsingWebServices'>Patch Using Web Services</a></li>
+</ul>
+</li>
+</ul>
+</div><strong><br/></strong></p><h2 id="CreatingandDeployingPatcheswithPatchGen-GenerateNewProduct">Generate New Product</h2><p>First generate a new product by running:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">patch_gen createNewProduct patch_game/game.xml</pre>
+</div></div><p><span style="color: rgb(72,72,72);">This creates default directory layout and xml files.</span></p><h2 id="CreatingandDeployingPatcheswithPatchGen-DirectoryLayout">Directory Layout</h2><ul><li>patch_game<br/><ul><li>bnp - folder where your put your BNP files.</li><li>patch - folder containing the generated patch files, to be copied to your patch web server.</li><li>ref - patch_gen work files.</li></ul></li><li>patch_game/game.hist</li><li>patch_game/game.xml</li></ul><h2 id="CreatingandDeployingPatcheswithPatchGen-Generatepatch">Generate patch</h2><p>Copy updated .bnp files to patch_game/bnp and run</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">patch_gen updateProduct patch_game/game.xml</pre>
+</div></div><h2 id="CreatingandDeployingPatcheswithPatchGen-XMLFile">XML File</h2><p> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;xml&gt;
+        &lt;_Categories&gt;
+                &lt;_Category&gt;
+                        &lt;_Name type=&quot;STRING&quot; value=&quot;main&quot;/&gt;
+                        &lt;_IsOptional type=&quot;SINT32&quot; value=&quot;0&quot;/&gt;
+                        &lt;_IsIncremental type=&quot;SINT32&quot; value=&quot;0&quot;/&gt;
+                        &lt;_Files type=&quot;STRING&quot; value=&quot;main.bnp&quot;/&gt;
+                        &lt;_Files type=&quot;STRING&quot; value=&quot;sound.bnp&quot;/&gt;
+                        &lt;_Files type=&quot;STRING&quot; value=&quot;textures.bnp&quot;/&gt;
+                &lt;/_Category&gt;
+                &lt;_Category&gt;
+                        &lt;_Name type=&quot;STRING&quot; value=&quot;unpacked&quot;/&gt;
+                        &lt;_IsOptional type=&quot;SINT32&quot; value=&quot;0&quot;/&gt;
+                        &lt;_UnpackTo type=&quot;STRING&quot; value=&quot;./&quot;/&gt;
+                        &lt;_IsIncremental type=&quot;SINT32&quot; value=&quot;1&quot;/&gt;
+                        &lt;_Files type=&quot;STRING&quot; value=&quot;exedll.bnp&quot;/&gt;
+                &lt;/_Category&gt;
+                &lt;_Category&gt;
+                        &lt;_Name type=&quot;STRING&quot; value=&quot;optional&quot;/&gt;
+                &lt;/_Category&gt;
+        &lt;/_Categories&gt;
+        &lt;_IndexFileName type=&quot;STRING&quot; value=&quot;game.hist&quot;/&gt;
+        &lt;_PatchDirectory type=&quot;STRING&quot; value=&quot;patch_game/patch/&quot;/&gt;
+        &lt;_BnpDirectory type=&quot;STRING&quot; value=&quot;patch_game/bnp/&quot;/&gt;
+        &lt;_RefDirectory type=&quot;STRING&quot; value=&quot;patch_game/ref/&quot;/&gt;
+        &lt;_NextVersionFile type=&quot;STRING&quot; value=&quot;patch_game/ryzom_open.version&quot;/&gt;
+&lt;/xml&gt;</pre>
+</div></div><p> </p><p><br/><span style="color: rgb(72,72,72);">&lt;_Files&gt; node in each category will tell which .bnp files are being tracked.</span></p><p>Directory entries or IndexFileName can also be absolute like bnp's in 'r:/game/ryzom/data', patch will be put to 'w:/webroot/patch_game' and history is kept in 'c:/game.hist'</p><h2 id="CreatingandDeployingPatcheswithPatchGen-ExternalTools">External Tools</h2><p>lzma.exe can be found from <a class="external-link" href="http://www.7-zip.org/sdk.html" rel="nofollow">http://www.7-zip.org/sdk.html</a></p><p>xdelta.exe from <a class="external-link" href="http://evanjones.ca/software/xdelta-win32.html" rel="nofollow">http://evanjones.ca/software/xdelta-win32.html</a></p><p> </p><div class="confluence-information-macro confluence-information-macro-warning"><span class="aui-icon aui-icon-small aui-iconfont-error confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p><span style="color: rgb(72,72,72);">On </span><strong>Windows 7</strong><span style="color: rgb(72,72,72);"> environments you may need to enable compatibility. To do this:</span></p><ol><li>Right click on xdelta.exe and choose Properties</li><li>Navigate to the Compatibility tab.</li><li>Check &quot;Run this program in compatility mode for&quot; in the &quot;Compatibility Mode&quot; section.</li><li>Choose &quot;Windows XP (Service Pack 3)&quot;</li><li>Click OK.</li><li>Run xdelta.exe and confirm that you wish to allow the program to make changes to your system.</li></ol></div></div><h2 id="CreatingandDeployingPatcheswithPatchGen-PatchGenerated">Patch Generated</h2><ol><li>Create a folder inside the client directory and name it &quot;unpack&quot;.</li><li>Place the ryzom_00000.idx inside the &quot;unpack&quot; folder created in step number one.<br/><em style="font-size: 14.0px;line-height: 1.4285715;">The 5 digits is the server version, if your server version is 1 you will have to replace 000000 to 00001</em></li><li>Open your favorite database editor and click on &quot;nel&quot; then click the table &quot;domain&quot;.</li><li>There's a domain with the id of 12, click to edit the fields patch_version.</li><li>Replace &quot;patch_version&quot; with the version of your server version, in this case it would be 0, click save.<br/><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15925281/16089098.jpg" data-image-src="attachments/15925281/16089098.jpg" data-unresolved-comment-count="0" data-linked-resource-id="16089098" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="2q059xl.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="15925281" data-linked-resource-container-version="4" data-media-id="346248e0-5d66-40b8-b1a4-b0eee765a5cd" data-media-type="file"></span> </li><li>Make sure to change your client cfg file to &quot;PatchWanted = 1;&quot; </li><li>Open the client and watch it patch your client files!<span style="color: rgb(72,72,72);"> </span></li></ol><h2 id="CreatingandDeployingPatcheswithPatchGen-BuildClientforPatching">Build Client for Patching</h2><p>Your client <strong>must</strong> be build in FINAL_VER</p><p>Edit the code to allow you to specift the patch server</p><pre>C:\ryzom\code\ryzom\client\src\client_cfg.cpp
+</pre><p> </p><p>and add</p><pre>READ_STRING_FV(RingReleaseNotePath)
+READ_STRING_FV(ReleaseNotePath)
+</pre><p>Add values such as below to your client_default.cfg</p><pre>PatchServer = &quot;http://patch.tempestintheaether.org/&quot;;
+RingReleaseNotePath        = &quot;http://patch.tempestintheaether.org/index.php&quot;;
+</pre><p> </p><p>PatchServer is the patch_game directory<br/>RingReleaseNotePath is the url to your release notes file, the client does pass a $ver value so you can use that ot have different notes per version ie in a php file</p><p>example file:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;html&gt;&lt;head&gt;
+&lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot;&gt;&lt;/head&gt;&lt;body&gt;
+  &lt;h1&gt;Saturday, Febuary 25 2012&lt;/h1&gt;
+
+  &lt;h2&gt;RELEASE&lt;/h2&gt;
+
+  &lt;p&gt;After much work and a few years we are proud to present the first official release of Tempest in the Aether.&lt;/p&gt;
+
+  &lt;br&gt;
+
+&lt;/body&gt;&lt;/html&gt;</pre>
+</div></div><p> </p><h2 id="CreatingandDeployingPatcheswithPatchGen-PatchUsingWebServices">Patch Using Web Services</h2><ol><li>By default the patch server uses port 43435. The complete footer specified by the fronted_service_default.cfg is :43435/patch.</li><li><p>Add new virtual host to httpd-vhosts.conf</p><div class="panel" style="border-width: 1px;"><div class="panelContent">
+<pre>Listen 43435
+&lt;VirtualHost *:43435&gt;
+  &lt;Directory &quot;C:\ryzom_core_build\client_patch\patch&quot;&gt;
+     AllowOverride All
+     Order allow,deny
+     Allow from all
+  &lt;/Directory&gt;  
+  DocumentRoot &quot;C:\ryzom_core_build\client_patch\patch&quot; 
+  ServerName localhost
+&lt;/VirtualHost&gt;</pre>
+</div></div></li><li>Copy generated patches to the DocumentRoot you specified.<br/><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15925281/16089099.png" data-image-src="attachments/15925281/16089099.png" data-unresolved-comment-count="0" data-linked-resource-id="16089099" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="generated_Patch_Folders.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15925281" data-linked-resource-container-version="4" data-media-id="11371463-6945-4c6c-9f14-9d5d592e35d2" data-media-type="file"></span></li><li>Add or update the ryzom_open.version<ol><li>Create a new file in patch dir called &quot;ryzom_open.version&quot;</li><li>Inside the new file put current version # <em>space</em> current version # <em><em>line return</em></em><p> </p><div class="panel" style="border-width: 1px;"><div class="panelContent">
+<p>1</p>
+</div></div><p> </p><em> </em></li><li><p><em>make sure all patch files (.idx &amp; _debug.xml) start with ryzom_5 digit patch #<br/> </em></p><div class="panel" style="border-width: 1px;"><div class="panelContent">
+<pre>ryzom_00001.idx
+ryzom_00001_debug.xml</pre>
+</div></div></li></ol></li><li>Update server:<ol><li>Open your favorite database editor and click on &quot;nel&quot; then click the table &quot;domain&quot;.</li><li>There's a domain with the id of 12, click to edit the fields patch_version.</li><li>Replace &quot;patch_version&quot; with the version of your server version, in this case it would be 1.</li><li>Replace &quot;patch_urls&quot; with the url of the PatchServer, in this case <a href="http://127.0.0.1:43435/patch" class="external-link" rel="nofollow">http://127.0.0.1:43435/patch</a> , click save</li></ol></li><li><p>Add IP/URL of web server to Client_default.cfg in the client directory.</p><div class="panel" style="border-width: 1px;"><div class="panelContent">
+<pre>PatchServer = &quot;http://127.0.0.1:43435/patch&quot;;
+PatchWanted = 1;</pre>
+</div></div></li><li>Start client and login. Patching should commence.</li></ol>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15925281/16089098.jpg">2q059xl.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15925281/16089099.png">generated_Patch_Folders.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

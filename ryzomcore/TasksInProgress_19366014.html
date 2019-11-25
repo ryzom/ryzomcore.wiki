@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : TasksInProgress</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Developer-Guide_24248353.html">Developer Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : TasksInProgress
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Marisa Giancarla</span> on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="TasksInProgress-/*&lt;![CDATA[*/div.rbtoc1574648413764{padding:0px;}div.rbtoc1574648413764ul{list-style:disc;margin-left:0px;}div.rbtoc1574648413764li{margin-left:0px;padding-left:0px;}/*]]&gt;*/#TasksInProgress-TasksInProgress#TasksInProgress-TasksInProgressGr"><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648413764 {padding: 0px;}
+div.rbtoc1574648413764 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648413764 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648413764'>
+<ul class='toc-indentation'>
+<li><a href='#TasksInProgress-'></a></li>
+<li><a href='#TasksInProgress-TasksInProgress'>TasksInProgress</a>
+<ul class='toc-indentation'>
+<li><a href='#TasksInProgress-GraphicsWindowAPI'>Graphics Window API</a></li>
+</ul>
+</li>
+</ul>
+</div></h1><h1 id="TasksInProgress-TasksInProgress">TasksInProgress</h1><p><a name="Graphics-Window-API" rel="nofollow"></a><span style="color: rgb(72,72,72);"> </span></p><h2 id="TasksInProgress-GraphicsWindowAPI">Graphics Window API</h2><ul><li>IGraphicsWindow interface</li><li>GraphicsWindowWin32 implementation</li><li>GraphicsWindowX11 implementation</li><li>GraphicsWindowCarbon implementation (OSX)</li><li>GraphicsWindowCocoa implementation (OSX, preferred)</li></ul><pre><code class="C syntaxhl"><span class="line-numbers"> 1</span>class IGraphicsWindow {
+<span class="line-numbers"> 2</span><span class="label" style="color: rgb(153,119,0);">public:</span>
+<span class="line-numbers"> 3</span>    <span class="comment" style="color: rgb(119,119,119);">// X11 only?</span>
+<span class="line-numbers"> 4</span>    chooseVisual();
+<span class="line-numbers"> 5</span>
+<span class="line-numbers"> 6</span>    createContext();
+<span class="line-numbers"> 7</span>    setContext();
+<span class="line-numbers"> 8</span>    getContext();
+<span class="line-numbers"> 9</span>
+<span class="line-numbers"><strong>10</strong></span>    createWindow();
+<span class="line-numbers">11</span>    getWindow();
+<span class="line-numbers">12</span>    setWindow();
+<span class="line-numbers">13</span>
+<span class="line-numbers">14</span>    <span class="comment" style="color: rgb(119,119,119);">// convience methods</span>
+<span class="line-numbers">15</span>    std::string getWindowTitle();
+<span class="line-numbers">16</span>    <span class="directive" style="color: rgb(0,136,136);">void</span> setWindowTitle(std::string);
+<span class="line-numbers">17</span>
+<span class="line-numbers">18</span>    <span class="comment" style="color: rgb(119,119,119);">// determine how we'll handle &quot;icons.&quot; </span>
+<span class="line-numbers">19</span>    Icon getWindowIcon();
+<span class="line-numbers"><strong>20</strong></span>    <span class="directive" style="color: rgb(0,136,136);">void</span> setWindowIcon(Icon ico);
+<span class="line-numbers">21</span>};
+</code></pre><p>We could move almost all methods from driver_opengl_window.cpp in this class.</p><p>All stuff related to screens, windows, icons, cursors, etc... should be implemented there.</p><p>The problem is : where to put GL initialization functions ? such as GLX, WGL, etc... there are most depending on system but will certainly add a dependency on OpenGL.</p><p>This class could be non graphical too, ie provide a offscreen renderer and/or not providing a window.</p><p>I propose to use IDisplay as interface name, because a display could be a console (with a backbuffer), a window or a screen (if windows doesn't exist).</p><p>IDisplay :</p><ul><li>CWindowsDisplay</li><li>CCocoaDisplay</li><li>CCarbonDisplay</li><li>CXDisplay</li><li>CWaylandDisplay (the library which will replace X for future versions of Ubuntu)</li><li>CDirectFBDisplay (for DirectFB)</li></ul><p>And even perhaps :</p><ul><li>CQtDisplay</li><li>CGtkDisplay</li><li>etc...</li></ul><p>All of them should be shared libs to be able to switch.</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

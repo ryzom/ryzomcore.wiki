@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Adding new land</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Leveldesign-Guide_24248361.html">Leveldesign Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Adding new land
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified by <span class='editor'> Tim Weatherford</span> on Apr 02, 2018
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648421665 {padding: 0px;}
+div.rbtoc1574648421665 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648421665 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648421665'>
+<ul class='toc-indentation'>
+<li><a href='#Addingnewland-Step1:InWorldEditor'>Step 1: In World Editor</a></li>
+<li><a href='#Addingnewland-Step2:RecreatingthePACcollisionsforthezone'>Step 2: Recreating the PAC collisions for the zone</a></li>
+</ul>
+<li><a href='#Addingnewland-Creatingnewland(WIP)¶'>Creating new land ( WIP )¶</a>
+<ul class='toc-indentation'>
+<li><a href='#Addingnewland-Assumptions'>Assumptions</a></li>
+<li><a href='#Addingnewland-I.Createthelandscapeusingtheworldeditor'>I. Create the landscape using the world editor</a>
+<ul class='toc-indentation'>
+<li><a href='#Addingnewland-1.Setup'>1. Setup</a></li>
+<li><a href='#Addingnewland-2.&quot;Painting&quot;'>2. &quot;Painting&quot;</a></li>
+<li><a href='#Addingnewland-3.Finally'>3. Finally</a></li>
+</ul>
+</li>
+<li><a href='#Addingnewland-II.CreatesheetsusingGeorgeseditor'>II. Create sheets using Georges editor</a>
+<ul class='toc-indentation'>
+<li><a href='#Addingnewland-1.Setup.1'>1. Setup</a></li>
+<li><a href='#Addingnewland-2.EdittheRyzomworldsheets'>2. Edit the Ryzom world sheets</a></li>
+<li><a href='#Addingnewland-3.Editthelandsheets'>3.Edit the land sheets</a></li>
+</ul>
+</li>
+<li><a href='#Addingnewland-III.Creatingtheregionprimitives'>III. Creating the region primitives</a>
+<ul class='toc-indentation'>
+<li><a href='#Addingnewland-1.Setup.2'>1. Setup</a></li>
+</ul>
+</li>
+<li><a href='#Addingnewland-2.Creatingtheregion,startingpoint,etc'>2. Creating the region, starting point, etc</a></li>
+<li><a href='#Addingnewland-3.AddingtheprimitiveinformationtotheGeorgessheet(s)'>3. Adding the primitive information to the Georges sheet(s)</a>
+<ul class='toc-indentation'>
+<li><a href='#Addingnewland-Note:'>Note:</a></li>
+</ul>
+</li>
+</ul>
+</div><a href="attachments/19365953/19628071.jpg" data-linked-resource-id="19628071" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="step2.jpg" data-nice-type="JPEG Image" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="19365953" data-linked-resource-container-version="3">step2.jpg</a></p><p>This will be used as a general overview of what we know about adding new land. Please feel free to edit this page as you learn new things about adding land so we all can learn together.</p><p><br/></p><h2 id="Addingnewland-Step1:InWorldEditor">Step 1: In World Editor</h2><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/19365953/19628070.jpg" data-image-src="attachments/19365953/19628070.jpg" data-unresolved-comment-count="0" data-linked-resource-id="19628070" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="step1.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="19365953" data-linked-resource-container-version="3" data-media-id="0ff51ce6-6648-4b7e-bc86-3dab2b537388" data-media-type="file"></span></p><p><br/></p><p>Click on view and Zone. This will bring up the following screen:</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/19365953/19628071.jpg" data-image-src="attachments/19365953/19628071.jpg" data-unresolved-comment-count="0" data-linked-resource-id="19628071" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="step2.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="19365953" data-linked-resource-container-version="3" data-media-id="fdf9961f-4686-4e3c-a0e1-b1304c6fc49c" data-media-type="file"></span></p><p><br/></p><p>Set your tile options and select the tile you want to add. Click on the screen and paint your terrain layout. Once you are happy with your terrain save your terrain.</p><p>My new Newbie Island is as follows:</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/19365953/19628069.jpg" data-image-src="attachments/19365953/19628069.jpg" data-unresolved-comment-count="0" data-linked-resource-id="19628069" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="newbieland1.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="19365953" data-linked-resource-container-version="3" data-media-id="5ed0850a-1406-4e0c-9ffd-b4d205492bae" data-media-type="file"></span></p><p><br/></p><div class="contextual" title="Edit this section"><a href="http://dev.ryzom.com/projects/ryzom/wiki/Adding_new_land/edit?section=3" class="external-link" rel="nofollow"><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" alt="Edit" src="http://dev.ryzom.com/images/edit.png?1315470360" data-image-src="http://dev.ryzom.com/images/edit.png?1315470360"></span></a></div><p><br/></p><h2 id="Addingnewland-Step2:RecreatingthePACcollisionsforthezone">Step 2: Recreating the PAC collisions for the zone</h2><p>run <a href="https://ryzomcore.atlassian.net/wiki/spaces/RC/pages/19365962/Building+land+created+with+the+world+editor+using+the+build+pipeline+WIP" rel="nofollow">BuildGamedata</a> pipeline</p><p><br/></p><p>4/2/2018 - </p><p><u><strong>--Adding this from the old dev.ryzom.com website-- </strong></u></p><h1 style="" id="Addingnewland-Creatingnewland(WIP)¶">Creating new land ( WIP )<a class="external-link" style="text-decoration: none;margin-left: 6.0px;" href="https://dev.ryzom.com/projects/ryzom/wiki/CreatingNewLand#Creating-new-land-WIP-" rel="nofollow">¶</a></h1><p style="">This document will show you how to build a very minimalistic continent using materials that come with Ryzom Core.</p><p /><h2 style="" id="Addingnewland-Assumptions">Assumptions</h2><ul style=""><li>You have downloaded and set up the Ryzom asset repository, and mounted it to W:\</li><li>You have checked out the RyzomCore source code, and mounted it to R:\</li><li>You have mounted R:\code\ryzom\common\data_leveldesign as L:\</li><li>You have downloaded the newbieland assets and merged them into the Ryzom asset repository</li><li>You have copied the leveldesign tools package's contents to R:\code\ryzom\tools\leveldesign\install</li><li>You have processed the Ryzom asset repository, with the Python scripts in R:\code\nel\tools\build_gamedata</li></ul><p /><h2 style="" id="Addingnewland-I.Createthelandscapeusingtheworldeditor">I. Create the landscape using the world editor</h2><p /><h3 style="" id="Addingnewland-1.Setup">1. Setup</h3><p style="">a.) Decide what you will call your new land, I called my first one &quot;developerland&quot;.<br/>b.) Create a new subdirectory in R:\code\ryzom\tools\leveldesign\install\continents with the same name as your land, so for me this is &quot;developerland&quot;.<br/>c.) Copy all the contents, except the &quot;pacs&quot; directory and the &quot;newbieland.land&quot; file, from the &quot;newbieland&quot; subdirectory to the directory you've just created.<br/>d.) Open L:\leveldesign\world_editor_files\world_editor_classes.xml with text-editor. Found the section starting with &lt;!-- *<strong>*</strong>**<strong>**</strong>********************** LOCATIONS *<strong>*</strong>**<strong>**</strong>********************** --&gt; and add after &lt;PARAMETER NAME=&quot;id&quot; TYPE=&quot;const_string&quot; VISIBLE=&quot;true&quot;&gt;:<span> </span></p><pre>&lt;COMBO_VALUES CONTEXT_NAME=&quot;default&quot;&gt;
+&lt;CONTEXT_VALUE VALUE=&quot;developerland&quot;/&gt;
+&lt;/COMBO_VALUES&gt;
+</pre><p><br style=""/><span style="color: rgb(72,72,72);">Save the file</span><br style=""/><span style="color: rgb(72,72,72);">e.) Start up the world editor from R:\code\ryzom\tools\leveldesign\install</span><br style=""/><span style="color: rgb(72,72,72);">f.) Click Project-&gt;New Landscape</span><br style=""/><span style="color: rgb(72,72,72);">g.) Click File-&gt;Save</span><br style=""/><span style="color: rgb(72,72,72);">h.) Navigate to R:\code\ryzom\tools\leveldesign\install\world_editor_continents and type in the name of your land as filename ( in my case again this is &quot;developerland&quot; ), and hit enter</span><br style=""/><span style="color: rgb(72,72,72);">i.) Navigate to R:\code\ryzom\tools\leveldesign\install\continents\, enter the directory that bears the name of your land, and again type in the name of your land ( in my case &quot;developerland&quot; ), and hit enter.</span><br style=""/><span style="color: rgb(72,72,72);">j.) Click Project-&gt;Settings, and set the directory created in b.) as the data directory</span><br style=""/><span style="color: rgb(72,72,72);">k.) Set the &quot;context&quot; to &quot;default&quot;<span> </span></span><br style=""/><span style="color: rgb(72,72,72);">l.) Click OK and wait until the world editor loads the data found in there.</span><br style=""/><span style="color: rgb(72,72,72);">m.) Save the project again</span></p><p style=""><br/></p><p /><h3 style="" id="Addingnewland-2.&quot;Painting&quot;">2. &quot;Painting&quot;</h3><p style="">a.) Click View-&gt;Zone<br/>b.) Select &quot;passable&quot; and &quot;no&quot; as the first filter category, this will show you all available LIGO bricks (in the newbieland set, since it has no passable bricks ).</p><p style=""><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="https://dev.ryzom.com/attachments/download/1264" data-image-src="https://dev.ryzom.com/attachments/download/1264"></span></p><p style="">c.) Click Edit-&gt;Goto Position, set 0,0 and hit Goto. This will set the screen's center as 0,0 1_AA, lay a &quot;crevasse_1&quot; brick there to mark it.<br/>d.) Bring that brick to the upper left corner using the middle mouse button. This will make your screen show only valid areas.<br/>e.) Paint your land using the bricks mentioned before!<br/>f.) Save the project</p><p /><h3 style="" id="Addingnewland-3.Finally">3. Finally</h3><p style="">a.) Copy your .land file from R:\code\ryzom\tools\leveldesign\install\continents\ to W:\Database\Landscape\ligo\jungle\<br/>b.) Click File-&gt;Export snapshot, then click OK. This will be the ingame map, we will work with this a bit later.</p><p /><h2 style="" id="Addingnewland-II.CreatesheetsusingGeorgeseditor">II. Create sheets using Georges editor</h2><p /><h3 style="" id="Addingnewland-1.Setup.1">1. Setup</h3><p style="">a.) Go to L:\leveldesign\World<br/>b.) Create a new subdirectory, with the same name as your land ( &quot;developerland&quot; in my case ).<br/>c.) Copy the files from L:\leveldesign\World\newbieland to this new subdirectory<br/>d.) Rename newbieland.continent to &lt;yourland&gt;.continent where &lt;yourland&gt; is the name of your land ( &quot;developerland&quot; in my case ).<br/>e.) Open up continent.cfg with an editor<br/>f.) Change the &quot;LandFile&quot; setting to the .land file's path you copied in 3.a</p><p /><h3 style="" id="Addingnewland-2.EdittheRyzomworldsheets">2. Edit the Ryzom world sheets</h3><p style="">a.) Open L:\leveldesign\World\Ryzom.world with Georges<br/>b.) Right click on the last entry in the &quot;continents list&quot; and click &quot;insert&quot;.</p><p style=""><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="https://dev.ryzom.com/attachments/download/1265" data-image-src="https://dev.ryzom.com/attachments/download/1265"></span></p><p style="">c.) Rename the created new entry to the name of your land ( &quot;developerland&quot; in my case )<br/>d.) Switch back to the world editor window<br/>e.) Move your mouse pointer first to the upper left and then the lower right corners of your land ( red dots on the picture ).<br/>f.) Write down the data highlighted on the picture with blue outline. One of them is a zone identifier ( 1_AA ), the other is the x,y coordinate pair ( 0,0 ).</p><p style=""><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="https://dev.ryzom.com/attachments/download/1267" data-image-src="https://dev.ryzom.com/attachments/download/1267"></span></p><p style="">g.) Go back to the Georges editor with your land's sheet open.<br/>h.) Fill in the &quot;selection name&quot; and &quot;continent name&quot; fields with the name of your land ( &quot;developerland&quot; in my case ).</p><p style=""><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="https://dev.ryzom.com/attachments/download/1269" data-image-src="https://dev.ryzom.com/attachments/download/1269"></span></p><p style="">i.) Fill in the minx,maxx,miny,maxy fields using the data you wrote down in f.)<br/>j.) Find the &quot;maps list&quot; section, and add a new entry using the same procedure as before ( click and insert ).<br/>k.) Rename the new sheet to your land's name but with a &quot;cont_&quot; prefix. ( &quot;cont_developerland&quot; in my case )<br/>l.) Fill in the same minx,maxx, etc data you filled into the previous sheet.<br/>m.) Fill in the name of the sheet into the &quot;name&quot; field, fill in the name of your land into the &quot;contname&quot; field.<br/>n.) Fill in the &quot;bitmap&quot; field, in the format of &quot;&lt;landname&gt;_Map.tga&quot; where &lt;landname&gt; is the name of your land. ( &quot;developerland&quot; in my case )</p><p style=""><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="https://dev.ryzom.com/attachments/download/1261" data-image-src="https://dev.ryzom.com/attachments/download/1261"></span></p><p style="">o.) Save your work with Georges</p><p /><h3 style="" id="Addingnewland-3.Editthelandsheets">3.Edit the land sheets</h3><p style="">a.) Go to the subdirectory you created in II.1.b<br/>b.) Open the .continent file there with Georges. This file is basically the sheet of Newbieland so we will have to customize it to our needs!</p><p style=""><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="https://dev.ryzom.com/attachments/download/1262" data-image-src="https://dev.ryzom.com/attachments/download/1262"></span></p><p style="">c.) Change the &quot;Name&quot;, &quot;PacsRBank&quot;, &quot;PacsGR&quot;, &quot;LandscapeIG&quot;, &quot;WorldMap&quot; fields. Change the word &quot;Newbieland&quot; to your land's name in the fields.<br/>d.) Change the ZoneMin, and ZoneMax fields to reflect the data you wrote down in II.2.f. ( ZoneMin is 1_AA, ZoneMAx is 17_BK in my case ).<br/>e.) Find the &quot;villages&quot; section in the list and then delete all of them except &quot;start_village_newbieland&quot; one.</p><p style=""><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="https://dev.ryzom.com/attachments/download/1263" data-image-src="https://dev.ryzom.com/attachments/download/1263"></span></p><p style="">f.) Delete the iglist of &quot;start_village_newbieland&quot;. ( Remember this is a simplistic land, no buildings and such ). We will return to here later.<br/>g.) Find the &quot;ZCs&quot; section and delete all ZCs.<br/>h.) Find the &quot;Landmarks&quot; section and delete all of them.<br/>i.) Save your changes.</p><p /><h2 style="" id="Addingnewland-III.Creatingtheregionprimitives">III. Creating the region primitives</h2><p /><h3 style="" id="Addingnewland-1.Setup.2">1. Setup</h3><p style="">a.) go to L:\primitives, and create a sub-directory, with the same name as your land ( &quot;developerland&quot; in my case ).<br/>b.) go back to the world editor<br/>c.) Click project-&gt;new primitive<br/>d.) Save the project, when asked navigate to L:\primitives\&lt;nameofyourland&gt;, where &lt;nameofyourland&gt; is the name of your land. ( &quot;developerland&quot; in my case ).<br/>e.) Type in &quot;region_&lt;nameofyourland&gt;&quot;, and hit enter.<br/>f.) Go to L:\primitives, and open the file &quot;file_index.cfg&quot; with an editor.<br/>g.) Add your primitive file's name to the end of that list there, using the same convention you see there. Don't forget that the numbers there need to be unique. In my case I added: &quot;region_developerland.primitive&quot;, &quot;768&quot;,<br/>h.) Open &quot;primitives.cfg&quot; with an editor.<br/>i.) Now you again need to add your primitive file with the same conventions you see there. In my case I added this text after the &quot;MAPEND&quot;,</p><pre>    /////////////////////////
+    // DEVELOPER LAND
+    /////////////////////////
+    &quot;CONTINENT developerland&quot;,
+    &quot;MAP developerland&quot;,
+        &quot;MAP developerland_all&quot;,
+            &quot;FILE region_developerland.primitive&quot;,
+        &quot;MAPEND&quot;,
+    &quot;MAPEND&quot;,
+</pre><p /><h2 style="" id="Addingnewland-2.Creatingtheregion,startingpoint,etc">2. Creating the region, starting point, etc</h2><p style="">a.) Right click on the primitive, and click &quot;Add continent&quot;.<br/>b.) Right click on the continent, click properties, fill in name of your land to the name field, in id select the name of your continent in the list (the name is the name we have add in 1-d), and in the sheet the name too.</p><p style=""><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="https://dev.ryzom.com/attachments/download/1268" data-image-src="https://dev.ryzom.com/attachments/download/1268"></span></p><p style="">c.) Select your land from the &quot;sheet&quot; drop-down menu.<br/>d.) Right click on the continent again ( this time it has the same title as your land now ), and click &quot;Add place&quot;.<br/>e.) Right click on the place, click properties, and change the name field to &quot;starting_place&quot;.<br/>f.) Right click on the place, and click &quot;Add teleport_spawn_zone&quot;.<br/>g.) Right click on the teleport spawn zone, and hit properties, then change the name to &quot;player_spawn_point&quot;.<br/>h.) Click on the spawn zone/point again, you will notice a filled grey rectangle &quot;light up&quot; in the 10_AQ zone, right click on it and select &quot;move&quot;.</p><p style=""><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="https://dev.ryzom.com/attachments/download/1270" data-image-src="https://dev.ryzom.com/attachments/download/1270"></span></p><p style="">i.) Click on the rectangle and move it to wherever you'd like in the map. I moved it to 14_BH.<br/>j.) Click on the place created in d,e, hit space to enter &quot;edit points&quot; mode, then hit f11 to enter add points mode.<br/>k.) Add some points around the rectangle you moved to create a &quot;zone&quot;.<span> </span><strong>Points must be draw in counterclockwise</strong>. When you are done, hit f5 to return to &quot;select&quot; mode.</p><p style=""><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="https://dev.ryzom.com/attachments/download/1272" data-image-src="https://dev.ryzom.com/attachments/download/1272"></span></p><p style="">l.) Right click on &quot;start villages&quot; and click &quot;Add start_village&quot;. Right click on the new village, and rename it to whatever you'd like, I named mine &quot;developerland_start_village&quot;.<br/>m.) Right click on the village and click &quot;Add start_point&quot;.<br/>n.) Right click on the start point and hit &quot;properties&quot;. Rename it to whatever you'd like, I named mine &quot;developerland_start_point&quot;.<br/>o.) Fill in the &quot;spawn zone&quot; field with the name of the spawn zone you created in f,g,h.<br/>p.) Now click on the continent, and enter point editing mode again, then add some points around your continent.<span> </span><strong>Points must be draw in counterclockwise</strong></p><p style=""><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="https://dev.ryzom.com/attachments/download/1274" data-image-src="https://dev.ryzom.com/attachments/download/1274"></span></p><p style="">q.) Save your work!</p><p /><h2 style="" id="Addingnewland-3.AddingtheprimitiveinformationtotheGeorgessheet(s)">3. Adding the primitive information to the Georges sheet(s)</h2><p style="">a.) Go back to your continent's Georges sheet. ( L:\leveldesign\World\developerland\developerland.continent in my case ).<br/>b.) Find the village we left in the villages list ( it says &quot;start_village_newbieland&quot; ).<br/>c.) Rename it to match the starting village you added in the world editor. ( In my case &quot;developerland_start_village&quot; ).<br/>d.) Edit the &quot;zone&quot; field to match the zone you placed that village ( the place where starting_place and player_spawn_point is, in my case it's 14_BH ).<br/>e.) Save the sheet!</p><p style="">You should now progress to<span> </span><a href="https://ryzomcore.atlassian.net/wiki/spaces/RC/pages/19365962/Building+land+created+with+the+world+editor+using+the+build+pipeline+WIP" rel="nofollow">Building land created with the world editor using the build pipeline ( WIP )</a></p><p /><h3 style="" id="Addingnewland-Note:">Note:</h3><p style="">To fix AIS server you must edit ai_service_default.cfg with the following comments</p><pre>StartCommandsWhenMirrorReadyNewbieland =
+{
+//&quot;loadContinent newbieland&quot;,
+//&quot;createStaticAIInstance newbieland&quot;,
+//&quot;loadMapsFromCommon newbieland_all&quot;,
+};</pre>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/19365953/19628069.jpg">newbieland1.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/19365953/19628070.jpg">step1.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/19365953/19628071.jpg">step2.jpg</a> (image/jpeg)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

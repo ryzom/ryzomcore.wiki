@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Setup the AMS</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Web-Services_24248349.html">Web Services</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Account-Management-System_13729793.html">Account Management System</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Setup the AMS
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Daan Janssens</span>, last modified by <span class='editor'> Matthew Lagoe</span> on Oct 26, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="SetuptheAMS-ConfiguringandrunningtheAccountManagementSystem">Configuring and running the Account Management System</h1><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648408636 {padding: 0px;}
+div.rbtoc1574648408636 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648408636 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648408636'>
+<ul class='toc-indentation'>
+<li><a href='#SetuptheAMS-ConfiguringandrunningtheAccountManagementSystem'>Configuring and running the Account Management System</a>
+<ul class='toc-indentation'>
+<li><a href='#SetuptheAMS-LocationoftheAMScode'>Location of the AMS code</a></li>
+<li><a href='#SetuptheAMS-Prerequisites'>Prerequisites</a></li>
+<li><a href='#SetuptheAMS-Preparingpackages'>Preparing packages</a>
+<ul class='toc-indentation'>
+<li><a href='#SetuptheAMS-PHPandMysql'>PHP and Mysql</a></li>
+<li><a href='#SetuptheAMS-IMAP'>IMAP</a></li>
+<li><a href='#SetuptheAMS-Postfix'>Postfix</a></li>
+<li><a href='#SetuptheAMS-Dovecot(optional)'>Dovecot (optional)</a></li>
+</ul>
+</li>
+<li><a href='#SetuptheAMS-Changetheconfigurationsettings'>Change the configuration settings</a></li>
+<li><a href='#SetuptheAMS-Importtheusersoftheshard'>Import the users of the shard</a></li>
+<li><a href='#SetuptheAMS-Login'>Login</a></li>
+</ul>
+</li>
+</ul>
+</div></p><h2 id="SetuptheAMS-LocationoftheAMScode">Location of the AMS code</h2><p>You should have 2 AMS related folders located at code/ryzom/tools/server, namely:</p><ul><li>ryzom_ams (the system)</li><li>ryzom_ams_docs (documentation)</li></ul><p><u>If you want information about the design, take a look at the page <a href="AMS-Design-Info_13729795.html" data-linked-resource-id="13729795" data-linked-resource-version="8" data-linked-resource-type="page">AMS Design Info</a></u></p><h2 id="SetuptheAMS-Prerequisites">Prerequisites</h2><p>It is assumed you have already setup the shard server by following <a href="Configure-Linux-Web-Services_884905.html" data-linked-resource-id="884905" data-linked-resource-version="45" data-linked-resource-type="page">Configure Linux Web Services</a></p><h2 id="SetuptheAMS-Preparingpackages">Preparing packages</h2><p>The following packages are required to enjoy the entire functionality of the AMS.</p><p>In case you don't plan to support the email functionality, which is by default set to false ($TICKET_MAILING_SUPPORT = false; in the config.php file), you will only need the<em> php an mysql</em> related packages and ignore IMAP, Postfix and Dovecot</p><h3 style="margin-left: 30.0px;" id="SetuptheAMS-PHPandMysql">PHP and Mysql</h3><p style="margin-left: 30.0px;">Normally you should have already set up the server by following the instructions of <a href="Configure-Linux-Web-Services_884905.html" data-linked-resource-id="884905" data-linked-resource-version="45" data-linked-resource-type="page">Configure Linux Web Services</a> or those specific for another OS.</p><p style="margin-left: 30.0px;">This is important because this project is written in PHP and therefore needs the php related packages. These were installed by using the following command listed in the server setup guide(therefore you <strong><u>do not need</u></strong> to install it again):</p><pre style="margin-left: 30.0px;">sudo apt-get install apache2 php5 php5-mysql php5-gd rrdtool screen</pre><h3 style="margin-left: 30.0px;" id="SetuptheAMS-IMAP">IMAP</h3><p style="margin-left: 30.0px;">IMAP is needed for fetching incoming emails you will <strong><u>need</u></strong> to install the following package:</p><pre style="margin-left: 30.0px;">sudo apt-get install php5-imap</pre><h3 style="margin-left: 30.0px;" id="SetuptheAMS-Postfix">Postfix</h3><p style="margin-left: 30.0px;">Postfix is used as mail server (e.g: for sending out emails, when someone replies on a user his ticket). If you don't like to use postfix,<u><strong> you can</strong></u> always<u><strong> use another service</strong></u> that supports 'sendmail'.</p><p style="margin-left: 30.0px;">you can install Postfix by running the following command:</p><pre style="margin-left: 30.0px;">sudo apt-get install postfix</pre><p style="margin-left: 30.0px;">Afterwards you can configure it by following for example the instructions at <a href="https://www.digitalocean.com/community/articles/how-to-install-and-setup-postfix-on-ubuntu-12-04" class="external-link" rel="nofollow">https://www.digitalocean.com/community/articles/how-to-install-and-setup-postfix-on-ubuntu-12-04</a></p><h3 style="margin-left: 30.0px;" id="SetuptheAMS-Dovecot(optional)">Dovecot (optional)</h3><p style="margin-left: 30.0px;">Dovecot is a IMAP/POP3 Server, which we used to receive new emails sent to a support group of our AMS. This is <u><strong>optional</strong></u>, because it's perfectly possible to use gmail accounts or any other IMAP supporting mail accounts instead.</p><p style="margin-left: 30.0px;">You can install and configure dovecot by following the instructions at <a href="https://help.ubuntu.com/community/Dovecot" class="external-link" rel="nofollow">https://help.ubuntu.com/community/Dovecot</a></p><p> </p><h2 id="SetuptheAMS-Changetheconfigurationsettings">Change the configuration settings</h2><p>Now open ryzom_ams/www/config.php and change the following settings <strong><u>if needed</u></strong>.</p><ul><li>The $cfg['db']['web'] refers to the location of the websites mysql database, the port, the username and matching password.</li><li>The $cfg['db']['lib'] refers to the location,port, username and password for the database that stores all ticketing related info.</li><li>The $cfg['db']['shard'] refers to the db info of your running shard.</li><li>The $cfg['db']['ring'] refers to the open_ring database.<br/><br/></li></ul><p><strong><u>In case you plan to support the email functionality</u></strong> you should set the $TICKET_MAILING_SUPPORT to true.</p><div class="confluence-information-macro confluence-information-macro-note"><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>you might want to set the email related info after getting the site up and running</p></div></div><p>The $cfg['mail'] array holds information about the default email address, people with non-specific questions should email to this adress (most likely its something like support@ryzomcore.org). <u>In case you don't plan to support mailing you can ignore this setting</u>, else fill in the email addres, username, password and connection string for the mailserver, if you use a gmail account it will probably be {imap.gmail.<a rel="nofollow">com:993/imap/ssl}INBOX</a>. If you have dovecot up and running, you might use <code><span style="color: rgb(0,0,0);"><span style="color: rgb(221,0,0);">{<a href="http://localhost:995/pop3/ssl/novalidate-cert" class="external-link" rel="nofollow">localhost:995/imap/ssl/novalidate-cert</a></span></span></code>}INBOX</p><p>$MAIL_DIR refers to the location where email backups should be placed, this way you always have a local backup of the received email. $MAIL_LOG_PATH refers to a file path where the log of the mail cron job should be stored. The default setting is the following:</p><pre>$MAIL_DIR = &quot;/home/username/mail&quot;;<br/>$MAIL_LOG_PATH = &quot;/home/username/mail/cron_mail.log&quot;;</pre><div class="confluence-information-macro confluence-information-macro-note"><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>You will have to make sure that the path exists! This means in our scenario that you'll have to create a new directory 'mail' for it!</p></div></div><p>The $BASE_WEBPATH and $IMAGELOC_WEBPATH <u><strong>have to be changed</strong></u> and should point to the url that brings you to the website, this could be <a href="http://shard.ryzomcore.org/ams/" class="external-link" rel="nofollow">http://shard.ryzomcore.org/ams/</a> for the base webpath and  <a href="http://shard.ryzomcore.org/ams/" class="external-link" rel="nofollow">http://shard.ryzomcore.org/ams/</a>img/ for the imageloc.</p><p> </p><h2 id="SetuptheAMS-Importtheusersoftheshard">Import the users of the shard</h2><p>You can import the already registered users to the AMS database, by simply executing the following php script (the same way as above, so go to ryzom_ams/www/html/sql and execute):</p><pre>php importusers.php</pre><div class="confluence-information-macro confluence-information-macro-note"><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>Afterwards remove the sql directory or make sure to change the permission that only you can access and excute it.</p></div></div><h2 id="SetuptheAMS-Login">Login</h2><p>Login with the admin account (default is id: admin, pass: admin) and appoint your moderators and fellow admins! You're good to go!</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Object Viewer</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Object Viewer
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 23, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <div class="wiki wiki-page"><h1 id="ObjectViewer-UsingtheObjectViewer">Using the Object Viewer</h1><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648336834 {padding: 0px;}
+div.rbtoc1574648336834 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648336834 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648336834'>
+<ul class='toc-indentation'>
+<li><a href='#ObjectViewer-UsingtheObjectViewer'>Using the Object Viewer</a>
+<ul class='toc-indentation'>
+<li><a href='#ObjectViewer-Introduction'>Introduction</a></li>
+<li><a href='#ObjectViewer-ConfiguringObjectViewer'>Configuring Object Viewer</a></li>
+<li><a href='#ObjectViewer-NavigatingtheView'>Navigating the View</a></li>
+<li><a href='#ObjectViewer-PlayingWithShapes'>Playing With Shapes</a></li>
+<li><a href='#ObjectViewer-PlayingWithAnimations'>Playing With Animations</a></li>
+<li><a href='#ObjectViewer-PlayingWiththeParticleSystem'>Playing With the Particle System</a></li>
+</ul>
+</li>
+</ul>
+</div></p><a name="Introduction" style="text-decoration: none;" rel="nofollow"></a><h2 id="ObjectViewer-Introduction">Introduction</h2><p>Object Viewer is the tool used to <strong>display NeL shapes, animations, particle systems and other NeL data</strong>. It is also the tool to make all particle systems and put sounds in the animations. In this section, we get some graphic data from Snowballs game that you can get at <a class="external-link" href="http://sourceforge.net/project/showfiles.php?group_id=193095" style="text-decoration: none;" rel="nofollow">the SourceForge download page</a>.</p><p>For now, the Object Viewer can only be used in Windows, similar to a number of other tools.</p><a name="Configuring-Object-Viewer" style="text-decoration: none;" rel="nofollow"></a><h2 id="ObjectViewer-ConfiguringObjectViewer">Configuring Object Viewer</h2><p>All the configuration variables are available in the file object_viewer.cfg. <strong>recursive_search_pathes</strong> contains a set of paths that will be use to find dependencies files (for example textures and shapes). This is an example of what recursive_search_pathes should look like:</p><p><code>recursive_search_pathes = { &quot;C:\code\mtp-target\Client\nel_data&quot;, &quot;C:\code\snowballs2\client\data&quot;, };</code></p><p><em>Note that all path are between quotation marks (&quot;) and separated by a comma (,)</em></p><p><strong>search_pathes</strong> also contains some pathes but they are not be recursively parsed. Only the content of the path is added, not inner directories. Now you can launch the executable, a windows should happen with yellow axis.</p><a name="Navigating-the-View" style="text-decoration: none;" rel="nofollow"></a><h2 id="ObjectViewer-NavigatingtheView">Navigating the View</h2><p>&lt;ALT&gt; + &lt;LEFT MOUSE BUTTON&gt; + &lt;MOUSE MOVE&gt; do <strong>rotations</strong><br/>&lt;CTRL&gt; + &lt;LEFT MOUSE BUTTON&gt; + &lt;MOUSE MOVE&gt; do <strong>translations</strong><br/>&lt;MOUSE WHEEL&gt; do <strong>zooms</strong><br/>&lt;SHIFT&gt; + &lt;LEFT MOUSE BUTTON&gt; + &lt;MOUSE UP/DOWN&gt; do also <strong>translations</strong></p><a name="Playing-With-Shapes" style="text-decoration: none;" rel="nofollow"></a><h2 id="ObjectViewer-PlayingWithShapes">Playing With Shapes</h2><ul><li>Load a shape using menu &quot;Files&quot; -&gt; &quot;Open&quot;</li><li>Select for example gnu.shape that is in shapes/ directory then click &quot;Open&quot; button.<br/>Another selector will appear to select the skeleton of this mesh. If there's no skeleton, just press &quot;Cancel&quot; button. In our case, select gnu.skel in the anims/ directory.</li><li>Then press &quot;Open&quot; button.</li></ul><p>You should now see the gnu:</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884883/15237153.jpg" data-image-src="attachments/884883/15237153.jpg" data-unresolved-comment-count="0" data-linked-resource-id="15237153" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ov_4.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884883" data-linked-resource-container-version="3" data-media-id="a5c0509c-5a51-4cb5-b611-1a494f08da5b" data-media-type="file"></span></p><p>And a Yubo:</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884883/15237154.jpg" data-image-src="attachments/884883/15237154.jpg" data-unresolved-comment-count="0" data-linked-resource-id="15237154" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ov_1.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884883" data-linked-resource-container-version="3" data-media-id="9e46ae0c-77af-4cf0-bef1-7e612a4e14ec" data-media-type="file"></span></p><a name="Playing-With-Animations" style="text-decoration: none;" rel="nofollow"></a><h2 id="ObjectViewer-PlayingWithAnimations">Playing With Animations</h2><ul><li>Open the animations set window in the menu &quot;Window&quot; -&gt; &quot;Animation set&quot;</li><li>Click on the &quot;Add anim&quot; button, then select all .anim in the anims/ directory.</li><li>Select &quot;lancelaboule&quot; tree then click on &quot;Insert&quot; button.</li><li>Click on &quot;Set anim length&quot; button.</li><li>Open the animations window in the menu &quot;Window&quot; -&gt; &quot;Animation&quot;</li><li>Click on the &quot;Play&quot; button. The gnu should move.</li></ul><a name="Playing-With-the-Particle-System" style="text-decoration: none;" rel="nofollow"></a><h2 id="ObjectViewer-PlayingWiththeParticleSystem">Playing With the Particle System</h2><p>Read <a href="Particle-System_15073317.html" data-linked-resource-id="15073317" data-linked-resource-version="1" data-linked-resource-type="page">Particle System</a> page.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884883/15237155.jpg" data-image-src="attachments/884883/15237155.jpg" data-unresolved-comment-count="0" data-linked-resource-id="15237155" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ov_2.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884883" data-linked-resource-container-version="3" data-media-id="fa228c66-ef26-4f57-89f7-83157bf4c3e2" data-media-type="file"></span><br/><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884883/15237156.jpg" data-image-src="attachments/884883/15237156.jpg" data-unresolved-comment-count="0" data-linked-resource-id="15237156" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ov_3.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884883" data-linked-resource-container-version="3" data-media-id="735cf846-5072-4424-a232-f914ee645e83" data-media-type="file"></span></p></div>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884883/15237153.jpg">ov_4.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884883/15237154.jpg">ov_1.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884883/15237155.jpg">ov_2.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884883/15237156.jpg">ov_3.jpg</a> (image/jpeg)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

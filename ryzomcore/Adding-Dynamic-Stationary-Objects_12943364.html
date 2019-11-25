@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Adding Dynamic Stationary Objects</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Creating-Your-Own-Game-Using-Ryzom-Core_884852.html">Creating Your Own Game Using Ryzom Core</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Adding Dynamic Stationary Objects
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Aug 29, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p>Ryzom Core has two methods of adding stationary objects to the game: dynamic and static.</p><p>Dynamic stationary objects are accomplished by harnessing the NPC system to place immobile and inanimate bots. This is the simplest method but has some drawbacks such as:</p><ul><li>It's a simulated object despite being stationary so it applies to the wire-entity limit (the number of entities send across the client/server connection)</li><li>All lighting and shadows are dynamic and so a large number may have a detrimental performance impact</li></ul><p>That being said they're great for quick-and-dirty events or for areas which require somewhat frequent changes. Creating these is composed of two basic steps, assuming that your building shape is already created and exported via the build pipeline.</p><h2 id="AddingDynamicStationaryObjects-CreateASheet">Create A Sheet</h2><ol><li>Clone an existing bot object sheet or create a new sheet using the parent <em>_parent_botobject.creature</em>. These sheets should go in <em>code/ryzom/common/data_leveldesign/leveldesign/Game_elem/Creature/objects</em>. You can use <em>object_watch_tower.creature</em> as a point of reference. It is at the middle of the newbie village that is provided with Ryzom Core.</li><li>There are two important variables to change:<ol><li><em>Basics.Equipment.Body.Item</em> - should be changed to point the the <em>.shape</em> file that you have exported which represents your building</li><li><em>Collisions.CollisionRadius</em> and <em>Collisions.Height</em>. Alternatively you can use <em>Length</em> and <em>Width</em> instead of <em>CollisionRadius</em> but you must use both in lieu of the latter.</li></ol></li><li>make_sheet_id and sheet_packer will have to be re-run manually if not using the build_pipeline. The new sheet_id.bin will have to be distributed to clients and servers.</li></ol><h2 id="AddingDynamicStationaryObjects-PlaceInPrimitive">Place In Primitive</h2><ol><li>Open World Editor up and open your target continent's botobjects primitive, for example botobojects_newbieland.primitive. It is helpful to have this as part of a continent project with the associated .land loaded so you can see the terrain.</li><li>If you do not have a botobject primitive or need to create a new group:<ol><li>Right click on the primitive root node and click &quot;<em>Add npc_manager</em>&quot;</li><li>Provide the <em>npc_manager</em> with a helpful name for future identification.</li><li><p>Right click on your new <em>npc_manager</em> node and choose &quot;<em>Add npc_zone</em>&quot;</p><div class="confluence-information-macro confluence-information-macro-tip"><span class="aui-icon aui-icon-small aui-iconfont-approve confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>If you're not using this zone for automatons then you do not need to draw the zone. Remember when drawing the zone, if necessary, to do so <strong>counter clockwise</strong>.</p></div></div></li><li>In the <em>npc_zone</em> properties:<ol><li>Set the <em>npc_zone</em> name to something useful.</li><li>Set the <em>npc_zone</em> <em>ai_activity</em> to no_change</li><li>Set <em>vertical_pos</em> to auto.</li><li>Ensure that all other fields are blank and that <em>ai_movement</em> is <strong>not</strong> populated.</li></ol></li><li>Right click on your <em>npc_zone</em> and click &quot;<em>Add npc_group</em>&quot;</li><li>In the <em>npc_group</em> properties:<ol><li>The only properties defined here should be <em>name</em> and <em>autoSpawn</em> should be checked.</li></ol></li></ol></li><li>Right click on the target <em>npc_group</em> node and choose &quot;<em>Add npc_bot</em>&quot;</li><li>Provide a <em>name</em> and choose the correct <em>sheet_client</em>, corresponding to the sheet created in the previous section (or an existing sheet.)</li><li>Ensure that <em>vertical_pos</em> is set to <em>auto</em>.</li><li>You will need to locate the point representing your new bot. It should be grey instead of light blue. If you select the <em>npc_bot</em> on the three you can press the Locate Selected Primitive Icon (or Alt-L) to locate it.</li><li>Click the Move tool (or F6) and drag your bot object into position.</li><li>Save your primitive(s) and deploy.</li></ol><p> </p><p> </p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

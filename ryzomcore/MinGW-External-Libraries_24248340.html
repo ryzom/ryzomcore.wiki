@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : MinGW External Libraries</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-Code_24248347.html">Build Source Code</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-on-Windows_884838.html">Build Source on Windows</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="MinGW_24248336.html">MinGW</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : MinGW External Libraries
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Jan Boon</span> on Jun 20, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h2 id="MinGWExternalLibraries-Download">Download</h2><p>The precompiled external libraries can be downloaded from</p><ul><li><a href="http://dl.kaetemi.be/ryzom/bin/2014-06-19-02-05_external-mingw-x64.7z" class="external-link" rel="nofollow">http://dl.kaetemi.be/ryzom/bin/2014-06-19-02-05_external-mingw-x64.7z</a></li></ul><h2 id="MinGWExternalLibraries-Compile(optional)">Compile (optional)</h2><p>Notes for manually compiling follow</p><h3 id="MinGWExternalLibraries-1)zlib">1) zlib</h3><p>The zlib library is already included with MinGW as libz.lib</p><h3 id="MinGWExternalLibraries-2)curl">2) curl</h3><p><a href="http://curl.mirror.at.stealer.net/download/curl-7.37.0.zip" class="external-link" rel="nofollow">http://curl.mirror.at.stealer.net/download/curl-7.37.0.zip</a></p><p>Configure to use the correct zlib library</p><h3 id="MinGWExternalLibraries-3)libwww">3) libwww</h3><p><a href="http://www.w3.org/Library/" class="external-link" rel="nofollow">http://www.w3.org/Library/</a></p><p><a href="http://www.w3.org/Library/Distribution/w3c-libwww-5.4.0.zip" class="external-link" rel="nofollow">http://www.w3.org/Library/Distribution/w3c-libwww-5.4.0.zip</a></p><p>run MSYS</p><p>export LDFLAGS=&quot;-L/c/mingw-w64/x86_64-4.9.0-win32-seh-rt_v3-rev2/mingw64/x86_64-w64-mingw32/lib&quot;</p><p>export CFLAGS=&quot;-I/c/mingw-w64/x86_64-4.9.0-win32-seh-rt_v3-rev2/mingw64/x86_64-w64-mingw32/include&quot;</p><p>export PATH=$<a href="http://PATH/c/mingw-w64/x86_64-4.9.0-win32-seh-rt_v3-rev2/mingw64/bin" class="external-link" rel="nofollow">PATH:/c/mingw-w64/x86_64-4.9.0-win32-seh-rt_v3-rev2/mingw64/bin</a></p><p><strong>./configure --host=x86_64-w64-mingw32</strong></p><p><strong>make (regular make)<br/> </strong></p><h3 id="MinGWExternalLibraries-4)libjpeg">4) libjpeg</h3><p>same method as libwww</p><p><a href="http://softlayer-ams.dl.sourceforge.net/project/libjpeg/libjpeg/6b/jpegsr6.zip" class="external-link" rel="nofollow">http://softlayer-ams.dl.sourceforge.net/project/libjpeg/libjpeg/6b/jpegsr6.zip</a></p><h3 id="MinGWExternalLibraries-5)lpng">5) lpng</h3><p>cmake</p><p>set ZLIB_ (in advanced)</p><p>build static</p><h3 id="MinGWExternalLibraries-6)libxml2">6) libxml2</h3><p><a href="http://kent.dl.sourceforge.net/project/mingw/MSYS/Extension/libxml2/libxml2-2.7.6-1/libxml2-2.7.6-1-msys-1.0.13-src.tar.lzma" class="external-link" rel="nofollow">http://kent.dl.sourceforge.net/project/mingw/MSYS/Extension/libxml2/libxml2-2.7.6-1/libxml2-2.7.6-1-msys-1.0.13-src.tar.lzma</a></p><p>fixup script to use correct configure, use the script and let the configure crash, browse to folder and configure manual</p><p>./configure --host=x86_64-w64-mingw32 --build=x86_64-w64-mingw32 --disable-ipv6 --disable-rebuild-docs --without-iconv --without-python --without-ftp --without-http --with-zlib=/c/mingw-w64/x86_64-4.9.0-win32-seh-rt_v3-rev2/mingw64/x86_64-w64-mingw32/lib --with-history</p><p>modify makefile, add -DSTATIC_LIBXML to fix issues</p><p>Manually turn into dll (from mingw 64 cmd terminal)</p><p>S:\external-mingw-x64\build\libxml2\libxml2-2.7.6\.libs\tempdll&gt;ar x libxml2.a</p><p>S:\external-mingw-x64\build\libxml2\libxml2-2.7.6\.libs\tempdll&gt;gcc -shared -o libxml2.dll -Wl,--out-implib=libxml2.dll.a -Wl,--export-all-symbols -Wl,--enable- <br/> auto-import -Wl,--enable-runtime-pseudo-reloc *.o -lz -lpthread</p><p>Manually modify binary output libxml.dll.a, replace all deflate with defl4at, replace zlibV wih zl1bV to fix link issues, as this dll should not export these</p><h3 id="MinGWExternalLibraries-7)freetype">7) freetype</h3><p><a href="http://nongnu.mirrors.hostinginnederland.nl//freetype/freetype-2.5.3.tar.gz" class="external-link" rel="nofollow">http://nongnu.mirrors.hostinginnederland.nl//freetype/freetype-2.5.3.tar.gz</a></p><p>easy cmake</p><h3 id="MinGWExternalLibraries-8)libsquish">8) libsquish</h3><p>just do mingw32-make, no configure</p><p><a href="https://libsquish.googlecode.com/files/squish-1.11.zip" class="external-link" rel="nofollow">https://libsquish.googlecode.com/files/squish-1.11.zip</a></p><h3 id="MinGWExternalLibraries-9)libogg">9) libogg</h3><p><a href="http://downloads.xiph.org/releases/ogg/libogg-1.3.2.zip" class="external-link" rel="nofollow">http://downloads.xiph.org/releases/ogg/libogg-1.3.2.zip</a></p><p>same as libwww</p><h3 id="MinGWExternalLibraries-10)libvorbis">10) libvorbis</h3><p><a href="http://downloads.xiph.org/releases/vorbis/libvorbis-1.3.4.zip" class="external-link" rel="nofollow">http://downloads.xiph.org/releases/vorbis/libvorbis-1.3.4.zip</a></p><p>idem, add flags for dependencies on ogg</p><p>export LDFLAGS=&quot;-L/s/external-mingw-x64/install/lib&quot;</p><p>export CFLAGS=&quot;-I/s/external-mingw-x64/install/include&quot;</p><p>./configure--host=x86_64-w64-mingw32</p><p>make</p><h3 id="MinGWExternalLibraries-11)lua5.2">11) lua 5.2</h3><p><a href="http://www.lua.org/ftp/lua-5.2.3.tar.gz" class="external-link" rel="nofollow">http://www.lua.org/ftp/lua-5.2.3.tar.gz</a></p><p>mingw32-make mingw</p><h3 id="MinGWExternalLibraries-12)boost(dependencyofluabind)">12) boost (dependency of luabind)</h3><p>bootstrap.bat mingw</p><p>b2 toolset=gcc</p><h3 id="MinGWExternalLibraries-13)luabind">13) luabind</h3><p>Download luabind (matsu911 fork for 5.2 compatibility)</p><p>Copy to build</p><p>set BOOST_ROOT=R:\external\boost_x86</p><p>set LUA_PATH=R:\external\x86</p><p>set PATH=%PATH%;%BOOST_ROOT%</p><p>bjam mingw stage toolset=gcc runtime-link=shared -j8 variant=release link=static</p><p> </p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

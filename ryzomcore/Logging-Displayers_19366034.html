@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Logging Displayers</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Developer-Guide_24248353.html">Developer Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Logging Displayers
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span> on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h2 id="LoggingDisplayers-TheIDisplayerInterfaceclass">The IDisplayer Interface class</h2><p>The NLMISC::IDisplayer interface class is at the core of this system. All of the following classes implement this interface:</p><ul><li>CFileDisplayer - Log to a file.</li><li>CMemDisplayer - Logs strings into memory to be written to a custom logger.</li><li>CLightMemDisplayer - Logs only the message into memory to be written to a custom logger.</li><li>CMsgBoxDisplayer - MS Windows Only! Logs to a NeL assert-style message box.</li><li>CStdDisplayer - Logs to the stdout variable. Functions in both MS Windows and Linux.</li><li>CWindowDisplayer - MS Windows Only! Logs to a Service-style window.</li><li>CNetDisplayer - Logs to a NLNET-based logging server.</li></ul><p>To implement the NLMISC::IDisplayer class you really need only to implement the following method on the IDisplayer interface:</p><pre><code class="CPP syntaxhl"><span class="CodeRay"><span class="directive">virtual</span> <span class="directive">void</span> doDisplay (<span class="directive">const</span> NLMISC::CLog::TDisplayInfo &amp;args, <span class="directive">const</span> <span class="predefined-type">char</span> *message) </span></code></pre><p>The &quot;message&quot; carries the actual message logged by the call, ala nlinfo and friends. It's the most important variable in the method call. If nothing else you should handle this member. Note that the CLightMemDisplayer does this, it ignores the &quot;args&quot; member entirely and logs only the &quot;message&quot;. This is not to say that the &quot;args&quot; member is not important. It contains a wealth of useful information. All of the information that creates the header of a NeL log entry is retreived from the &quot;args&quot; member. The bold text is an example of the header:</p><pre>2005/03/12 14:50:29 INF 4440 MS system_info.cpp 511 NLMISC::*CSystemInfo *getProcessorFrequency : SI: CSystemInfo: Processor frequency is 1599 MHz</pre><p>Here's the TDisplayInfo structure:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">struct TDisplayInfo
+{
+    TDisplayInfo() : Date(0), LogType(CLog::LOG_NO), ThreadId(0), FileName(NULL), Line(-1), FuncName(NULL) {}
+    time_t Date;                    // the current date and time.
+    TLogType LogType;               // the type of log (NO, ERROR, INFO, DEBUG, etc)
+    std::string ProcessName;        // the name of the process running
+    uint ThreadId;                  // the ID of the thread this was logged in
+    const char *FileName;           // the file name in the code where the logging occurred
+    sint Line;                      // the line in the code that the logging occurred
+    const char *FuncName;           // the name of the function that made the logging entry
+    std::string CallstackAndLog;    // contains the callstack and a log with not filter of N last line (only in error/assert log type)
+};</pre>
+</div></div><p> </p><p>Here's an example as to how you could use this structure in the &quot;doDisplay&quot; method:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence"> std::string str;
+str+= &quot;Test Displayer: &quot;;
+if(args.Date != 0)
+{
+    str +=dateToHumanString(args.Date);
+}
+str += &quot; &quot;;
+str += message;
+std::cout &lt;&lt; str.c_str();</pre>
+</div></div><p>And this is what the output would look like if the message passed to it was &quot;test message&quot;:</p><pre>Test Displayer: 2005/03/12 14:50:29 test message</pre><p>Looking at the CFileDisplayer source will give you a good feeling for how you can write your formatting code, the rest (for example the std::cout call) is totally dependent upon your implementation. For example I wrote a displayer to output logging information into a WxWidget dialog box. I copied CFileDisplayer and changed it so that the pointer dlgDebug was saved in the constructor and changed the file output code to:</p><pre><code class="CPP syntaxhl"><span class="CodeRay">dlgDebug-&gt;AppentText(str.c_str()); </span></code></pre><p>You can see the full code to my wxWidgets displayer at the bottom of the article.</p><p><a name="Using-IDisplayer-Utility-Methods" rel="nofollow"></a></p><h2 id="LoggingDisplayers-UsingIDisplayerUtilityMethods">Using IDisplayer Utility Methods</h2><p>The IDisplayer interface also implements a handful of useful static methods for converting data types stored in the TDisplayInfo structure.<br/>Note that all four methods return a &quot;const char *&quot;.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence"> static const char *  logTypeToString (CLog::TLogType logType, bool longFormat=false)
+static const char *  dateToHumanString ()
+static const char *  dateToHumanString (time_t date)
+static const char *  dateToComputerString (time_t date)</pre>
+</div></div><p>The logTypeToString method converts &quot;args.LogType&quot; to a human readable string. If you look at the TLogType you will see that it is an enum with members like:</p><ul><li>LOG_NO</li><li>LOG_ERROR</li><li>etc.</li></ul><p>So the logTypeToString method will return a value related to that. It derives it's information from the NLMISC::LogTypeToString variable, if you look at it you have two options, a long logging format (Warning, Error) or a short logging format (WRN, ERR). By default the logTypeToString method will return a short format.</p><p>The dateToHumanString method has two implementations. Both return a format like &quot;2005/03/12 14:50:29.&quot; The first, with no arguments, converts the current date into the human readable format. The second, accepting ''date'' as an argument, converts the specified date into the human readable format.</p><p>Finally dateToComputerString converts the argument date into a format like ''784551148''</p><p>Also note that as part of the IDisplayer constructor the name of the displayer is saved in a public string called ''DisplayerName'' in case you need to find out what type or kind of displayer you are currently interacting with. The name is also used in creating the mutex the displayer works in as well as identifying it if you need to remove a displayer from a CLog logging object.</p><p><a name="Using-A-Custom-Displayer" rel="nofollow"></a></p><h2 id="LoggingDisplayers-UsingACustomDisplayer">Using A Custom Displayer</h2><p>As described in the logging\ article, you can add these displayers with the following code:</p><pre><code class="CPP syntaxhl"><span class="CodeRay">NLMISC::InfoLog-&gt;addDisplayer(pointerToDisplayer); </span></code></pre><p>You can also create custom CLog implementations and subscribe your displayer to it.</p><p>A list of valid NLMISC default logging objects:</p><ul><li>NLMISC::ErrorLog</li><li>NLMISC::WarningLog</li><li>NLMISC::InfoLog</li><li>NLMISC::DebugLog</li><li>NLMISC::AssertLog</li></ul><p>If you look at the CLog class you will see the methods regarding adding, removing and otherwise manipulating assigned displayers:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">// add a new displayer to the list, if bypassFilter is true it adds the displayer to a list that ignores logging filters.
+void  addDisplayer (IDisplayer *displayer, bool bypassFilter=false)
+// return the first displayer using the specified name.
+IDisplayer *  getDisplayer (const char *displayerName)
+// remove a displayer based upon its pointer.
+void  removeDisplayer (IDisplayer *displayer)
+// remove a displayer based upon its name (which is why DisplayerName is important)
+void  removeDisplayer (const char *displayerName)
+// returns true if the specified pointer is attached to the logging object.
+bool  attached (IDisplayer *displayer) const
+// returns true if there are no displayers on the logging object.
+bool  noDisplayer () const</pre>
+</div></div><p><a name="Example-WxWidgets-Displayer" rel="nofollow"></a></p><h2 id="LoggingDisplayers-ExampleWxWidgetsDisplayer">Example WxWidgets Displayer</h2><p>This displayer takes logging information and formats it like the file logging output and appends it to a TextCtrl on a custom dialog box.</p><p>wxDisplayer.h</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence"> class CWxDisplayer : virtual public NLMISC::IDisplayer
+{
+public:
+    CWxDisplayer(dlgDebug *dlgDebug, bool eraseLastLog = false, const char *displayerName = &quot;&quot;, bool raw = false);
+    CWxDisplayer();
+    ~CWxDisplayer ();
+    void setParam (dlgDebug *dlgDebug, bool eraseLastLog = false);
+protected:
+    virtual void doDisplay ( const NLMISC::CLog::TDisplayInfo&amp; args, const char *message );
+private:
+    dlgDebug        *m_DlgDebug;
+    bool            _NeedHeader;
+    uint            _LastLogSizeChecked;
+    bool            _Raw;
+};</pre>
+</div></div><p>wxDisplayer.cpp</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence"> CWxDisplayer::CWxDisplayer(dlgDebug *dlgDebug, bool eraseLastLog, const char *displayerName, bool raw)
+: NLMISC::IDisplayer (displayerName), _NeedHeader(true), _LastLogSizeChecked(0), _Raw(raw) {
+    setParam(dlgDebug,eraseLastLog);
+}
+CWxDisplayer::CWxDisplayer() : IDisplayer (&quot;&quot;), _NeedHeader(true), _LastLogSizeChecked(0), _Raw(false) {
+    ;
+}
+CWxDisplayer::~CWxDisplayer() {
+    ;
+}
+void CWxDisplayer::setParam (dlgDebug *dlgDebug, bool eraseLastLog) {
+    m_DlgDebug=dlgDebug;
+    //dlgDebug-&gt;dlgDbgText-&gt;WriteText(&quot;test&quot;);
+}
+void CWxDisplayer::doDisplay ( const NLMISC::CLog::TDisplayInfo&amp; args, const char *message ) {
+    bool needSpace = false;
+    std::string str;
+    if(m_DlgDebug==NULL)
+        return;
+    if (args.Date != 0 &amp;&amp; !_Raw) {
+        str += dateToHumanString(args.Date);
+        needSpace = true;
+    }
+    if (args.LogType != NLMISC::CLog::LOG_NO &amp;&amp; !_Raw) {
+        if (needSpace) { str += &quot; &quot;; needSpace = false; }
+        str += logTypeToString(args.LogType);
+        needSpace = true;
+    }
+    // Write thread identifier
+    if ( args.ThreadId != 0 &amp;&amp; !_Raw) {
+        if (needSpace) { str += &quot; &quot;; needSpace = false; }
+        str += NLMISC::toString(args.ThreadId);
+        needSpace = true;
+    }
+    if (!args.ProcessName.empty() &amp;&amp; !_Raw) {
+        if (needSpace) { str += &quot; &quot;; needSpace = false; }
+        str += args.ProcessName;
+        needSpace = true;
+    }
+    if (args.FileName != NULL &amp;&amp; !_Raw) {
+        if (needSpace) { str += &quot; &quot;; needSpace = false; }
+        str += NLMISC::CFile::getFilename(args.FileName);
+        needSpace = true;
+    }
+    if (args.Line != -1 &amp;&amp; !_Raw) {
+        if (needSpace) { str += &quot; &quot;; needSpace = false; }
+        str += NLMISC::toString(args.Line);
+        needSpace = true;
+    }
+    if (args.FuncName != NULL &amp;&amp; !_Raw) {
+        if (needSpace) { str += &quot; &quot;; needSpace = false; }
+        str += args.FuncName;
+        needSpace = true;
+    }
+    if (needSpace) { str += &quot; : &quot;; needSpace = false; }
+    str += message;
+    m_DlgDebug-&gt;dlgDbgText-&gt;AppendText(str.c_str());
+}</pre>
+</div></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Account Management System:Achievements Plugin Hooks</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Web-Services_24248349.html">Web Services</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Account-Management-System_13729793.html">Account Management System</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Plugins-Management-for-AMS_27197442.html">Plugins Management for AMS</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Account Management System:Achievements Plugin Hooks
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Shubham Meena</span>, last modified on Aug 23, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p> </p><p><strong><br/></strong>This page contains the hooks for Achievements plugin developed for AMS.</p><h2 id="AccountManagementSystem:AchievementsPluginHooks-GlobalVariables:">Global Variables:</h2><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: php; gutter: false; theme: Confluence" data-theme="Confluence">$global_name = array();</pre>
+</div></div><p>This variable will contain the Achievements data and will be returned after going through all hooks.</p><h2 id="AccountManagementSystem:AchievementsPluginHooks-LocalVariables:">Local Variables:</h2><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: php; gutter: false; theme: Confluence" data-theme="Confluence">$local_name = array();</pre>
+</div></div><p>This variable will contains the data which are going to be used in hook actions and storing POST and GET data or other server requests.</p><h2 id="AccountManagementSystem:AchievementsPluginHooks-GlobalHooks:">Global Hooks:</h2><p>Now, here comes the Global hooks working in Achievements plugin with description.</p><p> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: php; gutter: false; theme: Confluence" data-theme="Confluence">/**
+ * Display hook for Achievements plugin
+ */
+function achievements_hook_display()
+ {
+    global $global_name;
+     // to display plugin name in menu bar
+    $global_name[&#39;menu_display&#39;] = &#39;Achievements&#39;;
+
+     }</pre>
+</div></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: php; gutter: false; theme: Confluence" data-theme="Confluence">/**
+ * Global Hook to interact with the REST api
+ * Pass the variables in the REST object to
+ * make request
+ *
+ * variables REST object expects
+ * url --&gt; on which request is to be made
+ * appkey --&gt; app key for authentication
+ * host --&gt; host from which request have been sent
+ * items–&gt; Data which you want to send
+
+ */
+function achievements_hook_call_rest()
+ {
+    // defined the variables
+    global $local_name;
+     global $global_name;
+    
+     if  request is sent from server to interact with REST
+        call local hook  to set data getting through request
+        hook_local_name();
+      .........................................
+         // here we have created the REST connection
+        $object  = new REST class();
+    ............................................
+        //sending data using REST by calling it&#39;s request function
+         $(Response from REST) =  $(REST object) -&gt; (REST function request)( &#39;url&#39; , &#39;app_key&#39; , &#39;host&#39; , &#39;items&#39;  );
+     ............................................
+        // here we store the response we get from the server
+        $global_name[ identifier ] = $Response is then set to global variable ;
+         }
+    }</pre>
+</div></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: php; gutter: false; theme: Confluence" data-theme="Confluence">/**
+ * Global Hook to interact with the database
+ */
+function achievements_hook_get_db()
+ {
+    global $global_name;
+   ............................................
+      if (session is set for  user)
+         {
+        //creating object for the database
+        $(Object name) = new  Database class(&#39;database you want to access&#39;)
+         // getting content for selecting characters
+       
+ $statement object = $(object name) -&gt; (select function from Database
+ class)( &#39;field to select&#39;, &#39;table name&#39;, array( data to use with WHERE 
+clause ) , &#39;WHERE clause&#39; );
+    ........statements.......................
+         set all the data fetched to the Global variable
+         }
+    }</pre>
+</div></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: php; gutter: false; theme: Confluence" data-theme="Confluence">/**
+ * Global Hook to return global variables which contains
+ * the content to use in the smarty templates
+ */
+function achievements_hook_return_global()
+ {
+    global $global_name;
+     return global variable;
+     }</pre>
+</div></div><p> </p><h2 id="AccountManagementSystem:AchievementsPluginHooks-LocalHooks:">Local Hooks:</h2><p>Here , we have written pseudo code for local Hooks</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: php; gutter: false; theme: Confluence" data-theme="Confluence">
+/**
+ * Local Hook to get database content
+ * which is called by the global hook 
+ * by passing a parameter
+ * 
+ * This hook returns the api keys registerd with 
+ * the logged in user
+ * 
+ */
+function hook_get_db_content( $data )
+ {
+    create an object to the Database layer;
+                    ....
+    queries to get the key wrt user;
+
+    ............statements................... 
+  
+    return the data;
+     }</pre>
+</div></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: php; gutter: false; theme: Confluence" data-theme="Confluence">/**
+ * Local Hook to get database content by
+ * passing a parameter from Global Hook. *
+ * This hook returns the id of the character 
+ * whose achievements we have to get
+ */
+function hook_get_char_id( $data )
+ {
+    create an object to the Database layer;
+                    ....
+    queries to get the key wrt user;
+
+    ............statements................... 
+  
+    return the data;
+    
+     }</pre>
+</div></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: php; gutter: false; theme: Confluence" data-theme="Confluence">
+/**
+ * Local Hook to get database content
+ * which is called by the global hook 
+ * by passing a parameter
+ * 
+ * Hook to get the player stats of the character
+ */
+function hook_get_player_stat( $data )
+ {   create an object to the Database layer;
+                    ....
+    queries to get the key wrt user;
+
+    ............statements................... 
+  
+    return the data;
+   
+     }</pre>
+</div></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: php; gutter: false; theme: Confluence" data-theme="Confluence">
+/**
+ * Local Hook to set variables which contains
+ * the content to use during the plugin functionality.
+ */
+function hook_variable_set()
+ {
+    global $global_name;
+     global $local_name;             Adding character  to the local variable.
+.................statements
+         
+        call local hook to get the character id and store it in local variable.
+..................statements..................
+       
+        call local hook to get the character details from database.
+..................statements..................
+       access key automatically taken from the database wrt user and character
+      
+.................statements...................
+        
+       here you can set the host where this plugin is set
+         $local_name[&#39;host&#39;] = &#39;Host of the website&#39;;
+        
+       here we get the stats of the character
+        $local_name =call local hook to get player stats (character );
+        
+        here we have set items that are required to get the achievements
+        these are player stats from webig-&gt;players table
+        $local_name[&#39;items&#39;] = json_encode( data )
+        
+         url where we have to make request for achievements
+         it sends get parameter search(what to search) and format(in which format data exchange takes place)
+        $local_name[&#39;url&#39;] = &#39;http://url to the application/?search=achievements&amp;&amp;format=json&#39;;
+      
+    else
+        return response;         
+    } </pre>
+</div></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

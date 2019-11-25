@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Creating Your Own Game Using Ryzom Core</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Creating Your Own Game Using Ryzom Core
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 29, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648373457 {padding: 0px;}
+div.rbtoc1574648373457 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648373457 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648373457'>
+<ul class='toc-indentation'>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-Introduction'>Introduction</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-TheServer/ClientLayout'>The Server/Client Layout</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-TheTools'>The Tools</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-BuildingyourownGameusingRyzomCore'>Building your own Game using Ryzom Core</a>
+<ul class='toc-indentation'>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-Compilingtheclientandserver'>Compiling the client and server</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-BuildingtheGameData'>Building the Game Data</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-SettingupaPatchServer'>Setting up a Patch Server</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-SettinguptheWebServices'>Setting up the Web Services</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-RunningtheServer'>Running the Server</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-ConfiguringtheClienttouseyourServers'>Configuring the Client to use your Servers</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-RunningtheClient'>Running the Client</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-Modifyingthe&quot;Words&quot;DisplayedintheClient'>Modifying the &quot;Words&quot; Displayed in the Client</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-RunningtheWorldEditor'>Running the World Editor</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-Settingup3DSMAX'>Setting up 3DS MAX</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-CreatingyouownCustomLand'>Creating you own Custom Land</a>
+<ul class='toc-indentation'>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-CreatingTerrain'>Creating Terrain</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-SettingaSpawnPoint'>Setting a Spawn Point</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-CreatingSky'>Creating Sky</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-CreatingyourownBuildings'>Creating your own Buildings</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-CreatingyourownTreesandBushes'>Creating your own Trees and Bushes</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-GettingyourLandintotheGame'>Getting your Land into the Game</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-CreatingOutpostsandSpires'>Creating Outposts and Spires</a></li>
+</ul>
+</li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-CreatingyourownGUI'>Creating your own GUI</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-CreatingyourownCharacters'>Creating your own Characters</a>
+<ul class='toc-indentation'>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-Editcharacterspeed'>Edit character speed</a></li>
+</ul>
+</li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-AddingNPC&#39;s'>Adding NPC&#39;s</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-AddingItems'>Adding Items</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-CreatingMissions'>Creating Missions</a>
+<ul class='toc-indentation'>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-AddingSinglePlayerQuests'>Adding Single Player Quests</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-AddingGuildQuests'>Adding Guild Quests</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-AddingCameraAnimationstoQuests'>Adding Camera Animations to Quests</a></li>
+</ul>
+</li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-AddingMusicandSound'>Adding Music and Sound</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-AddingSkills'>Adding Skills</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-SettingupCombatSheets'>Setting up Combat Sheets</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-ParticleEffects'>Particle Effects</a></li>
+<li><a href='#CreatingYourOwnGameUsingRyzomCore-IngameBrowser'>Ingame Browser</a></li>
+</ul>
+</li>
+</ul>
+</div></p><h1 id="CreatingYourOwnGameUsingRyzomCore-Introduction">Introduction</h1><p>A common misconception is that the <a class="external-link" href="http://www.ryzom.com/" style="text-decoration: none;" rel="nofollow"><strong>Ryzom Game</strong></a> and <a href="Ryzom-Core-Home_360451.html" data-linked-resource-id="360451" data-linked-resource-version="19" data-linked-resource-type="page"><strong>Ryzom Core</strong></a> are the same thing. This is not the case, Ryzom the game is ran by Winch Gate Property Limited who it's released over two million lines of its source code under the terms of the Free Software Foundation's GNU Affero General Public License (GNU AGPLv3) as Ryzom Core. With Ryzom now open source, developers can access the source of the end-user client, content creation tools, and server in order to make modifications, add enhancements, or even create their own games using the Ryzom core engine. This page will focus on how to create your own game using the Ryzom Core code. For more information check out the Ryzom Core <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/RyzomFeatures" style="text-decoration: none;" rel="nofollow">Features</a> page. Ryzom Core has specific terms it uses for some things, it is a good idea to familiarize yourself with it at <a href="Terminology_9404467.html" data-linked-resource-id="9404467" data-linked-resource-version="1" data-linked-resource-type="page">Terminology</a>. For more information check <a href="Ryzom-Core-Technology-Overview_9404465.html" data-linked-resource-id="9404465" data-linked-resource-version="3" data-linked-resource-type="page">Ryzom Core Technology Overview</a>.</p><h1 id="CreatingYourOwnGameUsingRyzomCore-TheServer/ClientLayout">The Server/Client Layout</h1><p>Ryzom Core uses a server/client structure, the server is called a shard. The shard talks to the client via the network and allows for most data to be stored off the users machine, this has the following benefits:</p><ol><li>Storing recipes and stats only on the server allows for the game &quot;rules&quot; to be located only on the server making it significantly harder for people to know the game rules</li><li>It makes it possible for the server to control what the client can do, preventing cheating</li><li>It allows developers to make updates to the server that require no download on the client-side</li></ol><p>However this also has some downsides:</p><ol><li>Requires a server to run</li><li>Difficult to create a single player game with</li><li>Requires building of a client and a server binary</li><li>Requires a database server (MySQL) to store the server information</li></ol><h1 id="CreatingYourOwnGameUsingRyzomCore-TheTools">The Tools</h1><ul><li><a href="World-Editor_884881.html" data-linked-resource-id="884881" data-linked-resource-version="3" data-linked-resource-type="page">World Editor</a></li><li><a href="Object-Viewer_884883.html" data-linked-resource-id="884883" data-linked-resource-version="3" data-linked-resource-type="page">Object Viewer</a></li><li><a href="Object-Viewer-Qt_884885.html" data-linked-resource-id="884885" data-linked-resource-version="5" data-linked-resource-type="page">Object Viewer Qt (OVQT)</a></li><li><a href="Georges_884891.html" data-linked-resource-id="884891" data-linked-resource-version="2" data-linked-resource-type="page">Georges</a></li><li><a href="Georges-Editor-Qt_884893.html" data-linked-resource-id="884893" data-linked-resource-version="2" data-linked-resource-type="page">Georges Editor Qt (GEQT)</a></li><li><a href="Admin-Guide_884895.html" data-linked-resource-id="884895" data-linked-resource-version="3" data-linked-resource-type="page">Admin</a></li><li><a href="BNP-File-Manager_884897.html" data-linked-resource-id="884897" data-linked-resource-version="1" data-linked-resource-type="page">BNP Manager</a></li></ul><h1 id="CreatingYourOwnGameUsingRyzomCore-BuildingyourownGameusingRyzomCore">Building your own Game using Ryzom Core</h1><h2 id="CreatingYourOwnGameUsingRyzomCore-Compilingtheclientandserver">Compiling the client and server</h2><p>The first step to creating your own game using Ryzom core is to build the client and server binaries. It is highly recommended that your initial build uses the Ryzom art without changes to source code for an initial development test bed.</p><p>Currently Ryzom Core is developed for Linux, Windows, and OSX. Each operating system has its own specific requirements, see the below articles for tutorials on building the client and server on each different operating system.</p><p>If you want to support all 3 operating systems you must build the client for Windows, Linux, and OSX. However you only need to build the server once on the server operating system.</p><p><a href="Build-Source-on-Windows_884838.html" data-linked-resource-id="884838" data-linked-resource-version="11" data-linked-resource-type="page">Build Source on Windows</a><br/><a href="Build-Source-on-Linux_884840.html" data-linked-resource-id="884840" data-linked-resource-version="20" data-linked-resource-type="page">Build Source on Linux</a><br/><a href="Build-Source-on-Mac_884844.html" data-linked-resource-id="884844" data-linked-resource-version="14" data-linked-resource-type="page">Build Source on Mac</a></p><h2 id="CreatingYourOwnGameUsingRyzomCore-BuildingtheGameData">Building the Game Data</h2><p>The game data (art, characters, items, etc) are generated by the build pipeline, this is a set of scripts that you setup. It typically takes 30+ hours to build all the art as there are many things it has to do to get all the art ready for use in the game. Take a look at the guide <a href="How-to-set-up-the-Build-Pipeline_884879.html" data-linked-resource-id="884879" data-linked-resource-version="7" data-linked-resource-type="page">How to set up the Build Pipeline</a> for information on setting up the pipeline. For information on the layout of the database check out the <a href="Database-Structure_11075587.html" data-linked-resource-id="11075587" data-linked-resource-version="2" data-linked-resource-type="page">Database Structure</a></p><h2 id="CreatingYourOwnGameUsingRyzomCore-SettingupaPatchServer">Setting up a Patch Server</h2><p>Ryzom Core includes an auto patching service for the client by pulling down delta's of files minimizing download size. This service currently works on windows while Linux/OSX development is currently underway.</p><p>To deploy the patch server follow the guide <a href="Configuring-Patching-Services_4096009.html" data-linked-resource-id="4096009" data-linked-resource-version="8" data-linked-resource-type="page">Patch Generation</a>, to use the patch server will require a server running an HTTP webserver.</p><h2 id="CreatingYourOwnGameUsingRyzomCore-SettinguptheWebServices">Setting up the Web Services</h2><p>By default the Create Account button will not work. One option is to use the <a href="Ryzom-Core-Drupal-Module_3801117.html" data-linked-resource-id="3801117" data-linked-resource-version="7" data-linked-resource-type="page">Ryzom Core Drupal Module</a> this will configure your drupal installation to use <span class="nolink">http://url/register</span> as your CreateAccountURL.</p><h2 id="CreatingYourOwnGameUsingRyzomCore-RunningtheServer">Running the Server</h2><p>Information on the web administrative interface is available at the <a href="Admin-Guide_884895.html" data-linked-resource-id="884895" data-linked-resource-version="3" data-linked-resource-type="page">Admin Guide</a>. For in-game commands see <a href="Server-Commands_9404473.html" data-linked-resource-id="9404473" data-linked-resource-version="2" data-linked-resource-type="page">Server Commands</a>.</p><p>The Server has a number of services that it runs, for information on what each one does check <a href="Ryzom-Service-Architecture_884873.html" data-linked-resource-id="884873" data-linked-resource-version="1" data-linked-resource-type="page">Service Architecture</a>.</p><h2 id="CreatingYourOwnGameUsingRyzomCore-ConfiguringtheClienttouseyourServers">Configuring the Client to use your Servers</h2><pre>PatchWanted = 0;
+SignUpURL = &quot;&quot;;
+StartupHost = &quot;shard1.tempestintheaether.org:40916&quot;;
+StartupPage = &quot;/login/r2_login.php&quot;;
+InstallStatsUrl = &quot;http://open.ryzom.com:50000/stats/stats.php&quot;;
+PatchServer = &quot;http://patch.tempestintheaether.org/&quot;;
+CreateAccountURL = &quot;http://shard1.tempestintheaether.org:40916/login/register.php&quot;;
+InstallWebPage = &quot;&quot;;
+ConditionsTermsURL    = &quot;http://www.tempestintheaether.org/index.php/licence&quot;;
+EditAccountURL        = &quot;http://shard1.tempestintheaether.org:40916/login/edit.html&quot;;
+BetaAccountURL        = &quot;http://www.ryzom.com/profile&quot;;
+ForgetPwdURL        = &quot;http://shard1.tempestintheaether.org:40916/login/reset.html&quot;;
+LoginSupportURL        = &quot;http://www.tempestintheaether.org/index.php/taforum&quot;;
+RingReleaseNotePath        = &quot;http://patch.tempestintheaether.org/index.php&quot;;</pre><h2 id="CreatingYourOwnGameUsingRyzomCore-RunningtheClient">Running the Client</h2><p>The windows client is created ready to use in the 7_client_install step of the pipeline, simply take the folder and zip it up for distribution. For other operating systems follow there appropriate build pages and replace the data with the data from client_install folder excluding all the .dll and .exe files.</p><h2 id="CreatingYourOwnGameUsingRyzomCore-Modifyingthe&quot;Words&quot;DisplayedintheClient">Modifying the &quot;Words&quot; Displayed in the Client</h2><p>Ryzom Core has a localization system that uses language files to display different messages depending on the currently selected language of the client, to modify the text in game you need to edit these files, check out <a href="Localization-system-in-Ryzom_9076737.html" data-linked-resource-id="9076737" data-linked-resource-version="3" data-linked-resource-type="page">Localization system in Ryzom</a></p><h2 id="CreatingYourOwnGameUsingRyzomCore-RunningtheWorldEditor">Running the World Editor</h2><p>Running the world editor is pretty easy, check out <a href="Using-the-World-Editor_884846.html" data-linked-resource-id="884846" data-linked-resource-version="4" data-linked-resource-type="page">Running the World Editor</a>.</p><h2 id="CreatingYourOwnGameUsingRyzomCore-Settingup3DSMAX">Setting up 3DS MAX</h2><p>Currently 3DS MAX is required for creating and modifying 3d assets. If you are a student, mentor, or teacher you can get a free edition by visiting<a class="external-link" href="http://usa.autodesk.com/adsk/servlet/item?siteID=123112&amp;id=14185424" style="text-decoration: none;" rel="nofollow">http://usa.autodesk.com/adsk/servlet/item?siteID=123112&amp;id=14185424</a> , be aware however there are legal restrictions on the Educational license.</p><p>After installing 3DS MAX you need to set it up to work with Ryzom Core by following <a href="Installing-the-Max-Plugins_9404475.html" data-linked-resource-id="9404475" data-linked-resource-version="3" data-linked-resource-type="page">Installing the Max Plugins</a>.</p><p>You can get information on using the MAX Tools by reading <a href="Using-Max-Assets_9404477.html" data-linked-resource-id="9404477" data-linked-resource-version="3" data-linked-resource-type="page">Using Max Assets</a>.</p><h2 id="CreatingYourOwnGameUsingRyzomCore-CreatingyouownCustomLand">Creating you own Custom Land</h2><h3 id="CreatingYourOwnGameUsingRyzomCore-CreatingTerrain">Creating Terrain</h3><p>Creating terrain requires 3ds max and the max plugins, it is created from a &quot;quad patch&quot; you can see a video tutorial of the method:</p><p><iframe class="youtube-player" type="text/html" style="width: 400px; height: 300px"
+	src="//www.youtube.com/embed/zR-2IfD_y9g?wmode=opaque" frameborder="0">
+</iframe>
+    
+</p><p>When adding textures to terrain you will need to keep in mind the <a href="Landscape-Texture-Constraints_9404471.html" data-linked-resource-id="9404471" data-linked-resource-version="2" data-linked-resource-type="page">Landscape Texture Constraints</a>.</p><h3 id="CreatingYourOwnGameUsingRyzomCore-SettingaSpawnPoint">Setting a Spawn Point</h3><h3 id="CreatingYourOwnGameUsingRyzomCore-CreatingSky">Creating Sky</h3><h3 id="CreatingYourOwnGameUsingRyzomCore-CreatingyourownBuildings">Creating your own Buildings</h3><p>There are two ways of adding buildings to Ryzom Core: dynamic (aka botobject) and static.</p><ul><li><a href="Adding-Dynamic-Stationary-Objects_12943364.html" data-linked-resource-id="12943364" data-linked-resource-version="3" data-linked-resource-type="page">Adding Dynamic Stationary Objects</a></li></ul><p> </p><h3 id="CreatingYourOwnGameUsingRyzomCore-CreatingyourownTreesandBushes">Creating your own Trees and Bushes</h3><p>Trees and Bushes are added and documented in the <a href="Vegtable-Sets-Information_19365913.html" data-linked-resource-id="19365913" data-linked-resource-version="1" data-linked-resource-type="page">Vegtable Sets Information</a> page.</p><h3 id="CreatingYourOwnGameUsingRyzomCore-GettingyourLandintotheGame">Getting your Land into the Game</h3><p>To get the terrain buildings etc into the game follow <a class="createlink" href="null/pages/createpage.action?spaceKey=RC&amp;title=Creating+New+Landsca&amp;linkCreation=true&amp;fromPageId=884852">Adding new land to Ryzom Core</a></p><p>Also there is a video tutorial on the <a class="createlink" href="null/pages/createpage.action?spaceKey=RC&amp;title=Landscape+Editor&amp;linkCreation=true&amp;fromPageId=884852">Landscape Editor</a>.</p><h3 id="CreatingYourOwnGameUsingRyzomCore-CreatingOutpostsandSpires">Creating Outposts and Spires</h3><ul><li><a href="Creating-Spires_5013521.html" data-linked-resource-id="5013521" data-linked-resource-version="2" data-linked-resource-type="page">Creating Spires</a></li></ul><h2 id="CreatingYourOwnGameUsingRyzomCore-CreatingyourownGUI">Creating your own GUI</h2><p><a href="Making-custom-loading-screens-with-progress-indicator_5505028.html" data-linked-resource-id="5505028" data-linked-resource-version="5" data-linked-resource-type="page">Making custom loading screens with progress indicator</a></p><h2 id="CreatingYourOwnGameUsingRyzomCore-CreatingyourownCharacters">Creating your own Characters</h2><p>Creating your own character in Ryzom Core is done in 3ds Max, documentation on it is at <a href="Character-Creation_9404469.html" data-linked-resource-id="9404469" data-linked-resource-version="1" data-linked-resource-type="page">Character Creation</a>.</p><h3 id="CreatingYourOwnGameUsingRyzomCore-Editcharacterspeed">Edit character speed</h3><p><a href="Editing-character-speed_9404520.html" data-linked-resource-id="9404520" data-linked-resource-version="4" data-linked-resource-type="page">Editing character speed</a></p><h2 id="CreatingYourOwnGameUsingRyzomCore-AddingNPC&#39;s">Adding NPC's</h2><p>Check <a href="Adding-Mobs_884946.html" data-linked-resource-id="884946" data-linked-resource-version="2" data-linked-resource-type="page">Adding Mobs</a> for information on adding mobs to the game, this is the same procedure for attackable and non-attackable mobs.</p><p>For more information on making creatures, you can read <a href="Working-with-creature-sheets_5505038.html" data-linked-resource-id="5505038" data-linked-resource-version="2" data-linked-resource-type="page">Working with creature sheets</a></p><p>For information on using the <em>chat_parameters</em> for NPCs on the npc_bot object, look at the guide on <a href="Configuring-NPC-Chat-Parameters_15925291.html" data-linked-resource-id="15925291" data-linked-resource-version="3" data-linked-resource-type="page">Configuring NPC Chat Parameters</a></p><p>For information on configuring NPC group parameters, look at the guide on <a class="createlink" href="null/pages/createpage.action?spaceKey=RC&amp;title=Configuring+AI+Group+Parameters&amp;linkCreation=true&amp;fromPageId=884852">Configuring AI Group Parameters</a></p><h2 id="CreatingYourOwnGameUsingRyzomCore-AddingItems">Adding Items</h2><p>You can add items by editing sheets, some info can be found in <a href="Working-with-sheets_5505040.html" data-linked-resource-id="5505040" data-linked-resource-version="3" data-linked-resource-type="page">Working with sheets</a></p><h2 id="CreatingYourOwnGameUsingRyzomCore-CreatingMissions">Creating Missions</h2><ul><li><a href="Changing-or-Setting-a-Mission-Icon_15073284.html" data-linked-resource-id="15073284" data-linked-resource-version="4" data-linked-resource-type="page">Changing or Setting a Mission Icon</a></li></ul><p> </p><h3 id="CreatingYourOwnGameUsingRyzomCore-AddingSinglePlayerQuests">Adding Single Player Quests</h3><p>Single player quests are added using the World Editor, follow <a href="Adding-quests_884937.html" data-linked-resource-id="884937" data-linked-resource-version="2" data-linked-resource-type="page">Adding quests</a> for more information.</p><h3 id="CreatingYourOwnGameUsingRyzomCore-AddingGuildQuests">Adding Guild Quests</h3><p>To add guild quests which require the player to be part of a guild follow <a href="Adding-Guild-Missions_884916.html" data-linked-resource-id="884916" data-linked-resource-version="5" data-linked-resource-type="page">Adding Guild Missions</a>.</p><h3 id="CreatingYourOwnGameUsingRyzomCore-AddingCameraAnimationstoQuests">Adding Camera Animations to Quests</h3><p>All quests and missions can have camera animations, check <a href="Adding-Camera-Animations_884948.html" data-linked-resource-id="884948" data-linked-resource-version="2" data-linked-resource-type="page">Adding Camera Animations</a> for information.</p><h2 id="CreatingYourOwnGameUsingRyzomCore-AddingMusicandSound">Adding Music and Sound</h2><ul><li><a href="Adding-Music-To-Menus_8224772.html" data-linked-resource-id="8224772" data-linked-resource-version="2" data-linked-resource-type="page">Adding Music To Menus</a></li></ul><h2 id="CreatingYourOwnGameUsingRyzomCore-AddingSkills">Adding Skills</h2><h2 id="CreatingYourOwnGameUsingRyzomCore-SettingupCombatSheets">Setting up Combat Sheets</h2><h2 id="CreatingYourOwnGameUsingRyzomCore-ParticleEffects">Particle Effects</h2><p>The Ryzom Core <a href="Particle-System_15073317.html" data-linked-resource-id="15073317" data-linked-resource-version="1" data-linked-resource-type="page">Particle System</a> is created using the <a href="Particle-System-Editor_3342347.html" data-linked-resource-id="3342347" data-linked-resource-version="2" data-linked-resource-type="page">Particle System Editor</a>.</p><h2 id="CreatingYourOwnGameUsingRyzomCore-IngameBrowser">Ingame Browser</h2><p>The functionality of the <a href="Ingame-browser_11763715.html" data-linked-resource-id="11763715" data-linked-resource-version="3" data-linked-resource-type="page">Ingame browser</a> decomposed.</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Creating A Tile Bank</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Creating A Tile Bank
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 11, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h2 id="CreatingATileBank-CreatingATileBank(tile_edit_r|3DSMAX)">Creating A Tile Bank (tile_edit_r | 3DSMAX)</h2><p>1. Launch tile_edit_r.exe (C:\ryzom\code\nel\tools\3d\tile_edit\)<br/>You should get....</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081345.jpg" data-image-src="attachments/884912/1081345.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081345" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut1.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="d2fed5be-6896-4f2f-981b-9f94cfa362c6" data-media-type="file"></span></p><p>2.Click on the button next to &quot;Absolute path&quot;.<br/>Change the path to C:\Database\landscape\_texture_tiles\.</p><p>3. Click &quot;Add land&quot;, type &quot;TestLand&quot; and click &quot;OK&quot;.</p><p>4. Click &quot;Add tile set&quot;, type &quot;TestTileSetOne&quot; and click &quot;OK&quot;.</p><p>5. Click &quot;Add tile set&quot;, type &quot;TestTileSetTwo&quot; and click &quot;OK&quot;.</p><p>6. Save as &quot;TestBank&quot; in C:\Database\landscape\_texture_tiles\TestBank.bank</p><p>7. Highlight &quot;TestLand&quot; and press &quot;Edit land&quot;, Add the two tile sets and press &quot;OK&quot;.</p><p>At this point you should click save.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081346.jpg" data-image-src="attachments/884912/1081346.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081346" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut2.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="cdca9ee2-5287-49bd-8821-90d4e9c356aa" data-media-type="file"></span></p><p>8. Navigate to C:\Database\Landscape\_texture_tiles\jungle And open the contents of 1-junglemousse,12-vasejungle,displace and Transitions\ AlphaNoiseA in Photoshop (You can also use Gimp if you like).</p><p>9. Save all textures in the folders you got them from as 24bit TARGA (.tga), (You could use png but you may have issues that are beyond the purpose of this tutorial).</p><blockquote style="margin-left: 2.4em;"><p>Extra&gt;Since the PNGs and TGAs compress to DDS during the build_pipeline and the .banks are not used at runtime and building new banks with png support fails at save you have to use double images for now but after you run the build_pipeline it will only use the one DDS at runtime anyway.</p></blockquote><p>So in short yes you have to use double images now, but it will just use the one when in game automatically.</p><p>10. Back in tile_edit_r highlight &quot;TestTileSetOne&quot; and click &quot;Edit tile set&quot;.</p><p>11. Select&gt; Diffuse,128x128 and then right click in the empty area to the right and choose &quot;Add&quot;.</p><p> </p><p> </p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081347.jpg" data-image-src="attachments/884912/1081347.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081347" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut3.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="0ad82a37-5a73-42e7-9d9f-4af700324033" data-media-type="file"></span></p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081348.jpg" data-image-src="attachments/884912/1081348.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081348" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut4.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="74ed1440-a8ec-46dd-aa96-e586c4b2c390" data-media-type="file"></span></p><p>12. Navigate to jungle\1-junglemousse, Select all the 128x128 .tga images (4 total) and click &quot;OK&quot;.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081349.jpg" data-image-src="attachments/884912/1081349.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081349" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut5.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="062807b5-ac0f-4d49-9887-b367f4f0d3cc" data-media-type="file"></span></p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081350.jpg" data-image-src="attachments/884912/1081350.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081350" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut6.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="2fd14fcd-7086-4308-af42-412265e9d483" data-media-type="file"></span></p><p>13. Select&gt; Diffuse,256x256 and then right click in the empty area to the right and choose &quot;Add&quot;, Repeat step 12 this time selecting all 10 256x256 images.</p><p> </p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081351.jpg" data-image-src="attachments/884912/1081351.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081351" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut7.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="b464f20e-8f87-450f-97b4-2798e907de71" data-media-type="file"></span></p><p>14. Select&gt; Diffuse,Transitions and select the first square on the right.<br/>Right click, Select replace and choose any 128x128 texture from the 1-junglemousse set. <br/>Do the same to the remaining squares using the 4 128x128 1-junglemousse textures randomly.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081352.jpg" data-image-src="attachments/884912/1081352.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081352" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut15.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="534e4638-5e13-41a5-b051-3533ba7fb5f4" data-media-type="file"></span></p><p>15. Select&gt; Alpha,Transitions and Click &quot;Batch load...&quot;.<br/>Navigate to C:\Database\Landscape\_texture_tiles\jungleTransitions\AlphaNoiseA and select alpha_noise_00.tga and click &quot;OK&quot;.<br/>At this point you will be prompted to reuse the rotation of the alpha tiles, select &quot;Yes&quot;.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081353.jpg" data-image-src="attachments/884912/1081353.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081353" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut10.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="f4179bb4-b7b7-4c3b-b883-b1166f7bbf25" data-media-type="file"></span></p><p> </p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081354.jpg" data-image-src="attachments/884912/1081354.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081354" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut9.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="4e9d4e74-5f2f-4270-94ba-b40082ebec6b" data-media-type="file"></span></p><p>16. This is an optional step but we will do it for the tutorial, We will add some displacement grey scale maps that will deform the surface when in the players line of site.<br/>Select&gt; Displace, right click and replace the first six squares with j_foret 1-4 from the displace folder randomly, click &quot;OK&quot;.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081355.jpg" data-image-src="attachments/884912/1081355.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081355" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut11.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="5f4df30b-3cdc-4feb-81aa-3254a3ad2ab5" data-media-type="file"></span></p><blockquote style="margin-left: 2.4em;"><p>Extra&gt; Using at least a small 32x32 grey scale is recommended with all textures to give it extra lighting detail.</p></blockquote><p> </p><p>17. Repeat steps 10 to 15 for TestTileSetTwo this time using the 12-vasejungle set instead of 1-junglemousse.</p><p>18. Now in the main menu highlight TestTileSetOne.<br/>Under &quot;Surface data&quot; add 12 and for TestTileSetTwo add 21 (12 will make grass kick up from the players feet, 21 = dirt).<br/>Click &quot;Save&quot;.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081356.jpg" data-image-src="attachments/884912/1081356.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081356" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut12.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="f6c107fa-9a3b-4f55-a6bd-dbce3a753133" data-media-type="file"></span></p><p>19. At this point we should test out the bank in max.<br/>Open 3DSMAX, Add a plane and make it 128x128.<br/>Click in the &quot;Top&quot; of the view cube and fill the view port with the plane.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081357.jpg" data-image-src="attachments/884912/1081357.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081357" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut18.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="e4218549-dad6-4aa1-a02e-3342337fdd80" data-media-type="file"></span></p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081358.jpg" data-image-src="attachments/884912/1081358.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081358" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut13.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="6d218e75-876f-4622-bb35-61b277949ab5" data-media-type="file"></span></p><p>20. With the plane selected goto the modifier drop down menu and select &quot;NeL Convert&quot;.<br/>Go back the the modifier again and select &quot;NeL Painter&quot;.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081359.jpg" data-image-src="attachments/884912/1081359.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081359" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut14.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="31f97787-085e-434c-9fed-7fe20ea305c2" data-media-type="file"></span></p><p>21. Goto the tools menu and click &quot;NeL Tile Bank&quot;.<br/>Navigate to your TestBank.bank.</p><p> </p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081360.jpg" data-image-src="attachments/884912/1081360.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081360" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut16.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="a81e0579-da2f-4eaa-8c1e-7449e468c39b" data-media-type="file"></span></p><p>22. Go back to the modify menu, Select the plane and press the paint button on the right.<br/>The terrain painter screen should pop up.<br/>Begin painting and you should get smooth blending like you see in the picture below.<br/>Note&gt; Scroll down to &quot;Painting Landscape With NeL Patch Painter&quot; for the NeL Painter user guide.</p><p> </p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081361.jpg" data-image-src="attachments/884912/1081361.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081361" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="tut17.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="527db0dc-0fc3-46f8-876e-d3a3ba34ba3d" data-media-type="file"></span></p><h2 id="CreatingATileBank-CreatingLandscapein3DSMAX(status=testingandwritingdraftdocs.">Creating Landscape in 3DSMAX (status= testing and writing draft docs.</h2><h2 id="CreatingATileBank-PaintingLandscapeWithNeLPatchPainter(status=testedandwritingdocs.">Painting Landscape With NeL Patch Painter (status= tested and writing docs.</h2><p>To begin painting your landscape just select the tile (Or tiles) you would like to paint and frame them in the view port, Then open NeL Painter.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884912/1081362.jpg" data-image-src="attachments/884912/1081362.jpg" data-unresolved-comment-count="0" data-linked-resource-id="1081362" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="NeLPainterCheatsheet.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="884912" data-linked-resource-container-version="2" data-media-id="16a5ff98-02a0-4144-80f1-ad5346e12850" data-media-type="file"></span></p>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081345.jpg">tut1.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081346.jpg">tut2.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081347.jpg">tut3.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081348.jpg">tut4.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081349.jpg">tut5.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081350.jpg">tut6.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081351.jpg">tut7.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081352.jpg">tut15.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081353.jpg">tut10.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081354.jpg">tut9.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081355.jpg">tut11.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081356.jpg">tut12.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081357.jpg">tut18.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081358.jpg">tut13.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081359.jpg">tut14.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081360.jpg">tut16.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081361.jpg">tut17.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884912/1081362.jpg">NeLPainterCheatsheet.jpg</a> (image/jpeg)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

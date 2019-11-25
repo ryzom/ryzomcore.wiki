@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Roadmap Proposal</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Road-Map_3801119.html">Road Map</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Roadmap Proposal
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Jan Boon</span>, last modified on Aug 13, 2015
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="RoadmapProposal-Overview">Overview</h1><p>Version numbering scheme similar to SDL, ref <a href="https://wiki.libsdl.org/CategoryVersion" class="external-link" rel="nofollow">https://wiki.libsdl.org/CategoryVersion</a></p><blockquote><p>The version consists of three segments (X.Y.Z) <span class="anchor"> </span></p><ul><li><p class="line862">X = <strong>Major Version</strong>, which increments with massive changes, additions, and enhancements <span class="anchor"> </span></p></li><li><p class="line862">Y = <strong>Minor Version</strong>, which increments with backwards-compatible changes to the major revision <span class="anchor"> </span></p></li><li><p class="line862">Z = <strong>Patchlevel</strong>, which increments with fixes to the minor revision</p></li></ul></blockquote><h2 id="RoadmapProposal-Developmentplanning">Development planning</h2><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/24248324/25526274.png" data-image-src="attachments/24248324/25526274.png" data-unresolved-comment-count="0" data-linked-resource-id="25526274" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="sched2.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="24248324" data-linked-resource-container-version="48" data-media-id="1e5b7f76-c47e-47cc-b790-f1a69b196dea" data-media-type="file"></span></p><p>A full feature report is to be made on every major/minor release point, containing the list of features which are flagged as a stable part of this release, as well as a thorough usability testing for direction adjustment. This is to be used to replan and adjust the direction of the following release points.</p><h2 id="RoadmapProposal-Status">Status</h2><p>We are currently at version 0.9.0. The next release will be 0.9.1 and contain several bugfixes.</p><h1 id="RoadmapProposal-Version1">Version 1</h1><p>General aims</p><ul><li>Remain fully compatible with Ryzom Live and further Version 1 <strong>source</strong> content data (source assets and leveldesign).</li><li>Minor versions may break compatibility with Ryzom Live binary client data (georges sheets only). Binary client data compatibility with Ryzom Live provided by compatibility branch</li><li>Minor versions May break compatibility with Ryzom Live network connection (msg.xml and database.xml differences only), compatibility must only require the correct msg.xml version to be used, compatibility also provided by the compatibility branch</li><li>(<s>Fully compatible with Ryzom Live on default branch provided the proper content data build is used in v1.0</s>; <strong>further minor versions may break network</strong>; use a compatibility branch for using the Ryzom Live data build)</li></ul><p>Major engine and content breaking feature changes, are deferred to version 2. Feature additions that are compatible or easily upgradeable to will be added to version 1.</p><h2 id="RoadmapProposal-v1.0-Stableengineanddatapipeline(2017FEB/APR)">v1.0 - Stable engine and data pipeline (2017 FEB/APR)</h2><p>Make the v1.0 release when the following goals have been reached.</p><ul class="inline-task-list" data-inline-tasks-content-id="24248324"><li class="checked" data-inline-task-id="2">Maximize platform compatibility</li><li class="checked" data-inline-task-id="3">Maximize code performance</li><li class="checked" data-inline-task-id="4">Full 64bit support</li><li data-inline-task-id="5">Implement any missing or incomplete features in the engine</li><li data-inline-task-id="6">Remove all unused and unmaintained code paths *(1)</li><li data-inline-task-id="7">Remove backwards compatibility hacks *(1)</li><li class="checked" data-inline-task-id="8">Ensure all original Nevrax tools and samples are functional (including the MFC tools) (v1.0 does not wait for the Qt tools)</li><li class="checked" data-inline-task-id="9">More streamlined web service and shard setup process (see <a href="Web-Services-Installer-Design-Doc_20971524.html" data-linked-resource-id="20971524" data-linked-resource-version="13" data-linked-resource-type="page">Web Services Installer Design Doc</a>)</li></ul>
+<p>Missing, broken or nearly complete features to be fully implemented</p><ul class="inline-task-list" data-inline-tasks-content-id="24248324"><li class="checked" data-inline-task-id="10">Lens flare (occlusion queries) on AMD/ATI cards in OpenGL driver - FIXED</li><li data-inline-task-id="11"><strong>Wind Tree VP broken on AMD/ATI cards in Direct3D driver</strong></li><li data-inline-task-id="12">Low pass filter for sound occlusion *(2)</li><li data-inline-task-id="13">Adjust reverb effects to sound as originally intended (DirectSound is the reference implementation on which the Ryzom sounds were implemented) *(2)</li><li data-inline-task-id="14">Load reverb effects from a set of georges sheets (provided with sound sheets) *(2)</li><li class="checked" data-inline-task-id="15">3ds Max crashes on XRefs and Skinning modifier</li><li data-inline-task-id="16"><strong>Cross-platform and platform aware executable patching</strong></li><li data-inline-task-id="17">Sound build pipeline settings for RC *(2)</li></ul>
+<p>Deprecated features to be removed</p><ul class="inline-task-list" data-inline-tasks-content-id="24248324"><li data-inline-task-id="18">Sound user var bindings are to be removed in favour of sound groups *(1)</li><li data-inline-task-id="19">Remove FMod driver *(1)</li><li data-inline-task-id="20">Remove DSound driver *(1)</li><li class="checked" data-inline-task-id="21">Remove DirectInput (see game-controller branch)</li></ul>
+<p>Deliverables</p><ul><li>Working shard with Silan, the old newbielands (mostly empty) and Ryzom Ring fully functioning (without pr maps)</li><li>Minimal sample sound data for reference (incl sound sheets) (plus sound anim sheets, as they are part of animation data)</li></ul><p>*(1) To be done on a separate branch, and patched in at v1.0 release. A 0.x release will be made without these breaking changes.</p><p>*(2) Audio will be done post-funding.</p><h2 id="RoadmapProposal-v1.1-Cross-platformtools,newfeatures">v1.1 - Cross-platform tools, new features</h2><p>Make the v1.1 release when the following goals have been reached. These features are not part of v1.0 because they will take longer (need testing), and depend on a stable engine feature set.</p><ul class="inline-task-list" data-inline-tasks-content-id="24248324"><li data-inline-task-id="22">All MFC tool functionality should be available from Ryzom Core Studio</li><li data-inline-task-id="23">Ryzom Core Studio must be stable, user friendly and reliable (and must be thoroughly tested)</li></ul>
+<p>New features</p><ul class="inline-task-list" data-inline-tasks-content-id="24248324"><li data-inline-task-id="24">Support for Game Controllers in engine (not yet client, see v1.2)</li><li class="checked" data-inline-task-id="25">Support for Oculus Rift 0.4.0 SDK</li><li data-inline-task-id="26">Configuration option for Headphones (with HMD and headphones need to rotate audio listener with camera, with speakers audio position stays in place)</li></ul>
+<h2 id="RoadmapProposal-v1.2-Cosmetics">v1.2 - Cosmetics</h2><p>Tools</p><ul class="inline-task-list" data-inline-tasks-content-id="24248324"><li data-inline-task-id="27">Upgrade tools to Qt5 and use dark paletted Fusion theme (palette sent by mail to dfighter)</li></ul>
+<p>Login Screen and Character Selection</p><ul class="inline-task-list" data-inline-tasks-content-id="24248324"><li data-inline-task-id="28">Relative positioning for multiple resolutions</li><li data-inline-task-id="29">Full-screen character selection</li><li data-inline-task-id="30">Re-do the launcher screen to have a 3D animated background</li><li data-inline-task-id="31">Asynchronous loading in loading screens to have animated loading screens</li></ul>
+<p>Ingame</p><ul class="inline-task-list" data-inline-tasks-content-id="24248324"><li data-inline-task-id="32">Controller and HMD friendly version of the user interface (Oculus Rift)</li></ul>
+<h2 id="RoadmapProposal-v1.3-Cross-platformcontentpipeline">v1.3 - Cross-platform content pipeline</h2><p>Tools</p><ul class="inline-task-list" data-inline-tasks-content-id="24248324"><li data-inline-task-id="33">Landscape modeling tool</li><li data-inline-task-id="34">Export 3d data from any format (note: files are scenes, not single shapes, must support skeletons, animations, etc)</li><li data-inline-task-id="35">NeL node properties editor (separate metadata file next to asset scene, attach by node name)</li><li data-inline-task-id="36">NeL Material editor (similar method as NeL node props editor, but attach by material name rather than by node name)</li></ul>
+<h2 id="RoadmapProposal-v1.any-Otherfeatures,tobeplanned">v1.any - Other features, to be planned</h2><p>Graphics and Engine Utilities</p><ul class="inline-task-list" data-inline-tasks-content-id="24248324"><li data-inline-task-id="37">Release fully v1 compatible OpenGL 3.3 driver</li><li data-inline-task-id="38">Support for normal maps (possibly only for the GL3 driver) (only possible at the moment for dynamically lit models, not for static landscape)</li><li data-inline-task-id="39">Add (optional) fully featured webbrowser to NLGUI</li><li data-inline-task-id="40">Camera effects, to be tested and merged in, needs to be integrated with haptic controllers (note: this breaks network compatibility due to changes in msg.xml)</li></ul>
+<p>Ryzom Core API Service</p><ul class="inline-task-list" data-inline-tasks-content-id="24248324"><li data-inline-task-id="41">Provide real time access to the guild and character PDRs</li><li data-inline-task-id="42">Provide history on game events such as mob kills, deaths, location visits, etc.</li></ul>
+<p class="_mce_tagged_br">Gameplay</p><ul class="inline-task-list" data-inline-tasks-content-id="24248324"><li data-inline-task-id="43">Spires (complete and provide demo on the demo shard)</li></ul>
+<p>Ryzom Ring</p><ul class="inline-task-list" data-inline-tasks-content-id="24248324"><li data-inline-task-id="44">Ring scenario hosting without require user to be logged in</li><li data-inline-task-id="45">(Add sound effects to scenarios)</li><li data-inline-task-id="46">(Expand the variety of props able to be spawned)</li><li data-inline-task-id="47">Scenario Repository (allow players to share/rate scenarios easily)</li></ul>
+<h1 id="RoadmapProposal-Version2">Version 2</h1><p>Major breaking changes to the engine are put in v2. (This allows the tools to be fully developed without the engine completely changin)</p><p>Start work on v2 after v1.0 is released (rather passively than actively), simultaneously with v1.1 (or later).</p><p>No backwards compatibility with binary client data with v1.0 will be provided. Several file formats may be changed fundamentally.</p><p><strong>Do not expect these features anytime soon, ever</strong>.</p><h2 id="RoadmapProposal-v2.0">v2.0</h2><ul><li>Remove OpenGL 1.2 and Direct3D 9 drivers</li><li>(Maybe) Mantle/DX12 style rendering backend (also OpenGL) (using pipeline state objects and command buffers, multi threaded, etcetera)</li><li>Multi threaded rendering</li><li>Implement deferred rendering model</li><li>PBR shading model</li><li>Replace CMaterial with CMaterial and CMaterialParams (making material seperate from shape, materialparams is part of shape)<ul><li>CMaterial refers to the shader setup, which is part of the driver pipeline state object</li><li>CMaterialParams are the per-shape material parameters, which consist of textures and uniform buffer objects</li></ul></li><li>Replace CPU based MRM and skinning with GPU skinning and simple model-swap LOD</li><li>Implement optional 16-byte alignment model for vertex buffers (for faster access from vectorized sources) (only used for streaming buffers) (use this for particles)</li><li>Need a new and higher quality lightmapper with support for normals (exporting direction and spread in addition to just the light value)</li><li>Need a tool to auto generate LOD meshes (similar to Simplygon)</li><li>Revamp the landscape rendering using GPU tesselation. Add support for normal maps and fine roughness texture for very fine tesselation. Keep bezier patch model. Keep near/far model. Far model does not tesselate at all. May need to use sparse texture maps.</li><li>Physics (jumping)</li></ul><h1 id="RoadmapProposal-Version3">Version 3</h1><h2 id="RoadmapProposal-v3.0">v3.0</h2>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/24248324/25526273.png">sched.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/24248324/25526274.png">sched2.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

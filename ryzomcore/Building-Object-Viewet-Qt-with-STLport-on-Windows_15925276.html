@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Building Object Viewet Qt with STLport on Windows</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Building Object Viewet Qt with STLport on Windows
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span> on Oct 28, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h2 id="BuildingObjectViewetQtwithSTLportonWindows-Whatyouneed">What you need</h2><ul><li>Prerequisites: <a href="Build-Source-on-Windows_884838.html" data-linked-resource-id="884838" data-linked-resource-version="11" data-linked-resource-type="page">Build Source on Windows</a> </li><li>Qt STLport Lib: <a href="Downloads-for-Windows_1409026.html" data-linked-resource-id="1409026" data-linked-resource-version="30" data-linked-resource-type="page">Downloads for Windows</a></li></ul><p>The path is hard-coded in the lib, so you must extract Qt STLport lib in c:\<br/>The Qt root folder will be c:\Qt\4.7.4</p><p>You can build you own Qt STLport lib if you prefer: <a href="Build-Qt-with-STLport-on-Windows_15925278.html" data-linked-resource-id="15925278" data-linked-resource-version="1" data-linked-resource-type="page">Build Qt with STLport on Windows</a></p><h2 id="BuildingObjectViewetQtwithSTLportonWindows-Qtsettings">Qt settings</h2><p>Edit the system variable PATH and add :</p><blockquote style="margin-left: 2.4em;"><p>c:\Qt\4.7.4\bin</p></blockquote><p>Create a systeme variable QTLIB with the following value :</p><blockquote style="margin-left: 2.4em;"><p>c:\Qt\4.7.4\lib</p></blockquote><h2 id="BuildingObjectViewetQtwithSTLportonWindows-GenerateVisualC++solutionwithCMake">Generate Visual C++ solution with CMake</h2><p>Click on &quot;Configure&quot;.<br/>Choose &quot;Visual Studio 9 2008&quot; and &quot;Use default native compilers&quot;.<br/>Click on &quot;Finish&quot;.</p><p><span style="color: rgb(72,72,72);">Select the following options:</span></p><ul><li>WITH_NEL_TOOLS</li><li>WITH_QT</li><li>WITH_RYZOM_TOOLS</li></ul><p>Click on &quot;Configure&quot; again to finalize the configuration.</p><p>Click on &quot;Generate&quot; to generate the Visual C++ solution.</p><h2 id="BuildingObjectViewetQtwithSTLportonWindows-BuildObjectViewerQT">Build Object Viewer QT</h2><p><span style="color: rgb(72,72,72);">Select the following projects:</span></p><ul><li>NeL, Driver, Sound: DirectSound</li><li>NeL, Driver, Sound: FMOD</li><li>NeL, Driver, Sound: OpenAL</li><li>NeL, Driver, Sound: XAudio2</li><li>NeL, Driver, Video: Direct3D</li><li>NeL, Driver, Video: OpenGL</li><li>NeL, Tools, 3D: Object Viewer Qt</li><li>NeL, Tools, 3D: Object Viewer Qt Plugin: Core</li><li>NeL, Tools, 3D: Object Viewer Qt Plugin: Display sheet id</li><li>NeL, Tools, 3D: Object Viewer Qt Plugin: Georges Editor</li><li>NeL, Tools, 3D: Object Viewer Qt Plugin: Landscape Editor</li><li>NeL, Tools, 3D: Object Viewer Qt Plugin: Log</li><li>NeL, Tools, 3D: Object Viewer Qt Plugin: Object Viewer</li><li>NeL, Tools, 3D: Object Viewer Qt Plugin: Sheet builder</li><li>NeL, Tools, 3D: Object Viewer Qt Plugin: Translation Manager</li><li>NeL, Tools, 3D: Object Viewer Qt Plugin: Mission Compiler</li></ul><p>Choose Release mode, right click on the selection and generate.</p><h2 id="BuildingObjectViewetQtwithSTLportonWindows-RunObjectViewerQt">Run Object Viewer Qt</h2><p>Create a folder for Object Viewer Qt.<br/>For example:</p><blockquote style="margin-left: 2.4em;"><p>c:\Object Viewer Qt</p></blockquote><p><span style="color: rgb(72,72,72);">Copy the following files from build\bin\Release into c:\Object Viewer Qt :</span></p><ul><li>object_viewer_qt.exe</li><li>nel_drv_direct3d_win_r.dll</li><li>nel_drv_dsound_win_r.dll</li><li>nel_drv_fmod_win_r.dll</li><li>nel_drv_openal_win_r.dll</li><li>nel_drv_opengl_win_r.dll</li><li>nel_drv_xaudio2_win_r.dll</li></ul><p>Copy everything from code\nel\tools\3d\object_viewer_qt\data into c:\Object Viewer Qt .</p><p>Create a subfolder named &quot;plugins&quot;:</p><blockquote style="margin-left: 2.4em;"><p>c:\Object Viewer Qt\plugins</p></blockquote><p><span style="color: rgb(72,72,72);">Copy the following files from build\bin\Release into c:\Object Viewer Qt\plugins :</span></p><ul><li>ovqt_plugin_core_r.dll</li><li>ovqt_plugin_disp_sheet_id_r.dll</li><li>ovqt_plugin_georges_editor_r.dll</li><li>ovqt_plugin_landscape_editor_r.dll</li><li>ovqt_plugin_log_r.dll</li><li>ovqt_plugin_object_viewer_r.dll</li><li>ovqt_plugin_sheet_builder_r.dll</li><li>ovqt_plugin_translation_manager_r.dll</li></ul><p>You will find a subfolder per plugin here:</p><blockquote style="margin-left: 2.4em;"><p>code\nel\tools\3d\object_viewer_qt\src\plugins</p></blockquote><p>For each plugin, copy the xml file of the same name into c:\Object Viewer Qt\plugins .<br/>For example:</p><blockquote style="margin-left: 2.4em;"><p>ode\nel\tools\3d\object_viewer_qt\src\plugins\core\ovqt_plugin_core.xml</p></blockquote><p>If you want to create a stand alone version of Object Viewer Qt, copy the following dll from c:\Qt\4.7.4\bin into c:\Object Viewer Qt :</p><blockquote style="margin-left: 2.4em;"><p>QtCore4.dll<br/>QtGui4.dll<br/>QtNetwork4.dll<br/>QtXml4.dll</p></blockquote><p>Run object_viewer_qt.exe .</p><p>You will find an Object Viewer Qt Windows binary here: <a href="Downloads-for-Windows_1409026.html" data-linked-resource-id="1409026" data-linked-resource-version="30" data-linked-resource-type="page">Downloads for Windows</a></p><p>You may also need Microsoft Visual C++ 2008 SP1 Redistributable Package (x86) :</p><blockquote style="margin-left: 2.4em;"><p><a class="external-link" href="http://www.microsoft.com/DOWNLOADS/details.aspx?familyid=A5C84275-3B97-4AB7-A40D-3802B2AF5FC2&amp;displaylang=en" rel="nofollow">http://www.microsoft.com/DOWNLOADS/details.aspx?familyid=A5C84275-3B97-4AB7-A40D-3802B2AF5FC2&amp;displaylang=en</a></p></blockquote><h2 id="BuildingObjectViewetQtwithSTLportonWindows-Specialsettings">Special settings</h2><p>When opening a shape with OVQT, if you've got no texture, you will probably have to enable extension remap.<br/>Edit Application Data\RyzomCore\ObjectViewerQt.ini or AppData\RyzomCore\ObjectViewerQt.ini and add:</p><blockquote style="margin-left: 2.4em;"><p>[DataPath]<br/>RemapExtensions=png, tga, png, dds</p></blockquote><p>Previously, i have discarded the Mission Compiler plugin.<br/>That plugin is working but will crash OVQT if you don't &quot;subst&quot; the following folder first:</p><blockquote style="margin-left: 2.4em;"><p>subst L: c:\ryzom\code\ryzom\common\data_leveldesign</p></blockquote>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

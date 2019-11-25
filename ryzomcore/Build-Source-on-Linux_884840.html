@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Build Source on Linux</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-Code_24248347.html">Build Source Code</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Build Source on Linux
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified by <span class='editor'> Cédric Ochs</span> on May 15, 2016
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p> </p><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648402415 {padding: 0px;}
+div.rbtoc1574648402415 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648402415 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648402415'>
+<ul class='toc-indentation'>
+<li><a href='#BuildSourceonLinux-InstallingDependencies'>Installing Dependencies</a>
+<ul class='toc-indentation'>
+<li><a href='#BuildSourceonLinux-Packages'>Packages</a>
+<ul class='toc-indentation'>
+<li><a href='#BuildSourceonLinux-Ubuntu'>Ubuntu</a></li>
+<li><a href='#BuildSourceonLinux-Debian'>Debian</a></li>
+<li><a href='#BuildSourceonLinux-Gentoo'>Gentoo</a></li>
+<li><a href='#BuildSourceonLinux-ArchLinux'>Arch Linux</a></li>
+</ul>
+</li>
+<li><a href='#BuildSourceonLinux-Luabind'>Luabind</a></li>
+<li><a href='#BuildSourceonLinux-libsquish'>libsquish</a></li>
+<li><a href='#BuildSourceonLinux-cpptest'>cpptest</a></li>
+</ul>
+</li>
+<li><a href='#BuildSourceonLinux-Getthesources'>Get the sources</a></li>
+<li><a href='#BuildSourceonLinux-BuildingandinstallingtheNeLandRyzom'>Building and installing the NeL and Ryzom</a>
+<ul class='toc-indentation'>
+<li><a href='#BuildSourceonLinux-Building'>Building</a></li>
+<li><a href='#BuildSourceonLinux-Installing'>Installing</a>
+<ul class='toc-indentation'>
+<li><a href='#BuildSourceonLinux-Debian/Ubuntu(andothersusingdebpackages)'>Debian/Ubuntu (and others using deb packages)</a></li>
+<li><a href='#BuildSourceonLinux-Fedora(andrpmbaseddistributions)'>Fedora (and rpm based distributions)</a></li>
+<li><a href='#BuildSourceonLinux-Others(incl.Gentoo)'>Others (incl. Gentoo)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href='#BuildSourceonLinux-RuntheRyzomClient'>Run the Ryzom Client</a></li>
+<li><a href='#BuildSourceonLinux-ServerChainCrashing'>Server Chain Crashing</a></li>
+</ul>
+</div></p><h2 id="BuildSourceonLinux-InstallingDependencies">Installing Dependencies</h2><h3 id="BuildSourceonLinux-Packages">Packages</h3><p>Most of the dependencies are available in the distribution system.</p><h4 id="BuildSourceonLinux-Ubuntu">Ubuntu</h4><pre>sudo add-apt-repository <a href="https://launchpad.net/~kervala/+archive/ppa" class="external-link" rel="nofollow">ppa:kervala/ppa</a> &amp;&amp; sudo apt-get update <br/><br/>sudo apt-get install mercurial libcurl4-openssl-dev libluabind-dev libfreetype6-dev \
+libx11-dev libgl1-mesa-dev libxxf86vm-dev libxrandr-dev libxrender-dev libopenal-dev \
+libogg-dev libvorbis-dev libxml2-dev cmake build-essential libpng12-dev libjpeg62-dev \
+rrdtool libmysqlclient15-dev bison libxmu-dev autoconf automake libwww-ssl-dev \<br/>libsquish-dev libcpptest-dev</pre><h4 id="BuildSourceonLinux-Debian">Debian</h4><p>Debian is the same as with Ubuntu, <del>if you add the Karmic archive</del>:</p><p><em>Karmic is no longer available, you will need to build libwww-dev</em></p><h4 id="BuildSourceonLinux-Gentoo">Gentoo</h4><p><strong>Note</strong>: for Gentoo you will probably need to activate the openssl flag for curl before emerging :</p><pre>echo &quot;net-misc/curl ssl&quot; &gt;&gt; /etc/portage/package.use
+</pre><p> </p><p>dev-cpp/luabind had trouble with boost, so it's not in the official Portage tree. You can use layman, though, and add the gamerlay overlay:</p><pre>layman -a gamerlay
+</pre><p> </p><p>The package is also masked, so you'll have to unmask it.</p><pre>emerge -av net-misc/curl dev-cpp/luabind media-libs/freetype x11-libs/libX11 \
+media-libs/mesa x11-libs/libXxf86vm media-libs/openal media-libs/freealut \
+media-libs/libogg media-libs/libvorbis dev-libs/libxml2 dev-util/cmake \
+media-libs/libpng media-libs/jpeg net-analyzer/rrdtool sys-devel/bison net-libs/libwww dev-util/cpptest
+</pre><p>Then you only have to manually install squish (see bellow)</p><h4 id="BuildSourceonLinux-ArchLinux">Arch Linux</h4><pre>pacman -S curl freetype2 libx11 mesa libxxf86vm openal freealut libogg libvorbis \
+libxml2 cmake libpng libjpeg rrdtool bison libwww boost
+</pre><p>You can install Luabind by following instructions on next paragraph, or making use of AUR luabind package:<br/><a class="external-link" style="text-decoration: none;" href="http://aur.archlinux.org/packages.php?K=luabind&amp;do_Search=Go" rel="nofollow">http://aur.archlinux.org/packages.php?K=luabind&amp;do_Search=Go</a></p><h3 id="BuildSourceonLinux-Luabind">Luabind</h3><p>On Ubuntu Lucid and Debian Squeeze, luabind is in the distribution, skip this section.<br/>If luabind is missing or too old in your distribution, you might want to compile yourself with.</p><pre>hg clone <a href="http://hg.kervala.net/packaging" class="external-link" rel="nofollow">http://hg.kervala.net/l</a>uabind<br/>hg clone <a href="http://hg.kervala.net/cmake" class="external-link" rel="nofollow">http://hg.kervala.net/cmake</a><br/><br/>export CMAKE_MODULE_PATH=$(pwd)/cmake/modules<br/><br/>cd luabind<br/>mkdir build<br/>cd build<br/>cmake -DWITH_STATIC=ON ..<br/>make<br/>sudo make install</pre><h3 id="BuildSourceonLinux-libsquish"><span style="color: rgb(17,17,17);">libsquish</span></h3><p>You can compile yourself with.</p><pre>hg clone http://hg.kervala.net/squish
+hg clone http://hg.kervala.net/cmake
+
+export CMAKE_MODULE_PATH=$(pwd)/cmake/modules
+
+cd squish
+mkdir build
+cd build
+cmake ..
+make
+sudo make install<br/> </pre><p><em>NOTE:</em><br/>Should you get</p><p>undefined reference to `__stack_chk_fail'</p><p>error, you should just add -lc to the end of packaging/squish/build/CMakeFiles/squish.dir/link.txt</p><h3 id="BuildSourceonLinux-cpptest">cpptest</h3><p>You can compile yourself with.</p><p>Download the package from <a class="external-link" style="text-decoration: none;" href="http://hg.kervala.net/packaging/file/" rel="nofollow">http://hg.kervala.net/packaging/file/</a>, uncompress it and:</p><pre>cd cpptest
+sh ./autogen.sh
+./configure
+make
+sudo make install
+</pre><p> </p><ul><li>Note: Also check <strong>aptitude</strong> to ensure that the libraries are not available.</li></ul><h2 id="BuildSourceonLinux-Getthesources">Get the sources</h2><p><strong>Warning</strong>: Make sure you <strong>do not</strong> have the packages libnel or libnel-dev already installed from the main repositories as of writing this they are at version 0.5 which is too old to build the game with.</p><p>After getting the dependencies make sure you have <a href="Getting-Source_884833.html" data-linked-resource-id="884833" data-linked-resource-version="4" data-linked-resource-type="page">downloaded the code</a> and then define the directory where you have downloaded it:</p><pre>export RYHOME=&quot;/path/to/ryzom/code&quot; </pre><h2 id="BuildSourceonLinux-BuildingandinstallingtheNeLandRyzom">Building and installing the NeL and Ryzom</h2><h3 id="BuildSourceonLinux-Building">Building</h3><p>Before continuing make sure you have installed the packages you just generated earlier (or that you installed them with <code>make install</code>)</p><pre>mkdir $RYHOME/build &amp;&amp; cd $RYHOME/build
+cmake -DWITH_NEL_TESTS=OFF ..
+make -j3</pre><div class="confluence-information-macro confluence-information-macro-tip"><p class="title">Parallel Job Execution</p><span class="aui-icon aui-icon-small aui-iconfont-approve confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>You can increase the number of parallel compilation jobs that are executed by increasing the <em>-j#</em> count. As a rule of thumb this number should be 1+Number Of Cores and 3 is usually a safe bet.</p></div></div><div class="confluence-information-macro confluence-information-macro-warning"><p class="title">Running Out Of Memory</p><span class="aui-icon aui-icon-small aui-iconfont-error confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>If your system runs out of memory while compiling the build will error out with no details. Reduce &quot;<em>-j#&quot;</em> job count to avoid this. You can safely assume that the compiler will require about 300Mb to 400Mb of RAM per per job.</p></div></div><p> </p><p><span style="color: rgb(0,0,0);">If you want to use lua 5.0 instead of lua 5.1, add -DWITH_LUA51=OFF to the cmake command line.</span><br/><span style="color: rgb(0,0,0);">You can avoid building client/server/tools by specifying:</span></p><ul><li>-DWITH_NEL_SAMPLES=OFF</li><li>-DWITH_NEL_TOOLS=OFF</li><li>-DWITH_RYZOM_CLIENT=OFF</li><li>-DWITH_RYZOM_SERVER=OFF</li><li>-DWITH_RYZOM_TOOLS=OFF</li></ul><p><span style="color: rgb(0,0,0);">If you want to build NeL without sound libs, for example when you only need the server:</span></p><ul><li>-DWITH_NEL=ON -DWITH_SOUND=OFF</li></ul><p>Currently there is no CPack support for the client. This means you will not be able to run &quot;cpack -G DEB&quot; and get a debian or rpm package to install and that you have to do <code>make install</code> instead.</p><div class="confluence-information-macro confluence-information-macro-warning"><span class="aui-icon aui-icon-small aui-iconfont-error confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>If you are building the server on 64-bit Linux you <strong>must</strong> build with the following CMake options:</p><ul><li>FINAL_VERSION : ON</li><li>WITH_STATIC : ON</li><li>WITH_QT : OFF</li></ul><p>If you encounter build errors, try turning the drivers off:</p><ul><li>WITH_DRIVER_OPENGL : OFF</li><li>WITH_DRIVER_OPENAL : OFF</li></ul></div></div><p>Sample server-only cmake on 64-bit Linux</p><pre>mkdir $RYHOME/build &amp;&amp; cd $RYHOME/build
+ryzom/code/build$ cmake -DWITH_NEL_TESTS=OFF -DWITH_RYZOM_CLIENT=OFF -DWITH_NEL=ON \
+-DWITH_SOUND=OFF -DWITH_STATIC=ON -DWITH_DRIVER_OPENGL=OFF -DWITH_DRIVER_OPENAL=OFF ..
+make -j2</pre><h3 id="BuildSourceonLinux-Installing">Installing</h3><p>According to your system you have several options.</p><p>NOTE: You can just run Ryzom Core from the source directory after it's finished building.</p><p>See <a href="Configure-Linux-Web-Services_884905.html" data-linked-resource-id="884905" data-linked-resource-version="45" data-linked-resource-type="page">Configure Linux Web Services</a> for more details on post compilation configuration.</p><h4 id="BuildSourceonLinux-Debian/Ubuntu(andothersusingdebpackages)">Debian/Ubuntu (and others using deb packages)</h4><p>Create a deb package using</p><pre>cpack -G DEB -D CPACK_PACKAGE_CONTACT=&quot;your@mail.address&quot;</pre><p>(replace the email by your own) and install it on your system.</p><p>You'll need to copy the drivers for opengl and openal in your /usr/lib by hand.</p><pre>$ sudo cp lib/libnel_drv_opengl.so lib/libnel_drv_openal.so /usr/lib</pre><p>The new binaries are in the bin folder. If you're in the process of updading your client for the Ryzom game, you should copy /bin/ryzom_client over your previous intallation.</p><p>For the Ryzom game, you'll also probably need to update some datas using this file: <a class="external-link" style="text-decoration: none;" href="ftp://ftp.ryzom.com/ryzom_datas.7z" rel="nofollow">ftp://ftp.ryzom.com/ryzom_datas.7z</a><br/>Unpack them in the folder &quot;data&quot; of your previous intallation.</p><h4 id="BuildSourceonLinux-Fedora(andrpmbaseddistributions)">Fedora (and rpm based distributions)</h4><p>Create a RPM package using</p><pre>cpack -G RPM -D CPACK_PACKAGE_CONTACT=&quot;your@mail.address&quot;</pre><p>(replace the email by your own) and install it on your system.</p><h4 id="BuildSourceonLinux-Others(incl.Gentoo)">Others (incl. Gentoo)</h4><p>Install the NeL library with</p><pre>make install</pre><h2 id="BuildSourceonLinux-RuntheRyzomClient">Run the Ryzom Client</h2><p>This section explains how to run the client and connect the open shard.</p><ul><li>Download the latest Windows client <a href="Downloads-for-Windows_1409026.html" data-linked-resource-id="1409026" data-linked-resource-version="30" data-linked-resource-type="page">Downloads for Windows</a> or you can download just the data at <a href="http://tempestintheaether.org/public_downloads/ryzom_core_client_data.7z" class="external-link" rel="nofollow">tempestintheaether.org/public_downloads/ryzom_core_client_data.7z</a><br/><u><strong>(You need to download the client for its data/ and client.cfg, which are not part of Source)</strong></u></li></ul><ul><li>Extract it and start the binary from the root of the windows client directory, which is easier if you create a link:<br/>-If you did make install, you can move the 'bin' directory, copy/move the 'data' directory and .cfg files into it, and run from there.</li></ul><pre>ln -s /path/to/code/ryzom/build/bin/ryzom_client /path/to/windows/client/dir/ryzom_core_linux
+</pre><p>The client will connect to the Open shard by default. Use the instructions of the <a href="Open-Shard_884850.html" data-linked-resource-id="884850" data-linked-resource-version="3" data-linked-resource-type="page">Open Shard</a> page to create an account on that shard.</p><h2 id="BuildSourceonLinux-ServerChainCrashing">Server Chain Crashing</h2><p>If you happen to find the server constantly crashing and restarting, and in the admin panel it states that several of the processes are &quot;*Chain Crashing*&quot;, a found fix is to <strong>cmake</strong> with the additional flags of <strong>-DWITH_STATIC=ON</strong> and <strong>-DWITH_STATIC_DRIVERS=ON</strong>. These two flags were suggested by <strong>Kristaba</strong> as they corrected the issue.</p><p>See <a href="CMake-Options_884903.html" data-linked-resource-id="884903" data-linked-resource-version="1" data-linked-resource-type="page">CMake Options</a> for additional configuration options.</p><p> </p><div><p> </p></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

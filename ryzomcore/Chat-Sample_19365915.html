@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Chat Sample</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Creating-Your-Own-Game-Using-Ryzom-Core_884852.html">Creating Your Own Game Using Ryzom Core</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Chat Sample
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h2 id="ChatSample-/*&lt;![CDATA[*/div.rbtoc1574648378922{padding:0px;}div.rbtoc1574648378922ul{list-style:disc;margin-left:0px;}div.rbtoc1574648378922li{margin-left:0px;padding-left:0px;}/*]]&gt;*/#ChatSample-Introduction#ChatSample-IntroductionServerSummary#ChatSampl"><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648378922 {padding: 0px;}
+div.rbtoc1574648378922 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648378922 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648378922'>
+<ul class='toc-indentation'>
+<li><a href='#ChatSample-'></a></li>
+<li><a href='#ChatSample-Introduction'>Introduction</a></li>
+<li><a href='#ChatSample-ServerSummary'>Server Summary</a></li>
+<li><a href='#ChatSample-ClientSummary'>Client Summary</a></li>
+<li><a href='#ChatSample-Summary'>Summary</a></li>
+<li><a href='#ChatSample-RunningTheSample'>Running The Sample</a></li>
+</ul>
+</div></h2><h2 id="ChatSample-Introduction">Introduction</h2><p>This sample shows basic usage of the NLNET::CCallbackClient and CCallbackServer and basic NLNET::IService implementations.</p><p><a name="Server-Summary" rel="nofollow"></a></p><h2 id="ChatSample-ServerSummary">Server Summary</h2><p>The server defines the CChatService class, which is an IService. The following macro puts together most of the service work and defines the main routine:</p><p><code>NLNET_SERVICE_MAIN (CChatService, &quot;CS&quot;, &quot;chat_service&quot;, 0, EmptyCallbackArray, &quot;&quot;, &quot;&quot;);</code></p><p>This service only needs to implement three methods, which are very basic:<br/>init() sets up the CCallbackServer to receive connections from the clients and sets the appropriate callback arrays.<br/>update() polls the CCallbackServer to make sure it receives incoming network traffic and processes it's buffers.<br/>release() deletes the CCallbackServer</p><p>Callbacks are NLNET's way of transforming a message on the network into logic. Every message has a name and you define a callback based on that name so that the proper function gets called. For example, here is the callback array for the chat sample's service:</p><pre><code class="CPP syntaxhl"><span class="CodeRay"><span class="preprocessor">#define</span> NB_CB <span class="integer">1</span> TCallbackItem CallbackArray[NB_CB] = { { <span class="string"><span class="delimiter">&quot;</span><span class="content">CHAT</span><span class="delimiter">&quot;</span></span>, clientSentChat } }; </span></code></pre><p>The chat sample only requires one callback for clients and the init() method sets up the appropriate ones for connecting and disconnecting clients. The clientSentChat method simply relays the message sent from one client to all of the others.</p><p><a name="Client-Summary" rel="nofollow"></a></p><h2 id="ChatSample-ClientSummary">Client Summary</h2><p>The client is even simpler than the server. It creates a CCallbackClient and attempts to connect to the server. If successful it enters a loop and simple sends strings to the server in the form of &quot;CHAT&quot; messages. When it's finished it deletes the CCallbackClient. It implements only one callback - like the server does. The serverSendChat method is called when a &quot;CHAT&quot; message is received from the server and just prints the contents to the screen.</p><p><a name="Summary" rel="nofollow"></a></p><h2 id="ChatSample-Summary">Summary</h2><p>The chat sample is very small and very elementary but demonstrates one of the most basic ways of connectivity and message passing using the NeL Network architecture. callback clients and servers can be UDP or TCP but by default are TCP. Callback clients and servers always send and receive CMessage objects. These objects are built using the basic NeL serialization system.</p><p><a name="Running-The-Sample" rel="nofollow"></a></p><h2 id="ChatSample-RunningTheSample">Running The Sample</h2><p>Running this sample on Windows requires that the executables be in the same directory as the config files.</p><p>Running this sample on Linux, if installed through the build environment, requires you to use the &quot;C&quot; command-line option to specify where your service config file is. For example:</p><p><code>./chatserver -C/usr/share/nel/samples/net/chat</code></p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

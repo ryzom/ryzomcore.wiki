@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : MinGW CMake Configuration</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-Code_24248347.html">Build Source Code</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-on-Windows_884838.html">Build Source on Windows</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="MinGW_24248336.html">MinGW</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : MinGW CMake Configuration
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Jan Boon</span> on Jun 20, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h2 id="MinGWCMakeConfiguration-ConfigurewithCMake">Configure with CMake</h2><p>Run MinGW 64 Terminal and execute</p><ul><li>cmake-gui</li></ul><p>Configure, and properly set all includes and libraries as follows</p><ul><li><strong>WITH_EXTERNAL:BOOL=OFF</strong></li><li><strong>WITH_LIBWWW_STATIC:BOOL=ON</strong></li><li><strong>WITH_LUA52:BOOL=ON</strong></li><li><strong>WITH_STATIC:BOOL=ON</strong></li><li><strong>WITH_STATIC_DRIVERS:BOOL=OFF</strong></li><li><strong>WITH_STATIC_EXTERNAL:BOOL=OFF</strong></li><li><strong>WITH_STATIC_LIBXML2:BOOL=ON</strong></li><li><strong>WITH_STLPORT:BOOL=OFF</strong></li><li>WITH_GCC_FPMATH_BOTH:BOOL=ON</li><li>WITH_SSE2:BOOL=ON</li><li>WITH_SSE3:BOOL=ON</li><li><strong>WITH_DRIVER_FMOD:BOOL=OFF</strong></li><li><strong>WITH_DRIVER_DSOUND:BOOL=OFF</strong></li><li>FINAL_VERSION:BOOL=OFF</li><li>Boost_INCLUDE_DIR:PATH=S:\external-mingw-x64\boost</li><li>EXTERNAL_PATH:PATH=S:\external-mingw-x64\install</li><li>ZLIB_INCLUDE_DIR:PATH=C:\mingw-w64\x86_64-4.9.0-win32-seh-rt_v3-rev2\mingw64\x86_64-w64-mingw32\include</li><li>ZLIB_LIBRARY:FILEPATH=C:/mingw-w64/x86_64-4.9.0-win32-seh-rt_v3-rev2/mingw64/x86_64-w64-mingw32/lib/libz.a</li><li>CURL_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include</li><li>CURL_LIBRARY:FILEPATH=S:/external-mingw-x64/install/lib/libcurl.a</li><li>EFXUTIL_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include/AL</li><li>EFXUTIL_LIBRARY:FILEPATH=S:/external-mingw-x64/install/lib/EFX-Util.lib</li><li>EXPAT_INCLUDE_DIR:PATH=EXPAT_INCLUDE_DIR-NOTFOUND</li><li>EXPAT_LIBRARY:FILEPATH=EXPAT_LIBRARY-NOTFOUND</li><li>FREETYPE_ADDITIONAL_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include/freetype</li><li>FREETYPE_INCLUDE_DIRS:PATH=S:/external-mingw-x64/install/include</li><li>FREETYPE_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libfreetype.a</li><li>FREETYPE_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libfreetype.a</li><li>JPEG_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include</li><li>JPEG_LIBRARY:FILEPATH=S:/external-mingw-x64/install/lib/libjpeg.a</li><li>LIBMD5_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libmd5.a</li><li>LIBMD5_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libmd5.a</li><li>LIBPICS_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libpics.a</li><li>LIBPICS_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libpics.a</li><li>LIBREGEX_LIBRARY_DEBUG:FILEPATH=LIBREGEX_LIBRARY_DEBUG-NOTFOUND</li><li>LIBREGEX_LIBRARY_RELEASE:FILEPATH=LIBREGEX_LIBRARY_RELEASE-NOTFOUND</li><li>LIBWWWAPP_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwapp.a</li><li>LIBWWWAPP_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwapp.a</li><li>LIBWWWCACHE_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwcache.a</li><li>LIBWWWCACHE_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwcache.a</li><li>LIBWWWCORE_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwcore.a</li><li>LIBWWWCORE_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwcore.a</li><li>LIBWWWDIR_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwdir.a</li><li>LIBWWWDIR_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwdir.a</li><li>LIBWWWFILE_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwfile.a</li><li>LIBWWWFILE_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwfile.a</li><li>LIBWWWFTP_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwftp.a</li><li>LIBWWWFTP_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwftp.a</li><li>LIBWWWGOPHER_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwgopher.a</li><li>LIBWWWGOPHER_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwgopher.a</li><li>LIBWWWHTML_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwhtml.a</li><li>LIBWWWHTML_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwhtml.a</li><li>LIBWWWHTTP_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwhttp.a</li><li>LIBWWWHTTP_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwhttp.a</li><li>LIBWWWINIT_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwinit.a</li><li>LIBWWWINIT_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwinit.a</li><li>LIBWWWMIME_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwmime.a</li><li>LIBWWWMIME_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwmime.a</li><li>LIBWWWMUX_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwmux.a</li><li>LIBWWWMUX_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwmux.a</li><li>LIBWWWNEWS_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwnews.a</li><li>LIBWWWNEWS_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwnews.a</li><li>LIBWWWSSL_LIBRARY_DEBUG:FILEPATH=LIBWWWSSL_LIBRARY_DEBUG-NOTFOUND</li><li>LIBWWWSSL_LIBRARY_RELEASE:FILEPATH=LIBWWWSSL_LIBRARY_RELEASE-NOTFOUND</li><li>LIBWWWSTREAM_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwstream.a</li><li>LIBWWWSTREAM_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwstream.a</li><li>LIBWWWTELNET_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwtelnet.a</li><li>LIBWWWTELNET_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwtelnet.a</li><li>LIBWWWTRANS_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwtrans.a</li><li>LIBWWWTRANS_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwtrans.a</li><li>LIBWWWUTILS_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwutils.a</li><li>LIBWWWUTILS_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwutils.a</li><li>LIBWWWXML_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libwwwxml.a</li><li>LIBWWWXML_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libwwwxml.a</li><li>LIBWWWZIP_LIBRARY_DEBUG:FILEPATH=LIBWWWZIP_LIBRARY_DEBUG-NOTFOUND</li><li>LIBWWWZIP_LIBRARY_RELEASE:FILEPATH=LIBWWWZIP_LIBRARY_RELEASE-NOTFOUND</li><li>LIBWWW_ADDITIONAL_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include</li><li>LIBWWW_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include</li><li>LIBXML2_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include</li><li>LIBXML2_LIBRARIES:FILEPATH=S:/external-mingw-x64/install/lib/libxml2.dll.a</li><li>LIBXML2_XMLLINT_EXECUTABLE:FILEPATH=LIBXML2_XMLLINT_EXECUTABLE-NOTFOUND</li><li>LIBXMLPARSE_LIBRARY_DEBUG:FILEPATH=LIBXMLPARSE_LIBRARY_DEBUG-NOTFOUND</li><li>LIBXMLPARSE_LIBRARY_RELEASE:FILEPATH=LIBXMLPARSE_LIBRARY_RELEASE-NOTFOUND</li><li>LIBXMLTOK_LIBRARY_DEBUG:FILEPATH=LIBXMLTOK_LIBRARY_DEBUG-NOTFOUND</li><li>LIBXMLTOK_LIBRARY_RELEASE:FILEPATH=LIBXMLTOK_LIBRARY_RELEASE-NOTFOUND</li><li>LIB_EAY:FILEPATH=S:/external-mingw-x64/install/lib/liblibmysql.dll.a</li><li>LUABIND_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include</li><li>LUABIND_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libluabind.a</li><li>LUABIND_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libluabind.a</li><li>LUABIND_VERSION_FILE:FILEPATH=S:/external-mingw-x64/install/include/luabind/version.hpp</li><li>LUA_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include</li><li>LUA_LIBRARIES:STRING=S:/external-mingw-x64/install/lib/liblua.a</li><li>LUA_LIBRARY:FILEPATH=S:/external-mingw-x64/install/lib/liblua.a</li><li>MYSQL_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include</li><li>MYSQL_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/liblibmysql.dll.a</li><li>MYSQL_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/liblibmysql.dll.a</li><li>OGG_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include</li><li>OGG_LIBRARY:FILEPATH=S:/external-mingw-x64/install/lib/libogg.a</li><li>OPENAL_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include/AL</li><li>OPENAL_LIBRARY:FILEPATH=S:/external-mingw-x64/install/lib/OpenAL32.lib</li><li>OPENSSL_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include</li><li>PC_LIBXML_LIBRARY_DIRS:FILEPATH=S:/external-mingw-x64/install/lib</li><li>PNG_LIBRARY_DEBUG:FILEPATH=S:/external-mingw-x64/install/lib/libpng16.a</li><li>PNG_LIBRARY_RELEASE:FILEPATH=S:/external-mingw-x64/install/lib/libpng16.a</li><li>PNG_PNG_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include</li><li>SQUISH_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include</li><li>SSL_EAY:FILEPATH=S:/external-mingw-x64/install/lib/liblibmysql.dll.a</li><li>VORBISFILE_LIBRARY:FILEPATH=S:/external-mingw-x64/install/lib/libvorbisfile.a</li><li>VORBIS_INCLUDE_DIR:PATH=S:/external-mingw-x64/install/include</li><li>VORBIS_LIBRARY:FILEPATH=S:/external-mingw-x64/install/lib/libvorbis.a</li></ul>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

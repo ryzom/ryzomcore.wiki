@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Build Source on Windows</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-Code_24248347.html">Build Source Code</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Build Source on Windows
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified by <span class='editor'> Cédric Ochs</span> on Jan 21, 2016
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648404628 {padding: 0px;}
+div.rbtoc1574648404628 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648404628 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648404628'>
+<ul class='toc-indentation'>
+<li><a href='#BuildSourceonWindows-Downloadingprerequisites'>Downloading prerequisites</a>
+<ul class='toc-indentation'>
+<li><a href='#BuildSourceonWindows-VisualC++2010'>Visual C++ 2010</a></li>
+</ul>
+</li>
+<li><a href='#BuildSourceonWindows-Installingprerequisites'>Installing prerequisites</a>
+<ul class='toc-indentation'>
+
+<ul class='toc-indentation'>
+<li><a href='#BuildSourceonWindows-FromGUI'>From GUI</a></li>
+</ul>
+<li><a href='#BuildSourceonWindows-Fromcommandline'>From command line</a>
+<ul class='toc-indentation'>
+<li><a href='#BuildSourceonWindows-OpenaVisualStudiocommandline'>Open a Visual Studio command line</a></li>
+<li><a href='#BuildSourceonWindows-Gettingthesources'>Getting the sources</a></li>
+<li><a href='#BuildSourceonWindows-Installingexternal'>Installing external</a></li>
+<li><a href='#BuildSourceonWindows-InstallingJom(optional)'>Installing Jom (optional)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href='#BuildSourceonWindows-Compiling'>Compiling</a>
+<ul class='toc-indentation'>
+<li><a href='#BuildSourceonWindows-WithGUI'>With GUI</a></li>
+<li><a href='#BuildSourceonWindows-Withcommandlineusingnmake(installedbyVisualC++)'>With command line using nmake (installed by Visual C++)</a></li>
+<li><a href='#BuildSourceonWindows-Withcommandlineusingjom(notinstalledbyVisualC++)'>With command line using jom (not installed by Visual C++)</a></li>
+<li><a href='#BuildSourceonWindows-AdditionalStepNecessaryforServerStartup'>Additional Step Necessary for Server Startup</a></li>
+<li><a href='#BuildSourceonWindows-AdditionalStepforQT'>Additional Step for QT</a></li>
+</ul>
+</li>
+</ul>
+</div></p><h1 id="BuildSourceonWindows-Downloadingprerequisites">Downloading prerequisites</h1><p>First, you need to download all these files:</p><ol><li><a class="external-link" href="http://www.microsoft.com/downloads/en/details.aspx?FamilyID=3021d52b-514e-41d3-ad02-438a3ba730ba" style="text-decoration: none;" rel="nofollow">Microsoft DirectX SDK</a></li><li><a class="external-link" href="http://tortoisehg.bitbucket.org/" style="text-decoration: none;" rel="nofollow">Tortoise Hg</a></li><li><a class="external-link" href="http://www.cmake.org/cmake/resources/software.html" style="text-decoration: none;" rel="nofollow">CMake</a> (2.8.8+)</li><li><a class="external-link" href="http://www.7-zip.org/" style="text-decoration: none;" rel="nofollow">7-Zip</a></li><li>Download Visual C++ 2010 (see below)</li></ol><h2 id="BuildSourceonWindows-VisualC++2010">Visual C++ 2010</h2><ol><li><a href="http://download.microsoft.com/download/1/E/5/1E5F1C0A-0D5B-426A-A603-1798B951DDAE/VS2010Express1.iso" class="external-link" rel="nofollow">Microsoft Visual C++ 2010 Express (Visual Studio ISO)</a></li><li><a class="external-link" href="http://www.microsoft.com/en-us/download/details.aspx?id=23691" style="text-decoration: none;" rel="nofollow">Microsoft Visual Studio 2010 SP1</a></li><li><a class="external-link" href="http://sourceforge.net/projects/ryzom/files/external_vc10.7z/download" style="text-decoration: none;" title="3rd party libraries" rel="nofollow">external_vc10.7z</a></li><li><a href="http://download.qt-project.org/official_releases/qt/4.8/4.8.6/qt-opensource-windows-x86-vs2010-4.8.6.exe" class="external-link" rel="nofollow">Qt 4.8.6 for VC++ 2010</a> (optional)</li></ol><p>If you want to compile 64 bits versions you'll also need :</p><ol><li><a class="external-link" href="http://www.microsoft.com/en-us/download/details.aspx?id=8442" style="text-decoration: none;" rel="nofollow">Microsoft Windows SDK 7.1</a></li><li><a class="external-link" href="http://www.microsoft.com/en-us/download/details.aspx?id=4422" style="text-decoration: none;" rel="nofollow">Microsoft Visual C++ 2010 Service Pack 1 Compiler Update for the Windows SDK 7.1</a></li></ol><h1 id="BuildSourceonWindows-Installingprerequisites">Installing prerequisites</h1><p>Install <strong>Microsoft Visual C++ 2010 Express</strong>, <strong>Microsoft DirectX SDK</strong>, <strong>CMake</strong>, <strong>Tortoise Hg</strong> and <strong>7-Zip</strong> in your desired locations. If you don't use the default path, you'll have to put your specific path in the following commands.</p><p>If you have problems installing the .net framework you may have other installations of the .net framework installed<br/>which are preventing you.Use the .net cleanup tool at the bottom of this page if this is the case.</p><p>If you plan to use CMake from command line check this option:<br/><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884838/15237179.png" data-image-src="attachments/884838/15237179.png" data-unresolved-comment-count="0" data-linked-resource-id="15237179" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="cmake_path.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884838" data-linked-resource-container-version="11" data-media-id="27e15ad5-3413-40cf-a770-541f37f3e19f" data-media-type="file"></span></p><h3 id="BuildSourceonWindows-FromGUI">From GUI</h3><p><a href="Getting-Source_884833.html" data-linked-resource-id="884833" data-linked-resource-version="4" data-linked-resource-type="page">Get the sources</a></p><p>Decompress downloaded <strong>external_vc9.7z</strong> or <strong>external_vc10.7z</strong> inside <strong>C:\ryzom\</strong>.</p><p>After that, you can delete <strong>external_vc9.7z</strong> or <strong>external_vc10.7z</strong>.</p><p>You should have this structure :</p><pre>C:\
+|
++-- Ryzom
+    |
+    +-- code
+    |   |
+    |   +-- nel
+    |   |
+    |   +-- ryzom
+    |   |
+    |   +-- ...
+    |
+    +-- external
+        |
+        +-- bin
+        |
+        +-- bin64
+        |
+        +-- include
+        |
+        +-- lib
+        |
+        +-- lib64
+</pre><h2 id="BuildSourceonWindows-Fromcommandline">From command line</h2><h3 id="BuildSourceonWindows-OpenaVisualStudiocommandline">Open a Visual Studio command line</h3><p>In <strong>Start Menu</strong> -&gt; <strong>All Programs</strong> -&gt; <strong>Microsoft Visual C++ 2010 Express Edition</strong> -&gt; <strong>Visual Studio Tools</strong>, launch <strong>Visual Studio 2010 Command Prompt</strong></p><h3 id="BuildSourceonWindows-Gettingthesources">Getting the sources</h3><p>In the command line, type:</p><pre>c:
+cd \
+md ryzom
+hg clone http://<a href="http://bitbucket.org/ryzom/ryzomcore" class="external-link" rel="nofollow">bitbucket.org/ryzom/ryzomcore</a> .</pre><p>See <a href="Getting-Source_884833.html" data-linked-resource-id="884833" data-linked-resource-version="4" data-linked-resource-type="page">Getting Source</a> for more details if necessary.</p><h3 id="BuildSourceonWindows-Installingexternal">Installing external</h3><p>Put the downloaded <strong>external_vc10.7z</strong> inside <strong>C:\ryzom\</strong> and in the command line, type:</p><div class="confluence-information-macro confluence-information-macro-note"><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p><span>Just replace all </span><strong>vc10</strong><span> occurences by </span><strong>vc9</strong><span> if you're using VC++ 2008</span></p></div></div><p> </p><pre>&quot;c:\Program Files\7-Zip\7z.exe&quot; x external_vc9.7z -oexternal
+del external_vc9.7z</pre><h3 id="BuildSourceonWindows-InstallingJom(optional)">Installing Jom (optional)</h3><p>Download <strong>Jom</strong> from <a href="http://download.qt-project.org/official_releases/jom/" class="external-link" rel="nofollow">here</a>.</p><p>Put the downloaded <strong>jom.zip</strong> inside <strong>C:\ryzom\</strong> and in the command line, type:</p><pre>&quot;c:\Program Files\7-Zip\7z.exe&quot; x jom.zip -oexternal\bin
+del jom.zip
+set PATH=%PATH%;C:\ryzom\external\bin</pre><h1 id="BuildSourceonWindows-Compiling">Compiling</h1><p>You will need to set FINAL_VERSION to OFF to build the client and add PatchWanted = 0; in client.cfg or you would receive an error.</p><p>Alternatively, you could edit code\ryzom\client\src\client_cfg.cpp. Change PatchWanted to false where it says &quot;only force patching under Windows by default&quot; (around line 422).</p><h2 id="BuildSourceonWindows-WithGUI">With GUI</h2><p>You should launch <strong>CMake (cmake-gui)</strong> which is located in your <strong>Start menu</strong> in <strong>CMake</strong> sub-menu.</p><p>Fill in required fields:</p><ul><li>Where is the source code: <strong>C:/ryzom/code</strong></li><li>Where to build the binaries: <strong>C:/ryzom/code/build</strong></li></ul><p>Now click on <strong>Configure</strong>, it will ask you to choose a generator, select <strong>Visual Studio 10 2010</strong> and click on <strong>Finish</strong>.<br/><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884838/15237180.png" data-image-src="attachments/884838/15237180.png" data-unresolved-comment-count="0" data-linked-resource-id="15237180" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="cmake_generator.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884838" data-linked-resource-container-version="11" data-media-id="ada65f76-9a3c-441e-8668-b1de7c02d05c" data-media-type="file"></span></p><p>Other generators could work too such as: <strong>Visual Studio 10 2010 Win64 (if you installed Windows SDK 64 bits compilers)</strong> or <strong>other versions of Visual Studio</strong>.</p><p>If there is any error (text in red in the text area), check it in the text area at the bottom and try to fix it, if there is no error, click again on <strong>Configure</strong>, the <strong>Generate</strong> button should be enabled now, finally click on <strong>Generate</strong>.</p><p>If you want to enable or disable options, you will need to click again on <strong>Configure</strong> and <strong>Generate</strong>.<br/><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884838/15237181.png" data-image-src="attachments/884838/15237181.png" data-unresolved-comment-count="0" data-linked-resource-id="15237181" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="cmake_gui_options.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884838" data-linked-resource-container-version="11" data-media-id="9da1e8f5-a3c7-4dc6-8045-1560555c09ce" data-media-type="file"></span></p><p>The solution <strong>C:\ryzom\code\build\RyzomCore.sln</strong> has been generated, you can double-click to open it in Visual C++ and press <strong>F7</strong> to compile all projects.</p><h2 id="BuildSourceonWindows-Withcommandlineusingnmake(installedbyVisualC++)">With command line using nmake (installed by Visual C++)</h2><p>In the command line, type:</p><pre>cd code
+md build
+cd build
+cmake ..
+nmake</pre><h2 id="BuildSourceonWindows-Withcommandlineusingjom(notinstalledbyVisualC++)">With command line using jom (not installed by Visual C++)</h2><p>In the command line, type:</p><pre>cd code
+md build
+cd build
+cmake .. -G &quot;NMake Makefiles JOM&quot; 
+jom</pre><h2 id="BuildSourceonWindows-AdditionalStepNecessaryforServerStartup">Additional Step Necessary for Server Startup</h2><div class="confluence-information-macro confluence-information-macro-note"><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>This needs to be refactored</p></div></div><p> </p><p>For connecting to a running game-server you have to install apache and mysql, as in <a href="Configure-Linux-Web-Services_884905.html" data-linked-resource-id="884905" data-linked-resource-version="45" data-linked-resource-type="page">Configure Linux Web Services</a> and thereafter.</p><p><br/>Please note that the first part of that page about compiling etc. is outdated, ignore it, until the wiki is corrected.</p><p>See <a href="CMake-Options_884903.html" data-linked-resource-id="884903" data-linked-resource-version="1" data-linked-resource-type="page">CMake Options</a> for additional options.</p><h2 id="BuildSourceonWindows-AdditionalStepforQT">Additional Step for QT</h2><p>If you want to compile a 64 bits version of tools, you'll need to download <a href="http://download.qt-project.org/official_releases/qt/4.8/4.8.6/qt-everywhere-opensource-src-4.8.6.zip" class="external-link" rel="nofollow">Qt 4.8.6 source</a> and compile it yourself.</p><p> </p>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884838/15237179.png">cmake_path.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884838/15237180.png">cmake_generator.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884838/15237181.png">cmake_gui_options.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

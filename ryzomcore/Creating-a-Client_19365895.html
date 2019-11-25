@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Creating a Client</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Developer-Guide_24248353.html">Developer Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Creating a Client
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified on Jan 26, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648413218 {padding: 0px;}
+div.rbtoc1574648413218 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648413218 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648413218'>
+<ul class='toc-indentation'>
+<li><a href='#CreatingaClient-ConfigFileEdits'>Config File Edits</a></li>
+<li><a href='#CreatingaClient-PatchServer'>Patch Server</a></li>
+</ul>
+</div></p><p> </p><h2 id="CreatingaClient-ConfigFileEdits">Config File Edits</h2><p>After you have compiled your client you will need to make some changes to the network settings, this can be accomplished in 3 ways.</p><div class="confluence-information-macro confluence-information-macro-tip"><p class="title">Simple Method</p><span class="aui-icon aui-icon-small aui-iconfont-approve confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>Add additional lines to your client.cfg located in the ryzom client folder.</p><p>You do not have to add all the below lines just the ones you want to change.</p><p>For example if you want your client to connect to myurl.ryzomcore.org you would add that line as a StartupHost</p><p>StartupHost = &quot;<a href="http://org:40916" class="external-link" rel="nofollow">myurl.ryzomcore.org:40916</a>&quot;;<br/>CreateAccountURL = &quot;<a href="http://shard.ryzomcore.org/ams/?page=register" class="external-link" rel="nofollow">http://shard.ryzomcore.org/ams/?page=register</a>&quot;;<br/>EditAccountURL = &quot;<a href="http://shard.ryzomcore.org/ams/?page=settings" class="external-link" rel="nofollow">http://shard.ryzomcore.org/ams/?page=settings</a>&quot;;<br/>ConditionsTermsURL = &quot;<a href="http://www.gnu.org/licenses/agpl-3.0.html" class="external-link" rel="nofollow">http://www.gnu.org/licenses/agpl-3.0.html</a>&quot;;<br/>ForgetPwdURL = &quot;<a href="http://shard.ryzomcore.org/ams/?page=forgot_password" class="external-link" rel="nofollow">http://shard.ryzomcore.org/ams/?page=forgot_password</a>&quot;;<br/>LoginSupportURL = &quot;<a href="https://plus.google.com/u/0/communities/103798956862568269036" class="external-link" rel="nofollow">https://plus.google.com/u/0/communities/103798956862568269036</a>&quot;;</p><p> </p><p>Advantages of this method:</p><ul><li>Simple to configure</li><li>Doesn't require recompiling the client to make edits</li></ul><p>Disadvantages of this method:</p><ul><li>A malicious application can change your settings in a plain text file to anything they want potentially stealing passwords etc</li><li>You are not able to have users remove the client.cfg if they input bad settings without them connecting to the wrong server but the client will still run potentially causing confusion</li></ul></div></div><div class="confluence-information-macro confluence-information-macro-note"><p class="title">Changing Defaults Method </p><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>Change the lines to your client_default.cfg located in the ryzom client folder.</p><p>You do not have to add all the below lines just the ones you want to change.</p><p>For example if you want your client to connect to myurl.ryzomcore.org you would add that line as a StartupHost</p><p>StartupHost = &quot;<a href="http://org:40916" class="external-link" rel="nofollow">myurl.ryzomcore.org:40916</a>&quot;;<br/>CreateAccountURL = &quot;<a href="http://shard.ryzomcore.org/ams/?page=register" class="external-link" rel="nofollow">http://shard.ryzomcore.org/ams/?page=register</a>&quot;;<br/>EditAccountURL = &quot;<a href="http://shard.ryzomcore.org/ams/?page=settings" class="external-link" rel="nofollow">http://shard.ryzomcore.org/ams/?page=settings</a>&quot;;<br/>ConditionsTermsURL = &quot;<a href="http://www.gnu.org/licenses/agpl-3.0.html" class="external-link" rel="nofollow">http://www.gnu.org/licenses/agpl-3.0.html</a>&quot;;<br/>ForgetPwdURL = &quot;<a href="http://shard.ryzomcore.org/ams/?page=forgot_password" class="external-link" rel="nofollow">http://shard.ryzomcore.org/ams/?page=forgot_password</a>&quot;;<br/>LoginSupportURL = &quot;<a href="https://plus.google.com/u/0/communities/103798956862568269036" class="external-link" rel="nofollow">https://plus.google.com/u/0/communities/103798956862568269036</a>&quot;;</p><p> </p><p>Advantages of this method:</p><ul><li>The client will always use these settings even if the client.cfg is erased</li><li>Simple to configure</li><li>Doesn't require recompiling the client to make edits</li><li>You are able to have users remove the client.cfg to fix bad settings</li></ul><p>Disadvantages of this method:</p><ul><li>A malicious application can change your settings in a plain text file to anything they want potentially stealing passwords etc</li></ul></div></div><div class="confluence-information-macro confluence-information-macro-warning"><p class="title">Edit Defaults in the Code (For Advanced Users)</p><span class="aui-icon aui-icon-small aui-iconfont-error confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p><span>Edit the config in the cpp code located in &quot;code/ryzom/client/src/client_cfg.cpp&quot;<br/></span></p><p><span>You will want to edit the configuration based on the values you want to change for example to hardset the CreateAccountURL you will edit the following line:</span></p><br/><p><span>CreateAccountURL        = &quot;<a href="https://secure.ryzom.com/signup/from_client.php" class="external-link" rel="nofollow">https://secure.ryzom.com/signup/from_client.php</a>&quot;;<br/></span></p><p><span><br/>Then you will set which versions of the client you want to read from the config.cfg file this is useful so developers can use a &quot;dev&quot; version and edit values in the cfg for testing without having to recompile.<br/></span></p><p><span>To read from the cfg file always you would use<br/>READ_STRING( CreateAccountURL)<br/></span></p><p><span>To only read when compiled in &quot;dev&quot; mode you would add<br/>READ_STRING_DEV( CreateAccountURL)<br/></span></p><p><span>To read the cfg only when compiled in &quot;Final Version&quot; mode you would add<br/>READ_STRING_FV(CreateAccountURL)</span></p><p><span><br/></span></p><p>Advantages of this method:</p><ul><li>The client will always use these settings even if the client.cfg is erased</li><li>A malicious application cant change your settings</li><li>You are able to have users remove the client.cfg to fix bad settings</li></ul><p>Disadvantages of this method:</p><ul><li>Requires recompiling the client to make edits</li><li>Required editing code</li><li>May cause merge issues when Ryzom Core code is updated</li></ul><p><span><br/></span></p></div></div><p> </p><p> </p><h2 id="CreatingaClient-PatchServer">Patch Server</h2><div class="panel" style="border-width: 1px;"><div class="panelContent">
+<p><br/>PatchServer = &quot;&quot;;<br/>PatchWanted = 0;<br/>SignUpURL = &quot;&quot;;</p>
+</div></div><p> </p><p> </p><p> </p><p> </p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

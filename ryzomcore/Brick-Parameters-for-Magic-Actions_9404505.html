@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Brick Parameters for Magic Actions</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="List-of-Brick-Parameters_884857.html">List of Brick Parameters</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Brick Parameters for Magic Actions
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Jun 05, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p>All magic action bricks must start with an MA parameter as Property 0 and the final property should be MA_END. A typical action will start with an MA parameter, have 1 more more MA action parameters (e.g. MA_HEAL), a SET_BEHAVIOR and finally MA_END.</p><p>It is important to note that some of this code is incomplete. The <em>mtcb</em> (or Cure) factory is declared but not fully implemented and the <em>MA_CURE</em> brick parameter has a definition but has no action code. Be aware of these relationships when looking at the raw definitions provided here.</p><h4 id="BrickParametersforMagicActions-MA">MA</h4><p>Description: The MA brick parameter signals the system to begin building a magic action. It has 7 possible parameters which all indicate the action factory type to be used to process the remaining brick parameters.</p><p><span style="color: rgb(72,72,72);">Factory Types:</span></p><ul><li>mdal - Negative Effect (Defensive)</li><li>moal - Negative Effect (Offensive)</li><li>mdht - Healing</li><li>mlosmp - Affect Stat</li><li>moet - Attack</li><li>reload - Recharge Items</li></ul><p><span style="color: rgb(72,72,72);">The following factory types are either not in common use or are incomplete in code:</span></p><ul><li>mlc - Healing over Time</li><li>moel - Damage Over Time</li><li>mtcb - Cure</li></ul><p>Use: <strong>MA:</strong> <em>FactoryType</em><br/>Example:</p><pre>MA:mdht</pre><h4 id="BrickParametersforMagicActions-MA_END">MA_END</h4><p>Description: The MA_END signals the end of the magic action builder.<br/>Use: <strong>MA_END</strong><br/>Example:</p><pre>MA_END</pre><h4 id="BrickParametersforMagicActions-MA_HEAL">MA_HEAL</h4><p>Description: Heals hit points, sap or stamina.<br/>Supported Factory Types: <em>mlc</em> and <em>mdht</em> <br/>Use: <strong>MA_HEAL:</strong> <em>HpValue</em> : <em>SapValue</em> : <em>StaminaValue</em><br/>Example:</p><pre>MA_HEAL:0:0:200</pre><h4 id="BrickParametersforMagicActions-MA_EFFECT">MA_EFFECT</h4><p>Description: Applies a magic effect. See <em>code/ryzom/common/src/game_share/effect_families.h</em> for a thorough list of available effect types.<br/>Supported Factory Types: <em>mlosmp</em> <br/>Use: <strong>MA_EFFECT:</strong> <em>Effect</em><br/>Example:</p><pre>MA_EFFECT:SlowMove</pre><h4 id="BrickParametersforMagicActions-MA_STAT">MA_STAT</h4><p>Description: Applies a debuff stat effect. If the stat type is &quot;Skill&quot; then the <em>stat</em> value should be set to the numeric value of the target skill, as defined by the <em>ESkills</em> enum. If the stat type is &quot;Score&quot; then the <em>stat</em> value should be set to the numeric value of the target score, as defined by the <em>TScores</em>enum. If the stat type is &quot;Speed&quot; then the <em>stat</em> value is always 0. The <em>Speed</em> type is the only commonly used stat type.</p><p><span style="color: rgb(72,72,72);">Supported Stat Types:</span></p><ul><li>Skill</li><li>Score</li><li>Speed</li></ul><p><em>Note that negative modifiers imply a 'buff' effect but 'buffing' is not presently supported using this brick parameters.</em></p><p>Supported Factory Types: <em>mlosmp</em><br/>Use: <strong>MA_STAT:</strong> <em>Stat</em> : <em>Type</em><br/>Example:</p><pre>MA_STAT:0:Speed</pre><h4 id="BrickParametersforMagicActions-MA_EFFECT_MOD">MA_EFFECT_MOD</h4><p>Description: Sets the effect value for a magic action.<br/>Supported Factory Types: <em>mlosmp</em>, <em>mdal</em>, <em>moal</em> <br/>Use: <strong>MA_EFFECT_MOD:</strong> <em>EffectMod</em><br/>Example:</p><pre>MA_EFFECT_MOD: -49</pre><h4 id="BrickParametersforMagicActions-MA_EFFECT_MULT">MA_EFFECT_MULT</h4><p>Description: Defines a multiplier for a magic action. This is converted into a decimal and used in the final determination of effect value. A value less than 1 is considered offensive. This is not currently in common use.<br/>Supported Factory Types: <em>mlosmp</em><br/>Use: <strong>MA_EFFECT_MULT:</strong> <em>Multiplier</em><br/>Example:</p><pre>MA_EFFECT_MULT: 2</pre><h4 id="BrickParametersforMagicActions-MA_CASTING_TIME">MA_CASTING_TIME</h4><p>Description: Defines a modifer for the casting time required, in seconds. The <em>casting modifier</em> may be a negative value.<br/>Supported Factory Types: <em>N/A</em><br/>Use: <strong>MA_CASTING_TIME:</strong> <em>CastingModifier</em><br/>Example:</p><pre>MA_CASTING_TIME: 3</pre><h2 id="BrickParametersforMagicActions-MagicActionsNotInUse">Magic Actions Not In Use</h2><ul><li>MA_CURE</li></ul><p>MA_CASTING_TIME,<br/>MA_DMG_TYPE,<br/>MA_DMG,<br/>MA_RANGE,<br/>MA_LINK_COST,<br/>MA_LINK_PERIOD,<br/>MA_LINK_POWER,<br/>MA_BREAK_RES,<br/>MA_ARMOR_COMP,<br/>MA_VAMPIRISE,<br/>MA_VAMPIRISE_RATIO,</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Landscape</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Leveldesign-Guide_24248361.html">Leveldesign Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Landscape
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Marisa Giancarla</span> on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="Landscape-Landscape">Landscape</h1><p>Some compilation on the landscape creating stuff knowledge gathered so far for me (aquiles)</p><p><a name="Links" rel="nofollow"></a><span style="color: rgb(72,72,72);"> </span></p><h2 id="Landscape-Links">Links</h2><ul><li><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/InstallingMaxPlugins" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/InstallingMaxPlugins</a></li><li><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/ImportingMaxAssets" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/ImportingMaxAssets</a></li></ul><ul><li><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/WorldEditor" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/WorldEditor</a></li><li><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/UseWorldEditor" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/UseWorldEditor</a></li></ul><ul><li><a class="external-link" href="http://www.opennel.org/confluence/display/NEL/CreatingALandscape" rel="nofollow">http://www.opennel.org/confluence/display/NEL/CreatingALandscape</a></li><li><a class="external-link" href="http://www.opennel.org/confluence/display/NEL/NeLLigo" rel="nofollow">http://www.opennel.org/confluence/display/NEL/NeLLigo</a></li><li><a class="external-link" href="http://www.opennel.org/confluence/display/NEL/LandscapeCollisions" rel="nofollow">http://www.opennel.org/confluence/display/NEL/LandscapeCollisions</a></li></ul><ul><li><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/NeL_3D?parent=Landscape" rel="nofollow">NeL 3D</a></li><li><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/Nel_Ligo?parent=Landscape" rel="nofollow">Nel Ligo</a></li><li><a class="external-link" href="http://dev.ryzom.com/wiki/nel/FileExtensions" rel="nofollow">http://dev.ryzom.com/wiki/nel/FileExtensions</a></li></ul><ul><li><a class="external-link" href="http://dev.ryzom.com/boards/17/topics/2479" rel="nofollow">http://dev.ryzom.com/boards/17/topics/2479</a></li><li><a class="external-link" href="http://dev.ryzom.com/boards/17/topics/2069" rel="nofollow">http://dev.ryzom.com/boards/17/topics/2069</a></li><li><a class="external-link" href="http://dev.ryzom.com/boards/16/topics/1604" rel="nofollow">http://dev.ryzom.com/boards/16/topics/1604</a></li></ul><p><a name="IRC" rel="nofollow"></a><span style="color: rgb(72,72,72);"> </span></p><h2 id="Landscape-IRC">IRC</h2><ul><li>15.06.2010</li></ul><pre>(12:46:57) aquiles: so if i want this cool opening door, i have to do it with the worldeditor?
+(12:47:07) kervala: yep :)
+(12:47:17) aquiles: but doesnt he also needs some sheets as basic?
+(12:47:25) aquiles: like the yubo sheet to add the yubo
+(12:47:59) kervala: door animations are handle only by client :(
+(12:48:04) kervala: there are static data
+(12:48:20) kervala: but teleportation is handled by server
+(12:48:46) kervala: for example, when you are with a friend
+(12:48:50) kervala: and you open the door
+(12:48:59) kervala: your friend will not see the door open
+(12:49:51) aquiles: because of the standard animation of the door object
+(12:50:10) kervala: yep i think
+(12:50:36) kervala: sheets are only for dynamic objects
+(12:50:40) kervala: &quot;entities&quot; 
+(12:51:00) kervala: such barrels, towers, etc...
+(12:51:05) kervala: creatures
+(12:51:06) kervala: npc
+(12:51:18) kervala: towns are static :(
+(12:51:33) aquiles: and defined in ig?
+(12:51:40) kervala: yep
+(12:52:21) kervala: basically .ig is a list of .shape with a position and some flags :)
+(12:52:22) aquiles: ok how do i create them, is it simple by worldeditor adding shapes?
+(12:52:52) kervala: you create .ig with 3dsmax
+(12:53:01) kervala: and in worldeditor
+(12:53:07) kervala: you place .ig on ligo
+(12:53:23) kervala: but i never tried :p
+(12:53:30) aquiles: ah ok slowly i get it :)
+(12:53:31) kervala: for example, Pyr is a .IG
+(12:53:44) kervala: and Fyros continent is a landscape
+(12:53:50) aquiles: looks like a new tutorial content :)
+(12:53:51) kervala: when you are only using landscape
+(12:54:02) kervala: there is no content at Pyr location :(
+(12:54:05) kervala: it's empty
+(12:54:10) kervala: there is a big hole :p lol
+(12:54:26) kervala: you have to put Pyr IG there :)
+(12:55:15) kervala: and even in Pyr, some entities are missing because they dynamic :)
+(12:55:23) kervala: barrels for example are not in Py IG
+(12:55:26) kervala: Pyr IG
+(12:55:41) aquiles: complicated system
+(12:55:57) kervala: yep but IG have all coordinates already generated
+(12:56:06) kervala: for Pyr at least
+(12:56:42) kervala: if you want to add possibility to destroy a city wall
+(12:56:49) kervala: you should remove this wall from IG
+(12:56:57) kervala: and create a entity with a sheet :)
+(12:57:08) kervala: so you will be able to spawn/despawn it :)
+(12:58:16) Kaetemi: advantage of the IGs is that the lighting and shadows are precalculated
+(12:59:09) Kaetemi: which also allows you to place a lot of static lights
+(12:59:19) kervala: yep :)
+
+(13:02:14) Kaetemi: igs from the max zones
+(13:02:33) Kaetemi: you can add stuff to igs in max, as well as in worldeditor for the trees and such
+(13:02:54) Kaetemi: but no idea how that works :p
+</pre><ul><li>17.06.2010</li></ul><pre>[10:28] &lt;aquiles&gt; Kaetemi: Hi, hows the pipeline going?
+[10:32] &lt;Kaetemi&gt; as usual :p
+[10:33] &lt;Kaetemi&gt; i'll work on it during the weekend :)
+[10:54] &lt;aquiles&gt; Kaetemi: ah ok, looking through the py files at the moment
+[10:56] &lt;aquiles&gt; Kaetemi: for the moment id just like to now which file i have to edit in max to add like eg a static house object to newbyland
+[11:07] &lt;aquiles&gt; Kaetemi: could u give me a hint on that, i mean there is nothing like a newbieland.max. im kinda lost :(
+[11:09] &lt;aquiles&gt; there must be some place to define all the igs
+[11:53] &lt;Kaetemi&gt; the newbieland landscape max files are not online yet :)
+
+[12:25] &lt;aquiles&gt; kervala: hey kervala, you said yesterday or the day before that i create .ig with 3dsmax. Do you know anything more about this. i mean .ig are not directly to open with 3dsmax, arnt they?
+[12:28] &lt;Kaetemi&gt; in the nel export tool in max go to nel node properties and you should be able to set objects ref a .shape and tell them what .ig they're part of
+[12:30] &lt;aquiles&gt; ok thx, and how do they now at which coordinate to place it?
+[12:32] &lt;aquiles&gt; because it was said that .ig already have all coordinates generated
+[12:34] &lt;kervala&gt; aquiles: i don't know how to create them :p
+[12:34] &lt;kervala&gt; i just succeeded to load them and use them in c++ code :)
+[12:35] &lt;kervala&gt; and when i don't change position, it's placed at the right location
+[12:35] &lt;kervala&gt; but perhaps that depends
+[12:35] &lt;kervala&gt; there are small ig and huge ig
+
+[12:56] &lt;Kaetemi&gt; they're part of the zones you paint so it's automatically done
+[12:56] &lt;Kaetemi&gt; when you paint zones that have ig :p
+
+[13:45] &lt;sfb&gt; aquiles: A .building sheet has a reference to IGs.
+[13:45] &lt;sfb&gt; aquiles: &lt;STRUCT&gt;&lt;ATOM Name=&quot;builded_ig&quot; Value=&quot;somefile.ig&quot;&gt;&lt;ATOM Name=&quot;name&quot; Value=&quot;sorryNoIdea&quot;&gt;&lt;/STRUCT&gt;
+
+[13:53] &lt;sfb&gt; aquiles: When you make a zone you name it like this: ##_AA
+[13:53] &lt;sfb&gt; aquiles: This refers to its upper left corner's coordinates.
+[13:53] &lt;sfb&gt; aquiles: Calculate it like this: X = 160 * ALPHA, Y = 160 * - NUM
+[13:53] &lt;sfb&gt; aquiles: So lets say there is a zone called ''4_ac.zone'', this means that its upper left coordinates are ''320, -480''
+</pre><ul><li>9.5.2010</li></ul><pre>07:31 &lt; Kaetemi&gt; 108km by 16km rather
+07:31 &lt; Kaetemi&gt; that's the maximum space for all total landscape
+07:31 -!- Phaelae [Phaelae@c-67-186-18-133.hsd1.pa.comcast.net] has joined #ryzom
+07:31 &lt; Kaetemi&gt; and yes
+07:32 &lt; Kaetemi&gt; it's so they can split up tilebanks for the landscape
+07:32 &lt; Kaetemi&gt; for the textures
+07:32 &lt; Kaetemi&gt; texture tiles
+07:32 &lt; Kaetemi&gt; so one continent has this set of textures, etc
+07:33 &lt; letto&gt; i see , do they have nameclashes ?
+07:33 &lt; letto&gt; on textures
+07:36 &lt; Kaetemi&gt; no
+07:36 &lt; Kaetemi&gt; just to save on ram, cause the tilebank, or at least a low res version of it, is loaded fully into ram
+07:36 &lt; Kaetemi&gt; as far as i know
+
+17:14 &lt; sfb&gt; You edit the actual landscape geometry in 3DSMAX
+17:14 &lt; Narusia&gt; thank you ace
+17:14 &lt; sfb&gt; You'll also define the zone information via the ligoscape plugin
+17:15 &lt; sfb&gt; You also need to export the zone and run it through the build_gamedata pipeline to prepare the zone and burn in shadows.
+17:15 &lt; Krystlih&gt; sfb: are you creating tiles in 3ds, or the whole landscape?
+17:15 &lt; sfb&gt; Before you do this it is helpful to use your ligo primitive that defines the zone to layout in world editor
+17:15 &lt; sfb&gt; Zones.
+17:17 &lt; sfb&gt; So high level you create the zone geometry in 3DS and define the ligo parameters for the zone
+17:17 &lt; sfb&gt; Then in World Editor you lay the zones out
+17:17 &lt; sfb&gt; The idea is that you'll make a set of zones that can seamless transition
+17:17 &lt; Kane_Hart&gt; ace was \\Amiga the storage server or something
+17:17 &lt; sfb&gt; And so rather than modelling the entire continent as one large mesh you create &quot;lego&quot; zones that you can &quot;paint&quot; like tile sin World Editor
+17:19 &lt; Kane_Hart&gt; sfb how do you texture the zone?
+17:19 &lt; kerozcak&gt; kkszysiu: http://dev.ryzom.com/projects/ryzom/wiki/BuildForLinuxCmake
+17:19 &lt; sfb&gt; Kane_Hart: You define a tile bank and the open the patch painter in 3DSMAX
+17:19 &lt; Kane_Hart&gt; so you paint it sort like any 3d terrain editor sort of?
+17:19 &lt; sfb&gt; http://www.opennel.org/confluence/display/NEL/TileTextures
+17:19 &lt; sfb&gt; http://www.opennel.org/confluence/display/NEL/CreatingATileBank
+17:19 &lt; sfb&gt; http://www.opennel.org/confluence/display/NEL/VegetableSets
+17:19 &lt; sfb&gt; Yeah, the 3D terrain editor is 3DSMAX
+17:21 &lt; sfb&gt; The idea Nevrax had was that you would make tiles to paint your landscape
+17:21 &lt; sfb&gt; Then you could make landscapes that you would paint like tiles in World Editor
+17:21 &lt; sfb&gt; Allowing you to rapidly &quot;paint&quot; a continent.
+17:25 &lt; sfb&gt; So when that landscape is placed those objects come with it and their shadows/etc are baked into the landscape.
+17:26 &lt; sfb&gt; a zone would be something like 4_ac.zone
+17:26 &lt; Kane_Hart&gt; ahh
+17:26 &lt; sfb&gt; or 4_ac.max
+17:26 &lt; Kane_Hart&gt; OHHH
+17:26 &lt; Kane_Hart&gt; so you stich them
+17:26 &lt; pekayatt&gt; hey guys, there's any place that I can find a documentation a little bit more explained than the code it self?
+17:26 &lt; sfb&gt; You don't
+17:26 &lt; Kane_Hart&gt; well you know what I mean
+17:26 &lt; Kane_Hart&gt; put them togeather
+17:26 &lt; Kane_Hart&gt; I thought it was like
+17:26 &lt; sfb&gt; In Ryzom you define them and you define how they transition to other landscape zones
+17:26 &lt; Kane_Hart&gt; 1 big map
+17:26 &lt; sfb&gt; And the build_gamedata pipeline stitches them.
+17:26 &lt; sfb&gt; Nope.
+17:26 &lt; sfb&gt; In World Editor you &quot;paint&quot; a .zone file into a location
+17:27 &lt; Kane_Hart&gt; so the newb island
+17:27 &lt; Kane_Hart&gt; is several max files?
+17:27 &lt; sfb&gt; Then build_gamedata takes yoru ligoscape, the .zones, etc and stitches them, generates PACS collision info, bakes shadows, etc.
+17:27 &lt; sfb&gt; Yes
+17:27 &lt; Kane_Hart&gt; ryzom_assets\Database_proto\Landscape\Zones\test_zones
+17:27 &lt; Kane_Hart&gt; I need to get plugins all I see is squars
+17:27 &lt; Kane_Hart&gt; squares
+17:27 &lt; sfb&gt; Squares with arrows?
+17:28 &lt; sfb&gt; That means your tilebank isn't loaded or the textures in your tilebank are missing or your texture in general is missing
+17:28 &lt; sfb&gt; The arrows point the UV direction on the surface.
+17:28 &lt; Kane_Hart&gt; ok  let me try
+17:29 &lt; Kane_Hart&gt; good I got this on my ssd i keep closing it :P
+17:29 &lt; Kane_Hart&gt; loads pretty fast
+17:29 &lt; sfb&gt; No one in the community has used the ligoscape plugin for MAX
+17:29 &lt; sfb&gt; So getting a fresh zone from MAX into World Editor is unknown.
+17:31 &lt; sfb&gt; http://www.opennel.org/confluence/display/NEL/NeLLigo
+
+10:56 &lt; Kaetemi&gt; you make landscape patches in 3ds max, export them to zones, and you should be able to mix them together into a landscape with worldedit
+
+11:02 &lt; Kaetemi&gt; you can also make a complete landscape directly in 3ds max, split up in patches of 5x5 quad 160m by 160m, and export them by location name
+11:02 &lt; Kaetemi&gt; http://www.opennel.org/confluence/display/NEL/NeLCreateLandscape
+21:15 &lt; Kaetemi&gt; a landscape is split up in patches &quot;zones&quot; which are stitched together
+21:15 &lt; Kane_Hart&gt; OHH
+21:15 &lt; Kaetemi&gt; 160m by 160m
+21:15 &lt; Kane_Hart&gt; so you design the full zone then you split it?
+21:15 &lt; Kaetemi&gt; actually
+21:15 &lt; Kaetemi&gt; for ryzom
+21:16 &lt; Kaetemi&gt; they designed different zone building blocks
+21:16 &lt; Kaetemi&gt; so corner, wall, ground, etc
+21:16 &lt; Kaetemi&gt; and used worldedit i think to paint zones together into a landscape
+
+22:33 &lt; Kaetemi&gt; Kattalunikes: there's a fundamental issue with that
+22:35 &lt; Kaetemi&gt; the assets as they are are split into 4 ecosystems, desert, jungle/forest, lake and prime roots
+22:36 &lt; Kaetemi&gt; the desert textures in the jungle ecosystem do not look exactly as the desert ecosystem
+22:37 &lt; Kaetemi&gt; you're gonna have to take that into account when designing the landscape
+22:37 &lt; Kaetemi&gt; microvegetation (grass and so on) for jungle for instance is not available in desert ecosystem
+22:38 &lt; Kaetemi&gt; as they're seperately built, and the amount is limited for optimization purposes
+22:38 &lt; Kaetemi&gt; other than landscape and microvegetation, though, all the other models (trees and buildings) and content can be freely placed in any landscape :)
+22:39 &lt; Kaetemi&gt; Kattalunikes: do you have 3ds max installed?
+22:40 &lt; Kaetemi&gt; make a quad patch that's a multiple of 160 units large, and split it up in about 32 meters per quad, so that's 5 quads per 160 meters
+22:41 &lt; Kaetemi&gt; and model your landscape with that quad patch, negatively extrude to build tunnels, etcetera
+22:41 &lt; Kaetemi&gt; water is just a large plane
+22:41 &lt; Kaetemi&gt; split the patch up into patches of 160 by 160 units
+22:42 &lt; dnk-88&gt; :)
+22:42 &lt; Kaetemi&gt; throw nel patch convert tool over them
+22:42 &lt; Kaetemi&gt; collapse
+22:42 &lt; Kaetemi&gt; go to nel tile tool and select the tilebank (ace, gimme the .bank files!)
+22:42 &lt; Kaetemi&gt; select all your patches
+22:43 &lt; Kaetemi&gt; throw a nel paint modifier on them all at the same time
+22:43 &lt; Kaetemi&gt; and go to paint mode
+22:43 &lt; Kaetemi&gt; hold space to select texture
+22:43 &lt; Kaetemi&gt; and start painting
+22:43 &lt; Kaetemi&gt; close
+22:43 &lt; Kaetemi&gt; collapse the paint modifier on each of the patches seperately
+22:43 &lt; Kaetemi&gt; run the gamedata build pipeline :P
+
+19:21 &lt; Kane_Hart&gt; the IG files do what
+19:21 &lt; Kaetemi&gt; they place static objects in the landscape
+19:21 &lt; Kaetemi&gt; such as large buildings and cities :)
+19:21 &lt; Kane_Hart&gt; ohh like tree's
+19:21 &lt; Kane_Hart&gt; ahh
+19:21 &lt; Kaetemi&gt; maybe trees too
+
+21:51 &lt; Kaetemi&gt; building takes about 500mb space
+21:53 &lt; kerozcak&gt; so if i understand correctly, we can create own jungle land with it?
+21:53 &lt; kerozcak&gt; from tiles
+21:53 &lt; Kaetemi&gt; you can modify newbieland in the world editor yes
+21:53 &lt; Kaetemi&gt; and they're called bricks apparently, not tiles, tiles are the textures :p
+21:53 &lt; kerozcak&gt; cool
+21:54 &lt; kerozcak&gt; ok
+21:54 &lt; Kaetemi&gt; ligo bricks :p
+21:54 &lt; kerozcak&gt; it's ligo because lega is trademarked? ;)
+21:54 &lt; kerozcak&gt; lego*
+21:55 &lt; Kaetemi&gt; there's a story somewhere :p
+21:56 &lt; Kaetemi&gt; http://dl.kaetemi.be/nel/scripts/build_gamedata_py_012.7z (36 MB)
+21:56 &lt; kerozcak&gt; so it's all bricks from newbieland, or jungle continent?
+21:57 &lt; Kaetemi&gt; jungle ecosystem
+21:57 &lt; Kaetemi&gt; there's 4 (yes 4) ecosystems
+21:57 &lt; Kaetemi&gt; newbieland, matis, zorai, nexus, etc all use the jungle ecosystem
+21:57 &lt; Kaetemi&gt; ecosystem contains the microvegetation, tilebanks and ligo bricks
+22:00 &lt; Kaetemi&gt; so right now you have all jungle tiles available in ligo edit, but they're all missing their igs, and i can only release the max files (and thus igs) that are already in use by newbieland, so
+ you'll be limited to the set that's already in use, unless you add your own tiles :)
+22:01 &lt; Kaetemi&gt; so jungle ecosystem will be stripped down to newbieland :P
+22:01 &lt; Kaetemi&gt; http://dev.ryzom.com/projects/ryzom/wiki/BuildGamedata &lt;- see structure of projects :p
+22:01 &lt; Kane_Hart&gt; =)
+22:01 &lt; kerozcak&gt; but there's also some parts of lakes in newbieland (that island)
+22:02 &lt; kerozcak&gt; right?
+22:02 &lt; Kaetemi&gt; is part of jungle data
+22:02 &lt; kerozcak&gt; ah ok
+22:02 &lt; Kaetemi&gt; there's only a limited set of sand in the jungle data though
+22:02 &lt; Kane_Hart&gt; so is there 4 or 5 tilesets?
+22:02 &lt; Kaetemi&gt; 4 tilebanks
+22:03 &lt; Kaetemi&gt; in W:\database\Landscape\_texture_Tiles\jungle you'll only see 1 sand tileset
+22:04 &lt; Kaetemi&gt; that is what's used for the sand in newbieland
+22:04 &lt; Kaetemi&gt; W:\database\Landscape\_texture_Tiles\desert has lots of sand
+22:04 &lt; Kaetemi&gt; W:\database\Landscape\_texture_Tiles\lacustre has different sand and grass
+22:05 &lt; Kane_Hart&gt; =)
+22:05 &lt; kerozcak&gt; but what you mean by 'you'll be limited to the set that's already in use'? isn't desert and other ecosystems in assets?
+22:05 &lt; Kaetemi&gt; ligo bricks
+22:05 &lt; Kaetemi&gt; are not in the assets
+22:06 &lt; Kaetemi&gt; you have to make your own landscape :)
+22:06 &lt; Kaetemi&gt; and i strongly recommend doing it, cause it's quite fun :p
+22:06 &lt; kerozcak&gt; but you still need 3ds for that :)
+22:06 &lt; Kane_Hart&gt; I want to use what we got
+22:07 &lt; Kane_Hart&gt; and maybe in the future community build more
+22:07 &lt; Kaetemi&gt; you *can* use a flat ligo brick, and a heightmap ;p
+22:07 &lt; kerozcak&gt; yes it's a good start :)
+22:07 &lt; Kaetemi&gt; it supports heightmap out of the box :p
+22:07 &lt; kerozcak&gt; that's cool
+22:08 &lt; kerozcak&gt; it will be one ligo brick with heightmap for whole terrain, or each ligo brick has own heightmap?
+22:08 &lt; Kaetemi&gt; but the bricks that come with newbieland should be enough for creating a different terrain for starting out
+22:08 &lt; Kaetemi&gt; it's a heightmap for the continent
+22:08 &lt; Kaetemi&gt; you need to preconfigure the range of the continent in the project settings
+22:08 &lt; kerozcak&gt; (sorry if i'm asking silly question, i just didn't read much about NeL terrain yet)
+22:09 &lt; Kaetemi&gt; heightmap is not documented but it's fairly easy
+22:10 &lt; kerozcak&gt; but you can't create these cool walls with heightmap :)
+22:10 &lt; Kaetemi&gt; exactly ;p
+22:10 &lt; Kaetemi&gt; the heightmap is intended for adding noise onto your fancy landscape with walls
+22:10 &lt; Kaetemi&gt; so it's not completely flat =:)
+22:10 &lt; Kane_Hart&gt; so was there bugs with the current newbie island tiles
+22:11 &lt; Kane_Hart&gt; like I always used them and they would use random ugly shapes and stuff
+22:11 &lt; Kaetemi&gt; i don't think it goes fully automated, you need to do some work placing the bricks :p
+22:12 &lt; Kaetemi&gt; also, if you don't intend to change the config of the build pipeline, stay within the current size of the newbieland
+
+20:45 &lt; Kaetemi&gt; so you can model a whole large piece at once in max
+20:46 &lt; kerozcak&gt; nice
+20:47 &lt; Kaetemi&gt; and the build pipeline can add a heightmap plus a noise map on top of your landscape
+20:47 &lt; kerozcak&gt; but why split it then?
+20:47 &lt; Kaetemi&gt; zone need to be split into square .zone files of 160x160 :)
+20:48 &lt; kerozcak&gt; ah ok
+20:48 &lt; Kaetemi&gt; this is a 3*160x3*160 http://dl.kaetemi.be/ryzom/newbieland_lake.png
+</pre><ul><li>07.08.2010<br/>Trees and fauna<br/><pre>         Kaetemi    every tree has a .plant file under L:\leveldesign
+         Kaetemi    should have
+16:17    Kaetemi    if im not mistaken
+16:19    Kaetemi    under L:\leveldesign\Game_elem\Plant\ecosystem\jungle\common
+         Kaetemi    they're not in the public folders
+16:20    Kaetemi    they exist but are not released
+16:21    Kaetemi    they contain like 
+         Kaetemi    &lt;ATOM Name=&quot;Plant Name&quot; Value=&quot;Big tree&quot;/&gt;
+         Kaetemi    &lt;ATOM Name=&quot;Shape&quot; Value=&quot;JU_S2_big_tree.shape&quot;/&gt;
+         Kaetemi    etc
+16:23    Kaetemi    then there are the .flora files
+         Kaetemi    which contain multiple plants and the density that they're placed in
+16:24    Kaetemi    there are some in L:\leveldesign\World\Lesfalaises(matis)\lespalais
+         Kaetemi    also not public
+16:25    Kaetemi    they are like
+         Kaetemi    &lt;ATOM Name=&quot;File name&quot; Value=&quot;FO_S2_spiketree.plant&quot;/&gt;
+         Kaetemi    &lt;ATOM Name=&quot;Density&quot; Value=&quot;0.005&quot;/&gt;
+         dnk-88    *.vegetset contain multiple plants and the density
+         Kaetemi    veget set is for grass
+         Kaetemi    no?
+         dnk-88    yes
+         Kaetemi    vegetset is linked to zone tiles
+         Kaetemi    and that magically works
+16:27    dnk-88    then should take it out ryzom shard data
+         Kaetemi    plants are built into igs
+         Kaetemi    that's different
+         Kaetemi    the .flora also has like &lt;ATOM Name=&quot;Jitter_Pos&quot; Value=&quot;1&quot;/&gt;
+         Kaetemi    &lt;ATOM Name=&quot;Scale_Min&quot; Value=&quot;0.5&quot;/&gt;
+         Kaetemi    &lt;ATOM Name=&quot;Scale_Max&quot; Value=&quot;1.5&quot;/&gt;
+         Kaetemi    so the .flora is used to generate the locations of trees
+16:56    Kaetemi    there's an obscure way to generate the flora primitives, but then again if you need to generate it from the world editor, there should be a .primitives file that contains the flora
+</pre></li></ul><p>Buildings</p><pre>17:00    Kaetemi     building looks like
+         Kaetemi    &lt;?xml version=&quot;1.0&quot;?&gt;
+         Kaetemi    &lt;FORM Revision=&quot;&quot; State=&quot;modified&quot;&gt;
+         Kaetemi    &lt;STRUCT&gt;
+         Kaetemi    &lt;ATOM Name=&quot;builded_ig&quot; Value=&quot;gen_autel_kami.ig&quot;/&gt;
+         Kaetemi    &lt;ATOM Name=&quot;name&quot; Value=&quot;uiBuildingKamiAltar&quot;/&gt;
+         Kaetemi    &lt;/STRUCT&gt;
+         Kaetemi    &lt;/FORM&gt;
+         Kaetemi    nothing much special it seems
+17:01    Geringer Does gen_autel_kami.ig generated using 3ds max?
+         Kaetemi    export pipeline shooouuuld export that yes
+         Kaetemi    but it's also in the client data already</pre>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Diffuse tiles</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Artist-Guide_24248359.html">Artist Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Diffuse tiles
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span> on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p>A tile is a landscape texture of 128 or 256 pixels. Diffuse tiles must have identical pixels on the left/right columns and top/bottom row, which will be drawn in game as a single pixel column and row respectively; this is necessary for proper texture interpolation.</p><p>Here is an image showing the pixels that will be overlapped, the left side is 256x256, the right is 128x128.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/19365942/19628034.png" data-image-src="attachments/19365942/19628034.png" data-unresolved-comment-count="0" data-linked-resource-id="19628034" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="layout.PNG" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="19365942" data-linked-resource-container-version="1" data-media-id="caf56f19-6386-4a57-b9c1-a3258439350d" data-media-type="file"></span></p><p>In the engine the red lines will overlap on each other, as well as the blue lines and in game it will look like the below example.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/19365942/19628035.png" data-image-src="attachments/19365942/19628035.png" data-unresolved-comment-count="0" data-linked-resource-id="19628035" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="steps.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="19365942" data-linked-resource-container-version="1" data-media-id="1cda177f-4768-4670-bed3-3456226d2e15" data-media-type="file"></span></p><p>256x256 diffuse textures are broken down into 128x128 images and overlapped in the same way, as such the internal is also layered on top of each other like so.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/19365942/19628036.png" data-image-src="attachments/19365942/19628036.png" data-unresolved-comment-count="0" data-linked-resource-id="19628036" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="256.PNG" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="19365942" data-linked-resource-container-version="1" data-media-id="783a06c7-d066-4534-a293-8048a0473089" data-media-type="file"></span></p>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/19365942/19628034.png">layout.PNG</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/19365942/19628035.png">steps.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/19365942/19628036.png">256.PNG</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

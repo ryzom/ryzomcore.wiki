@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Using Max Assets</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Using-MAX-Plugins_15073369.html">Using MAX Plugins</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Using Max Assets
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified by <span class='editor'> Jan Boon</span> on Jul 22, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="UsingMaxAssets-Duplicateof">Duplicate of <a href="Using-MAX-Plugins_15073369.html" data-linked-resource-id="15073369" data-linked-resource-version="3" data-linked-resource-type="page">Using MAX Plugins</a></h1><h1 id="UsingMaxAssets-HowtousetheNeLpluginsfor3dsMax">How to use the NeL plugins for 3ds Max</h1><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648363077 {padding: 0px;}
+div.rbtoc1574648363077 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648363077 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648363077'>
+<ul class='toc-indentation'>
+<li><a href='#UsingMaxAssets-Duplicateof'>Duplicate of Using MAX Plugins</a></li>
+<li><a href='#UsingMaxAssets-HowtousetheNeLpluginsfor3dsMax'>How to use the NeL plugins for 3ds Max</a>
+<ul class='toc-indentation'>
+<li><a href='#UsingMaxAssets-Introduction'>Introduction</a></li>
+<li><a href='#UsingMaxAssets-GettingStarted'>Getting Started</a></li>
+<li><a href='#UsingMaxAssets-NodeProperties:LOD_MRM'>Node Properties: LOD_MRM</a></li>
+<li><a href='#UsingMaxAssets-NodeProperties:Accelerator'>Node Properties: Accelerator</a></li>
+<li><a href='#UsingMaxAssets-NodeProperties:Instance'>Node Properties: Instance</a></li>
+<li><a href='#UsingMaxAssets-NodeProperties:Misc'>Node Properties: Misc</a></li>
+<li><a href='#UsingMaxAssets-ExportingaMesh'>Exporting a Mesh</a></li>
+<li><a href='#UsingMaxAssets-ExportingaSkeleton'>Exporting a Skeleton</a></li>
+<li><a href='#UsingMaxAssets-ExportingModelAnimations'>Exporting Model Animations</a></li>
+<li><a href='#UsingMaxAssets-ExportinganInstanceGroup'>Exporting an Instance Group</a></li>
+</ul>
+</li>
+</ul>
+</div></p><p><a name="Introduction" rel="nofollow"></a></p><h2 id="UsingMaxAssets-Introduction">Introduction</h2><p>This document was made with 3DS Max 7.0.</p><p>The purpose of this guide is to show how to use the plugins you will receive to make content for the game. Always stay up to date with the current build of plugins. Always uninstall older versions before installing new ones.</p><p><a name="Getting-Started" rel="nofollow"></a></p><h2 id="UsingMaxAssets-GettingStarted">Getting Started</h2><p>After you have completed the installation of the new plugins, launch 3DS MAX.</p><p>Once MAX has loaded, click the [Utilities] <span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/attachments/download/822" data-image-src="http://dev.ryzom.com/attachments/download/822"></span> tab on the right side of the interface. Click [Button Sets] <span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/attachments/download/823" data-image-src="http://dev.ryzom.com/attachments/download/823"></span> to add NeL Export to the list. The [Button Sets Window] will pop up, scroll down to find NeL Tools. Drag NeL Export to the right panel to replace it with something already on the list, press ok when finished.<br/><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/attachments/download/824" data-image-src="http://dev.ryzom.com/attachments/download/824"></span></p><p>Now that you have the NeL Export added to the [Utilities] tab, click on it and notice the buttons that are shown below parameters roll out.<br/><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/attachments/download/826" data-image-src="http://dev.ryzom.com/attachments/download/826"></span></p><ul><li>Export Model: exports mesh data as .shape files.</li><li>Export Skeleton: exports the biped as a .skel file. This is used to deform the mesh for animation.</li><li>Export Skeleton Weights: exports a set of weights that a .shape file can use to deform the mesh differently than the original weights exported with the mesh.</li><li>Export Instance Group: exports information about a group so buildings can be drawn in the engine properly.</li><li>Export Model Animations: exports animations from a biped as an .anim file. This file can be loaded into the viewer and played back on a model for review.</li><li>Export Scene animations:</li><li>Export Collision:</li><li>View The Scene: launch the ObjectViewer with the selected meshes.</li><li>Options: displays options that are available for the scene.</li><li>Node Properties: Displays properties for objects being exported to the game engine. These properties are important to allow the content to be viewed correctly in game.</li><li>Test Interface Mesh: Tests the interface mesh scene file specified in the node properties. This scene file is a .max file that specifies how MRM will handle the different parts in a multi part mesh.</li></ul><p>Each of these buttons has criteria important to make the exported file work properly. Most of these important criteria are located in the [Node Properties]. Click [Node Properties] and continue to the next section for an overview.</p><p><a name="Node-Properties-LOD_MRM" rel="nofollow"></a></p><h2 id="UsingMaxAssets-NodeProperties:LOD_MRM">Node Properties: LOD_MRM</h2><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/attachments/download/827" data-image-src="http://dev.ryzom.com/attachments/download/827"></span></p><p>The LOD_MRM page contains the properties for Level Of Detail and Multi Resolution Mesh. MRM properties section is the first section we will look at. The [Active MRM] check box is how MRM is turned on, once you turn this on the other fields in this section become editable. These are our current settings...</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/attachments/download/818" data-image-src="http://dev.ryzom.com/attachments/download/818"></span></p><p>Also do not forget to set [Dist Max] to 1024. At the current time the other parameters we are not using.</p><p><a name="Node-Properties-Accelerator" rel="nofollow"></a></p><h2 id="UsingMaxAssets-NodeProperties:Accelerator">Node Properties: Accelerator</h2><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/attachments/download/819" data-image-src="http://dev.ryzom.com/attachments/download/819"></span></p><p>The [Accelerator] tab is used for our cluster system which we will go into more detail in the Cluster System Guide. The Cluster System is our props and environment system. When you build a structure you will set its properties in this panel before export. If a mesh is part of a child of cluster, the default properties are correct. If you're exporting the parent of a cluster then you will click the radio button next to [Cluster]. More information about the appropriate settings for exporting a cluster system is covered in the Cluster System Guide.</p><p><a name="Node-Properties-Instance" rel="nofollow"></a></p><h2 id="UsingMaxAssets-NodeProperties:Instance">Node Properties: Instance</h2><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/attachments/download/820" data-image-src="http://dev.ryzom.com/attachments/download/820"></span></p><p>TODO</p><p><a name="Node-Properties-Misc" rel="nofollow"></a></p><h2 id="UsingMaxAssets-NodeProperties:Misc">Node Properties: Misc</h2><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/attachments/download/821" data-image-src="http://dev.ryzom.com/attachments/download/821"></span></p><p>We are currently only using the [Mesh interfaces] section in the [Misc] Tab. In the [Mesh Interfaces] section there is a field for [Interface .max file]. This field is filled out with the path name where the .max file is located. The [Interface weld threshold] field is where you set the distance the weld operation will look for vertices to weld. The [Get interface normals from scene objects] check box will tell how to compute the normals at the boundary vertices during export.</p><p>TODO: More info on MRM</p><p><a name="Exporting-a-Mesh" rel="nofollow"></a></p><h2 id="UsingMaxAssets-ExportingaMesh">Exporting a Mesh</h2><p>When you have finished modeling an object you can now export to the game engine. A mesh can contain texture coordinates, texture map assignment, and skeleton weights. Neither of these is required to actually go through the process of exporting. So it is advised to actually test your export in the object viewer through out the creation process.</p><p>Let's start with <span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/attachments/download/825" data-image-src="http://dev.ryzom.com/attachments/download/825"></span> This button exports mesh data as a .shape file which is read by the viewer and game engine. The mesh needs to go through some requirements to be worthy for our game.</p><ul><li>Mesh's pivot is set to 0,0,0</li><li>Xform has been reset</li><li>UV mapped</li><li>NeL material/texture applied</li><li>Weighted using physique for characters (complete rigging covered in the Character Creation Guide)</li><li>If weighted to Biped figure mode needs to be active during export</li><li>Node properties filed out correctly...<br/> o Multi-Resolution Mesh<br/> o Interface Mesh for Characters with multiple parts</li><li>Proper Naming Convention</li></ul><p>When you press [Export Model] a dialog box will appear asking for location and filename for the .shape file you are creating.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/projects/ryzom/wiki/image016.png" data-image-src="http://dev.ryzom.com/projects/ryzom/wiki/image016.png"></span></p><p><a name="Exporting-a-Skeleton" rel="nofollow"></a></p><h2 id="UsingMaxAssets-ExportingaSkeleton">Exporting a Skeleton</h2><p>Knowledge of Character Studio would be a great help for this section. CS is pretty easy and artist friendly to get started, but it has its quirks and problems. This section will be outlining proper exporting of a biped/skeleton already completed. The Character Creation Guide will have complete instructions on how to use CS the best for Talaus.</p><p>Exporting a skeleton can only be done when the biped is in figure mode. Select any one of the bones in your skeleton and click on the [Motion Panel] image018.png. Now click the [Figure Mode] button image020.png. Now you are in Figure Mode. If you want to do any type of animation DO NOT forget to turn off Figure Mode. This insures your rigs initial state is not damaged by moving and setting keyframes while still in Figure Mode. Now that your in Figure Mode, go to your [NeL Tools] and click [Export Skeleton] <span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/attachments/download/829" data-image-src="http://dev.ryzom.com/attachments/download/829"></span>. A dialog box will appear asking where and what name to save the .skel file.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/attachments/download/830" data-image-src="http://dev.ryzom.com/attachments/download/830"></span></p><p>Name the .skel file using the appropriate naming convention.</p><p><a name="Exporting-Model-Animations" rel="nofollow"></a></p><h2 id="UsingMaxAssets-ExportingModelAnimations">Exporting Model Animations</h2><p>When you have completed the animation(s) you will export them as an .anim file(s). When you're animating you need to animate in &quot;cycles&quot; or &quot;clips&quot;. These animations can be looped and mixed together in game. So a walk can turn into a run gradually or sharply without any noticeable popping.</p><p>When your ready to export first, make sure you are NOT in [Figure Mode] <span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/projects/ryzom/wiki/image020.jpg" data-image-src="http://dev.ryzom.com/projects/ryzom/wiki/image020.jpg"></span>. Then select the bip 01 of your biped and click [Export Model Animations] <span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/attachments/download/831" data-image-src="http://dev.ryzom.com/attachments/download/831"></span>. The dialog will appear, save the .anim file in the appropriate folder and with the proper naming convention.</p><p><a name="Exporting-an-Instance-Group" rel="nofollow"></a></p><h2 id="UsingMaxAssets-ExportinganInstanceGroup">Exporting an Instance Group</h2><p>An Instance Group is used in our cluster system or housing/building system. Our cluster system is a set of clusters and portals. Clusters contain many different mesh pieces that make up the building. A single Cluster system is associated with one Instance Group. Just select the entire instance group then press [Export Instance Group] <span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image confluence-external-resource" src="http://dev.ryzom.com/attachments/download/832" data-image-src="http://dev.ryzom.com/attachments/download/832"></span>. The dialog box will appear and you will name the .ig file using the appropriate naming convention.</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

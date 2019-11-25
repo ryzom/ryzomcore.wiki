@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Account Management System</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Web-Services_24248349.html">Web Services</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Account Management System
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Daan Janssens</span>, last modified on Sep 19, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h2 id="AccountManagementSystem-Introduction">Introduction</h2><p>The account management system was a project of GSOC 2013. The idea was to create a basic account management and back office administration web application that allowed users to create tickets ingame/outgame and moderate those.<br/><u><strong>The main goal was to deliver a reusable <em>library</em> of functions that could be integrated with any CMS and to provide a demo website that could be used.</strong></u></p><p>We used the <a href="Ryzom-Core-Drupal-Module_3801117.html" data-linked-resource-id="3801117" data-linked-resource-version="7" data-linked-resource-type="page">Ryzom Core Drupal Module</a> written by <em>Botanic</em> and <em>Tobi</em> as starting point and we even expanded it by including the libraries functionality.</p><h2 id="AccountManagementSystem-WhatdoestheAMSconsistof?">What does the AMS consist of?</h2><ul><li>A reusable 'ams_lib' which holds classes and functions.</li><li>A WWW demo website that uses the 'ams_lib' <em>(You can get this up and running in a few minutes and it's probably all you need)</em></li><li>An extended drupal_module that uses the 'ams_libs' functions.</li><li>A HTML website made by doxygen that documents everything.</li></ul><h2 id="AccountManagementSystem-Status">Status</h2><h2 id="AccountManagementSystem-GreenAms_LibGreenWWW-versionGreenDocumentationYellowDrupal_Module"><span class="status-macro aui-lozenge aui-lozenge-success">AMS_LIB</span><span class="status-macro aui-lozenge aui-lozenge-success">WWW-VERSION</span><span class="status-macro aui-lozenge aui-lozenge-success">DOCUMENTATION</span><span class="status-macro aui-lozenge aui-lozenge-current">DRUPAL_MODULE</span></h2><h2 id="AccountManagementSystem-Functionality">Functionality</h2><ul><li>Users:<ul><li>Create a ticket and reply on it</li><li>View the tickets created by the user</li><li>Change user settings (even when the shard is offline)</li><li>Receive email updates when a new reply is added on a ticket of them</li><li>A reply on those emails will add the reply to the related ticket.</li></ul></li><li>Admins(moderators):<ul><li>Manage user accounts</li><li>Make users moderator or admin</li><li>browse user's tickets</li><li>Create a new ticket for a specific user as admin</li><li>Create a new support group (and link an email to it)</li><li>Add mods to support groups</li><li>Assign ticket to you</li><li>Forward ticket to a support group</li><li>Add hidden messages to a ticket only viewable by other mods</li><li>Browse ticket queues or create one dynamically</li><li>Sync changes after the game server is back up after being down for a while</li><li>Browse the log of a ticket</li><li>Browse additional info sent along when a ticket is created ingame</li><li>All the above can be done while ingame too</li></ul></li><li>General<ul><li>Separation of ingame &amp; outgame layout (using smarty templates) which makes changing the layout  an easy job!</li><li>Supports Remote Database (website, ticketing and shard can run on remote databases)</li><li>Stores changes if shard database is offline then updates shard database when it is online</li><li>Supports multiple languages</li><li>Supports he creation of multiple ingame layout schema's</li><li>Supports in-game &quot;create account&quot; by using /register url<br/><br/></li></ul></li></ul><h2 id="AccountManagementSystem-Additionalpages">Additional pages</h2><ul><li><a href="Setup-the-AMS_13729799.html" data-linked-resource-id="13729799" data-linked-resource-version="17" data-linked-resource-type="page">Setup the AMS</a></li><li><a href="AMS-Design-Info_13729795.html" data-linked-resource-id="13729795" data-linked-resource-version="8" data-linked-resource-type="page">AMS Design Info</a></li></ul><p> </p><p> </p><p> </p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

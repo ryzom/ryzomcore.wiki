@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : 3ds Max on Linux</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Artist-Guide_24248359.html">Artist Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : 3ds Max on Linux
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Jan Boon</span>, last modified by <span class='editor'> Matt Raykowski</span> on Sep 09, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <div class="confluence-information-macro confluence-information-macro-note"><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>This covers the installation of the 3DSMAX 9 trial, specifically, and may not be applicable to newer versions of 3DSMAX.</p></div></div><h3 id="id-3dsMaxonLinux-CreatetheWINEPrefix">Create the WINE Prefix</h3><p>First you will want to create a prefix for 3DSMAX. It should be a 32bit prefix. You can create it by running this on the command-line:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">WINEARCH=win32 winetricks prefix=max9</pre>
+</div></div><p>Launch Winetricks using the following command.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">WINEARCH=win32 winetricks</pre>
+</div></div><div class="confluence-information-macro confluence-information-macro-note"><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>If you're running a 64bit operating system you may run into this error:</p><pre>------------------------------------------------------<br/>wine cmd.exe /c echo '%ProgramFiles%' returned empty string<br/>------------------------------------------------------</pre><p><span>The solution is to make sure your default Wine prefix is using the WINEARCH=win32. If it is not have to delete ~/.wine and launch winetricks in WINEARCH=32 to initialize it properly.</span></p><p> </p><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>If your default WINE prefix is 64 bit and you cannot delete it due to existing installations you can manually create the <em>max9</em> WINE prefix.</p><p>If t his happens you will need to manually create the WINE prefix like this:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">$ WINEARCH=win32 WINEPREFIX=~/.local/share/wineprefixes/max9/ winecfg
+$ WINEARCH=win32 WINEPREFIX=~/.local/share/wineprefixes/max9/ winetricks</pre>
+</div></div></div></div></div></div><h3 id="id-3dsMaxonLinux-SetupLibraries">Setup Libraries</h3><p>First you will need to choose &quot;<em>Select max9</em>&quot; to select the max9 prefix. Once you select it and press OK you will be able to configure the prefix.</p><p>Next select <em>Install a Windows DLL or component</em> and press OK.</p><p>Check the following items to install:</p><ul><li>d3dx9_26</li><li>dotnet20</li><li>msxml3</li><li>msxml6</li><li>vcrun2003</li><li>vcrun2005</li><li>vcrun2008</li><li>vcrun2010</li><li>vcrun6</li></ul><p>Once checked press OK and wait for it to download and install these.</p><h3 id="id-3dsMaxonLinux-Installingthe3DSMAX9Trial">Installing the 3DSMAX9 Trial</h3><ol><li>In Winetricks choose <em>Select max9</em> and click OK if you've not already selected it.</li><li>Next choose <em>Run tskmgr</em> and click OK. This will open a Windows Task Manager.</li><li>In the Task Manager click <em>New Task...</em> and browse to 3dsmax9Trial.exe.</li><li>Follow the self-extraction prompts and it will extract the installation to C:\3dsmax9Trial</li><li>Once the self extraction is complete click on <em>New Task...</em> again and browse up to <em>My Computer</em> to get to your C drive and ultimately the C:\3dsmax9Trial folder</li><li>Choose and run Setup.exe</li><li>Follow the prompts except on the Mental Ray screen - uncheck the option to install the satellite service. Do not install the satellite service.</li></ol><p>Patch SP1</p><p><a href="http://images.autodesk.com/adsk/files/3dsmax9_sp1_32bit.msp" class="external-link" rel="nofollow">http://images.autodesk.com/adsk/files/3dsmax9_sp1_32bit.msp</a></p><p>Must install HF4</p><p><a href="http://images.autodesk.com/adsk/files/3dsmax9_hf4_32.zip" class="external-link" rel="nofollow">http://images.autodesk.com/adsk/files/3dsmax9_hf4_32.zip</a></p><p>==</p><p>disable stupid alt</p><p>sudo apt-get install dconf-tools</p><p>dconf-editor</p><p>&quot;org / gnome / desktop / wm / preferences&quot;</p><p>Clear &quot;mouse-button-modifier&quot;</p><p>===</p><p>/home/kaetemi/.local/share/wineprefixes/max9/drive_c/windows/winsxs/x86_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.6161_none_deadbeef</p><p>is missing</p><p>msvcp90.dll</p><p>find it somewhere (THE CORRECT VERSION) and copy it</p><p>===</p><p>add</p><p>msvcp71 and msvcr71 to overrides</p><p>in winecfg</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

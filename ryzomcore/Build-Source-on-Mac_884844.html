@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Build Source on Mac</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-Code_24248347.html">Build Source Code</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Build Source on Mac
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified by <span class='editor'> Sarpedonia</span> on Apr 17, 2019
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648403656 {padding: 0px;}
+div.rbtoc1574648403656 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648403656 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648403656'>
+<ul class='toc-indentation'>
+<li><a href='#BuildSourceonMac-PreRequirement'>Pre Requirement</a></li>
+<li><a href='#BuildSourceonMac-InstallingDependencies'>Installing Dependencies</a></li>
+<li><a href='#BuildSourceonMac-Getthesources'>Get the sources</a></li>
+<li><a href='#BuildSourceonMac-Build'>Build</a></li>
+<li><a href='#BuildSourceonMac-Universalbinary'>Universal binary</a></li>
+<li><a href='#BuildSourceonMac-Data'>Data</a></li>
+<li><a href='#BuildSourceonMac-CreateDistributionPackage'>Create Distribution Package</a></li>
+<li><a href='#BuildSourceonMac-Screenshot'>Screenshot</a></li>
+</ul>
+</div></p><p><s>For some information about the quite new native Mac OS X Support, see <a class="createlink" href="null/pages/createpage.action?spaceKey=RC&amp;title=Mac+Client+State&amp;linkCreation=true&amp;fromPageId=884844">Mac Client State</a>.</s> <em>Link to blank page.</em></p><h2 id="BuildSourceonMac-PreRequirement">Pre Requirement</h2><ul><li><a class="external-link" style="text-decoration: none;" href="http://developer.apple.com/technologies/xcode.html" rel="nofollow">Download and install XCode</a></li><li><a class="external-link" style="text-decoration: none;" href="http://www.macports.org/install.php" rel="nofollow">Download and install MacPorts</a></li></ul><p>Don't forget to add MacPorts in your PATH (only needed for older macports installers):</p><blockquote style="margin-left: 2.4em;"><p>echo 'export PATH=${PATH}:/opt/local/bin' &gt;&gt; ~/.profile<span style="color: rgb(72,72,72);"> </span></p></blockquote><p>Since Xcode 5, to be able to compile Ryzom Core, you'll need to type :</p><blockquote><p>xcode-select --install </p></blockquote><p>If you plan to deploy Ryzom on different Mac OS X versions, I suggest you to set MACOSX_DEPLOYMENT_TARGET environment variable before compiling any dependencies :</p><blockquote><p>export MACOSX_DEPLOYMENT_TARGET=10.6</p></blockquote><h2 id="BuildSourceonMac-InstallingDependencies">Installing Dependencies</h2><ul><li>Run XCode once to accept the license agreement</li><li>Launch the <em>Terminal</em> application and execute the following command in it.</li></ul><pre>sudo port install mercurial p7zip boost cmake curl freetype jpeg libwww libxml2 lua zlib libpng python_select libogg libvorbis python26
+sudo port select --set python python26
+</pre><ul><li>Install luabind, see <a href="Installing-Luabind_15073344.html" data-linked-resource-id="15073344" data-linked-resource-version="4" data-linked-resource-type="page">Installing Luabind</a>.</li><li>note: if you get string.h not found error in macOS 10.14 run this command:</li></ul><p><span style="color: rgb(34,17,17);text-decoration: none;">sudo installer -pkg /Library/Developer/CommandLineTools/Packages/macOS_SDK_headers_for_macOS_10.14.pkg -target /</span></p><h2 id="BuildSourceonMac-Getthesources">Get the sources</h2><p>See <a href="Getting-Source_884833.html" data-linked-resource-id="884833" data-linked-resource-version="4" data-linked-resource-type="page">Getting Source</a>.</p><h2 id="BuildSourceonMac-Build">Build</h2><p>This section shows how to create a static Ryzom Core client built on Mac OS X. The resulting binary only depends on system libs, therefore can be moved easily to another Mac OS X machine. The given list of CMake options is just an example. For a complete list see: <a href="CMake-Options_884903.html" data-linked-resource-id="884903" data-linked-resource-version="1" data-linked-resource-type="page">CMake Options</a>. Building a Ryzom Core client that depends on NeL and Ryzom shared libraries is strongly discouraged.</p><pre>cd code
+mkdir build
+cd build</pre><pre>cmake -G &quot;Unix Makefiles&quot; -DCMAKE_BUILD_TYPE=Release -DWITH_STATIC=ON -DWITH_STATIC_DRIVERS=ON -DWITH_NEL_TOOLS=OFF -DWITH_NEL_SAMPLES=OFF -DWITH_NEL_TESTS=OFF -DWITH_RYZOM_SERVER=OFF -DWITH_RYZOM_TOOLS=OFF -DWITH_STATIC_EXTERNAL=ON ..</pre><pre>make
+sudo make install
+</pre><p>The install process created <code>/Applications/ryzom_client.app</code> for you.</p><ul><li>Download the latest &quot;Windows Ryzom Core client&quot;: <a href="Downloads-for-Windows_1409026.html" data-linked-resource-id="1409026" data-linked-resource-version="30" data-linked-resource-type="page">Downloads for Windows</a></li><li>Extract it and follow the instructions on <a href="Downloads-for-Mac_1409030.html" data-linked-resource-id="1409030" data-linked-resource-version="2" data-linked-resource-type="page">Downloads for Mac</a>.</li></ul><pre><br/></pre><p>To check which libraries are needed by your binary run:</p><pre>otool -L bin/ryzom_client.app/Contents/MacOS/ryzom_client
+</pre><p>You should only see libraries which reside in <code style="line-height: 1.4285715;">/usr/lib</code> or <code style="line-height: 1.4285715;">/System/Library/Frameworks</code>.</p><h2 id="BuildSourceonMac-Universalbinary">Universal binary</h2><p>To create an universal binary for 32 and 64 bits Mac OS X versions, just append <code>-DCMAKE_OSX_ARCHITECTURES=&quot;i386;x86_64&quot;</code> to CMake command line.</p><h2 id="BuildSourceonMac-Data">Data</h2><p>You can append -DRYZOM_DATA_DIR=&lt;Ryzom data path&gt; to CMake command-line to copy your data into bundle.</p><h2 id="BuildSourceonMac-CreateDistributionPackage">Create Distribution Package</h2><p>Use the application &quot;packages.dmg&quot; to create a pkg from the .app file you can download it at the bottom of the page. (<a class="external-link" style="text-decoration: none;" href="http://s.sudre.free.fr/Software/Packages/about.html" rel="nofollow">http://s.sudre.free.fr/Software/Packages/about.html</a> Note i could only get it working correctly in build and debug mode...)</p><p>Use the following command to create a compressed dmg for the pkg</p><pre>hdiutil create ryzom_client.dmg -srcdir ryzom_client.app </pre><h2 id="BuildSourceonMac-Screenshot">Screenshot</h2><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884844/15237182.png" data-image-src="attachments/884844/15237182.png" data-unresolved-comment-count="0" data-linked-resource-id="15237182" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screen_shot_2010-06-01_at_1.56.51_AM.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884844" data-linked-resource-container-version="14" data-media-id="5edf1f20-e974-425d-8c8e-4688a0a3daeb" data-media-type="file"></span></p>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884844/15237182.png">Screen_shot_2010-06-01_at_1.56.51_AM.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Setup the drupal module</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Web-Services_24248349.html">Web Services</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Account-Management-System_13729793.html">Account Management System</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Setup the drupal module
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Daan Janssens</span>, last modified on Sep 19, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="Setupthedrupalmodule-ConfiguringandrunningtheAccountManagementSystembyusingtheDrupalModule">Configuring and running the Account Management System by using the Drupal Module</h1><h2 id="Setupthedrupalmodule-/*&lt;![CDATA[*/div.rbtoc1574648408724{padding:0px;}div.rbtoc1574648408724ul{list-style:disc;margin-left:0px;}div.rbtoc1574648408724li{margin-left:0px;padding-left:0px;}/*]]&gt;*/ConfiguringandrunningtheAccountManagementSystembyusingtheDrup"><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648408724 {padding: 0px;}
+div.rbtoc1574648408724 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648408724 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648408724'>
+<ul class='toc-indentation'>
+<li><a href='#Setupthedrupalmodule-ConfiguringandrunningtheAccountManagementSystembyusingtheDrupalModule'>Configuring and running the Account Management System by using the Drupal Module</a>
+<ul class='toc-indentation'>
+<li><a href='#Setupthedrupalmodule-'></a></li>
+<li><a href='#Setupthedrupalmodule-Introduction'>Introduction</a></li>
+<li><a href='#Setupthedrupalmodule-Locationofthedrupal_modulecode'>Location of the drupal_module code</a></li>
+<li><a href='#Setupthedrupalmodule-Installing&amp;configuringDrupal'>Installing &amp; configuring Drupal</a></li>
+<li><a href='#Setupthedrupalmodule-CompletetheRyzommanagemodule'>Complete the Ryzommanage module</a></li>
+<li><a href='#Setupthedrupalmodule-Addthemoduletodrupal'>Add the module to drupal</a></li>
+<li><a href='#Setupthedrupalmodule-Preparingpackages'>Preparing packages</a></li>
+<li><a href='#Setupthedrupalmodule-ConfiguringApache'>Configuring Apache</a></li>
+<li><a href='#Setupthedrupalmodule-Changetheconfigurationsettings'>Change the configuration settings</a></li>
+<li><a href='#Setupthedrupalmodule-Runtheinstall.phpscript'>Run the install.php script</a></li>
+<li><a href='#Setupthedrupalmodule-Stuffyouneedtodoonthewebsiteitself'>Stuff you need to do on the website itself</a>
+<ul class='toc-indentation'>
+<li><a href='#Setupthedrupalmodule-Enablethemodule'>Enable the module</a></li>
+<li><a href='#Setupthedrupalmodule-Setupextrasettings'>Setup extra settings</a></li>
+<li><a href='#Setupthedrupalmodule-Setuptheblockonapage'>Setup the block on a page</a></li>
+</ul>
+</li>
+<li><a href='#Setupthedrupalmodule-Theresult'>The result</a></li>
+</ul>
+</li>
+</ul>
+</div></h2><p> </p><h2 id="Setupthedrupalmodule-Introduction">Introduction</h2><p>The AMS Drupal Module is an expansion of the older <a href="Ryzom-Core-Drupal-Module_3801117.html" data-linked-resource-id="3801117" data-linked-resource-version="7" data-linked-resource-type="page">Ryzom Core Drupal Module</a>. It allows you to easily add the entire account &amp; ticketing system into your drupal website by adding an AMS block to your page as will be shown in this article.</p><p><u>If you want information about the design, take a look at the page <a href="https://ryzomcore.atlassian.net/wiki/display/RC/AMS+Design+Info" rel="nofollow">AMS Design Info</a></u></p><h2 id="Setupthedrupalmodule-Locationofthedrupal_modulecode">Location of the drupal_module code</h2><p>You should have 2 AMS related folders located at code/ryzom/tools/server, namely:</p><ul><li>ryzom_ams (the system)</li><li>ryzom_ams_docs (documentation)</li></ul><p>The drupal module is located at: <strong>ryzom_ams/drupal_module/ryzommanage</strong></p><h2 id="Setupthedrupalmodule-Installing&amp;configuringDrupal">Installing &amp; configuring Drupal</h2><p>If you haven't downloaded and installed drupal yet, you should do it now!</p><p>Download can be found at: <a href="https://drupal.org/download" class="external-link" rel="nofollow">https://drupal.org/download</a></p><div class="confluence-information-macro confluence-information-macro-note"><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>The drupal module is made to work on <strong>Drupal 7</strong>! Keep this in mind and try to install and download the correct drupal version!</p></div></div><p>Next install drupal on a location of choice (for simplicity we use <code class="java plain">/home/username/mydrupalsite</code>) , you will later add this location to your apache site list.</p><p>Installing drupal isn't hard at all, perhaps the following page might help <a href="https://drupal.org/documentation/install" class="external-link" rel="nofollow">https://drupal.org/documentation/install</a></p><h2 id="Setupthedrupalmodule-CompletetheRyzommanagemodule">Complete the Ryzommanage module</h2><p>The ryzommanage module isn't complete,<u> not all functionality is packed in the module itself</u> (for example the ams_lib isn't included, this because else we have to be consistent to update the lib in the module every time we change something)!</p><ul><li>You have to copy manually the ams_lib folder located at <strong>ryzom_ams/ams_lib</strong> and place it in the ryzommanage module at <strong>ryzom_ams/drupal_module/ryzommanage</strong></li><li><p>You also have to copy the inc/ and func/ directory located at <strong>ryzom_ams/www/html</strong> and place them also at <strong>ryzom_ams/drupal_module/ryzommanage</strong></p><div class="confluence-information-macro confluence-information-macro-warning"><span class="aui-icon aui-icon-small aui-iconfont-error confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><strong><u>IMPORTANT</u></strong>: Don't replace the files that are already in the modules inc/func folders, this is because at this moment they use another version.</div></div></li></ul><p>normally you now should have the following files/dirs in your ryzommanage module:</p><ul><li>config.php</li><li>ryzommanage.info</li><li>ryzommanage.module</li><li>ryzommanage.install</li><li>templates (folder)</li><li>inc (folder containing the files of the modules and the new added files of the www/html)</li><li>func (folder containing the files of the modules and the new added files of the www/html)</li><li>autoload (folder)</li><li>ams_lib (folder)</li></ul><h2 id="Setupthedrupalmodule-Addthemoduletodrupal">Add the module to drupal</h2><p>After your drupal website is installed, you can easily add the module by copying the folder <strong>ryzom_ams/drupal_module/ryzommanage</strong>, to<strong> <code class="java plain">/home/username/mydrupalsite</code>/sites/all/modules</strong>.</p><p>That's the location where all your non-drupal-core modules should be placed!</p><h2 id="Setupthedrupalmodule-Preparingpackages">Preparing packages</h2><p>You will need the same packages installed as enlisted on the <a href="Setup-the-AMS_13729799.html" data-linked-resource-id="13729799" data-linked-resource-version="17" data-linked-resource-type="page">Setup the AMS</a> page.</p><h2 id="Setupthedrupalmodule-ConfiguringApache">Configuring Apache</h2><p>For current Ubuntu versions you can just edit the file <em>default</em> in <em>/etc/apache2/sites-available/</em>.</p><div class="confluence-information-macro confluence-information-macro-warning"><span class="aui-icon aui-icon-small aui-iconfont-error confluence-information-macro-icon"></span><div class="confluence-information-macro-body">Change the path to where you installed the drupal website!</div></div><div class="confluence-information-macro confluence-information-macro-information"><p class="title">drupal entry in apache</p><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><div class="container" title="Hint: double-click to select code"><div class="line number1 index0 alt2"><code class="java plain">Listen </code><code class="java value">40917</code></div><div class="line number2 index1 alt1"><code class="java plain">&lt;VirtualHost *:</code><code class="java value">40917</code><code class="java plain">&gt;</code></div><div class="line number3 index2 alt2"><code class="java spaces">    </code><code class="java plain">&lt;Directory </code><code class="java string">&quot;/home/username/mydrupalsite&quot;</code><code class="java plain">&gt;</code></div><div class="line number4 index3 alt1"><code class="java spaces">    </code><code class="java plain">Options -Indexes FollowSymLinks MultiViews</code></div><div class="line number5 index4 alt2"><code class="java spaces">    </code><code class="java plain">IndexOptions FancyIndexing FoldersFirst NameWidth=*</code></div><div class="line number6 index5 alt1"><code class="java spaces">    </code><code class="java plain">AllowOverride All</code></div><div class="line number7 index6 alt2"><code class="java spaces">    </code><code class="java plain">Order allow,deny</code></div><div class="line number8 index7 alt1"><code class="java spaces">    </code><code class="java plain">Allow from all</code></div><div class="line number9 index8 alt2"><code class="java spaces">    </code><code class="java plain">&lt;/Directory&gt; </code></div><div class="line number10 index9 alt1"><code class="java spaces">    </code><code class="java plain">ServerAdmin admin</code><code class="java color1">@localhost</code></div><div class="line number11 index10 alt2"><code class="java spaces">    </code><code class="java plain">DocumentRoot /home/username/mydrupalsite</code></div><div class="line number12 index11 alt1"><code class="java spaces">    </code><code class="java plain">ServerName localhost</code></div><div class="line number13 index12 alt2"><code class="java plain">&lt;/VirtualHost&gt;</code></div></div></div></div><h2 id="Setupthedrupalmodule-Changetheconfigurationsettings">Change the configuration settings</h2><p>This again, is comparable to the explanation in <a href="Setup-the-AMS_13729799.html" data-linked-resource-id="13729799" data-linked-resource-version="17" data-linked-resource-type="page">Setup the AMS</a> except that in the drupal module's config.php file we used the drupal function variable_get(), you should only edit the second parameter.</p><h2 id="Setupthedrupalmodule-Runtheinstall.phpscript">Run the install.php script</h2><p>Currently this has to be done like described in the <a href="Setup-the-AMS_13729799.html" data-linked-resource-id="13729799" data-linked-resource-version="17" data-linked-resource-type="page">Setup the AMS</a> page, though in the future we will let the ryzommanage.install do it's job!</p><div class="confluence-information-macro confluence-information-macro-note"><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>Importing the users of the shard is not possible if you use the drupal_module, this because drupal uses another password hash</p></div></div><h2 id="Setupthedrupalmodule-Stuffyouneedtodoonthewebsiteitself">Stuff you need to do on the website itself</h2><h3 id="Setupthedrupalmodule-Enablethemodule">Enable the module</h3><p>Now enable the module, by logging in to your drupal website with the admin account and go to the module admin panel. At the bottom you will find our ryzom plugin, enable it!</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/13729840/13860867.png?width=300" data-image-src="attachments/13729840/13860867.png" data-unresolved-comment-count="0" data-linked-resource-id="13860867" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screenshot from 2013-09-19 16:31:59.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="13729840" data-linked-resource-container-version="5" data-media-id="6a302dd3-5782-4b09-a7cb-87d8b451f7e9" data-media-type="file"></span></p><h3 id="Setupthedrupalmodule-Setupextrasettings">Setup extra settings</h3><p>By going to the configuration tab of the drupal admin panel, you will find 'Ryzom Server Integration' which holds a few settings.</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/13729840/13860868.png?width=300" data-image-src="attachments/13729840/13860868.png" data-unresolved-comment-count="0" data-linked-resource-id="13860868" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screenshot from 2013-09-19 16:32:25.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="13729840" data-linked-resource-container-version="5" data-media-id="94add816-49c0-42ac-afe5-fad879bda9aa" data-media-type="file"></span></p><h3 id="Setupthedrupalmodule-Setuptheblockonapage">Setup the block on a page</h3><p>Now go to the Structure tab of the admin panel, click blocks and set the &quot;Ryzom Manage User Block&quot; as Header and the &quot;Ryzom AMS Block&quot; as Content.</p><p>Normally the &quot;Ryzom AMS Block&quot; is configured to be only shown on the /ams page.</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/13729840/13860869.png?width=300" data-image-src="attachments/13729840/13860869.png" data-unresolved-comment-count="0" data-linked-resource-id="13860869" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screenshot from 2013-09-19 16:32:58.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="13729840" data-linked-resource-container-version="5" data-media-id="7c2e1db3-23ec-4d3a-8bd7-fbffe0668ef7" data-media-type="file"></span></p><h2 id="Setupthedrupalmodule-Theresult">The result</h2><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" width="300" src="attachments/13729840/13860870.png?width=300" data-image-src="attachments/13729840/13860870.png" data-unresolved-comment-count="0" data-linked-resource-id="13860870" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screenshot from 2013-09-19 16:40:49.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="13729840" data-linked-resource-container-version="5" data-media-id="c98e31d1-1391-4b96-babe-50a71afc427d" data-media-type="file"></span></p><p> </p><p> </p><p><u><br/><a href="https://ryzomcore.atlassian.net/wiki/display/RC/AMS+Design+Info" rel="nofollow"></a></u></p><p><u><br/></u></p><p> </p>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/13729840/13860867.png">Screenshot from 2013-09-19 16:31:59.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/13729840/13860868.png">Screenshot from 2013-09-19 16:32:25.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/13729840/13860869.png">Screenshot from 2013-09-19 16:32:58.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/13729840/13860870.png">Screenshot from 2013-09-19 16:40:49.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

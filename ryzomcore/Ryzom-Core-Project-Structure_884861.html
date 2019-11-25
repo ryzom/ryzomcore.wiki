@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Ryzom Core Project Structure</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Ryzom Core Project Structure
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span> on Oct 11, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p>The Ryzom Core project consists of multiple seperate subprojects, each with their own specific purpose, and adding another layer of functionality on top of each other. There are four major projects in the code tree, namely NeL, NeLNS, Ryzom and Snowballs.</p><p><strong>NeL</strong> is the heart of the project. It's purpose is to abstract platform functionality, and implement everything that is necessary in a game engine, that is unrelated to game-specific elements. The NeL project is further divided into a <strong>Misc</strong> library (<a href="NeL-Misc_884863.html" data-linked-resource-id="884863" data-linked-resource-version="1" data-linked-resource-type="page">NeL Misc</a>) which is the base requirement of all other NeL libraries, <strong>3D</strong> (<a href="NeL-3D_884865.html" data-linked-resource-id="884865" data-linked-resource-version="1" data-linked-resource-type="page">NeL 3D</a>), <strong>Sound</strong> (<a href="NeL-Sound_884867.html" data-linked-resource-id="884867" data-linked-resource-version="1" data-linked-resource-type="page">NeL Sound</a>) and <strong>Net</strong> libraries providing common game engine related functionality. It contains also a library called <strong>Georges</strong> which handles data sheets, the <strong>PACS</strong> library (<a href="NeL-Pacs_884869.html" data-linked-resource-id="884869" data-linked-resource-version="1" data-linked-resource-type="page">NeL Pacs</a>) that does collision detection, and the <strong>Ligo</strong> library (<a href="NeL-Ligo_884871.html" data-linked-resource-id="884871" data-linked-resource-version="2" data-linked-resource-type="page">NeL Ligo</a>) for building environments from template building blocks. There is also a whole range of tools and samples, to operate with and to demonstrate the NeL library.</p><p><strong>NeLNS</strong> holds the base of the service cloud architecture, and is built on top of the NeL Net library. This project contains various services, of which you can find more information on the NeLNS Services page.</p><p><strong>Ryzom</strong> consists of all the source code which implements the Ryzom gameplay, as well as several highly optimized MMORPG specific algorithms. It utilizes both NeL and NeLNS. It consists of a <strong>Common</strong> library, containing all the code that is shared between the server and client, and of cource the<strong>Server</strong> and <strong>Client</strong> projects themselves. A range of Ryzom specific tools are also included. The Server project is then further divided into the various services which are needed to build a server, which are described on the <a href="Ryzom-Service-Architecture_884873.html" data-linked-resource-id="884873" data-linked-resource-version="1" data-linked-resource-type="page">server architecture</a> page.</p><p><strong>Snowballs</strong> is a small prototype game, used to demonstrate the features of NeL and NeLNS. Like Ryzom it contains a Server and Client project.</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

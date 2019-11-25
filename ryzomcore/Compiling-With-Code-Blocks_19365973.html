@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Compiling With Code Blocks</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-Code_24248347.html">Build Source Code</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Compiling With Code Blocks
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span> on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648406187 {padding: 0px;}
+div.rbtoc1574648406187 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648406187 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648406187'>
+<ul class='toc-indentation'>
+
+</ul>
+</div></p><p>Code::blocks is a good IDE for c++ on Linux.</p><p>1. File &gt; Project...<br/>2. choose Empty project and click to Go<br/>3. choose nel as name for the project (we use it for make an user-template for NeL) and click to next<br/>4. For options of compiler i'm let them with default... click to finish<br/>5. Now we must setting up build options so click on the menu Project &gt; Build options..<br/>6. With &quot;nel&quot; selected at left click on &quot;linker settings&quot; tab<br/>7. click to &quot;Add&quot; for adding libraries nelmisc, nel3d, nelligo, nellogic, nelnet, nelgeorges, nelsound, nelpacs, pthread, librd. I'm not realy sure that all nel library is necessary but we will make an user-template so..</p><p>8. Now click &quot;release&quot; at left and select &quot;Compiler settings&quot; tab (at right), click to &quot;#defines&quot; tab and add &quot;NL_RELEASE&quot; (without quotes :p ) and for &quot;debug&quot; add &quot;NL_DEBUG&quot;. Validate your options.<br/>9. Click to &quot;New file&quot;, name it main.cpp and paste this :</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence"> #include &lt;nel/misc/types_nl.h&gt;
+ #include &lt;nel/3d/u_driver.h&gt;
+ #include &lt;nel/3d/u_text_context.h&gt;
+ using namespace std;
+ using namespace NLMISC;
+ using namespace NL3D;
+ // The 3d driver
+ UDriver        *Driver = NULL;
+ // This variable is used to display text on the screen
+ UTextContext   *TextContext = NULL;
+ // true if you want to exit the main loop
+ bool            NeedExit = false;
+ int main(int argc, char **argv)
+ {
+     // Create a driver
+     Driver = UDriver::createDriver();
+     nlassert(Driver);
+     // Create the window with config file values
+     Driver-&gt;setDisplay (UDriver::CMode(640, 480, 32));
+     // Create a Text context for later text rendering
+     TextContext = Driver-&gt;createTextContext (&quot;data/n019003l.pfb&quot;);
+     nlassert(TextContext);
+     while ((!NeedExit) &amp;&amp; Driver-&gt;isActive())
+     {
+         // Clear all buffers
+         Driver-&gt;clearBuffers (CRGBA (0, 0, 0));
+         // Display a text on the screen
+         TextContext-&gt;setHotSpot (UTextContext::TopLeft);
+         TextContext-&gt;setColor (CRGBA(255, 255, 255, 255));
+         TextContext-&gt;setFontSize (14);
+         TextContext-&gt;printfAt (0.01f, 0.99f, &quot;Hello, World!&quot;);
+         // Swap 3d buffers
+         Driver-&gt;swapBuffers ();
+         // Pump user input messages
+         Driver-&gt;EventServer.pump();
+         // Manage the keyboard
+         if (Driver-&gt;AsyncListener.isKeyDown (KeySHIFT)
+             &amp;&amp; Driver-&gt;AsyncListener.isKeyDown (KeyESCAPE))
+         {
+             // Shift Escape -&gt; quit
+             NeedExit = true;
+         }
+     }
+ }</pre>
+</div></div><p> </p><p>10. Save, and now on the menu select File&gt;Save project as user-template... name it NeL and ok.<br/>Now whene you will make an new project with NeL you could choose File &gt; New &gt; Project, choose user-template at left...</p><p>Don't forget to copy and paste the &quot;n019003l.pfb&quot; file ( yourneldirectory/snowballs2/client/data/n019003l.pfb) in yor project release or debug directory !</p><p> </p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

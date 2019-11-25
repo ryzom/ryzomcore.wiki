@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Official Ryzom Client for GNU/Linux</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Downloads_24248367.html">Downloads</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Official Ryzom Client for GNU/Linux
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span> on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648297627 {padding: 0px;}
+div.rbtoc1574648297627 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648297627 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648297627'>
+<ul class='toc-indentation'>
+<li><a href='#OfficialRyzomClientforGNU/Linux-GUIInstallation'>GUI Installation</a></li>
+<li><a href='#OfficialRyzomClientforGNU/Linux-FastInstallationwithaTerminal'>Fast Installation with a Terminal</a></li>
+<li><a href='#OfficialRyzomClientforGNU/Linux-UpdateRyzom'>Update Ryzom</a></li>
+<li><a href='#OfficialRyzomClientforGNU/Linux-TestedLinuxDistro'>Tested Linux Distro</a></li>
+<li><a href='#OfficialRyzomClientforGNU/Linux-UninstallingRyzom'>Uninstalling Ryzom</a></li>
+<li><a href='#OfficialRyzomClientforGNU/Linux-Knownissues'>Known issues</a></li>
+<li><a href='#OfficialRyzomClientforGNU/Linux-Knownissues(notcausedbyryzom)'>Known issues (not caused by ryzom)</a>
+<ul class='toc-indentation'>
+<li><a href='#OfficialRyzomClientforGNU/Linux-NVidiadriverANDRyzomcrash(duringresize)'>NVidia driver AND Ryzom crash (during resize)</a></li>
+</ul>
+</li>
+<li><a href='#OfficialRyzomClientforGNU/Linux-Itdoesn&#39;twork,Ihaveaproblem,It&#39;ssogreat,Iwanttotalkaboutthis...'>It doesn&#39;t work, I have a problem, It&#39;s so great, I want to talk about this...</a></li>
+</ul>
+</div></p><p>This page explains how to install and play <a class="external-link" href="http://www.ryzom.com" rel="nofollow">Ryzom, the game</a>, under <strong>GNU/Linux in native</strong>.</p><p>Ryzom is the first commercial MMORPG to be <strong>completely</strong> under free software (client, server, tools source code, 3d, textures assets...). You can read the <a class="external-link" href="http://dev.ryzom.com/news/13" rel="nofollow">Press Release for more information</a>.</p><p>To make it easier to play Ryzom on Linux, we packed a version with the pre-compiled client binary and data that works on all recent Linux distro. Of course, you can download the source code and compile it by yourself following <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/BuildForLinuxCmake?parent=OfficialRyzomClientLinux" rel="nofollow">these instructions</a>.</p><p>The current archive uses the revision 1122 of the repository.</p><p><a name="GUI-Installation" rel="nofollow"></a></p><h2 id="OfficialRyzomClientforGNU/Linux-GUIInstallation">GUI Installation</h2><ul><li><a class="external-link" href="https://secure.ryzom.com/signup/?language=en" rel="nofollow">Create a Ryzom Game account</a> (<strong>Free</strong> (as free beer) and without restriction, for 21 days, no credit card required, 60s sign up process)</li></ul><ul><li><a class="external-link" href="https://sourceforge.net/projects/ryzom/files/ryzom_client.7z/download" rel="nofollow">Download the archive</a> (1.4 GB)<br/><br/></li></ul><ul><li>Right-click on the archive and select &quot;<code>Extract Here</code>&quot; <br/><br/></li></ul><ul><li>(optional) Move the &quot;<code>ryzom</code>&quot; directory somewhere else on your computer</li></ul><ul><li>Go inside the &quot;<code>ryzom</code>&quot; directory</li></ul><ul><li>Option 1: Add Ryzom in the &quot;<code>Applications-&gt;Games</code>&quot; menu<ul><li>Double click on &quot;<code>ryzom_install_desktop_menu.sh</code>&quot; and click on &quot;<code>Run</code>&quot;</li><li>Start Ryzom using the &quot;<code>Applications-&gt;Games-&gt;Ryzom</code>&quot; or by double clicking on &quot;<code>Ryzom</code>&quot; icon in the ryzom directory.</li></ul></li></ul><ul><li>Option 2: No menu installation<ul><li>Double click on &quot;<code>ryzom_client</code>&quot; and click on &quot;<code>Run</code>&quot;</li></ul></li></ul><p><a name="Fast-Installation-with-a-Terminal" rel="nofollow"></a></p><h2 id="OfficialRyzomClientforGNU/Linux-FastInstallationwithaTerminal">Fast Installation with a Terminal</h2><ul><li><a class="external-link" href="https://secure.ryzom.com/signup/?language=en" rel="nofollow">Create a Ryzom Game account</a> (<strong>Free</strong> (as free beer), 60s sign up process)</li><li>Be sure you have <code>7zr</code> and <code>wget</code> installed (or install it: <code>sudo apt-get install p7zip wget</code>)</li><li>Open a Terminal and copy paste:</li></ul><pre>wget https://sourceforge.net/projects/ryzom/files/ryzom_client.7z
+7zr x ryzom_client.7z
+cd ryzom
+./ryzom_client
+</pre><p><a name="Update-Ryzom" rel="nofollow"></a></p><h2 id="OfficialRyzomClientforGNU/Linux-UpdateRyzom">Update Ryzom</h2><p>To get the latest version of Ryzom for Linux, double click on &quot;<code>ryzom_update.sh</code>&quot; and click on &quot;<code>Run in Terminal</code>&quot;. It'll sync your ryzom directory with the official one. You can also use this script if some file are broken or missing in the ryzom directory.</p><p><a name="Tested-Linux-Distro" rel="nofollow"></a></p><h2 id="OfficialRyzomClientforGNU/Linux-TestedLinuxDistro">Tested Linux Distro</h2><ul><li>Ubuntu 10.10 Maverick Meerkat - 32 &amp; 64 bits</li><li>Ubuntu 10.04 LTS/Lucid Lynx - 32 &amp; 64 bits</li><li>Ubuntu 08.04 LTS/Hardy Heron</li><li>Kubuntu 10.04 LTS - 64 bits</li><li>Debian Squeeze/Sid</li><li>OpenSUSE 11.2 - 32 bits</li><li>Fedora 13 - 32 bits</li><li>Mandriva Linux Spring 2010 - 64 bits</li></ul><p>And for the following with only Ryzom static version installed without any installed/upgrade system:</p><ul><li>Sabayon 5.1 live DVD (Gnome Desktop version) - 64 bits</li><li>PCLinuxOS 2010.11 live CD (Enlightenment Desktop version) - 32 bits</li><li>Elive 2.0 Topaz live CD (with &quot;nvidia-new&quot; driver) - 32 bits</li><li>Mandriva One 2010 Spring Live CD (Gnome Desktop version) - 32 bits</li><li>OpenSUSE 11.3 Live CD (after 3d effect activation in Yast) - 32 bits</li></ul><p><a name="Uninstalling-Ryzom" rel="nofollow"></a></p><h2 id="OfficialRyzomClientforGNU/Linux-UninstallingRyzom">Uninstalling Ryzom</h2><ul><li>If you have added Ryzom in the Applications menu, double click on &quot;ryzom_uninstall_desktop_menu.sh&quot; and click &quot;<code>Run</code>&quot;</li><li>Delete the ryzom directory</li></ul><p><a name="Known-issues" rel="nofollow"></a></p><h2 id="OfficialRyzomClientforGNU/Linux-Knownissues">Known issues</h2><p> </p><p><a name="Known-issues-not-caused-by-ryzom" rel="nofollow"></a></p><h2 id="OfficialRyzomClientforGNU/Linux-Knownissues(notcausedbyryzom)">Known issues (not caused by ryzom)</h2><p><a name="NVidia-driver-AND-Ryzom-crash-during-resize" rel="nofollow"></a></p><h3 id="OfficialRyzomClientforGNU/Linux-NVidiadriverANDRyzomcrash(duringresize)">NVidia driver AND Ryzom crash (during resize)</h3><p>Required (or similar) conditions:</p><ul><li>Kernel: 2.6.35(64bit)</li><li>NVidia drivers: 260.19.29</li><li>GeForce 8800 GT</li></ul><p>Steps to reproduce:</p><ul><li>Resize Ryzom window</li></ul><p>Solution:</p><ul><li>Update to NVidia drivers 270.18(at time of writing beta) (similar versions might also work)</li></ul><p><a name="It-doesnt-work-I-have-a-problem-Its-so-great-I-want-to-talk-about-this" rel="nofollow"></a></p><h2 id="OfficialRyzomClientforGNU/Linux-Itdoesn&#39;twork,Ihaveaproblem,It&#39;ssogreat,Iwanttotalkaboutthis...">It doesn't work, I have a problem, It's so great, I want to talk about this...</h2><p>If something goes wrong, or you just want to share your experience about Ryzom on Linux, please post it on the <a href="https://plus.google.com/u/0/communities/103798956862568269036" class="external-link" rel="nofollow">dedicated forum</a>.</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

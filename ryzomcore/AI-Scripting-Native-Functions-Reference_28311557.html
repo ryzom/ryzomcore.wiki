@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : AI Scripting Native Functions Reference</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="World-Editor-NPC-Documentation_15925297.html">World Editor NPC Documentation</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : AI Scripting Native Functions Reference
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Sep 15, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648373257 {padding: 0px;}
+div.rbtoc1574648373257 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648373257 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648373257'>
+<ul class='toc-indentation'>
+<li><a href='#AIScriptingNativeFunctionsReference-Spawn/Despawn'>Spawn / Despawn</a>
+<ul class='toc-indentation'>
+<li><a href='#AIScriptingNativeFunctionsReference-spawn__'>spawn__</a></li>
+<li><a href='#AIScriptingNativeFunctionsReference-despawn_f_'>despawn_f_</a></li>
+</ul>
+</li>
+<li><a href='#AIScriptingNativeFunctionsReference-EventHandlerCreation'>Event Handler Creation</a>
+<ul class='toc-indentation'>
+<li><a href='#AIScriptingNativeFunctionsReference-addHpUpTrigger_ff_'>addHpUpTrigger_ff_</a></li>
+<li><a href='#AIScriptingNativeFunctionsReference-addHpDownTrigger_ff_'>addHpDownTrigger_ff_</a></li>
+<li><a href='#AIScriptingNativeFunctionsReference-delHpUpTrigger_ff_'>delHpUpTrigger_ff_</a></li>
+<li><a href='#AIScriptingNativeFunctionsReference-delHpDownTrigger_ff_'>delHpDownTrigger_ff_</a></li>
+<li><a href='#AIScriptingNativeFunctionsReference-addHpUpTrigger_fs_'>addHpUpTrigger_fs_</a></li>
+<li><a href='#AIScriptingNativeFunctionsReference-addHpDownTrigger_fs_'>addHpDownTrigger_fs_</a></li>
+<li><a href='#AIScriptingNativeFunctionsReference-delHpUpTrigger_fs_'>delHpUpTrigger_fs_</a></li>
+<li><a href='#AIScriptingNativeFunctionsReference-delHpDownTrigger_fs_'>delHpDownTrigger_fs_</a></li>
+<li><a href='#AIScriptingNativeFunctionsReference-addNamedEntityListener_ssf_'>addNamedEntityListener_ssf_</a></li>
+</ul>
+</li>
+</ul>
+</div></p><h2 id="AIScriptingNativeFunctionsReference-Spawn/Despawn">Spawn / Despawn</h2><h3 id="AIScriptingNativeFunctionsReference-spawn__">spawn__</h3><p>Spawns the current group.</p><p><strong>Arguments:</strong> -&gt;</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">()spawn(); // spawn group.</pre>
+</div></div><h3 id="AIScriptingNativeFunctionsReference-despawn_f_">despawn_f_</h3><p>Depawns the current group. <span>If the group does not despawn immediately it will wait until it is idle, e.g. not fighting or fleeing, to despawn.</span></p><p><strong>Arguments:</strong> f(Immediately)-&gt;</p><p><strong>Parameters:</strong></p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd"><em>Immediately</em></td><td class="confluenceTd">0 or 1, with 1 indicating an immediate despawn</td></tr></tbody></table></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">()despawn(0); // despawn group.
+()despawn(1); // immediately despawn the group.</pre>
+</div></div><p> </p><h2 id="AIScriptingNativeFunctionsReference-EventHandlerCreation">Event Handler Creation</h2><h3 id="AIScriptingNativeFunctionsReference-addHpUpTrigger_ff_">addHpUpTrigger_ff_</h3><p>Registers a trigger on HP increases. Whenever the HP level of a bot crosses the threshold upwards it will trigger the specified user event. The threshold is a factor of the total HP. Several triggers can be registered on the same group, even with the same threshold and event.</p><p><strong>Arguments:</strong> f(Threshold),f(user_event_n)-&gt;</p><p><strong>Parameters:</strong></p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">Threshold</td><td class="confluenceTd">the HP threshold factor</td></tr><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">user_event_n</td><td class="confluenceTd">the user event to trigger</td></tr></tbody></table></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">()addHpUpTrigger(0.5, 4); // emit user event 4 if a bot increases HP by 50%</pre>
+</div></div><p> </p><h3 id="AIScriptingNativeFunctionsReference-addHpDownTrigger_ff_">addHpDownTrigger_ff_</h3><p>Registers a trigger on HP decreases. Whenever the HP level of a bot crosses the threshold downwards it will trigger the specified user event. The threshold is a factor of the total HP. Several triggers can be registered on the same group, even with the same threshold and event.</p><p><strong>Arguments:</strong> f(Threshold),f(user_event_n)-&gt;</p><p><strong>Parameters:</strong></p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">Threshold</td><td class="confluenceTd">the HP threshold factor</td></tr><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">user_event_n</td><td class="confluenceTd">the user event to trigger</td></tr></tbody></table></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">()addHpUpTrigger(0.5, 5); // emit user event 5 if a bot decreases HP by 50%</pre>
+</div></div><p> </p><h3 id="AIScriptingNativeFunctionsReference-delHpUpTrigger_ff_">delHpUpTrigger_ff_</h3><p>Unregisters a trigger on HP increases for any triggers matching both the <em>Threshold</em> and <em>user_event_n</em> parameters.</p><p><strong>Arguments:</strong> f(Threshold),f(user_event_n)-&gt;</p><p><strong>Parameters:</strong></p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">Threshold</td><td class="confluenceTd">the HP threshold factor</td></tr><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">user_event_n</td><td class="confluenceTd">the user event to trigger</td></tr></tbody></table></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">()delHpUpTrigger(0.5, 4);</pre>
+</div></div><p> </p><h3 id="AIScriptingNativeFunctionsReference-delHpDownTrigger_ff_">delHpDownTrigger_ff_</h3><p>Unregisters a trigger on HP decreases for any triggers matching both the <em>Threshold</em> and <em>user_event_n</em> parameters.</p><p><strong>Arguments:</strong> f(Threshold),f(user_event_n)-&gt;</p><p><strong>Parameters:</strong></p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">Threshold</td><td class="confluenceTd">the HP threshold factor</td></tr><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">user_event_n</td><td class="confluenceTd">the user event to trigger</td></tr></tbody></table></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">()delHpDownTrigger(0.5, 4);</pre>
+</div></div><p> </p><h3 id="AIScriptingNativeFunctionsReference-addHpUpTrigger_fs_">addHpUpTrigger_fs_</h3><p>Registers a trigger on HP increases. Whenever the HP level of a bot crosses the threshold upwards it will trigger the specified script function. The threshold is a factor of the total HP. Several triggers can be registered on the same group, even with the same threshold and function.</p><p><strong>Arguments:</strong> f(Threshold),s(Callback)-&gt;</p><p><strong>Parameters:</strong></p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">Threshold</td><td class="confluenceTd">the HP threshold factor</td></tr><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">Callback</td><td class="confluenceTd">the script callback to trigger</td></tr></tbody></table></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">()addHpUpTrigger(0.5, &quot;onHPIncrease&quot;); // call script function onHPIncrease if a bot increases HP by 50%</pre>
+</div></div><p> </p><h3 id="AIScriptingNativeFunctionsReference-addHpDownTrigger_fs_">addHpDownTrigger_fs_</h3><p>Registers a trigger on HP decreases. Whenever the HP level of a bot crosses the threshold downwards it will trigger the specified script function. The threshold is a factor of the total HP. Several triggers can be registered on the same group, even with the same threshold and function.</p><p><strong>Arguments:</strong> f(Threshold),s(Callback)-&gt;</p><p><strong>Parameters:</strong></p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">Threshold</td><td class="confluenceTd">the HP threshold factor</td></tr><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">Callback</td><td class="confluenceTd"><span>the script callback to trigger</span></td></tr></tbody></table></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">()addHpUpTrigger(0.5, &quot;onHPDecrease&quot;); // call script function onHPDecrease if a bot decreases HP by 50%</pre>
+</div></div><p> </p><h3 id="AIScriptingNativeFunctionsReference-delHpUpTrigger_fs_">delHpUpTrigger_fs_</h3><p>Unregisters a trigger on HP increases for any triggers matching both the <em>Threshold</em> and <em>Callback</em> parameters.</p><p><strong>Arguments:</strong> f(Threshold),s(<span>Callback</span>)-&gt;</p><p><strong>Parameters:</strong></p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">Threshold</td><td class="confluenceTd">the HP threshold factor</td></tr><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd"><span>Callback</span></td><td class="confluenceTd"><span>the script callback to be triggered</span></td></tr></tbody></table></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">()delHpUpTrigger(0.5, &quot;onHPIncrease&quot;);</pre>
+</div></div><p> </p><h3 id="AIScriptingNativeFunctionsReference-delHpDownTrigger_fs_">delHpDownTrigger_fs_</h3><p>Unregisters a trigger on HP decreases for any triggers matching both the <em>Threshold</em> and <em>Callback</em> parameters.</p><p><strong>Arguments:</strong> f(Threshold),s(<span>Callback</span>)-&gt;</p><p><strong>Parameters:</strong></p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">Threshold</td><td class="confluenceTd">the HP threshold factor</td></tr><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd"><span>Callback</span></td><td class="confluenceTd">the user event to trigger</td></tr></tbody></table></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">()delHpDownTrigger(0.5, &quot;onHPDecrease&quot;);</pre>
+</div></div><h3 id="AIScriptingNativeFunctionsReference-addNamedEntityListener_ssf_">addNamedEntityListener_ssf_</h3><p>Associates a listener with a named entity property. Whenever that field changes the specified user event is triggered. Valid property names are:</p><ul><li>state</li><li>param1</li><li>param2</li></ul><p>The name of the entity cannot be listened to because it cannot change. Several listeners (even with the same parameters) can be associated to each property. </p><p><strong>Arguments:</strong> s(Name),s(Property),f(user_event_n)-&gt;</p><p><strong>Parameters:</strong></p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">Name</td><td class="confluenceTd">the name of the named entity to listen to</td></tr><tr><td class="confluenceTd"><pre>[in]</pre></td><td class="confluenceTd">Property</td><td class="confluenceTd">the property of the named entity to listen to</td></tr><tr><td colspan="1" class="confluenceTd"><pre>[in]</pre></td><td colspan="1" class="confluenceTd">user_event_n</td><td colspan="1" class="confluenceTd"><span>the user event to trigger</span></td></tr></tbody></table></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence"> ()addNamedEventListener(&quot;Invasion&quot;, &quot;state&quot;, 6);</pre>
+</div></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

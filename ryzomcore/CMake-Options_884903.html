@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : CMake Options</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-Code_24248347.html">Build Source Code</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-on-Linux_884840.html">Build Source on Linux</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : CMake Options
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span> on Oct 11, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <div class="wiki wiki-page"><h2 id="CMakeOptions-Features">Features</h2><pre><code>WITH_LOGGING With Logging (unused)<br/>WITH_COVERAGE With Code Coverage Support<br/>WITH_PCH With Precompiled Headers (reduce compilation time)<br/>FINAL_VERSION Build in Final Version mode<br/>WITH_STATIC With static libraries (ON to workaround services chain crash issue)<br/>WITH_STATIC_DRIVERS With static drivers<br/>WITH_EXTERNAL With provided external<br/>WITH_STATIC_EXTERNAL With static external libraries<br/>WITH_INSTALL_LIBRARIES Install development files</code></pre><a name="GUI-toolkits" style="text-decoration: none;" rel="nofollow"></a><h2 id="CMakeOptions-GUItoolkits">GUI toolkits</h2><pre><code>WITH_GTK With GTK Support (required by gtk_displayer)<br/>WITH_QT With QT Support<br/>WITH_MFC With MFC Support (Windows only)</code></pre><a name="Optional-support" style="text-decoration: none;" rel="nofollow"></a><h2 id="CMakeOptions-Optionalsupport">Optional support</h2><pre><code>WITH_SYMBOLS Never strip symbols even in Release mode (symbols are never stripped in Debug), useful for debugging<br/>WITH_STLPORT With STLport support (improve perfomance under Windows)<br/>BUILD_DASHBOARD Build to the CDash dashboard<br/> (<a class="external-link" href="http://www.opennel.org/cdash/index.php?project=RyzomCore" style="text-decoration: none;" rel="nofollow">http://www.opennel.org/cdash/index.php?project=RyzomCore</a>)</code></pre><a name="NeL" style="text-decoration: none;" rel="nofollow"></a><h2 id="CMakeOptions-NeL">NeL</h2><pre><code>WITH_NEL Build NeL (nearly always required)</code></pre><a name="Core-libraries" style="text-decoration: none;" rel="nofollow"></a><h3 id="CMakeOptions-Corelibraries">Core libraries</h3><pre><code>WITH_NET Build NeL NET (Network engine)<br/>WITH_3D Build NeL 3D (3D engine)<br/>WITH_PACS Build NeL PACS (Collision engine)<br/>WITH_GEORGES Build NeL GEORGES (Form management)<br/>WITH_LIGO Build NeL LIGO (Landscape management)<br/>WITH_LOGIC Build NeL LOGIC (Logic engine)<br/>WITH_SOUND Build NeL SOUND (Sound engine)</code></pre><a name="Drivers-Support" style="text-decoration: none;" rel="nofollow"></a><h3 id="CMakeOptions-DriversSupport">Drivers Support</h3><pre><code>WITH_DRIVER_OPENGL Build OpenGL Video Driver (WITH_3D required) (recommended)<br/>WITH_DRIVER_OPENGLES Build OpenGL ES Video Driver (WITH_3D required)<br/>WITH_DRIVER_DIRECT3D Build Direct3D Video Driver (WITH_3D required) (Windows only)<br/>WITH_DRIVER_OPENAL Build OpenAL Audio Driver (WITH_SOUND required) (recommended)<br/>WITH_DRIVER_FMOD Build FMOD Audio Driver (WITH_SOUND required)<br/>WITH_DRIVER_DSOUND Build DirectSound Audio Driver (WITH_SOUND required) (Windows only)<br/>WITH_DRIVER_XAUDIO2 Build XAudio2 Audio Driver (WITH_SOUND required) (Windows only)</code></pre><a name="Optional-support-2" style="text-decoration: none;" rel="nofollow"></a><h3 id="CMakeOptions-Optionalsupport.1">Optional support</h3><pre><code>WITH_NEL_CEGUI Build CEGUI Renderer<br/>WITH_NEL_TOOLS Build NeL Tools (build_gamedata, object_viewer_qt, bnp_make, make_sheet_id, ...)<br/> (WITH_QT required by words_dic_qt, message_box_qt, tile_edit_qt and object_viewer_qt)<br/>WITH_NEL_MAXPLUGIN Build NeL 3dsMax Plugin (Windows only)<br/>WITH_NEL_SAMPLES Build NeL Samples<br/>WITH_NEL_TESTS Build NeL Unit Tests</code></pre><a name="NeLNS" style="text-decoration: none;" rel="nofollow"></a><h2 id="CMakeOptions-NeLNS">NeLNS</h2><pre><code>WITH_NELNS Build NeL Network Services (not available)</code></pre><a name="Core-libraries-2" style="text-decoration: none;" rel="nofollow"></a><h3 id="CMakeOptions-Corelibraries.1">Core libraries</h3><pre><code>WITH_NELNS_SERVER Build NeLNS Services<br/>WITH_NELNS_LOGIN_SYSTEM Build NeLNS Login System Tools<br/> (WITH_QT required by nel_launcher_qt)</code></pre><a name="Ryzom" style="text-decoration: none;" rel="nofollow"></a><h2 id="CMakeOptions-Ryzom">Ryzom</h2><pre><code>WITH_RYZOM Build Ryzom Core</code></pre><a name="Core-libraries-3" style="text-decoration: none;" rel="nofollow"></a><h3 id="CMakeOptions-Corelibraries.2">Core libraries</h3><pre><code>WITH_RYZOM_CLIENT Build Ryzom Core Client (at least one Video Driver and one Audio Driver required)<br/> (FINAL_VERSION off)<br/>WITH_RYZOM_TOOLS Build Ryzom Core Tools (georges_editor_qt, world_editor, sheets_packer, ...)<br/> (WITH_QT required by georges_editor_qt)<br/> (WITH_MFC required by world_editor)<br/>WITH_RYZOM_SERVER Build Ryzom Core Services<br/>WITH_RYZOM_SOUND Enable Ryzom Core Sound (unused)</code></pre><a name="Optional-support-3" style="text-decoration: none;" rel="nofollow"></a><h3 id="CMakeOptions-Optionalsupport.2">Optional support</h3><pre><code>WITH_LUA51 Build Ryzom Core using Lua51 (instead of Lua50)<br/>RYZOM_DATA_DIR Path where Ryzom data can be found, they'll be copied in Application bundle under Mac OS X</code></pre><a name="Snowballs" style="text-decoration: none;" rel="nofollow"></a><h2 id="CMakeOptions-Snowballs">Snowballs</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td colspan="1" class="confluenceTd"><span>WITH_SNOWBALLS</span></td><td colspan="1" class="confluenceTd"><span>Build Snowballs (not available)</span></td></tr><tr><th class="confluenceTh"><p><code>WITH_SNOWBALLS_CLIENT</code></p></th><th class="confluenceTh"><p>Build Snowballs Client</p></th></tr><tr><td class="confluenceTd"><p><code>WITH_SNOWBALLS_SERVER</code></p></td><td class="confluenceTd"><span>Build Snowballs Services</span></td></tr></tbody></table></div><p> </p><p><code><br/><br/></code></p></div><div><p> </p></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

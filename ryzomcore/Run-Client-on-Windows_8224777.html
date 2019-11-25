@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Run Client on Windows</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Client-Deployment_24248363.html">Client Deployment</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Run Client on Windows
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 25, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p>We supposed you have finish the compilation steps detailed in <a href="Build-Source-on-Windows_884838.html" data-linked-resource-id="884838" data-linked-resource-version="11" data-linked-resource-type="page">Build Source on Windows</a> and now you want to run your own client to connect on the open shard.</p><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><ol><li>You may want to check the known issues section at the bottom of the page before you proceed.</li><li>If you are using your own shard, you may want to use a pre-built client executable file to confirm whether your shard is okay. Then if your client has problems, you can know it isn't your shard's fault.</li></ol></div></div><p><span style="line-height: 1.4285715;"><br/></span></p><p><span style="line-height: 1.4285715;">Download the latest client from <a href="Downloads-for-Windows_1409026.html" data-linked-resource-id="1409026" data-linked-resource-version="30" data-linked-resource-type="page">Downloads for Windows</a>. </span><span style="line-height: 1.4285715;">After download launch <em>ryzom_client_r.exe</em> to test the shard.</span></p><h2 id="RunClientonWindows-Data">Data</h2><p>The Mercurial repository (<a href="Getting-Source_884833.html" data-linked-resource-id="884833" data-linked-resource-version="4" data-linked-resource-type="page">Getting Source</a>) doesn't contains all big data such as textures and 3D objects. You need first to d<strong>ownload the client archive</strong> before starting Ryzom Core.</p><p>Get the latest client from <a href="Downloads-for-Windows_1409026.html" data-linked-resource-id="1409026" data-linked-resource-version="30" data-linked-resource-type="page">Downloads for Windows</a> and then e<span style="line-height: 1.4285715;">xtract the archive where you would like it, for example in </span><code style="line-height: 1.4285715;">c:\ryzom_client</code><span style="line-height: 1.4285715;"> and then replace the binary and the drivers with your own from the build folders.</span></p><div class="confluence-information-macro confluence-information-macro-tip"><span class="aui-icon aui-icon-small aui-iconfont-approve confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>If you play on the official Ryzom shard you can also reuse data from your official Windows client and copy the whole folder to <code>c:\ryzom_client</code>.</p></div></div><h2 id="RunClientonWindows-RunningunderVisualstudio">Running under Visual studio</h2><p>Right click on <code>&quot;client&quot;</code> project on the left tree then click on <strong>Set as Startup Project</strong></p><p>Right click on <code>&quot;client&quot;</code> project on the left tree then click on <strong>Properties</strong></p><p>In <code>Configuration Properties-&gt;Debugging-&gt;Working Directory</code> set the path to the client directory, for example <code>c:\ryzom_client</code>. Press &quot;OK&quot;</p><p>Press <strong>F5</strong> to run the client.</p><h2 id="RunClientonWindows-RunningoutsideVisualStudio">Running outside Visual Studio</h2><p>Create a shortcut <code>R:\code\ryzom\bin\client_ryzom_r.exe</code> inside <code>c:\ryzom_client</code>.</p><p>Edit the properties of the shortcut and be sure &quot;Start in&quot; point to <code>c:\ryzom_client</code>.</p><p>Double click on the shortcut.</p><p> </p><div class="confluence-information-macro confluence-information-macro-warning"><span class="aui-icon aui-icon-small aui-iconfont-error confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>This step is extremely important. It is not an option to use the &quot;client_ryzom_r.exe&quot; packaged with the client archive. Since this installation is often outdated it can cause an annoying issue where none of your characters appear. See <a href="Client-Connect-Errors_3801115.html" data-linked-resource-id="3801115" data-linked-resource-version="3" data-linked-resource-type="page">Client Connect Errors</a> for more details.</p></div></div><h2 id="RunClientonWindows-Connectonanothershard">Connect on another shard</h2><p>By default, the client will try to connect on <em><code>open.ryzom.com:40916</code></em>. But if you want to client to connect on another shard, add this line in <code>client.cfg</code>:</p><pre>StartupHost = &quot;ip.of.your.server:40916&quot;;
+</pre><p>So it'll override the @StartupHost in the @client_default.cfg that is :</p><pre>StartupHost = &quot;open.ryzom.com:40916&quot;;</pre><h2 id="RunClientonWindows-Createauseraccount">Create a user account</h2><p>To create a user account, run the client, fill login/password and click 4 times on connect.</p><p>Validate the popup you will get.</p><p>The account is created.</p><h2 id="RunClientonWindows-ClientErrorsandKnownIssues">Client Errors and Known Issues</h2><p>There is a good chance you'll come across an error or two. If you find one, visit the page detailing <a href="Client-Connect-Errors_3801115.html" data-linked-resource-id="3801115" data-linked-resource-version="3" data-linked-resource-type="page">Client Connect Errors</a>.</p><div class="confluence-information-macro confluence-information-macro-note"><span class="aui-icon aui-icon-small aui-iconfont-warning confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>For the legacy client:</p><ol><li>You'll need to add the following lines to your client cfg for now:<br/><p>TexturesInterface = &quot;texture_interfaces_v3&quot;;<br/>TexturesInterfaceDXTC = &quot;texture_interfaces_dxtc&quot;;<br/><br/>If you have issues with icons missing in the game. This is the reason. </p></li><li><p>There are missing textures in the current client archive related to the login screen. You'll notice a grey screen at 2 points while running the client. This should be remedied eventually with update of the client archive. You can unpack client\data\interface.bnp, copy launcher_bg.dds to launcher_bg_0.dds and launcher_bg_1.dds and repack using bnp_make.</p></li><li><p>Before your client will connect to your newly built server, you'll need to update 2 XML files that it uses for communication.<br/>In your c:\ryzom_client\data directory create a new directory called data_common<br/>Copy database.xml and msg.xml from \ryzom\code\ryzom\common\data_common\ and place into your c:\ryzom_client\data\data_common directory.<br/>You can unpack client\data\data_common.bnp instead, replace the two files and repack using bnp_make.</p></li></ol><p>These steps will not be needed eventually.</p></div></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

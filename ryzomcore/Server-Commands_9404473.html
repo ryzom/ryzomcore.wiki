@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Server Commands</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Creating-Your-Own-Game-Using-Ryzom-Core_884852.html">Creating Your Own Game Using Ryzom Core</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Server Commands
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="ServerCommands-/*&lt;![CDATA[*/div.rbtoc1574648387490{padding:0px;}div.rbtoc1574648387490ul{list-style:disc;margin-left:0px;}div.rbtoc1574648387490li{margin-left:0px;padding-left:0px;}/*]]&gt;*/#ServerCommands-LinuxConsoleCommands#ServerCommands-LinuxConsoleCom"><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648387490 {padding: 0px;}
+div.rbtoc1574648387490 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648387490 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648387490'>
+<ul class='toc-indentation'>
+<li><a href='#ServerCommands-'></a>
+<ul class='toc-indentation'>
+<li><a href='#ServerCommands-LinuxConsoleCommands'>Linux Console Commands</a></li>
+</ul>
+</li>
+</ul>
+</div></h1><p><a name="Linux-Console-Commands" rel="nofollow"></a></p><h2 id="ServerCommands-LinuxConsoleCommands">Linux Console Commands</h2><p>0 AvailableHDSpace: Hard drive space left in bytes<br/>1 AvailablePhysicalMemory: Physical memory available on this computer in bytes<br/>2 Bench : 1 if benching 0 if not<br/>3 CPUIOWaitLoad : Get instant CPU IO wait load of the server<br/>4 CPULoad : Get instant CPU load of the server<br/>5 CPUNiceLoad : Get instant CPU nice processes load of the server<br/>6 CPUSytemLoad : Get instant CPU system load of the server<br/>7 CPUUserLoad : Get instant CPU user load of the server<br/>8 CompilationDate: date of the compilation (string)<br/>9 CompilationMode: mode of the compilation (string)<br/>10 ConfigDirectory: directory where config files are<br/>11 ConvertSaveFilesDirectoryToFullPath: If true (default), the provided SaveFilesDirectory will be converted to a full path (ex: saves -&gt; /home/dir/saves)<br/>12 DefaultMaxExpectedBlockSize: If receiving more than this value in bytes, the connection will be dropped<br/>13 DefaultMaxSentBlockSize: If sending more than this value in bytes, the program may be stopped<br/>14 DisableNLDebug : Disables generation and output of nldebug logs (no code associated with the log generation is executed)<br/>15 FlushSendingQueuesOnExit: Flag to enable/disable the flushing of the sending queues when the service is shut down<br/>16 FlushSendsBeforeSleep: If true, send buffers will be flushed before sleep, not in next update<br/>17 L5CallbackCount: The number of layer 5 callback received in the last loop<br/>18 L5CallbackTime : Time passed in the L5 callback function in the last loop (in ms)<br/>19 L5TotalBytesInLowLevelSendQueues: Number of bytes pending in send queues (postponed by non-blocking send()) for network congestion monitoring. N/A if FlushSendsBeforeSleep disabled)<br/>20 LaunchingDate : date of the launching of the program<br/>21 ListeningPort : listening port for this service<br/>22 LogDirectory : directory where the service is logging<br/>23 MaxTCPPacketSize: Maximum size of TCP packets created by cumulating small packets<br/>24 MeanCPUIOWaitLoad: Get instant CPU IO wait load of the server<br/>25 MeanCPULoad : Get instant CPU load of the server<br/>26 MeanCPUNiceLoad: Get instant CPU nice processes load of the server<br/>27 MeanCPUSytemLoad: Get instant CPU system load of the server<br/>28 MeanCPUUserLoad: Get instant CPU user load of the server<br/>29 MeanProcessLoad: Get instant CPU load of the process/service<br/>30 MeanProcessSystemLoad: Get instant CPU system load of the process/service<br/>31 MeanProcessUserLoad: Get instant CPU user load of the process/service<br/>32 NamesOfOnlyServiceToFlushSending: If FlushSendingQueuesOnExit is on, only the sending queues to these specified services will be flushed (ex: &quot;WS:LS&quot;; all will be flushed if empty string)<br/>33 NbClientReceiveTask: Number of client receive thread (uint32)<br/>34 NbNetworkTask : Number of server and client thread (uint32)<br/>35 NbServerListenTask: Number of server listen thread (uint32)<br/>36 NbServerReceiveTask: Number of server receive thread (uint32)<br/>37 NbUserUpdate : number of time the user IService::update() called (uint32)<br/>38 NetSpeedLoop : duration of the last network loop (in ms)<br/>39 OS : OS used<br/>40 PeakCPUIOWaitLoad: Get instant CPU IO wait load of the server<br/>41 PeakCPULoad : Get instant CPU load of the server<br/>42 PeakCPUNiceLoad: Get instant CPU nice processes load of the server<br/>43 PeakCPUSytemLoad: Get instant CPU system load of the server<br/>44 PeakCPUUserLoad: Get instant CPU user load of the server<br/>45 PeakProcessLoad: Get instant CPU load of the process/service<br/>46 PeakProcessSystemLoad: Get instant CPU system load of the process/service<br/>47 PeakProcessUserLoad: Get instant CPU user load of the process/service<br/>48 ProcessLoad : Get instant CPU load of the process/service<br/>49 ProcessSystemLoad: Get instant CPU system load of the process/service<br/>50 ProcessUsedMemory: Memory used by this process in bytes<br/>51 ProcessUserLoad: Get instant CPU user load of the process/service<br/>52 ReceiveQueueSize: current size in bytes of all receive queues<br/>53 ReceivedBytes : total of bytes received by this service<br/>54 RunningDirectory: directory where the service is running on<br/>55 SaveFilesDirectory: directory where to save specific shard information (shard time for example)<br/>56 Scroller : current size in bytes of the sent queue size<br/>57 SendQueueSize : current size in bytes of all send queues<br/>58 SentBytes : total of bytes sent by this service<br/>59 ShardId : Get value of shardId set for this particular service<br/>60 ShutdownRequestFileName: name of the file to use for shutdown requests<br/>61 State : Set this value to 0 to shutdown the service and 1 to start the service<br/>62 TotalCallbackCalled: Total callback called number on layer 5 (uint32)<br/>63 TotalPhysicalMemory: Total physical memory on this computer in bytes<br/>64 UpdateAssertionThreadTimeout: in millisecond, timeout before thread assertion<br/>65 Uptime : time from the launching of the program<br/>66 UseYieldMethod : 0=select 1=usleep 2=nanosleep 3=sched_yield 4=none<br/>67 UserSpeedLoop : duration of the last user loop (in ms)<br/>68 VerboseLNETL0 : Enable verbose logging in Network Layer 0 operations<br/>69 VerboseLNETL1 : Enable verbose logging in Network Layer 1 operations<br/>70 VerboseLNETL2 : Enable verbose logging in Network Layer 2 operations<br/>71 VerboseLNETL3 : Enable verbose logging in Network Layer 3 operations<br/>72 VerboseLNETL4 : Enable verbose logging in Network Layer 4 operations<br/>73 VerboseLNETL5 : Enable verbose logging in Network Layer 5 operations<br/>74 VerboseLNETL6 : Enable verbose logging in Network Layer 6 operations<br/>75 VerboseNETTC : Enable verbose logging in CTransportClass operations<br/>76 Version : Version of the shard<br/>77 WriteFilesDirectory: directory where to save generic shard information (packed_sheets for example)<br/>78 addNegativeFilterDebug: add a negative filter on DebugLog<br/>79 addNegativeFilterInfo: add a negative filter on InfoLog<br/>80 addNegativeFilterWarning: add a negative filter on WarningLog<br/>81 addPositiveFilterDebug: add a positive filter on DebugLog<br/>82 addPositiveFilterInfo: add a positive filter on InfoLog<br/>83 addPositiveFilterWarning: add a positive filter on WarningLog<br/>84 brutalQuit : exit the service brutally<br/>85 btohr : Convert a bytes number into an human readable number<br/>86 displayConfigFile: display the variables of the default configfile<br/>87 displayFilterDebug: display filter on DebugLog<br/>88 displayFilterInfo: display filter on InfoLog<br/>89 displayFilterWarning: display filter on WarningLog<br/>90 displayInformations: displays all admin informations<br/>91 displayInstanceCounter: display the instance counters<br/>92 displayMeasures: display hierarchical timer<br/>93 displayMemlog : displays the last N line of the log in memory<br/>94 getUnknownConfigFileVariables: display the variables from config file that are called but not present<br/>95 getView : send a view and receive an array as result<br/>96 getWinDisplayerInfo: display the info about the pos and size of the window displayer<br/>97 help : display help on a specific variable/commands or on all variables and commands<br/>98 hrtob : Convert a human readable number into a bytes number<br/>99 iFileAccessLogClear: Clear file access logs<br/>100 iFileAccessLogDisplay: Display file access logs<br/>101 iFileAccessLogStart: Start file access logging<br/>102 iFileAccessLogStop: Stop file access logging<br/>103 initModuleManager: force the initialisation of the module manager<br/>104 isServiceLocal : Says if a service is local or not compare with this service<br/>105 killProgram : kill a program given the pid<br/>106 l5Callback : Displays all callback registered in layer5<br/>107 l5InternalTables: Displays internal table of network layer5<br/>108 l5QueuesStats : Displays queues stats of network layer5<br/>109 launchProgram : Execute the command line using launcProgram() function call (launch in background task without waiting the end of the execution)<br/>110 msgin : Simulate an input message from another service (ex: msgin 128 REGISTER u32 10 b 1 f 1.5)<br/>111 msgout : Send a message to a specified service (ex: msgout 128 REGISTER u32 10 b 1 f 1.5)<br/>112 quit : exit the service<br/>113 removeFilterDebug: remove a filter on DebugLog<br/>114 removeFilterInfo: remove a filter on InfoLog<br/>115 removeFilterWarning: remove a filter on WarningLog<br/>116 resetFilters : disable all filters on Nel loggers<br/>117 resetInstanceCounterDelta: reset the delta value for instance counter<br/>118 resetMeasures : reset hierarchical timer<br/>119 serviceInfo : display information about this service<br/>120 services : displays registered services<br/>121 sleep : Freeze the service for N seconds (for debug purpose)<br/>122 stohr : Convert a second number into an human readable time<br/>123 system : Execute the command line using system() function call (wait until the end of the command)<br/>124 varPath : Test a varpath (for debug purpose)<br/>CAdminService :</p><blockquote><p>dump : Dump a status report to appropriate output logger<br/>plug : plug the module in a module socket<br/>sendPing : send a ping message to another module using the first available route<br/>setShardStartMode: set the autostart mode of a shard<br/>stopShard : stop all service of a shard with a programmable timer (can be 0 for immediate shutdown)<br/>unplug : unplug the module out of a module socket</p></blockquote><p>CModuleBase :</p><blockquote><p>dump : display informations about module instance status<br/>plug : plug the module in a module socket<br/>sendPing : send a ping message to another module using the first available route<br/>unplug : unplug the module out of a module socket</p></blockquote><p>CModuleManager :</p><blockquote><p>createModule : create a new module instance<br/>deleteModule : delete a module instance<br/>dump : dump various information about module manager state<br/>loadLibrary : load a pure nel library module (give the path if needed and only the undecorated lib name)<br/>unloadLibrary : unload a pure nel library module (give the undecorated name, any path will be removed</p></blockquote><p>CStandardGateway :</p><blockquote><p>dump : dump various information about the gateway statue<br/>plug : plug the module in a module socket<br/>securityCommand: send a command to the security plug-in<br/>securityCreate : create a security plug-in<br/>securityListAvailableClass: list the available security class<br/>securityRemove : remove the security plug-in<br/>sendPing : send a ping message to another module using the first available route<br/>transportAdd : add a new transport to this gateway<br/>transportCmd : send a command to a transport<br/>transportListAvailableClass: list the available transport class<br/>transportOptions: set a gateway level option on a transport<br/>transportRemove: remove an existing transport instance<br/>unplug : unplug the module out of a module socket</p></blockquote><p>CUnifiedNetwork :</p><blockquote><p>addService : Add a service in the unified network<br/>Listing named object instance : &lt;name&gt; : &lt;className&gt;</p></blockquote><p>aes_client : CModuleBase<br/>as : CAdminService<br/>as_gw : CStandardGateway<br/>gw : CStandardGateway<br/>gw_aes : CStandardGateway<br/>moduleManager : CModuleManager<br/>unifiedNetwork : CUnifiedNetwork</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

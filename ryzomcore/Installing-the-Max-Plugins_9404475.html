@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Installing the Max Plugins</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Creating-Your-Own-Game-Using-Ryzom-Core_884852.html">Creating Your Own Game Using Ryzom Core</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Installing the Max Plugins
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified by <span class='editor'> Matt Raykowski</span> on Oct 25, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="InstallingtheMaxPlugins-InstallingtheNeLpluginsfor3dsMax">Installing the NeL plugins for 3ds Max</h1><p><a name="Using-compiled-packages" rel="nofollow"></a></p><h2 id="InstallingtheMaxPlugins-Usingcompiledpackages">Using compiled packages</h2><p>Grab the correct version for your 3ds Max installation, and copy the files into your 3ds Max folder.<br/>Make sure that the folders in the package match with those in your 3ds Max installation directory.</p><ul><li><a href="Downloads-for-Windows_1409026.html" data-linked-resource-id="1409026" data-linked-resource-version="30" data-linked-resource-type="page">Downloads for Windows</a></li></ul><p><a name="Prerequirements" rel="nofollow"></a></p><h2 id="InstallingtheMaxPlugins-Prerequirements">Prerequirements</h2><p><a name="Latest-updates" rel="nofollow"></a></p><h3 id="InstallingtheMaxPlugins-Latestupdates">Latest updates</h3><p>Install all of the latest hotfixes and service packs for your 3ds Max installation in order.<br/><a class="external-link" href="http://usa.autodesk.com/adsk/servlet/ps/dl/index?siteID=123112&amp;id=2334435&amp;linkID=9241178" rel="nofollow">http://usa.autodesk.com/adsk/servlet/ps/dl/index?siteID=123112&amp;id=2334435&amp;linkID=9241178</a></p><p><a name="Configuration" rel="nofollow"></a></p><h2 id="InstallingtheMaxPlugins-Configuration">Configuration</h2><p><a name="Setting-up-the-Project-Folder" rel="nofollow"></a></p><h3 id="InstallingtheMaxPlugins-SettinguptheProjectFolder">Setting up the Project Folder</h3><p>In order to make sure 3ds Max can easily find the dependencies of the max file, and to work cleanly, it is recommended to set up a Project Folder. This folder will be used by 3ds Max as your working directory. By default this is a folder under your documents, however you should make a seperate one for every project you work on, so your 3ds Max assets do not get mixed up.</p><p>Simply go to File &gt; Set Project Folder, and select the folder in which you want to work.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/9404475/15237189.png" data-image-src="attachments/9404475/15237189.png" data-unresolved-comment-count="0" data-linked-resource-id="15237189" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="max_set_project_folder.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="9404475" data-linked-resource-container-version="3" data-media-id="d75c8f52-16e8-4ec7-bb0d-f67ff2aa784c" data-media-type="file"></span></p><p><a name="Configuring-the-system-unit-setup" rel="nofollow"></a></p><h3 id="InstallingtheMaxPlugins-Configuringthesystemunitsetup">Configuring the system unit setup</h3><p>It can also be quite useful to have the system units correctly set up, as this will help 3ds Max with configuring the viewport clipping planes, etc. The Ryzom assets and NeL assume a unit size of 1 meter by default.</p><p>To change the units, go to Customize &gt; Units Setup. Set the Display Unit Scale to Generic Units. Then click on the System Unit Setup, set it to 1,0 Meters, and disable &quot;Respect System Units in Files&quot; to avoid scaling max files that are acquired from elsewhere.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/9404475/15237190.png" data-image-src="attachments/9404475/15237190.png" data-unresolved-comment-count="0" data-linked-resource-id="15237190" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="max_system_unit_setup.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="9404475" data-linked-resource-container-version="3" data-media-id="a757fe30-8842-459d-9505-523d84bf2b9c" data-media-type="file"></span></p><p><a name="Manual-compilation" rel="nofollow"></a></p><h2 id="InstallingtheMaxPlugins-Manualcompilation">Manual compilation</h2><p>The 3ds Max plugins for NeL can be found under /code/nel/tools/3d/plugin_max/.<br/>Use the max_plugins_public.sln solution for compilation.<br/>Make sure that you have the 3ds Max SDK installed, which is available under the Support directory on your retail 3ds Max DVD.<br/>You will need Character Studio SDK too which is included in 3ds Max SDK.<br/>You cannot use STLport for compiling the 3ds Max plugins, as 3ds Max SDK is using STL.<br/>Only the 32 bit version of the 3ds Max plugins have been tested, use 64 bit plugins on your own risk.</p><p>You may have to comment the following line in 3ds Max 2010 SDK/maxsdk/include/maxscrpt/value.h :</p><blockquote><p>extern ScripterExport Empty empty;</p></blockquote><p>After compilation you must copy the following files directly to your 3ds Max directory:</p><ul><li>\code\nel\lib\object_viewer_dll_r.dll</li><li>\code\nel\lib\nel_3dsmax_shared_r.dll</li><li>\code\nel\lib\nel_drv_direct3d_win_r.dll</li><li>\code\nel\lib\nel_drv_opengl_win_r.dll</li><li>\code\nel\lib\nel_drv_xaudio2_win_r.dll</li><li>\code\nel\lib\nel_drv_openal_win_r.dll</li><li>\code\nel\lib\nel_drv_dsound_win_r.dll</li><li>\code\nel\lib\nel_drv_fmod_win_r.dll</li><li>\code\nel\tools\3d\plugin_max\max_light_support.txt</li><li>\code\nel\tools\3d\plugin_max\max_lightmap_support.txt</li><li>\code\nel\tools\3d\plugin_max\max_material_support.txt</li><li>\code\nel\tools\3d\plugin_max\max_skinning_support.txt</li><li>\code\nel\tools\3d\plugin_max\nel_water_material.txt</li><li>\code\nel\tools\3d\plugin_max\resolve_troubles.txt</li><li>\code\nel\tools\3d\plugin_max\max_animation_support.txt</li><li>\code\nel\tools\3d\object_viewer\object_viewer.cfg</li><li>C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\redist\x86\Microsoft.VC90.MFC</li><li>C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\redist\x86\Microsoft.VC90.CRT</li></ul><p>Under the plugins directory in your 3ds Max folder you must copy the following files:</p><ul><li>\code\nel\tools\3d\plugin_max\plugins\nelconvertpatch_r.dlm</li><li>\code\nel\tools\3d\plugin_max\plugins\nelexport_r.dlu</li><li>\code\nel\tools\3d\plugin_max\plugins\nelpaintpatch_r.dlm</li><li>\code\nel\tools\3d\plugin_max\plugins\neleditpatch_r.dlm</li><li>\code\nel\tools\3d\plugin_max\plugins\neltileutility_r.dlu</li><li>\code\nel\tools\3d\plugin_max\plugins\nel_vertex_tree_paint_r.dlm</li><li>\code\nel\tools\3d\ligo\plugin_max\plugins\nelligoscapeutility_r.dlx</li><li>\code\nel\tools\3d\plugin_max\nel_patch_paint\keys.cfg</li><li>\code\nel\tools\3d\ligo\ligoscape.cfg</li></ul><p>The following files are to be copied to the scripts directory:</p><ul><li>\code\nel\tools\3d\plugin_max\scripts\db_cleaner.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\db_erase_mesh.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\db_shooter.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\extrude_water.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_add_name_ref_scale.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_assets_png.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_assets_png_database.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_batched_script.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_copy_biped_figure_mode.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_create_matrix.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_mat_converter.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_mirror_weights.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_move_animation.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_node_properties.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_old_zone_to_ligo.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_rename.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_repair_xref.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_select.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_select_ig.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_utility.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\nel_xref_building.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\reload_textures.ms</li><li>\code\nel\tools\3d\ligo\plugin_max\scripts\nel_ligoscape.ms</li></ul><p>These go in the startup folder:</p><ul><li>\code\nel\tools\3d\plugin_max\scripts\startup\nel_flare.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\startup\nel_light.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\startup\nel_material.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\startup\nel_material.ms.v1</li><li>\code\nel\tools\3d\plugin_max\scripts\startup\nel_material.ms.v2</li><li>\code\nel\tools\3d\plugin_max\scripts\startup\nel_material.ms.v3</li><li>\code\nel\tools\3d\plugin_max\scripts\startup\nel_material.ms.v5</li><li>\code\nel\tools\3d\plugin_max\scripts\startup\nel_material.ms.v11</li><li>\code\nel\tools\3d\plugin_max\scripts\startup\nel_multi_set.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\startup\nel_pacs_box.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\startup\nel_pacs_cylinder.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\startup\nel_ps.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\startup\nel_swt.ms</li><li>\code\nel\tools\3d\plugin_max\scripts\startup\nel_wave_maker.ms</li></ul><p>And finally copy these four files to the macroscripts directory or ui/macroscripts:</p><ul><li>\code\nel\tools\3d\plugin_max\macroscripts\nel_mirror_weights.mcr</li><li>\code\nel\tools\3d\plugin_max\macroscripts\nel_node_properties.mcr</li><li>\code\nel\tools\3d\plugin_max\macroscripts\nel_xref_building.mcr</li><li>\code\nel\tools\3d\ligo\plugin_max\macroscripts\nel_ligoscape.mcr</li></ul>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/9404475/15237189.png">max_set_project_folder.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/9404475/15237190.png">max_system_unit_setup.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

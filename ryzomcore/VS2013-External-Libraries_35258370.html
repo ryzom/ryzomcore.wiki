@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : VS2013 External Libraries</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Developer-Guide_24248353.html">Developer Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : VS2013 External Libraries
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Jan Boon</span>, last modified on Jan 15, 2016
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h2 id="VS2013ExternalLibraries-Download">Download</h2><p>The precompiled external libraries can be downloaded from</p><ul><li>Todo</li></ul><h2 id="VS2013ExternalLibraries-Compile(optional)">Compile (optional)</h2><p>Notes for manually compiling follow</p><p>Work from the &quot;VS2013 x64 Native Tools Command Prompt&quot; command line where necessary</p><p>Start at step 13, then start from 1 while that is running</p><p>Sign using timestamp server <a href="http://timestamp.comodoca.com/authenticode" class="external-link" rel="nofollow">http://timestamp.comodoca.com/authenticode</a></p><h3 id="VS2013ExternalLibraries-1)zlib(dependencyofcurl)">1) zlib (dependency of curl)</h3><p>Download <a href="http://zlib.net/zlib128.zip" class="external-link" rel="nofollow">http://zlib.net/zlib128.zip</a></p><p>Use CMake to build</p><h3 id="VS2013ExternalLibraries-2)openssl(dependencyofcurl)">2) openssl (dependency of curl)</h3><p>Follow instructions under INSTALL.W64 &quot;To build for Win64/x64&quot;</p><h3 id="VS2013ExternalLibraries-3)curl">3) curl</h3><p>Download <a href="http://curl.haxx.se/download/curl-7.43.0.zip" class="external-link" rel="nofollow">http://curl.haxx.se/download/curl-7.43.0.zip</a></p><p>Use CMake to build</p><p>Verify that it's using your zlib and openssl in the CMake configuration</p><h3 id="VS2013ExternalLibraries-4)libjpeg">4) libjpeg</h3><p>Use CMake version from <a href="https://github.com/LuaDist/libjpeg" class="external-link" rel="nofollow">https://github.com/LuaDist/libjpeg</a></p><p>Build static (only used for CBitmap)</p><h3 id="VS2013ExternalLibraries-5)libpng">5) libpng</h3><p>CMake</p><p>Verify ZLIB_ (in advanced)</p><p>Build static (only used for CBitmap)</p><h3 id="VS2013ExternalLibraries-6)(lib)iconv">6) (lib)iconv <img class="emoticon emoticon-sad" data-emoji-id="1f641" data-emoji-shortname=":slight_frown:" data-emoji-fallback="🙁" src="images/icons/emoticons/sad.png" data-emoticon-name="sad" alt="(sad)"/> <img class="emoticon emoticon-sad" data-emoji-id="1f641" data-emoji-shortname=":slight_frown:" data-emoji-fallback="🙁" src="images/icons/emoticons/sad.png" data-emoticon-name="sad" alt="(sad)"/> <img class="emoticon emoticon-sad" data-emoji-id="1f641" data-emoji-shortname=":slight_frown:" data-emoji-fallback="🙁" src="images/icons/emoticons/sad.png" data-emoticon-name="sad" alt="(sad)"/></h3><p>Get from <a href="https://github.com/pffang/libiconv-for-Windows" class="external-link" rel="nofollow">https://github.com/pffang/libiconv-for-Windows</a> because GNU being shitty</p><p>Use VS2013 sln</p><p>Rename target to just iconv instead of libiconv</p><p>Don't forget set to x64</p><h3 id="VS2013ExternalLibraries-7)libxml2">7) libxml2 <img class="emoticon emoticon-sad" data-emoji-id="1f641" data-emoji-shortname=":slight_frown:" data-emoji-fallback="🙁" src="images/icons/emoticons/sad.png" data-emoticon-name="sad" alt="(sad)"/> <img class="emoticon emoticon-smile" data-emoji-id="1f642" data-emoji-shortname=":slight_smile:" data-emoji-fallback="🙂" src="images/icons/emoticons/smile.png" data-emoticon-name="smile" alt="(smile)"/></h3><p>Need to copy configure.in from 2.9.1 to latest, because they deleted it for some reason <img class="emoticon emoticon-sad" data-emoji-id="1f641" data-emoji-shortname=":slight_frown:" data-emoji-fallback="🙁" src="images/icons/emoticons/sad.png" data-emoticon-name="sad" alt="(sad)"/> <img class="emoticon emoticon-sad" data-emoji-id="1f641" data-emoji-shortname=":slight_frown:" data-emoji-fallback="🙁" src="images/icons/emoticons/sad.png" data-emoticon-name="sad" alt="(sad)"/> <img class="emoticon emoticon-sad" data-emoji-id="1f641" data-emoji-shortname=":slight_frown:" data-emoji-fallback="🙁" src="images/icons/emoticons/sad.png" data-emoticon-name="sad" alt="(sad)"/></p><pre>cd win32<span style="color: rgb(0,0,0);text-decoration: none;"><br/>cscript configure.js iconv=yes zlib=yes lib=U:\2015q3-external-vs2013-x64\zlib\lib;U:\2015q3-external-vs2013-x64\iconv\lib include=</span><span>U:\2015q3-external-vs2013-x64\zlib\include;U:\2015q3-external-vs2013-x64\iconv\include debug=no</span></pre><p>Hack multiple dirs in generated config.msvc to add libiconv lib and include dirs<span style="color: rgb(0,0,0);text-decoration: none;"> </span></p><pre>nmake /f Makefile.msvc</pre><p>(With 2.9.3 under VS2015 is compiling without needing hacks <img class="emoticon emoticon-smile" data-emoji-id="1f642" data-emoji-shortname=":slight_smile:" data-emoji-fallback="🙂" src="images/icons/emoticons/smile.png" data-emoticon-name="smile" alt="(smile)"/>)</p><h3 id="VS2013ExternalLibraries-8)freetype">8) freetype</h3><p>Easy CMake <img class="emoticon emoticon-smile" data-emoji-id="1f642" data-emoji-shortname=":slight_smile:" data-emoji-fallback="🙂" src="images/icons/emoticons/smile.png" data-emoticon-name="smile" alt="(smile)"/></p><h3 id="VS2013ExternalLibraries-9)squish">9) squish</h3><p>Open the VS sln</p><p>Build Release x64</p><p>Also build Debug version squishd</p><h3 id="VS2013ExternalLibraries-10)libogg">10) libogg</h3><p>libogg_dynamic.sln</p><h3 id="VS2013ExternalLibraries-11)libvorbis">11) libvorbis</h3><p>vorbis_dynamic.sln</p><p>Modify to point to libogg output directory</p><h3 id="VS2013ExternalLibraries-12)lua">12) lua</h3><p>Use latest 5.2 from <a href="http://www.lua.org/ftp/" class="external-link" rel="nofollow">http://www.lua.org/ftp/</a></p><p>Get CMakeLists.txt etcetera from <a href="https://github.com/LuaDist/lua/archive/master.zip" class="external-link" rel="nofollow">https://github.com/LuaDist/lua/archive/master.zip</a></p><p>Or for 5.3 follow <a href="http://blog.spreendigital.de/2015/01/16/how-to-compile-lua-5-3-0-for-windows/" class="external-link" rel="nofollow">http://blog.spreendigital.de/2015/01/16/how-to-compile-lua-5-3-0-for-windows/</a></p><h3 id="VS2013ExternalLibraries-13)boost(dependencyofluabind)">13) boost (dependency of luabind)</h3><pre>bootstrap.bat<br/>.\b2</pre><h3 id="VS2013ExternalLibraries-14)luabind">14) luabind</h3><p>Download luabind (rpavlik fork for 5.2 compatibility) <img class="emoticon emoticon-sad" data-emoji-id="1f641" data-emoji-shortname=":slight_frown:" data-emoji-fallback="🙁" src="images/icons/emoticons/sad.png" data-emoticon-name="sad" alt="(sad)"/></p><p>CMake <img class="emoticon emoticon-smile" data-emoji-id="1f642" data-emoji-shortname=":slight_smile:" data-emoji-fallback="🙂" src="images/icons/emoticons/smile.png" data-emoticon-name="smile" alt="(smile)"/></p><p>Need to build separate Debug as well, rename to luabindd</p><p>Or for 5.3 use <a href="http://hg.kervala.net/luabind" class="external-link" rel="nofollow">http://hg.kervala.net/luabind</a></p><h3 id="VS2013ExternalLibraries-15)sql">15) sql</h3><p>Get mysql-connector-c-6.1.6-src</p><p>CMake</p><p>Need to hack it a bit to use proper zlib and proper openssl</p><p>Make sure zlib.dll is in system path during build for GenError to work</p><p> </p><p> </p><p> </p><p> </p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

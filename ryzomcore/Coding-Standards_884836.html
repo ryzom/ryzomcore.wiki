@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Coding Standards</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Developer-Guide_24248353.html">Developer Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Coding Standards
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 09, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648413106 {padding: 0px;}
+div.rbtoc1574648413106 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648413106 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648413106'>
+<ul class='toc-indentation'>
+<li><a href='#CodingStandards-Introduction'>Introduction</a></li>
+<li><a href='#CodingStandards-FileNaming'>File Naming</a></li>
+<li><a href='#CodingStandards-FileLocations'>File Locations</a></li>
+<li><a href='#CodingStandards-FileHeader'>File Header</a></li>
+<li><a href='#CodingStandards-BasicTypes'>Basic Types</a></li>
+<li><a href='#CodingStandards-ClassicTypes'>Classic Types</a></li>
+<li><a href='#CodingStandards-NamingConvention'>Naming Convention</a></li>
+<li><a href='#CodingStandards-CodingStyle'>Coding Style</a>
+<ul class='toc-indentation'>
+<li><a href='#CodingStandards-Indentation'>Indentation</a></li>
+<li><a href='#CodingStandards-Braces'>Braces</a></li>
+<li><a href='#CodingStandards-Comments'>Comments</a></li>
+</ul>
+</li>
+</ul>
+</div></p><h1 id="CodingStandards-Introduction">Introduction</h1><p>This document defines and formalizes the presentation and redaction of all source files. A strict adherence to these conventions is required to ensure a readable and understandable code.</p><h1 id="CodingStandards-FileNaming">File Naming</h1><p>There are very few restrictions on file names and locations. The following rules are expected:</p><ul><li>Files must end with the appropriate suffix:<br/><ul><li><strong>cpp</strong> for ANSI C++ code</li><li><strong>c</strong> for ANSI C code</li><li><strong>h</strong> for included declarations</li></ul></li><li>Significant, <strong>English</strong>, file names. Length is not capped but should be kept within reasonable bounds.</li><li><strong>No spaces or uppercase letters</strong>. If the name is composed of separate, discrete, words the <strong>underline</strong> character is used instead of a space as the separator.</li></ul><h1 id="CodingStandards-FileLocations">File Locations</h1><p>A quick check of the source directory will show how files are organized within the source tree. The sources are organized in two levels.</p><p>The first level specifies which part of the platform the source belongs to:</p><ul><li>nel</li><li>nelns</li><li>tool</li><li>snowballs2</li><li>ryzom</li></ul><p>The second level specifies the types of data:</p><ul><li>include</li><li>src</li><li>samples</li></ul><p>or</p><ul><li>client</li><li>tools</li><li>server</li></ul><p>NOTE: The directory include only contains public headers, if you have private headers put them in src.</p><p><span style="color: rgb(72,72,72);">The third level specifies which logical part the file belongs to:</span></p><ul><li>3d</li><li>misc</li><li>net</li></ul><p>This applies to basic source as well as include files, who are in a separate include tree and never along their source code files. Thus, an include declaration would be:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">#include &quot;nel/misc/steam.h&quot; </pre>
+</div></div><p> </p><h1 id="CodingStandards-FileHeader">File Header</h1><p>All code files must begin with a specific header. The model of that header is defined in headers.txt in the documentation directory. It is recommended that people include that file immediately when starting a new file.</p><h1 id="CodingStandards-BasicTypes">Basic Types</h1><p>Integral Types</p><ul><li>The first letter specifies <strong>s</strong> for signed integers or <strong>u</strong> for unsigned integers. It is not possible to specify a <strong>dont care sign</strong> integer.</li><li>The next three letters are <strong>int</strong>.</li><li>The type ends with the number of bits used to represent the integral type, or nothing to specify an integer that is at least 32 bits wide.</li></ul><p>Examples: uint8 (unsigned 8 bit integer), sint64 (signed 64 bit integer), sint (signed integer of at least 32 bits)</p><h1 id="CodingStandards-ClassicTypes">Classic Types</h1><ul><li><strong>float</strong> (32 bits floating point number, use is discouraged)</li><li><strong>double</strong> (64 bits floating point number)</li><li><strong>bool</strong> (an equivalent to the hypothetical uint1 type)</li><li><strong>void</strong> (empty type)</li><li><strong>char</strong> (ASCII character, not to be confused with uint8/sint8)</li><li><strong>ucchar</strong> (Unicode character, on 16 bits)</li><li><strong>string</strong> (ASCII string)</li><li><strong>ucstring</strong> (Unicode character string, inherited from std::string)</li></ul><p>As a general rule, the classic and sloppy use of short / int / long is <strong>proscribed</strong>, as is using a <strong>char</strong> to represent a 8-bit number, unless this is required to call an external API. a <strong>char</strong> should use only when you want to represent a ASCII character.</p><h1 id="CodingStandards-NamingConvention">Naming Convention</h1><p>All elements will be in their own namespace, which is short, in all uppercase, and consist of a two letter code (NL for NeL), followed by the directory name. Thus an element of the NeL 3D library will be declared in the NL3D namespace.</p><p>The following conventions are applied to names within these namespaces:</p><ul><li>All names must include one or more english words which have relevance to the entity being named. If multiple words are used for a more descriptive naming, all words begin with an uppercase letter, the underscore character is not used to separate words (e.g. Word, FullWord, ComplexQualifiedWord)</li><li><strong>Class methods</strong> start with a lowercase character, e.g. load(), store(), giveMoney()</li><li><strong>Public attributes</strong> of a class start with an uppercase, e.g. Layer, Set, ResourceType</li><li><strong>Local variables and parameters</strong> start with a lowercase letter, e.g. size, x, i</li><li><strong>Structures and Classes</strong> start with the uppercase C letter, then the name starting with an uppercase letter as well, e.g. CTexture, CMyClass</li><li><strong>Interfaces</strong> start with the uppercase I letter, then the name starting with an uppercase letter as well</li><li><strong>Iterators</strong> start with the prefix 'It' (uppercase I, lowercase t), then the name starting with an uppercase letter, e.g. ItTexture</li><li>Other types, enums and the like are prefixed with an uppercase T, then the name.</li><li><strong>Globals function and values</strong> are prefixed by their namespace values, then follow the standard conventions, e.g. NLMISC::createAttribut()</li><li><strong>Preprocessor constants</strong> are in full uppercase, and consist of the namespace, an underscore character, then a name, with underscores as separators, e.g. NLNET_MACRO, NL_OS_UNIX</li></ul><p>Note that there is no difference between variables and constants.</p><h1 id="CodingStandards-CodingStyle">Coding Style</h1><h2 id="CodingStandards-Indentation">Indentation</h2><p>A strong suggestion is to set your tabulation marks to 4 characters, rather than the usual 8. Indentation is always done using tabulations, never with spaces. Make sure your text editor does not replace tabulations with spaces.</p><p>If possible, function, members and variable lists should align the first character of all their names.</p><h2 id="CodingStandards-Braces">Braces</h2><p>Source code is written using a flat style. In this style, the opening and closing curly braces are placed on separate lines (never with code), and at the same indentation as the preceding defining element, while the content of the block enclosed between the braces is indented once from the source. Your code source should look like this:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">class CDummy
+{
+    void dummy (uint32 b)
+    {
+        if (b == 0xDEADBEEF)
+        {
+            // ...
+        }
+    }
+}; </pre>
+</div></div><p> </p><h2 id="CodingStandards-Comments">Comments</h2><p>Comments may use either the C++ style comments //, or the more classic C commenting method. If possible the source must be heavily commented and as many comments as possible must conform to the Doxygen commenting methods so that they can be extracted and reused as software documentation.</p><p>Comment &quot;separators&quot; will be made with a line of repeated star '*' characters. You should not use more than 50 stars to separate.</p><p>The practice of comment blocks, comments where each line begins and end with a star character, to create a &quot;text block&quot; is proscribed.<br/>Final Coding Recommendations</p><p>Even if most of these are obvious recommendations, it is useful to restate these basic principles:</p><ul><li>The use of #define must be restricted. Constants values and macro functions can be expressed directly in C++ using constants and inline functions, and do not require pre-processor definitions.</li><li>The 'using namespace' declaration is proscribed in include files.</li><li>Include files paths, and all other file names should use the '/' character as the directory separator, for portability purposes.</li><li>Use C++ classes, like <strong>string</strong> instead of old school 'char *' C.</li><li>Use the <strong>const</strong> keyword as much as possible.</li></ul>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Ryzom Core Features</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Ryzom Core Features
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 22, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h2 id="RyzomCoreFeatures-GraphicalUserInterface">Graphical User Interface</h2><p>The <strong>GUI</strong> system allows for easy creation of user interfaces using an <strong>xml based</strong> format for layout, and features support for all the common interface controls, as well as scripting through <strong>Lua script</strong>.</p><p>It is possible to <strong>customize the graphical look and feel</strong> of the user interface. The interface controls adapt to the size of the graphics. Textures are packed together, using the interface build tool, in a large sprite sheet, which minimizes draw calls, resulting in high performance.</p><p>In order to allow for localized versions of the game in languages with varying character sets, <strong>Unicode fonts</strong> can be used. Text characters are rendered on demand in the font manager's character cache, so it is not required to build font sprite maps in advance, and your dialogue writers do not need to worry about missing characters. This also makes it possible to use any character in a font at any font size.</p><p>Interfaces can be created inside <strong>resizable and movable windows</strong> with a titlebar, which can also minimize the window to show only the titlebar. Transparency effects can be used to bring specific windows into focus or out of focus into the background.</p><p>All the common interface controls, such as buttons, labels, text boxes, combo boxes, checkboxes, and so on, are available.</p><p>A flexible <strong>general purpuse web browser</strong> component is available, which can be used for easily making more dynamic interfaces such as forums and help pages available ingame. The web browser allows you to use most basic html tags, including images, as well as to invoke client side Lua scripts.</p><p>The interface also <strong>includes a small music player</strong>, with support for common audio formats and playlists, allows the user to play his own music in the background.</p><p>All actions in the user interface can be bound to client commands and Lua scripts, through action handlers, which can be specified in the client code. Content displayed in the user interface can be dynamically linked to the client's network variable database using <strong>conditional expressions</strong>.<br/><strong>Keyboard shortcuts</strong> can be dynamically assigned to the action handlers.</p><h2 id="RyzomCoreFeatures-Networking">Networking</h2><p>Ryzom Core offers a <strong>higly optimized and proven cloud-based networking architecture</strong>. </p><p><strong>Multiple physical machines</strong> can be used together to run a single shard, spread over multiple services. Read more on the <a href="Ryzom-Service-Architecture_884873.html" data-linked-resource-id="884873" data-linked-resource-version="1" data-linked-resource-type="page">Ryzom Service Architecture</a>. The connection between client and server runs over a <strong>bit-packed, bandwidth limited, fixed time rate UDP connection</strong>, with full support for <strong>packet loss management</strong>.</p><p>Up to 255 entities are propagated over the network connection <strong>in realtime under dial-up bandwidth constraints</strong>. This allows for <strong>large scale events</strong>, such as invasions and guild versus guild fights.<br/>Variable data is easily shared between the server and a client, through a tree structured network variable database, that is specified through an XML file. Entries in the database can have conditional expressions attached to them, that allow Lua scripts to be called when one or multiple variables are updated to a specific or any state. It is also possible to link these variables directly into the user interface. The entity properties are also accessible through this database.</p><p>Static text strings are assigned a unique integer identifier, which can be used in the network communication to efficiently reference a string. The client can asynchronously request a string from the server to be displayed in the user interface as soon as the client receives this string. The database uses these identifiers wherever strings, such as player names, need to be sent to the client.</p><p>All direct event messages between server and client are specified in an XML file, and sent over the network using a unique id of minimal size. The version of this message structure file is verified upon connection of a client to the server, so that a client with a different version cannot connect. Messages that are lost over the UDP connection, are automatically resent. Large messages are automatically split up into multiple messages, which are spread over multiple packets, to stay within the bandwidth constraints.</p><h2 id="RyzomCoreFeatures-Sound">Sound</h2><p>The sound system can be graphically debugged from ingame, which allows you to see all the source voices which are currently playing, as well as the bounding boxes of environments, and portals for occlusion and obstruction effects.</p><h2 id="RyzomCoreFeatures-BuiltinGameplay">Builtin Gameplay</h2><p>Write text here: Crafting.<br/>Write text here: Merchants.<br/>Write text here: Guilds.<br/>Write text here: Teaming.<br/>Write text here: PvP.<br/>Write text here: Harvesting.<br/>Write text here: Magic.<br/>Write text here: Guns.<br/>Write text here: Swords.<br/>Write text here: Missions.<br/>Write text here: Knowledge Encyclopedia.<br/>Write text here: Bricks, Spells, etc.</p><h2 id="RyzomCoreFeatures-AI">AI</h2><p>Write text here.</p><h2 id="RyzomCoreFeatures-Worldeditingtools">World editing tools</h2><p>Write text here.<br/>Write text here: Ryzom ring.<br/>Write text here: Worleditor.</p><h2 id="RyzomCoreFeatures-Clientupdates">Client updates</h2><p>Write text here: Files verified, etc.<br/>Write text here: Lzma compressed, deltas, etc.</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

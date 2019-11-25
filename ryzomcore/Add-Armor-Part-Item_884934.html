@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Add Armor Part Item</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Add Armor Part Item
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 11, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="AddArmorPartItem-Addinganarmorpartitemin-game">Adding an armor part item in-game</h1><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648297827 {padding: 0px;}
+div.rbtoc1574648297827 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648297827 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648297827'>
+<ul class='toc-indentation'>
+<li><a href='#AddArmorPartItem-Addinganarmorpartitemin-game'>Adding an armor part item in-game</a>
+<ul class='toc-indentation'>
+<li><a href='#AddArmorPartItem-Description'>Description</a></li>
+<li><a href='#AddArmorPartItem-Step-by-Step'>Step-by-Step</a></li>
+<li><a href='#AddArmorPartItem-Rebuildingthesheetdata'>Rebuilding the sheet data</a></li>
+<li><a href='#AddArmorPartItem-Createitemingameintoinventory'>Create item ingame into inventory</a></li>
+</ul>
+</li>
+</ul>
+</div></p><p>Rough notes, somewhat incomplete, feel free to get this working properly, and clean up this page.</p><h2 id="AddArmorPartItem-Description">Description</h2><p>For adding an armor part, you need to add the sitem sheet, as well as the sbrick used for crafting the item.<br/>When the item is sold by an NPC, or created by force in a player inventory, the sitem is crafted with Fine System Raw Material. (system_fine_mp.sitem or something)<br/>Items like materials don't need a craft plan obviously. See relevant source code for a list on what does and what does not.<br/>Craftable items MUST be prefixed with &quot;ic&quot;, bricks for crafting MUST be preficed with &quot;bc&quot;.</p><p>At first have a look into the georges.cfg. If incorrect, change your RootSearchDirectory to your leveldesign folder, which contains upon other things the &quot;DFN&quot; folder.</p><h2 id="AddArmorPartItem-Step-by-Step">Step-by-Step</h2><ul><li>Open georges exe</li><li>File new form</li><li>Select DFN/game_elem/sitem.dfn as form definition</li><li>Save the form, browse to game_element/sitem/armor/common, create a folder test_armor and save as filename ic_test_trooper_vest.sitem</li><li>Under content, set as parent form game_element/sitem/armor/_parent/_gca_l.sitem, and hit Assign parents</li><li>Save regularly</li><li>Under basics set the name to &quot;test trooper armor vest&quot;</li><li>Set item type to Light vest</li><li>Under EquipmentSlots set Array size to 1</li><li>And set the first equipment slot to Chest</li><li>Under 3d set shape to &quot;CA_HOM_trooper_torse.shape&quot; and shape_female to &quot;CA_HOF_commander_gilet.shape&quot; (check inside the .bnp to see what .shape you have available)</li><li>Set icon to &quot;AR_gilet.tga&quot;</li><li>Save</li><li>Create another form called bc_test_trooper_vest_01.sbrick under game_element/sbrick/ that uses sbrick.dfn</li><li>Under Basics set FamilyId to BCCAEA</li><li>Set action nature to CRAFT</li><li>Set indexinfamily to 1</li><li>Under Client set icon to AR_gilet.tga and iconover to FP_over.tga</li><li>Under faber create set crafted item to ic_test_trooper_vest.sitem</li><li>Set mp1 to armor shell</li><li>set mp2 to armor clip</li><li>Save</li><li>in the ic_test_trooper_vest.sitem basics set craftplan to bc_test_trooper_vest_01.sbrick</li></ul><h2 id="AddArmorPartItem-Rebuildingthesheetdata">Rebuilding the sheet data</h2><ul><li>Rebuild sheet id with following command</li></ul><pre><code class="Plaintext syntaxhl">R:\code\nel\tools\misc\make_sheet_id\ make_sheet_id_r.exe -oL:/leveldesign/game_elem/sheet_id.bin L:/leveldesign/game_elem L:/leveldesign/game_element L:/leveldesign/world </code></pre><ul><li>Rebuild packed sheets for the client, browse to R:\code\ryzom\tools\sheets_packer\ and run sheets_packer_r.exe</li><li>Move the packed_sheets in R:\code\ryzom\client\data to the user folder of your Ryzom Core client</li><li>Copy the sheet_id.bin also to your user folder</li></ul><ul><li>Delete all the packed sheets for the server, and launch the shard, and try to connect with client</li></ul><ul><li>Before launching AIS, you can add the sitem to a merchant npc, or you can use ingame admin command to get item in your inventory</li></ul><p>Note: Currently after rebuilding client packed sheets, it seems player character heads are missing</p><h2 id="AddArmorPartItem-Createitemingameintoinventory">Create item ingame into inventory</h2><ul><li>Connect with your client</li><li>On EGS use command setPriv 1 :DEV:</li><li>Select yourself ingame</li><li>Do /a createItemInBag ic_test_trooper_vest.sitem 1 25</li></ul>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

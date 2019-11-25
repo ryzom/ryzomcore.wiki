@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Configuring Ryzom API</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-Code_24248347.html">Build Source Code</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-on-Linux_884840.html">Build Source on Linux</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Configure-Linux-Web-Services_884905.html">Configure Linux Web Services</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Configuring Ryzom API
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Feb 12, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648403467 {padding: 0px;}
+div.rbtoc1574648403467 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648403467 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648403467'>
+<ul class='toc-indentation'>
+<li><a href='#ConfiguringRyzomAPI-ConfiguringtheRyzomAPI'>Configuring the Ryzom API</a>
+<ul class='toc-indentation'>
+<li><a href='#ConfiguringRyzomAPI-ConfiguringtheWebServer'>Configuring the Web Server</a></li>
+<li><a href='#ConfiguringRyzomAPI-ConfiguringtheAPI'>Configuring the API</a>
+<ul class='toc-indentation'>
+<li><a href='#ConfiguringRyzomAPI-ModifytheServerConfig'>Modify the Server Config</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href='#ConfiguringRyzomAPI-ConfiguringtheRyzomApp'>Configuring the Ryzom App</a>
+<ul class='toc-indentation'>
+<li><a href='#ConfiguringRyzomAPI-ConfiguringtheWebServer.1'>Configuring the Web Server</a></li>
+<li><a href='#ConfiguringRyzomAPI-ConfiguringtheApp'>Configuring the App</a></li>
+</ul>
+</li>
+<li><a href='#ConfiguringRyzomAPI-BuildtheDatabase'>Build the Database</a></li>
+<li><a href='#ConfiguringRyzomAPI-ClientConfiguration'>Client Configuration</a></li>
+<li><a href='#ConfiguringRyzomAPI-Troubleshooting'>Troubleshooting</a>
+<ul class='toc-indentation'>
+<li><a href='#ConfiguringRyzomAPI-Tableplayersnotfound'>Table players not found</a></li>
+<li><a href='#ConfiguringRyzomAPI-Brokenimagesatloginscreen'>Broken images at login screen</a></li>
+</ul>
+</li>
+</ul>
+</div></p><h1 id="ConfiguringRyzomAPI-ConfiguringtheRyzomAPI">Configuring the Ryzom API</h1><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>You will need to configure the Ryzom API before you configure the Ryzom App, as the App is dependent upon the API.</p></div></div><h2 id="ConfiguringRyzomAPI-ConfiguringtheWebServer">Configuring the Web Server</h2><p>First you will need to create a new virtual host for the web server. It is important to note that the Ryzom API and App make the assumption that you will have a fully qualified sub-domain associated with each of them. It is not tested on a local installation at this point.</p><p>First create your new vitrual host configuration in Apache.</p><div class="panel" style="border-style: dashed;border-width: 1px;"><div class="panelHeader" style="border-bottom-width: 1px;border-bottom-style: dashed;"><b>Example Ryzom API Site</b></div><div class="panelContent">
+<pre>######################<br/>#   Ryzom API Site   #<br/>######################<br/>&lt;VirtualHost *:80&gt;<br/>  &lt;Directory &quot;/home/username/ryzom/code/web/&quot;&gt;<br/>    Options -Indexes FollowSymLinks MultiViews<br/>    IndexOptions FancyIndexing FoldersFirst NameWidth=*<br/>    AllowOverride All<br/>    Order allow,deny<br/>    Allow from all<br/>  &lt;/Directory&gt;<br/>  ServerAdmin admin@localhost</pre><pre> </pre><pre>  DocumentRoot /home/username/ryzom/code/web/api</pre><pre>  ServerName api.domain.org<br/>&lt;/VirtualHost&gt;</pre>
+</div></div><h2 id="ConfiguringRyzomAPI-ConfiguringtheAPI">Configuring the API</h2><p>Next you will need to copy the default configuration files for use:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">cd $RYZOM_PATH/../web/api
+cp ./server/config.php.default ./server/config.php
+cp ./client/config.php.default ./client/config.php
+cp ./common/config.php.default ./common/config.php</pre>
+</div></div><h3 id="ConfiguringRyzomAPI-ModifytheServerConfig">Modify the Server Config</h3><p>You will need to modify the following variables in the <em>server/config.php</em> file:</p><ul><li>RYAPI_SHARDID - this should be set to your shard ID - the default is 301.</li><li>RYAPI_NELDB_PASS - set this to blank if you're using the default shard privilege script.</li><li>RYZOM_WEBDB_LOGIN - set this to <em>webdb</em> or if you're an advanced user set it to a user of your choice.</li><li>RYZOM_WEBDB_PASS - set this to blank or if you're an advanced user set it to a password of your choice.</li></ul><p>You will need to modify the following code in the <em>common/config.php</em> file so that the URL matches where your API and App will be hosted:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: php; gutter: false; theme: Confluence" data-theme="Confluence"># Make sure you change this from client to server
+define(&#39;RYAPI_MODE&#39;, &#39;server&#39;);
+ 
+// Url where the api is
+define(&#39;RYAPI_URL&#39;, &#39;http://api.domain.org/&#39;);
+/* ... skip some code ... */
+// used by &quot;home&quot; link
+if (!defined(&#39;RYAPP_URL&#39;))
+        define(&#39;RYAPP_URL&#39;, &#39;http://app.domain.org/&#39;);</pre>
+</div></div><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>We still need documentation regarding:</p><ul><li>RYAPI_COOKIE_KEY</li><li>RYAPI_EGS_SALT</li></ul></div></div><p> </p><h1 id="ConfiguringRyzomAPI-ConfiguringtheRyzomApp">Configuring the Ryzom App</h1><h2 id="ConfiguringRyzomAPI-ConfiguringtheWebServer.1">Configuring the Web Server</h2><p>First you will need to create a new virtual host for the web server. It is important to note that the Ryzom API and App make the assumption that you will have a fully qualified sub-domain associated with each of them. It is not tested on a local installation at this point.</p><p>First create your new vitrual host configuration in Apache.</p><div class="panel" style="border-style: dashed;border-width: 1px;"><div class="panelHeader" style="border-bottom-width: 1px;border-bottom-style: dashed;"><b>Example Ryzom API Site</b></div><div class="panelContent">
+<pre>######################<br/>#   Ryzom App Site   #<br/>######################<br/>&lt;VirtualHost *:80&gt;<br/>  &lt;Directory &quot;/home/username/ryzom/code/web/&quot;&gt;<br/>    Options -Indexes FollowSymLinks MultiViews<br/>    IndexOptions FancyIndexing FoldersFirst NameWidth=*<br/>    AllowOverride All<br/>    Order allow,deny<br/>    Allow from all<br/>  &lt;/Directory&gt;<br/>  ServerAdmin admin@localhost</pre><pre> </pre><pre>  DocumentRoot /home/username/ryzom/code/web/app</pre><pre> </pre><pre>  # The client hard codes /start/ into the WebIG launch URL.</pre><pre>  Alias /start/ /home/username/ryzom/code/web/app/</pre><pre> </pre><pre>  ServerName app.domain.org<br/>&lt;/VirtualHost&gt;</pre>
+</div></div><h2 id="ConfiguringRyzomAPI-ConfiguringtheApp">Configuring the App</h2><p>Next you will need to copy the default configuration file for use:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: bash; gutter: false; theme: Confluence" data-theme="Confluence">cd $RYZOM_PATH/../web/app
+cp ./config.php.default ./config.php</pre>
+</div></div><p>Once copied you will want to edit it and define the RYAPP_URL variable.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: php; gutter: false; theme: Confluence" data-theme="Confluence">define(&#39;RYAPP_URL&#39;, &#39;http://app.domain.org/&#39;);</pre>
+</div></div><p> </p><h1 id="ConfiguringRyzomAPI-BuildtheDatabase">Build the Database</h1><p>You will need to execute two scripts to build the basic API database and the test application database. </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">mysql -u root -p &lt; $RYZOM_PATH/../web/create_webig.sql
+mysql -u root -p &lt; $RYZOM_PATH/../web/app/app_test/create.sql</pre>
+</div></div><p>Next execute the following to grant the <em>webdb</em> user access, using the values you set earlier in the setup. First open MySQL up and then execute the following:</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">GRANT ALL ON webig.* TO webdb@localhost;
+GRANT ALL ON app_test.* TO webdb@localhost;</pre>
+</div></div><h1 id="ConfiguringRyzomAPI-ClientConfiguration">Client Configuration</h1><p>For the client you will need to add or change the following configuration variables:</p><div class="panel" style="border-width: 1px;"><div class="panelContent">
+<pre>WebIgMainDomain = &quot;app.domain.org&quot;;</pre><pre>// The list of domains the client will trust and execute Lua scripts from.</pre><pre>WebIgTrustedDomains = { &quot;app.domain.org&quot;, &quot;api.domain.org&quot;, &quot;shard.domain.org&quot; };</pre>
+</div></div><p> </p><h1 id="ConfiguringRyzomAPI-Troubleshooting">Troubleshooting</h1><h2 id="ConfiguringRyzomAPI-Tableplayersnotfound">Table players not found</h2><p>Problem: If you receive the following error:</p><div class="panel" style="border-width: 1px;"><div class="panelContent">
+<pre>PHP Notice:  Use of undefined constant RYAPI_WEBDB_PASS - assumed 'RYAPI_WEBDB_PASS' in /home/username/ryzomcore/web/api/common/db_lib.php on line 136</pre>
+</div></div><p>Solution: You need to ensure that the RYAPI_MODE is set to <em>server</em>. The <em>client</em> mode is intended for remote third-party API use.</p><h2 id="ConfiguringRyzomAPI-Brokenimagesatloginscreen">Broken images at login screen</h2><p>Problem: When you go to the login screen you see the input boxes with a black background but no images.</p><p>Solution: In your <em>api/common/config.php</em> and your <em>app/config.php</em> ensure that the <em>URL</em> fields have a trailing slash, e.g. <em>http://api.domain.org<strong>/</strong></em></p><p> </p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

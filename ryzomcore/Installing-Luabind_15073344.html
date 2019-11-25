@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Installing Luabind</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-Code_24248347.html">Build Source Code</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-on-Mac_884844.html">Build Source on Mac</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Installing Luabind
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified by <span class='editor'> Cédric Ochs</span> on Dec 01, 2015
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648404477 {padding: 0px;}
+div.rbtoc1574648404477 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648404477 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648404477'>
+<ul class='toc-indentation'>
+<li><a href='#InstallingLuabind-AvailableSourceCodeLocations'>Available Source Code Locations</a></li>
+<li><a href='#InstallingLuabind-InstallingLuabindonMacOSX'>Installing Luabind on Mac OS X</a>
+<ul class='toc-indentation'>
+<li><a href='#InstallingLuabind-Downloadingthesourcecode'>Downloading the source code</a></li>
+<li><a href='#InstallingLuabind-Buildingthesourcecode'>Building the source code</a></li>
+<li><a href='#InstallingLuabind-Installingthebinaries'>Installing the binaries</a></li>
+</ul>
+</li>
+<li><a href='#InstallingLuabind-InstallingLuabindonLinux...'>Installing Luabind on Linux...</a>
+<ul class='toc-indentation'>
+<li><a href='#InstallingLuabind-Installinglua'>Installing lua</a></li>
+<li><a href='#InstallingLuabind-Gettingthesource'>Getting the source</a></li>
+<li><a href='#InstallingLuabind-Extractthesource'>Extract the source</a></li>
+<li><a href='#InstallingLuabind-Buildingandinstalling'>Building and installing</a>
+<ul class='toc-indentation'>
+<li><a href='#InstallingLuabind-AllCMakeplatforms'>All CMake platforms</a></li>
+<li><a href='#InstallingLuabind-OnUbuntu10.04'>On Ubuntu 10.04</a></li>
+<li><a href='#InstallingLuabind-OnGentoo'>On Gentoo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div></p><h2 id="InstallingLuabind-AvailableSourceCodeLocations">Available Source Code Locations</h2><p>The guides below give more specific recommendations but here is a list of the available source code locations.</p><ul><li><a href="http://hg.kervala.net/packaging/file" class="external-link" rel="nofollow">http://hg.kervala.net/packaging/file</a> (This is luabind with cmake but without the need of using bjam)</li><li><a href="http://sunet.dl.sourceforge.net/project/luabind/luabind/0.9/luabind-0.9.tar.gz" style="line-height: 1.4285715;" class="external-link" rel="nofollow">http://sunet.dl.sourceforge.net/project/luabind/luabind/0.9/luabind-0.9.tar.gz</a> (Legacy version that uses bjam)</li><li><a href="https://bitbucket.org/rti/ryzom-core-luabind/src" style="line-height: 1.4285715;" class="external-link" rel="nofollow">https://bitbucket.org/rti/ryzom-core-luabind/src</a></li></ul><h2 id="InstallingLuabind-InstallingLuabindonMacOSX"><a href="https://bitbucket.org/rti/ryzom-core-luabind/src" class="external-link" rel="nofollow">Installing Luabind on Mac OS X</a></h2><p>Since luabind is not available from macports you need to install it separately. Here follows a short summary of how to install luabind on Mac OS X.</p><h3 id="InstallingLuabind-Downloadingthesourcecode">Downloading the source code</h3><p>hg clone <a href="http://hg.kervala.net/luabind" class="external-link" rel="nofollow">http://hg.kervala.net/luabind</a><br/>hg clone <a href="http://hg.kervala.net/cmake" class="external-link" rel="nofollow">http://hg.kervala.net/cmake</a></p><p>export CMAKE_MODULE_PATH=$(pwd)/cmake/modules</p><h3 id="InstallingLuabind-Buildingthesourcecode">Building the source code</h3><p>Be sure to build a static library. Strange errors might occur otherwise. (see #1212)<br/>This is done in cmake with the switch WITH_STATIC set to ON (see below).</p><p>Open a terminal and write the following lines, assuming you downloaded the file as described above:</p><p>cd luabind<br/>mkdir build<br/>cd build<br/>cmake -DWITH_SHARED=OFF -DWITH_STATIC=ON -G &quot;Unix Makefiles&quot; ..<br/>make</p><h3 id="InstallingLuabind-Installingthebinaries">Installing the binaries</h3><p>sudo make install</p><p>When the command has executed successfully the installation is complete.</p><h2 id="InstallingLuabind-InstallingLuabindonLinux...">Installing Luabind on Linux...</h2><p>Certain Linux Distributions does not provide luabind so here follows a short summary how to install luabind on a Unix like system.</p><h3 id="InstallingLuabind-Installinglua">Installing lua</h3><p>To build luabind, you need liblua. Install it:</p><p>sudo port install lua</p><p>On Ubuntu 10.04:<br/>sudo apt-get install liblua5.1-0-dev<br/>On CentOS 5+</p><p>yum install lua-devel</p><h3 id="InstallingLuabind-Gettingthesource">Getting the source</h3><p>While writing this, the most current version is 0.9. Get it!</p><p>On Linux:</p><p>wget <a href="http://sunet.dl.sourceforge.net/project/luabind/luabind/0.9/luabind-0.9.tar.gz" class="external-link" rel="nofollow">http://sunet.dl.sourceforge.net/project/luabind/luabind/0.9/luabind-0.9.tar.gz</a><br/>Alternativly, you can take the source on Kervala's repository</p><p><a href="http://hg.kervala.net/packaging/file/" class="external-link" rel="nofollow">http://hg.kervala.net/packaging/file/</a><br/>Here is a clone on bitbucket:</p><p>hg clone <a href="https://bitbucket.org/rti/ryzom-core-luabind" class="external-link" rel="nofollow">https://bitbucket.org/rti/ryzom-core-luabind</a><br/>That version includes a cmake config and allows to build a debian package.</p><h3 id="InstallingLuabind-Extractthesource">Extract the source</h3><p>tar zxf luabind-0.9.tar.gz</p><h3 id="InstallingLuabind-Buildingandinstalling">Building and installing</h3><h4 id="InstallingLuabind-AllCMakeplatforms">All CMake platforms</h4><p>If you downloaded sources from <a href="http://hg.kervala.net/packaging/file/" class="external-link" rel="nofollow">http://hg.kervala.net/packaging/file/</a> or <a href="https://bitbucket.org/rti/ryzom-core-luabind/src" class="external-link" rel="nofollow">https://bitbucket.org/rti/ryzom-core-luabind/src</a>, you just need to type</p><p>cd luabind<br/>mkdir build<br/>cd build<br/>cmake ..</p><p># with STLport, append: -DWITH_STLPORT=ON<br/># in static, append: -DWITH_STATIC=ON</p><p>make<br/>sudo make install</p><h4 id="InstallingLuabind-OnUbuntu10.04">On Ubuntu 10.04</h4><p>install boost build:</p><p>sudo apt-get install boost-build libboost-dev<br/>and compile / install with the following command:</p><p>sudo bjam --prefix=/usr/local install</p><h4 id="InstallingLuabind-OnGentoo">On Gentoo</h4><p>if boost-build package is not installed:</p><p>sudo emerge boost-build -av<br/>and compile /install with the following command: (replace 1_41 by your version of bjam)</p><p>sudo bjam-1_41 --prefix=/usr/local install</p><p>check if lib is named correctly. <br/>ls /usr/local/lib/libluabind*.so</p><p>if lib is named libluabindd.so create a symlink<br/>sudo ln -s /usr/local/lib/libluabindd.so /usr/local/lib/libluabind.so<br/><br/></p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

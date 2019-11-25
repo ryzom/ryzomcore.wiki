@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Create External Libs</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Build-Source-Code_24248347.html">Build Source Code</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Create External Libs
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span> on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648406208 {padding: 0px;}
+div.rbtoc1574648406208 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648406208 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648406208'>
+<ul class='toc-indentation'>
+<li><a href='#CreateExternalLibs-Windows'>Windows</a>
+<ul class='toc-indentation'>
+<li><a href='#CreateExternalLibs-libvorbis&amp;libogg'>libvorbis &amp; libogg</a></li>
+<li><a href='#CreateExternalLibs-openal'>openal</a></li>
+<li><a href='#CreateExternalLibs-s3'>s3</a></li>
+<li><a href='#CreateExternalLibs-curl'>curl</a></li>
+<li><a href='#CreateExternalLibs-mysql&amp;zlib'>mysql &amp; zlib</a></li>
+<li><a href='#CreateExternalLibs-lua'>lua</a></li>
+<li><a href='#CreateExternalLibs-luabind'>luabind</a></li>
+<li><a href='#CreateExternalLibs-FreeType2'>FreeType2</a></li>
+<li><a href='#CreateExternalLibs-ODE'>ODE</a></li>
+<li><a href='#CreateExternalLibs-STLport'>STLport</a></li>
+<li><a href='#CreateExternalLibs-libjpeg'>libjpeg</a></li>
+<li><a href='#CreateExternalLibs-libxml2'>libxml2</a></li>
+<li><a href='#CreateExternalLibs-eax'>eax</a></li>
+<li><a href='#CreateExternalLibs-fmod'>fmod</a></li>
+<li><a href='#CreateExternalLibs-GL'>GL</a></li>
+</ul>
+</li>
+<li><a href='#CreateExternalLibs-Linux'>Linux</a></li>
+</ul>
+</div></p><p>This page will explain, step by step, how the external libraries are compiled.</p><p>You should always use the external package that is located in the <a class="external-link" href="http://dev.ryzom.com/projects/list_files/nel" rel="nofollow">File</a> tab so you can ignore the following text.</p><p>If you want to create an new external package or compile an external library manually, read the following text.</p><p><a name="Windows" rel="nofollow"></a></p><h1 id="CreateExternalLibs-Windows">Windows</h1><p><a name="libvorbis-38-libogg" rel="nofollow"></a></p><h2 id="CreateExternalLibs-libvorbis&amp;libogg">libvorbis &amp; libogg</h2><ul><li>Download sources <a class="external-link" href="http://xiph.org/downloads/" rel="nofollow">http://xiph.org/downloads/</a></li><li>Unzip</li><li>open XXX/win32/XXX.sln</li><li>compile projects in release</li></ul><p><a name="openal" rel="nofollow"></a></p><h2 id="CreateExternalLibs-openal">openal</h2><ul><li>Download &quot;OpenAL SDK for Windows&quot; here <a class="external-link" href="http://developer.creative.com/landing.asp?cat=1&amp;sbcat=31&amp;top=38" rel="nofollow">http://developer.creative.com/landing.asp?cat=1&amp;sbcat=31&amp;top=38</a></li><li>Unzip</li></ul><p><a name="s3" rel="nofollow"></a></p><h2 id="CreateExternalLibs-s3">s3</h2><ul><li>Extracted from nevrax.org download because this lib doesn't exist anymore</li></ul><p><a name="curl" rel="nofollow"></a></p><h2 id="CreateExternalLibs-curl">curl</h2><ul><li>Download sources <a class="external-link" href="http://curl.haxx.se/download.html" rel="nofollow">http://curl.haxx.se/download.html</a></li><li>Unzip</li><li>rename to curl</li><li>Comment or remove <code>HAVE_GMTIME_R</code> and add <code>#define HTTP_ONLY 1</code> in lib/config-win32.h</li><li>For win2000 compatibility, add <code>#include &lt;wspiapi.h&gt;</code> after <code>#include &lt;ws2tcpip.h&gt;</code> in lib/setup.h</li><li>Open a dos command (visual studio cmd)</li><li><code>C:\code\external9_raw\curl</code></li><li><code>nmake vc-ssl-zlib RTLIBCFG=dynamic</code></li></ul><p><a name="mysql-38-zlib" rel="nofollow"></a></p><h2 id="CreateExternalLibs-mysql&amp;zlib">mysql &amp; zlib</h2><ul><li>Download Windows Source (zip) <a class="external-link" href="http://dev.mysql.com/downloads" rel="nofollow">http://dev.mysql.com/downloads</a></li><li>Unzip</li><li>rename root directory to mysql</li><li>comment or remove the define in <code>include\config-win.h #define HAVE_OPENSSL 1</code><br/> and <code>#define HAVE_YASSL 1</code></li><li>Open mysql.sln in root directory</li><li>Select mysqlclient</li><li>Select Release mode</li><li>Compile</li></ul><p><a name="lua" rel="nofollow"></a></p><h2 id="CreateExternalLibs-lua">lua</h2><ul><li>Download lua5_0_3_Win32_vc8_lib.zip here <a class="external-link" href="http://luaforge.net/frs/?group_id=110" rel="nofollow">http://luaforge.net/frs/?group_id=110</a></li><li>Unzip et voila</li></ul><p><a name="luabind" rel="nofollow"></a></p><h2 id="CreateExternalLibs-luabind">luabind</h2><ul><li>Download boost 1.30 <a class="external-link" href="http://ovh.dl.sourceforge.net/sourceforge/boost/boost_1_30_0.tar.gz" rel="nofollow">http://ovh.dl.sourceforge.net/sourceforge/boost/boost_1_30_0.tar.gz</a></li><li>Download luabind0.6 <a class="external-link" href="http://ovh.dl.sourceforge.net/sourceforge/luabind/luabind-b6.tar.gz" rel="nofollow">http://ovh.dl.sourceforge.net/sourceforge/luabind/luabind-b6.tar.gz</a></li><li>Add <code>#include &quot;lauxlib.h&quot;</code> in the cpp</li><li>Make</li></ul><p><a name="FreeType2" rel="nofollow"></a></p><h2 id="CreateExternalLibs-FreeType2">FreeType2</h2><ul><li>Download <a class="external-link" href="http://sourceforge.net/project/showfiles.php?group_id=3157" rel="nofollow">http://sourceforge.net/project/showfiles.php?group_id=3157</a></li><li>Rename to freetype</li><li>Open <code>freetype\builds\win32\visualc\freetype.sln</code></li><li>Select &quot;Release Multithread&quot; mode</li><li>Compile</li></ul><p><a name="ODE" rel="nofollow"></a></p><h2 id="CreateExternalLibs-ODE">ODE</h2><p>It uses the SVN tag <a class="external-link" href="https://opende.svn.sourceforge.net/svnroot/opende/tags/0.8" rel="nofollow">https://opende.svn.sourceforge.net/svnroot/opende/tags/0.8</a><br/>(now we use dSingle, let's try to see if it works)</p><ul><li>Copy config-default.h from ode\build to ode\include\ode</li><li>Verify that trimesh enabled and opcode defined are set to 1</li><li>Open ode\build\vs2005\ode.sln</li><li>Select ReleaseLib</li><li>Change the runtime library from Multithread DLL to Multithread</li><li>Compile</li><li>Select DebugLib</li><li>Change the runtime library from Multithread Debug DLL to Multithread Debug</li><li>Compile</li></ul><p><a name="STLport" rel="nofollow"></a></p><h2 id="CreateExternalLibs-STLport">STLport</h2><ul><li>Download the last version from <a class="external-link" href="http://sourceforge.net/project/showfiles.php?group_id=146814" rel="nofollow">http://sourceforge.net/project/showfiles.php?group_id=146814</a></li><li>Open a dos command (visual studio cmd)</li><li><code>cd D:\code\external9_raw\STLport</code></li><li><code>configure msvc9 --rtl-dynamic</code></li><li><code>cd build\lib</code></li><li>uncomment in <code>stlport/stl/config/host.h #define _STLP_USE_STATIC_LIB</code></li><li><code>nmake clean install</code></li></ul><p><a name="libjpeg" rel="nofollow"></a></p><h2 id="CreateExternalLibs-libjpeg">libjpeg</h2><ul><li>Download: <a class="external-link" href="http://www.ijg.org/files/jpegsrc.v6b.tar.gz" rel="nofollow">http://www.ijg.org/files/jpegsrc.v6b.tar.gz</a></li><li>Rename jconfig.vc into jconfig.h</li><li>Edit makefile.vc and add a '-' before the $(RM) to avoid the makefile error during deleting non existing file</li><li>Open a dos command (visual studio cmd)</li><li><code>cd C:\code\external9_raw\jpeg-6b</code></li><li>Execute &quot;<code>nmake /f makefile.vc</code>&quot;</li></ul><p><a name="libxml2" rel="nofollow"></a></p><h2 id="CreateExternalLibs-libxml2">libxml2</h2><p>It uses the SVN tag <a href="http://svn.gnome.org/svn/libxml2/tags/LIBXML2_2_6_27" class="external-link" rel="nofollow">http://svn.gnome.org/svn/libxml2/tags/LIBXML2_2_6_27</a><br/><a class="external-link" href="http://svn.gnome.org/viewcvs/libxml2/tags/LIBXML2_2_6_27" rel="nofollow">http://svn.gnome.org/viewcvs/libxml2/tags/LIBXML2_2_6_27</a></p><ul><li>Open a dos command (visual studio cmd)</li><li><code>cd C:\code\external9_raw\libxml2\win32</code></li><li>@cscript configure.js compiler=msvc debug=no iconv=no zlib=no static=no dynruntime=yes http=no ftp=no</li><li><code>nmake /f Makefile.msvc libxmla</code></li></ul><p><a name="eax" rel="nofollow"></a></p><h2 id="CreateExternalLibs-eax">eax</h2><p>download: <a class="external-link" href="http://developer.creative.com/articles/article.asp?at=1&amp;sbcat=31&amp;top=8&amp;aid=138&amp;file=EAX20SDK.exe" rel="nofollow">http://developer.creative.com/articles/article.asp?at=1&amp;sbcat=31&amp;top=8&amp;aid=138&amp;file=EAX20SDK.exe</a></p><ul><li>Installed</li><li>Copied manually files to C:\code\external9_raw*</li></ul><p><a name="fmod" rel="nofollow"></a></p><h2 id="CreateExternalLibs-fmod">fmod</h2><ul><li>install the latest version fmod ex</li><li>manually copy file from programfile/fmod/api to fmodapiex</li><li>unzip fmod3 into fmodapi3</li></ul><p><a name="GL" rel="nofollow"></a></p><h2 id="CreateExternalLibs-GL">GL</h2><ul><li>Download glext.h, glxext.h and wglext.h from : <a class="external-link" href="http://www.opengl.org/registry/" rel="nofollow">http://www.opengl.org/registry/</a></li><li>Copied manually in C:\code\external9_raw\GL</li></ul><p><a name="Linux" rel="nofollow"></a></p><h1 id="CreateExternalLibs-Linux">Linux</h1><ol><li>CURL<br/>wget <a class="external-link" href="http://curl.haxx.se/download/curl-7.17.1.tar.gz" rel="nofollow">http://curl.haxx.se/download/curl-7.17.1.tar.gz</a><br/>tar zxvf curl-7.17.1.tar.gz<br/>mv curl-7.17.1 curl<br/>cd curl<br/>CC=&quot;gcc -fno-stack-protector&quot; ./configure --prefix=$HOME/cvs/external/inst --enable-shared=no --enable-static --without-ssl --without-zlib --disable-ipv6 --without-libidn<br/>make clean<br/>make<br/>make install<br/>cd ..</li></ol><ol><li>ZLIB<br/>wget <a class="external-link" href="http://www.gzip.org/zlib/zlib-1.2.3.tar.gz" rel="nofollow">http://www.gzip.org/zlib/zlib-1.2.3.tar.gz</a><br/>tar zxvf zlib-1.2.3.tar.gz<br/>mv zlib-1.2.3 zlib<br/>cd zlib<br/>#MAC CFLAGS=&quot;-mmacosx-version-min=10.4 -isysroot /Developer/SDKs/MacOSX10.4u.sdk/ -arch i386 -arch ppc -fno-stack-protector&quot; LDFLAGS=&quot;-mmacosx-version-min=10.4 -isysroot /Developer/SDKs/MacOSX10.4u.sdk/ -Wl,-syslibroot,/Developer/SDKs/MacOSX10.4u.sdk/ -arch i386 -arch ppc&quot; ./configure --prefix=$HOME/cvs/external/inst<br/>CC=&quot;gcc -fno-stack-protector&quot; ./configure --prefix=$HOME/cvs/external/inst<br/>make clean<br/>make<br/>make install<br/>cd ..</li></ol><ol><li>LUA<br/>wget <a class="external-link" href="http://www.lua.org/ftp/lua-5.1.2.tar.gz" rel="nofollow">http://www.lua.org/ftp/lua-5.1.2.tar.gz</a><br/>tar zxvf lua-5.1.2.tar.gz<br/>mv lua-5.1.2 lua<br/>cd lua<br/>#MAC emacs src/Makefile -&gt; add -mmacosx-version-min=10.4 -isysroot /Developer/SDKs/MacOSX10.4u.sdk/ -arch i386 -arch ppc -fno-stack-protector à CFLAGS<br/>#MAC emacs src/Makefile -&gt; add -mmacosx-version-min=10.4 -isysroot /Developer/SDKs/MacOSX10.4u.sdk/ -Wl,-syslibroot,/Developer/SDKs/MacOSX10.4u.sdk/ -arch i386 -arch ppc to LIB<br/>#MAC make macosx<br/>#emacs src/Makefile -&gt; add -fno-stack-protector à CFLAGS<br/>make clean<br/>make linux<br/>make install INSTALL_TOP=$HOME/cvs/external/inst<br/>cd ..</li></ol><ol><li>FREETYPE<br/>wget <a class="external-link" href="http://download.savannah.gnu.org/releases/freetype/freetype-2.3.5.tar.gz" rel="nofollow">http://download.savannah.gnu.org/releases/freetype/freetype-2.3.5.tar.gz</a><br/>tar zxvf freetype-2.3.5.tar.gz<br/>mv freetype-2.3.5 freetype2<br/>cd freetype2<br/>#MAC CFLAGS=&quot;-mmacosx-version-min=10.4 -isysroot /Developer/SDKs/MacOSX10.4u.sdk/ -arch i386 -arch ppc -fno-stack-protector&quot; LDFLAGS=&quot;-mmacosx-version-min=10.4 -isysroot /Developer/SDKs/MacOSX10.4u.sdk/ -Wl,-syslibroot,/Developer/SDKs/MacOSX10.4u.sdk/ -arch i386 -arch ppc&quot; ./configure --prefix=$HOME/cvs/external/inst --enable-shared=no --enable-static<br/>CC=&quot;gcc -fno-stack-protector&quot; ./configure --prefix=$HOME/cvs/external/inst --enable-static --enable-shared=no<br/>make clean<br/>make all install<br/>cp $HOME/cvs/external/inst/include/ft2build.h $HOME/cvs/external/inst/include/freetype2/<br/>cd ..</li></ol><ol><li>LIBXML2<br/>wget <a class="external-link" href="ftp://xmlsoft.org/libxml2/libxml2-sources-2.6.31.tar.gz" rel="nofollow">ftp://xmlsoft.org/libxml2/libxml2-sources-2.6.31.tar.gz</a><br/>tar zxvf libxml2-sources-2.6.31.tar.gz<br/>mv libxml2-2.6.31 libxml2<br/>cd libxml2<br/>#MAC CFLAGS=&quot;-mmacosx-version-min=10.4 -isysroot /Developer/SDKs/MacOSX10.4u.sdk/ -arch i386 -arch ppc -fno-stack-protector&quot; LDFLAGS=&quot;-mmacosx-version-min=10.4 -isysroot /Developer/SDKs/MacOSX10.4u.sdk/ -Wl,-syslibroot,/Developer/SDKs/MacOSX10.4u.sdk/ -arch i386 -arch ppc&quot; ./configure --prefix=$HOME/cvs/external/inst --enable-shared=no --disable-dependency-tracking<br/>CC=&quot;gcc -fno-stack-protector&quot; ./configure --prefix=$HOME/cvs/external/inst --enable-shared=no<br/>make clean<br/>make<br/>make install<br/>cd ..</li></ol><ol><li>FMOD<br/>wget <a class="external-link" href="http://www.fmod.org/index.php/release/version/fmodapi41004linux.tar.gz" rel="nofollow">http://www.fmod.org/index.php/release/version/fmodapi41004linux.tar.gz</a><br/>tar zxvf fmodapi41004linux.tar.gz<br/>mv fmodapi41004linux fmodex<br/>cd fmodex<br/>cp -f api/inc/* $HOME/cvs/external/inst/include/<br/>cp -f api/lib/* $HOME/cvs/external/inst/lib/<br/>cd ..</li></ol><ol><li>JPEG<br/>wget <a class="external-link" href="http://www.ijg.org/files/jpegsrc.v6b.tar.gz" rel="nofollow">http://www.ijg.org/files/jpegsrc.v6b.tar.gz</a><br/>tar zxvf jpegsrc.v6b.tar.gz<br/>mv jpeg-6b/ jpeg<br/>cd jpeg/<ol><li>if make install crash, apply this patch <a class="external-link" href="http://www.kyngchaos.com/wiki/macosx:build:libjpeg" rel="nofollow">http://www.kyngchaos.com/wiki/macosx:build:libjpeg</a><br/>#MAC cp /usr/share/libtool/config.sub .<br/>#MAC cp /usr/share/libtool/config.guess .<br/>#MAC CFLAGS=&quot;-mmacosx-version-min=10.4 -isysroot /Developer/SDKs/MacOSX10.4u.sdk/ -fno-stack-protector&quot; LDFLAGS=&quot;-mmacosx-version-min=10.4 -isysroot /Developer/SDKs/MacOSX10.4u.sdk/ -Wl,-syslibroot,/Developer/SDKs/MacOSX10.4u.sdk/&quot; ./configure --prefix=$HOME/cvs/external/inst --enable-shared=no --enable-static<br/>CC=&quot;gcc -fno-stack-protector&quot; ./configure --prefix=$HOME/cvs/external/inst --enable-shared=no --enable-static<br/>make clean<br/>make<br/>make install-lib<br/>make install-headers<br/>cd ..</li></ol></li></ol><ol><li>ODE<br/>wget <a class="external-link" href="http://kent.dl.sourceforge.net/sourceforge/opende/ode-src-0.9.zip" rel="nofollow">http://kent.dl.sourceforge.net/sourceforge/opende/ode-src-0.9.zip</a><br/>unzip ode-src-0.9.zip<br/>mv ode-0.9 ode<br/>cd ode/<br/>CXX=&quot;g++ -fno-stack-protector&quot; ./configure --prefix=$HOME/cvs/external/inst --enable-release --disable-double-precision --with-trimesh=opcode --disable-shared --disable-soname --disable-debug --disable-demos<br/>make clean<br/>make<br/>make install<br/>cd ..<br/>rm inst/lib/libode.so</li></ol>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

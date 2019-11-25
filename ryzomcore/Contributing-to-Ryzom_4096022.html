@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Contributing to Ryzom</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Developer-Guide_24248353.html">Developer Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Contributing to Ryzom
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Feb 07, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648413144 {padding: 0px;}
+div.rbtoc1574648413144 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648413144 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648413144'>
+<ul class='toc-indentation'>
+<li><a href='#ContributingtoRyzom-ThingsToKnow'>Things To Know</a></li>
+<li><a href='#ContributingtoRyzom-OpeningNewIssues'>Opening New Issues</a></li>
+<li><a href='#ContributingtoRyzom-ContributingDocumentation'>Contributing Documentation</a></li>
+<li><a href='#ContributingtoRyzom-ContributingCode'>Contributing Code</a>
+<ul class='toc-indentation'>
+<li><a href='#ContributingtoRyzom-CodeRules'>Code Rules</a></li>
+<li><a href='#ContributingtoRyzom-CommitRules'>Commit Rules</a></li>
+<li><a href='#ContributingtoRyzom-RequestingaPull'>Requesting a Pull</a></li>
+<li><a href='#ContributingtoRyzom-ContributingDirectly'>Contributing Directly</a></li>
+</ul>
+</li>
+<li><a href='#ContributingtoRyzom-BecomingaCoreContributor'>Becoming a Core Contributor</a></li>
+</ul>
+</div></p><h1 id="ContributingtoRyzom-ThingsToKnow">Things To Know</h1><p>There are a handful of things you should be</p><p>When contributing to Ryzom Core you should be familiar with our licensing, coding standards, and how to get ahold of us:</p><ul><li><a href="Ryzom-Licenses_884848.html" data-linked-resource-id="884848" data-linked-resource-version="2" data-linked-resource-type="page">Ryzom Licenses</a></li><li><a href="Coding-Standards_884836.html" data-linked-resource-id="884836" data-linked-resource-version="2" data-linked-resource-type="page">Coding Standards</a></li><li><a href="Contact-Us_884829.html" data-linked-resource-id="884829" data-linked-resource-version="4" data-linked-resource-type="page">Contact Us</a></li></ul><p>All code submissions to Ryzom Core will be licensed under our preferred license, AGLv3. Any code contributions not licensed this way will not be accepted.</p><p>Additionally it cannot be emphasized enough: joining in on our discussions either through the Community page or IRC makes collaborating and contributing to Ryzom Core a lot easier. Check out <a href="Contact-Us_884829.html" data-linked-resource-id="884829" data-linked-resource-version="4" data-linked-resource-type="page">Contact Us</a> for more details!</p><h1 id="ContributingtoRyzom-OpeningNewIssues">Opening New Issues</h1><p>Whether you're a Ryzom Core user, a Ryzom player or a community member everything, except documentation, should start with an issue. There are only a few rules around issues:</p><ul><li>If you don't know the <em>version</em> and <em>milestone</em> combination, <strong>leave version and milestone blank</strong> and one of the core contributors will set it.</li><li>Unless you're assigning an issue to yourself, <strong>do not assign an issue directly to someone.</strong></li><li>Issues require details or they do not get worked on. <strong>Provide detailed descriptions of the problem and if possible logs and stack traces.</strong></li></ul><h1 id="ContributingtoRyzom-ContributingDocumentation">Contributing Documentation</h1><p>ddd</p><h1 id="ContributingtoRyzom-ContributingCode">Contributing Code</h1><h2 id="ContributingtoRyzom-CodeRules">Code Rules</h2><p><a href="Coding-Standards_884836.html" data-linked-resource-id="884836" data-linked-resource-version="2" data-linked-resource-type="page">Coding Standards</a></p><p>EOL Extension: <a href="http://mercurial.selenic.com/wiki/EolExtension" class="external-link" rel="nofollow">http://mercurial.selenic.com/wiki/EolExtension</a></p><h2 id="ContributingtoRyzom-CommitRules">Commit Rules</h2><p><a href="https://confluence.atlassian.com/display/BITBUCKET/Setting+Up+the+Issues+Service#SettingUptheIssuesService-PuttingtheIssueKeywordsintoyourCommitMessage" class="external-link" rel="nofollow">https://confluence.atlassian.com/display/BITBUCKET/Setting+Up+the+Issues+Service#SettingUptheIssuesService-PuttingtheIssueKeywordsintoyourCommitMessage</a></p><p>work in a branch.</p><p><span style="font-size: 16.0pt;font-weight: bold;line-height: normal;">Contributing a Patch File</span></p><p>When creating a patch you should try to segregate the work you're doing from any other activity. This makes generating patches, requesting a pull, and scrolling through the commit log much easier on everyone. For very small patches you should try and keep your work into a single revision and have only that work in that revision. This makes generating a patch file easier as you can generate the diff from the commit directly. For more complicated work such as large refactoring efforts or new features - any effort which may span a longer time-frame and involve a large number of commits - you should fork the Ryzom Core repository on BitBucket, create a branch and work within that branch.</p><h2 id="ContributingtoRyzom-RequestingaPull">Requesting a Pull</h2><p>For more information see <a href="https://confluence.atlassian.com/display/BITBUCKET/Working+with+pull+requests" class="external-link" rel="nofollow">https://confluence.atlassian.com/display/BITBUCKET/Working+with+pull+requests</a></p><h2 id="ContributingtoRyzom-ContributingDirectly">Contributing Directly</h2><h1 id="ContributingtoRyzom-BecomingaCoreContributor">Becoming a Core Contributor</h1><p> </p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

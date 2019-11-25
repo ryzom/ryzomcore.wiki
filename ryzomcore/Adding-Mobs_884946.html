@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Adding Mobs</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Adding Mobs
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 11, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="AddingMobs-AddingCreatures">Adding Creatures</h1><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648313432 {padding: 0px;}
+div.rbtoc1574648313432 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648313432 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648313432'>
+<ul class='toc-indentation'>
+<li><a href='#AddingMobs-AddingCreatures'>Adding Creatures</a>
+<ul class='toc-indentation'>
+<li><a href='#AddingMobs-Description'>Description</a></li>
+<li><a href='#AddingMobs-Prerequisites'>Prerequisites</a></li>
+<li><a href='#AddingMobs-Buildingsheets'>Building sheets</a></li>
+<li><a href='#AddingMobs-Result'>Result</a></li>
+</ul>
+</li>
+</ul>
+</div></p><h2 id="AddingMobs-Description">Description</h2><p>So what we're going to do is to create another creature and put it (with help by the world editor) onto newbyland.</p><div class="confluence-information-macro confluence-information-macro-tip"><span class="aui-icon aui-icon-small aui-iconfont-approve confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p><span>For the sake of simplicity in this guide I oriented myself at the existing dag creature or &quot;yubo&quot; as it is called in-game. Of Course, the goal of </span><a href="Ryzom-Core-Home_360451.html" data-linked-resource-id="360451" data-linked-resource-version="19" data-linked-resource-type="page">Ryzom Core</a><span> is </span><strong>not</strong><span> to rebuild the original Ryzom. But in my opinion it will take some time till we have e.g. some truly new creatures as this also relies heavily on source code additions. Until then it should be OK if we create some more samples to get to known with the whole process.</span></p></div></div><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p><span>Personally I think the current Georges Editor has much potential but most times I'm kind of overwhelmed by the masses of editable information. </span><span>So I switched to just open the actual XML files and edit them. I decided to do it for this guide as well which also saves me from making a lot of screenshots. Of course you are welcome to do it all in the official NeL tool!</span></p></div></div><p> </p><p> </p><h2 id="AddingMobs-Prerequisites">Prerequisites</h2><p>Look into the <a href="Adding-Game-Entities_884951.html" data-linked-resource-id="884951" data-linked-resource-version="32" data-linked-resource-type="page">&quot;Adding Game Entities&quot;</a> tutorial for most of the prerequisites.<br/>Follow the <a href="Using-the-World-Editor_884846.html" data-linked-resource-id="884846" data-linked-resource-version="4" data-linked-resource-type="page">Using the World Editor</a> tutorial to get your World Editor ready.</p><h2 id="AddingMobs-Buildingsheets">Building sheets</h2><p>Relevant yubo creature files existent in the ryzom core leveldata:</p><ul><li>$leveldesign$/Game_elem/Creature/fauna/bestiary/forest/chdfa1.creature</li><li>$leveldesign$/Game_elem/Creature/fauna/Parent_creature_prototype/_dag.creature</li><li>$leveldesign$/Game_elem/Creature/fauna/Ecosystem/forest/_dag_for.creature</li><li>$leveldesign$/Game_elem/items/armor/creature_armor/medium_slashing_chest.item</li></ul><p><strong>Make a copy of each one</strong><span style="color: rgb(72,72,72);"> in the respective folder and rename them to something new e.g. your desired creature name. In this tutorial ill create a &quot;arma&quot; creature so my renamed files are:</span></p><ul><li>arma.creature</li><li>_arma.creature</li><li>_arma_for.creature</li><li>arma_chest.item</li></ul><div class="confluence-information-macro confluence-information-macro-information"><span class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><ul><li>The files with the underscore (&quot;_&quot;) in front are just parent files which are simplifying creation of more than one arma like creature by defining some general &quot;arma&quot; values.</li><li>For the correct file names unpack the fauna_shapes.bnp and fauna_skeletons.bnp (see <a href="Adding-Game-Entities_884951.html" data-linked-resource-id="884951" data-linked-resource-version="32" data-linked-resource-type="page">&quot;Adding Game Entities&quot;</a> if you don't know how to do this). There you should find a lot of creatures to start with.</li></ul></div></div><p> </p><p><strong>Open the arma.creature file</strong><span style="color: rgb(72,72,72);"> </span></p><ul><li><p>replace</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;PARENT Filename=&quot;_dag_for.creature&quot;/&gt; </pre>
+</div></div><p>with</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">&lt;PARENT Filename=&quot;_arma_for.creature&quot;/&gt; </pre>
+</div></div></li><li>change any stat value you want like &quot;life&quot;</li></ul><p><strong>Open the _arma_for.creature file</strong><span style="color: rgb(72,72,72);"> </span></p><ul><li><p>replace</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;PARENT Filename=&quot;_dag.creature&quot;/&gt; </pre>
+</div></div><p>with</p><p> </p><p><code class="CPP syntaxhl"><br/></code></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;PARENT Filename=&quot;_arma.creature&quot;/&gt;</pre>
+</div></div><p><code class="CPP syntaxhl"><br/></code></p><p> </p></li></ul><p><strong>Open the _arma.creature file</strong><span style="color: rgb(72,72,72);"> </span></p><ul><li>replace in <code>Basics</code> struct<p> </p><p><code class="CPP syntaxhl"><br/></code></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;ATOM Name=&quot;Race&quot; Value=&quot;dag&quot;/&gt;</pre>
+</div></div><p><code class="CPP syntaxhl"><br/></code></p><p> </p>with<p> </p><p><code class="CPP syntaxhl"><br/></code></p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;ATOM Name=&quot;Race&quot; Value=&quot;arma&quot;/&gt;</pre>
+</div></div><p><code class="CPP syntaxhl"><br/></code></p><p> </p></li></ul><ul><li><p>replace the <code>Equipment</code> struct with the following</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;STRUCT Name=&quot;Equipment&quot;&gt;
+    &lt;STRUCT Name=&quot;Body&quot;&gt;
+        &lt;ATOM Name=&quot;Item&quot; Value=&quot;arma_chest.item&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Legs&quot;&gt;
+        &lt;ATOM Name=&quot;Item&quot; Value=&quot;medium_slashing_legs.item&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Arms&quot;&gt;
+        &lt;ATOM Name=&quot;Item&quot; Value=&quot;medium_slashing_arms.item&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Hands&quot;&gt;
+        &lt;ATOM Name=&quot;Item&quot; Value=&quot;medium_slashing_hands.item&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Feet&quot;&gt;
+        &lt;ATOM Name=&quot;Item&quot; Value=&quot;medium_slashing_feet.item&quot;/&gt;
+    &lt;/STRUCT&gt;
+    &lt;STRUCT Name=&quot;Head&quot;&gt;
+        &lt;ATOM Name=&quot;Item&quot; Value=&quot;medium_slashing_head.item&quot;/&gt;
+    &lt;/STRUCT&gt;
+&lt;/STRUCT&gt; </pre>
+</div></div><p> </p><p> </p></li></ul><ul><li><p>replace the <strong>Skel</strong>, <strong>AnimSetBaseName</strong> and <strong>LodCharacterName</strong> atoms in the <code>3d data</code> struct with the following</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;ATOM Name=&quot;Skel&quot; Value=&quot;TR_MO_Arma.skel&quot;/&gt;
+&lt;ATOM Name=&quot;AnimSetBaseName&quot; Value=&quot;arma&quot;/&gt;
+&lt;ATOM Name=&quot;LodCharacterName&quot; Value=&quot;TR_MO_arma_LOD&quot;/&gt; </pre>
+</div></div></li></ul><p><strong>Open arma_chest.item</strong><span style="color: rgb(72,72,72);"> </span></p><ul><li><p>replace <code>3d</code> struct with the following</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;STRUCT Name=&quot;3d&quot;&gt;
+    &lt;ATOM Name=&quot;shape&quot; Value=&quot;TR_MO_Arma.shape&quot;/&gt;
+    &lt;ATOM Name=&quot;shape_female&quot; Value=&quot;TR_MO_Arma.shape&quot;/&gt;
+&lt;/STRUCT&gt; </pre>
+</div></div></li></ul><p><span style="color: rgb(72,72,72);">So far so good, now lets recreate the .packed_sheets</span></p><ul><li>Build the sheets_id.bin with the make_sheet_id tool and copy it to the user dir in your game client dir</li><li>Build the .packed_sheets with the sheets_packer and copy it to the same location</li><li>Delete all .packed_sheets from the server/data_shard dir if existing</li><li>Make sure the four files we created are existing in the correct dir in your leveldesign dir and that they contain the content i explained before</li><li>Finally we need to add a name for our new arma<ul><li>Edit creature_en.txt in your $server_dir$/data_shard/language folder</li><li>Edit creature_en.txt in your $client_dir$/user</li><li>Add this line at the bottom in both files (be carefull with the tabs)</li></ul></li></ul><pre>_A07A5C396E75AF9C    arma    My Arma    a    the    Armas        the</pre><p> </p><div><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884946/1081385.png" data-image-src="attachments/884946/1081385.png" data-unresolved-comment-count="0" data-linked-resource-id="1081385" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="faunaprimitive.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884946" data-linked-resource-container-version="2" data-media-id="986949f9-c332-4244-b431-743bdb563fff" data-media-type="file"></span></div><p><br/><span style="color: rgb(72,72,72);">h2. Edit Newbyland</span></p><p> </p><blockquote style="margin-left: 2.4em;"><p>Note: Make sure your data_leveldesign folder is correctly linked to l: or else the neccessary files wont be found</p></blockquote><ul><li>Fire up your world editor</li><li>Open the <strong>newbieland.worldedit</strong> and have the <strong>fauna_newbieland.primitive</strong> loaded</li><li>Expand the fauna_newbieland.primitive</li></ul><ul><li>Now right click on <strong>dyn_fauna_starting -&gt; starting_zone -&gt; starting zone -&gt; group descriptions -&gt; fauna_herbivore</strong></li><li>Select <strong>&quot;Add group_template_fauna&quot;</strong>, name it <strong>&quot;arma&quot;</strong>, give it the creature code <strong>&quot;arma&quot;</strong> and press &quot;Ok&quot;</li><li>Right click on the new group, select <strong>&quot;Add people&quot;</strong>, name it <strong>&quot;arma&quot;</strong> and select <strong>&quot;arma&quot;</strong> from the creature code dropdown. Also give it an appropriate <strong>count</strong> like 20</li></ul><ul><li>Now right click on <strong>fauna_starting_city</strong></li><li>Select <strong>&quot;Add group_fauna&quot;</strong> and name it <strong>&quot;armas_static&quot;</strong></li><li>Right click on the new group, select <strong>&quot;Add population&quot;</strong> and name it <strong>&quot;armas&quot;</strong></li><li>Right click on the new population, select <strong>&quot;Add people&quot;</strong>, name it <strong>&quot;armas&quot;</strong> and select <strong>&quot;arma&quot;</strong> from the creature code dropdown. Also give it an appropriate <strong>count</strong> like 20</li><li>(optional) You can drag the &quot;rest, &quot;food&quot; and &quot;spawn&quot; points to your desired location on the map</li></ul><ul><li>Save everything!</li></ul><h2 id="AddingMobs-Result">Result</h2><ul><li>Start your server</li><li>start your client, let him connect to your server and login</li><li>congratz! :D</li></ul><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884946/1081386.png" data-image-src="attachments/884946/1081386.png" data-unresolved-comment-count="0" data-linked-resource-id="1081386" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="arma.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884946" data-linked-resource-container-version="2" data-media-id="0e581d08-34fa-4af3-b9de-82383ad6f313" data-media-type="file"></span></p>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884946/1081385.png">faunaprimitive.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884946/1081386.png">arma.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

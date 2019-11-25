@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Database Structure</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Web-Services_24248349.html">Web Services</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Database Structure
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <div class="wiki wiki-page"><p><strong><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648410745 {padding: 0px;}
+div.rbtoc1574648410745 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648410745 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648410745'>
+<ul class='toc-indentation'>
+
+</ul>
+</div><br/></strong></p><p><strong>W:\database\fonts</strong><br/>- <em>all fonts unused but n019003l and ryzom.ttf</em> there are references all over to the fonts so they're just kept there<br/>- change font via ctrl+f...<br/>- should be mostly in the interface xml files<br/>- R:\code\ryzom\client\data\gamedev\interfaces_v3</p><p><strong>W:\database\interfaces\anims_max</strong><br/>- animations used in character creation interface</p><p><strong>W:\database\interfaces\r2_3d</strong><br/>- some meshes that are used in the ryzom ring &quot;interface&quot; (ingame level editor)<br/>- .shape files created using max</p><p><strong>W:\database\interfaces\r2_decals</strong><br/>- decal textures that are projected onto the landscape when using ryzom ring</p><p><strong>W:\database\interfaces\r2_interface</strong><br/>- interface items used in ryzom ring<br/>- R:\code\ryzom\client\data\gamedev\interfaces_v3 location of xml files that use them</p><p><strong>W:\database\interfaces\r2_wk</strong><br/>- just used by artists and not build automatically</p><p><em>v3_bricks, v3_items and v3_dxtc_misc are all built in a more compressed texture map than the other interface textures (dxt5)</em></p><p><strong>W:\database\interfaces\v3</strong><br/>- everything that's nothing else goes in v3 :p<br/>- ingame interface textures mainly</p><p><strong>W:\database\interfaces\v3_bricks</strong><br/>- skill releated bricks, buff's etc</p><p><strong>W:\database\interfaces\v3_doc</strong><br/>- random left over stuff unused<br/>- supposted to be graphics for help files</p><p><strong>W:\database\interfaces\v3_dxtc_misc</strong><br/>- v3_dxtc_mics is everything that's not bricks and items but is ok to compress</p><p><strong>W:\database\interfaces\v3_fullscreen</strong><br/>- interface graphics that show up in the 3d scene, and graphics that show up in the webbrowser applications<br/>- icons that show up above the player by there name<br/>- R:\code\ryzom\client\data\gamedev\interfaces_v3\bot_chat_v4.xml is where guild icons are defined</p><p><strong>W:\database\interfaces\v3_items</strong><br/>- items used in the game<br/>- defined in R:\code\ryzom\client\data\gamedev\interfaces_v3\inventory.xml<br/>- Items foreground and background color as well as masks in case items have different colors<br/>- does NOT include character creation interface items</p><p><strong>W:\database\interfaces\v3_login</strong><br/>- login screen interface items</p><p><strong>W:\database\interfaces\v3_outgame\3d</strong><br/>- exporter character animations for character selection (exported versions of W:\database\interfaces\anims_max)</p><p><strong>W:\database\interfaces\v3_outgame\fullscreen</strong><br/>- all splash screens <br/>- character selection overlay skin</p><p><strong>W:\database\interfaces\v3_outgame\ui</strong><br/>- character creation user interface stuff<br/>- starting items you can choose on character creation</p><p><strong>W:\database\landscape</strong><br/>- all the landscape zone stuff</p><p><strong>W:\database\landscape\_texture_tiles</strong><br/>- ones that start with a number are artist stuff and can be ignored</p><p><strong>W:\database\landscape\_texture_tiles\$</strong><br/>- is what you see in a landscape paint<br/>- &quot;echosystems&quot; in game and can only be echosystem names</p><p><strong>W:\database\landscape\_texture_tiles\$_wi</strong> <ins>(wi is winter sp spring etc)</ins><br/>- is what you see in game</p><p><strong>W:\database\landscape\_texture_tiles\$\#-name</strong><br/>- textures used in the bank that is combined for the in game texture color</p><p><strong>W:\database\landscape\_texture_tiles\$\displace</strong><br/>- displacment textures for the colored textures</p><p><strong>W:\database\landscape\_texture_tiles\$\transations</strong><br/>- alpha transitions to fade from one texture to the other</p><p><strong>W:\database\landscape\ligo</strong><br/>- system for making echosystems<br/>- lingo = landscape blocks/bricks etc</p><p><strong>W:\database\landscape\ligo\$\max</strong><br/>- contains the max files for the lingo tiles</p><p><strong>W:\database\landscape\ligo\$\max\materials</strong><br/>- brick xml files you can make from lingoscape plugin in max or notepad</p><p><strong>W:\database\landscape\ligo\$\max\transitions</strong><br/>- brick xml transitional files you can make from lingoscape plugin in max or notepad</p><p><strong>W:\database\landscape\ligo\$\newbieland.land</strong><br/>- worldeditor land which the uses the lingo tiles</p><p><strong>W:\database\landscape\ligo\$\newbieland.worldedit</strong><br/>- worldeditor project file</p><p><strong>W:\database\landscape\ligo\$\cmd<br/>W:\database\landscape\ligo\$\igs<br/>W:\database\landscape\ligo\$\zonelingos<br/>W:\database\landscape\ligo\$\zones</strong><br/>- built by pipeline dont touch</p><p><strong>W:\database\landscape\microveget\$</strong><br/>- .max is source for veget files<br/>- .vegetset files are binary and discribe how veget are laid out on the field, tool that makes them is unknown</p><p><strong>W:\database\landscape\water\datasreusable</strong><br/>- max files and textures with bits and pieces that are used elsewhere, ie a waterfall that is used over and over</p><p><strong>W:\database\landscape\water\meshes</strong><br/>- water mesh's in case you want to model over your zone after going through worldeditor<br/>-- used in case you want different levels of water across the landscape with using the same lingo bricks<br/>- textures are the ones used for water materials</p><p><strong>W:\database\landscape\water\shapes</strong><br/>- exported shapes dont know why they are in the db</p><p><strong>W:\database\landscape\zones</strong><br/>- old style zone if you dont use worldeditor<br/>- so a max file with all your zone files located directly where they are ingame</p><p><strong>W:\database\primitive</strong><br/>- per continent folders containing the primitive that has all of the flora<br/>- created by worldeditor</p><p><strong>W:\database\primitive_microlife\_(continent name)_</strong><br/>- contains the primitive that is for special effects such as bugs crawling on the ground</p><p><strong>W:\database\sfx</strong><br/>- contains all files releated to particle systems<br/>- no real structure</p><p><strong>W:\database\sfx\meshtoparticle</strong><br/>- contains max files used by particles</p><p><strong>W:\database\sky_v2\exported</strong><br/>- contains exported sky shapes</p><p><strong>W:\database\sky_v2\max</strong><br/>- source max files</p><p><strong>W:\database\sky_v2\textures\setup</strong><br/>- gradiants for the sky<br/>- lookup maps that say at this time and weather it looks like this</p><p><strong>W:\database\sky_v2\textures\textures\_(echosystem)_</strong><br/>- the things that move across the sky</p><p><strong>W:\database\stuff\animated_light</strong><br/>- unknown</p><p><strong>W:\database\stuff\caravan</strong><br/>- seperate race so get there own folder</p><p><strong>W:\database\stuff\chefs de peuples</strong><br/>- the artists wanted to annoy you by putting files in a random folder</p><p><strong>W:\database\stuff\corrupted_moor\sky</strong><br/>- fog colors across a continent, view distance etc</p><p><strong>W:\database\stuff\fyros</strong><br/>- echosystem + continent, desert ecosystem is mapped to fyros in the database</p><p><strong>W:\database\stuff\generique</strong><br/>- all common things between echosystems</p><p><strong>W:\database\stuff\goo</strong><br/>- seperate race so they get there own folder</p><p><strong>W:\database\stuff\jungle</strong><br/>- jungle echosystem</p><p><strong>W:\database\stuff\lod_actors</strong><br/>- distance lod mesh's</p><p><strong>W:\database\stuff\matis</strong><br/>- continent and forest psudo echosystem</p><p><strong>W:\database\stuff\newbieland</strong><br/>- continent</p><p><strong>W:\database\stuff\nexus</strong><br/>- continent</p><p><strong>W:\database\stuff\outgame</strong><br/>- character creation building</p><p><strong>W:\database\stuff\primes_racines</strong><br/>- echosystem with 4 continents</p><p><strong>W:\database\stuff\tryker</strong><br/>- continent+lacustre ecosystem</p><p><strong>W:\database\stuff\zorai</strong><br/>- continent</p><p><strong>W:\database\stuff\$\agents\accessories</strong><br/>- all items models</p><p><strong>W:\database\stuff\$\agents\_textures\accessories</strong><br/>- all items textures</p><p><strong>W:\database\stuff\$\agents\actors</strong><br/>- all moving things mesh's</p><p><strong>W:\database\stuff\$\agents\_textures\actors</strong><br/>- all moving things textures</p><p><strong>W:\database\stuff\$\agents\monster</strong><br/>- all non-humonoid creatures mesh's</p><p><strong>W:\database\stuff\$\agents\_textures\monster</strong><br/>- all non-humonoid creatures textures</p><p><strong>W:\database\stuff\$\agents\_textures\vv2</strong><br/>- old stuff unused</p><p><strong>W:\database\stuff\$\decors</strong><br/>- constructions which has buildings etcetera</p><p><strong>W:\database\stuff\$\vegetations</strong><br/>- all trees etcetera</p><p><strong>W:\database\stuff\$\sky</strong><br/>- only <em>fog and canope</em> is used rest is old and unused</p></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

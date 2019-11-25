@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Vegtable Sets Information</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Artist-Guide_24248359.html">Artist Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Vegtable Sets Information
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span> on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h2 id="VegtableSetsInformation-/*&lt;![CDATA[*/div.rbtoc1574648421567{padding:0px;}div.rbtoc1574648421567ul{list-style:disc;margin-left:0px;}div.rbtoc1574648421567li{margin-left:0px;padding-left:0px;}/*]]&gt;*/#VegtableSetsInformation-CreateTexture/Shape#VegtableSetsI"><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648421567 {padding: 0px;}
+div.rbtoc1574648421567 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648421567 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648421567'>
+<ul class='toc-indentation'>
+<li><a href='#VegtableSetsInformation-'></a></li>
+<li><a href='#VegtableSetsInformation-CreateTexture/Shape'>Create Texture/Shape</a></li>
+<li><a href='#VegtableSetsInformation-Assembly'>Assembly</a>
+<ul class='toc-indentation'>
+<li><a href='#VegtableSetsInformation-GeneralTuning'>General Tuning</a></li>
+<li><a href='#VegtableSetsInformation-Polygon-Ratetuning'>Polygon-Rate tuning</a></li>
+<li><a href='#VegtableSetsInformation-Fill-Ratetuning:'>Fill-Rate tuning:</a></li>
+</ul>
+</li>
+<li><a href='#VegtableSetsInformation-Addtotilebank'>Add to tile bank</a></li>
+</ul>
+</div></h2><h2 id="VegtableSetsInformation-CreateTexture/Shape">Create Texture/Shape</h2><p>One texture needs to be created which is shared by all the vegetation in the vegetable set. A simple quad or triangle shape can be created for each vegetation component. The vegetation texture is then UV mapped to the vegetation shape before exporting the shape file.</p><p><a name="Assembly" rel="nofollow"></a></p><h2 id="VegtableSetsInformation-Assembly">Assembly</h2><p>Assemble the veget set using the object viewer.</p><p>The following was taken a post by Lionel Berenguier on the (old) Nel mailing list :</p><p><a name="General-Tuning" rel="nofollow"></a></p><h3 id="VegtableSetsInformation-GeneralTuning">General Tuning</h3><ul><li>In Object Viewer, use for each vegetable the most appropriate Distance of creation. As you can guess, the farther, the slower. Choose according to the veget size for instance.</li><li>In Object Viewer, play with the density track bars. The trick is to have negative Abs Value, so you'll get kind of &quot;block of micro-veget&quot;, and hence you will have sometimes nothing, and sometimes lot of vegetable. For example if you setup AbsValue= -10, and RandValue=20, the random-generated density will range from -10 to +10 (well, min/max would be more user friendly here....). Since negative density is clamped to 0, the half of time you will get Nothing, and the other half you will get density from 1 to 10 (Nb: density value means &quot;number of instance per squared meter&quot;).</li><li>You can get more control with the MaxDensity track bar. If you want for example 50% of time blocks of 10 vegetables per squared meter, setup for instance Density.AbsValue=-1000, Density.RandValue= 2000, and MaxDensity= 10. Understand? The &quot;size of block&quot; can hence be controlled with the &quot;Frequency&quot; trackbar.</li></ul><p><a name="Polygon-Rate-tuning" rel="nofollow"></a></p><h3 id="VegtableSetsInformation-Polygon-Ratetuning">Polygon-Rate tuning</h3><ul><li>According to the setup of the vegetable in Max, you may get performance hit doubled:</li><li>Avoid &quot;Alpha Blend Off - Lighted Dynamic&quot;. Slow Vertex Shader for not so interesting feature (dynamic lighting, more accurate bending).</li><li>Alpha Blend On is approx Twice the cost of &quot;Alpha Blend Off&quot;. But it has cool feature like smooth appearance and &quot;Fade with distance&quot;. This implies that sometimes you can lower the &quot;Distance of creation&quot;</li><li>Other features are approx &quot;free&quot;.</li><li>In Object viewer, &quot;Num vegetable tri&quot; info you get in the Vegetable dialog may help you controlling your setup.</li></ul><p><a name="Fill-Rate-tuning" rel="nofollow"></a></p><h3 id="VegtableSetsInformation-Fill-Ratetuning:">Fill-Rate tuning:</h3><ul><li>It is obvious, but in Max, avoid using &quot;Vegetable Double Sided&quot; in the Node Properties dialog if you don't need it.</li><li>Nothing more special, but &quot;test it yourself&quot; and &quot;don't make to big vegetable&quot;. Play with the general tuning may help.</li></ul><p><a name="Add-to-tile-bank" rel="nofollow"></a></p><h2 id="VegtableSetsInformation-Addtotilebank">Add to tile bank</h2><p>Add the veget set into the tileset using tile editor.</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

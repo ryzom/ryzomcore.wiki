@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : GetYourOwnWorld</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : GetYourOwnWorld
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Marisa Giancarla</span> on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="GetYourOwnWorld-/*&lt;![CDATA[*/div.rbtoc1574648402290{padding:0px;}div.rbtoc1574648402290ul{list-style:disc;margin-left:0px;}div.rbtoc1574648402290li{margin-left:0px;padding-left:0px;}/*]]&gt;*/#GetYourOwnWorld-GetYourOwnWorld#GetYourOwnWorld-GetYourOwnWorld"><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648402290 {padding: 0px;}
+div.rbtoc1574648402290 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648402290 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648402290'>
+<ul class='toc-indentation'>
+<li><a href='#GetYourOwnWorld-'></a></li>
+<li><a href='#GetYourOwnWorld-GetYourOwnWorld'>GetYourOwnWorld</a></li>
+</ul>
+</div></h1><h1 id="GetYourOwnWorld-GetYourOwnWorld">GetYourOwnWorld</h1><p><em>I will try to get a small tutorial for getting your own MMO with Ryzom running. It's a work in progress, since i will document my own way here</em></p><p><em>My Server: Linux/Ubuntu</em><br/><em>My Client: Windows/Vista</em></p><ul><li>Get the source <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/Getting_Source" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/Getting_Source</a></li><li>Build the Server on Linux <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/BuildForLinux" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/BuildForLinux</a></li><li>Build the Client on Windows <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/BuildForWindows" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/BuildForWindows</a> and/or<a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/EverythingWindows" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/EverythingWindows</a></li></ul><p><strong>For the Linux Server</strong><span style="color: rgb(72,72,72);"> </span></p><ul><li>Follow this guide <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/ConfigureForLinux" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/ConfigureForLinux</a></li><li>Things i needed to change:<ul><li>in code/ryzom/tools/scripts/linux/shard i needed to change line 2 so it found the shard start script</li><li>my web-admin requires code/ryzom/tools/server/admin//templates/default_c/ so copy the code/ryzom/tools/server/admin//templates/default/ and make it writeable</li><li>create code/ryzom/tools/server/admin/graphs_output</li><li>check that code/ryzom/server/data_shard_local is writeable for the service</li><li>my ryzom code is in /home/ryzom/ryzom/code/... but some things still required $HOME/code so i made a symbolic link (i think this is called) wich points /home/ryzom/code to /home/ryzom/ryzom/code</li></ul></li></ul><p><strong>For the Windows Client</strong><span style="color: rgb(72,72,72);"> </span></p><ul><li>Follow this guide <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/RunClientOnWindows" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/RunClientOnWindows</a></li><li>remember to update the client.cfg</li></ul><p><strong>The World Editor</strong><span style="color: rgb(72,72,72);"> </span></p><ul><li>What it is: <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/WorldEditor" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/WorldEditor</a></li><li>Follow this Guild to get it working: <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/UseWorldEditor" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/UseWorldEditor</a></li><li>How to add new Land: <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/Adding_new_land" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/Adding_new_land</a></li><li>How to add new Quests: <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/Adding_Quests" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/Adding_Quests</a></li></ul><p><strong>Georges</strong><span style="color: rgb(72,72,72);"> </span></p><ul><li>What it is: <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/Georges" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/Georges</a></li><li>How to add an Armor Part: <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/AddArmorPartSitem" rel="nofollow">http://dev.ryzom.com/projects/ryzom/wiki/AddArmorPartSitem</a></li></ul>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

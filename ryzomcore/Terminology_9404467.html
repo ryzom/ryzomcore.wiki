@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Terminology</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Creating-Your-Own-Game-Using-Ryzom-Core_884852.html">Creating Your Own Game Using Ryzom Core</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Terminology
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span> on May 29, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="Terminology-Terminology">Terminology</h1><p><a name="Tile" rel="nofollow"></a></p><h3 id="Terminology-Tile">Tile</h3><p>A tile is a landscape texture of 128 or 256 pixels. Diffuse tiles must have identical pixels on the left/right columns and top/bottom row, which will be drawn ingame as a single pixel column and row respectively; this is necessary for proper texture interpolation.</p><p><a name="Tile-Bank-also-bank" rel="nofollow"></a></p><h3 id="Terminology-TileBank(also.bank)">Tile Bank (also .bank)</h3><p>The tile bank is a description of a set of Tiles, defining which tiles are used, and how they are mixed using alpha tiles. A tile bank defines the style of an Ecosystem. It is created using the Tile Editor tool. The build pipeline builds this into the Small Bank, a simplified version of the bank, and the Far Bank, the long distance version of the bank.</p><p><a name="Ecosystem" rel="nofollow"></a></p><h3 id="Terminology-Ecosystem">Ecosystem</h3><p>An ecosystem is defined as a style of landscape. It consists of one Tile Bank and a collection of Ligo Bricks that are painted on using the ecosystem's tilebank. Ecosystems are used by Continents.</p><p><a name="Continent-also-land" rel="nofollow"></a></p><h3 id="Terminology-Continent(also.land)">Continent (also .land)</h3><p>A continent is any physically and visibly separated area. Only one ecosystem can be used by a continent. No two ecosystems and thus no two continents can be visible at the same time. A continent is assembled using ligo bricks with World Editor.</p><p><a name="Ligo-BlockBrick-also-zone" rel="nofollow"></a></p><h3 id="Terminology-LigoBlock/Brick(also.zone)">Ligo Block/Brick (also .zone)</h3><p>A ligo brick is a piece of landscape that is 160x160 meters large, or is a multiple of this for special zones. Modeled in 3ds Max using Quad Patches. They can be textured using the patch painter, making use of one tile bank. They can be assembled into a larger Continent using World Editor.</p><p><a name="Ligo-Material-BlockBrick" rel="nofollow"></a></p><h3 id="Terminology-LigoMaterial(Block/Brick)">Ligo Material (Block/Brick)</h3><p>A set of ligo bricks with matching edges that can be placed next to each other in all positions.</p><p><a name="Ligo-Transition-BlockBrick" rel="nofollow"></a></p><h3 id="Terminology-LigoTransition(Block/Brick)">Ligo Transition (Block/Brick)</h3><p>One or more sets of a specific number of ligo bricks which are used to transition between different ligo materials.</p><p><a name="Primitive" rel="nofollow"></a></p><h3 id="Terminology-Primitive">Primitive</h3><p>A primitive is a large xml file which contains point located entities in a continent. It is used for placing trees during gamedata build, for environment fx and sound client side, and for placing zones and ai scripts server-side. It is created using World Editor.</p><p><a name="Shape" rel="nofollow"></a></p><h3 id="Terminology-Shape">Shape</h3><p>A shape is just a 3d model.</p><p><a name="Georges-Sheets" rel="nofollow"></a></p><h3 id="Terminology-GeorgesSheets">Georges Sheets</h3><p>Georges Sheets, or just Georges, or Sheets, are the names for an XML based file format used for describing static leveldesign content.</p><p><a name="Creature" rel="nofollow"></a></p><h3 id="Terminology-Creature">Creature</h3><p>A creature is a type of Georges sheets that defines the static parameters of an ingame entity. This is used for base player race stats, npc's, mobs, as well as dynamically spawned static scenery.</p><p><a name="Static-Item-or-sitem" rel="nofollow"></a></p><h3 id="Terminology-StaticItem(or.sitem)">Static Item (or .sitem)</h3><p>A static item sheet defines the parameters of an item that can be owned by a player, or can be sold by a merchant. It is used for all items in the inventory, including equipment and materials, as well as any pseudo-equippable item, such as facial texture variations (tattoos), hair styles, and underwear.</p><p><a name="Game-Item" rel="nofollow"></a></p><h3 id="Terminology-GameItem">Game Item</h3><p>A game item is an instance of a sitem, with dynamic parameter values that may depend on which materials or other sitems it was made from.</p><p><a name="Static-Brick-or-sbrick" rel="nofollow"></a></p><h3 id="Terminology-StaticBrick(or.sbrick)">Static Brick (or .sbrick)</h3><p>A static brick sheet ... does stuff. It can be 'learned' by a player by an NPC trough missions, or at trainer NPCs by using Skill Points.</p><p><a name="Static-Phrase-or-sphrase" rel="nofollow"></a></p><h3 id="Terminology-StaticPhrase(or.sphrase)">Static Phrase (or .sphrase)</h3><p>A static phrase sheet defines a template combination of sbricks. It can be learned by a player at trainer NPCs by using Skill Points for the sbricks in the sphrase that the player does not yet know.</p><p><a name="Sabrina" rel="nofollow"></a></p><h3 id="Terminology-Sabrina">Sabrina</h3><p>Sabrina is the system that ties the sphrases and sbricks together. (or something like that.)</p><p><a name="RAID" rel="nofollow"></a></p><h3 id="Terminology-RAID">RAID</h3><p>RAID, short for Realtime Army Invasion Deployment, is a marketing term. It usually refers to the protocol used to transfer entities from the frontend server to the client. It can also refer to a proprietary set of ai scripts used in 2004 and 2005 to manage enemy mobs in PvE invasion events.</p><p><a name="Npc" rel="nofollow"></a></p><h3 id="Terminology-Npc">Npc</h3><p><a name="Npc-Group" rel="nofollow"></a></p><h3 id="Terminology-NpcGroup">Npc Group</h3><p><a name="Ring-Scenario" rel="nofollow"></a></p><h3 id="Terminology-RingScenario">Ring Scenario</h3><p>A ring scenario is a dungeon style level designed by a player or an event team member using the Ryzom Ring. This can be stored as a file in lua format on your local hard drive.</p><p><a name="Ring-Session" rel="nofollow"></a></p><h3 id="Terminology-RingSession">Ring Session</h3><p>A ring session is an instance of a scenario, running on the Ring shard. It can run in edit mode or live?/play?/run? mode. In ring terminology, a mainland shard may also be referred to as a mainland session.</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

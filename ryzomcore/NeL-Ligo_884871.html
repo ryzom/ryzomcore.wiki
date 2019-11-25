@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : NeL Ligo</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Project-Structure_884861.html">Ryzom Core Project Structure</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : NeL Ligo
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 25, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h2 id="NeLLigo-GeneratingLargeLandscapes">Generating Large Landscapes</h2><p>Although online games usually need large areas to accommodate a large number of concurrent players, the time to produce all this graphical data is limited. To speed up production, the landscape can be generated, but distinct areas still have to be different, allowing players to get their bearings, and their appearance has to be editable. The NeL Ligoscape (Ligo library) is a 3D block combination system. It allows to rapidly produce large areas for NeL 3D landscape.</p><h2 id="NeLLigo-Principle">Principle</h2><p>The system is a 3D extension of traditional 2D isometric grid systems. In such systems, each 2D block is usually a square. The landscape designer paints a grid, using several sets of blocks (e.g. plain, plateau, swamp). Each square is assigned a random block from the chosen set. It implies the border of all blocks in a set must be compatible. When the designer chooses another set, the software select the proper join between the blocks of the two different sets from a set of transition blocks. To produce transition blocks, the simplest way is to create three basic blocks. The resulting landscape is however quite monotonous:</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884871/15237183.png" data-image-src="attachments/884871/15237183.png" data-unresolved-comment-count="0" data-linked-resource-id="15237183" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ligo1.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884871" data-linked-resource-container-version="2" data-media-id="c8d3d081-8c7d-4c60-b933-b31c713a961e" data-media-type="file"></span></p><p>Using nine basic transition blocks, positioning borders at either 1/3 or 2/3 of an edge, is a well-known improvement:</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884871/15237184.png" data-image-src="attachments/884871/15237184.png" data-unresolved-comment-count="0" data-linked-resource-id="15237184" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ligo2.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884871" data-linked-resource-container-version="2" data-media-id="3e4518b6-06d7-4f1b-9cd5-6248b5a65f58" data-media-type="file"></span></p><h3 id="NeLLigo-StandardBlockDesign">Standard Block Design</h3><p>In a block set, all the blocks must be geometrically compatible. The texture at the border of a block must continue at the joint border of its neighbour (the left picture below shows a wrong block border while the right one shows a correct border).</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884871/15237185.png" data-image-src="attachments/884871/15237185.png" data-unresolved-comment-count="0" data-linked-resource-id="15237185" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ligo3.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884871" data-linked-resource-container-version="2" data-media-id="b24860a6-6375-4cee-98ee-a41565d67183" data-media-type="file"></span></p><p>To produce a textured block, respecting the block constraints, the designer works on a pattern, seeing ghost copies of his work on adjoining blocks.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884871/15237186.png" data-image-src="attachments/884871/15237186.png" data-unresolved-comment-count="0" data-linked-resource-id="15237186" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ligo4.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884871" data-linked-resource-container-version="2" data-media-id="5a49c03f-5bfd-4a52-9f2e-263a88c1b167" data-media-type="file"></span></p><h3 id="NeLLigo-TransitionBlockDesign">Transition Block Design</h3><p>To join blocks of two distinct sets, we can't use standard blocks but must use transition blocks. The left picture below shows a wrong block border while the right one shows a correct border).</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884871/15237187.png" data-image-src="attachments/884871/15237187.png" data-unresolved-comment-count="0" data-linked-resource-id="15237187" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ligo5.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884871" data-linked-resource-container-version="2" data-media-id="9d443a54-a523-412b-a7cd-47199bb45d03" data-media-type="file"></span></p><p>The designer has to produce nine transitions blocks for two block sets. He works on a 3D pattern.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/884871/15237188.png" data-image-src="attachments/884871/15237188.png" data-unresolved-comment-count="0" data-linked-resource-id="15237188" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ligo6.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="884871" data-linked-resource-container-version="2" data-media-id="fe45b252-e75a-44cc-8ad9-cbeed7f0d192" data-media-type="file"></span></p><p>The designer can assign each block some attributes, for example he can decide if a slope can be walked over or is a barrier. This helps generating the collisions.</p><h3 id="NeLLigo-LandscapeDesign,UsingPresetBlocks">Landscape Design, Using Preset Blocks</h3><p>As 3D data is much more heavy and complex than 2D data, it's easier and faster to use a 2D world editor to &quot;paint&quot; with the blocks already designed. The designer can filter the applied blocks, selecting some attributes. For example, he may position a barrier using blocks tagged with the &quot;barrier&quot; attribute. To make landmarks, he can make a specialized copy of a specific block.</p><h2 id="NeLLigo-TheNeLLigoLibrary">The NeL Ligo Library</h2><p>The Ligo Library comprises two sets of classes. The first set implement primitives. (see in <code>code/nel/include/nel/ligo</code> and <code>code/nel/src/ligo</code>). A primitive is a set of properties usually associated to a geographical area (CPrimZone) and can be placed by a level designer. Primitives are stored in an XML file, the structure of which is described in a primitive class XML file.<br/>The second set of classes is related to NeL Ligoscape. They are all located in <code>code/nel/src/ligo</code>. Some tools can be found in <code>code/nel/tools/3d/ligo</code>.</p>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884871/15237183.png">ligo1.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884871/15237184.png">ligo2.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884871/15237185.png">ligo3.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884871/15237186.png">ligo4.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884871/15237187.png">ligo5.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/884871/15237188.png">ligo6.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

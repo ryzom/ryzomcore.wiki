@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : File Conversion Graph</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Creating-Your-Own-Game-Using-Ryzom-Core_884852.html">Creating Your Own Game Using Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Landscape-Texture-Constraints_9404471.html">Landscape Texture Constraints</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : File Conversion Graph
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 28, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h2 id="FileConversionGraph-/*&lt;![CDATA[*/div.rbtoc1574648386837{padding:0px;}div.rbtoc1574648386837ul{list-style:disc;margin-left:0px;}div.rbtoc1574648386837li{margin-left:0px;padding-left:0px;}/*]]&gt;*/#FileConversionGraph-Explanation#FileConversionGraph-Explanati"><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648386837 {padding: 0px;}
+div.rbtoc1574648386837 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648386837 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648386837'>
+<ul class='toc-indentation'>
+<li><a href='#FileConversionGraph-'></a></li>
+<li><a href='#FileConversionGraph-Explanation'>Explanation</a>
+<ul class='toc-indentation'>
+<li><a href='#FileConversionGraph-3DSMAX'>3DSMAX</a></li>
+<li><a href='#FileConversionGraph-tile_edit_r'>tile_edit_r</a></li>
+<li><a href='#FileConversionGraph-object_viewer'>object_viewer</a></li>
+<li><a href='#FileConversionGraph-Build_Gamedata_Pipeline'>Build_Gamedata_Pipeline</a></li>
+</ul>
+</li>
+<li><a href='#FileConversionGraph-Input(Editabledeveloperfiles)'>Input (Editable developer files)</a></li>
+<li><a href='#FileConversionGraph-FileConverter'>File Converter</a></li>
+<li><a href='#FileConversionGraph-Output(Engineruntimefiles)'>Output (Engine runtime files)</a></li>
+</ul>
+<li><a href='#FileConversionGraph-FileExtensions'>FileExtensions</a>
+<ul class='toc-indentation'>
+<li><a href='#FileConversionGraph-Terminology'>Terminology</a></li>
+<li><a href='#FileConversionGraph-FileExtensions.1'>File Extensions</a></li>
+</ul>
+</div></h2><h2 id="FileConversionGraph-Explanation">Explanation</h2><h3 id="FileConversionGraph-3DSMAX">3DSMAX</h3><p>Used to create all 3D meshes and animations (Avatars,Weapons,Trees,Buildings EXT...).<br/>Used to create The landscapes.<br/>Used to paint the landscapes using the NeL Painter plugin.<br/>Used to create some of the particle data for spells EXT...<br/>Used to create tree wind deformation with the NeL Tree Painter plugin (Think weight painting).<span style="color: rgb(72,72,72);"> </span></p><h3 id="FileConversionGraph-tile_edit_r">tile_edit_r</h3><p>Used to create the tile banks that hold all the texture data for displacements,blending and diffuse, Needed by 3DSMAX to paint your landscapes.</p><h3 id="FileConversionGraph-object_viewer">object_viewer</h3><p>Used to create vegetsets from .veget files exported from 3DSMAX.<br/>Used to create and edit particles.<br/>Used to view .shape (meshes) and .anim (animations).</p><h3 id="FileConversionGraph-Build_Gamedata_Pipeline">Build_Gamedata_Pipeline</h3><p>In 3DSMAX you use the NeL &quot;Node&quot; plugin tool to define how your .max file will be treated by the pipeline.<br/>For example if you have made a flat plane with a grass texture you would check the vegetable node so the pipeline knows to export as a .veget.</p><h2 id="FileConversionGraph-Input(Editabledeveloperfiles)">Input (Editable developer files)</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><strong>3DSMAX</strong></td><td class="confluenceTd"><strong>tile_edit_r</strong></td><td class="confluenceTd"><strong>object_viewer</strong></td><td class="confluenceTd"><strong>Image editor</strong></td></tr><tr><td class="confluenceTd">.max</td><td class="confluenceTd">.bank</td><td class="confluenceTd">.ps</td><td class="confluenceTd">.tga</td></tr><tr><td class="confluenceTd"> </td><td class="confluenceTd"> </td><td class="confluenceTd">.vegetset</td><td class="confluenceTd">.png</td></tr></tbody></table></div><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15925256/16089097.png" data-image-src="attachments/15925256/16089097.png" data-unresolved-comment-count="0" data-linked-resource-id="16089097" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="con2.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15925256" data-linked-resource-container-version="2" data-media-id="5fb3056a-9efa-4973-837e-731460c79f4a" data-media-type="file"></span></p><h2 id="FileConversionGraph-FileConverter">File Converter</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><p><strong>Build_Gamedata_Pipeline</strong></p></td></tr></tbody></table></div><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15925256/16089097.png" data-image-src="attachments/15925256/16089097.png" data-unresolved-comment-count="0" data-linked-resource-id="16089097" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="con2.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15925256" data-linked-resource-container-version="2" data-media-id="5fb3056a-9efa-4973-837e-731460c79f4a" data-media-type="file"></span></p><h2 id="FileConversionGraph-Output(Engineruntimefiles)">Output (Engine runtime files)</h2><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd">.anim</td><td class="confluenceTd">.clodbank</td><td class="confluenceTd">.dds</td><td class="confluenceTd">.farbank</td><td class="confluenceTd">.gr</td><td class="confluenceTd">.ig</td><td class="confluenceTd">.pacs_prim</td><td class="confluenceTd">.rbank</td></tr><tr><td class="confluenceTd">.shape</td><td class="confluenceTd">.skel</td><td class="confluenceTd">.smallbank</td><td class="confluenceTd">.swt</td><td class="confluenceTd">.veget</td><td class="confluenceTd">.zonel</td><td class="confluenceTd">.zonew</td><td class="confluenceTd">.zone</td></tr></tbody></table></div><h1 id="FileConversionGraph-FileExtensions">FileExtensions</h1><h2 id="FileConversionGraph-Terminology">Terminology</h2><ul><li><strong>build_gamedata</strong>: Automatic fully incremental batch process that produce final compiled data from top most working data.</li><li><strong>WK</strong>: <em>Working Data</em> - This data is a file edited by the artists. It will not be in client final data. This data is an input data for the build_gamedata process.</li><li><strong>RT</strong>: <em>Runtime Data</em> - This data is generated by build_gamedata. It is not edited by the artists. It will be included in client final data.</li><li><strong>WK/RT</strong>: <em>Working and Runtime Data</em> - This data is a file edited by the artists but it will be included in final data. build_gamedata will only copy it.</li><li><strong>TP</strong>: <em>Temporary Data</em> - This data is produce by build_gamedata to build another kind of data. This data is not edited by the artists and not included in final data.</li></ul><h2 id="FileConversionGraph-FileExtensions.1">File Extensions</h2><p>File extension list is in alphabetical order.</p><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd"><strong>Extension</strong></td><td class="confluenceTd"><strong>Type</strong></td><td class="confluenceTd"><strong>Comment</strong></td></tr><tr><td class="confluenceTd">anim</td><td class="confluenceTd">RT</td><td class="confluenceTd">NeL 3D animations. Contains several named animation tracks. Generated from .max files by build_gamedata. It is readable by NeL and viewable in object_viewer.</td></tr><tr><td class="confluenceTd">bank</td><td class="confluenceTd">WK</td><td class="confluenceTd">NeL tile bank. Bank of bitmap tiles used by the landscape. Edited by the artists with tile_edit.exe. build_gamedata generates .smallbank with it. Only one bank file per landscape. Readable by NeL.</td></tr><tr><td class="confluenceTd">cfg</td><td class="confluenceTd">RT</td><td class="confluenceTd">Configuration file used by NLMISC::CConfigFile class. Used to set user parameters for NeL applications.</td></tr><tr><td class="confluenceTd">clodbank</td><td class="confluenceTd">RT</td><td class="confluenceTd">Character LOD bank using 3d sprit objects (quake 1 like) to be quickly draw and animated when far away. Generated from .max files by build_gamedata. Readable by NeL.</td></tr><tr><td class="confluenceTd">cmb</td><td class="confluenceTd">TP</td><td class="confluenceTd">Simple geometry dump used by build_gamedata to compute surfaces for interior collision meshes. Exported from .max files. Not readable by NeL.</td></tr><tr><td class="confluenceTd">dds</td><td class="confluenceTd">RT</td><td class="confluenceTd">Microsoft DirectDraw Surface (DDS) format is used to store textures and cubic environment maps with mipmaps. It compress textures in a hardware friendly format. Generated from .tga files by build_gamedata. Readable by NeL.</td></tr><tr><td class="confluenceTd">farbank</td><td class="confluenceTd">RT</td><td class="confluenceTd">NeL far bank. Bank of bitmap used by the landscape to map patches when far away. Generated by build_gamedata from .tga tiles and the bank file. Only one farbank file per landscape. Readable by NeL.</td></tr><tr><td class="confluenceTd">gr</td><td class="confluenceTd">RT</td><td class="confluenceTd">Instances of local retrievers. Used for NeL 3d collisions. Readable by NeL.</td></tr><tr><td class="confluenceTd">ig</td><td class="confluenceTd">RT</td><td class="confluenceTd">NeL 3d Instance Group. Contains a list of instanced stuffs in a landscape (a shape reference with a matrix) (optional), a list of lights (optional) and a cluster system description (optional). It is generated by build_gamedata from .max files. Readable by NeL.</td></tr><tr><td class="confluenceTd">land</td><td class="confluenceTd">WK</td><td class="confluenceTd">Add text here.</td></tr><tr><td class="confluenceTd">lr</td><td class="confluenceTd">TP</td><td class="confluenceTd">Temporary landscape zone surface file produced during by build_gamedata from a .tessel file. Used to build .gr and .rbank files. Not readable by NeL.</td></tr><tr><td class="confluenceTd">max</td><td class="confluenceTd">WK</td><td class="confluenceTd">3dsmax file format. Used to produce .anim, .clodbank, .cmb, .ig, .pacs_prim, .shape, .skel, .swt, .zone files. NeL can't direclty read it. build_gamedata exports those files using 3dsmax scripts and plugins.</td></tr><tr><td class="confluenceTd">ovcfg</td><td class="confluenceTd">WK</td><td class="confluenceTd">Scene configuration file for the Object Viewer. It's used to save your work to be opened again in Object Viewer.</td></tr><tr><td class="confluenceTd">pacs_prim</td><td class="confluenceTd">RT</td><td class="confluenceTd">Set of PACS primitive (Box or cylinder description with size, radius, height, position and PACS properties). Generated from .max file by build_gamedata. Readable by NeL.</td></tr><tr><td class="confluenceTd">png</td><td class="confluenceTd">WK/RT</td><td class="confluenceTd">Portable Network Graphics file format. Edited by artists. Format RGBA 16 and 32 bits compressed, RGB 24 bits compressed readable by NeL. This file format is used by build_gamedata to generate .dds files. It is used to as runtime data for bitmap that doesn't need to be 'dds' compressed. (Like displacement tiles).</td></tr><tr><td class="confluenceTd">ps</td><td class="confluenceTd">WK/RT</td><td class="confluenceTd">NeL 3d particule system. This file is edited with object_viewer.exe. Readable by NeL. In fact, .ps are .shape files.</td></tr><tr><td class="confluenceTd">pws</td><td class="confluenceTd">WK</td><td class="confluenceTd">Particle Workspace. Used in Object Viewer to manage particle sets and save workspaces.</td></tr><tr><td class="confluenceTd">rbank</td><td class="confluenceTd">RT</td><td class="confluenceTd">Retrievers Bank. It is the bank of collision zones used by NEL::PACS. Generated by build_gamedata from .lr files. Readable by NeL.</td></tr><tr><td class="confluenceTd">shape</td><td class="confluenceTd">RT</td><td class="confluenceTd">NeL 3d object used to store a 3d mesh. It can be a simple mesh, skinned mesh, a multilod mesh, a lensflare, a remanence mesh, a water mesh, a particul system. Generated by build_gamedata from .max files. Readable by NeL.</td></tr><tr><td class="confluenceTd">skel</td><td class="confluenceTd">RT</td><td class="confluenceTd">NeL 3d skeleton description used to deform skinned shapes using .anim. Generated by build_gamedata from .max files. Readable by NeL.</td></tr><tr><td class="confluenceTd">sln</td><td class="confluenceTd"> </td><td class="confluenceTd">Microsoft Visual Studio solution file.</td></tr><tr><td class="confluenceTd">smallbank</td><td class="confluenceTd">RT</td><td class="confluenceTd">Same file than .bank but some informations have been removed to get a smaller runtime file. Generated by build_gamedata. Readable by NeL.</td></tr><tr><td class="confluenceTd">swt</td><td class="confluenceTd">RT</td><td class="confluenceTd">NeL 3d file that contains weight for skeleton animation. Generated by build_gamedata from .max files. Readable by NeL.</td></tr><tr><td class="confluenceTd">tessel</td><td class="confluenceTd">TP</td><td class="confluenceTd">Temporary landscape zone tesselation file produced during the build_gamedata process with a .zone and its neighbours. Used to generate .lr files. Very huge zone tesselation dump. (at 0.5 meter). Not used in final data. Not readable by NeL.</td></tr><tr><td class="confluenceTd">tga</td><td class="confluenceTd">WK/RT</td><td class="confluenceTd">Targa Truevision Graphics bitmap file format. Edited by artists. Format RGBA 16 and 32 bits uncompressed, RGB 24 bits uncompressed readable by NeL. This file format is used by build_gamedata to generate .dds files. It is used to as runtime data for bitmap that doesn't need to be 'dds' compressed. (Like displacement tiles).</td></tr><tr><td class="confluenceTd">vcproj</td><td class="confluenceTd"> </td><td class="confluenceTd">Microsft Visual Studio 7 and above project file. Same as .dsp for Visual Studio 6.</td></tr><tr><td class="confluenceTd">veget</td><td class="confluenceTd">RT</td><td class="confluenceTd">Vegetable file. This file is a simple mesh with only few polygons used like a blade of grass by a vegetset. Generated from .max files by build_gamedata.</td></tr><tr><td class="confluenceTd">vegetset</td><td class="confluenceTd">WK/RT</td><td class="confluenceTd">Vegetable set file. This file describe a micro-vegetation material. It can be edited with object_viewer.exe. It can be assigned to a lanscape tileset (in bank file) using tile_edit.exe.</td></tr><tr><td class="confluenceTd">zone</td><td class="confluenceTd">TP</td><td class="confluenceTd">NeL landscape zone made of patches of 160 x 160 meters generated by build_gamedata from .max files. Used by build_gamedata to produce .zonew files. Readable by NeL.</td></tr><tr><td class="confluenceTd">zonew</td><td class="confluenceTd">TP</td><td class="confluenceTd">Same file than .zone but welding informations with neighbours has been computed by build_gamedata. Readable by NeL.</td></tr><tr><td class="confluenceTd">zonel</td><td class="confluenceTd">RT</td><td class="confluenceTd">Same file than zonel but lighing informations have been computed by build_gamedata. Readable by NeL.</td></tr></tbody></table></div>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15925256/16089097.png">con2.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

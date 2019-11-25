@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Intro to NeL Coding: Hello World</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Creating-Your-Own-Game-Using-Ryzom-Core_884852.html">Creating Your Own Game Using Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Chat-Sample_19365915.html">Chat Sample</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Intro to NeL Coding: Hello World
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span> on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648378939 {padding: 0px;}
+div.rbtoc1574648378939 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648378939 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648378939'>
+<ul class='toc-indentation'>
+
+</ul>
+</div></p><p>A very minimal client example can be created that will print the text &quot;Hello, World!&quot; in the upper left of the screen. The program expects to be run from the Snowballs bin directory (it needs a font from the data directory, as well as a bunch of the DLL's / NeL libraries.)</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">#include &lt;nel/misc/types_nl.h&gt;
+#include &lt;nel/3d/u_driver.h&gt;
+#include &lt;nel/3d/u_text_context.h&gt;
+using namespace std;
+using namespace NLMISC;
+using namespace NL3D;
+// The 3d driver
+UDriver        *Driver = NULL;
+// This variable is used to display text on the screen
+UTextContext   *TextContext = NULL;
+// true if you want to exit the main loop
+bool            NeedExit = false;
+int main(int argc, char **argv)
+{
+    // Create a driver
+    Driver = UDriver::createDriver();
+    nlassert(Driver);
+    // Create the window with config file values
+    Driver-&gt;setDisplay (UDriver::CMode(640, 480, 32));
+    // Create a Text context for later text rendering
+    TextContext = Driver-&gt;createTextContext (&quot;data/n019003l.pfb&quot;);
+    nlassert(TextContext);
+    while ((!NeedExit) &amp;&amp; Driver-&gt;isActive())
+    {
+        // Clear all buffers
+        Driver-&gt;clearBuffers (CRGBA (0, 0, 0));
+        // Display a text on the screen
+        TextContext-&gt;setHotSpot (UTextContext::TopLeft);
+        TextContext-&gt;setColor (CRGBA(255, 255, 255, 255));
+        TextContext-&gt;setFontSize (14);
+        TextContext-&gt;printfAt (0.01f, 0.99f, &quot;Hello, World!&quot;);
+        // Swap 3d buffers
+        Driver-&gt;swapBuffers ();
+        // Pump user input messages
+        Driver-&gt;EventServer.pump();
+        // Manage the keyboard
+        if (Driver-&gt;AsyncListener.isKeyDown (KeySHIFT)
+            &amp;&amp; Driver-&gt;AsyncListener.isKeyDown (KeyESCAPE))
+        {
+            // Shift Escape -&gt; quit
+            NeedExit = true;
+        }
+    }
+}</pre>
+</div></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

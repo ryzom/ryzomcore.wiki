@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Writing PDSS Scripts</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Writing PDSS Scripts
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 11, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <div class="wiki wiki-page"><h1 id="WritingPDSSScripts-PersistentDataSupportServiceScripts">Persistent Data Support Service Scripts</h1><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648373297 {padding: 0px;}
+div.rbtoc1574648373297 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648373297 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648373297'>
+<ul class='toc-indentation'>
+<li><a href='#WritingPDSSScripts-PersistentDataSupportServiceScripts'>Persistent Data Support Service Scripts</a>
+<ul class='toc-indentation'>
+<li><a href='#WritingPDSSScripts-CreatingCharacterScripts'>Creating Character Scripts</a>
+<ul class='toc-indentation'>
+<li><a href='#WritingPDSSScripts-AvailableCommands'>Available Commands</a></li>
+<li><a href='#WritingPDSSScripts-AvailableInformationExtractors'>Available Information Extractors</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div></p><a name="Creating-Character-Scripts" style="text-decoration: none;" rel="nofollow"></a><h2 id="WritingPDSSScripts-CreatingCharacterScripts">Creating Character Scripts</h2><a name="Available-Commands" style="text-decoration: none;" rel="nofollow"></a><h3 id="WritingPDSSScripts-AvailableCommands">Available Commands</h3><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd">Available Command</td><td class="confluenceTd">Arguments</td><td class="confluenceTd">Description</td></tr><tr><td class="confluenceTd">inputFileRule</td><td class="confluenceTd">&lt;name&gt; [&lt;args&gt;]</td><td class="confluenceTd">Add a rule relative to the files to be parsed</td></tr><tr><td class="confluenceTd">filter</td><td class="confluenceTd">&lt;name&gt; [&lt;args&gt;]</td><td class="confluenceTd">Add a filter to limit the set criteria to determine which files' content to reflect in output</td></tr><tr><td class="confluenceTd">infoExtractor</td><td class="confluenceTd">&lt;name&gt; [&lt;args&gt;]</td><td class="confluenceTd">Add an info extractor</td></tr><tr><td class="confluenceTd">outputPath</td><td class="confluenceTd">&lt;path&gt;</td><td class="confluenceTd">Set the directory to which the output will be written</td></tr><tr><td class="confluenceTd">outputName</td><td class="confluenceTd">&lt;fileNameRoot&gt;</td><td class="confluenceTd">Set the file name root (default to empty string)</td></tr></tbody></table></div><a name="Available-Information-Extractors" style="text-decoration: none;" rel="nofollow"></a><h3 id="WritingPDSSScripts-AvailableInformationExtractors">Available Information Extractors</h3><div class="table-wrap"><table class="confluenceTable"><tbody><tr><td class="confluenceTd">Info Extractor</td><td class="confluenceTd">Fields</td><td class="confluenceTd">Description</td></tr><tr><td class="confluenceTd">Name</td><td class="confluenceTd">name</td><td class="confluenceTd">The character name</td></tr><tr><td class="confluenceTd">PlayTime</td><td class="confluenceTd">play_hours</td><td class="confluenceTd">The time in hours that the character has spent on-line since the 'play time' stat was added</td></tr><tr><td class="confluenceTd">LastActivityDate</td><td class="confluenceTd">last_date</td><td class="confluenceTd">The last time that the player connected (time stamp)</td></tr><tr><td class="confluenceTd">FirstActivityDate</td><td class="confluenceTd">start_date</td><td class="confluenceTd">The first time that the player connected</td></tr><tr><td class="confluenceTd">LastActivityTime</td><td class="confluenceTd">last_time</td><td class="confluenceTd">The last time that the player connected (time stamp)</td></tr><tr><td class="confluenceTd">FirstActivityTime</td><td class="confluenceTd">start_time</td><td class="confluenceTd">The first time that the player connected</td></tr><tr><td class="confluenceTd">ActivityDuration</td><td class="confluenceTd">active_days</td><td class="confluenceTd">The difference in days between first time connected and last time connected</td></tr><tr><td class="confluenceTd">RecentPlayHistory</td><td class="confluenceTd">num_sessions,shortest_session,longest_session,average_session,ttl_session_time,session_list</td><td class="confluenceTd">Recent play time stats</td></tr><tr><td class="confluenceTd">Race</td><td class="confluenceTd">race</td><td class="confluenceTd">The character's race</td></tr><tr><td class="confluenceTd">Gender</td><td class="confluenceTd">gender</td><td class="confluenceTd">The character's gender</td></tr><tr><td class="confluenceTd">GuildId</td><td class="confluenceTd">guild</td><td class="confluenceTd">The guild number</td></tr><tr><td class="confluenceTd">Money</td><td class="confluenceTd">money</td><td class="confluenceTd">Cash in hand</td></tr><tr><td class="confluenceTd">AuraEnd</td><td class="confluenceTd">aura_end</td><td class="confluenceTd">end date of the prohibited reuse time for auras</td></tr><tr><td class="confluenceTd">Position</td><td class="confluenceTd">x,y,place</td><td class="confluenceTd">x y position and place</td></tr><tr><td class="confluenceTd">Sessions</td><td class="confluenceTd">home,session</td><td class="confluenceTd">home session id and current session id</td></tr><tr><td class="confluenceTd">Characs</td><td class="confluenceTd">Constitution,Metabolism,Intelligence,Wisdom,Strength,WellBalanced,Dexterity,Will</td><td class="confluenceTd">constitution, strength, etc</td></tr><tr><td class="confluenceTd">Stats</td><td class="confluenceTd">hp, sap, sta, focus</td><td class="confluenceTd">HP,Stamina,Sap,Focus</td></tr><tr><td class="confluenceTd">Fames</td><td class="confluenceTd">Fyros,Kami,Karavan,Matis,Tryker,Zorai</td><td class="confluenceTd">main fame scores</td></tr><tr><td class="confluenceTd">Civ</td><td class="confluenceTd">civ</td><td class="confluenceTd">declared civilization</td></tr><tr><td class="confluenceTd">Cult</td><td class="confluenceTd">cult</td><td class="confluenceTd">declared cult</td></tr><tr><td class="confluenceTd">DeathPenalty</td><td class="confluenceTd">Penalty,Nb_Deaths</td><td class="confluenceTd">death penalty stats</td></tr><tr><td class="confluenceTd">Rites</td><td class="confluenceTd">StartedRites,FinishedRites</td><td class="confluenceTd">frequency stats regarding rites</td></tr><tr><td class="confluenceTd">ActiveMissions</td><td class="confluenceTd">act_missions</td><td class="confluenceTd">frequency stats regarding active missions</td></tr><tr><td class="confluenceTd">MissionHistory</td><td class="confluenceTd">hist_missions</td><td class="confluenceTd">frequency stats regarding completed missions</td></tr><tr><td class="confluenceTd">SkillPoints</td><td class="confluenceTd">spFight,ttlSpFight,minSpFight,spMagic,ttlSpMagic,minSpMagic,spCraft,ttlSpCraft,minSpCraft,spHarvest,ttlSpHarvest,minSpHarvest</td><td class="confluenceTd">skill points and related stats</td></tr><tr><td class="confluenceTd">HighestSkills</td><td class="confluenceTd">skill_best,skill_sf,skill_sm,skill_sc,skill_sh</td><td class="confluenceTd">Highest skills in each main branch</td></tr><tr><td class="confluenceTd">PlayerRoomAndPets</td><td class="confluenceTd">room,petSheet0,petPos0,petState0,petSheet1,petPos1,petState1,petSheet2,petPos2,petState2,petSheet3,petPos3,petState3&quot;</td><td class="confluenceTd">The Id of the room and number of pets owned by the character</td></tr><tr><td class="confluenceTd">PlayerRoomStats</td><th class="confluenceTh"><em>Unidentified</em></th><td class="confluenceTd">The stats of number of players who have access to each room type</td></tr><tr><td class="confluenceTd">RespawnPointCount</td><td class="confluenceTd">respawnPointCount</td><td class="confluenceTd">Number of respawn points</td></tr><tr><td class="confluenceTd">RespawnPointStats</td><th class="confluenceTh"><em>Unidentified</em></th><td class="confluenceTd">Stats on number of players who have access to each of the respawn points</td></tr><tr><td class="confluenceTd">StanzaStats</td><th class="confluenceTh"><em>Unidentified</em></th></tr><tr><td class="confluenceTd">VisPropStats</td><th class="confluenceTh"><em>Unidentified</em></th><td class="confluenceTd">Stats on race and visual props</td></tr><tr><td class="confluenceTd">FactionPoints</td><td class="confluenceTd">factPts</td><td class="confluenceTd">The character's faction points</td></tr></tbody></table></div></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

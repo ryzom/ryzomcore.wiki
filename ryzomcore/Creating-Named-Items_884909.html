@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Creating Named Items</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Creating Named Items
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Oct 11, 2012
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="CreatingNamedItems-CreatingNamedItems">Creating Named Items</h1><div class="contextual" title="Edit this section"><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648327168 {padding: 0px;}
+div.rbtoc1574648327168 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648327168 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648327168'>
+<ul class='toc-indentation'>
+<li><a href='#CreatingNamedItems-CreatingNamedItems'>Creating Named Items</a>
+<ul class='toc-indentation'>
+<li><a href='#CreatingNamedItems-WhatAreNamedItems'>What Are Named Items</a></li>
+<li><a href='#CreatingNamedItems-AdminTools'>Admin Tools</a></li>
+<li><a href='#CreatingNamedItems-NamedItemFileStructure'>Named Item File Structure</a></li>
+</ul>
+</li>
+</ul>
+</div></div><h2 id="CreatingNamedItems-WhatAreNamedItems">What Are Named Items</h2><p>The named item system is an easy way to produce customized items with craft parameters and special names. These items are stored in a file called<em>named_items.txt</em> which is stored in the EGS service's <em>data_shard</em> folder. It is a <em>PDR</em> of <em>CGameItem</em> objects. Any private member of a game item object is available to you for specialization. This data is then stored in a manager within the EGS and uses the <em>PhraseID</em> as a key. This is important - the phrase ID used <strong>must be unique.</strong></p><h2 id="CreatingNamedItems-AdminTools">Admin Tools</h2><p>In EGS:</p><ul><li>reloadNamedItems - reloads the contents of the <em>named_items.txt</em> file.</li><li>createNamedItemInBag &lt;eId&gt; &lt;item&gt; [&lt;quantity&gt;] - spawns an instance of the named item in the target EIDs bag. The <em>item</em> is the phrase ID used to name the item.</li></ul><p>Note: You can execute <em>createNamedItemInBag</em> using the same syntax minus the entity ID and it will spawn an instance in your own inventory.</p><p>These commands, when executed in-game, require DEV or SGM privileges.</p><h2 id="CreatingNamedItems-NamedItemFileStructure">Named Item File Structure</h2><p>As mentioned above the Named Items folder is an array of inventory and as such each <em>Items</em> entry is a a raw text dump of an instantiated object. Look at the <em>CGameItem</em> class for more information on what parameters can be adjusted here.</p><div class="panel" style="border-style: dashed;border-width: 1px;"><div class="panelHeader" style="border-bottom-width: 1px;border-bottom-style: dashed;"><b>Example Named Item Entry</b></div><div class="panelContent">
+<pre>_Items#0
+_Items#0._SheetId=icrm2ms.sitem
+_Items#0._ClientInventoryPosition= -1
+_Items#0._Recommended=12
+_Items#0._Dropable=0
+_Items#0._LocSlot= 0
+_Items#0._PhraseId=TEST_NAMED_ITEM
+_Items#0._CraftParameters
+_Items#0._CraftParameters.Durability=1.000000
+_Items#0._CraftParameters.SapLoad=0.100000
+_Items#0._CraftParameters.Weight=0.500000
+_Items#0._CraftParameters.StatEnergy=0.350000
+_Items#0._CraftParameters.Dmg=0.500000
+_Items#0._CraftParameters.Speed=0.920000
+_Items#0._CraftParameters.Range=1.000000
+_Items#0._CraftParameters.HpBuff=15</pre>
+</div></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

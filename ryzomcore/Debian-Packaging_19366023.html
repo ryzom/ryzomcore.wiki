@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Debian Packaging</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Client-Deployment_24248363.html">Client Deployment</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Debian Packaging
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><a href="attachments/19366023/19628093.sh" data-linked-resource-id="19628093" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="upload_ppa.sh" data-linked-resource-content-type="application/x-sh" data-linked-resource-container-id="19366023" data-linked-resource-container-version="4">upload_ppa.sh</a></p><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648426500 {padding: 0px;}
+div.rbtoc1574648426500 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648426500 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648426500'>
+<ul class='toc-indentation'>
+<li><a href='#DebianPackaging-3rd-partylibraries'>3rd-party libraries</a>
+<ul class='toc-indentation'>
+<li><a href='#DebianPackaging-libsquish'>libsquish</a></li>
+<li><a href='#DebianPackaging-libwww'>libwww</a></li>
+</ul>
+</li>
+<li><a href='#DebianPackaging-RyzomCore'>Ryzom Core</a></li>
+<li><a href='#DebianPackaging-Updatechangelogs'>Update changelogs</a></li>
+<li><a href='#DebianPackaging-Create.deb'>Create .deb</a></li>
+<li><a href='#DebianPackaging-UploadtoyourPPA(Ubuntuspecific)'>Upload to your PPA (Ubuntu specific)</a></li>
+<li><a href='#DebianPackaging-TestexistingPPA'>Test existing PPA</a></li>
+</ul>
+</div></p><p>This a work-in-progress how-to to create Debian packages for Ryzom client and all its dependencies.</p><p>You will find all the files here :</p><p><a class="external-link" href="http://hg.kervala.net/packaging/file/" rel="nofollow">http://hg.kervala.net/packaging/file/</a></p><p><a name="3rd-party-libraries" rel="nofollow"></a></p><h2 id="DebianPackaging-3rd-partylibraries">3rd-party libraries</h2><p><a name="libsquish" rel="nofollow"></a></p><h3 id="DebianPackaging-libsquish">libsquish</h3><p>libsquish is not yet packaged for Debian so I googleed about it and found the Panda3D project (<a class="external-link" href="http://www.panda3d.org" rel="nofollow">http://www.panda3d.org</a>) was using libsquish and debianized it.</p><p>But their scripts were only created static libs, so I slightly modified them.</p><ul><li><a class="external-link" href="http://hg.kervala.net/packaging/file/0b8066a1321b/squish/squish.patch" rel="nofollow">patch to create shared library and tools</a></li><li><a class="external-link" href="http://hg.kervala.net/packaging/file/0b8066a1321b/squish/debian" rel="nofollow">Debian directory</a></li></ul><p><a name="libwww" rel="nofollow"></a></p><h3 id="DebianPackaging-libwww">libwww</h3><p>libwww is not packaged anymore for recent distribution, so I got the debian directory from the last release and updated it.</p><ul><li><a class="external-link" href="http://hg.kervala.net/packaging/file/0b8066a1321b/libwww/debian" rel="nofollow">Debian directory</a></li></ul><p><a name="Ryzom-Core" rel="nofollow"></a></p><h2 id="DebianPackaging-RyzomCore">Ryzom Core</h2><p>I just updated files from <a class="external-link" href="http://svn.debian.org/wsvn/pkg-games/packages/trunk/nel/" rel="nofollow">http://svn.debian.org/wsvn/pkg-games/packages/trunk/nel/</a></p><ul><li><a class="external-link" href="http://hg.kervala.net/packaging/file/0b8066a1321b/ryzom-core/debian" rel="nofollow">Debian directory</a></li></ul><p><a name="Update-changelogs" rel="nofollow"></a></p><h2 id="DebianPackaging-Updatechangelogs">Update changelogs</h2><p>I coded a little script which convert Mercurial log to ChangeLog file.</p><p>If you execute it, it will update the changelog.</p><ul><li><a class="external-link" href="http://hg.kervala.net/packaging/file/0b8066a1321b/ryzom-core/update.sh" rel="nofollow">update.sh</a></li></ul><p><a name="Create-deb" rel="nofollow"></a></p><h2 id="DebianPackaging-Create.deb">Create .deb</h2><p>You can uncompress .zip files in their respective root directory (NeL in code/nel and Ryzom in code/ryzom).</p><p>And type &quot;debuild -b&quot; to create all packages.</p><p><a name="Upload-to-your-PPA-Ubuntu-specific" rel="nofollow"></a></p><h2 id="DebianPackaging-UploadtoyourPPA(Ubuntuspecific)">Upload to your PPA (Ubuntu specific)</h2><p>If you don't want to create binary packages now, you can upload sources to your PPA and it will create all packages for all supported platforms.</p><p>To do that, I coded a script which can simplify the process :</p><ul><li><a class="external-link" href="http://hg.kervala.net/packaging/file/0b8066a1321b/upload_ppa.sh" rel="nofollow">upload_ppa.sh</a></li></ul><p>The syntax to use is : upload_ppa.sh &lt;source directory&gt; &lt;version&gt; &lt;distrib&gt; [minor version]</p><ul><li>&quot;upload_ppa.sh nel 0.7.666 maverick&quot; will create all NeL packages (libs, tools, -dev, etc...) for Maverick Mercat (Ubuntu 10.10)</li></ul><p>If you already uploaded a package and just changed packaging stuff, you can append a number: upload_ppa.sh nel 0.7.666 maverick 1</p><p>Here are the steps it performs:</p><ol><li>update Debian changelog (it will open it with nano), when you're done, press ctrl+x</li><li>remove temporay files in debian directory</li><li>backup your changelog in parent directory as &lt;source&gt;-&lt;distrib&gt;-changelog (useful if you plan to create packages for several distribs)</li><li>export or copy your sources to ../&lt;source&gt;-&lt;version&gt;</li><li>copy &quot;debian&quot; directory to ../&lt;source&gt;-&lt;version&gt;</li><li>execute debuild -S to create source packages</li><li>ask you confirmation before to upload to your PPA</li></ol><p>A lot of checks are missing, you have to manually install a lot of packages such as : debhelper, dput, cvs, svn, git, mercurial</p><p>It's uploading to ppa:$USER/ppa so if your username is not the same as your PPA account, it will fail and your &quot;ppa&quot; has to be named &quot;ppa&quot; (the first one should have this name).</p><p><a name="Test-existing-PPA" rel="nofollow"></a></p><h2 id="DebianPackaging-TestexistingPPA">Test existing PPA</h2><p>I'm using my PPA to create NeL/Ryzom packages and all dependencies:</p><p><a class="external-link" href="https://edge.launchpad.net/%7Ekervala/+archive/ppa" rel="nofollow">https://edge.launchpad.net/~kervala/+archive/ppa</a></p><p>You can use it directly by adding &quot;<a href="http://ppakervala" class="external-link" rel="nofollow">ppa:kervala/ppa</a>&quot; to your sources.</p><p><strong>WARNING:</strong> If you install <strong>ryzom-client-data</strong>, it will patch/download data files in /usr/share/games/ryzom so be sure you have enough disk space on this disk (it will take about 7 GB), don't install this package if you have your files located elsewhere.</p><p>If you installed static client version, you can create a symbolic link from /usr/share/games/ryzom to your real game client directory and then you will be able to patch in your right directory.</p><p>
+
+    
+
+<div class="plugin_attachments_container">
+    <div class="plugin_attachments_table_container">
+        <fieldset class="hidden">
+            <input type="hidden" class="plugin_attachments_macro_render_param" name="pageId" value="19366023">
+            <input type="hidden" name="deleteConfirmMessage" value="Are you sure you want to send the attached file "{0}" to the trash? Only a space administrator can undo this action."/>
+                                                    <input type="hidden" name="outputType" value="html_export">
+        </fieldset>
+                
+
+
+
+
+
+
+    
+
+
+<table class="attachments aui"
+    data-sort-by="date"
+    data-sort-order=""
+    data-tablesorter-headers='{"0": {"sorter": false}}'>
+        <tr class="header-row">
+        <th class="expand-column attachment-summary-toggle">&nbsp;</th>
+        <th class="filename-column">
+            File
+        </th>
+        <th class="modified-column">
+            Modified
+        </th>
+    </tr>
+
+        
+    <tbody>
+                    
+                                
+            <tr id="attachment-19628086"
+                class="attachment-row"
+                data-attachment-id="19628086">
+
+                <td class="attachment-summary-toggle">
+                    <span class="icon icon-section-closed" title="Show more info"></span>
+
+                                        <div class="attachment-summary attachment-summary-19628086 hidden attachment-details-wrapper"
+                        data-attachment-id="19628086"
+                        data-attachment-filename="libwww.zip">
+
+                        
+                                                <p class="attachment-labels">Labels</p>
+                        
+<div class="labels-section-content content-column" entityid="19628086" entitytype="attachment">
+	<div class="labels-content">
+		
+    
+    <ul class="label-list  has-pen">
+            <li class="no-labels-message">
+            No labels
+        </li>
+                <li class="labels-edit-container">
+            <a href="#" class="show-labels-editor" title="Edit Labels">
+                <span class="aui-icon aui-icon-small aui-iconfont-edit-small">Edit Labels</span>
+            </a>
+        </li>
+        </ul>
+
+    </div>
+</div>
+
+                                                    <div class="attachment-history-wrapper"></div>
+                        
+                                                    <div class="attachment-buttons">
+                                
+                                                                                                                                                                                                                            
+                                    <a class="aui-button " href="$itemRenderedUrl"                          data-file-src="/download/attachments/19366023/libwww.zip?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="libwww.zip"
+                                data-linked-resource-id="19628086"
+                                data-linked-resource-type="attachment"
+                         >$itemLabel</a>
+                                                                                                                                                                                                                        
+                                    <a class="aui-button editAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true" >$itemLabel</a>
+                                                                                                                                                                                                                            
+                                    <a class="aui-button editInAppAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true"                          data-file-referer="attachment"
+                                data-file-src="/download/attachments/19366023/libwww.zip?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="libwww.zip"
+                                data-linked-resource-id="19628086"
+                                data-linked-resource-type="attachment"
+                                data-preview-view-mode="edit"
+                                data-should-edit="true"
+                         >$itemLabel</a>
+                                                            </div>
+                                            </div>
+
+                </td>
+
+                <td class="filename-column">
+                    
+
+    
+
+
+<span class="icon icon-file-zip" title="ZIP Archive">ZIP Archive</span>                    <a class="filename" href="/wiki/download/attachments/19366023/libwww.zip?api=v2"
+                       title="Download"
+                       data-filename="libwww.zip"
+                       data-type="application/zip"
+                       data-linked-resource-container-id="19366023">
+                        libwww.zip
+                    </a>
+                                    </td>
+
+                <td class="attachment-created modified-column" data-sort-value="1390822529786">
+                                        <span>Jan 27, 2014</span>
+                    <span>by</span>
+                        <a             href="/wiki/people/557058:6345203b-e8c4-4a83-9939-de8579b569a5"
+                           class="url fn confluence-userlink"  data-account-id="557058:6345203b-e8c4-4a83-9939-de8579b569a5"                             >Matthew Lagoe</a>                </td>
+            </tr>
+            
+                                
+            <tr id="attachment-19628087"
+                class="attachment-row"
+                data-attachment-id="19628087">
+
+                <td class="attachment-summary-toggle">
+                    <span class="icon icon-section-closed" title="Show more info"></span>
+
+                                        <div class="attachment-summary attachment-summary-19628087 hidden attachment-details-wrapper"
+                        data-attachment-id="19628087"
+                        data-attachment-filename="nel.zip">
+
+                        
+                                                <p class="attachment-labels">Labels</p>
+                        
+<div class="labels-section-content content-column" entityid="19628087" entitytype="attachment">
+	<div class="labels-content">
+		
+    
+    <ul class="label-list  has-pen">
+            <li class="no-labels-message">
+            No labels
+        </li>
+                <li class="labels-edit-container">
+            <a href="#" class="show-labels-editor" title="Edit Labels">
+                <span class="aui-icon aui-icon-small aui-iconfont-edit-small">Edit Labels</span>
+            </a>
+        </li>
+        </ul>
+
+    </div>
+</div>
+
+                                                    <div class="attachment-history-wrapper"></div>
+                        
+                                                    <div class="attachment-buttons">
+                                
+                                                                                                                                                                                                                            
+                                    <a class="aui-button " href="$itemRenderedUrl&amp;isFromPageView=true"                          data-file-src="/download/attachments/19366023/nel.zip?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="nel.zip"
+                                data-linked-resource-id="19628087"
+                                data-linked-resource-type="attachment"
+                         >$itemLabel</a>
+                                                                                                                                                                                                                        
+                                    <a class="aui-button editAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true" >$itemLabel</a>
+                                                                                                                                                                                                                            
+                                    <a class="aui-button editInAppAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true"                          data-file-referer="attachment"
+                                data-file-src="/download/attachments/19366023/nel.zip?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="nel.zip"
+                                data-linked-resource-id="19628087"
+                                data-linked-resource-type="attachment"
+                                data-preview-view-mode="edit"
+                                data-should-edit="true"
+                         >$itemLabel</a>
+                                                            </div>
+                                            </div>
+
+                </td>
+
+                <td class="filename-column">
+                    
+
+    
+
+
+<span class="icon icon-file-zip" title="ZIP Archive">ZIP Archive</span>                    <a class="filename" href="/wiki/download/attachments/19366023/nel.zip?api=v2"
+                       title="Download"
+                       data-filename="nel.zip"
+                       data-type="application/zip"
+                       data-linked-resource-container-id="19366023">
+                        nel.zip
+                    </a>
+                                    </td>
+
+                <td class="attachment-created modified-column" data-sort-value="1390822531784">
+                                        <span>Jan 27, 2014</span>
+                    <span>by</span>
+                        <a             href="/wiki/people/557058:6345203b-e8c4-4a83-9939-de8579b569a5"
+                           class="url fn confluence-userlink"  data-account-id="557058:6345203b-e8c4-4a83-9939-de8579b569a5"                             >Matthew Lagoe</a>                </td>
+            </tr>
+            
+                                
+            <tr id="attachment-19628088"
+                class="attachment-row"
+                data-attachment-id="19628088">
+
+                <td class="attachment-summary-toggle">
+                    <span class="icon icon-section-closed" title="Show more info"></span>
+
+                                        <div class="attachment-summary attachment-summary-19628088 hidden attachment-details-wrapper"
+                        data-attachment-id="19628088"
+                        data-attachment-filename="ryzom.zip">
+
+                        
+                                                <p class="attachment-labels">Labels</p>
+                        
+<div class="labels-section-content content-column" entityid="19628088" entitytype="attachment">
+	<div class="labels-content">
+		
+    
+    <ul class="label-list  has-pen">
+            <li class="no-labels-message">
+            No labels
+        </li>
+                <li class="labels-edit-container">
+            <a href="#" class="show-labels-editor" title="Edit Labels">
+                <span class="aui-icon aui-icon-small aui-iconfont-edit-small">Edit Labels</span>
+            </a>
+        </li>
+        </ul>
+
+    </div>
+</div>
+
+                                                    <div class="attachment-history-wrapper"></div>
+                        
+                                                    <div class="attachment-buttons">
+                                
+                                                                                                                                                                                                                            
+                                    <a class="aui-button " href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true"                          data-file-src="/download/attachments/19366023/ryzom.zip?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="ryzom.zip"
+                                data-linked-resource-id="19628088"
+                                data-linked-resource-type="attachment"
+                         >$itemLabel</a>
+                                                                                                                                                                                                                        
+                                    <a class="aui-button editAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true" >$itemLabel</a>
+                                                                                                                                                                                                                            
+                                    <a class="aui-button editInAppAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true"                          data-file-referer="attachment"
+                                data-file-src="/download/attachments/19366023/ryzom.zip?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="ryzom.zip"
+                                data-linked-resource-id="19628088"
+                                data-linked-resource-type="attachment"
+                                data-preview-view-mode="edit"
+                                data-should-edit="true"
+                         >$itemLabel</a>
+                                                            </div>
+                                            </div>
+
+                </td>
+
+                <td class="filename-column">
+                    
+
+    
+
+
+<span class="icon icon-file-zip" title="ZIP Archive">ZIP Archive</span>                    <a class="filename" href="/wiki/download/attachments/19366023/ryzom.zip?api=v2"
+                       title="Download"
+                       data-filename="ryzom.zip"
+                       data-type="application/zip"
+                       data-linked-resource-container-id="19366023">
+                        ryzom.zip
+                    </a>
+                                    </td>
+
+                <td class="attachment-created modified-column" data-sort-value="1390822533471">
+                                        <span>Jan 27, 2014</span>
+                    <span>by</span>
+                        <a             href="/wiki/people/557058:6345203b-e8c4-4a83-9939-de8579b569a5"
+                           class="url fn confluence-userlink"  data-account-id="557058:6345203b-e8c4-4a83-9939-de8579b569a5"                             >Matthew Lagoe</a>                </td>
+            </tr>
+            
+                                
+            <tr id="attachment-19628089"
+                class="attachment-row"
+                data-attachment-id="19628089">
+
+                <td class="attachment-summary-toggle">
+                    <span class="icon icon-section-closed" title="Show more info"></span>
+
+                                        <div class="attachment-summary attachment-summary-19628089 hidden attachment-details-wrapper"
+                        data-attachment-id="19628089"
+                        data-attachment-filename="ryzom-core.zip">
+
+                        
+                                                <p class="attachment-labels">Labels</p>
+                        
+<div class="labels-section-content content-column" entityid="19628089" entitytype="attachment">
+	<div class="labels-content">
+		
+    
+    <ul class="label-list  has-pen">
+            <li class="no-labels-message">
+            No labels
+        </li>
+                <li class="labels-edit-container">
+            <a href="#" class="show-labels-editor" title="Edit Labels">
+                <span class="aui-icon aui-icon-small aui-iconfont-edit-small">Edit Labels</span>
+            </a>
+        </li>
+        </ul>
+
+    </div>
+</div>
+
+                                                    <div class="attachment-history-wrapper"></div>
+                        
+                                                    <div class="attachment-buttons">
+                                
+                                                                                                                                                                                                                            
+                                    <a class="aui-button " href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true"                          data-file-src="/download/attachments/19366023/ryzom-core.zip?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="ryzom-core.zip"
+                                data-linked-resource-id="19628089"
+                                data-linked-resource-type="attachment"
+                         >$itemLabel</a>
+                                                                                                                                                                                                                        
+                                    <a class="aui-button editAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true" >$itemLabel</a>
+                                                                                                                                                                                                                            
+                                    <a class="aui-button editInAppAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true"                          data-file-referer="attachment"
+                                data-file-src="/download/attachments/19366023/ryzom-core.zip?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="ryzom-core.zip"
+                                data-linked-resource-id="19628089"
+                                data-linked-resource-type="attachment"
+                                data-preview-view-mode="edit"
+                                data-should-edit="true"
+                         >$itemLabel</a>
+                                                            </div>
+                                            </div>
+
+                </td>
+
+                <td class="filename-column">
+                    
+
+    
+
+
+<span class="icon icon-file-zip" title="ZIP Archive">ZIP Archive</span>                    <a class="filename" href="/wiki/download/attachments/19366023/ryzom-core.zip?api=v2"
+                       title="Download"
+                       data-filename="ryzom-core.zip"
+                       data-type="application/zip"
+                       data-linked-resource-container-id="19366023">
+                        ryzom-core.zip
+                    </a>
+                                    </td>
+
+                <td class="attachment-created modified-column" data-sort-value="1390822535249">
+                                        <span>Jan 27, 2014</span>
+                    <span>by</span>
+                        <a             href="/wiki/people/557058:6345203b-e8c4-4a83-9939-de8579b569a5"
+                           class="url fn confluence-userlink"  data-account-id="557058:6345203b-e8c4-4a83-9939-de8579b569a5"                             >Matthew Lagoe</a>                </td>
+            </tr>
+            
+                                
+            <tr id="attachment-19628090"
+                class="attachment-row"
+                data-attachment-id="19628090">
+
+                <td class="attachment-summary-toggle">
+                    <span class="icon icon-section-closed" title="Show more info"></span>
+
+                                        <div class="attachment-summary attachment-summary-19628090 hidden attachment-details-wrapper"
+                        data-attachment-id="19628090"
+                        data-attachment-filename="squish.patch">
+
+                        
+                                                <p class="attachment-labels">Labels</p>
+                        
+<div class="labels-section-content content-column" entityid="19628090" entitytype="attachment">
+	<div class="labels-content">
+		
+    
+    <ul class="label-list  has-pen">
+            <li class="no-labels-message">
+            No labels
+        </li>
+                <li class="labels-edit-container">
+            <a href="#" class="show-labels-editor" title="Edit Labels">
+                <span class="aui-icon aui-icon-small aui-iconfont-edit-small">Edit Labels</span>
+            </a>
+        </li>
+        </ul>
+
+    </div>
+</div>
+
+                                                    <div class="attachment-history-wrapper"></div>
+                        
+                                                    <div class="attachment-buttons">
+                                
+                                                                                                                                                                                                                            
+                                    <a class="aui-button " href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true"                          data-file-src="/download/attachments/19366023/squish.patch?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="squish.patch"
+                                data-linked-resource-id="19628090"
+                                data-linked-resource-type="attachment"
+                         >$itemLabel</a>
+                                                                                                                                                                                                                        
+                                    <a class="aui-button editAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true" >$itemLabel</a>
+                                                                                                                                                                                                                            
+                                    <a class="aui-button editInAppAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true"                          data-file-referer="attachment"
+                                data-file-src="/download/attachments/19366023/squish.patch?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="squish.patch"
+                                data-linked-resource-id="19628090"
+                                data-linked-resource-type="attachment"
+                                data-preview-view-mode="edit"
+                                data-should-edit="true"
+                         >$itemLabel</a>
+                                                            </div>
+                                            </div>
+
+                </td>
+
+                <td class="filename-column">
+                    
+
+    
+
+
+<span class="icon icon-file-text" title="Text File">Text File</span>                    <a class="filename" href="/wiki/download/attachments/19366023/squish.patch?api=v2"
+                       title="Download"
+                       data-filename="squish.patch"
+                       data-type="text/plain"
+                       data-linked-resource-container-id="19366023">
+                        squish.patch
+                    </a>
+                                    </td>
+
+                <td class="attachment-created modified-column" data-sort-value="1390822537248">
+                                        <span>Jan 27, 2014</span>
+                    <span>by</span>
+                        <a             href="/wiki/people/557058:6345203b-e8c4-4a83-9939-de8579b569a5"
+                           class="url fn confluence-userlink"  data-account-id="557058:6345203b-e8c4-4a83-9939-de8579b569a5"                             >Matthew Lagoe</a>                </td>
+            </tr>
+            
+                                
+            <tr id="attachment-19628091"
+                class="attachment-row"
+                data-attachment-id="19628091">
+
+                <td class="attachment-summary-toggle">
+                    <span class="icon icon-section-closed" title="Show more info"></span>
+
+                                        <div class="attachment-summary attachment-summary-19628091 hidden attachment-details-wrapper"
+                        data-attachment-id="19628091"
+                        data-attachment-filename="squish.zip">
+
+                        
+                                                <p class="attachment-labels">Labels</p>
+                        
+<div class="labels-section-content content-column" entityid="19628091" entitytype="attachment">
+	<div class="labels-content">
+		
+    
+    <ul class="label-list  has-pen">
+            <li class="no-labels-message">
+            No labels
+        </li>
+                <li class="labels-edit-container">
+            <a href="#" class="show-labels-editor" title="Edit Labels">
+                <span class="aui-icon aui-icon-small aui-iconfont-edit-small">Edit Labels</span>
+            </a>
+        </li>
+        </ul>
+
+    </div>
+</div>
+
+                                                    <div class="attachment-history-wrapper"></div>
+                        
+                                                    <div class="attachment-buttons">
+                                
+                                                                                                                                                                                                                            
+                                    <a class="aui-button " href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true"                          data-file-src="/download/attachments/19366023/squish.zip?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="squish.zip"
+                                data-linked-resource-id="19628091"
+                                data-linked-resource-type="attachment"
+                         >$itemLabel</a>
+                                                                                                                                                                                                                        
+                                    <a class="aui-button editAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true" >$itemLabel</a>
+                                                                                                                                                                                                                            
+                                    <a class="aui-button editInAppAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true"                          data-file-referer="attachment"
+                                data-file-src="/download/attachments/19366023/squish.zip?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="squish.zip"
+                                data-linked-resource-id="19628091"
+                                data-linked-resource-type="attachment"
+                                data-preview-view-mode="edit"
+                                data-should-edit="true"
+                         >$itemLabel</a>
+                                                            </div>
+                                            </div>
+
+                </td>
+
+                <td class="filename-column">
+                    
+
+    
+
+
+<span class="icon icon-file-zip" title="ZIP Archive">ZIP Archive</span>                    <a class="filename" href="/wiki/download/attachments/19366023/squish.zip?api=v2"
+                       title="Download"
+                       data-filename="squish.zip"
+                       data-type="application/zip"
+                       data-linked-resource-container-id="19366023">
+                        squish.zip
+                    </a>
+                                    </td>
+
+                <td class="attachment-created modified-column" data-sort-value="1390822538876">
+                                        <span>Jan 27, 2014</span>
+                    <span>by</span>
+                        <a             href="/wiki/people/557058:6345203b-e8c4-4a83-9939-de8579b569a5"
+                           class="url fn confluence-userlink"  data-account-id="557058:6345203b-e8c4-4a83-9939-de8579b569a5"                             >Matthew Lagoe</a>                </td>
+            </tr>
+            
+                                
+            <tr id="attachment-19628092"
+                class="attachment-row"
+                data-attachment-id="19628092">
+
+                <td class="attachment-summary-toggle">
+                    <span class="icon icon-section-closed" title="Show more info"></span>
+
+                                        <div class="attachment-summary attachment-summary-19628092 hidden attachment-details-wrapper"
+                        data-attachment-id="19628092"
+                        data-attachment-filename="update.sh">
+
+                        
+                                                <p class="attachment-labels">Labels</p>
+                        
+<div class="labels-section-content content-column" entityid="19628092" entitytype="attachment">
+	<div class="labels-content">
+		
+    
+    <ul class="label-list  has-pen">
+            <li class="no-labels-message">
+            No labels
+        </li>
+                <li class="labels-edit-container">
+            <a href="#" class="show-labels-editor" title="Edit Labels">
+                <span class="aui-icon aui-icon-small aui-iconfont-edit-small">Edit Labels</span>
+            </a>
+        </li>
+        </ul>
+
+    </div>
+</div>
+
+                                                    <div class="attachment-history-wrapper"></div>
+                        
+                                                    <div class="attachment-buttons">
+                                
+                                                                                                                                                                                                                            
+                                    <a class="aui-button " href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true"                          data-file-src="/download/attachments/19366023/update.sh?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="update.sh"
+                                data-linked-resource-id="19628092"
+                                data-linked-resource-type="attachment"
+                         >$itemLabel</a>
+                                                                                                                                                                                                                        
+                                    <a class="aui-button editAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true" >$itemLabel</a>
+                                                                                                                                                                                                                            
+                                    <a class="aui-button editInAppAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true"                          data-file-referer="attachment"
+                                data-file-src="/download/attachments/19366023/update.sh?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="update.sh"
+                                data-linked-resource-id="19628092"
+                                data-linked-resource-type="attachment"
+                                data-preview-view-mode="edit"
+                                data-should-edit="true"
+                         >$itemLabel</a>
+                                                            </div>
+                                            </div>
+
+                </td>
+
+                <td class="filename-column">
+                    
+
+    
+
+
+<span class="icon icon-file-unknown" title="File">File</span>                    <a class="filename" href="/wiki/download/attachments/19366023/update.sh?api=v2"
+                       title="Download"
+                       data-filename="update.sh"
+                       data-type="application/x-sh"
+                       data-linked-resource-container-id="19366023">
+                        update.sh
+                    </a>
+                                    </td>
+
+                <td class="attachment-created modified-column" data-sort-value="1390822540459">
+                                        <span>Jan 27, 2014</span>
+                    <span>by</span>
+                        <a             href="/wiki/people/557058:6345203b-e8c4-4a83-9939-de8579b569a5"
+                           class="url fn confluence-userlink"  data-account-id="557058:6345203b-e8c4-4a83-9939-de8579b569a5"                             >Matthew Lagoe</a>                </td>
+            </tr>
+            
+                                
+            <tr id="attachment-19628093"
+                class="attachment-row"
+                data-attachment-id="19628093">
+
+                <td class="attachment-summary-toggle">
+                    <span class="icon icon-section-closed" title="Show more info"></span>
+
+                                        <div class="attachment-summary attachment-summary-19628093 hidden attachment-details-wrapper"
+                        data-attachment-id="19628093"
+                        data-attachment-filename="upload_ppa.sh">
+
+                        
+                                                <p class="attachment-labels">Labels</p>
+                        
+<div class="labels-section-content content-column" entityid="19628093" entitytype="attachment">
+	<div class="labels-content">
+		
+    
+    <ul class="label-list  has-pen">
+            <li class="no-labels-message">
+            No labels
+        </li>
+                <li class="labels-edit-container">
+            <a href="#" class="show-labels-editor" title="Edit Labels">
+                <span class="aui-icon aui-icon-small aui-iconfont-edit-small">Edit Labels</span>
+            </a>
+        </li>
+        </ul>
+
+    </div>
+</div>
+
+                                                    <div class="attachment-history-wrapper"></div>
+                        
+                                                    <div class="attachment-buttons">
+                                
+                                                                                                                                                                                                                            
+                                    <a class="aui-button " href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true"                          data-file-src="/download/attachments/19366023/upload_ppa.sh?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="upload_ppa.sh"
+                                data-linked-resource-id="19628093"
+                                data-linked-resource-type="attachment"
+                         >$itemLabel</a>
+                                                                                                                                                                                                                        
+                                    <a class="aui-button editAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true" >$itemLabel</a>
+                                                                                                                                                                                                                            
+                                    <a class="aui-button editInAppAttachmentLink" href="$itemRenderedUrl&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true&amp;isFromPageView=true"                          data-file-referer="attachment"
+                                data-file-src="/download/attachments/19366023/upload_ppa.sh?version=1"
+                                data-linked-resource-container-id="19366023"
+                                data-linked-resource-default-alias="upload_ppa.sh"
+                                data-linked-resource-id="19628093"
+                                data-linked-resource-type="attachment"
+                                data-preview-view-mode="edit"
+                                data-should-edit="true"
+                         >$itemLabel</a>
+                                                            </div>
+                                            </div>
+
+                </td>
+
+                <td class="filename-column">
+                    
+
+    
+
+
+<span class="icon icon-file-unknown" title="File">File</span>                    <a class="filename" href="/wiki/download/attachments/19366023/upload_ppa.sh?api=v2"
+                       title="Download"
+                       data-filename="upload_ppa.sh"
+                       data-type="application/x-sh"
+                       data-linked-resource-container-id="19366023">
+                        upload_ppa.sh
+                    </a>
+                                    </td>
+
+                <td class="attachment-created modified-column" data-sort-value="1390822541951">
+                                        <span>Jan 27, 2014</span>
+                    <span>by</span>
+                        <a             href="/wiki/people/557058:6345203b-e8c4-4a83-9939-de8579b569a5"
+                           class="url fn confluence-userlink"  data-account-id="557058:6345203b-e8c4-4a83-9939-de8579b569a5"                             >Matthew Lagoe</a>                </td>
+            </tr>
+                        </tbody>
+</table>
+
+
+    </div>
+    <div class="plugin_attachments_upload_container">
+                                <div class="attachments-table-drop-zone">
+                                <li class="drop-zone-text">
+                    <div class="drop-zone-image"></div>
+                    <span>Drag and drop to upload or <a class="aui-button aui-button-link browse-files">browse for files</a></span>
+                    <img src="images/icons/wait.gif" class="plugin_attachments_dropzone_uploadwaiticon"/>
+                </li>
+                <form method="POST" class="plugin_attachments_uploadform aui hidden" action="/wiki/pages/plugins/attachments/doattachfile.action?pageId=19366023" enctype="multipart/form-data">
+                        <input type="hidden" name="atl_token" value="${xsrfTokenGenerator.generateToken($req)}">
+                    <div class="field-group">
+                        <label>Upload file</label>
+                        <input type="file" name="file_0" size="30">
+                    </div>
+                    <div class="field-group">
+                        <label>File description</label>
+                        <input type="text" class="blank-search text" name="comment_0" size="20" placeholder="Comment" >
+                        <input type="hidden" name="labels" value="$macroParams.labels"/>
+                    </div>
+                    <div class="field-group">
+                        <input type="submit" class="submit aui-button" name="confirm" value="Upload">
+                    </div>
+                    <iframe class="plugin_attachments_uploadiframe hidden" name="XQhpxn0ewR9n4Ol8wE6XX9i85o1ssVYjQ5ZDzYCfDuT6U1XLTS6ffsPTYDUo7jbN" src=""></iframe>
+                </form>
+            </div>
+            </div>
+
+    <div>
+                    <a class="download-all-link" href="/wiki/download/all_attachments?pageId=19366023" title="Download all the latest versions of attachments on this page as single zip file.">Download All</a>
+            </div>
+</div>
+
+</p><p> </p>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/19366023/19628086.zip">libwww.zip</a> (application/zip)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/19366023/19628087.zip">nel.zip</a> (application/zip)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/19366023/19628088.zip">ryzom.zip</a> (application/zip)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/19366023/19628089.zip">ryzom-core.zip</a> (application/zip)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/19366023/19628090.patch">squish.patch</a> (text/plain)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/19366023/19628091.zip">squish.zip</a> (application/zip)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/19366023/19628092.sh">update.sh</a> (application/x-sh)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/19366023/19628093.sh">upload_ppa.sh</a> (application/x-sh)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

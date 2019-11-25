@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : NeL Dashboard</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Developer-Guide_24248353.html">Developer Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : NeL Dashboard
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648413387 {padding: 0px;}
+div.rbtoc1574648413387 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648413387 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648413387'>
+<ul class='toc-indentation'>
+<li><a href='#NeLDashboard-Summary'>Summary</a></li>
+<li><a href='#NeLDashboard-NeLBuildDashboards'>NeL Build Dashboards</a></li>
+<li><a href='#NeLDashboard-HowToPublishToTheDashboard'>How To Publish To The Dashboard</a>
+<ul class='toc-indentation'>
+<li><a href='#NeLDashboard-Nightly'>Nightly</a>
+<ul class='toc-indentation'>
+<li><a href='#NeLDashboard-RunningonUnix/Linux'>Running on Unix/Linux</a></li>
+<li><a href='#NeLDashboard-RunningonWindows(MSVC)'>Running on Windows (MSVC)</a></li>
+</ul>
+</li>
+<li><a href='#NeLDashboard-Continuous'>Continuous</a>
+<ul class='toc-indentation'>
+<li><a href='#NeLDashboard-RunningonUnix/Linux.1'>Running on Unix/Linux</a></li>
+<li><a href='#NeLDashboard-RunningonWindows(MSVC).1'>Running on Windows (MSVC)</a></li>
+</ul>
+</li>
+<li><a href='#NeLDashboard-Experimental'>Experimental</a>
+<ul class='toc-indentation'>
+<li><a href='#NeLDashboard-RunningonUnix/Linux.2'>Running on Unix/Linux</a></li>
+<li><a href='#NeLDashboard-RunningonWindows(MSVC).2'>Running on Windows (MSVC)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href='#NeLDashboard-SubversionclientsonWindows'>Subversion clients on Windows</a></li>
+<li><a href='#NeLDashboard-Thanks'>Thanks</a></li>
+</ul>
+</div></p><p> </p><p>You can view the NeL Build Dashboard <a class="external-link" href="http://www.opennel.org/cdash/index.php?project=NeL" rel="nofollow">here</a></p><p><a name="Summary" rel="nofollow"></a></p><h2 id="NeLDashboard-Summary">Summary</h2><p>From <a class="external-link" href="http://www.cdash.org/" rel="nofollow">CDash</a> web site:</p><p><cite>CDash is an open source, web-based software testing server. CDash aggregates, analyzes and displays the results of software testing processes submitted from clients located around the world. Developers depend on CDash to convey the state of a software system, and to continually improve its quality. CDash is a part of a larger software process that integrates Kitware's CMake, CTest, and CPack tools, as well as other external packages used to design, manage and maintain large-scale software systems. Good examples of a CDash are the <a class="external-link" href="http://www.cdash.org/CDash/index.php?project=CMake" rel="nofollow">CMake quality dashboard</a> and the <a class="external-link" href="http://www.cdash.org/CDash/index.php?project=VTK" rel="nofollow">VTK quality dashboard.</a></cite></p><p><a class="external-link" href="http://www.kitware.com/" rel="nofollow">Kitware Inc.</a> recently made available some <a class="external-link" href="http://www.cdash.org/CDashPublic" rel="nofollow">public dashboards.</a></p><p><a class="external-link" href="http://www.cmake.org/" rel="nofollow">CMake</a> provides means to publish on these dashboards results of compilations + tests, coverage of the tests, and dynamic analysis (memory leaks).</p><p><a name="NeL-Build-Dashboards" rel="nofollow"></a></p><h2 id="NeLDashboard-NeLBuildDashboards">NeL Build Dashboards</h2><p>Access to the <a class="external-link" href="http://www.opennel.org/cdash/index.php?project=NeL" rel="nofollow">NeL Build Dashboards.</a> There are three build groups per day :</p><ul><li>Nightly Builds : for builds that are made every night for the trunk.</li><li>Continuous Builds : for builds that are submitted each time a commit is made.</li><li>Experimental Builds : for experimental build (testing too maybe).</li></ul><p>There are also two other groups :</p><ul><li>Coverage : for coverage testings (gcov and bullseye are currently supported as coverage tools).</li><li>Dynamic Analysis: valgrind report are supported.</li></ul><p><a name="How-To-Publish-To-The-Dashboard" rel="nofollow"></a></p><h2 id="NeLDashboard-HowToPublishToTheDashboard">How To Publish To The Dashboard</h2><p>First you will nou need to enable dashboard reporting. There is an option in the <em>CMakeLists.txt</em> called <strong>BUILD_DASHBOARD_REPORTS</strong> that makes all the automatic configuration steps. Command line example:</p><pre>cmake -DBUILD_DASHBOARD_REPORTS=ON [nel source dir]
+</pre><p>This should give you new targets if you are using Makefiles or new Projects if you are using Visual Studio:</p><ul><li>Nightly</li><li>Continuous</li><li>Experimental</li></ul><p>NeL provides a shell script called <em>nelDashBuild.sh</em> and a batch file called <em>nelDashBuild.cmd</em> to help ease the automation of dashboard reporting on new systems. Both scripts take two arguments:</p><ol><li>The name of the build target (Nightly, Continuous or Experimental).</li><li>The path to the source code.</li></ol><p>They also assume that you will be building <em>out of source</em> in a sub-directory of the source path called &quot;build,&quot; for example:</p><pre>/home/me/code/nel/build
+</pre><p>For Windows (MSVC) compilers you may need to make some minor tweaks depending upon your version of Visual Studio:</p><ul><li>Replace &quot;VS80COMNTOOLS&quot; with &quot;VS90COMNTOOLS&quot; if you have Visual Studio 2008, or simply insert a full path (such as call &quot;C:\Program Files\Microsoft Visual Studio 8\VC\vcvarsall.bat&quot;).</li><li>Replace &quot;devenv&quot; with &quot;vcexpress&quot; if you want to use a MSVC Express version.</li><li>You also may want to replace &quot;/build&quot; by &quot;/rebuild&quot; to do a complete cleanup before compiling (that would take much more time of course). See <a class="external-link" href="http://msdn.microsoft.com/en-us/library/xee0c8y7.aspx" rel="nofollow">http://msdn.microsoft.com/en-us/library/xee0c8y7.aspx</a> for information on command line parameters for devenv/vcexpress.</li><li>Please note that &quot;Release&quot; corresponds to the solution configuration. You may also change this to &quot;Debug&quot;</li><li>Also note that the Visual IDE won't appear. It will simply run in background.</li></ul><p><a name="Nightly" rel="nofollow"></a></p><h3 id="NeLDashboard-Nightly">Nightly</h3><p>This target is used to report builds on the source code that is present at <em>00:00 CET</em> of the current day. For example if you are using this target at <em>13:00 CET</em> the source code will be update (as in svn update) to match the source code status at <em>00:00 CET</em> in the repository, even if there are some commits after that and you had updated you local copy with those.</p><p>Nightly will update your local copy of the source code to the version available in the repository of the current day at <em>00:00 CET</em></p><p>This target is primarily meant to be used by cron jobs to automatically check the builds on different platforms.</p><p><a name="Running-on-UnixLinux" rel="nofollow"></a></p><h4 id="NeLDashboard-RunningonUnix/Linux">Running on Unix/Linux</h4><p>Add the following entry into your crontab:</p><pre>@midnight /path/to/nelDashBuild.sh Nightly /path/to/nel
+</pre><p><a name="Running-on-Windows-MSVC" rel="nofollow"></a></p><h4 id="NeLDashboard-RunningonWindows(MSVC)">Running on Windows (MSVC)</h4><p>The <em>nelDashBuild.cmd</em> batch can then be added to your &quot;Scheduled Tasks&quot; (in the Control Panel), by choosing Daily and setting the &quot;Execute&quot; field set to:</p><pre>c:\path\to\nel\nelDashBuild.cmd Nightly c:\path\to\nel
+</pre><p>Be aware that Windows &quot;Scheduled Tasks&quot; will not start &quot;missed&quot; tasks in situations such as if the computer was turned off. You configure it so that you are notified of missed tasks (&quot;Advanced&quot; menu), or install a piece software that does it automatically (such as <a class="external-link" href="http://english.xpertdesign.de/info_xec.php" rel="nofollow">Xecutor</a>).</p><p><a name="Continuous" rel="nofollow"></a></p><h3 id="NeLDashboard-Continuous">Continuous</h3><p>This target is used to launch and report builds as soon as the repository source code gets updated. It will update your local copy of the source code to the latest revision available in the subversion repository and launch a build process if there were some updates.</p><p><a name="Running-on-UnixLinux-2" rel="nofollow"></a></p><h4 id="NeLDashboard-RunningonUnix/Linux.1">Running on Unix/Linux</h4><p>Add the following entry into your crontab:</p><pre>@hourly  /path/to/nelDashBuild.sh Continuous /path/to/nel
+</pre><p><a name="Running-on-Windows-MSVC-2" rel="nofollow"></a></p><h4 id="NeLDashboard-RunningonWindows(MSVC).1">Running on Windows (MSVC)</h4><p>The <em>nelDashBuild.cmd</em> batch can then be added to your &quot;Scheduled Tasks&quot; (in the Control Panel), by choosing Daily and setting the &quot;Execute&quot; field set to:</p><pre>c:\path\to\nel\nelDashBuild.cmd Continuous c:\path\to\nel
+</pre><p>Once you have completed the wizard open the properties of the Scheduled Task, change to the Schedule tab, and click the Advanced button.</p><p>In here check Repeat Task, set Every to 1, and the duration drop-down to &quot;hours.&quot; Set &quot;Until&quot; to Time and choose <em>11:59pm</em>.</p><p><a name="Experimental" rel="nofollow"></a></p><h3 id="NeLDashboard-Experimental">Experimental</h3><p>This target is used to launch and report an Experimental build. It won't do any check of the current status of the source code repository or if you have any local changes. It can be useful, but maybe only for testing purposes or reporting specific issues maybe.</p><p><a name="Running-on-UnixLinux-3" rel="nofollow"></a></p><h4 id="NeLDashboard-RunningonUnix/Linux.2">Running on Unix/Linux</h4><p>If you're using Makefiles you simply need to build the <em>Experimental</em> target. This target is not intended to be automated.</p><p><a name="Running-on-Windows-MSVC-3" rel="nofollow"></a></p><h4 id="NeLDashboard-RunningonWindows(MSVC).2">Running on Windows (MSVC)</h4><p>Since this target is not intended to be automated you merely need to build the <em>Experimental</em> project and it will compile, run the test and publish the results.</p><p><a name="Subversion-clients-on-Windows" rel="nofollow"></a></p><h2 id="NeLDashboard-SubversionclientsonWindows">Subversion clients on Windows</h2><p>The Nightly and Continuous builds uses Subversion to update the repository. As described above Continuous does svn update and Nightly get the revision from 00:00 today. This is commenced using the SVNCOMMAND CMake variable. If you have a &quot;regular&quot; subversion client, i.e. you have <em>svn.exe</em>, make sure SVNCOMMAND points to it.</p><p>Some subversion clients for Windows, typically TortoiseSVN, integrates with explorer and don't provide a svn.exe that you can point SVNCOMMAND to. Then you need to create a bat script that uses your svn clients command-line to issue the correct svn command and returns the correct value (i.e. 0 means success) or download a regular subversion client (recommended).</p><p>There are &quot;regular&quot; subversion clients available to download. See:</p><ul><li><a class="external-link" href="http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=91" rel="nofollow">Binary packages/installers at tigris.org</a></li><li><a class="external-link" href="http://www.collab.net/downloads/subversion/" rel="nofollow">Subversion package by CollabNet</a></li><li><a class="external-link" href="http://subversion.tigris.org/links.html#clients" rel="nofollow">http://subversion.tigris.org/links.html#clients</a></li><li><a class="external-link" href="http://en.wikipedia.org/wiki/Comparison_of_Subversion_clients" rel="nofollow">http://en.wikipedia.org/wiki/Comparison_of_Subversion_clients</a></li></ul><p><a name="Thanks" rel="nofollow"></a></p><h2 id="NeLDashboard-Thanks">Thanks</h2><p>Special thanks to the CMake fellows for putting this together and the Open Scene Graph people for having good documentation on Trac.</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

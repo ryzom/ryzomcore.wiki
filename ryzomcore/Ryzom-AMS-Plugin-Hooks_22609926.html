@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Ryzom AMS Plugin Hooks</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Web-Services_24248349.html">Web Services</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Account-Management-System_13729793.html">Account Management System</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Ryzom AMS Plugin Hooks
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified on May 11, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="RyzomAMSPluginHooks-/*&lt;![CDATA[*/div.rbtoc1574648408593{padding:0px;}div.rbtoc1574648408593ul{list-style:disc;margin-left:0px;}div.rbtoc1574648408593li{margin-left:0px;padding-left:0px;}/*]]&gt;*/#RyzomAMSPluginHooks-RyzomAMSPluginHooks#RyzomAMSPluginHooks-R"><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648408593 {padding: 0px;}
+div.rbtoc1574648408593 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648408593 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648408593'>
+<ul class='toc-indentation'>
+<li><a href='#RyzomAMSPluginHooks-'></a></li>
+<li><a href='#RyzomAMSPluginHooks-RyzomAMSPluginHooks'>Ryzom AMS Plugin Hooks</a>
+<ul class='toc-indentation'>
+<li><a href='#RyzomAMSPluginHooks-Info'>Info</a>
+<ul class='toc-indentation'>
+<li><a href='#RyzomAMSPluginHooks-documentationnotes'>documentation notes</a></li>
+<li><a href='#RyzomAMSPluginHooks-GlobalVariables'>Global Variables</a></li>
+</ul>
+</li>
+<li><a href='#RyzomAMSPluginHooks-UserHooks'>User Hooks</a></li>
+<li><a href='#RyzomAMSPluginHooks-AdminHooks'>Admin Hooks</a></li>
+<li><a href='#RyzomAMSPluginHooks-TimeHooks'>Time Hooks</a>
+<ul class='toc-indentation'>
+<li><a href='#RyzomAMSPluginHooks-Hook_Cron'>Hook_Cron</a></li>
+</ul>
+</li>
+<li><a href='#RyzomAMSPluginHooks-DisplayHooks'>Display Hooks</a></li>
+</ul>
+</li>
+</ul>
+</div></h1><h1 id="RyzomAMSPluginHooks-RyzomAMSPluginHooks">Ryzom AMS Plugin Hooks</h1><h2 id="RyzomAMSPluginHooks-Info">Info</h2><h3 id="RyzomAMSPluginHooks-documentationnotes">documentation notes</h3><p>All hooks are designed with the following structure</p><p><strong><span style="color: rgb(255,0,0);">$pluginname</span><span style="color: rgb(0,0,255);">_hook_name</span></strong></p><p>The plugin name is defined in the plugin.info</p><p>The plugin name matches the folder it installs to</p><p>Hooks are documented in the following way</p><p> </p><p>First code block is the psudo code defination, this defines the input and output</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">param_list = Array()
+
+function func_check takes param_list, boolean returns integer(min = 0, max = 5)
+    variable_declaration $username
+    variable_declaration $permissions
+     ...
+     statement 
+		param_list[time] set to 0
+     ...
+     statement
+        return false if $permissions &lt; 3
+     ...
+endfunction</pre>
+</div></div><p>following code blocks are assigned a preceding &quot;type&quot;</p><p>array's are formatted in the print_r style</p><p>global helper variables are preceded with $</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>variable param_list</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">Array
+(
+    [time] =&gt; integer(min = 0, max = 100)
+    [name] =&gt; string(maxchar(32))
+    [values] =&gt; Array
+        (
+            [0] =&gt; $username
+            [1] =&gt; $permissions
+        )
+)</pre>
+</div></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>return</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">Value definitions
+
+1 = true
+2 = false
+3 = run again
+4 = failed
+5 = test succeeded</pre>
+</div></div><h3 id="RyzomAMSPluginHooks-GlobalVariables">Global Variables</h3><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">$username = current users username
+$permissions = permissions value 
+$current_time = current unix timestamp
+$pluginname = name of plugin</pre>
+</div></div><p> </p><h2 id="RyzomAMSPluginHooks-UserHooks">User Hooks</h2><h2 id="RyzomAMSPluginHooks-AdminHooks">Admin Hooks</h2><h2 id="RyzomAMSPluginHooks-TimeHooks">Time Hooks</h2><h3 id="RyzomAMSPluginHooks-Hook_Cron">Hook_Cron</h3><p> </p><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>Hook_Cron definition</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">type = integer(min = 0, max = 1, default = 0)
+last_run = integer 
+	pulled from lib_database table cron column lastrun
+time_delta = integer 
+	pulled from lib_database table plugins column $pluginname_cron_name_delta
+cron_function = string 
+	function name to run when cron should be activated
+
+function Hook_Cron takes type, time_delta, cron_name returns integer(min = 0, max = 3)
+     variable_declaration $current_time 
+     ...
+     statement 
+		if $current_time &gt; last_run + time_delta then return(3)
+		else 
+		run cron_function
+     statement 
+		if cron is running then return(2)
+     statement 
+	    function failed return 0
+		function succeeded return 1
+     ...
+endfunction</pre>
+</div></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>variable Type</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Eclipse" data-theme="Eclipse">0 = normal run
+1 = force run</pre>
+</div></div><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>return</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">Value definitions
+
+0 = cron failed
+1 = cron succeeded 
+2 = cron running
+3 = cron doesn&#39;t need to run</pre>
+</div></div><h2 id="RyzomAMSPluginHooks-DisplayHooks">Display Hooks</h2><p> </p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

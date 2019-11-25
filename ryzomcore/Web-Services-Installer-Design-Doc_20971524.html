@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Web Services Installer Design Doc</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Web-Services_24248349.html">Web Services</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Web Services Installer Design Doc
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Jan Boon</span>, last modified on Jul 14, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 class="Section" id="WebServicesInstallerDesignDoc-1Restrucurewebdirectories"><a class="toc" name="toc-Section-1" rel="nofollow"></a>1 Restrucure web directories</h1><h2 class="Subsection" id="WebServicesInstallerDesignDoc-1.1Newstructure"><a class="toc" rel="nofollow"></a>1.1 New structure</h2><ul><li>/code/web<br/><ul><li>/public_php<ul><li>/ams</li><li>/login (www)</li><li>/ring (www)</li><li>/tools (www)</li><li>/outpost (reserved, www private)</li><li>/stats (reserved, www private, needs replacement)</li><li>/admin (admin nel_tool)</li><li>/setup (*new*)</li><li>/api (from /code/web/api)</li><li>/app (from /code/web/app)</li><li>/webtt (from /code/www/public_php/webtt)</li></ul></li><li>/private_php<ul><li>/ams</li></ul></li><li>/node_js (future use)</li><li>/sql (reference database dumps)</li><li>/docs<ul><li>/ams (/code/ryzom/tools/server/ryzom_ams_docs)</li><li>/admin (/code/ryzom/tools/server/admin/docs)</li></ul></li></ul></li></ul><h2 class="Subsection" id="WebServicesInstallerDesignDoc-1.2Sources"><a class="toc" rel="nofollow"></a>1.2 Sources</h2><ul><li>/code/ryzom/tools/server/sql</li><li>/code/ryzom/tools/server/www</li><li>/code/ryzom/tools/server/admin</li><li>/code/ryzom/tools/server/ryzom_ams</li><li>/code/ryzom/tools/server/ryzom_ams_docs</li><li>/code/web/api</li><li>/code/web/app</li></ul><h2 class="Subsection" id="WebServicesInstallerDesignDoc-1.4Removeoldstuff"><a class="toc" rel="nofollow"></a>1.4 Remove old stuff</h2><ul><li>/code/nelns/admin</li><li>/code/nelns/login_system/www</li><li>/code/nelns/login_system/database</li></ul><h1 class="Section" id="WebServicesInstallerDesignDoc-2SimplifyApacheconfiguration"><a class="toc" name="toc-Section-2" rel="nofollow"></a>2 Simplify Apache configuration</h1><div class="Unindented">Everything under public_php goes into the public dir of the php host, and there shall be only ONE single host to configure for the web services.</div><h1 class="Section" id="WebServicesInstallerDesignDoc-3Userinteractioninstallingwebservices"><a class="toc" name="toc-Section-3" rel="nofollow"></a>3 User interaction installing web services</h1><ul><li>User installs apache2, php and mysql-server.</li><li>User adds himself to www-data group.</li><li>User simply drops all of the public and private php on his apache php server.</li><li>User sets <a href="http://www-datawww-data" class="external-link" rel="nofollow">www-data:www-data</a> as owner of php files.</li><li>User browses to <a href="http://hostname/setup" class="external-link" rel="nofollow">http://hostname/setup</a></li><li>Setup</li></ul><h1 class="Section" id="WebServicesInstallerDesignDoc-4Goalsofthesetuptool"><a class="toc" name="toc-Section-4" rel="nofollow"></a>4 Goals of the setup tool</h1><ul><li>Write all config.php files</li><li>Install all databases with user specific defaults</li><li>Setup also writes down locally a config file with the user’s last configurations (sexy format like json) so setup can be re-run without trouble.</li><li>Second phase: also be usable for database upgrades (so we provide diff .sql files when we do changes rather than change the full .sql dump)</li><li>Make it look sexy please (Just Bootstrap it)</li><li>No dependency at all on location of private_php.</li><li><strong>There shall be NO config.php files etcetera existing in the repository</strong> (no repository files shall be overwritten at all by the setup), so that for an upgrade the user can simply overwrite ALL files on the webhost with the files on the repository without overwriting his own configuration (and rerun setup to perform an upgrade of databases if needed).</li></ul><h1 class="Section" id="WebServicesInstallerDesignDoc-5Userinteraction"><a class="toc" name="toc-Section-5" rel="nofollow"></a>5 User interaction</h1><h2 class="Subsection" id="WebServicesInstallerDesignDoc-5.1Pagetoselectmodules"><a class="toc" rel="nofollow"></a>5.1 Page to select modules</h2><div class="Unindented">User is asked which tools to install, checkboxes for:</div><ul><li>Core (login, etc)</li><li>Admin (admin)</li><li>AMS (ams)</li></ul><h2 class="Subsection" id="WebServicesInstallerDesignDoc-5.2Pagewithconfiguration"><a class="toc" rel="nofollow"></a>5.2 Page with configuration</h2><h3 class="Subsubsection" id="WebServicesInstallerDesignDoc-5.2.1Basics"><a class="toc" rel="nofollow"></a>5.2.1 Basics</h3><ul><li>PHP Private directory (../private_php)</li><li>SQL Hostname (localhost)</li><li>SQL Username (root)</li><li>SQL Password ()</li></ul><h3 class="Subsubsection" id="WebServicesInstallerDesignDoc-5.2.2Coreconfiguration"><a class="toc" rel="nofollow"></a>5.2.2 Core configuration</h3><ul><li>NeL Database name (nel)</li></ul><h3 class="Subsubsection" id="WebServicesInstallerDesignDoc-5.2.3Adminconfiguration"><a class="toc" rel="nofollow"></a>5.2.3 Admin configuration</h3><ul><li>Admin Tool Database name (nel_tool)</li><li>(only on first setup) Admin username (can ignore this, just use default guest that's in the database sql dump for now)</li><li>(only on first setup) Admin password (can ignore this, just use default guest that's in the database sql dump for now)</li></ul><h3 class="Subsubsection" id="WebServicesInstallerDesignDoc-5.2.4AMSconfiguration"><a class="toc" rel="nofollow"></a>5.2.4 AMS configuration</h3><ul><li>AMS Database name (core_ams?)</li><li>AMS User Database name (core_ams_user?)</li><li>AMS Admin username</li><li>AMS Admin password (see ams installer script how this works)</li></ul><h3 class="Subsubsection" id="WebServicesInstallerDesignDoc-5.2.5(onlyonfirstsetup)Setupconfiguration"><a class="toc" rel="nofollow"></a>5.2.5 (only on first setup) Setup configuration</h3><ul><li>Setup password (to lock the setup with a password, in case we make it possible to have it re-run)</li></ul><h2 class="Subsection" id="WebServicesInstallerDesignDoc-5.3Pagewithinstallationresult"><a class="toc" rel="nofollow"></a>5.3 Page with installation result</h2><div class="Unindented">User receives useful installation result messages, with nice green OK text for every installation step that went ok.</div><h1 class="Unindented" id="WebServicesInstallerDesignDoc-Whatneedstobedone,basically...">What needs to be done, basically...</h1><ul><li>There are scripts in /code/web/temp_cfg<ul><li>config.php is the config that needs to be generated by the setup script, the setup generates this in public_php</li><li>admin/config.php and login/config.php need to be rewritten to grab the values from the main config.php, and moved back into public_php, so that these are not generated (only the main config.php will be generated)</li></ul></li><li>There are sql database dumps in /code/web/sql<ul><li>only nel and nel_tool need to be applied to the database</li><li>maybe create_webig as well</li><li>NOT ring_domain</li></ul></li><li>The setup tool shall be under /code/web/public_php/setup/index.php and not depend on any other file than the config it may already have generated in case of config modifications</li></ul>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

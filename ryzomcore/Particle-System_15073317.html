@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Particle System</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Object-Viewer_884883.html">Object Viewer</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Particle System
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span> on Oct 23, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <h1 id="ParticleSystem-NeLParticleSystems">NeL Particle Systems</h1><p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648338900 {padding: 0px;}
+div.rbtoc1574648338900 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648338900 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648338900'>
+<ul class='toc-indentation'>
+<li><a href='#ParticleSystem-NeLParticleSystems'>NeL Particle Systems</a>
+<ul class='toc-indentation'>
+<li><a href='#ParticleSystem-PlayingwithParticleSystems'>Playing with Particle Systems</a></li>
+<li><a href='#ParticleSystem-CommonProblems'>Common Problems</a>
+<ul class='toc-indentation'>
+<li><a href='#ParticleSystem-ParticlesNotAffectedWhenOutofFrustrum'>Particles Not Affected When Out of Frustrum</a></li>
+<li><a href='#ParticleSystem-ForcesBehaveRelativetoCamera'>Forces Behave Relative to Camera</a></li>
+</ul>
+</li>
+<li><a href='#ParticleSystem-Screenshots'>Screenshots</a></li>
+</ul>
+</li>
+</ul>
+</div></p><h2 id="ParticleSystem-PlayingwithParticleSystems">Playing with Particle Systems</h2><ul><li>Launch the ObjectViewer</li><li>Open the particules window in the menu &quot;Window&quot; -&gt; &quot;Particle&quot;</li><li>Load a particle system right clicking on the &quot;PS&quot; tree and Select &quot;Load&quot;</li></ul><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073317/15237149.png" data-image-src="attachments/15073317/15237149.png" data-unresolved-comment-count="0" data-linked-resource-id="15237149" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ov_3.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15073317" data-linked-resource-container-version="1" data-media-id="76eea94a-5705-48b2-9404-e69ae39ab306" data-media-type="file"></span></p><ul><li>Select the particule system snow.ps in the shapes/ directory.</li><li>You can press the &quot;Play&quot; button to start the particle system.</li></ul><p>In this example, the particle system is like this:</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073317/15237150.png" data-image-src="attachments/15073317/15237150.png" data-unresolved-comment-count="0" data-linked-resource-id="15237150" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ov_4.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15073317" data-linked-resource-container-version="1" data-media-id="1078d367-2b85-4a03-94e8-982390d9b99d" data-media-type="file"></span></p><p>The system use Emitter, Particle and Forces.</p><p>snow.ps has a rectangular emitter to emit particle on top of the camera called EmitSnow. This emitter emits PartSnow particles. PartSnow is a basic particle that display a look-at texture. There's two forces that affect the particle system. The first is a Brownian Force to generate a random force that simulates the wind and a Directional Force that simulates gravity.</p><p>The resulting is a basic snow effect.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073317/15237151.png" data-image-src="attachments/15073317/15237151.png" data-unresolved-comment-count="0" data-linked-resource-id="15237151" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="ov_5.png" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/png" data-linked-resource-container-id="15073317" data-linked-resource-container-version="1" data-media-id="7263a31f-17ce-4061-af28-5fd535608e26" data-media-type="file"></span></p><p><a name="Common-Problems" rel="nofollow"></a><span style="color: rgb(72,72,72);"> </span></p><h2 id="ParticleSystem-CommonProblems">Common Problems</h2><p><a name="Particles-Not-Affected-When-Out-of-Frustrum" rel="nofollow"></a><span style="color: rgb(72,72,72);"> </span></p><h3 id="ParticleSystem-ParticlesNotAffectedWhenOutofFrustrum">Particles Not Affected When Out of Frustrum</h3><p>Particle systems aren't instantiated until they become visible. To force instantiation you can call UParticlesystem::forceInstanciate() just after 'createInstance' in your game code.</p><p>Simulation of particle trajectories is done in an incremental way so if the frame-rate is too choppy the particle effects may slow down, that is if elapsed time is over the duration, which is specified in the Particle Systems main editor page. For unimportant effects this is acceptable but for effects related to game-play you can force real-time animation by choosing &quot;Spell FX&quot; as a preset.</p><ul><li>Spell FX<ul><li>Real-time</li><li>Animates even when not visible</li><li>For game-play related effects.</li></ul></li><li>Environment FX<ul><li>May slow down if the frame-rate is low or choppy.</li><li>Does not animate if not visible.</li><li>For decoration effects and other unimportant effects.</li></ul></li></ul><p><a name="Forces-Behave-Relative-to-Camera" rel="nofollow"></a><span style="color: rgb(72,72,72);"> </span></p><h3 id="ParticleSystem-ForcesBehaveRelativetoCamera">Forces Behave Relative to Camera</h3><p>Forces should be tagged to be in &quot;world&quot; coordinate system, as shown in the screenshot below. Possibly the emitted particles should be tagged to be in world too, especially if the effect is moving, so they remain at their spawn position in the world (if there's no gravity) and the effect thus leaves a trail.</p><p><span class="confluence-embedded-file-wrapper"><img class="confluence-embedded-image" src="attachments/15073317/15237133.jpg" data-image-src="attachments/15073317/15237133.jpg" data-unresolved-comment-count="0" data-linked-resource-id="15237133" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="force.jpg" data-base-url="https://ryzomcore.atlassian.net/wiki" data-linked-resource-content-type="image/jpeg" data-linked-resource-container-id="15073317" data-linked-resource-container-version="1" data-media-id="7f605539-5324-4ccb-97fc-ea7d3fa55862" data-media-type="file"></span></p><p><a name="Some-samples" rel="nofollow"></a><span style="color: rgb(72,72,72);"> </span></p><h2 id="ParticleSystem-Screenshots">Screenshots</h2><p>
+
+    
+    
+    
+
+<div class="gallery">
+        <table>
+
+                        <tr>
+                                    <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237148" width="250" height="250" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image099.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image099.jpg" data-linked-resource-id="15237148" data-linked-resource-container-id="15073317">
+                </td>
+                                                <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237147" width="266" height="206" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image097.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image097.jpg" data-linked-resource-id="15237147" data-linked-resource-container-id="15073317">
+                </td>
+                                                <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237146" width="252" height="207" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image095.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image095.jpg" data-linked-resource-id="15237146" data-linked-resource-container-id="15073317">
+                </td>
+                                                <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237145" width="284" height="228" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image093.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image093.jpg" data-linked-resource-id="15237145" data-linked-resource-container-id="15073317">
+                </td>
+                                </tr>
+                    <tr>
+                                    <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                                <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                                <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                                <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                </tr>
+                        <tr>
+                                    <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237144" width="270" height="250" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image091.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image091.jpg" data-linked-resource-id="15237144" data-linked-resource-container-id="15073317">
+                </td>
+                                                <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237143" width="388" height="250" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image089.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image089.jpg" data-linked-resource-id="15237143" data-linked-resource-container-id="15073317">
+                </td>
+                                                <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237142" width="306" height="216" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image087.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image087.jpg" data-linked-resource-id="15237142" data-linked-resource-container-id="15073317">
+                </td>
+                                                <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237141" width="257" height="169" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image085.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image085.jpg" data-linked-resource-id="15237141" data-linked-resource-container-id="15073317">
+                </td>
+                                </tr>
+                    <tr>
+                                    <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                                <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                                <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                                <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                </tr>
+                        <tr>
+                                    <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237140" width="294" height="208" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image083.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image083.jpg" data-linked-resource-id="15237140" data-linked-resource-container-id="15073317">
+                </td>
+                                                <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237139" width="315" height="194" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image081.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image081.jpg" data-linked-resource-id="15237139" data-linked-resource-container-id="15073317">
+                </td>
+                                                <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237138" width="225" height="185" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image079.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image079.jpg" data-linked-resource-id="15237138" data-linked-resource-container-id="15073317">
+                </td>
+                                                <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237137" width="216" height="191" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image077.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image077.jpg" data-linked-resource-id="15237137" data-linked-resource-container-id="15073317">
+                </td>
+                                </tr>
+                    <tr>
+                                    <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                                <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                                <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                                <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                </tr>
+                        <tr>
+                                    <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237136" width="323" height="231" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image075.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image075.jpg" data-linked-resource-id="15237136" data-linked-resource-container-id="15073317">
+                </td>
+                                                <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237135" width="275" height="178" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image073.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image073.jpg" data-linked-resource-id="15237135" data-linked-resource-container-id="15073317">
+                </td>
+                                                <td class="gallery-image" style="width: 388px">
+                    <img border="0" src="attachments/thumbnails/15073317/15237134" width="289" height="187" data-image-src="https://ryzomcore.atlassian.net/wiki/download/attachments/15073317/image071.jpg?api=v2" class="confluence-embedded-image" data-linked-resource-default-alias="image071.jpg" data-linked-resource-id="15237134" data-linked-resource-container-id="15073317">
+                </td>
+                                                <td></td>
+                                </tr>
+                    <tr>
+                                    <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                                <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                                <td style="width: 388px">
+                    <div class="gallery-caption"></div>
+                </td>
+                                                <td></td>
+                                </tr>
+             </table>
+</div>
+</p>
+                    </div>
+
+                                        <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237133.jpg">force.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237134.jpg">image071.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237135.jpg">image073.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237136.jpg">image075.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237137.jpg">image077.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237138.jpg">image079.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237139.jpg">image081.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237140.jpg">image083.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237141.jpg">image085.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237142.jpg">image087.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237143.jpg">image089.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237144.jpg">image091.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237145.jpg">image093.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237146.jpg">image095.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237147.jpg">image097.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237148.jpg">image099.jpg</a> (image/jpeg)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237149.png">ov_3.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237150.png">ov_4.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/15073317/15237151.png">ov_5.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

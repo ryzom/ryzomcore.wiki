@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Configure Windows Server</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Shard-Services_24248351.html">Shard Services</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Configure Windows Server
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span>, last modified by <span class='editor'> Alek</span> on Aug 23, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648412948 {padding: 0px;}
+div.rbtoc1574648412948 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648412948 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648412948'>
+<ul class='toc-indentation'>
+
+</ul>
+</div></p><p> </p><p>I will assume that:</p><div class="panel" style="border-width: 1px;"><div class="panelContent">
+<p>- the source is in c:\ryzom</p><p>- the target folder will be c:\ryzom_shard</p><p>- Wamp is installed in c:\wamp</p><p>- the build is in c:\ryzom\code\build</p>
+</div></div><p> </p><p>Setting up the shard:</p><p>- copy code\ryzom\common\data_common to c:\ryzom_shard\common<br/>- copy code\ryzom\common\data_leveldesign to c:\ryzom_shard\common<br/>- copy code\ryzom\server to c:\ryzom_shard\<br/>- delete everything from c:\ryzom_shard\server except the cfg files, data_shard, save_shard and sheet_pack_cfg folders<br/>- copy code\ryzom\tools\server to c:\ryzom_shard\tools<br/>- delete everything from c:\ryzom_shard\tools\server except the admin and www folders<br/>- edit c:\ryzom_shard\tools\server\admin\config.php and add the lines</p><div class="panel" style="border-width: 1px;"><div class="panelContent">
+<pre>define('NELTOOL_SITEBASE', '.');
+define('NELTOOL_SYSTEMBASE', 'c:/ryzom_shard/tools/server/admin/');</pre>
+</div></div><p> </p><p>- create a logs folder in c:\ryzom_shard\tools\server\www\login<br/>- edit c:\ryzom_shard\tools\server\www\login\config.php and add the lines</p><div class="panel" style="border-width: 1px;"><div class="panelContent">
+<pre>$LogRelativePath = './logs';</pre>
+</div></div><pre><br/>- edit c:\ryzom_shard\server\frontend_service.cfg and add the lines</pre><div class="panel" style="border-width: 1px;"><div class="panelContent">
+<pre>FSListenHost = &quot;buildbox.tempestintheaether.org&quot;;</pre>
+</div></div><p> </p><p>- edit C:\wamp\bin\apache\Apache2.2.21\conf\httpd.conf and uncomment</p><div class="panel" style="border-width: 1px;"><div class="panelContent">
+<pre>Include conf/extra/httpd-vhosts.conf</pre>
+</div></div><p> </p><p><br/>- edit C:\wamp\bin\apache\Apache2.2.21\conf\extra\httpd-vhosts.conf and add</p><div class="panel" style="border-width: 1px;"><div class="panelContent">
+<pre>&lt;VirtualHost *:40916&gt;
+ &lt;Directory &quot;C:/ryzom_shard/tools/server&quot;&gt;
+    Options -Indexes FollowSymLinks MultiViews
+    IndexOptions FancyIndexing FoldersFirst NameWidth=*
+    AllowOverride All
+    Order allow,deny
+    Allow from all
+
+    AddType text/html .php .phps
+    AddHandler application/x-httpd-php .php
+    AddHandler application/x-httpd-php-source .phps      
+ &lt;/Directory&gt;
+ ServerAdmin admin@localhost
+ DocumentRoot &quot;C:/ryzom_shard/tools/server/www&quot; 
+ ServerName localhost
+&lt;/VirtualHost&gt;
+
+&lt;VirtualHost *:80&gt;
+ &lt;Directory &quot;C:/ryzom_shard/tools/server&quot;&gt;
+    Options -Indexes FollowSymLinks MultiViews
+    IndexOptions FancyIndexing FoldersFirst NameWidth=*
+    AllowOverride All
+    Order allow,deny
+    Allow from all
+
+    AddType text/html .php .phps
+    AddHandler application/x-httpd-php .php
+    AddHandler application/x-httpd-php-source .phps      
+ &lt;/Directory&gt;
+ ServerAdmin admin@localhost
+ DocumentRoot &quot;C:/ryzom_shard/tools/server/admin&quot; 
+ ServerName localhost
+&lt;/VirtualHost&gt;</pre>
+</div></div><pre> </pre><p>- open phpmyadmin and import the following file</p><p><a href="https://drive.google.com/open?id=0B3IoSZchy92tREZaM05PN0dnQmc&amp;authuser=0" class="external-link" rel="nofollow">https://drive.google.com/open?id=0B3IoSZchy92tREZaM05PN0dnQmc&amp;authuser=0</a></p><p>- copy shard_start.bat and shard_stop.bat from the standalone core server to c:\ryzom_shard</p><p>- edit shard_start.bat</p><p>comment:</p><pre>start Server2Go.exe
+</pre><p>change the path to:</p><pre>cd ./server
+</pre><p>- copy following binaries from c:\ryzom\code\build\bin\Release to c:\ryzom_shard\server</p><pre>ryzom_admin_service.exe
+ryzom_backup_service.exe
+ryzom_entities_game_service.exe
+ryzom_gpm_service.exe
+ryzom_ios_service.exe
+ryzom_naming_service.exe
+ryzom_welcome_service.exe
+ryzom_tick_service.exe
+ryzom_mirror_service.exe
+ryzom_ai_service.exe
+ryzom_mail_forum_service.exe
+ryzom_shard_unifier_service.exe
+ryzom_frontend_service
+ryzom_session_browser_service.exe
+ryzom_logger_service.exe
+ryzom_dynamic_scenario_service.exe
+</pre><p>- start the shard with c:\ryzom_shard\shard_start.bat</p><p>You will find the logs in c:\ryzom_shard\server</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

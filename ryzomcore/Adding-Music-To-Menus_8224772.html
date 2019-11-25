@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Adding Music To Menus</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Creating-Your-Own-Game-Using-Ryzom-Core_884852.html">Creating Your Own Game Using Ryzom Core</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Adding Music To Menus
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on May 01, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648373511 {padding: 0px;}
+div.rbtoc1574648373511 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648373511 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648373511'>
+<ul class='toc-indentation'>
+<li><a href='#AddingMusicToMenus-LoadingMusic'>Loading Music</a>
+<ul class='toc-indentation'>
+<li><a href='#AddingMusicToMenus-DefaultLoadingMusic'>Default Loading Music</a></li>
+<li><a href='#AddingMusicToMenus-TeleportLoadingMusic'>Teleport Loading Music</a></li>
+<li><a href='#AddingMusicToMenus-DeathMusic'>Death Music</a></li>
+</ul>
+</li>
+<li><a href='#AddingMusicToMenus-UIMusic'>UI Music</a>
+<ul class='toc-indentation'>
+<li><a href='#AddingMusicToMenus-Steps'>Steps</a></li>
+<li><a href='#AddingMusicToMenus-AnExample'>An Example</a></li>
+</ul>
+</li>
+<li><a href='#AddingMusicToMenus-UsingCommands'>Using Commands</a></li>
+</ul>
+</div></p><p>Adding music to menus in Ryzom Core is a fairly simple exercise. You can define the loading music via the configuration file and you can define music to be played within the UI based upon conditions using action handlers.</p><h1 id="AddingMusicToMenus-LoadingMusic">Loading Music</h1><p>There are a number of places where loading music is performed.</p><h2 id="AddingMusicToMenus-DefaultLoadingMusic">Default Loading Music</h2><p>The default loading music is defined in the configuration file as <em>SoundOutGameMusic</em> and the default file name is <em>&quot;Main Menu Loop.ogg&quot;</em> You can simply replace this file or change the configuration file.</p><div class="confluence-information-macro confluence-information-macro-tip"><span class="aui-icon aui-icon-small aui-iconfont-approve confluence-information-macro-icon"></span><div class="confluence-information-macro-body"><p>The SoundOutGameMusic configuration variable is a <em>DEV</em> variable - meaning it cannot be overridden when the client is in <em>FINAL_VERSION</em>.</p></div></div><h2 id="AddingMusicToMenus-TeleportLoadingMusic">Teleport Loading Music</h2><p>Within the <em>net_manager.cpp</em> file the teleport loading music is determined via the loading background:</p><ul><li>TeleportKamiBackground == &quot;Kami Teleport.ogg&quot;</li><li>TeleportKaravanBackground == &quot;Karavan Teleport.ogg&quot;</li><li>ResurectKamiBackground or ResurectKaravanBackground == no music.</li><li>Default == &quot;Loading Music Loop.ogg&quot;</li></ul><h2 id="AddingMusicToMenus-DeathMusic">Death Music</h2><p>While not strictly &quot;loading music&quot; the music that is played when a player dies is always &quot;death.ogg&quot;.</p><h1 id="AddingMusicToMenus-UIMusic">UI Music</h1><h2 id="AddingMusicToMenus-Steps">Steps</h2><ol><li>Ensure that your music is in Ogg format and available in the Ryzom path for lookup. Typically you would bundle them up in the sound BNPs but that isn't a requirement just a best practice.</li><li>Create a new <em>action</em> tag with a <em>handler</em> of <em>play_music_outgame</em>. </li><li>Set your conditions accordingly.</li><li>Set the <em>params</em> attribute with a pipe-delimited value set:<ol><li>name = the filename of the song</li><li>async = 0 or 1, signally the audio mixer whether to stream the song (1) or load the whole song into memory first (0)</li></ol></li></ol><h2 id="AddingMusicToMenus-AnExample">An Example</h2><div class="code panel pdl" style="border-width: 1px;"><div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;"><b>out_v2_appear.xml excerpt</b></div><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: html/xml; gutter: false; theme: Confluence" data-theme="Confluence">&lt;!-- SELECT SPECIE --&gt;
+&lt;proc id=&quot;proc_select_specie&quot;&gt;
+ 
+        &lt;!-- ... snipped out a lot of UI config --&gt;
+ 
+        &lt;!-- Music playing --&gt;
+        &lt;action handler=&quot;play_music_outgame&quot;  cond=&quot;eq(@UI:TEMP:CHAR3D:PEOPLE,0)&quot; params=&quot;name=Character Creation Fyros.ogg|async=1&quot; /&gt;
+        &lt;action handler=&quot;play_music_outgame&quot;  cond=&quot;eq(@UI:TEMP:CHAR3D:PEOPLE,1)&quot; params=&quot;name=Character Creation Matis.ogg|async=1&quot; /&gt;
+        &lt;action handler=&quot;play_music_outgame&quot;  cond=&quot;eq(@UI:TEMP:CHAR3D:PEOPLE,2)&quot; params=&quot;name=Character Creation Trykers.ogg|async=1&quot; /&gt;
+        &lt;action handler=&quot;play_music_outgame&quot;  cond=&quot;eq(@UI:TEMP:CHAR3D:PEOPLE,3)&quot; params=&quot;name=Character Creation Zorai.ogg|async=1&quot; /&gt;
+&lt;/proc&gt;
+
+ </pre>
+</div></div><p> </p><h1 id="AddingMusicToMenus-UsingCommands">Using Commands</h1><p>You can also play using using NeL commands defined within the client. The <em>music</em> command takes three arguments:</p><ol><li>file name</li><li>loop (0 or 1)</li><li>fade time (in <em>ms</em>)</li></ol><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
+<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: java; gutter: false; theme: Confluence" data-theme="Confluence">music test.ogg 0 1000</pre>
+</div></div>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:19</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : Converting Assets to COLLADA</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Developer-Guide_24248353.html">Developer Guide</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : Converting Assets to COLLADA
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matthew Lagoe</span> on Jan 27, 2014
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p> </p><p>Use this script to &quot;fix&quot; the asset in 3ds max.<br/>Converts the NeLMaterial into a StandardMaterial<br/>so that the exporter can make sense of it.</p><pre>fn fix_texture_file_name t =
+(
+    if t == undefined then return &quot;unknown.png&quot; 
+    return &quot;c:/database/textures/&quot; + (getFilenameFile (filenameFromPath t)) + &quot;.png&quot; 
+)
+
+fn find_nel_bitmap_texture t =
+(
+-- we should log the textures we skip here
+    if (t.bitmap1FileName != &quot;&quot;) then return t.bitmap1FileName
+    if (t.bitmap2FileName != &quot;&quot;) then return t.bitmap2FileName
+    if (t.bitmap3FileName != &quot;&quot;) then return t.bitmap3FileName
+    if (t.bitmap4FileName != &quot;&quot;) then return t.bitmap4FileName
+    if (t.bitmap5FileName != &quot;&quot;) then return t.bitmap5FileName
+    if (t.bitmap6FileName != &quot;&quot;) then return t.bitmap6FileName
+    if (t.bitmap7FileName != &quot;&quot;) then return t.bitmap7FileName
+    if (t.bitmap8FileName != &quot;&quot;) then return t.bitmap8FileName
+    return &quot;unknown.png&quot; 
+)
+
+fn fix_bitmap_texture t =
+(
+    local bt
+    if classof t == NelBitmapTexture then
+    (
+        bt = BitmapTexture()
+        bt.filename = find_nel_bitmap_texture t
+        bt.filename = fix_texture_file_name bt.filename
+        return bt
+    )
+    else if classof t == BitmapTexture then
+    (
+        t.filename = fix_texture_file_name t.filename
+    )
+    return t
+)
+
+fn fix_material t =
+(
+    local m
+    local i
+    if classof t == NelMaterial then
+    (
+        m = StandardMaterial()
+        m.twoSided = t.bTwoSided
+        m.ambient = t.cAmbient
+        m.diffuse = t.cDiffuse
+        m.opacity = t.pOpacity
+        m.specular = t.cSpecular
+        m.specularLevel = t.pSpecularLevel
+        m.glossiness = t.pGlossiness
+        m.selfIllumColor = t.cSelfIllumColor
+        m.selfIllumAmount = t.pSelfIllumAmount
+        m.useSelfIllumColor = t.bUseSelfIllumColor
+        -- if t.bAlphaTest then print &quot;alpha-test&quot; 
+        m.diffuseMap = fix_bitmap_texture t.tTexture_1
+        m.specularMap = fix_bitmap_texture t.tTexture_2
+        return m
+    )
+    else if classof t == MultiMaterial then
+    (
+        for i = 1 to t.count do
+        (
+            t[i] = fix_material t[i]
+        )
+        return t
+    )
+    return t
+)
+
+fn kill_nel_mats =
+(
+    local g, m
+    for g in geometry do
+    (
+        g.material = fix_material g.material
+    )
+)
+
+fn fix_asset =
+(
+    unfreeze geometry
+    kill_nel_mats()
+
+    actionMan.executeAction 0 &quot;40021&quot;  -- Selection: Select All
+    actionMan.executeAction 0 &quot;311&quot;  -- Tools: Zoom Extents All Selected
+    actionMan.executeAction 0 &quot;63508&quot;  -- Views: Standard Display with Maps
+    actionMan.executeAction 0 &quot;40043&quot;  -- Selection: Select None
+)
+
+fix_asset()
+</pre><p>For batch conversion, just loop through the max files and use<br/>exportFile &quot;foo.dae&quot; using:OpenCOLLADAExporter</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzom Core : List of Brick Parameters</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">Ryzom Core</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Tutorials_24248365.html">Tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Reference-Guides_884854.html">Reference Guides</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            Ryzom Core : List of Brick Parameters
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+        
+    
+        
+        
+            Created by <span class='author'> Matt Raykowski</span>, last modified on Jun 05, 2013
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p><style type='text/css'>/*<![CDATA[*/
+div.rbtoc1574648336739 {padding: 0px;}
+div.rbtoc1574648336739 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1574648336739 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style><div class='toc-macro rbtoc1574648336739'>
+<ul class='toc-indentation'>
+<li><a href='#ListofBrickParameters-BrickParameters'>Brick Parameters</a>
+<ul class='toc-indentation'>
+<li><a href='#ListofBrickParameters-DynamicFactorFormula'>Dynamic Factor Formula</a></li>
+<li><a href='#ListofBrickParameters-ListofBrickParameters'>List of Brick Parameters</a>
+<ul class='toc-indentation'>
+<li><a href='#ListofBrickParameters-SAP'>SAP</a></li>
+<li><a href='#ListofBrickParameters-HP'>HP</a></li>
+<li><a href='#ListofBrickParameters-STA'>STA</a></li>
+<li><a href='#ListofBrickParameters-STA_WEIGHT_FACTOR'>STA_WEIGHT_FACTOR</a></li>
+<li><a href='#ListofBrickParameters-FOCUS'>FOCUS</a></li>
+<li><a href='#ListofBrickParameters-SET_BEHAVIOUR'>SET_BEHAVIOUR</a></li>
+<li><a href='#ListofBrickParameters-DEFINE_FLAG'>DEFINE_FLAG</a></li>
+<li><a href='#ListofBrickParameters-BYPASS_CHECK'>BYPASS_CHECK</a></li>
+<li><a href='#ListofBrickParameters-LATENCY_FACTOR'>LATENCY_FACTOR</a></li>
+<li><a href='#ListofBrickParameters-AIM'>AIM</a></li>
+<li><a href='#ListofBrickParameters-ATT_SKILL_MOD'>ATT_SKILL_MOD</a></li>
+<li><a href='#ListofBrickParameters-OPENING_#'>OPENING_#</a></li>
+<li><a href='#ListofBrickParameters-INC_DMG'>INC_DMG</a></li>
+<li><a href='#ListofBrickParameters-ARMOR_MOD'>ARMOR_MOD</a></li>
+<li><a href='#ListofBrickParameters-COMBAT_SLOW'>COMBAT_SLOW</a></li>
+<li><a href='#ListofBrickParameters-SPECIAL_HIT'>SPECIAL_HIT</a></li>
+<li><a href='#ListofBrickParameters-BLEED_FACTOR'>BLEED_FACTOR</a></li>
+<li><a href='#ListofBrickParameters-HIT_ALL_AGGRESSORS'>HIT_ALL_AGGRESSORS</a></li>
+<li><a href='#ListofBrickParameters-WEAPON_WEAR_MOD'>WEAPON_WEAR_MOD</a></li>
+<li><a href='#ListofBrickParameters-MagicActions'>Magic Actions</a></li>
+</ul>
+</li>
+<li><a href='#ListofBrickParameters-NotCurrentlyInUse'>Not Currently In Use</a></li>
+<li><a href='#ListofBrickParameters-NotCurrentlyImplemented'>Not Currently Implemented</a></li>
+<li><a href='#ListofBrickParameters-ParametersLefttoDocument'>Parameters Left to Document</a></li>
+</ul>
+</li>
+</ul>
+</div></p><h1 id="ListofBrickParameters-BrickParameters">Brick Parameters</h1><h2 id="ListofBrickParameters-DynamicFactorFormula">Dynamic Factor Formula</h2><p>By applying a dynamic factor you define a <em>PowerValue</em> on the brick and then a <em>minimum</em> factor and a <em>maximum</em> factor on the <em>Property</em>. If the reference value (typically a characters weapon sabrina value) is greater than or less than the power value then the maximum or minimum factors are used, respectively.</p><p>The formula used otherwise is:</p><pre>MinFactor+(MaxFactor-MinFactor)*PowerValue/ReferenceValue</pre><h2 id="ListofBrickParameters-ListofBrickParameters">List of Brick Parameters</h2><h3 id="ListofBrickParameters-SAP">SAP</h3><p>Description: A basic parameter to increase <em>Sap</em> cost by a fixed amount.<br/>Use: <strong>SAP:</strong> <em>SapCost</em><br/>Example:</p><pre>SAP:6</pre><h3 id="ListofBrickParameters-HP">HP</h3><p>Description: A basic parameter to increase <em>Hit Point</em> cost by a fixed amount.<br/>Use: <strong>HP:</strong> <em>HitpointCost</em><br/>Example:</p><pre>HP:6</pre><h3 id="ListofBrickParameters-STA">STA</h3><p>Description: A basic parameter to increase <em>Stamina</em> cost by a fixed amount.<br/>Use: <strong>STA:</strong> <em>StaminaCost</em><br/>Example:</p><pre>STA:6</pre><h3 id="ListofBrickParameters-STA_WEIGHT_FACTOR">STA_WEIGHT_FACTOR</h3><p>Description: A more advanced parameter to increase the <em>Stamina</em> cost by a weighted factor. It increases the total stamina cost by the cost value (parameter 2) and the weight factor is applied to the weight of the weapon wielded by character (WeightFactor * WeightOfWeapon).<br/>Use: <strong>STA_WEIGHT_FACTOR:</strong> <em>StaminaWeightFactor</em> : <em>StaminaCost</em><br/>Example: Adds one point to the stamina cost and then reduces the weight effect of the weapon by 50%.</p><pre>STA_WEIGHT_FACTOR:0.5:1</pre><h3 id="ListofBrickParameters-FOCUS">FOCUS</h3><p>Description: A basic parameter to increase <em>Focus</em> cost by a fixed amount.<br/>Use: <strong>FOCUS:</strong> <em>FocusCost</em><br/>Example:</p><pre>FOCUS:6</pre><h3 id="ListofBrickParameters-SET_BEHAVIOUR">SET_BEHAVIOUR</h3><p>Description: An advanced parameter for applying additional combat behaviors. See <em>code/ryzom/common/src/game_share/mode_and_behaviour.h</em> for a comprehensive list.<br/>Use: <strong>SET_BEHAVIOUR:</strong> <em>Behavior</em><br/>Example:</p><pre>SET_BEHAVIOUR:CAST_SLOW</pre><h3 id="ListofBrickParameters-DEFINE_FLAG">DEFINE_FLAG</h3><p>Description: An advanced parameter to apply a combat flag. See <em>code/ryzom/common/src/game_share/brick_flags.h</em> for a comprehensive list. Note only &quot;feint&quot; is in common use.<br/>Use: <strong>DEFINE_FLAG</strong>: <em>BrickFlag</em><br/>Example:</p><pre>DEFINE_FLAG:Feint</pre><h3 id="ListofBrickParameters-BYPASS_CHECK">BYPASS_CHECK</h3><p><span style="color: rgb(72,72,72);">Description: Defines flag checks to by pass when using a special power phrase.</span><br/><span style="color: rgb(72,72,72);">The following are valid bypass check flags:</span></p><ul><li>WhileSitting</li><li>InWater</li><li>OnMount</li><li>Fear</li><li>Sleep</li><li>Invulnerability</li><li>Stun<br/>Use: <strong>BYPASS_CHECK:</strong> <em>FlagName</em><br/>Example:<pre>BYPASS_CHECK:Fear</pre></li></ul><h3 id="ListofBrickParameters-LATENCY_FACTOR">LATENCY_FACTOR</h3><p>Description: Defines a latency multiplier for combat actions. Latency is a cumulative effect. This modifier uses the <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/BrickParameters#Dynamic-Factor-Formula" style="text-decoration: none;" rel="nofollow">Dynamic Factor Formula</a> with the weapon sabrina value as the reference value.<br/>Use: <strong>LATENCY_FACTOR:</strong> <em>MinFactor</em> : <em>MaxFactor</em><br/>Example:</p><pre>LATENCY_FACTOR:1:0.5</pre><h3 id="ListofBrickParameters-AIM">AIM</h3><p>Description: Defines a specific aim location for a specific body type. This is used with combat phrases. Combat phrases with this brick will force the hit localization to the specified aim slot (which corresponds to a body equipment location) if the target is of the same body type and that body type includes the aim slot.</p><p><span style="color: rgb(72,72,72);">Valid Body Types:</span></p><ul><li>Homin</li><li>Quadruped</li><li>LandKitin</li><li>FlyingKitin</li><li>Fish</li><li>Bird</li><li>Plant</li></ul><p><span style="color: rgb(72,72,72);">While technically all equipment locations are valid aim slots these are the most common for purposes of combat. Valid Aimed Slots:</span></p><ul><li>Head</li><li>Face</li><li>Body</li><li>Arms</li><li>Hands</li><li>Legs</li><li>Feet</li></ul><p>Use: <strong>AIM:</strong> <em>BodyType</em> : <em>AimedSlot</em><br/>Example:</p><pre>AIM:Quadruped:Arms</pre><h3 id="ListofBrickParameters-ATT_SKILL_MOD">ATT_SKILL_MOD</h3><p>Description: Defines an attack skill modifier for combat actions. This modifier uses the <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/BrickParameters#Dynamic-Factor-Formula" style="text-decoration: none;" rel="nofollow">Dynamic Factor Formula</a> with the right-hand weapon sabrina value as the reference value. It is important to note that Ryzom Core assumes right-handedness and the attack skill modifier only applies to the right-hand weapon.<br/>Use: <strong>ATT_SKILL_MOD:</strong> <em>MinFactor</em> : <em>MaxFactor</em><br/>Example:</p><pre>ATT_SKILL_MOD:0:30</pre><h3 id="ListofBrickParameters-OPENING_#">OPENING_#</h3><p><span style="color: rgb(72,72,72);">Actual brick parameters:</span></p><ul><li>OPENING_1</li><li>OPENING_2</li><li>OPENING_3</li></ul><p>Description: The opening brick parameter defines a combat event flag which needs to be active for the combat phrase to work. The term 'opening' is used as it is intended to be used for special attacks which require your opponent to provide an 'opening' to take advantage of. Each opening requires additional parameters. For example <em>OPENING_1</em> requires 1 opening event while <em>OPENING_3</em> requires all three event flags to be in the opponents combat event flags. Valid flags are any flags within the <em>CombatFlags</em> section of the brick flags in <em>code/ryzom/common/src/game_share/brick_flags.h</em>.</p><p>Note: OPENING_2 and OPENING_3 are rarely used as the likelihood of 2 or 3 combat event flags lining up at the same time is small.</p><p><span style="color: rgb(72,72,72);">Common flags:</span></p><ul><li>Parry</li><li>Feint</li><li>Dodge</li><li>CriticalHit</li></ul><p>Use: <strong>OPENING_#:</strong> <em>CombatFlag</em> [: <em>CombatFlag</em> ][: <em>CombatFlag</em> ]<br/>Examples:</p><pre>OPENING_1:Parry
+OPENING_2:Parry:Feint
+OPENING_3:Parry:Feint:Dodge
+</pre><h3 id="ListofBrickParameters-INC_DMG">INC_DMG</h3><p>Description: Used to increase the damage factor. This modifier uses the <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/BrickParameters#Dynamic-Factor-Formula" style="text-decoration: none;" rel="nofollow">Dynamic Factor Formula</a> with the right-hand weapon sabrina value as the reference value.<br/>Use: <strong>INC_DMG:</strong> <em>MinFactor</em> : <em>MaxFactor</em><br/>Example:</p><pre>INC_DMG:1.0:2.0</pre><p> </p><p>Special Note: There are four related brick paramters: INC_DMG_TYPE_RSTR, INC_DMG_RACE_RSTR, INC_DMG_ECOS_RSTR and INC_DMG_SEASON_RSTR. The loading of these brick parameters is configured within Ryzom Core but currently have no effect as the<em>CDamageFactor::entityMatchRequirements</em> method is never called to verify damage factor restrictions. See issue <a class="external-link" href="http://dev.ryzom.com/issues/1353" style="text-decoration: none;" title="Increase Damage Restrictrion Brick Parameters are never checked in Combat Phrase application. (New)" rel="nofollow">#1353</a> for more information.</p><h3 id="ListofBrickParameters-ARMOR_MOD">ARMOR_MOD</h3><p><span style="color: rgb(72,72,72);">Description: Sets an armor absorption factor. It takes three arguments: an </span><em>armor type</em><span style="color: rgb(72,72,72);">, a </span><em>minimum factor</em><span style="color: rgb(72,72,72);"> and a </span><em>maximum factor</em><span style="color: rgb(72,72,72);">. If the </span><em>armor type</em><span style="color: rgb(72,72,72);">argument does not translate to an armor type then the system will assume you have specified a </span><em>creature type</em><span style="color: rgb(72,72,72);">. This modifier uses the </span><a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/BrickParameters#Dynamic-Factor-Formula" style="text-decoration: none;" rel="nofollow">Dynamic Factor Formula</a><span style="color: rgb(72,72,72);"> with the weapon sabrina value as the reference value. This modifier will only apply if the target armor or creature types match.</span></p><ul><li>List of Creature Types: <em>code/ryzom/common/src/game_share/people_pd.h</em></li><li>List of Armor Types: <em>code/ryzom/common/src/game_share/armor_types.h</em><br/>Use: ARMOR_MOD:* <em>ArmorType</em> : <em>MinFactor</em> : <em>MaxFactor</em><br/>Example:<pre>ARMOR_MOD:ALL:1:0</pre></li></ul><h3 id="ListofBrickParameters-COMBAT_SLOW">COMBAT_SLOW</h3><p>Description: The first parameter, <em>duration</em> is the duration of the latency modification in seconds. The next two parameters are the minimum and maximum factors used in the <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/BrickParameters#Dynamic-Factor-Formula" style="text-decoration: none;" rel="nofollow">Dynamic Factor Formula</a> with the duration as the reference value. A value of +50 equates to 50%.<br/>Use: <strong>COMBAT_SLOW:</strong> <em>Duration</em> : <em>MinFactor</em> : <em>MaxFactor</em><br/>Example:</p><pre>COMBAT_SLOW:4:0:50</pre><h3 id="ListofBrickParameters-SPECIAL_HIT">SPECIAL_HIT</h3><p>Description: Modifies the hit type to be residual.<br/>Use: <strong>SPECIAL_HIT</strong><br/>Example:</p><pre>SPECIAL_HIT</pre><p> </p><p>Note! This is used but I'm not sure if it does anything meaningful.</p><h3 id="ListofBrickParameters-BLEED_FACTOR">BLEED_FACTOR</h3><p>Description: This applies damage, as determined by the <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/BrickParameters#Dynamic-Factor-Formula" style="text-decoration: none;" rel="nofollow">Dynamic Factor Formula</a> with the weapon sabrina value as the reference value, over a period of time defined by <em>Duration</em> (in seconds). The target entity will receive a 'CombatBleed' effect until the duration expires.<br/>Use: <strong>BLEED_FACTOR</strong>: <em>Duration</em> : <em>MinFactor</em> : <em>MaxFactor</em><br/>Example:</p><pre>BLEED_FACTOR:30:0:1.2</pre><h3 id="ListofBrickParameters-HIT_ALL_AGGRESSORS">HIT_ALL_AGGRESSORS</h3><p>Description: Enables an action to hit all melee aggressors with a total damage divided among the aggressors. The damage value is factored using the<a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/BrickParameters#Dynamic-Factor-Formula" style="text-decoration: none;" rel="nofollow">Dynamic Factor Formula</a> with the brick's total Power Value being the reference value.<br/>Use: <strong>HIT_ALL_AGGRESSORS</strong>: <em>MinFactor</em> : <em>MaxFactor</em><br/>Example:</p><pre>HIT_ALL_AGGRESSORS:1.0:2</pre><h3 id="ListofBrickParameters-WEAPON_WEAR_MOD">WEAPON_WEAR_MOD</h3><p>Description: Modifies the amount of wear damage applied to primary weapon when used in an attack. It uses the <a class="external-link" href="http://dev.ryzom.com/projects/ryzom/wiki/BrickParameters#Dynamic-Factor-Formula" style="text-decoration: none;" rel="nofollow">Dynamic Factor Formula</a> with the total sabrina credit as the reference value.<br/>Use: <strong>WEAPON_WEAR_MOD:</strong> <em>MinValue</em> : <em>MaxValue</em><br/>Example:</p><pre>WEAPON_WEAR_MOD:0:1</pre><h3 id="ListofBrickParameters-MagicActions">Magic Actions</h3><p><a href="Brick-Parameters-for-Magic-Actions_9404505.html" data-linked-resource-id="9404505" data-linked-resource-version="2" data-linked-resource-type="page">Brick Parameters for Magic Actions</a></p><h2 id="ListofBrickParameters-NotCurrentlyInUse">Not Currently In Use</h2><ul><li>STA_LOSS_FACTOR</li><li>SAP_LOSS_FACTOR</li><li>DEBUFF_REGEN</li><li>DEFENSE_MOD</li></ul><p>SPECIAL_DAMAGE</p><p>SLOW_CAST<br/>COMBAT_SLOW_ATTACK<br/>CRITICAL_HIT_MOD</p><h2 id="ListofBrickParameters-NotCurrentlyImplemented">Not Currently Implemented</h2><ul><li>THROW_OFF_BALANCE</li></ul><h2 id="ListofBrickParameters-ParametersLefttoDocument">Parameters Left to Document</h2><p><br/>CR_RECOMMENDED,<br/>CR_HP,<br/>CR_SAP,<br/>CR_STA,<br/>CR_FOCUS,<br/>CR_QUALITY,<br/>CR_DURABILITY,<br/>CR_DAMAGE,<br/>CR_HITRATE,<br/>CR_RANGE,<br/>CR_DMG_PROTECTION,<br/>CR_SAPLOAD,<br/>CR_WEIGHT,<br/>FG_RANGE,<br/>FG_LD_RANGE,<br/>FG_ANGLE,<br/>FG_MULTI,<br/>FG_KNOW,<br/>FG_TIME,<br/>FG_SRC_TIME,<br/>FG_STAT_ENERGY,<br/>FG_STAT_ENERGY_ONLY,<br/>FG_VIS_DIST,<br/>FG_VIS_STEALTH,<br/>FG_SRC_LOCATOR,<br/>FG_ATTEMPTS,<br/>FG_ABS_S,<br/>FG_ABS_A,<br/>FG_ABS_Q,<br/>FG_SRC_PRD,<br/>FG_SRC_APT,<br/>FG_QUALITY,<br/>FG_PRES,<br/>FG_STAB,<br/>FG_CR_STEALTH,<br/>FG_ABS_SRC_DMG,<br/>KAMI_OFFERING,<br/>KAMI_ANGER_DECREASE,<br/>FG_REDUCE_DMG,<br/>FG_ECT_SPC,<br/>FG_RMGRP_FILT,<br/>FG_RMFAM_FILT,<br/>FG_ITEMPART_FILT,<br/>SP_TAUNT,<br/>SP_SHIELDING,<br/>SP_LIFE_AURA,<br/>SP_LIFE_AURA2,<br/>SP_STAMINA_AURA,<br/>SP_STAMINA_AURA2,<br/>SP_SAP_AURA,<br/>SP_SAP_AURA2,<br/>SP_SPEEDING_UP,<br/>SP_INVULNERABILITY,<br/>SP_MELEE_PROTECTION_AURA,<br/>SP_RANGE_PROTECTION_AURA,<br/>SP_MAGIC_PROTECTION_AURA,<br/>SP_WAR_CRY_AURA,<br/>SP_FIRE_WALL_AURA,<br/>SP_THORN_WALL_AURA,<br/>SP_WATER_WALL_AURA,<br/>SP_LIGHTNING_WALL_AURA,<br/>SP_BERSERK,<br/>SP_ENCHANT_WEAPON,<br/>SP_CALM_ANIMAL,<br/>NEEDED_BRICK_FLAG,<br/>SP_BALANCE,<br/>SP_HEAL,<br/>SP_RECAST_TIME,<br/>SP_CHG_CHARAC,<br/>SP_MOD_DEFENSE,<br/>SP_MOD_CRAFT_SUCCESS,<br/>SP_MOD_MELEE_SUCCESS,<br/>SP_MOD_RANGE_SUCCESS,<br/>SP_MOD_MAGIC_SUCCESS,<br/>SP_MOD_FORAGE_SUCCESS,<br/>SP_MOD_MAGIC_PROTECTION,<br/>BONUS_FG_EXTRACTION_TIME_GC,<br/>BONUS_CR_DURABILITY,<br/>BONUS_LANDMARK_NUMBER,<br/>AREA_BOMB,<br/>AREA_SPRAY,<br/>AREA_CHAIN,<br/>AREA_TARGETS,<br/>MA_RECHARGE,<br/>CHARAC_UPGRADE,<br/>SCORE_UPGRADE,<br/>TA_TELEPORT,<br/>TA_DISCONNECT,<br/>TA_MOUNT,<br/>TA_UNMOUNT,<br/>TA_CONSUME,</p>
+                    </div>
+
+                    
+                                                      
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on Nov 24, 2019 20:18</p>
+                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>
