@@ -2,7 +2,7 @@
 title: Games
 description: Games created using NeL or the Ryzom Core
 published: true
-date: 2019-11-25T03:55:07.276Z
+date: 2019-11-25T05:09:03.268Z
 tags: 
 ---
 
@@ -31,28 +31,34 @@ Technical demo for NeL. Developed in 2003 by Nevrax.
 
 # Canceled or on hold
 
-## [Talaus Online](/talaus_online)
-
-https://web.archive.org/web/20051217220952/http://www.neverborn.net/
+## Talaus Online
 
 Medieval fantasy MMORPG. Independently developed by Neverborn Entertainment between 2002 and 2005. Canceled.
 
+Web: https://web.archive.org/web/20051217220952/http://www.neverborn.net/
+
+[Screenshots](/talaus_online)
+
 ## Werewolf
 
-https://web.archive.org/web/20141217131317/http://ironicentertainment.org/
-
 Fantasy MMORPG. Independently developed by NeL community member *sfb*, *Ironic Entertainment*. Canceled.
+
+Web: https://web.archive.org/web/20141217131317/http://ironicentertainment.org/
 
 ## War of Honor
 
 Tank shooting game. Commercially developed and published by a Chinese company called *Ice Game* around 2004. Did not honor the GPL. No longer available.
 
+Web: https://web.archive.org/web/20070202030818/http://www.woh.com.cn/
+
 ## Tempest in the Aether
 
-https://web.archive.org/web/20160305071842/http://tempestintheaether.org/
-
 A steampunk MMORPG. Developed by NeL community member *Botanic*. Canceled.
+
+Web: https://web.archive.org/web/20160305071842/http://tempestintheaether.org/
 
 ## Polyverse
 
 MMORPG based primarily around the Ryzom Ring scenario editor, re-using assets from Tempest in the Aether. Developed by NeL community member *Kaetemi*. On hold.
+
+Web: https://www.polyverse.org
