@@ -2,7 +2,7 @@
 title: Service Layout
 description: An overview of services used in a production system
 published: true
-date: 2019-11-25T03:18:54.764Z
+date: 2019-11-25T03:20:01.106Z
 tags: 
 ---
 
@@ -52,13 +52,13 @@ As an example, two domains 'live' and 'beta', three shards on live named 'apple'
 
 * **maria․example․com**: (_Virtual Machine_.) MariaDB server.
 * **core․example․com**: (_Virtual Machine_.) Account management and admin tools PHP server.
-* **live․example․com**: (_Virtual Machine_.) Login and Web IG PHP server, Shard Unifier, and Admin Service for 'live' domain.
-* **apple․example․com**: (_Dedicated_.) Shard Services for 'apple' shard.
-* **orange․example․com**: (_Dedicated_.) Shard Services for 'orange' shard.
-* **banana․example․com**: (_Dedicated_.) Shard Services for 'banana' shard.
-* **beta․example․com**: (_Virtual Machine_.) Login and Web IG PHP server, Shard Unifier, and Admin Service for 'beta' domain.
-* **tomato․example․com**: (_Dedicated_.) Shard Services for 'tomato' shard.
-* **potato․example․com**: (_Dedicated_.) Shard Services for 'potato' shard.
+* **live․example․com**: (_Virtual Machine_.) Login and Web IG PHP server, Patchman Bridge, Patchman, Shard Unifier, and Admin Service for 'live' domain.
+* **apple․example․com**: (_Dedicated_.) Patchman and Shard Services for 'apple' shard.
+* **orange․example․com**: (_Dedicated_.) Patchman and Shard Services for 'orange' shard.
+* **banana․example․com**: (_Dedicated_.) Patchman and Shard Services for 'banana' shard.
+* **beta․example․com**: (_Virtual Machine_.) Login and Web IG PHP server, Patchman Bridge, Patchman, Shard Unifier, and Admin Service for 'beta' domain.
+* **tomato․example․com**: (_Dedicated_.) Patchman and Shard Services for 'tomato' shard.
+* **potato․example․com**: (_Dedicated_.) Patchman and Shard Services for 'potato' shard.
 
 # Shard Components
 
