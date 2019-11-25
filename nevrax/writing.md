@@ -2,9 +2,11 @@
 title: Programmer's Guide to NeL
 description: 
 published: true
-date: 2019-11-25T01:27:22.730Z
+date: 2019-11-25T01:27:42.216Z
 tags: 
 ---
+
+_Archived from https://web.archive.org/web/20030609183400/http://www.nevrax.org/docs/writing.php3_
 
 # What is NeL 	
 
