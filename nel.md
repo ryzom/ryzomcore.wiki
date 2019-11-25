@@ -2,7 +2,7 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2019-11-25T08:34:41.284Z
+date: 2019-11-25T08:36:12.611Z
 tags: 
 ---
 
@@ -10,17 +10,17 @@ The Nevrax Library (NeL) is an open source game engine. It was originally develo
 
 # Libraries
 
-* **[NeL Misc](misc)**: General library handling system abstraction. Implements threading, file serialization, general utility classes specific to game development, and other common features.
-* **[NeL Net](net)**: Network messaging library for distributed services.
-* **[NeL 3D](3d)**: The 3D engine. Landscape, LOD, clusters, etc.
-* **[NeL Sound](sound)**: Sound engine. 3D sound positioning, portals and clusters, filters and reverb effects, etc.
-* **[NeL Georges](georges)**: Leveldesign sheet editing library.
-* **[NeL Ligo](ligo)**: Leveldesign landscape placement library.
-* **[NeL GUI](gui)**: In-game GUI system, with XML interface description and supporting texture atlas.
+* [NeL Misc](misc): General library handling system abstraction. Implements threading, file serialization, general utility classes specific to game development, and other common features.
+* [NeL Net](net): Network messaging library for distributed services.
+* [NeL 3D](3d): The 3D engine. Landscape, LOD, clusters, etc.
+* [NeL Sound](sound): Sound engine. 3D sound positioning, portals and clusters, filters and reverb effects, etc.
+* [NeL Georges](georges): Leveldesign sheet editing library.
+* [NeL Ligo](ligo): Leveldesign landscape placement library.
+* [NeL GUI](gui): In-game GUI system, with XML interface description and supporting texture atlas.
 
 # Plugins
 
-* **[NeL CEGUI](cegui)**: Allows using CEGUI as a GUI engine using the NeL 3D library.
+* [NeL CEGUI](cegui): Allows using CEGUI as a GUI engine using the NeL 3D library.
 
 # Drivers
 
