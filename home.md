@@ -2,11 +2,21 @@
 title: Ryzom Core
 description: MMORPG Engine
 published: true
-date: 2019-11-25T03:44:24.566Z
+date: 2019-11-25T04:43:55.916Z
 tags: 
 ---
 
 Ryzom Core is an open source framework for developing MMORPGs, built upon NeL, the Nevrax Library, and published under the AGPLv3 license. Graphics assets from the Ryzom game are available under both the CC-BY-SA 3.0 and Free Asset License 1.3.
+
+# Community
+
+## Chat
+
+The **Ryzom Core open-source community** can be reached through IRC at [#ryzom](irc://irc.freenode.org/ryzom) and [#nel](irc://irc.freenode.org/nel) on Freenode.
+
+Support for the **Ryzom game**, operated by Winch Gate, as well as the **Ryzom Forge** team, can be reached through [Ryzom.Chat](chat.ryzom.com).
+
+# Getting Started
 
 ## About
 
