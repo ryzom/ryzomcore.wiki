@@ -2,7 +2,7 @@
 title: Localization System
 description: How to translate for level programmers.
 published: true
-date: 2019-11-25T07:12:11.132Z
+date: 2019-11-25T07:19:53.848Z
 tags: 
 ---
 
@@ -110,75 +110,75 @@ identifiant : [A-Za-z0-9_@]+
 
 phrase : identifiant ‘(‘ parameterList ‘)’
 ‘{‘
-clauseList
+	clauseList
 ‘}’
 
 parameterList : parameterList ‘,’ parameterDesc
-| parameterDesc
+	| parameterDesc
 
 parameterDesc : parameterType parameterName
 
 parameterName : identifiant
 
 parameterType : ‘item’
-| ‘place’
-| ‘creature’
-| ‘skill’
-| ‘role’
-| ‘ecosystem’
-| ‘race’
-| ‘brick’
-| ‘tribe’
-| ‘guild’
-| ‘player’
-| ‘int’
-| ‘bot’
-| ‘time’
-| ‘money’
-| ‘compass’
-| ‘dyn_string_id’
-| ‘string_id’
-| ‘self’
-| ‘creature_model’
-| ‘entity’
-| ‘bot_name’
-| ‘bodypart’
-| ‘score’
-| ‘sphrase’
-| ‘characteristic’
-| ‘damage_type’
-| ‘literal’
+	| ‘place’
+	| ‘creature’
+	| ‘skill’
+	| ‘role’
+	| ‘ecosystem’
+	| ‘race’
+	| ‘brick’
+	| ‘tribe’
+	| ‘guild’
+	| ‘player’
+	| ‘int’
+	| ‘bot’
+	| ‘time’
+	| ‘money’
+	| ‘compass’
+	| ‘dyn_string_id’
+	| ‘string_id’
+	| ‘self’
+	| ‘creature_model’
+	| ‘entity’
+	| ‘bot_name’
+	| ‘bodypart’
+	| ‘score’
+	| ‘sphrase’
+	| ‘characteristic’
+	| ‘damage_type’
+	| ‘literal’
 
 clauseList : clauseList clause
-| clause
+	| clause
 
 clause : conditionList identifiant textValue
-| identifiant textValue
-| conditionList identifiant
-| identifiant
-| textValue
+	| identifiant textValue
+	| conditionList identifiant
+	| identifiant
+	| textValue
 
 conditionList : conditionList condition
-| condition
+	| condition
 
 condition : ‘(‘ testList ‘)’
 
 testList : testList ‘&’ test
-| test
+	| test
 
 test : operand1 operator reference
 
 operand1 : parameterName
-| parameterName’.’propertyName
+	| parameterName’.’propertyName
 
 propertyName : identifiant
 
 operator : ‘=’
-| ‘!=’
-| ‘<’
-| ‘<=’
-| ‘>’
-| ‘<=’
+	| ‘!=’
+	| ‘<’
+	| ‘<=’
+	| ‘>’
+	| ‘<=’
 
 reference : identifiant
 
