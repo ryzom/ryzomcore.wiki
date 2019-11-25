@@ -2,7 +2,7 @@
 title: Localization System
 description: How to translate for level programmers.
 published: true
-date: 2019-11-25T07:05:03.144Z
+date: 2019-11-25T07:05:38.074Z
 tags: 
 ---
 
@@ -398,11 +398,11 @@ KILL_A_CREATURE (race crea)
 }
 ```
 
-▪ Some parameter type have special replacement rules: int are replaced with their text representation, time are converted to ryzom time readable format, as well as money.
+Some parameter type have special replacement rules: int are replaced with their text representation, time are converted to ryzom time readable format, as well as money.
 
 Last but not least, the identifier and indirection rules see in step 1 and 2 are still valid.
 
-**Step 4: Using parameters: conditional clause**
+### Step 4: Using parameters: conditional clause
 
 It’s time now to unveil the conditional clause system.
 
