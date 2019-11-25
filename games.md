@@ -2,7 +2,7 @@
 title: Games
 description: Games created using NeL or the Ryzom Core
 published: true
-date: 2019-11-25T03:51:49.244Z
+date: 2019-11-25T03:53:10.329Z
 tags: 
 ---
 
@@ -55,4 +55,4 @@ A steampunk MMORPG. Developed by NeL community member *Botanic*. Canceled.
 
 ## Polyverse
 
-MMORPG based primarily around the Ryzom Ring scenario editor. Developed by NeL community member *Kaetemi*. On hold.
+MMORPG based primarily around the Ryzom Ring scenario editor, re-using assets from Tempest in the Aether. Developed by NeL community member *Kaetemi*. On hold.
