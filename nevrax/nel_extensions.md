@@ -2,7 +2,7 @@
 title: NeL extentions
 description: 
 published: true
-date: 2019-11-25T01:44:22.134Z
+date: 2019-11-25T01:44:39.269Z
 tags: 
 ---
 
@@ -17,6 +17,7 @@ This document briefly describes the different filename extensions used and/or cr
 * TP: TEMPORARY DATA: This data is produce by build_gamedata to build another kind of data. This data is not edited by the artists and not included in final data.
 
 | Extension  | Type  | Comment |
+| --- | --- | --- |
 | .anim | RT | NeL 3d animations. Contains several named animation tracks. Generated from .max files by build_gamedata. It is readable by NeL. Viewable in object_viewer. |
 | .bank | WK | NeL tile bank. Bank of bitmap tiles used by the landscape. Edited by the artists with tile_edit.exe. build_gamedata generates .smallbank with it. Only one bank file per landscape. Readable by NeL. |
 | .cfg | RT | Configuration file used by NLMISC::CConfigFile class. Used to set user parameters for NeL applications. |
