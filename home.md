@@ -1,8 +1,8 @@
 ---
-title: Ryzom Core
-description: MMORPG Engine
+title: Getting Started
+description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2019-11-25T04:48:56.212Z
+date: 2019-11-25T05:21:33.981Z
 tags: 
 ---
 
