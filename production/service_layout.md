@@ -2,14 +2,15 @@
 title: Service Layout
 description: An overview of services used in a production system
 published: true
-date: 2019-11-25T03:07:54.250Z
+date: 2019-11-25T03:09:31.585Z
 tags: 
 ---
 
 # Global Components
 
 * **MariaDB**: Database for the login system and in-game web service.
-* **Web Login**: Login system, account management system.
+* **Web Login**: Login system.
+* **Web AMS**: Account management system.
 * **Web Admin**: Shard administration interface.
 * **Web IG**: In-game web services.
 * **Admin Service**: Service for administration of a domain.
