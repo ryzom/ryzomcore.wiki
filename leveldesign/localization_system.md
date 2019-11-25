@@ -2,7 +2,7 @@
 title: Localization System
 description: How to translate for level programmers.
 published: true
-date: 2019-11-25T07:05:38.074Z
+date: 2019-11-25T07:12:11.132Z
 tags: 
 ---
 
@@ -76,10 +76,10 @@ Textual value can be formated for readability. New line and tab are removed in t
 
 ```
 identifiant1 [textual
-							value
-							with
-							new line
-							and tab formating only for readability]
+				value
+				with
+				new line
+				and tab formating only for readability]
 identifiant2 [other textual value]
 ```
 
