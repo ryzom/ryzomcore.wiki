@@ -2,7 +2,7 @@
 title: Project Structure
 description: 
 published: true
-date: 2019-11-24T11:55:02.986Z
+date: 2019-11-25T02:13:39.394Z
 tags: 
 ---
 
@@ -43,7 +43,7 @@ NURBS landscape patches can only be created in 3ds Max, and painted with texture
 
 ### NeL Ligo
 
-The Ligo system is intended to split up a landscape in reusable blocks of 120m by 120m, of different area types, with sets of randomizable area borders.
+The Ligo system is intended to split up a landscape in reusable blocks of 160m by 160m, of different area types, with sets of randomizable area borders.
 
 It is currently missing editing tools within the NeL project. An attempt was made, as part of the OVQT project, but has not proven practical for use. A legacy tool, World Editor, exists as part of the Ryzom project, but conflates source graphical assets and built asset output. Ideally, the tool should function on source graphical assets only, as the landscape design is part of the graphics building process. Mission (NPC actor) editing should be a separate tool from landscape editing, since it concerns runtime data, rather than static built game data.
 
