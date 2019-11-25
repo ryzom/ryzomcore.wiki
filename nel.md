@@ -1,26 +1,24 @@
 ---
-title: Project Structure
-description: 
+title: NeL, the Nevrax Library
+description: Game Engine
 published: true
-date: 2019-11-25T02:13:39.394Z
+date: 2019-11-25T05:31:24.869Z
 tags: 
 ---
 
-# NeL
-
 The Nevrax Library (NeL) is an open source game engine. It was originally developed by Nevrax from 2000 to 2007, and historically targets OpenGL 1.x and Direct3D 9. Between 2007 and 2010, the project was carried on by the community, under the name OpenNeL. The project scope was expanded in 2010, with the publishing of the Ryzom source code, merging the OpenNeL project and the commercial Ryzom game into the Ryzom Core project. In 2014, Winch Gate introduced the Ryzom Forge project, refocusing on the commercial game, and significantly reducing co-operation with the open source community.
 
-## Libraries
+# Libraries
 
-### NeL Misc
+## NeL Misc
 
 Main library handling system abstraction. Implements threading, file serialization, and other common features.
 
-### NeL Net
+## NeL Net
 
 Network functionality. Distributed mesh network.
 
-### NeL 3D
+## NeL 3D
 
 3D rendering system.
 
@@ -41,14 +39,14 @@ An experimental OpenGL 3.x driver has been implemented. However, the nature of t
 
 NURBS landscape patches can only be created in 3ds Max, and painted with texture tiles and vertex colors using the NeL plugins for 3ds Max. The patches are modified to have a uniform texture tiling space. There does not seem to be any other common existing modeling packages which can deal with NURBS patches.
 
-### NeL Ligo
+## NeL Ligo
 
 The Ligo system is intended to split up a landscape in reusable blocks of 160m by 160m, of different area types, with sets of randomizable area borders.
 
 It is currently missing editing tools within the NeL project. An attempt was made, as part of the OVQT project, but has not proven practical for use. A legacy tool, World Editor, exists as part of the Ryzom project, but conflates source graphical assets and built asset output. Ideally, the tool should function on source graphical assets only, as the landscape design is part of the graphics building process. Mission (NPC actor) editing should be a separate tool from landscape editing, since it concerns runtime data, rather than static built game data.
 
-## Plugins
+# Plugins
 
-### NeL CEGUI
+## NeL CEGUI
 
 Bindings for NeL with the CEGUI library. Developed for Werewolf.
