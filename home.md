@@ -2,7 +2,7 @@
 title: Ryzom Core
 description: MMORPG Engine
 published: true
-date: 2019-11-25T04:43:55.916Z
+date: 2019-11-25T04:44:43.256Z
 tags: 
 ---
 
@@ -17,6 +17,8 @@ The **Ryzom Core open-source community** can be reached through IRC at [#ryzom](
 Support for the **Ryzom game**, operated by Winch Gate, as well as the **Ryzom Forge** team, can be reached through [Ryzom.Chat](chat.ryzom.com).
 
 # Getting Started
+
+This page is a work in progress. Please look through the archives on the left. The following is a loose collection of notes.
 
 ## About
 
