@@ -2,13 +2,13 @@
 title: Games
 description: Games created using NeL or the Ryzom Core
 published: true
-date: 2019-11-25T03:53:10.329Z
+date: 2019-11-25T03:55:07.276Z
 tags: 
 ---
 
 # Live
 
-## Ryzom
+## Ryzom (The Saga of Ryzom, SoR)
 
 Science-fantasy MMORPG. Commercially developed by Nevrax, released in late 2004, later as Gameforge France. Currently maintained by Winch Gate.
 
