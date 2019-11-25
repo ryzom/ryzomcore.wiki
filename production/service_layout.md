@@ -2,11 +2,11 @@
 title: Service Layout
 description: An overview of services used in a production system
 published: true
-date: 2019-11-25T03:05:57.931Z
+date: 2019-11-25T03:07:54.250Z
 tags: 
 ---
 
-Global Components
+# Global Components
 
 * **MariaDB**: Database for the login system and in-game web service.
 * **Web Login**: Login system, account management system.
@@ -16,7 +16,7 @@ Global Components
 * **Shard Unifier**: Persistent storage and cross-shard access for a shard domain.
 * **Shard Services**: All services for a single shard.
 
-# Arrangement
+# Global Arrangement
 
 ## Global Level
 
@@ -52,3 +52,9 @@ As an example, two domains 'live' and 'beta', three shards on live named 'apple'
 * **beta.example .com**: _Virtual Machine_. Login and Web IG PHP server, Shard Unifier, and Admin Service for 'beta' domain.
 * **tomato.example .com**: _Dedicated_. Shard Services for 'tomato' shard.
 * **potato.example .com**: _Dedicated_. Shard Services for 'potato' shard.
+
+# Shard Components
+
+* **FES** (Frontent Service): Multiple, up to one for each fully available CPU core.
+* **AIS** (AI Service): Multiple, one for each set of continents.
+* **EGS** (Entities Game Service): One. 
