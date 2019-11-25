@@ -2,7 +2,7 @@
 title: Programmer's Guide to NeL
 description: 
 published: true
-date: 2019-11-25T01:27:08.590Z
+date: 2019-11-25T01:27:22.730Z
 tags: 
 ---
 
@@ -12,7 +12,7 @@ Roughly speaking, NeL is a platform for the creation of multiplayer entertainmen
 
 # Licensing 	
 
-NeL is released as a Free Software project, under the GNU General Public License. If you are not familiar with it, check the GPL text here, or go directly to the Free Software Foundation site.
+NeL is released as a Free Software project, under the ~~GNU General Public License~~. If you are not familiar with it, check the GPL text here, or go directly to the Free Software Foundation site.
 
 NeL uses the GNU GPL to provide as many guarantees as possible for everyone involved. Meaning the original authors, the casual user, and all possible contributors. The GPL makes NeL an open platform and ensures that will stay so.
 
