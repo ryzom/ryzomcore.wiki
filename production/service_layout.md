@@ -2,7 +2,7 @@
 title: Service Layout
 description: An overview of services used in a production system
 published: true
-date: 2019-11-25T03:20:19.228Z
+date: 2019-11-25T03:22:35.247Z
 tags: 
 ---
 
@@ -37,8 +37,8 @@ A domain is a collection of shards. Several services are shared between multiple
 * **Web IG**: One PHP server per domain. In-game forums and mail for all the shards within this domain.
 * **Shard Unifier**: One set of services per domain. Connects all shards together.
 * **Admin Service**: One service per domain. Provides web admin tool with direct administrative access to all shards in this domain.
-* **Patchman Bridge**: One service per domain. Allows the shard services, unifier, and admin service to be deployed automatically.
-* **Patchman**: One service **on each physical server** per domain. Controlled by the domain's Patchman Bridge.
+* **Patchman Bridge**: One service per domain. Allows the shard services, unifier, and admin service to be deployed automatically. It's not possible to have a _Patchman Bridge_ for multiple domains on one single server.
+* **Patchman**: One service **on each physical server** per domain. Controlled by the domain's Patchman Bridge. There can be multiple domains on a single server (just not the Bridge).
 
 ## Shard
 
