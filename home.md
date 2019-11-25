@@ -2,7 +2,7 @@
 title: Ryzom Core
 description: MMORPG Engine
 published: true
-date: 2019-11-25T02:01:45.228Z
+date: 2019-11-25T02:45:31.702Z
 tags: 
 ---
 
@@ -27,6 +27,10 @@ Ryzom Core is an open source framework for developing MMORPGs, built upon NeL, t
 * [PHP Errors](php_errors)
 * [Windows Compatibility Targets](windows_compatibility_targets)
 * [Bumping the NeL version](bumping_the_nel_version)
+
+## Production
+
+* [Service Layout](/production/service_layout)
 
 ## NeL
 
