@@ -2,7 +2,7 @@
 title: Games
 description: Games created using NeL or the Ryzom Core
 published: true
-date: 2019-11-25T03:51:19.763Z
+date: 2019-11-25T03:51:49.244Z
 tags: 
 ---
 
@@ -29,7 +29,7 @@ Source: https://github.com/ryzom/tux-target
 
 Technical demo for NeL. Developed in 2003 by Nevrax.
 
-# Unavailable
+# Canceled or on hold
 
 ## [Talaus Online](/talaus_online)
 
