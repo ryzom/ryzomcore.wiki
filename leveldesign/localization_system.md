@@ -2,7 +2,7 @@
 title: Localization System
 description: How to translate for level programmers.
 published: true
-date: 2019-11-25T07:19:53.848Z
+date: 2019-11-25T07:31:36.833Z
 tags: 
 ---
 
@@ -409,148 +409,100 @@ It’s time now to unveil the conditional clause system.
 Let’s say that the identifier and string value we put in a phrase in the previous step is a clause. And let’s say that a phrase can contains more than one clause that can be chosen by the translation engine on the fly depending on the parameter value. This is the conditional clause system.
 
 Let’s start a first example. As in step 3, we want to kill creature, but this time, we add a variable number of creature to kill, from 0 to n.
-
 What we need is conditions to select between three clause: no creature to kill, one creature to kill and more than one.
 
 First, let’s write the phrase, its parameters and the three clauses:
 
-KILL_A_CREATURE (race crea**, int count**)
-
+```
+KILL_A_CREATURE (race crea, int count)
 {
-
-// no creature to kill
-
-[**There is no creature to kill today.**]
-
-// 1 creature to kill
-
-**    [Would you please kill a $crea$ for me ?]**
-
-// more than one
-
-[Would you please kill **$count$** $crea$ for me ?]
-
+	// no creature to kill
+	[There is no creature to kill today.]
+	// 1 creature to kill
+	[Would you please kill a $crea$ for me?]
+	// more than one
+	[Would you please kill **$count$** $crea$ for me?]
 }
+```
 
 We have written down three version of the text with very different meaning and gramatical structure.
-
 Now, add the conditions. Conditions are placed before the identifier and/or string value and are marked with bracket.
 
+```
 KILL_A_CREATURE (race crea, int count)
-
 {
-
-// no creature to kill
-
-**(count = 0) **[There is no creature to kill today.]
-
-// 1 creature to kill
-
-**(count = 1)** [Would you please kill a $crea$ for me ?]
-
-// more than one
-
-**(count > 1)** [Would you please kill $count$ $crea$ for me ?]
-
+	// no creature to kill
+	(count = 0) [There is no creature to kill today.]
+	// 1 creature to kill
+	(count = 1) [Would you please kill a $crea$ for me ?]
+	// more than one
+	(count > 1) [Would you please kill $count$ $crea$ for me ?]
 }
+```
 
 Easy! no?
 
-Now, a more complex case: we want the phrase to speak differently to male or female player. This is the occasion to introduce the self parameter. Self parameter if a ‘hidden’ parameter that is always available and that represent the addressee of the phrase.
-
-Self parameter support name and gender property. You can provide a self_words_<lang>.txt file to handle special case (admin player with a translatable name for example).
-
+Now, a more complex case: we want the phrase to speak differently to male or female player. This is the occasion to introduce the `self` parameter. Self parameter if a ‘hidden’ parameter that is always available and that represent the addressee of the phrase.
+Self parameter support name and gender property. You can provide a self\_words\_\<lang>.txt file to handle special case (admin player with a translatable name for example).
 Let’s rewrite the killing creature request with player gender aware style:
 
+```
 KILL_A_CREATURE (race crea, int count)
-
 {
-
-// -- Male player
-
-// no creature to kill, male player
-
-(count = 0** & self.gender = Male**)
-
-[Hi man, there is no creature to kill today .]
-
-// 1 creature to kill, male player
-
-(count = 1** & self.gender = Male**)
-
-[Hi man, would you please kill a $crea$ for me ?]
-
-// more than one, male player
-
-(count > 1 **& self.gender = Male**)
-
-[Hi man, Would you please kill $count$ $crea$ for me ?]
-
-// -- Female player
-
-// no creature to kill, male player
-
-(count = 0 **& self.gender = Female**)
-
-[Hi girl, There is no creature to kill today.]
-
-// 1 creature to kill, male player
-
-(count = 1 **& self.gender = Female**)
-
-[Hi girl, Would you please kill a $crea$ for me ?]
-
-// more than one, male player
-
-(count > 1 **& self.gender = Female**)
-
-[Hi girl, Would you please kill $count$ $crea$ for me ?]
-
+	// -- Male player
+	// no creature to kill, male player
+	(count = 0 &amp; self.gender = Male)
+		[Hi man, there is no creature to kill today.]
+	// 1 creature to kill, male player
+	(count = 1 &amp; self.gender = Male)
+		[Hi man, would you please kill a $crea$ for me?]
+	// more than one, male player
+	(count > 1 &amp; self.gender = Male)
+		[Hi man, Would you please kill $count$ $crea$ for me?]
+  
+	// -- Female player
+	// no creature to kill, male player
+	(count = 0 &amp; self.gender = Female)
+		[Hi girl, There is no creature to kill today.]
+	// 1 creature to kill, male player
+	(count = 1 &amp; self.gender = Female)
+		[Hi girl, Would you please kill a $crea$ for me?]
+	// more than one, male player
+	(count > 1 &amp; self.gender = Female)
+		[Hi girl, Would you please kill $count$ $crea$ for me?]
 }
+```
 
 We have six clauses now. Three case on number of creature multiplied by two cases on the gender of the player.
-
-As you can see, conditional test can be combined with a ‘&’ character. This means that all the tests must be valid to select the clause.
+As you can see, conditional test can be combined with a ‘&amp;’ character. This means that all the tests must be valid to select the clause.
 
 You can use any parameter as left operand for the test. You can also specify a parameter property (coming from words file) as operand.
-
 On the other hand, right test operand must be constant value (either textual or numerical value).
 
-Available operators are =, !=, <, <=, >, >=.
+Available operators are =, !=, \<, \<=, >, >=.
 
 In some case, you could need to make OR’ed test combination. This is possible by simply specifiying multiple condition list before a clause:
 
+```
 FOO_PHRASE (int c1, int c2)
-
 {
-
-**(c1 = 0 & c2 = 10)**
-
-**(c1 = 10 & c2 = 0)**
-
-[This clause is selected if :
-
-c1 equal zero **and** c2 equal ten
-
-**or**
-
-c1 equal ten **and** c2 equal zero]
-
+	(c1 = 0 &amp; c2 = 10)
+	(c1 = 10 &amp; c2 = 0)
+		[This clause is selected if:
+			c1 equal zero and c2 equal ten
+			or
+			c1 equal ten and c2 equal zero]
 }
+```
 
-▪ Detailed clause selection rules:
-
+Detailed clause selection rules:
 * A valid clause is a clause where the conditional combination are true with a given set of parameter value.
-
 * Clauses are evaluated in the same order as they are written in the phrase file. The first valid clause will be selected.
-
 * If the first clause doesn’t have condition, it is used as a fallback clause when none of the conditional clauses are selected.
-
 * If there is no fallback clause and none of the clauses are selected, then the first clause is selected.
-
 * For the same phrase, each language can provide its own set of condition and clause to accommodate its gammatical needs.
 
-###  Harcoded parameters properties reference
+### Hardcoded parameters properties reference
 
 Here you file find an exhaustive list of harcoded parameters properties.
 
@@ -558,125 +510,34 @@ These properties are always available even if no words files are provided.
 
 Futhermore, the harcoded property can’t be substituted by a word file specifying a column of the same name.
 
-<table>
-  <tr>
-    <td>Parameter</td>
-    <td>Property</td>
-  </tr>
-  <tr>
-    <td>Item</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Place</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Creature</td>
-    <td>name : model name of the creature
-gender : gender of the creature from the model</td>
-  </tr>
-  <tr>
-    <td>Skill</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Ecosystem</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Race</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Brick</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Tribe</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Guild</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Player</td>
-    <td>name : name of the player
-gender : gender of the player in the mirror</td>
-  </tr>
-  <tr>
-    <td>Bot</td>
-    <td>career : the career of the bot
-role : the role of the bot as defined in creature.basics.chatProfile
-name : name of the creature
-gender : gender of the creature from the model</td>
-  </tr>
-  <tr>
-    <td>Integer</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Time</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Money</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Compass</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>dyn_string_id</td>
-    <td>Only != and == test available. Mainly to compare parameter with 0.</td>
-  </tr>
-  <tr>
-    <td>string_id</td>
-    <td>Only != and == test available. Mainly to compare parameter with 0</td>
-  </tr>
-  <tr>
-    <td>self</td>
-    <td>name : name of the player
-gender : gender of the player in the mirror</td>
-  </tr>
-  <tr>
-    <td>creature_model</td>
-    <td>NB : use the creature_words translation file !</td>
-  </tr>
-  <tr>
-    <td>entity</td>
-    <td>== 0, != 0: test if the entity is Unknown or not.
-name : name of the creature or name of the player.
-gender : gender of the creature from the model or gender of the player (from the player info).</td>
-  </tr>
-  <tr>
-    <td>bodypart</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>score</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>sphrase</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>characteristic</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>damage_type</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>bot_name</td>
-    <td></td>
-  </tr>
-</table>
-
+| Parameter | Property |
+| --- | --- |
+| Item | |
+| Place | |
+| Creature| name : model name of the creature<br>gender : gender of the creature from the model |
+| Skill | |
+| Ecosystem | |
+| Race | |
+| Brick | |
+| Tribe | |
+| Guild | |
+| Player | name : name of the player<br>gender : gender of the player in the mirror |
+| Bot	| career : the career of the bot<br>role : the role of the bot as defined in creature.basics.chatProfile<br>name : name of the creature<br>gender : gender of the creature from the model |
+| Integer | |
+| Time | |
+| Money | |
+| Compass | |
+| dyn_string_id | Only != and == test available. Mainly to compare parameter with 0. |
+| string_id | Only != and == test available. Mainly to compare parameter with 0. |
+| self | name : name of the player<br>gender : gender of the player in the mirror |
+| creature_model | NB : use the creature_words translation file! |
+| entity | == 0, != 0: test if the entity is Unknown or not.<br>name : name of the creature or name of the player.<br>gender : gender of the creature from the model or gender of the player (from the player info). |
+| bodypart | |
+| score | |
+| sphrase | |
+| characteristic | |
+| damage_type | |
+| bot_name | |
 
 # Translation workflow
 
