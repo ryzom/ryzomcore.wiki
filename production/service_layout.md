@@ -2,7 +2,7 @@
 title: Service Layout
 description: An overview of services used in a production system
 published: true
-date: 2019-11-25T03:04:58.232Z
+date: 2019-11-25T03:05:57.931Z
 tags: 
 ---
 
@@ -43,12 +43,12 @@ A domain is a collection of shards. Several services are shared between multiple
 
 As an example, two domains 'live' and 'beta', three shards on live named 'apple', 'orange', and 'banana', two shards on beta named 'tomato' and 'potato'.
 
-* **maria.example .com**: MariaDB server.
-* **core.example .com**: Account management and admin tools PHP server.
-* **live.example .com**: Login and Web IG PHP server, Shard Unifier, and Admin Service for 'live' domain.
-* **apple.example .com**: Shard Services for 'apple' shard.
-* **orange.example .com**: Shard Services for 'orange' shard.
-* **banana.example .com**: Shard Services for 'banana' shard.
-* **beta.example .com**: Login and Web IG PHP server, Shard Unifier, and Admin Service for 'beta' domain.
-* **tomato.example .com**: Shard Services for 'tomato' shard.
-* **potato.example .com**: Shard Services for 'potato' shard.
+* **maria.example .com**: _Virtual Machine_. MariaDB server.
+* **core.example .com**: _Virtual Machine_. Account management and admin tools PHP server.
+* **live.example .com**: _Virtual Machine_. Login and Web IG PHP server, Shard Unifier, and Admin Service for 'live' domain.
+* **apple.example .com**: _Dedicated_. Shard Services for 'apple' shard.
+* **orange.example .com**: _Dedicated_. Shard Services for 'orange' shard.
+* **banana.example .com**: _Dedicated_. Shard Services for 'banana' shard.
+* **beta.example .com**: _Virtual Machine_. Login and Web IG PHP server, Shard Unifier, and Admin Service for 'beta' domain.
+* **tomato.example .com**: _Dedicated_. Shard Services for 'tomato' shard.
+* **potato.example .com**: _Dedicated_. Shard Services for 'potato' shard.
