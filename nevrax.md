@@ -2,7 +2,7 @@
 title: Nevrax.org
 description: 
 published: true
-date: 2019-11-25T01:04:49.379Z
+date: 2019-11-25T01:13:11.246Z
 tags: 
 ---
 
