@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2019-11-25T05:34:05.333Z
+date: 2019-11-25T05:55:40.391Z
 tags: 
 ---
 
@@ -10,7 +10,7 @@ Ryzom Core is the open source framework for developing MMORPGs, built upon NeL, 
 
 > This page is a work in progress. Things are getting organized. Please browse through the archives on the left. The following is a loose collection of notes.
 
-# Chat
+# Community
 
 The **Ryzom Core open-source community** can be reached through IRC at [#ryzom](irc://irc.freenode.org/ryzom) and [#nel](irc://irc.freenode.org/nel) on Freenode.
 
