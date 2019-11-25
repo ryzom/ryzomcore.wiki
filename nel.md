@@ -2,13 +2,47 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2019-11-25T06:24:38.856Z
+date: 2019-11-25T08:29:50.934Z
 tags: 
 ---
 
 The Nevrax Library (NeL) is an open source game engine. It was originally developed by Nevrax from 2000 to 2007, and historically targets OpenGL 1.x and Direct3D 9. Between 2007 and 2010, the project was carried on by the community, under the name OpenNeL. The project scope was expanded in 2010, with the publishing of the Ryzom source code, merging the OpenNeL project and the commercial Ryzom game into the Ryzom Core project. In 2014, Winch Gate introduced the Ryzom Forge project, refocusing on the commercial game, and significantly reducing co-operation with the open source community.
 
 # Libraries
+
+* **[NeL Misc](misc)**: General library handling system abstraction. Implements threading, file serialization, general utility classes specific to game development, and other common features.
+* **[NeL Net](net)**: Network messaging library for distributed services.
+* **[NeL 3D](3d)**: The 3D engine. Landscape, LOD, clusters, etc.
+* **[NeL Sound](sound)**: Sound engine. 3D sound positioning, portals and clusters, filters and reverb effects, etc.
+* **[NeL Georges](georges)**: Leveldesign sheet editing library.
+* **[NeL Ligo](ligo)**: Leveldesign landscape placement library.
+* **[NeL GUI](gui)**: In-game GUI system, with XML interface description and supporting texture atlas.
+
+# Plugins
+
+* **[NeL CEGUI](cegui)**: Allows using CEGUI as a GUI engine using the NeL 3D library.
+
+# Drivers
+
+* [Direct3D 9](direct3d9)
+* [OpenGL 1.x](opengl1)
+* [OpenGL 3.x](opengl3)
+* [DirectSound](dsound)
+* [OpenAL](openal)
+* [FMod](fmod) (Deprecated)
+* [XAudio2](xaudio2)
+
+# Tools
+
+...
+
+# Samples
+
+...
+
+---
+---
+---
 
 ## NeL Misc
 
