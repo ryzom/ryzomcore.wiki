@@ -2,7 +2,7 @@
 title: Localization System
 description: How to translate for level programmers.
 published: true
-date: 2019-11-25T06:52:16.691Z
+date: 2019-11-25T07:05:03.144Z
 tags: 
 ---
 
@@ -13,7 +13,6 @@ There are mainly two distinct parts in localization for Ryzom. The first part (a
 ![localization_image_0.gif](/leveldesign/localization_image_0.gif)
 
 As you can see in the diagram, there are four kind of file that makes the localization system to work. Each of this file must come in each localized language. In bold, you can see that each file contains the language code in its name.
-
 File formats are discussed below.
 
 # Language Code
@@ -21,17 +20,13 @@ File formats are discussed below.
 Language in Ryzom are identified by there language code as defined in [ISO 639-1](http://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) plus a country code defined in [ISO 3166](http://en.wikipedia.org/wiki/ISO_3166) **if necessary**.
 
 ISO 639-1 is a two character language code (e.g. ‘en’, ‘fr’). This is enough for most of the language we want to support.
-
 But there is some exception, like Chinese written language.
-
 Chinese can be written in two forms: traditional or simplified. Nonetheless, there is only one language code for Chinese: ‘hz’.
-
 So, we must append a country code to indicate witch form of written Chinese we discuss. The language code for simplified Chinese become ‘hz-CN’ (i.e. Chinese language, Chinese country), and for traditional Chinese, it is ‘hz’ only because all other Chinese speaking country (Taiwan, Hong Kong, ? ) use the traditional Chinese.
 
 # Identifier Definition
 
 Translated strings are associated to identifier. Identifiers are textual strings that must follow the C symbol constraints with little difference.
-
 A C identifier must consist only of the following characters: ‘A-Z’, ‘a-z’, ‘0-9’, ‘@‘ and ‘\_’. Real C symbols can’t start with a number, string identifiers can.
 
 Some good identifiers:
@@ -58,9 +53,7 @@ There are three different translation file formats. But only two need to be lear
 ## Format 1
 
 This format is used for client side static text and for server side clause text.
-
 The file is a list of identifiant to string association (also called value string). Identifiant must conform to C identifier constraint and value string is delimited by ‘[‘ and ‘]’.
-
 Text layout is free; you can jump line and indent as you want.
 
 ```
@@ -81,293 +74,231 @@ identifiant2 /* multiline comment here ! */ [other textual value]
 
 Textual value can be formated for readability. New line and tab are removed in the final string value.
 
+```
 identifiant1 [textual
-
-value
-
-with
-
-new line
-
-and tab formating only for readability]
-
+							value
+							with
+							new line
+							and tab formating only for readability]
 identifiant2 [other textual value]
+```
 
-If you need to specify new lines or tabulations in the value string, you must use C style escape sequence ‘\t’ for tab and ‘\n’ for new line. To write a ‘\’ in the string value, double the backslash: ‘\\’. To write a ‘]’ int the string, escape it with a backslash: ‘\]’.
+If you need to specify new lines or tabulations in the value string, you must use C style escape sequence ‘\t’ for tab and ‘\n’ for new line. To write a ‘\’ in the string value, double the backslash: ‘\\’. To write a ‘]’ in the string, escape it with a backslash: ‘\]’.
 
-identifiant1 [tabulation: **\t**This text is tabbed]
+```
+identifiant1 [tabulation: \tThis text is tabbed]
+identifiant2 [New line \nText on next line]
+identifiant3 [Backslash: \\]
+identifiant4 [a closing square bracket: \] ]
+```
 
-identifiant2 [New line **\n**Text on next line]
-
-identifiant3 [Backslash: **\\**]
-
-identifiant4 [a closing square bracket: **\]** ]
-
-You can split the original file in multiple small file, more easy to maintain and work with.
-
+You can split the original file in multiple small files, more easy to maintain and work with.
 This feature is achieved by using a C like preprocessor command "#include".
 
 #include "path/filename.txt"
 
 You can have any number of include command. Included files can also contains include commands.
-
 The path can be either an absolute path or a path relative to the location of the master file.
 
 ## Format 2
 
 This format is used for phrases translation files.
-
 This format is a pretty complex grammar that will be described in a near LALR syntax:
 
-**identifiant** : [A-Za-z0-9_@]+
+```
+identifiant : [A-Za-z0-9_@]+
 
-**phrase** : **identifiant** ‘(‘ **parameterList** ‘)’
-
+phrase : identifiant ‘(‘ parameterList ‘)’
 ‘{‘
-
-**clauseList**
-
+clauseList
 ‘}’
 
-**parameterList** : **parameterList** ‘,’ **parameterDesc**
+parameterList : parameterList ‘,’ parameterDesc
+| parameterDesc
 
-| **parameterDesc**
+parameterDesc : parameterType parameterName
 
-**parameterDesc** : **parameterType** **parameterName**
+parameterName : identifiant
 
-**parameterName** : **identifiant**
-
-**parameterType** : ‘item’
-
+parameterType : ‘item’
 | ‘place’
-
 | ‘creature’
-
 | ‘skill’
-
 | ‘role’
-
 | ‘ecosystem’
-
 | ‘race’
-
 | ‘brick’
-
 | ‘tribe’
-
 | ‘guild’
-
 | ‘player’
-
 | ‘int’
-
 | ‘bot’
-
 | ‘time’
-
 | ‘money’
-
 | ‘compass’
-
 | ‘dyn_string_id’
-
 | ‘string_id’
-
 | ‘self’
-
 | ‘creature_model’
-
 | ‘entity’
-
 | ‘bot_name’
-
 | ‘bodypart’
-
 | ‘score’
-
 | ‘sphrase’
-
 | ‘characteristic’
-
 | ‘damage_type’
-
 | ‘literal’
 
-**clauseList** : **clauseList** **clause**
+clauseList : clauseList clause
+| clause
 
-| **clause**
+clause : conditionList identifiant textValue
+| identifiant textValue
+| conditionList identifiant
+| identifiant
+| textValue
 
-**clause** : **conditionList** **identifiant** **textValue**
+conditionList : conditionList condition
+| condition
 
-| **identifiant** **textValue**
+condition : ‘(‘ testList ‘)’
 
-| **conditionList** **identifiant**
+testList : testList ‘&’ test
+| test
 
-| **identifiant**
+test : operand1 operator reference
 
-| **textValue**
+operand1 : parameterName
+| parameterName’.’propertyName
 
-**conditionList** : **conditionList** **condition**
+propertyName : identifiant
 
-| **condition**
-
-**condition** : ‘(‘ **testList** ‘)’
-
-**testList** : **testList** ‘&’ **test**
-
-| **test**
-
-**test** : **operand1** **operator** **reference**
-
-**operand1** : **parameterName**
-
-| **parameterName**’.’**propertyName**
-
-**propertyName** : **identifiant**
-
-**operator** : ‘=’
-
+operator : ‘=’
 | ‘!=’
-
 | ‘<’
-
 | ‘<=’
-
 | ‘>’
-
 | ‘<=’
 
-**reference** : **identifiant**
+reference : identifiant
 
-**textValue** : ‘[‘ .* ‘]’
+textValue : ‘[‘ .* ‘]’
+```
 
-As in format 1, you can include C style comment in the text and indent freely and use the include command.
+As in format 1, you can include C style comments in the text and indent freely and use the include command.
 
-### Format 3: Spreadsheet unicode export
+### Format 3: Spreadsheet Unicode Export
 
-This format is the result of a Unicode text export from Spreadsheet.
+This format is the result of a Unicode text export from a spreadsheet.
 
 Encoding should be unicode 16 bits. Columns are tab separated and rows are new line separated.
-
-You should not write this file by hand, but only edit it with Spreadsheet.
-
+You should not write this file by hand, but only edit it with spreadsheet.
 The first row must contain the columns names.
 
-**Info columns**
+#### Info columns
 
 If a column name start with a ‘*’, then all the column is ignored.
-
 This is useful to add information column that can help translation.
 
-**Delete character**
+#### Delete character
 
 It is possible to insert a ‘delete’ command in the field: ‘\d’. This is useful for article translation.
-
 Example: you have a string with the following replacement (in French):
 
-    "Rapporte moi $item.da$ $item.name$"
+> Rapporte moi $item.da$ $item.name$
 
 And the item words file contains the following:
 
-    item name da
-
-    marteau marteau le
-
-    echelle échelle l’
+```
+item name da
+marteau marteau le
+echelle échelle l’
+```
 
 If the item is ‘marteau’, no problem, the replacement gives:
 
-    "Rapporte moi **le** **marteau**"
+> Rapporte moi **le marteau**
 
 But for the ‘echelle’, there is a supplementary space in the result:
 
-    "Rapporte moi **l’** **échelle**"
+> Rapporte moi **l’ échelle**
 
 To remove this supplementary space, you can add a ‘delete’ marker in the article definition:
 
+```
     item name da
-
     marteau marteau le
-
-    echelle échelle **l’\d**
+    echelle échelle l’\d
+```
 
 This will give a correct resulting string:
 
-    "Rapporte moi **l’échelle**"
+> Rapporte moi **l’échelle**
 
 # Working with translation files, translator point of view
 
 ##  Client side "*.uxt" files
 
 This file contains all static text available directly to the client. The text must conforms to format 1 described above.
-
 There is an additional constraint: you MUST provide as a first entry the language name, as spelled in the language (eg ‘English’ for English, ‘Français’ for French).
-
 For example, the file en.uxt must begin with:
 
+```
 languageName [English]
+```
 
 ## Server side files
 
 Server side translation is a bit more complex.
-
 We will learn how to write server side translation in four steps (guess what: from simple to complex problem!).
 
-**Step 1: A simple string:**
+### Step 1: A simple string
 
 For this, you only need the phrase file.
-
 Let’s say we want a string saying "hello world!" identified by HelloWorld.
-
 Create a phrase entry in phrase_en.txt:
 
+```
 HelloWorld ()
-
 {
-
-[Hello world!]
-
+	[Hello world!]
 }
+```
 
 That’s it! No more.
+Of course, you must also provide the same phrase in all the supported language, for example, in _phrase\_fr.txt_:
 
-Of course, you must also provide the same phrase in all the supported language, for example, in phrase_fr.txt:
-
+```
 HelloWorld ()
-
 {
-
-[Bonjour le monde!]
-
+	[Bonjour le monde!]
 }
+```
 
 Note that only the text value has changed. The phrase identifier MUST remain the same in all the translations files.
 
-**Step 2: Indirection to ****clause_<lang>.txt**
+### Step 2: Indirection to _clause\_\<lang>.txt_
 
 In step 4, we will see that the phrase file will become very complex. Thus, this file is not well fitted for giving it to a professional translator with no skill in complex grammar file. More, the complexity of the file can hide the work to do for translation.
-
 So, you can split phrase grammar in phrase file and text value in clause file.
 
 To do this, you must assign a unique identifier to each text value.
-
 Let’s rebuild the previous example with indirection.
+In _phrase\_en.txt_, create the phrase entry like this:
 
-In phrase_en.txt, create the phrase entry like this:
-
+```
 HelloWorld ()
-
 {
-
-Hello
-
+	Hello
 }
+```
 
-We just have put an identifier in the phrase block. This means that the phrase refers to a string identified as "Hello" in the clause file.
-
+We just have put an **identifier** in the phrase block. This means that the phrase refers to a string identified as "Hello" in the clause file.
 Now, we can create the text value in clause_en.txt:
 
+```
 Hello [Hello world!]
+```
 
 As in the first step, you must do this task for each language.
 
@@ -375,131 +306,97 @@ TIPS: in order to facilitate translation work, it is possible to specify the str
 
 Example:
 
+```
 HelloWorld ()
-
 {
-
-Hello [Bonjour le monde!]
-
+	Hello [Bonjour le monde!]
 }
+```
 
 In such case, the translation system always look first in the clause file and fallback to string value in the phrase file only if the string is not found in the clause file.
 
 The other advantage is that the person who wrote the phrase file can give a simplistic version of the string that a professional translator will improve.
 
-**Step 3: Using parameters - basics**
+### Step 3: Using parameters - basics
 
 Here we are entering in the complex stuff!
-
 Each phrase can receive a list of parameter.
-
 Those parameters can be of different types:
 
-* item,
-
-* place,
-
-* creature,
-
-* skill,
-
-* ecosystem,
-
-* race,
-
-* brick,
-
-* tribe,
-
-* guild,
-
-* player,
-
-* int,
-
-* bot,
-
-* time,
-
-* money,
-
-* compass,
-
-* dyn_string_id,
-
-* string_id,
-
-* creature_model,
-
-* entity,
-
-* body_part,
-
-* score,
-
-* sphrase,
-
-* characteristic,
-
-* damage_type,
-
-* bot_name,
-
-* literal.
+* item
+* place
+* creature
+* skill
+* ecosystem
+* race
+* brick
+* tribe
+* guild
+* player
+* int
+* bot
+* time
+* money
+* compass
+* dyn_string_id
+* string_id
+* creature_model
+* entity
+* body_part
+* score
+* sphrase
+* characteristic
+* damage_type
+* bot_name
+* literal
 
 Each parameter is given a name (or identifier) when declared. We will call it paramName.
 
 Each type of parameter CAN be associated with a ‘word’ file. This file is an excel sheet (in unicode text export form) that contain translations for the parameter: its name, undefined or defined article (e.g. ‘a’, ‘the’, etc), plural name and article and any useful property or grammar element needed for translation.
-
 The first column is very important because it associate a row of data with a particular parameter value.
-
 Let’s begin with an example: we want to build a dynamic phrase with a variable creature race name.
 
-First, we must build an excel sheet to define the words for creature type. This will be saved as race_words_<lang>.txt in unicode text export from excel. As always, you must provide a version of this file for each language.
-
+First, we must build an excel sheet to define the words for creature type. This will be saved as race\_words\_\<lang>.txt in unicode text export from excel. As always, you must provide a version of this file for each language.
 NB: The first column MUST always be the association field and you should have a ‘name’ column as it’s the default replacement for parameter. Any other column is optional and can vary from language to language to accommodate any specific grammar constraint.
-
 This is an example race_words_en.txt:
 
+```
 race name ia da p pia pda
-
 kitifly Kitifly a the Kitiflys the
-
 varynx Varynx a the Varynx the
-
 etc…
+```
 
 As stated in the note above, the first column give the race identifier as defined in the game dev sheets. The second column is the ‘highly advisable’ column for the name of the race. The ‘p’ column if the plural name. ‘ia’, ‘da’ stand for indefined article and defined article.
 
 Next, we must create a phrase with a creature parameter in phrase_<lang>.txt:
 
-KILL_A_CREATURE (**race crea**)
-
+```
+KILL_A_CREATURE (race crea)
 {}
+```
 
-As you can see, after the phrase identifier KILL_THIS_CREATURE we have the parameter list between the braket. We declare a parameter of type race named crea. Note that you choose freely your parameter name but each parameter must have a unique name (at least for one phrase).
+As you can see, after the phrase identifier `KILL_A_CREATURE` we have the parameter list between the brackets. We declare a parameter of type race named crea. Note that you choose freely your parameter name but each parameter must have a unique name (at least for one phrase).
 
 Now, we can build the string value. To insert parameter into the string, we must specify replacement point by using the ‘$’ sign (eg $crea$) directly into the string value:
 
+```
 KILL_A_CREATURE (race crea)
-
 {
-
-[Would you please kill a **$crea$** for me ?]
-
+	[Would you please kill a **$crea$** for me ?]
 }
+```
 
-As you can see, it’s not too complex. $crea$ will be replaced with the content of the field from the words file in the ‘name’ column and at the row corresponding to the race identifier.
+As you can see, it’s not too complex. `$crea$` will be replaced with the content of the field from the words file in the ‘name’ column and at the row corresponding to the race identifier.
 
-▪ It is possible to recall any of the words file columns in the value string. We can for example dynamize the undefined article:
+It is possible to recall any of the words file columns in the value string. We can for example dynamize the undefined article:
 
+```
 KILL_A_CREATURE (race crea)
-
 {
-
-[Would you please kill **$crea.ia$** **$crea$** for me ?]
-
+	[Would you please kill $crea.ia$ $crea$ for me ?]
 }
+```
 
 ▪ Some parameter type have special replacement rules: int are replaced with their text representation, time are converted to ryzom time readable format, as well as money.
 
