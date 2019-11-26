@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:10:31.482Z
+date: 2019-11-26T02:10:56.304Z
 tags: 
 ---
 
@@ -24,11 +24,13 @@ node "ligo_es/zoneligos/*.ligozone\n- Ligo Brick Info" as LigoBrick
 node "ligo_es/zones/*.zone\n- Ligo Brick Zones" as LigoZone
 LigoArtist -d-> LigoMax: Create
 LigoArtist <-d-> LigoTga: Adjust
+LigoMax -r-> LigoTga: Generate
+package {
 LigoMax -d-> LigoCmb: Export
 LigoMax -d-> LigoIg: Export
 LigoMax -d-> LigoBrick: Export
 LigoMax -d-> LigoZone: Export
-LigoMax -r-> LigoTga: Generate
+}
 package {
 node "shape_not_optimized/*.shape" as ShapeNotOpt
 node "shape_lightmap_not_optimized/*.tga" as LmNotOpt
