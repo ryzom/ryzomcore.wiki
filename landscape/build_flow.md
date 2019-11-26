@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T03:02:26.874Z
+date: 2019-11-26T03:02:55.616Z
 tags: 
 ---
 
@@ -31,7 +31,7 @@ ConstructArtist -d-> ConstructMax
 ConstructArtist -d-> ConstructTga
 }
 }
-TileBankEco -[hidden]r- ConstructEco
+TileBank -[hidden]r- ConstructMax
 package "Ligo Bricks (Ecosystem)" {
 actor "Ligo Bricks Artist\nUsing 3ds Max and Photoshop" as LigoArtist
 package "Ligo 3ds Max Assets" {
