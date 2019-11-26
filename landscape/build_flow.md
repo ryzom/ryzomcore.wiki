@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:05:18.502Z
+date: 2019-11-26T02:05:40.949Z
 tags: 
 ---
 
@@ -29,6 +29,9 @@ LigoMax -d-> LigoIg: Export
 LigoMax -d-> LigoBrick: Export
 LigoMax -d-> LigoZone: Export
 LigoMax -r-> LigoTga: Generate
+}
+package {
+LigoMax -> Hello
 }
 @enduml
 
