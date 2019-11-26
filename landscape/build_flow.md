@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T03:21:24.399Z
+date: 2019-11-26T03:21:48.160Z
 tags: 
 ---
 
@@ -83,5 +83,5 @@ ShapeOpt -[hidden]r- LmOpt
 }
 ShapeLmNotOpt -d-> ShapeLmOpt: Build\n- Pack lightmaps together in empty texture space\n- Adjust UVs for lightmap in shape
 }
-BrickEco -u-> TileArtist
+BrickEco -u-> ConstructArtist
 @enduml
