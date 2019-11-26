@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T04:25:42.928Z
+date: 2019-11-26T04:26:43.820Z
 tags: 
 ---
 
@@ -11,7 +11,7 @@ The build flow is separated into two parts. Ecosystem and continent. ~~Smaller c
 ~~Flora shapes such as trees are part of continent, rather than ecosystem, for some reason.~~ Check this?
 
 @startuml
-package "Microvegetation (Ecosystem)" MicroVegetEco {
+package "Microvegetation (Ecosystem)" as MicroVegetEco {
 actor "Microvegetation Artist\nUsing 3ds Max, Photoshop, and NeL Georges" as MicroVegetArtist
 }
 ' together {
