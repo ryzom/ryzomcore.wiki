@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:00:09.558Z
+date: 2019-11-26T02:00:25.901Z
 tags: 
 ---
 
@@ -16,7 +16,7 @@ Flora shapes such as trees are part of continent, rather than ecosystem, for som
 @startuml
 actor Artist
 node "W:/database/landscape/ligo/ecosystem/max/*.max\n- Ligo Brick 3ds Max Files" as LigoMax
-node "W:/database/landscape/ligo/ecosystem/max/*.max\n- Ligo Brick Image"
+node "W:/database/landscape/ligo/ecosystem/max/*.max\n- Ligo Brick Image" as LigoTga
 node "ligo_es/cmb/*.cmb\n- Ligo Village CMBs" as LigoCmb
 node "ligo_es/ig/*.ig\n- Ligo Brick IGs\n- Village IGs" as LigoIg
 node "ligo_es/zoneligos/*.ligozone\n- Ligo Bricks Info" as LigoBrick
