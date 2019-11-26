@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2019-11-26T05:43:05.616Z
+date: 2019-11-26T05:55:52.764Z
 tags: 
 ---
 
@@ -34,7 +34,7 @@ As you can see above these methods allow you to display strings variable argumen
 
 Example:
 
-```
+```c++
 sint32 age = -2;
 nldebug( "Toto is %d years old", age );
 if ( age < 0 )
@@ -54,3 +54,281 @@ FILE OUTPUT (date time logger debug_string):
 01/04/11 18:24:50 DBG: Toto is -2 years old
 01/04/11 18:24:50 ERR: Invalid age for toto : -2
 ```
+
+Because NeL allows you to create multi-threaded programs these macros use mutual exclusions (mutex) to ensure no data is corrupted and the displayed text not interlaced. You will become very familiar with using the nlinfo macro as it is the most commonly used macro.
+
+## Using Config Files
+
+Config files in NeL provide you with a powerful way to set up your programs at runtime. There are two parts to working with config files: the config file format and the CConfigFile class. There is a fantastic sample for this, so feel free to look in the samples directory for more hands on information. NeL makes working with config files a breeze so we'll cover the code portion first.
+
+### The Config File Code
+
+#### Retrieving Config File Values
+
+Most of the work done on a config file will be done through the CConfigFile class.
+
+```c++
+CConfigFile cf;
+cf.load("myconfig.cfg");
+int var1 = cf.getVar("var1").asInt();
+```
+
+Retrieving variables from the config file is almost that simple. The config file system allows you to convert config file values to a variety of types:
+
+|Type|Conversion Method|
+|--- |--- |
+|int|asInt()|
+|double|asDouble()|
+|float|asFloat()|
+|string|asString()|
+|bool|asBool()|
+
+#### Working With Config File Arrays
+
+This covers the essentials of working with config files but there's a whole lot more to config files. You can work with arrays in config files as well. When a parameter in the config file is declared as an array you can access it using the size method and then the asInt(int) method. You're not locked in to asInt, though, you can use all of the type conversion methods - the int parameter is what is important. Here is an example of accessing an array from the config file:
+
+```c++
+for (int i = 0; i < cf.getVar("myArray").size(); ++i)
+{
+	nlinfo("this is member %d of the array: %s", i, cf.getVar("myArray").asString(i).c_str());
+}
+```
+
+You can see above that I was able to get the "myArray" variable and convert a specific member of it to the string type.
+
+Something that is important to note: if you try to get a variable that doesn't exist or convert it to a type that NeL cannot convert it to (such as trying to convert a string to an integer) the config file system will throw the exception EConfigFile. If you are loading config files that may be changed or accessing variables that may not be in the config file it is highly recommended that you place you getVar calls within a try/catch block to compensate for potential config file errors.
+
+#### Setting Config File Variables
+
+The config file system allows you to update existing config files. The benefit to this is that you can update or fix config files from within your code automatically. There is only one downside to writing a config file from code: any formatting that you have in the config file and any comments you have are completely lost. With that said, here is a quick example of how you can set a config file variable and save it:
+
+```c++
+// Set a variable with an integer value.
+cf.getVar("myVariable").setAsInt(65536);
+
+// Create an array or strings.
+std::vector<std::string> foo;
+foo.push_back("test");
+foo.push_back("bar");
+cf.getVar("myArray").setAsString(foo);
+
+// Call this method to save the config file:
+cf.save();
+```
+
+#### Config File Callbacks
+
+One last thing that config files allow you to do is monitor whether a file or variable has changed. This is useful if you want to drive runtime activity from the file or automatically adopt changes from the config file. The config file system provides two ways of monitoring changes to the config file system - by config file or by config file variable. To implement these you will need to create a function that can be called by the config file system in the event of a change.
+
+_By Config File_
+
+```c++
+void myCallbackName()
+```
+
+_By Config File Variable_
+
+```c++
+void myVariableCallbackName(CConfigFile::CVar &var)
+```
+
+Once you have defined the methods you are interested in you simply need to register the callback with the config file system:
+
+```c++
+// For config file wide changes
+cf.setCallback(myCallbackName);
+// For config file variable specific changes
+cf.setCallback("myVariable", myVariableCallbackName);
+```
+
+#### Miscellaneous Config File Options
+
+The config file class also has a few options to help you out. One of the handiest ones is the `UnknownVariables` public member. This vector of strings lists all of the variables that were requested but not found in the config file. You can use this method during troubleshooting to see if you have a misconfigured config file or to see what variables your code is calling that are not found. This can be extremely handy for finding typos within your code.
+
+Also handy for troubleshooting is the `display()` public method. Call this method to make the config file system print out all of the variables that it loaded to to the InfoLog.
+
+### The Config File Format
+
+The config file format uses C++ style comments:
+
+```c
+// This is a comment in the config file.
+
+/*
+ * And so is this!
+ */
+```
+
+Really the format for a config file is pretty straight forward. Here is a good example:
+
+```c
+var1 = 123;               // var1 type:int,    value:123
+var2 = "456.25";          // var2 type:string, value:"456.25"
+var3 = 123.123;           // var3 type:real,   value:123.123
+
+// the resulting type is type of the first left value
+var4 = 123.123 + 2;       // var4 type:real,   value:125.123
+var5 = 123 + 2.1;         // var5 type:int,    value:125
+
+var6 = (-112+1) * 3 - 14; // var6 type:int, value:-347
+
+var7 = var1 + 1;          // var7 type:int, value:124
+
+var8 = var2 + 10;         // var8 type:string, value:456.2510 (convert 10 into a string and concat it)
+var9 = 10.15 + var2;      // var9 type:real, value:466.40 (convert var2 into a real and add it)
+
+var10 = { 10.0, 51.1 };   // var10 type:realarray, values:{10.0,51.1}
+var11 = { "str1", "str2", "str3" }; // var11 type:stringarray, values:{"str1", "str2", "str3"}
+
+var12 = { 133, -1 };      // var12 type:intarray, values:{133,-1}
+
+var13 = { 1, 0.5, -1 };
+```
+
+## Basic Debugging
+
+In addition to the logging facilities NeL provides some basic debugging tools and the basis of some exception handling. There are two main debugging macros and one exception that are useful in every day development: nlstop, nlerror() and the EFatalError exception. You can also find an informative sample called debug in the NeL source tree that covers this subject as well as some basic logging.
+
+The nlstop macro is the most basic of the two. It requires no parameters and simply stops the code at that point. The nlstop macro perform no login in non-Debug build modes but it is important to be familiar with it and use it when building in Debug modes such as Debug or ReleaseDebug. In the Microsoft IDEs the macro will opt to set a breakpoint in the code and exit you if you are running within the IDE. This is a great way to programmatically set breakpoints for failure code rather than a simple error. The nlstop macro does throw the EFatalException exception, but unlike nlerror() (which will be covered next) it does not allow you to provide any contextual information.
+
+The nlerror() macro is a useful variation in that you can use it immediately halt execution of the program but still provide useful, context sensitive logging. Because nlerror() calls abort() it should be used sparingly and only in situations where continued execution of code could cause problems, predictable crashes and other things of that nature. An important feature of nlerror() is that it emits an EFatalException exception that you can catch. This is tremendously useful for any cleanup that may be necessary upon a fatal error. Here's an example:
+
+```c++
+// when the program failed, call nlerror(), it displays the message and throws a EFatalError to
+// exit the program. don't forget to put a try/catch block everywhere an nlerror could
+// occurs. (In Visual Studio press F5 to continue)
+try
+{
+	nlerror("nlerror() %d", 4);
+}
+catch(EFatalError &)
+{
+	// just continue...
+	nlinfo("nlerror() generated an EFatalError exception, clean up and continue.");
+}
+```
+
+## String Utilities
+
+The NeL framework provides a wealth of string utilities for string manipulation and conversion. Four of the most important features are the toString and fromString methods as well as the CSString and ucstring classes. There are also many useful utility functions that we will also cover.
+
+### String Conversion
+
+The string conversion utility really comes down to two components in NeL: a series of overloaded functions called toString() and fromString(). The names of these functions is pretty self-explanatory - the toString() functions convert a parameter to a string value and the fromString() functions convert a string to their native value. Listing all of the available overloads would take too much space but here is a quick demonstration using the nlinfo() logging facility.
+
+```c++
+void stringConversion()
+{
+	// Used to demonstrate integer conversion.
+
+	int myInt = 10;
+	std::string myStrInt = "15";
+
+	// Convert the integer to a string and log it.
+
+ 	nlinfo("myInt's current value is: %s", NLMISC::toString(myInt).c_str());
+	// The above will log: myInt's current value is: 10
+
+	// Now convert the string into the integer and then log it again.
+	myInt = NLMISC::fromString(myStrInt);
+	nlinfo("myInt's new value is: %s", NLMISC::toString(myInt).c_str());
+	// The above will log: myInt's new value is: 15
+ 
+}
+```
+
+You can see how simple it was to convert a primitive into a string for logging or debugging. But you could also use these facilities in other practical applications - especially the fromString() functions. You could use this to parse user input into native primitive members or variables for use in game logic, for example.
+
+### The CSString Class
+
+The CSString class is a very useful string utility class. It provides a wealth of utility functions too numerous to name all here and explain each of there uses. It would be better to quickly peruse the API documentation to see all of the methods available. A quick summary however is appropriate. You can create a new version using several versions of the constructor which access C-style char strings, C++ strings and a couple variations of formatted strings.
+
+Once you have a CSString object created you can use it as you would any C++ style string however with the added benefit of several utility methods that allow you to split the string several ways, crop the string, manipulate case and several ways to do case-insensitive searches and compares.
+
+### The ucstring Class
+
+The ucstring class is a variation of the standard C++ string class developed within NeL to support unicode strings. For this reason you will not find the ucstring class in any of the NeL namespaces. Not much explanation it necessary for this since if you know how to use std::string you will know how to use ucstring. There are three important additional methods provided on this class which merit explanation: toString(), fromUtf8() and toUtf8().
+
+There are two variations of the toString() method: one which returns a std::string value and one which takes a std::string argument. The former you would use to convert a ucstring into a std::string for portions of your code which are not unicode-aware. The latter you would use if you need to convert a standard string into a unicode string for portions of code which are strictly unicode.
+
+The fromUtf8() and toUtf8() are used for conversion between UTF8 and UCS2 strings.
+
+### Utility Functions and Classes
+
+For people not using the CSString class there are also a number of functions in the NLMISC namespace for string manipulation. Below is a table of interesting functions for std::string and ucstring users.
+
+`bool testWildCard (const char *strIn, const char *wildCard)`
+Checks strIn using wildCard - a wild-card string. Case-sensitive.
+```c++
+testWildCard("hello world", "hello*");
+```
+
+`void splitString(const std::string &str, const std::string &separator, std::vector< std::string> &retList)`
+Splits str into a vector (retList) of strings using a separator. Also splitUCString() accepts ucstring instead of std::string. Case-sensitive.
+```c++
+std::vector<std::string> foo;
+splitString("a:b:c", ":", &foo);
+```
+
+`bool strFindReplace(T &str, const T &strFind, const U &strReplace)`
+        For both std::string and ucstring find a sub-string strFind in str and replace instances of it with strReplace. Case-sensitive.
+```c++
+strFindReplace("badString", "bad", "good");
+```
+
+`std::string toUpper (const std::string &str)`
+Also toLower(), same syntax. Converts the entire case of str.
+```c++
+std::string foo = toUpper("foBaR");
+```
+
+`std::string stringFromVector (const std::vector< uint8 > &v, bool limited=true)`
+        Converts a vector of bytes into a readable string. Unprintable characters are replaced with '?'.
+```c++
+std::vector<uint8> bar;
+// Hi
+bar.add(72); bar.add(105);
+std::string foo = stringFromVector(&bar);
+// foo == "Hi"
+```
+
+`std::string bytesToHumanReadable (const std::string &bytes)`
+Converts a string representing bytes into a human readable string.
+```c++
+std::string foo = bytesToHumanReadable("105123"); // foo is now "102kb"
+```
+
+`std::string bytesToHumanReadable (uint32 bytes)`
+Converts an integer into a human readable string representing bytes.
+```c++
+std::string foo = bytesToHumanReadable(105123); // foo is now "102kb"
+```
+
+`uint32 humanReadableToBytes (const std::string &str)`
+Converts a string with a human readable byte representation into the byte amount.
+```c++
+uint32 bytes = humanReadableToBytes("102kb"); // bytes is now 105123
+```
+
+`std::string secondsToHumanReadable (uint32 time)`
+Converts a number of seconds into a human readable string.
+```c++
+std::string readableTime = secondsToHumanReadable(3600); //readableTime is now "1h"
+```
+
+`uint32 fromHumanReadable (const std::string &str)`
+Converts a human readable time or bytes into a number of seconds.
+```c++
+int bytes = fromHumanReadable("102kb"); // bytes is now 105123
+int seconds = fromHumanReadable("1h"); // seconds is now 3600
+```
+
+`void explode (const std::string &src, const std::string &sep, std::vector< std::string > &res, bool skipEmpty=false)`
+Splits a string src by a separator sep into a vector res. The skipEmpty parameter informs explode to not replace the vector if there are no matches.
+```c++
+const std::string myString = "a:b:c:d";
+const std::string mySep = ":";
+std::vector<std::string> myVec;
+explode(myString, mySep, &myVec);
+```
+
