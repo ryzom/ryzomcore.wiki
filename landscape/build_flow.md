@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:09:59.056Z
+date: 2019-11-26T02:10:20.943Z
 tags: 
 ---
 
@@ -22,6 +22,8 @@ node "ligo_es/cmb/*.cmb\n- Ligo Village CMBs" as LigoCmb
 node "ligo_es/ig/*.ig\n- Ligo Brick IGs\n- Village IGs" as LigoIg
 node "ligo_es/zoneligos/*.ligozone\n- Ligo Brick Info" as LigoBrick
 node "ligo_es/zones/*.zone\n- Ligo Brick Zones" as LigoZone
+node "shape_not_optimized/*.shape" ShapeNotOpt
+node "shape_lightmap_not_optimized/*.tga" LmNotOpt
 LigoArtist -d-> LigoMax: Create
 LigoArtist <-d-> LigoTga: Adjust
 LigoMax -d-> LigoCmb: Export
@@ -29,9 +31,8 @@ LigoMax -d-> LigoIg: Export
 LigoMax -d-> LigoBrick: Export
 LigoMax -d-> LigoZone: Export
 LigoMax -r-> LigoTga: Generate
-}
-package {
-LigoMax -> Hello
+LigoMax -d-> ShapeNotOpt
+LigoMax -d-> LmNotOpt
 }
 @enduml
 
