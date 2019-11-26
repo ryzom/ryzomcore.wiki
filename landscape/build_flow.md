@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:58:44.355Z
+date: 2019-11-26T02:59:20.992Z
 tags: 
 ---
 
@@ -11,7 +11,7 @@ The build flow is separated into two parts. Ecosystem and continent. ~~Smaller c
 ~~Flora shapes such as trees are part of continent, rather than ecosystem, for some reason.~~ Check this?
 
 @startuml
-package "Tile Bank (Ecosystem)" {
+package "Tile Bank (Ecosystem)" as TileBankEco {
 actor "Tile Bank Artist\nUsing Photoshop and NeL Tile Edit" as TileArtist
 package "Tile Bank Assets" {
 node ".../_texture_tiles/ecosystem(_sz)/tileset/*.tga\n- Tiles for each season" as TileTga
@@ -21,7 +21,7 @@ TileArtist -d-> TileTga
 TileTga .r..> TileBank: Compose
 }
 }
-package "Constructions" {
+package "Constructions" as ConstructEco {
 actor "Construction Decor Artist\nUsing 3ds Max and Photoshop" as ConstructArtist
 node ".../decors/constructions/*.max\n- Construction 3ds Max Files" as ConstructMax
 node ".../decors/_textures/batiments/*.tga\n- Textures" as ConstructTga
@@ -29,12 +29,13 @@ ConstructArtist -d-> ConstructMax
 ConstructArtist -d-> ConstructTga
 ConstructTga .l.> ConstructMax: Texture
 }
+TileBankEco -[hidden]r- ConstructEco
 package "Ligo Bricks (Ecosystem)" {
 actor "Ligo Bricks Artist\nUsing 3ds Max and Photoshop" as LigoArtist
 package "Ligo 3ds Max Assets" {
 node ".../ligo/ecosystem/max/*.max\n- Ligo Brick 3ds Max Files" as LigoMax
 node ".../ligo/ecosystem/zonebitmaps/*.tga\n- Ligo Brick Image" as LigoTga
-TileBank .d.> LigoMax: Texture
+TileBank .d..> LigoMax: Texture
 ConstructMax .d..-> LigoMax: XRef Decor
 LigoArtist -d-> LigoMax: Create
 LigoArtist <-d-> LigoTga: Adjust
