@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:03:53.785Z
+date: 2019-11-26T02:04:19.382Z
 tags: 
 ---
 
@@ -23,10 +23,10 @@ node "ligo_es/zoneligos/*.ligozone\n- Ligo Bricks Info" as LigoBrick
 node "ligo_es/zones/*.zone\n- Ligo Brick Zones" as LigoZone
 LigoArtist -d-> LigoMax: Create
 LigoArtist <-d-> LigoTga: Adjust
-LigoMax -d-> LigoCmb
-LigoMax -d-> LigoIg
-LigoMax -d-> LigoBrick
-LigoMax -d-> LigoZone
+LigoMax -d-> LigoCmb: Export
+LigoMax -d-> LigoIg: Export
+LigoMax -d-> LigoBrick: Export
+LigoMax -d-> LigoZone: Export
 LigoMax -r-> LigoTga: Generate
 @enduml
 
