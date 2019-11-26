@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:12:40.648Z
+date: 2019-11-26T02:13:21.432Z
 tags: 
 ---
 
@@ -14,7 +14,7 @@ Flora shapes such as trees are part of continent, rather than ecosystem, for som
 
 ## Export
 @startuml
-package {
+package "Ligo Bricks" {
 actor "Ligo Bricks Artist\nUsing 3ds Max and Photoshop" as LigoArtist
 package {
 node ".../ligo/ecosystem/max/*.max\n- Ligo Brick 3ds Max Files" as LigoMax
