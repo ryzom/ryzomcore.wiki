@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:23:42.971Z
+date: 2019-11-26T02:23:59.941Z
 tags: 
 ---
 
@@ -10,9 +10,6 @@ The build flow is separated into two parts. Ecosystem and continent. Smaller con
 
 Flora shapes such as trees are part of continent, rather than ecosystem, for some reason.
 
-# Ecosystem
-
-## Export
 @startuml
 package "Tile Bank (Ecosystem" {
 actor "Tile Bank Artist\nUsing Photoshop and NeL Tile Edit" as TileArtist
@@ -52,5 +49,3 @@ LigoMax -d-> LmNotOpt: Export (Should be build...)
 }
 }
 @enduml
-
-# Continent
