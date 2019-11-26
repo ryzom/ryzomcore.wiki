@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T03:58:46.872Z
+date: 2019-11-26T04:00:30.909Z
 tags: 
 ---
 
@@ -12,6 +12,7 @@ The build flow is separated into two parts. Ecosystem and continent. ~~Smaller c
 
 @startuml
 package "Microvegatation" {
+actor "Microvegatation Artist\nUsing 3ds Max, Photoshop, and NeL Georges" as MicroVegetArtist
 }
 ' together {
 package "Tile Bank (Ecosystem)" as TileBankEco {
@@ -50,7 +51,7 @@ ConstructMax -d-> ConstructShape: Export shapes that don't require lightmaps
 }
 }
 package "Vegetation" {
-
+actor "Vegatation Artist\nUsing 3ds Max and Photoshop" as VegetArtist
 }
 ' }
 package "Ligo Bricks (Ecosystem)" as BrickEco {
