@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T03:28:26.344Z
+date: 2019-11-26T03:54:11.690Z
 tags: 
 ---
 
@@ -40,9 +40,11 @@ ConstructTga .> ConstructMax: Texture
 ConstructArtist -d-> ConstructMax
 ConstructArtist -d-> ConstructTga
 }
-package "Construction Decor Maps (Installable)" {
+package "Construction Decor (Installable)" {
 node "map/*.dds" as ConstructDds
+node "shape_optimized/*.shape\n- Instanced shapes that don't require lightmap" as ConstructShape
 ConstructTga -d-> ConstructDds: Build DXTC (squish)
+ConstructMax -d-> ConstructShape: Export
 }
 }
 }
