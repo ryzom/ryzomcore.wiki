@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:48:07.111Z
+date: 2019-11-26T02:49:02.564Z
 tags: 
 ---
 
@@ -51,6 +51,7 @@ ShapeNotOpt .r.> LmNotOpt
 package "Lightmapped Shapes for Ligo Bricks (Installable)" as ShapeLmOpt {
 node "shape_optimized/*.shape\n- Lightmapped shapes from bricks\n- Shapes without lightmaps" as ShapeOpt
 node "shape_lightmap/*.tga\n- Packed lightmaps for shapes" as LmOpt
+ShapeOpt -[hidden]r- LmOpt
 }
 ShapeLmNotOpt -d-> ShapeLmOpt: Build\n- Pack lightmaps together in empty texture space\n- Adjust UVs for lightmap in shape
 }
