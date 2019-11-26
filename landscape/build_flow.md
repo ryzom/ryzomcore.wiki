@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:11:36.962Z
+date: 2019-11-26T02:12:40.648Z
 tags: 
 ---
 
@@ -34,10 +34,10 @@ LigoMax -d-> LigoBrick: Export
 LigoMax -d-> LigoZone: Export
 }
 package {
-node "shape_not_optimized/*.shape" as ShapeNotOpt
-node "shape_lightmap_not_optimized/*.tga" as LmNotOpt
-LigoMax -d-> ShapeNotOpt
-LigoMax -d-> LmNotOpt
+node "shape_not_optimized/*.shape\n- Shape from bricks" as ShapeNotOpt
+node "shape_lightmap_not_optimized/*.tga\n- Lightmap for shape" as LmNotOpt
+LigoMax -d-> ShapeNotOpt: Export
+LigoMax -d-> LmNotOpt: Export (Should be build...)
 }
 }
 @enduml
