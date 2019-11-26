@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T03:16:00.511Z
+date: 2019-11-26T03:16:39.492Z
 tags: 
 ---
 
@@ -51,8 +51,8 @@ actor "Ligo Bricks Artist\nUsing 3ds Max and Photoshop" as LigoArtist
 package "Ligo 3ds Max Assets" {
 node ".../ligo/ecosystem/max/*.max\n- Ligo Brick 3ds Max Files" as LigoMax
 node ".../ligo/ecosystem/zonebitmaps/*.tga\n- Ligo Brick Image" as LigoTga
-TileBankEco -[hidden]d- LigoArtist
-ConstructEco -[hidden]d- LigoArtist
+ConstructDds -[hidden]d- LigoArtist
+TileDds -[hidden]d- LigoArtist
 ConstructMax .d..-> LigoMax: XRef Decor
 TileBank .d..> LigoMax: Texture
 LigoArtist -d-> LigoMax: Create
