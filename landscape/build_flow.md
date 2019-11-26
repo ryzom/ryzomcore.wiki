@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T03:09:09.455Z
+date: 2019-11-26T03:09:26.828Z
 tags: 
 ---
 
@@ -37,7 +37,6 @@ ConstructTga -d-> ConstructDds: Build DXTC (squish)
 }
 }
 }
-TileBank -[hidden]r- ConstructMax
 package "Ligo Bricks (Ecosystem)" as BrickEco {
 actor "Ligo Bricks Artist\nUsing 3ds Max and Photoshop" as LigoArtist
 package "Ligo 3ds Max Assets" {
