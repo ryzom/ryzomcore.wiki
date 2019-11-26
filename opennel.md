@@ -2,7 +2,7 @@
 title: OpenNeL Documentation
 description: 
 published: true
-date: 2019-11-26T06:14:59.448Z
+date: 2019-11-26T06:17:28.017Z
 tags: 
 ---
 
