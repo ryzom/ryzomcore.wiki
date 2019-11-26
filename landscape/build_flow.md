@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T01:41:34.867Z
+date: 2019-11-26T01:44:23.958Z
 tags: 
 ---
 
@@ -14,23 +14,8 @@ Flora shapes such as trees are part of continent, rather than ecosystem, for som
 
 ## Export
 @startuml
-participant User
-
-User -> A: DoWork
-activate A #FFBBBB
-
-A -> A: Internal call
-activate A #DarkSalmon
-
-A -> B: << createRequest >>
-activate B
-
-B --> A: RequestCreated
-deactivate B
-deactivate A
-A -> User: Done
-deactivate A
-
+"Hello world" as Hello
+Xyzzy -> Hello
 @enduml
 
 # Continent
