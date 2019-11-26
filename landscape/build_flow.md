@@ -2,13 +2,13 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:31:17.146Z
+date: 2019-11-26T02:32:27.588Z
 tags: 
 ---
 
-The build flow is separated into two parts. Ecosystem and continent. Smaller continents may depends on assets from main continents, such as tree shapes.
+The build flow is separated into two parts. Ecosystem and continent. ~~Smaller continents may depends on assets from main continents, such as tree shapes.~~
 
-Flora shapes such as trees are part of continent, rather than ecosystem, for some reason.
+~~Flora shapes such as trees are part of continent, rather than ecosystem, for some reason.~~ Check this?
 
 @startuml
 package "Tile Bank (Ecosystem" {
