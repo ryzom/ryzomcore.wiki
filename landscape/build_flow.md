@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T04:00:30.909Z
+date: 2019-11-26T04:00:43.883Z
 tags: 
 ---
 
@@ -11,8 +11,8 @@ The build flow is separated into two parts. Ecosystem and continent. ~~Smaller c
 ~~Flora shapes such as trees are part of continent, rather than ecosystem, for some reason.~~ Check this?
 
 @startuml
-package "Microvegatation" {
-actor "Microvegatation Artist\nUsing 3ds Max, Photoshop, and NeL Georges" as MicroVegetArtist
+package "Microvegetation" {
+actor "Microvegetation Artist\nUsing 3ds Max, Photoshop, and NeL Georges" as MicroVegetArtist
 }
 ' together {
 package "Tile Bank (Ecosystem)" as TileBankEco {
@@ -51,7 +51,7 @@ ConstructMax -d-> ConstructShape: Export shapes that don't require lightmaps
 }
 }
 package "Vegetation" {
-actor "Vegatation Artist\nUsing 3ds Max and Photoshop" as VegetArtist
+actor "Vegetation Artist\nUsing 3ds Max and Photoshop" as VegetArtist
 }
 ' }
 package "Ligo Bricks (Ecosystem)" as BrickEco {
