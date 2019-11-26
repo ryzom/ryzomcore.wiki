@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:42:04.081Z
+date: 2019-11-26T02:42:16.544Z
 tags: 
 ---
 
@@ -53,8 +53,7 @@ node "shape_optimized/*.shape\n- Lightmapped shapes from bricks\n-Shapes without
 node "shape_lightmap/*.tga\n- Lightmap for shapes" as LmOpt
 ShapeNotOpt -d-> ShapeOpt: Pack lightmaps together\nAdjust lightmap UV
 LmNotOpt -d-> LmOpt
-LigoMax -d--> ShapeOpt: Export
-ShapeOpt -[hidden]up- LigoMax
+LigoMax -d-> ShapeOpt: Export
 }
 }
 @enduml
