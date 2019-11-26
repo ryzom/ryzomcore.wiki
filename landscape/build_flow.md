@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T03:23:42.075Z
+date: 2019-11-26T03:24:22.312Z
 tags: 
 ---
 
@@ -55,8 +55,10 @@ node ".../ligo/ecosystem/zonebitmaps/*.tga\n- Ligo Brick Image" as LigoTga
 ' TileDds -[hidden]d- LigoArtist
 ConstructMax .d..-> LigoMax: XRef Decor
 TileBank .d..> LigoMax: Texture
-TileSmallBank -> LigoMax
-TileFarBank -> LigoMax
+TileSmallBank -d-> LigoMax
+TileFarBank -d-> LigoMax
+TileDds -d-> LigoMax
+TileTga -d-> LigoMax
 LigoArtist -d-> LigoMax: Create
 LigoArtist <-d-> LigoTga: Adjust
 LigoMax -r-> LigoTga: Generate
