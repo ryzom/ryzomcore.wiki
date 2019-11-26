@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T03:03:37.128Z
+date: 2019-11-26T03:04:21.467Z
 tags: 
 ---
 
@@ -32,7 +32,7 @@ ConstructArtist -d-> ConstructTga
 }
 }
 TileBank -[hidden]r- ConstructMax
-package "Ligo Bricks (Ecosystem)" {
+package "Ligo Bricks (Ecosystem)" as BrickEco {
 actor "Ligo Bricks Artist\nUsing 3ds Max and Photoshop" as LigoArtist
 package "Ligo 3ds Max Assets" {
 node ".../ligo/ecosystem/max/*.max\n- Ligo Brick 3ds Max Files" as LigoMax
@@ -67,4 +67,5 @@ ShapeOpt -[hidden]r- LmOpt
 }
 ShapeLmNotOpt -d-> ShapeLmOpt: Build\n- Pack lightmaps together in empty texture space\n- Adjust UVs for lightmap in shape
 }
+TileBankEco -[hidden]d- BrickEco
 @enduml
