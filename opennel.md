@@ -2,13 +2,13 @@
 title: OpenNeL Documentation
 description: 
 published: true
-date: 2019-11-26T05:33:54.393Z
+date: 2019-11-26T05:34:06.570Z
 tags: 
 ---
 
 _Archived from https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLDocumentation_
 
-[OpenNeL Manual by sfb](https://web.archive.org/web/20080905203036/http://www.opennel.org/confluence/display/~mattr/MtrOpenNelManualNotes)
+* [OpenNeL Manual by sfb](https://web.archive.org/web/20080905203036/http://www.opennel.org/confluence/display/~mattr/MtrOpenNelManualNotes)
 
 # Getting Started
 
