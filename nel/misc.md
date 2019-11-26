@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2019-11-26T06:06:58.055Z
+date: 2019-11-26T06:07:54.452Z
 tags: 
 ---
 
@@ -745,3 +745,49 @@ void foo()
 ```
 
 The stop watch system also gives you a handful of other methods to control how you accumulate time. Above we saw the use of start and stop and how to use the getDuration method to display the amount of time that elapsed between the start and stop call. Here we'll see how you can pause execution to skip a bit of code and resume accumulating time later. Also we'll see how you can artificially add time to the stop watch using the addTime method which can be useful if you're skipping a block of logic and want to assume that it took a predetermined amount of time. Finally you can start and stop a stop watch several times and output the average time that elapsed over each of the calls.
+
+```c++
+void foo()
+{
+	// create the stop watch.
+	NLMISC::CStopWatch stopWatch;
+	
+	// start the timer.
+	stopWatch.start();
+	
+	// ... process some code here.
+	
+	// pause the timer..
+	stopWatch.pause();
+	
+	// ... process some code that shouldn't affect your dynamically.
+	// add the time we want to assume the above code took.
+	stopWatch.addTime( /* time here is in ticks... */ 1500 );
+	
+	// resume the timer.
+	stopWatch.resume();
+	
+	// ... process some code here.
+	
+	// stop the timer.
+	stopWatch.stop();
+	
+	// start the timer.
+	stopWatch.start();
+	// ... process the same code here.
+	// stop the timer.
+	stopWatch.stop();
+	
+	// and output the results.
+	nlinfo("Time Elapsed in Milliseconds: %d", stopWatch.getDuration());
+	nlinfo("Average Time of Both start/stop calls in Milliseconds: %d", stopWatch.getAverageDuration());
+}
+```
+
+In the above examples we saw two ways to display the stopwatch timing information: getDuration and getAverageDuration. The method getDuration will only provide you with time information in milliseconds for the period after the last call to stop. That means if you call start and stop several times - you will only see the last, most recent call to stop. The other handy display method, getAverageDuration, display the average elapsed time for all calls to start and stop.
+
+# Advanced
+
+## Events and Managing Input
+
+[Source](https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes)
