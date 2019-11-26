@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:43:32.109Z
+date: 2019-11-26T02:44:02.195Z
 tags: 
 ---
 
@@ -48,7 +48,7 @@ LigoMax -d-> ShapeNotOpt: Export
 LigoMax -d-> LmNotOpt: Export (Should be build later,\nit's super slow...)
 ShapeNotOpt .r.> LmNotOpt
 }
-package "Lightmapped Shapes for Ligo Bricks" {
+package "Lightmapped Shapes for Ligo Bricks (Installable)" {
 node "shape_optimized/*.shape\n- Lightmapped shapes from bricks\n- Shapes without lightmaps" as ShapeOpt
 node "shape_lightmap/*.tga\n- Packed lightmaps for shapes" as LmOpt
 ShapeNotOpt -d-> ShapeOpt: Pack lightmaps together\nAdjust lightmap UV
