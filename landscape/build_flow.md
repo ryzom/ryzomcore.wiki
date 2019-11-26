@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:22:25.922Z
+date: 2019-11-26T02:22:43.565Z
 tags: 
 ---
 
@@ -19,7 +19,7 @@ actor "Tile Bank Artist\nUsing Photoshop and NeL Tile Edit" as TileArtist
 package "Tile Bank Assets" {
 node ".../_texture_tiles/ecosystem(_sz)/tileset/*.tga\n- Tiles for each season" as TileTga
 node ".../_texture_tiles/ecosystem/ecosystem.bank\n- Tile bank with veget configured"  as TileBank
-TileTga .r..> TileBank: Compose
+TileTga .d..> TileBank: Compose
 }
 }
 package "Ligo Bricks (Ecosystem)" {
