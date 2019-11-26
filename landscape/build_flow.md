@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T03:27:04.853Z
+date: 2019-11-26T03:27:42.546Z
 tags: 
 ---
 
@@ -17,7 +17,7 @@ actor "Tile Bank Artist\nUsing Photoshop and NeL Tile Edit" as TileArtist
 package "Tile Bank Assets" {
 node ".../_texture_tiles/ecosystem(_sz)/tileset/*.tga\n- Tiles for each season" as TileTga
 node ".../_texture_tiles/ecosystem/ecosystem.bank\n- Tile bank with veget set configured" as TileBank
-TileTga .r.> TileBank: Compose
+TileTga .> TileBank: Compose
 TileArtist -d-> TileBank
 TileArtist -d-> TileTga
 }
@@ -36,7 +36,7 @@ actor "Construction Decor Artist\nUsing 3ds Max and Photoshop" as ConstructArtis
 package "Construction Decor Assets" {
 node ".../decors/constructions/*.max\n- Construction 3ds Max Files" as ConstructMax
 node ".../decors/_textures/batiments/*.tga\n- Textures" as ConstructTga
-ConstructTga .l.> ConstructMax: Texture
+ConstructTga .> ConstructMax: Texture
 ConstructArtist -d-> ConstructMax
 ConstructArtist -d-> ConstructTga
 }
