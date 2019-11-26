@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T04:30:42.988Z
+date: 2019-11-26T04:31:52.765Z
 tags: 
 ---
 
@@ -101,7 +101,7 @@ ShapeLmNotOpt -d-> ShapeLmOpt: Build\n- Pack lightmaps together in empty texture
 package "Continent" as Continent {
 actor "Continent Designer\nUsing NeL World Editor" as ContinentArtist
 LigoBrick .d..> ContinentArtist
-LigoZone .d..> ContinentArtist
+' LigoZone .d..> ContinentArtist
 LigoTga .d..> ContinentArtist
 }
 @enduml
