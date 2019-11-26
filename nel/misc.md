@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2019-11-26T06:07:54.452Z
+date: 2019-11-26T06:09:00.014Z
 tags: 
 ---
 
@@ -11,6 +11,7 @@ tags:
 ## Handling Command Line Options
 
 (TBD, code needs to be finished)
+`CCmdArgs`
 
 ## Using Logging
 
