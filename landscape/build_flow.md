@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T02:00:37.806Z
+date: 2019-11-26T02:01:04.503Z
 tags: 
 ---
 
@@ -22,7 +22,7 @@ node "ligo_es/ig/*.ig\n- Ligo Brick IGs\n- Village IGs" as LigoIg
 node "ligo_es/zoneligos/*.ligozone\n- Ligo Bricks Info" as LigoBrick
 node "ligo_es/zones/*.zone\n- Ligo Brick Zones" as LigoZone
 Artist -d-> LigoMax
-Artist -d-> LigoTga
+Artist <-d-> LigoTga
 LigoMax -d-> LigoCmb
 LigoMax -d-> LigoIg
 LigoMax -d-> LigoBrick
