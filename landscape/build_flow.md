@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T03:16:39.492Z
+date: 2019-11-26T03:16:53.935Z
 tags: 
 ---
 
@@ -53,8 +53,8 @@ node ".../ligo/ecosystem/max/*.max\n- Ligo Brick 3ds Max Files" as LigoMax
 node ".../ligo/ecosystem/zonebitmaps/*.tga\n- Ligo Brick Image" as LigoTga
 ConstructDds -[hidden]d- LigoArtist
 TileDds -[hidden]d- LigoArtist
-ConstructMax .d..-> LigoMax: XRef Decor
-TileBank .d..> LigoMax: Texture
+' ConstructMax .d..-> LigoMax: XRef Decor
+' TileBank .d..> LigoMax: Texture
 LigoArtist -d-> LigoMax: Create
 LigoArtist <-d-> LigoTga: Adjust
 LigoMax -r-> LigoTga: Generate
