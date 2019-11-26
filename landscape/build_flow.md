@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T03:24:22.312Z
+date: 2019-11-26T03:24:40.634Z
 tags: 
 ---
 
@@ -58,7 +58,7 @@ TileBank .d..> LigoMax: Texture
 TileSmallBank -d-> LigoMax
 TileFarBank -d-> LigoMax
 TileDds -d-> LigoMax
-TileTga -d-> LigoMax
+ConstructDds -d-> LigoMax
 LigoArtist -d-> LigoMax: Create
 LigoArtist <-d-> LigoTga: Adjust
 LigoMax -r-> LigoTga: Generate
