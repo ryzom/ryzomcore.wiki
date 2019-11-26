@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T03:05:35.404Z
+date: 2019-11-26T03:05:50.400Z
 tags: 
 ---
 
@@ -11,7 +11,7 @@ The build flow is separated into two parts. Ecosystem and continent. ~~Smaller c
 ~~Flora shapes such as trees are part of continent, rather than ecosystem, for some reason.~~ Check this?
 
 @startuml
-together as InputsEco {
+together {
 package "Tile Bank (Ecosystem)" as TileBankEco {
 actor "Tile Bank Artist\nUsing Photoshop and NeL Tile Edit" as TileArtist
 package "Tile Bank Assets" {
@@ -69,5 +69,4 @@ ShapeOpt -[hidden]r- LmOpt
 }
 ShapeLmNotOpt -d-> ShapeLmOpt: Build\n- Pack lightmaps together in empty texture space\n- Adjust UVs for lightmap in shape
 }
-InputsEco -[hidden]d- BrickEco
 @enduml
