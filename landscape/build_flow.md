@@ -2,7 +2,7 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T03:10:02.531Z
+date: 2019-11-26T03:13:10.877Z
 tags: 
 ---
 
@@ -20,6 +20,15 @@ node ".../_texture_tiles/ecosystem/ecosystem.bank\n- Tile bank with veget set co
 TileTga .r.> TileBank: Compose
 TileArtist -d-> TileBank
 TileArtist -d-> TileTga
+package "Tile Bank (Installable)" {
+node "tiles/*.dds" as TileDds
+node "smallbank/ecosystem.smallbank" as TileSmallBank
+node "farbank/ecosystem_sz.smallbank" as TileFarBank
+TileTga -d-> TileDds: Build DXTC (squish)
+TileBank -d-> TileSmallBank: Build Smallbank
+TileTga -d-> TileFarBank: Build Far Banks
+TileBank -d-> TileFarBank
+}
 }
 }
 package "Constructions" as ConstructEco {
