@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2019-11-27T00:27:29.421Z
+date: 2019-11-27T00:47:46.983Z
 tags: 
 ---
 
@@ -33,6 +33,10 @@ To contribute to the Ryzom game published by Winch Gate.
 * [Ryzom Client Source](https://gitlab.com/ryzom/ryzom-core)
 * [Ryzom Server Source](https://gitlab.com/ryzom/ryzom-server)
 * [Ryzom Forge Assets](https://gitlab.com/ryzom/ryzom-data)
+
+# Todo
+
+> We need a Getting Started route for both **NeL**, using the Snowballs demo, and **Ryzom Core**. It's important to advertise NeL as well. Ryzom Forge interested folks should be forwarded to the Ryzom Forge team.
 
 # Showcase
 
