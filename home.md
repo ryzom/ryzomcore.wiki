@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2019-11-27T11:52:29.062Z
+date: 2019-11-27T11:53:08.075Z
 tags: 
 ---
 
@@ -25,6 +25,10 @@ Support for the **Ryzom game**, operated by Winch Gate, as well as the **Ryzom F
 * [I want to join an existing team.](join_team) Find something you like? Have a chat with the folks around here, we're nice, promise!
 * [I'd like to work on Ryzom.](https://en.wiki.ryzom.com/wiki/Portal:Forge) Please hold, while we transfer you to the Ryzom Forge.
 
+# Showcase
+
+**todo put screenshots from various games here**
+
 # Download
 
 ## Ryzom Core
@@ -42,10 +46,6 @@ To contribute to the Ryzom game published by Winch Gate.
 * [Ryzom Client Source](https://gitlab.com/ryzom/ryzom-core)
 * [Ryzom Server Source](https://gitlab.com/ryzom/ryzom-server)
 * [Ryzom Forge Assets](https://gitlab.com/ryzom/ryzom-data)
-
-# Showcase
-
-**todo put screenshots from various games here**
 
 # Notice
 
