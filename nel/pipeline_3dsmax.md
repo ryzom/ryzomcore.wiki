@@ -2,7 +2,7 @@
 title: Pipeline 3ds Max
 description: 
 published: true
-date: 2019-11-27T07:43:23.940Z
+date: 2019-11-27T07:44:23.091Z
 tags: 
 ---
 
@@ -38,4 +38,4 @@ maxExportShape "W:\database\stuff\generique\agents\accessories\GE_Mission_Barrie
   
 # Notes
   
-Look into virtual disks (https://dokan-dev.github.io/) to implement a generic build slave.
+> Look into virtual disks (https://dokan-dev.github.io/) to implement a generic build slave, and to track file access. Or can we somehow hook into a process's file access to track dependencies safely?
