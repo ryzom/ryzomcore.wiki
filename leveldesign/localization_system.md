@@ -2,7 +2,7 @@
 title: Localization System
 description: How to translate for level programmers.
 published: true
-date: 2019-11-25T07:40:14.565Z
+date: 2019-11-27T05:43:47.281Z
 tags: 
 ---
 
@@ -1186,3 +1186,4 @@ PROGRESS_
 
 ### 3.4. None of the above…
 
+_**Source**: [how_to_translate_for_programmers.docx](/doc/how_to_translate_for_programmers.docx)_
