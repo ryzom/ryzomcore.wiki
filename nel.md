@@ -2,7 +2,7 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2019-11-27T07:29:56.203Z
+date: 2019-11-27T07:35:34.087Z
 tags: 
 ---
 
@@ -42,7 +42,8 @@ tags:
 
 # Miscellaneous Developer Notes
 
-[Pipeline Service Technical](pipeline_service_technical)
+* [Pipeline Service](pipeline_service)
+* [Pipeline Service Technical](pipeline_service_technical)
 
 ---
 ---
