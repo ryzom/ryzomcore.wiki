@@ -2,7 +2,7 @@
 title: NeL Sound
 description: 
 published: true
-date: 2019-11-27T06:26:04.769Z
+date: 2019-11-27T06:26:25.863Z
 tags: 
 ---
 
