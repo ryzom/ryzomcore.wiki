@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2019-11-27T11:44:18.099Z
+date: 2019-11-27T11:52:29.062Z
 tags: 
 ---
 
@@ -19,6 +19,11 @@ Support for the **Ryzom game**, operated by Winch Gate, as well as the **Ryzom F
 # Create your world
 
 > We need a Getting Started route for both **NeL**, using the Snowballs demo, and **Ryzom Core**. It's important to advertise NeL as well. Ryzom Forge interested folks should be forwarded to the Ryzom Forge team.
+
+* [I'm going to make my own game.](start_nel) Using NeL, the Nevrax Library, as your game engine, will help you bring your imagination to life in no time! Except that last 1%, that's like 99% of the time.
+* [My next game will be an MMORPG!](start_core) Enter the brave new world of Ryzom Core, and be overwhelmed by the possibilities and complexities of creating a massively populated world...
+* [I want to join an existing team.](join_team) Find something you like? Have a chat with the folks around here, we're nice, promise!
+* [I'd like to work on Ryzom.](https://en.wiki.ryzom.com/wiki/Portal:Forge) Please hold, while we transfer you to the Ryzom Forge.
 
 # Download
 
