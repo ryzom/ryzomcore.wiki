@@ -2,7 +2,7 @@
 title: Pipeline 3D Export Tool Requirements
 description: 
 published: true
-date: 2019-11-27T07:47:47.939Z
+date: 2019-11-27T07:48:21.542Z
 tags: 
 ---
 
@@ -31,13 +31,13 @@ And needs to accept the export modes with their respective input parameters, and
 
 Exports:
 * All shape nodes with lod (shape_with_coarse_mesh/nodename.shape)
-** Node metadata contains list of names of LOD mesh nodes.
+  * Node metadata contains list of names of LOD mesh nodes.
 * All shape nodes without lod (shape_not_optimized/nodename.shape)
-** Except for the ones that should not export.
+  * Except for the ones that should not export.
 * Animations per shape if any (shape_anim/nodename.anim)
-** When @Automatic Animation@ is checked in the metadata of the node pointing to the mesh.
+  * When @Automatic Animation@ is checked in the metadata of the node pointing to the mesh.
 * Generates lightmaps (LM) if required per shape per lightgroup (shape_lightmap_not_optimized/filename_nodename_lightgroupid.tga & filename_nodename.txt (if OptLightmapLog))
-** We might want to modify this to export the data required for a lightmap generation tool only to a data file, and run a lightmap generation tool outside of the 3d export process, that uses the exported shape and light information from the data file. See calc_lm*.* files under nel_mesh_lib.
+  * We might want to modify this to export the data required for a lightmap generation tool only to a data file, and run a lightmap generation tool outside of the 3d export process, that uses the exported shape and light information from the data file. See calc_lm*.* files under nel_mesh_lib.
 
 Does not export:
 * Accelerators (meshes describing clusters and portals)
