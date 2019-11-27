@@ -2,7 +2,7 @@
 title: Pipeline 3ds Max
 description: 
 published: true
-date: 2019-11-27T07:39:02.489Z
+date: 2019-11-27T07:43:23.940Z
 tags: 
 ---
 
@@ -35,3 +35,7 @@ Where filePath is the full path to your .max file, and outDirectory is an existi
 For example:
 
 maxExportShape "W:\database\stuff\generique\agents\accessories\GE_Mission_Barriere.max" "W:\test"
+  
+# Notes
+  
+Look into virtual disks (https://dokan-dev.github.io/) to implement a generic build slave.
