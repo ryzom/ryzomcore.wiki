@@ -2,7 +2,7 @@
 title: Sound
 description: 
 published: true
-date: 2019-11-27T06:19:48.440Z
+date: 2019-11-27T06:24:45.164Z
 tags: 
 ---
 
