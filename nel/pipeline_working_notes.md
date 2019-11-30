@@ -2,7 +2,7 @@
 title: Pipeline Working Notes
 description: 
 published: true
-date: 2019-11-30T06:50:15.690Z
+date: 2019-11-30T08:36:55.850Z
 tags: 
 ---
 
