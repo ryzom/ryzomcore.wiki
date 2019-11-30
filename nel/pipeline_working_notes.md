@@ -2,7 +2,7 @@
 title: Pipeline Working Notes
 description: 
 published: true
-date: 2019-11-30T06:29:29.745Z
+date: 2019-11-30T06:30:58.300Z
 tags: 
 ---
 
@@ -17,3 +17,4 @@ tags:
   * Can we have the configuration entirely in-tree, rather than as a loose workspace?
     * At least, a way to generate a workspace from an in-tree configuration...
 * Separate lightmapping from shape export.
+* There's too much duplication between configurations, especially the configuration for ecosystems and continents... Use georges sheets for configuration, or another mechanism that can inherit parameters? Shouldn't most of these parameters be part of the .continent sheet?
