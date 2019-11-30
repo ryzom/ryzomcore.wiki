@@ -2,7 +2,7 @@
 title: Pipeline Working Notes
 description: 
 published: true
-date: 2019-11-30T06:30:58.300Z
+date: 2019-11-30T06:31:46.488Z
 tags: 
 ---
 
@@ -18,3 +18,5 @@ tags:
     * At least, a way to generate a workspace from an in-tree configuration...
 * Separate lightmapping from shape export.
 * There's too much duplication between configurations, especially the configuration for ecosystems and continents... Use georges sheets for configuration, or another mechanism that can inherit parameters? Shouldn't most of these parameters be part of the .continent sheet?
+* Some continents have different names in different contexts...
+* Continent boundary can be different between RBank build boundary, boundary specified in continent sheet, and boundary specified in land file...
