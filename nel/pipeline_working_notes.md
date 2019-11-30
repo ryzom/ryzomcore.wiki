@@ -2,9 +2,11 @@
 title: Pipeline Working Notes
 description: 
 published: true
-date: 2019-11-30T06:28:57.148Z
+date: 2019-11-30T06:29:29.745Z
 tags: 
 ---
+
+**2019 NOV 30**
 
 # Wishlist
 * Less folders to configure initially
