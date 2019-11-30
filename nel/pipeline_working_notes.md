@@ -2,7 +2,7 @@
 title: Pipeline Working Notes
 description: 
 published: true
-date: 2019-11-30T06:31:53.480Z
+date: 2019-11-30T06:49:44.461Z
 tags: 
 ---
 
@@ -20,3 +20,5 @@ tags:
 * There's too much duplication between configurations, especially the configuration for ecosystems and continents... Use georges sheets for configuration, or another mechanism that can inherit parameters? Shouldn't most of these parameters be part of the .continent sheet?
 * Some continents have different names in different contexts...
 * Continent boundary can be different between RBank build boundary, boundary specified in continent sheet, and boundary specified in land file... How to consolidate?
+
+A build project essentially has inputs... and outputs which can be either installed or used by another build project. Currently build projects depend directly on using fixed paths of their dependencies. It could be nice if instead build projects generate a list of lookup directories based on their output. (Both lookup directory lists of input data for artist tools, as well as lookup directory lists for build tools and runtime!) _Example_: Project may list the directories of all .shape it outputs, a depending project just needs to reference the project, and the list type, rather than any actual path!
