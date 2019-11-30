@@ -2,7 +2,7 @@
 title: Pipeline Working Notes
 description: 
 published: true
-date: 2019-11-30T06:49:44.461Z
+date: 2019-11-30T06:50:15.690Z
 tags: 
 ---
 
@@ -22,3 +22,5 @@ tags:
 * Continent boundary can be different between RBank build boundary, boundary specified in continent sheet, and boundary specified in land file... How to consolidate?
 
 A build project essentially has inputs... and outputs which can be either installed or used by another build project. Currently build projects depend directly on using fixed paths of their dependencies. It could be nice if instead build projects generate a list of lookup directories based on their output. (Both lookup directory lists of input data for artist tools, as well as lookup directory lists for build tools and runtime!) _Example_: Project may list the directories of all .shape it outputs, a depending project just needs to reference the project, and the list type, rather than any actual path!
+
+Could we build continents directly based on continent sheets???
