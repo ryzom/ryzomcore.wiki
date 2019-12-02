@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T05:43:02.297Z
+date: 2019-12-02T05:43:49.562Z
 tags: 
 ---
 
@@ -50,7 +50,11 @@ Next is the placement of fences or walls, these are also placed outside of the t
 
 blabla
 
-Assuming the area connecting the gates is to be used as a walking space, the tile will now consist of three or more constructable areas. A constructable side will either be (A) a single corner, (B) a single whole edge, (C) a corner with two edges, (D) or three whole edges which provides the largest possible area.
+Assuming the area connecting the gates is to be used as a walking space, the tile will now consist of three or more constructable areas. A constructable side will either be 
+* A) a single corner, 
+* B) a single whole edge, 
+* C) a corner with two edges, 
+* D) or three whole edges which provides the largest possible area.
 
 ![zone_sizes.png](/extended/zone_sizes.png)
 
