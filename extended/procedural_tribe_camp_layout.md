@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T06:05:50.230Z
+date: 2019-12-02T06:06:56.452Z
 tags: 
 ---
 
@@ -81,7 +81,7 @@ Several functions need to be provided by camp tiles.
 * **Decor**: Chill area, campfire.
 * **Residential**: Residential area, tent.
 
-A tribe camp needs at minimum the altar. The altar itself has guards of the higher powers inside the tile. If this tile is overtaken, it is immediately rebuilt elsewhere by the higher powers.
+A tribe camp needs at minimum the altar. The altar itself has guards of the higher powers inside the tile. If this tile is overtaken, it is immediately rebuilt elsewhere by the higher powers. The tribe leader may respawn there after some time.
 
 ## Guard Tiles
 
