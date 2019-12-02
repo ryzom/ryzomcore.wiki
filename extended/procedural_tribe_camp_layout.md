@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T08:02:45.314Z
+date: 2019-12-02T08:03:02.994Z
 tags: 
 ---
 
@@ -121,4 +121,4 @@ For tile construction, the script will be passed the tile layout, and the decors
 
 The tribe service will remember the whole placement of all decors, in case of restart.
 
-Use same technique to construct Kitin nests, Gingo nests, bandit camps, etc.
+Use same technique to construct Kitin nests, Gingo nests, bandit camps, and other threats.
