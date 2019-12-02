@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T04:54:18.053Z
+date: 2019-12-02T04:57:25.788Z
 tags: 
 ---
 
@@ -18,7 +18,7 @@ The _hex tiles_ are laid out automatically onto the continent using World Editor
 
 Each tribe has an initial starting position that is specified by the leveldesigner, and a seed value used for deterministic randomization. Every step in the camp placement process advances the seed.
 
-A leveldesigner may place
+A leveldesigner may place zones using World Editor to specify prefered building areas, as well as zones to specify prefered guarding areas. (And roads in the landscape for tribe members to follow when they happen to pass through.)
 
 # Types of Tiles
 
@@ -36,3 +36,7 @@ Following the same design rules as the Camp tiles, but without the fence or gate
 Once a camp grows to contain a guard tile, it can be upgraded to a camp tile. The camp follows the same rules with the gate of the new camp tile connecting to one of the gates of the guard tile.
 
 # Notes
+
+Mobs should not respawn within tribe camps. Need a mechanism to tell the AIS not to respawn mobs within specific zones. Perhaps one tile around the camp needs to be free, to be safe.
+
+Need a mechanism to have NPCs, that are instructed to go from one point to another, automatically _snap_ to any roads that happen to be practical on the way.
