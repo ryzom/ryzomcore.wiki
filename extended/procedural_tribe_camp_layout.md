@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T06:35:09.832Z
+date: 2019-12-02T06:37:10.328Z
 tags: 
 ---
 
@@ -108,3 +108,5 @@ Mobs should not respawn within tribe camps. Need a mechanism to tell the AIS not
 Need a mechanism to have NPCs, that are instructed to go from one point to another, automatically _snap_ to any roads that happen to be practical on the way.
 
 Admin commands should be available to reset an entire tribe to its initial state, and to progress a tribe tile by tile, for testing purposes.
+
+Guards should be able to patrol and change shifts. Guard towers inside the camp may have spare guards on standby.
