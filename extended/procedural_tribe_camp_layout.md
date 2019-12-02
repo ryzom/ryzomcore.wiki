@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T06:29:47.446Z
+date: 2019-12-02T06:30:04.735Z
 tags: 
 ---
 
@@ -68,7 +68,7 @@ NPCs and decorations which should face the player within the camp can be easily 
 
 ![npcplacement.png](/extended/npcplacement.png)
 
-Placement of NPCs and decorations is entirely up to the tribe script. The system will aid in ensuring locations chosen by the script do not have any collision conflicts. Decors should be placed from largest to smallest.
+Placement of NPCs and decorations is entirely up to the tribe script. **The system will aid in ensuring locations chosen by the script do not have any collision conflicts.** Decors should be placed from largest to smallest.
 
 Tile layouts may deviate from the generic rules. A _BBB_ layout may serve nicely as a square with a campfire in the center, and tribe members around.
 
