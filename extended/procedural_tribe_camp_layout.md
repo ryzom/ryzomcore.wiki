@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T04:57:40.619Z
+date: 2019-12-02T05:04:44.024Z
 tags: 
 ---
 
@@ -20,7 +20,15 @@ The _hex tiles_ are laid out automatically onto the continent using World Editor
 
 Each tribe has an initial starting position that is specified by the leveldesigner, and a seed value used for deterministic randomization. Every step in the camp placement process advances the seed.
 
-A leveldesigner may place zones using World Editor to specify prefered building areas, as well as zones to specify prefered guarding areas. (And roads in the landscape for tribe members to follow when they happen to pass through.)
+A leveldesigner may place zones using World Editor to specify prefered building areas, as well as zones to specify prefered guarding areas. (And roads in the landscape for tribe members to follow when they happen to pass through.) Useless tile sides, for examples ones which are blocked by walls in the landscape, may be flagged by the leveldesigner to disallow gates.
+
+Each hex tile is required to have at least _three_ gates. This ensures that when the camp grows, there are two potential new directions to grow in. The first tile simply has its gates on three random sides.
+
+When a tile is added, it is placed next to a gate of an existing tile. The tribe's script is queried with the elegible tiles to make that choice, it may base it's decision on preferential zones or other tribe goals.
+
+Initially, the elegible gate will have an NPC providing missions to aid in the construction. From a technical POV, the tile is already reserved, and the placement is already prepared.
+
+The tile will have _two_ gates to decide on. To ensure that no circular locking structures occur
 
 # Types of Tiles
 
