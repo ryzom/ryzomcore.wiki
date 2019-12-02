@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T06:57:18.448Z
+date: 2019-12-02T06:57:31.217Z
 tags: 
 ---
 
@@ -117,4 +117,4 @@ Tiles may have a _constructing_, _occupied_, _abandoned_, and _empty_ state.
 
 AIS may need some adjustment for enhancing pathfinding within a tribe camp.
 
-For tile construction, the script will be passed the tile layout, and the decors list of the neighbouring tiles with shapes flagged that collide with the new tile. The script can add and remove objects until it is satisfied, the system will check for each added object whether it collides, and refuse the added shape if so.
+For tile construction, the script will be passed the tile layout, and the decors list of the neighbouring tiles with the shapes flagged that collide with the new tile. The script can add and remove objects until it is satisfied, the system will check for each added object whether it collides, and refuse the added shape if so.
