@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T06:06:56.452Z
+date: 2019-12-02T06:14:19.583Z
 tags: 
 ---
 
@@ -58,6 +58,8 @@ Assuming the area connecting the gates is to be used as a walking space, the til
 
 ![zone_sizes.png](/extended/zone_sizes.png)
 
+Effectively, the three common layouts will be _ABC_, _AAD_, or _BBB_, with more combinations of _A_ and _B_ when there are more than _three_ gates in the tile.
+
 The functional contents of the tile can be decided by the tribe script, based on the available areas, and the required space for each function.
 
 NPCs and decorations which should face the player within the camp can be easily placed on a curve between the neighbouring gates of the constructable area.
@@ -65,6 +67,8 @@ NPCs and decorations which should face the player within the camp can be easily 
 ![npcplacement.png](/extended/npcplacement.png)
 
 Placement of NPCs and decorations is entirely up to the tribe script. The system will aid in ensuring locations chosen by the script do not have any collision conflicts. Decors should be placed from largest to smallest.
+
+Tile layouts may deviate from the generic rules. A _BBB_ layout may serve nicely as a square with a campfire in the center, and tribe members around.
 
 # Types of Tiles
 
@@ -81,13 +85,15 @@ Several functions need to be provided by camp tiles.
 * **Decor**: Chill area, campfire.
 * **Residential**: Residential area, tent.
 
-A tribe camp needs at minimum the altar. The altar itself has guards of the higher powers inside the tile. If this tile is overtaken, it is immediately rebuilt elsewhere by the higher powers. The tribe leader may respawn there after some time.
+A tribe camp needs at minimum the altar. The altar itself has guards of the higher powers inside the tile. If this tile is overtaken, it is immediately rebuilt elsewhere by the higher powers, without tribe members. The tribe leader may respawn there after some time.
+
+Tiles may combine several functions, although functional clustering is prefered.
 
 ## Guard Tiles
 
 These tiles are spawned at a distance outside of the tribe camp, depending on the tribe design.
 
-Following the same design rules as the Camp tiles, but without the fence or gate dressing. The tile is forced to have one _wide_ area, with the three gates all on one side.
+Following the same design rules as the Camp tiles, but without the fence or gate dressing. ~~The tile is forced to have one _wide_ area, so using the _AAD_ layout, with the three gates all on one side.~~ Only one constructable area of the tile is built, either of _B_, _C_, or _D_ size, whichever is the largest one available in the tile.
 
 Once a camp grows to contain a guard tile, it can be upgraded to a camp tile. The camp follows the same rules with the gate of the new camp tile connecting to one of the gates of the guard tile.
 
