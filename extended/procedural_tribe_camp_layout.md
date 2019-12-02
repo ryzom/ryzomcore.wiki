@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T09:48:43.103Z
+date: 2019-12-02T09:49:00.972Z
 tags: 
 ---
 
@@ -131,4 +131,4 @@ Utility could make a zone visualisation to see which tiles are being occupied, f
 
 Tribes, etc, need to maintain a resource for _upkeep_, per spawned unit. So, depletion of resources causes units to degrade. That way, overpopulation can be avoided. Spawning a new unit requires resources as well. Resources may be simply killing enemy units, in the case of Kitin.
 
-Need flag on zone who can occupy it. Tribes cannot build on roads, but Kitin can put their nests.
+Need flag on zone who can occupy it. Tribes cannot build on roads, but Kitin can put their nests (although avoid spawning mound if too rough terrain).
