@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T04:57:25.788Z
+date: 2019-12-02T04:57:40.619Z
 tags: 
 ---
 
@@ -13,6 +13,8 @@ This document describes a procedure based on hexagonal tiles, creating a reasona
 ![camp_layout.png](/extended/camp_layout.png)
 
 # Placement procedure
+
+> Todo: Illustrate this.
 
 The _hex tiles_ are laid out automatically onto the continent using World Editor. Tiles on land without walkable area are automatically removed. A displacement map or noise function may be used to make the grid non-uniform, and more organic looking. Tile placement may be further adjusted by the level designer.
 
