@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T05:59:04.867Z
+date: 2019-12-02T06:05:50.230Z
 tags: 
 ---
 
@@ -72,6 +72,16 @@ Placement of NPCs and decorations is entirely up to the tribe script. The system
 * **Guard Tiles**: Tiles which are outside of the camp, containing a guard unit. These are lighter in dressing than Camp tiles, and can be directly upgraded to a camp tile with guard function.
 
 ## Camp Tiles
+
+Several functions need to be provided by camp tiles.
+* **Altar**: Teleport and respawn altar, leader tent.
+* **Guard**: Guard tower, guard supply point.
+* **Resource**: Storage area, convoy transit point, resource market.
+* **Craft**: Craft area, item market, generally next to storage.
+* **Decor**: Chill area, campfire.
+* **Residential**: Residential area, tent.
+
+A tribe camp needs at minimum the altar. The altar itself has guards of the higher powers inside the tile. If this tile is overtaken, it is immediately rebuilt elsewhere by the higher powers.
 
 ## Guard Tiles
 
