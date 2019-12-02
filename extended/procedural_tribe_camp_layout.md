@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T06:45:10.685Z
+date: 2019-12-02T06:50:21.064Z
 tags: 
 ---
 
@@ -114,3 +114,5 @@ Guards should be able to patrol and change shifts. Guard towers inside the camp 
 Tile takes shared ownership of any objects from neighbouring tiles that are in it's area (such as the gates and fences.) This allows the tile to keep those objects alive, (as well as optionally reactivate neighbouring fences,) in case the neighbouring tile is lost.
 
 Tiles may have a _constructing_, _occupied_, _abandoned_, and _empty_ state.
+
+AIS may need some adjustment for enhancing pathfinding within a tribe camp.
