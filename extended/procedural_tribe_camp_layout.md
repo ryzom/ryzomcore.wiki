@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T05:24:59.382Z
+date: 2019-12-02T05:28:29.553Z
 tags: 
 ---
 
@@ -38,7 +38,11 @@ If the tile is built against two or more existing gates, one new gate will alway
 
 Once the tile and gate sides are decided on, the first thing that will be placed are the gates. The tribe camp script is provided with the tile and gate description, and returns the used shapes and locations. The gate shapes are required to be placed **outside** of the actual tile. Shapes that end up on existing occupied tiles, are discarded by the system, so that only one gate per tile pair will be placed.
 
+![gatespawn.png](/extended/gatespawn.png)
+
 In addition to the gate shape, the script must also provide the location and type of guard unit. When a tile is built, existing guard units from the neighbouring tile that occupy the tile location will not despawn, but instead be transfered to the new guard unit location. Guards could be individuals or larger groups, depending on the tribe script.
+
+Guards are expected to be placed outside the gate.
 
 ![gaurd_unit_moves.png](/extended/gaurd_unit_moves.png)
 
