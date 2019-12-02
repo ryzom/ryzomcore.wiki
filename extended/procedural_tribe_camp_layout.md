@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T09:56:22.922Z
+date: 2019-12-02T10:08:47.529Z
 tags: 
 ---
 
@@ -136,3 +136,5 @@ Need flag on zone who can occupy it. Tribes cannot build on roads, but Kitin can
 Outposts may be simply _four_ tiles. Need some passthrough flag for tiles surrounding outposts, though, since it's rough terrain that's difficult to place buildings on. Same passthrough flag as roads? Effectively allow tribe to bypass a tile.
 
 Tribe script specifies the build order of individual elements of a camp tile.
+
+Abandoned tiles must have all fences removed to avoid pathfinding issues.
