@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T06:40:38.314Z
+date: 2019-12-02T06:44:38.985Z
 tags: 
 ---
 
@@ -110,3 +110,5 @@ Need a mechanism to have NPCs, that are instructed to go from one point to anoth
 Admin commands should be available to reset an entire tribe to its initial state, and to progress a tribe tile by tile, for testing purposes.
 
 Guards should be able to patrol and change shifts. Guard towers inside the camp may have spare guards on standby.
+
+Tile takes shared ownership of any objects from neighbouring tiles that are in it's area (such as the gates and fences.) This allows the tile to keep those objects alive, (as well as optionally reactivate neighbouring fences,) in case the neighbouring tile is lost.
