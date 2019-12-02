@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T05:14:13.163Z
+date: 2019-12-02T05:20:56.034Z
 tags: 
 ---
 
@@ -35,6 +35,12 @@ This sketch demonstrates the three permitted edges onto which the _third_ gate f
 ![gate_placement.png](/extended/gate_placement.png)
 
 If the tile is built against two or more existing gates, one new gate will always be made at random without restriction.
+
+Once the tile and gate sides are decided on, the first thing that will be placed are the gates. The tribe camp script is provided with the tile and gate description, and returns the used shapes and locations. The gate shapes are required to be placed **outside** of the actual tile. Shapes that end up on existing occupied tiles, are discarded by the system, so that only one gate per tile pair will be placed.
+
+In addition to the gate shape, the script must also provide the location and type of guard unit. When a tile is built, existing guard units from the neighbouring tile that occupy the tile location will not despawn, but instead be transfered to the new guard unit location.
+
+Next is the placement of fences or walls, these are also placed outside of the tile itself, following any curve as the script likes. Fences on neighbouring tiles will be discarded automatically. When a new tile is built, it will also discard the now-useless fences that are on it's area from neighbouring tiles.
 
 # Types of Tiles
 
