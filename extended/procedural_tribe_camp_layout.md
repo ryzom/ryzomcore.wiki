@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T06:22:17.676Z
+date: 2019-12-02T06:29:47.446Z
 tags: 
 ---
 
@@ -60,6 +60,8 @@ Assuming the area connecting the gates is to be used as a walking space, the til
 
 Effectively, the three common layouts will be _ABC_, _AAD_, or _BBB_, with more combinations of _A_ and _B_ when there are more than _three_ gates in the tile.
 
+A tile with only _two_ gates or _one_ gate may cause larger constructable spaces. For simplification, a tile with _two_ gates right next to each other will always contain only a _C_ zone accross the gates. A Tile with _one_ gate, will always contain only a _D_ zone accross the gate. This ensures the contained area is cleanly accessible to players.
+
 The functional contents of the tile can be decided by the tribe script, based on the available areas, and the required space for each function.
 
 NPCs and decorations which should face the player within the camp can be easily placed on a curve between the neighbouring gates of the constructable area.
@@ -104,3 +106,5 @@ Once a camp grows to contain a guard tile, it can be upgraded into a camp tile. 
 Mobs should not respawn within tribe camps. Need a mechanism to tell the AIS not to respawn mobs within specific zones. Perhaps one tile around the camp needs to be free, to be safe.
 
 Need a mechanism to have NPCs, that are instructed to go from one point to another, automatically _snap_ to any roads that happen to be practical on the way.
+
+Admin commands should be available to reset an entire tribe to its initial state, and to progress a tribe tile by tile, for testing purposes.
