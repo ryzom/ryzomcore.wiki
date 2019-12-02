@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T06:14:59.307Z
+date: 2019-12-02T06:15:23.540Z
 tags: 
 ---
 
@@ -95,7 +95,7 @@ These tiles are spawned at a distance outside of the tribe camp, depending on th
 
 Following the same design rules as the Camp tiles, but without the fence or gate dressing. ~~The tile is forced to have one _wide_ area, so using the _AAD_ layout, with the three gates all on one side.~~ Only one constructable area of the tile is built, either of _B_, _C_, or _D_ size, whichever is the largest one available in the tile.
 
-Once a camp grows to contain a guard tile, it can be upgraded into a camp tile. The upgrade follows the same rules with the gate of the new camp tile connecting to one of the gates of the guard tile.
+Once a camp grows to contain a guard tile, it can be upgraded into a camp tile. When the camp grows towards an existing guard tile, it follows the same rules with the gate of the new camp tile connecting to one of the gates of the guard tile.
 
 # Notes
 
