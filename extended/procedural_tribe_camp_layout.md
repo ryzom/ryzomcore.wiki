@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T05:43:49.562Z
+date: 2019-12-02T05:44:56.626Z
 tags: 
 ---
 
@@ -57,6 +57,8 @@ Assuming the area connecting the gates is to be used as a walking space, the til
 * D) or three whole edges which provides the largest possible area.
 
 ![zone_sizes.png](/extended/zone_sizes.png)
+
+The functional contents of the tile can be decided by the tribe script, based on the available areas, and the required space for each function.
 
 # Types of Tiles
 
