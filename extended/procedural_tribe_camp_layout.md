@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T09:52:56.465Z
+date: 2019-12-02T09:56:22.922Z
 tags: 
 ---
 
@@ -134,3 +134,5 @@ Tribes, etc, need to maintain a resource for _upkeep_, per spawned unit. So, dep
 Need flag on zone who can occupy it. Tribes cannot build on roads, but Kitin can put their nests (although avoid spawning mound if too rough terrain).
 
 Outposts may be simply _four_ tiles. Need some passthrough flag for tiles surrounding outposts, though, since it's rough terrain that's difficult to place buildings on. Same passthrough flag as roads? Effectively allow tribe to bypass a tile.
+
+Tribe script specifies the build order of individual elements of a camp tile.
