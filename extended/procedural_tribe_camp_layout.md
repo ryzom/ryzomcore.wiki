@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T06:44:38.985Z
+date: 2019-12-02T06:45:10.685Z
 tags: 
 ---
 
@@ -112,3 +112,5 @@ Admin commands should be available to reset an entire tribe to its initial state
 Guards should be able to patrol and change shifts. Guard towers inside the camp may have spare guards on standby.
 
 Tile takes shared ownership of any objects from neighbouring tiles that are in it's area (such as the gates and fences.) This allows the tile to keep those objects alive, (as well as optionally reactivate neighbouring fences,) in case the neighbouring tile is lost.
+
+Tiles may have a _constructing_, _occupied_, _abandoned_, and _empty_ state.
