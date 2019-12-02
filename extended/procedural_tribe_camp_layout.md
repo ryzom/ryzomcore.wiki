@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T05:12:44.338Z
+date: 2019-12-02T05:14:13.163Z
 tags: 
 ---
 
@@ -29,6 +29,10 @@ When a tile is added, it is placed next to a gate of an existing tile. The tribe
 Initially, the elegible gate will have an NPC providing missions to aid in the construction. From a technical POV, the tile is already reserved, and the placement is already prepared.
 
 The tile will have _two_ gates to decide on. To ensure that no circular locking structures occur, one gate will be placed right next to one of the first free edges found, starting from the first gate, ensuring inwards connection. The last gate will be built on one of the three opposing edges.
+
+This sketch demonstrates the three permitted edges onto which the _third_ gate for the _second_ tile will be placed.
+
+![gate_placement.png](/extended/gate_placement.png)
 
 If the tile is built against two or more existing gates, one new gate will always be made at random without restriction.
 
