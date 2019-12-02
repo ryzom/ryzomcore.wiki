@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T06:34:41.458Z
+date: 2019-12-02T06:35:09.832Z
 tags: 
 ---
 
@@ -95,7 +95,7 @@ Tiles may combine several functions, although functional clustering is prefered.
 
 These tiles are spawned at a distance outside of the tribe camp, depending on the tribe design.
 
-Following the same design rules as the Camp tiles, but without the fence or gate dressing. ~~The tile is forced to have one _wide_ area, so using the _AAD_ layout, with the three gates all on one side.~~ Only one constructable area of the tile is built, either of _B_, _C_, or _D_ size, whichever is the largest one available in the tile. Guards are inside this area, rather than at gates.
+Following the same design rules as the Camp tiles, but without the fence or gate dressing. Only one constructable area of the tile is built, either of _B_, _C_, or _D_ size, whichever is the largest one available in the tile. Guards are inside this area, rather than at gates.
 
 ![guard_tiles.png](/extended/guard_tiles.png)
 
