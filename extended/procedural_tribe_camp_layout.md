@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T09:45:52.370Z
+date: 2019-12-02T09:48:43.103Z
 tags: 
 ---
 
@@ -130,3 +130,5 @@ Weak scout Kitins prepare the Kitin nest if they can gather enough food in a zon
 Utility could make a zone visualisation to see which tiles are being occupied, for developer.
 
 Tribes, etc, need to maintain a resource for _upkeep_, per spawned unit. So, depletion of resources causes units to degrade. That way, overpopulation can be avoided. Spawning a new unit requires resources as well. Resources may be simply killing enemy units, in the case of Kitin.
+
+Need flag on zone who can occupy it. Tribes cannot build on roads, but Kitin can put their nests.
