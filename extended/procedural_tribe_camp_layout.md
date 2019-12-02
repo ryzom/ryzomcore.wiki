@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T06:59:34.530Z
+date: 2019-12-02T08:02:45.314Z
 tags: 
 ---
 
@@ -120,3 +120,5 @@ AIS may need some adjustment for enhancing pathfinding within a tribe camp.
 For tile construction, the script will be passed the tile layout, and the decors list of the neighbouring tiles with the shapes flagged that collide with the new tile. The script can add and remove objects until it is satisfied, the system will check for each added object whether it collides, and refuse the added shape if so. The script may fail to construct a tile, in which case the system will pick another tile. (The NPC for construction will only show up when the tile is already constructed.) (Two adjacent tiles may not be up for construction simultaneously.)
 
 The tribe service will remember the whole placement of all decors, in case of restart.
+
+Use same technique to construct Kitin nests, Gingo nests, bandit camps, etc.
