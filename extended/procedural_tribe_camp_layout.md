@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T09:33:32.719Z
+date: 2019-12-02T09:36:29.928Z
 tags: 
 ---
 
@@ -128,3 +128,5 @@ Tiles are flagged whether they can initiate a kitin nest, goo infestation, etc. 
 Weak scout Kitins prepare the Kitin nest if they can gather enough food in a zone. Scout goes zone by zone in the invasion direction. Invasion launches a wave, with a new scout, when a scout dies if not in invasion mode, or when an invasion group is killed in invasion mode. Invasion also launches when the nest grows large enough to destroy the target.
 
 Utility could make a zone visualisation to see which tiles are being occupied, for developer.
+
+Tribes, etc, need to maintain a resource for _upkeep_, per spawned unit. So, depletion of resources causes units to degrade. That way, overpopulation can be avoided. Spawning a new unit requires resources as well.
