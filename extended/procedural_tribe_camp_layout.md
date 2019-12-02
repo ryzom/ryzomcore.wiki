@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T08:03:02.994Z
+date: 2019-12-02T08:59:08.436Z
 tags: 
 ---
 
@@ -122,3 +122,5 @@ For tile construction, the script will be passed the tile layout, and the decors
 The tribe service will remember the whole placement of all decors, in case of restart.
 
 Use same technique to construct Kitin nests, Gingo nests, bandit camps, and other threats.
+
+Tiles are flagged whether they can initiate a kitin nest, goo infestation, etc. Goo infested area makes the mobs turn into goo mobs. Areas grow for each enemy the threat kills (kind of like zombie replacement.) Respawned threat is weaker each time (each mob gets to do more than one attack wave.) Threat mobs reduce and zone shrinks as more of them are killed. Kitin nests should grow from anywhere towards camps and cities, spawn Kitin mounds, etc. Weak worn down tribe camps are good food for Kitin nest growth! Goo mobs start out from Goo zones, also spawn Goo junk.
