@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T04:49:57.189Z
+date: 2019-12-02T04:54:18.053Z
 tags: 
 ---
 
@@ -11,6 +11,14 @@ In order to implement dynamic tribes, we need a mechanism to build the layout of
 This document describes a procedure based on hexagonal tiles, creating a reasonably organic look, as shown in the following example sketch of it's final output.
 
 ![camp_layout.png](/extended/camp_layout.png)
+
+# Placement procedure
+
+The _hex tiles_ are laid out automatically onto the continent using World Editor. Tiles on land without walkable area are automatically removed. A displacement map or noise function may be used to make the grid non-uniform, and more organic looking. Tile placement may be further adjusted by the level designer.
+
+Each tribe has an initial starting position that is specified by the leveldesigner, and a seed value used for deterministic randomization. Every step in the camp placement process advances the seed.
+
+A leveldesigner may place
 
 # Types of Tiles
 
