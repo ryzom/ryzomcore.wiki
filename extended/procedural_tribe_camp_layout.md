@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-02T05:44:56.626Z
+date: 2019-12-02T05:59:04.867Z
 tags: 
 ---
 
@@ -48,7 +48,7 @@ Guards are expected to be placed outside the gate.
 
 Next is the placement of fences or walls, these are also placed outside of the tile itself, following any curve as the script likes. Fences on neighbouring tiles will be discarded automatically. When a new tile is built, it will also discard the now-useless fences that are on it's area from neighbouring tiles.
 
-blabla
+![fence_curve.png](/extended/fence_curve.png)
 
 Assuming the area connecting the gates is to be used as a walking space, the tile will now consist of three or more constructable areas. A constructable side will either be 
 * A) a single corner, 
@@ -59,6 +59,12 @@ Assuming the area connecting the gates is to be used as a walking space, the til
 ![zone_sizes.png](/extended/zone_sizes.png)
 
 The functional contents of the tile can be decided by the tribe script, based on the available areas, and the required space for each function.
+
+NPCs and decorations which should face the player within the camp can be easily placed on a curve between the neighbouring gates of the constructable area.
+
+![npcplacement.png](/extended/npcplacement.png)
+
+Placement of NPCs and decorations is entirely up to the tribe script. The system will aid in ensuring locations chosen by the script do not have any collision conflicts. Decors should be placed from largest to smallest.
 
 # Types of Tiles
 
