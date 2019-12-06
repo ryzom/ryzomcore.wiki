@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-06T12:34:08.072Z
+date: 2019-12-06T12:34:49.527Z
 tags: 
 ---
 
@@ -155,6 +155,6 @@ Tribes evolve based on a random dice roll. Effectively, they're playing a pseudo
 
 Tribes can declare war on guilds that negatively cross their paths...
 
-Should tribe members carry dog tags that can be looted as proof for killing them? So, rather than Kill 10 Renegades, you can just bring tags to an enemy tribe and they'll reward you. Different rate tags for different tribe member levels.
+Should tribe members carry dog tags that can be looted as proof for killing them? So, rather than Kill 10 Renegades, you can just bring tags to an enemy tribe and they'll reward you. Different rate tags for different tribe member levels. No looting armor either, instead you get stuff from the tribe you deliver tags too.
 
 In a way, long-running missions will need to be autonomous programs, detached from a mission giver. Mission givers may die at any time, so the mission should direct the player to any NPC of the appropriate rank to continue. Most tasks (supply, eliminate, ...) should not require missions to be active.
