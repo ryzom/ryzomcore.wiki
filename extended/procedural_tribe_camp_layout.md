@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-06T12:31:54.134Z
+date: 2019-12-06T12:32:17.717Z
 tags: 
 ---
 
@@ -155,4 +155,4 @@ Tribes evolve based on a random dice roll. Effectively, they're playing a pseudo
 
 Tribes can declare war on guilds that negatively cross their paths...
 
-Should tribe members carry dog tags that can be looted as proof for killing them? So, rather than Kill 10 Renegades, you can just bring tags to an enemy tribe and they'll reward you.
+Should tribe members carry dog tags that can be looted as proof for killing them? So, rather than Kill 10 Renegades, you can just bring tags to an enemy tribe and they'll reward you. Different rate tags for different tribe member levels.
