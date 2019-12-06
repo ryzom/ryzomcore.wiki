@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-06T09:02:56.686Z
+date: 2019-12-06T09:03:33.412Z
 tags: 
 ---
 
@@ -153,4 +153,4 @@ Custom placed tiles could be detached from the standard tiles without issue, to 
 
 Tribes evolve based on a random dice roll. Effectively, they're playing a pseudo turn based board game in the background, invisible to the player. Major decisions such as invasions are triggered by a dice roll which is done each tick. On average a major decision should be initiated every four hours, may be adjustable. Response decisions can be processed independently based on triggers, for example, when a tribe has a set number of tribe members killed by another tribe. Can effectively be handled by a random dice roll any time tribe members are killed by another tribe.
 
-Tribes can declare war on guilds...
+Tribes can declare war on guilds that negatively cross their paths...
