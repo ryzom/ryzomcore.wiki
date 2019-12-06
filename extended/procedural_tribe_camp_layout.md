@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-06T08:47:23.101Z
+date: 2019-12-06T09:00:54.377Z
 tags: 
 ---
 
@@ -76,6 +76,7 @@ Tile layouts may deviate from the generic rules. A _BBB_ layout may serve nicely
 
 * **Camp Tiles**: Tiles which are part of the camp, connecting to other camp tiles.
 * **Guard Tiles**: Tiles which are outside of the camp, containing a guard unit. These are lighter in dressing than Camp tiles, and can be directly upgraded to a camp tile with guard function.
+* **Forage Tiles**: Tiles which are outside of the camp, containing a foraging unit, along with a light guard. Can be upgraded to a Farm camp tile. Ideally situated on strategic deposits (mission materials).
 
 ## Camp Tiles
 
@@ -86,6 +87,7 @@ Several functions need to be provided by camp tiles.
 * **Craft**: Craft area, item market, generally next to storage.
 * **Decor**: Chill area, campfire.
 * **Residential**: Residential area, tent.
+* **Farm**: Forage, strategic.
 
 A tribe camp needs at minimum the altar. The altar itself has guards of the higher powers inside the tile. If this tile is overtaken, it is immediately rebuilt elsewhere by the higher powers, without tribe members. The tribe leader may respawn there after some time.
 
@@ -100,6 +102,12 @@ Following the same design rules as the Camp tiles, but without the fence or gate
 ![guard_tiles.png](/extended/guard_tiles.png)
 
 Once a camp grows to contain a guard tile, it can be upgraded into a camp tile. When the camp grows towards an existing guard tile, it follows the same rules, with the gate of the new camp tile connecting to one of the gates of the guard tile.
+
+## Forage Tiles
+
+Similar mechanic to Guard tiles, spawned at a distance outside of tribe camp. Constructable area of the tile may contain some storage box decors.
+
+Tribe foragers may forage at these preferentially, or at any other deposits. Strategic mechanism to assert control over a resource early on.
 
 # Notes
 
@@ -142,3 +150,5 @@ Abandoned tiles must have all fences removed to avoid pathfinding issues.
 This needs to integrate with leveldesign cities. Large cities could be considered as one detached tile with special rules of access and takeover. Should central city be safe or not? Or nearly safe? Move all the cities fairly to different level areas? Add more cities?
 
 Custom placed tiles could be detached from the standard tiles without issue, to fit in specific areas. It doesn't break the camp placement algorithm. Need to flag the detached gates, though, since it affects pathfinding.
+
+Tribes evolve based on a random dice roll. Effectively, they're playing a pseudo turn based board game in the background, invisible to the player. Major decisions such as invasions are triggered by a dice roll which is done each tick. On average a major decision should be initiated every four hours, may be adjustable. Response decisions can be processed independently based on triggers, for example, a tribe has a set number of tribe members killed by another tribe. Can effectively be handled by a random dice roll any time tribe members are killed by another tribe.
