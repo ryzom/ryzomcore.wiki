@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-06T04:08:38.919Z
+date: 2019-12-06T08:47:23.101Z
 tags: 
 ---
 
@@ -140,3 +140,5 @@ Tribe script specifies the build order of individual elements of a camp tile.
 Abandoned tiles must have all fences removed to avoid pathfinding issues.
 
 This needs to integrate with leveldesign cities. Large cities could be considered as one detached tile with special rules of access and takeover. Should central city be safe or not? Or nearly safe? Move all the cities fairly to different level areas? Add more cities?
+
+Custom placed tiles could be detached from the standard tiles without issue, to fit in specific areas. It doesn't break the camp placement algorithm. Need to flag the detached gates, though, since it affects pathfinding.
