@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-06T12:38:21.681Z
+date: 2019-12-08T23:35:24.629Z
 tags: 
 ---
 
@@ -160,3 +160,7 @@ Should tribe members carry dog tags that can be looted as proof for killing them
 Colored weapons?
 
 In a way, long-running missions will need to be autonomous programs, detached from a mission giver. Mission givers may die at any time, so the mission should direct the player to any NPC of the appropriate rank to continue. Most tasks (supply, eliminate, ...) should not require missions to be active.
+
+When a tribe is defeated, including the teleporter, the teleport will immediately be spawned at another tile, at a safe distance from the existing one. Upon random dice roll, when the tribe chief respawns, the teleport is moved as well, to avoid any spawn camping.
+
+Tribe scripts need access to season, time of day, etcetera, in order to have tribe behaviour differ throughout time.
