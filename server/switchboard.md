@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T04:04:15.584Z
+date: 2019-12-13T04:08:47.259Z
 tags: 
 ---
 
@@ -31,8 +31,4 @@ Generally, each channel on the connection is assumed to be a single stream with 
 
 # Auth Utility Notes
 
-Upon connection, the auth server sends a random salt, unencrypted, to the connected service. The connecting service responds with a symmetric key, XORd with the random salt, encrypted using the public key of the auth server, ensuring the encrypted symmetric key cannot be simply used by a repeater.
-
-~~Connecting server sends a symmetric key to the auth service, encrypted using the known public key. The auth service decodes the symmetric key using it's private key. Then the auth service sends a random value ~~
-
-~~Auth server sends a random symmetric key, encrypted by it's assymetric key, to the connecting service. The service decodes the key using the known decoding key from the Auth server~~
+For validating connection between services. Upon connection, the auth server sends a random salt, unencrypted, to the connected service. The connecting service responds with a symmetric key, XORd with the random salt, encrypted using the public key of the auth server, ensuring the encrypted symmetric key cannot be simply used by a repeater. The connecting service also sends its connection passphrase, encrypted using the established symmetric key. The auth service responds with a signed connection token that contains the connection rights of the service, encrypted with the symmetric key. The signed token can be verified using the auth service public key.
