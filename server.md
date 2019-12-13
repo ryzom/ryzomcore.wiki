@@ -2,7 +2,7 @@
 title: NeL and Ryzom Core Server Reference
 description: 
 published: true
-date: 2019-12-13T00:46:40.651Z
+date: 2019-12-13T00:49:45.059Z
 tags: 
 ---
 
@@ -12,7 +12,9 @@ Programming reference for all NeL, NeLNS, and Ryzom Core services.
 
 ## Management
 
-* **NS** - _Naming Service_: Announces availability of services to each other by name, essential for services to reach each other easily. Used for services within a single shard.
+* [**NS** - _Naming Service_](ns): Announces availability of services to each other by name, essential for services to reach each other easily. Used for services within a single shard.
+* [**AS** - _Admin Service_](as): Provides an interface between the web administration and services. Also currently implements the AES, the Admin Executor Service, which provides local access to each physical machine.
+* [**WS** - _Welcome Service_](ws): Interface between web login and frontend services. Specifies shard availability.
 
 
 
