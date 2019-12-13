@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T06:01:43.647Z
+date: 2019-12-13T06:10:46.657Z
 tags: 
 ---
 
@@ -43,7 +43,7 @@ Upon disconnection from a naming service the existing cluster is retained, and u
 
 A service may programatically connect to multiple additional naming services, to allow connecting to remote namespaces. One namespace will be the default, and does not need a name, the others must be accessed by name.
 
-Naming service assigns a numeric service ID for each service, and one for each host.
+Naming service assigns a numeric service ID for each service, and one for each host. The numeric ID is used as a single integer composed of two 16bit integers. A service ID by itself is unique, but the host ID is always included, to reduce the chance of re-use conflicts.
 
 NUS, nel_naming_utility_service.exe
 
