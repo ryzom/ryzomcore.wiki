@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T03:42:04.540Z
+date: 2019-12-13T03:44:49.602Z
 tags: 
 ---
 
@@ -24,3 +24,7 @@ The current goal of this new protocol is to...
 In the current NeL network services, each server executable contains a single service with a set of message callbacks it will respond to. Each service connects with the Naming Service in order to discover other services. Messages are sent simply by naming the target service, and providing the message name. The system is inherently low-configuration, as theoretically only the NS needs to be provided for a service to join the cluster.
 
 A module layer was built on top of this, using interfaces generated from XML files, which effectively pipes an entirely new mechanism on top of a single message callback, also bypassing the NS, and introducing it's own connection mechanisms. This system is not as straightforward, and is complicated by proxying through the older system, but shows the need for services to expose separable modules, or interfaces, rather than being single instanced. Additionally, allowing multiple services to be exposed over a single connection also allows transparent proxies to expose subsets of services to other remote connections.
+
+# Developer Notes
+
+Generally, each channel on the connection is assumed to be a single stream with TCP-like guarantees. Independent messages are sent sequentially over the same single channel. In some cases, in case the QUIC protocol would be used, individual messages could be given an out-of-order flag to specify that their message chain may be on a separate stream from the channel itself.
