@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T04:36:52.747Z
+date: 2019-12-13T04:37:09.318Z
 tags: 
 ---
 
@@ -41,4 +41,4 @@ The auth utility service will be advertised by the naming utility service to una
 
 Upon disconnection from a naming service the existing cluster is retained, and upon reconnection the difference in reported state is pushed through. That is, when the naming service is disconnected no UP or DOWN messages will be received for services. A single ALL message is sent upon connection to sync the entire name set.
 
-A service may connect to multiple naming services, to allow connecting to remote namespaces. One namespace will be the default, the others must be accessed by name.
+A service may connect to multiple additional naming services, to allow connecting to remote namespaces. One namespace will be the default, and does not need a name, the others must be accessed by name.
