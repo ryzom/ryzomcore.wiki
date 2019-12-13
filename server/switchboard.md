@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T06:26:50.982Z
+date: 2019-12-13T06:27:13.996Z
 tags: 
 ---
 
@@ -168,7 +168,7 @@ ITalkService^ service = rc ITalkService(); // Create an instance of a service, w
 switchboard->registerService('api', service);
 ```
 
-# Implementing a micro service
+## Implementing a micro service
 MicroService may connect to other services, ITalkService implements those functionalities.
 
 ```
