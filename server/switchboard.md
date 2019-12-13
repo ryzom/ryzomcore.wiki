@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T05:56:47.097Z
+date: 2019-12-13T06:01:10.769Z
 tags: 
 ---
 
@@ -45,9 +45,19 @@ A service may programatically connect to multiple additional naming services, to
 
 Naming service assigns a numeric service ID for each service, and one for each host.
 
+NUS, nel_naming_utility_service.exe
+
 # Bridge Utility Notes
 
 Effectively pretends to be the legacy NS for old services, proxies connections for new services. Possibly could also proxy the module stuff, but unlikely. Legacy services will see incoming messages as coming from BUS. Services may subscribe a message identifier prefix with BUS, that legacy services may use to send to new services through BUS. Or may be separate from legacy NS and actually set up a tcp listener for each service that wants to be advertised.
+
+BUS, nel_bridge_utility_service.exe
+
+# Combined Utility Notes
+
+Executable that combines all utility services in one, simplifying debugging.
+
+nel_utility_services.exe
 
 # Developer Notes
 
