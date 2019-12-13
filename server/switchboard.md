@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T04:42:51.472Z
+date: 2019-12-13T04:45:37.362Z
 tags: 
 ---
 
@@ -43,4 +43,4 @@ Upon disconnection from a naming service the existing cluster is retained, and u
 
 A service may programatically connect to multiple additional naming services, to allow connecting to remote namespaces. One namespace will be the default, and does not need a name, the others must be accessed by name.
 
-Naming service assigns a numeric service ID for each service.
+Naming service assigns a numeric service ID for each service, and one for each host.
