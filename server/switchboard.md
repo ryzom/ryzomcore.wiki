@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T04:50:30.611Z
+date: 2019-12-13T04:50:52.237Z
 tags: 
 ---
 
@@ -47,7 +47,7 @@ Naming service assigns a numeric service ID for each service, and one for each h
 
 # Bridge Utility Notes
 
-Effectively pretends to be the legacy NS for old services, proxies connections for new services.
+Effectively pretends to be the legacy NS for old services, proxies connections for new services. Possibly could also proxy the module stuff.
 
 # DeveloperNotes
 
