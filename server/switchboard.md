@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T06:30:36.396Z
+date: 2019-12-13T06:43:30.064Z
 tags: 
 ---
 
@@ -37,6 +37,8 @@ The service connection is assumed to be unencrypted. For validating connection r
 
 The auth utility service will be advertised by the naming utility service to unauthenticated services. A service will reconnect to the NUS with the authentication when it has been granted.
 
+AUTHS, 'authserv', nel_auth_service.exe
+
 # Naming Utility Notes
 
 Upon disconnection from a naming service the existing cluster is retained, and upon reconnection the difference in reported state is pushed through. That is, when the naming service is disconnected no UP or DOWN messages will be received for services. A single ALL message is sent upon connection to sync the entire name set.
@@ -45,7 +47,8 @@ A service may programatically connect to multiple additional naming services, to
 
 Naming service assigns a numeric service ID for each service, and one for each host. The numeric ID is used as a single integer composed of two 16bit integers. A service ID by itself is unique, but the host ID is always included, to reduce the chance of re-use conflicts.
 
-NUS, nel_naming_utility_service.exe
+~~NUS, nel_naming_utility_service.exe~~
+DS, 'discover', nel_discovery_service.exe
 
 # Bridge Utility Notes
 
