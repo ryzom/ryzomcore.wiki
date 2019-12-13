@@ -2,7 +2,7 @@
 title: NeL and Ryzom Core Server Reference
 description: 
 published: true
-date: 2019-12-13T01:48:26.290Z
+date: 2019-12-13T03:20:11.821Z
 tags: 
 ---
 
@@ -29,3 +29,5 @@ Programming reference for all NeL, NeLNS, and Ryzom Core services.
 # Developer Notes
 
 There's some duplication in the upper level mechanism for 'service modules' with the service system. It's quite weird. We may need to refactor the whole NLNET.
+
+* [**Switchboard**](switchboard): Network protocol proposal
