@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T04:09:35.054Z
+date: 2019-12-13T04:14:27.516Z
 tags: 
 ---
 
@@ -31,4 +31,6 @@ Generally, each channel on the connection is assumed to be a single stream with 
 
 # Auth Utility Notes
 
-The service connection is assumed to be unencrypted. For validating connection between services. Upon connection, the auth server sends a random salt, unencrypted, to the connected service. The connecting service responds with a symmetric key, XORd with the random salt, encrypted using the public key of the auth server, ensuring the encrypted symmetric key cannot be simply used by a repeater. The connecting service also sends its connection passphrase, encrypted using the established symmetric key. The auth service responds with a signed connection token that contains the connection rights of the service, encrypted with the symmetric key. The signed token can be verified using the auth service public key.
+The service connection is assumed to be unencrypted. For validating connection between services. The connecting service sends a random symmetric key, encrypted using the public key of the auth server. The connecting service also sends its connection passphrase, encrypted using the previously symmetric key. The auth service responds with a signed connection token that contains the connection rights of the service, encrypted with the symmetric key. The auth service does not assume that the connection is authenticated, the connecting server needs to use the decrypted token with other services. The signed token can be verified using the auth service public key.
+
+The auth utility service will be advertised by the naming utility service to unauthenticated services.
