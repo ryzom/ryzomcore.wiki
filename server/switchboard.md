@@ -2,19 +2,25 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T03:36:11.513Z
+date: 2019-12-13T03:42:04.540Z
 tags: 
 ---
+
+#
 
 Based on the shown need to include multiple services, dynamically instanced, within the same executable process; the demonstrated simplicity of the NeL Network Services' messaging and Naming Service mechanism; and the usability issues of the module system that was introduced alongside Ring; this document proposes a new networking protocol and complementary utilities to simplify the development and management of Ryzom services.
 
 The current goal of this new protocol is to...
 * multiplex multiple services, or interfaces, over each single connection,
+* simplify the discovery of network services accross shard boundaries,
 * add a security handshake, 
 * be more friendly towards modern web programming languages,
 * remain a low overhead protocol,
-* provide a compatiblity bridge utility service between old services,
+* be implementable on top of different transport protocols,
+* and provide a compatiblity bridge utility service between old services.
 
 # Background
 
 In the current NeL network services, each server executable contains a single service with a set of message callbacks it will respond to. Each service connects with the Naming Service in order to discover other services. Messages are sent simply by naming the target service, and providing the message name. The system is inherently low-configuration, as theoretically only the NS needs to be provided for a service to join the cluster.
+
+A module layer was built on top of this, using interfaces generated from XML files, which effectively pipes an entirely new mechanism on top of a single message callback, also bypassing the NS, and introducing it's own connection mechanisms. This system is not as straightforward, and is complicated by proxying through the older system, but shows the need for services to expose separable modules, or interfaces, rather than being single instanced. Additionally, allowing multiple services to be exposed over a single connection also allows transparent proxies to expose subsets of services to other remote connections.
