@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T05:03:04.355Z
+date: 2019-12-13T05:49:52.126Z
 tags: 
 ---
 
@@ -47,9 +47,9 @@ Naming service assigns a numeric service ID for each service, and one for each h
 
 # Bridge Utility Notes
 
-Effectively pretends to be the legacy NS for old services, proxies connections for new services. Possibly could also proxy the module stuff, but unlikely.
+Effectively pretends to be the legacy NS for old services, proxies connections for new services. Possibly could also proxy the module stuff, but unlikely. Legacy services will see incoming messages as coming from BUS. Services may subscribe a message identifier prefix with BUS, that legacy services may use to send to new services through BUS.
 
-# DeveloperNotes
+# Developer Notes
 
 * **IBlobStream**: General interface for any two-way messaging stream.
 * **Multiplexer**: Implements the channel multiplexer. Multiplexes multiple IBlobStream over a single IBlobStream, two-ways.
