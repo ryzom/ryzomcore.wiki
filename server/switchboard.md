@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T04:51:24.572Z
+date: 2019-12-13T04:55:12.456Z
 tags: 
 ---
 
@@ -52,3 +52,5 @@ Effectively pretends to be the legacy NS for old services, proxies connections f
 # DeveloperNotes
 
 * **IBlobStream**: General interface for any two-way messaging stream.
+* **Multiplexer**: Implements the channel multiplexer. Multiplexes multiple IBlobStream over a single IBlobStream, two-ways.
+* **Messaging**: Implements the message chain and callback handling.
