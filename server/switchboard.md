@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T03:53:21.684Z
+date: 2019-12-13T04:04:15.584Z
 tags: 
 ---
 
@@ -28,3 +28,11 @@ A module layer was built on top of this, using interfaces generated from XML fil
 # Developer Notes
 
 Generally, each channel on the connection is assumed to be a single stream with TCP-like guarantees. Independent messages are sent sequentially over the same single channel. In some cases, in case the QUIC protocol would be used, individual messages could be given an out-of-order flag to specify that their message chain may be on a separate stream from the channel itself. When using WebSocket as the backing protocol, each message and channel is transmitted over a single WebSocket connection.
+
+# Auth Utility Notes
+
+Upon connection, the auth server sends a random salt, unencrypted, to the connected service. The connecting service responds with a symmetric key, XORd with the random salt, encrypted using the public key of the auth server, ensuring the encrypted symmetric key cannot be simply used by a repeater.
+
+~~Connecting server sends a symmetric key to the auth service, encrypted using the known public key. The auth service decodes the symmetric key using it's private key. Then the auth service sends a random value ~~
+
+~~Auth server sends a random symmetric key, encrypted by it's assymetric key, to the connecting service. The service decodes the key using the known decoding key from the Auth server~~
