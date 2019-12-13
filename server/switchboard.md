@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T06:27:13.996Z
+date: 2019-12-13T06:29:07.988Z
 tags: 
 ---
 
@@ -61,7 +61,7 @@ nel_utility_services.exe
 
 # Developer Notes
 
-* **IBlobStream**: General interface for any two-way messaging stream.
+* **IBlobStream**: General interface for any two-way messaging stream. Usually subclasses will have a constructor with an IBlobStream or other object to which to forward data, and an IBlobStream which will receive data.
 * **Multiplexer**: Implements the channel multiplexer. Multiplexes multiple IBlobStream over a single IBlobStream, two-ways.
 * **Messaging**: Implements the message chain and callback handling.
 
