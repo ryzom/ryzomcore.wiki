@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T04:29:49.803Z
+date: 2019-12-13T04:33:38.610Z
 tags: 
 ---
 
@@ -28,6 +28,8 @@ A module layer was built on top of this, using interfaces generated from XML fil
 # Developer Notes
 
 Generally, each channel on the connection is assumed to be a single stream with TCP-like guarantees. Independent messages are sent sequentially over the same single channel. In some cases, in case the QUIC protocol would be used, individual messages could be given an out-of-order flag to specify that their message chain may be on a separate stream from the channel itself. When using WebSocket as the backing protocol, each message and channel is transmitted over a single WebSocket connection.
+
+For reusing channel numbers, a good strategy is that when a channel number is generated that is already in use, to skip forward by a random value to skip possible blocks of used numbers. Need to make the channel number range configurable for testing purposes.
 
 # Auth Utility Notes
 
