@@ -2,7 +2,7 @@
 title: Server Preparation
 description: 
 published: true
-date: 2020-01-28T09:11:11.842Z
+date: 2020-01-28T09:15:11.123Z
 tags: 
 ---
 
@@ -159,4 +159,5 @@ passwd nevrax
 ```
 
 # Next
+* [Install Dependencies](install_dependencies)
 * [Install Patchman](install_patchman)
