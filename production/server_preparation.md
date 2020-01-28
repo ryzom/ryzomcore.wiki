@@ -2,7 +2,7 @@
 title: Server Preparation
 description: 
 published: true
-date: 2020-01-28T08:42:40.321Z
+date: 2020-01-28T08:44:49.472Z
 tags: 
 ---
 
@@ -32,3 +32,14 @@ If the hostname is not correct, put the non-FQDN hostnqme in `/etc/hostname`, an
 ```
 123.123.123.123 demo.ryzom.dev demo
 ```
+
+# Security
+
+Add your public key. Ensure password authentication is disabled.
+
+```
+nano ~/.ssh/authorized_keys
+```
+
+Paste your public key into `authorized_keys` if it's not there yet.
+
