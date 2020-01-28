@@ -2,7 +2,7 @@
 title: Server Preparation
 description: 
 published: true
-date: 2020-01-28T09:04:30.277Z
+date: 2020-01-28T09:10:05.188Z
 tags: 
 ---
 
@@ -120,7 +120,7 @@ All of the above (except creating swap space) can be done by running this script
 curl -sSL https://raw.githubusercontent.com/nbspou/scripts/master/provision_root_base_light.sh | bash
 ```
 
-Disable overcommit checks and disable huge pages.
+Disable overcommit checks and disable transparent huge pages.
 
 ```
 sysctl vm.overcommit_memory=1
@@ -157,3 +157,6 @@ To add sudo access through password (not necessary, nor recommended, but handy):
 usermod -aG sudo nevrax
 passwd nevrax
 ```
+
+# Next
+* [Install Patchman](install_patchman)
