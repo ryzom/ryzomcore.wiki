@@ -2,7 +2,7 @@
 title: Server Preparation
 description: 
 published: true
-date: 2020-01-28T08:44:49.472Z
+date: 2020-01-28T08:49:10.710Z
 tags: 
 ---
 
@@ -33,13 +33,29 @@ If the hostname is not correct, put the non-FQDN hostnqme in `/etc/hostname`, an
 123.123.123.123 demo.ryzom.dev demo
 ```
 
+Reboot if you made any changes.
+
 # Security
 
 Add your public key. Ensure password authentication is disabled.
+
+Paste your public key into `authorized_keys` if it's not there yet.
 
 ```
 nano ~/.ssh/authorized_keys
 ```
 
-Paste your public key into `authorized_keys` if it's not there yet.
+Disable password authentication.
 
+```
+sudo nano /etc/ssh/sshd_config
+```
+
+```
+PasswordAuthentication no
+```
+
+Reboot if you made any changes.
+
+## Reference
+* http://raspi.tv/2012/how-to-set-up-keys-and-disable-password-login-for-ssh-on-your-raspberry-pi
