@@ -2,11 +2,13 @@
 title: Production
 description: 
 published: true
-date: 2020-01-28T08:33:10.299Z
+date: 2020-01-28T09:16:04.729Z
 tags: 
 ---
 
 # Notes
 
-[Server Preparation](server_preparation)
-[Service Layout](service_layout)
+* [Server Preparation](server_preparation)
+* [Install Dependencies](install_dependencies)
+* [Install Patchman](install_patchman)
+* [Service Layout](service_layout)
