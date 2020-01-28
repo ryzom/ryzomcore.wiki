@@ -2,7 +2,7 @@
 title: Server Preparation
 description: 
 published: true
-date: 2020-01-28T08:49:10.710Z
+date: 2020-01-28T09:04:30.277Z
 tags: 
 ---
 
@@ -35,7 +35,7 @@ If the hostname is not correct, put the non-FQDN hostnqme in `/etc/hostname`, an
 
 Reboot if you made any changes.
 
-# Security
+# SSH
 
 Add your public key. Ensure password authentication is disabled.
 
@@ -59,3 +59,101 @@ Reboot if you made any changes.
 
 ## Reference
 * http://raspi.tv/2012/how-to-set-up-keys-and-disable-password-login-for-ssh-on-your-raspberry-pi
+
+# Optimizations
+
+Set the time to UTC
+
+```
+timedatectl set-timezone UTC
+```
+
+Check if you have swap space using `free -h`, create swap space using the following commands if not.
+
+```
+fallocate -l 8G /swapfile
+chmod 600 /swapfile
+mkswap /swapfile
+swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+
+swapon --show
+free -h
+```
+
+Adjust swap behaviour.
+
+```
+sysctl vm.swappiness=10
+echo 'vm.swappiness=10' | sudo tee -a /etc/sysctl.conf
+
+sysctl vm.vfs_cache_pressure=50
+echo 'vm.vfs_cache_pressure=50' | sudo tee -a /etc/sysctl.conf
+```
+
+Install some useful packages.
+
+```
+apt-get install build-essential git mercurial cmake -y
+apt-get install prometheus-node-exporter -y
+apt-get install nano screen command-not-found psmisc -y
+apt-get remove vim -y
+```
+
+Get rid of any bashrc customizations.
+
+```
+/bin/cp /etc/skel/.bashrc ~/
+source ~/.bashrc
+```
+
+Generate a private and public key for the current user.
+
+```
+yes "y" | ssh-keygen -t rsa -N "" -C $HOSTNAME"-"$USER -f ~/.ssh/id_rsa
+cat ~/.ssh/id_rsa.pub
+```
+
+All of the above (except creating swap space) can be done by running this script instead:
+
+```
+curl -sSL https://raw.githubusercontent.com/nbspou/scripts/master/provision_root_base_light.sh | bash
+```
+
+Disable overcommit checks and disable huge pages.
+
+```
+sysctl vm.overcommit_memory=1
+echo 'vm.overcommit_memory=1' | sudo tee -a /etc/sysctl.conf
+
+wget https://raw.githubusercontent.com/nbspou/scripts/master/data/disable-transparent-hugepage
+mv disable-transparent-hugepage /etc/init.d/disable-transparent-hugepages
+chmod 755 /etc/init.d/disable-transparent-hugepages
+/etc/init.d/disable-transparent-hugepages start
+update-rc.d disable-transparent-hugepages defaults
+```
+
+Reboot.
+
+## References
+* https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04
+* https://docs.mongodb.com/manual/tutorial/transparent-huge-pages/
+* https://redis.io/topics/admin
+
+# Accounts
+
+If you don't have your own account on the box yet, create one.
+
+Additionally, create a `nevrax` account, which is the one that will be used to run all of the NeL and Ryzom Core services.
+
+From root, just run
+```
+curl -sSL https://raw.githubusercontent.com/nbspou/scripts/master/provision_root_adduser.sh | bash -s nevrax
+```
+
+To add sudo access through password (not necessary, nor recommended, but handy):
+
+```
+usermod -aG sudo nevrax
+passwd nevrax
+```
