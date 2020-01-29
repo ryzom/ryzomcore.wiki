@@ -2,7 +2,7 @@
 title: Server Preparation
 description: 
 published: true
-date: 2020-01-29T11:00:04.822Z
+date: 2020-01-29T11:12:55.886Z
 tags: 
 ---
 
@@ -111,7 +111,7 @@ Install some useful packages.
 ```
 apt-get install build-essential git mercurial cmake -y
 apt-get install prometheus-node-exporter -y
-apt-get install nano screen command-not-found psmisc -y
+apt-get install nano screen command-not-found psmisc htop -y
 apt-get remove vim -y
 ```
 
