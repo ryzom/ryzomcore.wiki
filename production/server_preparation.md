@@ -2,11 +2,24 @@
 title: Server Preparation
 description: 
 published: true
-date: 2020-01-29T10:49:07.798Z
+date: 2020-01-29T10:56:54.141Z
 tags: 
 ---
 
 This applies when adding a server to your server park. It's recommended to use dedicated servers for your game services, and VMs for administrative and storage services.
+
+# Recommendations
+* Hetzner: https://www.hetzner.com/dedicated-rootserver/matrix-ax
+  * AX41-NVMe or any server from server auction with SSD and 8000+ benchmark.
+  * Lowest VMs for admin and storage services.
+  * VMs for public facing web services.
+* OVH
+  * Dedicated server.
+  * VMs.
+* DigitalOcean
+  * Spaces (S3 storage) with CDN for patch distribution
+  * VMs for development.
+  * VMs for public facing website.
 
 # Hostname
 
