@@ -2,7 +2,7 @@
 title: Server Preparation
 description: 
 published: true
-date: 2020-01-29T10:57:16.547Z
+date: 2020-01-29T11:00:04.822Z
 tags: 
 ---
 
@@ -30,7 +30,7 @@ Your server must have a public IP with an attached subdomain. The forward and re
 
 *Tip*: For DigitalOcean VMs, create the VM with the FQDN as name. It will configure the VM correctly. Only the domain name record will need to be updated.
 
-The follozing command must return a non-FQDN hostname, for example `demo`.
+The following command must return a non-FQDN hostname, for example `demo`.
 
 ```
 hostname
