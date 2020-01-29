@@ -2,7 +2,7 @@
 title: Server Preparation
 description: 
 published: true
-date: 2020-01-29T10:56:54.141Z
+date: 2020-01-29T10:57:16.547Z
 tags: 
 ---
 
@@ -10,7 +10,7 @@ This applies when adding a server to your server park. It's recommended to use d
 
 # Recommendations
 * Hetzner: https://www.hetzner.com/dedicated-rootserver/matrix-ax
-  * AX41-NVMe or any server from server auction with SSD and 8000+ benchmark.
+  * AX41-NVMe or any server from server auction with SSD and 8000+ benchmark is sufficient to run one or two full shards.
   * Lowest VMs for admin and storage services.
   * VMs for public facing web services.
 * OVH
