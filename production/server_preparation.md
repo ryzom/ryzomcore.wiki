@@ -2,9 +2,11 @@
 title: Server Preparation
 description: 
 published: true
-date: 2020-01-28T09:17:09.505Z
+date: 2020-01-29T10:48:33.864Z
 tags: 
 ---
+
+This applies when adding a server to your server park. It's recommended to use a dedicated server for your game services, and VMs for administrative and storage services.
 
 # Hostname
 
