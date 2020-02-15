@@ -2,11 +2,12 @@
 title: Production
 description: 
 published: true
-date: 2020-02-15T06:32:50.221Z
+date: 2020-02-15T06:33:57.500Z
 tags: 
 ---
 
-# Notes Flow
+# Process guides
+## Add a physical server
 
 * [Server Preparation](server_preparation)
 * [Install Dependencies](install_dependencies)
