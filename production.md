@@ -2,12 +2,12 @@
 title: Production
 description: 
 published: true
-date: 2020-02-15T06:33:57.500Z
+date: 2020-02-15T06:41:51.281Z
 tags: 
 ---
 
 # Process guides
-## Add a physical server
+## Add a physical server or VM
 
 * [Server Preparation](server_preparation)
 * [Install Dependencies](install_dependencies)
