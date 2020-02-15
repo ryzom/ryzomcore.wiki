@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2020-02-15T06:32:28.817Z
+date: 2020-02-15T06:34:42.981Z
 tags: 
 ---
 
@@ -29,6 +29,8 @@ sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-8 60
 # Notes
 
 Lua library version must match with libluabind-dev version.
+
+Development libraries and debugging tools are included for developer convenience in case of release problems.
 
 # Next
 
