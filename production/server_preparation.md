@@ -2,7 +2,7 @@
 title: Server Preparation
 description: 
 published: true
-date: 2020-01-29T11:12:55.886Z
+date: 2020-02-15T07:43:20.932Z
 tags: 
 ---
 
@@ -42,13 +42,29 @@ This command must return the FQDN, for example `demo.ryzom.dev`.
 hostname -f
 ```
 
-If the hostname is not correct, put the non-FQDN hostnqme in `/etc/hostname`, and both the FQDN and non-FQDN hostname in `/etc/hosts` for the public IPv4 and IPv6 addresses, as follows.
+If the hostname is not correct, put the non-FQDN hostname in `/etc/hostname`, and both the FQDN and non-FQDN hostname in `/etc/hosts` for the public IPv4 and IPv6 addresses, as follows.
 
 ```
 123.123.123.123 demo.ryzom.dev demo
 ```
 
 Reboot if you made any changes.
+
+# DNS lookup
+
+Add the common domain name from the FQDN to the DNS resolution configuration. This allows you to reach servers under this domain name using just the hostname, which is what we'll do for convenience and portability.
+
+```
+sudo nano /etc/resolv.conf
+```
+
+Add the `search` line to the end of the configuration file.
+
+```
+nameserver 127.0.0.53
+options edns0
+search ryzom.dev
+```
 
 # SSH
 
