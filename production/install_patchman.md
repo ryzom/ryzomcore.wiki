@@ -2,7 +2,7 @@
 title: Install Patchman
 description: 
 published: true
-date: 2020-02-15T07:08:29.600Z
+date: 2020-02-15T07:14:48.365Z
 tags: 
 ---
 
@@ -29,6 +29,8 @@ If your new host is responsible for serving patches, then `special_patchman_list
 open_spm open
 open_bridge open
 ```
+
+> If you haven't prepared any of the `.cfg` files under `admin_install\patchman` yet, simply copy them from their respective templates, and update the hostnames to point to the server that will serve the patches.
 
 On the Windows build box, run the following build pipeline command.
 ```
