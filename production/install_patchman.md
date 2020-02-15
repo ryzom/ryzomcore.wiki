@@ -2,7 +2,7 @@
 title: Install Patchman
 description: 
 published: true
-date: 2020-02-15T06:49:07.351Z
+date: 2020-02-15T07:06:15.290Z
 tags: 
 ---
 
@@ -12,7 +12,33 @@ Once you have [prepared your server](./server_preparation), [installed all depen
 
 Each new server requires a manual initial install of Patchman. The assumed base directory is `/home/nevrax`, using the `nevrax` user that was created during the server preparation.
 
-Upload `patchman_service_local.cfg` into `/home/nevrax` and edit the hostname to match the FQDN hostname of the server.
+## Preparation
+
+Under `admin_install\patchman`, edit the `patchman_list`. Add an additional line containing the domain followed by the server hostname. You can have multiple domains on a single box, if necessary. The following example will run the patchman configuration `patchman_service.open.cfg` on hostname `demo` and `open`.
+
+```
+// domain hostname
+open demo
+open open
+```
+
+If your new host is responsible for serving patches, then `special_patchman_list` should be updated as well. This example will run the `patchman_service.open_bridge.cfg` and `patchman_service.open_spm.cfg` services on hostname `open`, a VM for administration utilities, which happens to have the domain name as hostname for convenience.
+
+```
+// domain_service hostname
+open_spm open
+open_bridge open
+```
+
+On the Windows build box, run the following build pipeline command.
+```
+c1_shard_patch.py -admininstall
+```
+This will create or update the `admin_install.tgz` archive under `T:\bridge_server`.
+
+## Installation
+
+Upload `patchman_service_local.cfg` from `admin_install` into `/home/nevrax` and edit the hostname in the config file to match the hostname of the server (e.g., `demo`, not the FQDN).
 
 Upload `T:\bridge_server\admin_install.tgz` to `/home/nevrax` on the server box and extract it there.
 
@@ -34,7 +60,7 @@ cd bin
 ./startup
 ```
 
-Patchman services store their configuration data under `/home/nevrax/domain`, `/home/nevrax/domain_bridge` and `/home/nevrax/domain_spm`, depending on the configuration.
+Patchman services store their configuration data under `/home/nevrax/[domain]`, `/home/nevrax/[domain]_bridge` and `/home/nevrax/[domain]_spm`, depending on the configuration.
 
 The Patchman services can be stopped using `./admin stop`.
 You can use `screen -r` to monitor the Patchman services manually.
