@@ -2,11 +2,11 @@
 title: Install Patchman
 description: 
 published: true
-date: 2020-02-15T07:06:15.290Z
+date: 2020-02-15T07:07:09.969Z
 tags: 
 ---
 
-Once you have [prepared your server](./server_preparation), [installed all dependencies](./install_dependencies), [configured your server park](./patchman_configuration), and [built a new server patch](./build_server_patch), you can now install a fresh copy of Patchman on any new servers that require it.
+Once you have [prepared your server](./server_preparation) and [installed all dependencies](./install_dependencies), you can install a fresh copy of Patchman on any new servers that require it.
 
 # Initial deployment of Patchman to a server box
 
