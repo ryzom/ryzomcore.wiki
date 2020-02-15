@@ -2,7 +2,7 @@
 title: Install Patchman
 description: 
 published: true
-date: 2020-02-15T07:29:52.885Z
+date: 2020-02-15T07:32:25.045Z
 tags: 
 ---
 
@@ -32,7 +32,7 @@ open_bridge open
 
 > If you haven't prepared any of the `.cfg` files under `admin_install\patchman` yet, simply copy them from their respective templates, and update the hostnames to point to the server that will serve the patches.
 
-> **TODO**: Replace this process with just some CSV files, and a Python script that generates all the cfg files for the current host upon admin launch, so no cfg files have to be made manually.
+> **TODO**: Replace this process with just one CSV file `domain,hostname,service` (e.g. `open,demo,spa`, `open,open,spm`, etc.), and a Python script that generates all the cfg files for the current host upon admin launch, and returns the list to the existing shell script, so no cfg files have to be made manually.
 
 On the Windows build box, run the following build pipeline command.
 ```
