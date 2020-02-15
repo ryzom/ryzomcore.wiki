@@ -2,7 +2,7 @@
 title: Install Patchman
 description: 
 published: true
-date: 2020-02-15T07:14:48.365Z
+date: 2020-02-15T07:19:44.093Z
 tags: 
 ---
 
@@ -34,7 +34,7 @@ open_bridge open
 
 On the Windows build box, run the following build pipeline command.
 ```
-c1_shard_patch.py -admininstall
+c1_shard_patch.py --admininstall
 ```
 This will create or update the `admin_install.tgz` archive under `T:\bridge_server`.
 
