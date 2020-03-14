@@ -2,7 +2,7 @@
 title: Unable to connect to SBS
 description: 
 published: true
-date: 2020-03-14T20:59:51.909Z
+date: 2020-03-14T21:00:05.535Z
 tags: 
 ---
 
@@ -43,4 +43,4 @@ If the TCP service is not available, the SBS service may not have been able to l
 
 This may indicate an authentication issue. If you're using host validation, check the SQL server logs for authentication failures.
 
-> FIXME: If SBS fails to connect to SQL this should show some warning in the status field on the admin panel!
+> **FIXME**: If SBS fails to connect to SQL this should show some warning in the status field on the admin panel!
