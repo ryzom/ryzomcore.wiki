@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2020-03-27T06:01:27.435Z
+date: 2020-03-27T06:14:30.100Z
 tags: 
 ---
 
@@ -11,7 +11,7 @@ tags:
 ## Development Branch
 
 * Multiple shards can now run on a single server, fixed shared memory conflict of Mirror Service
-* Ryzom Ring is functional again, several bugs fixed
+* Ryzom Ring is functional again, several bugs fixed on client and server side
 * Support HTTPS login server
 * User interface windows snap while being dragged
 
