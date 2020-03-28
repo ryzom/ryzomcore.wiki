@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2020-03-27T06:14:49.679Z
+date: 2020-03-28T02:48:06.330Z
 tags: 
 ---
 
@@ -14,6 +14,7 @@ tags:
 * Ryzom Ring is functional again, several bugs fixed on client and server side
 * Support HTTPS login webserver
 * User interface windows snap while being dragged
+* Right click to copy from ingame chat
 
 ## Releases
 
