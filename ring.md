@@ -2,7 +2,7 @@
 title: Ring
 description: 
 published: true
-date: 2020-03-30T23:42:19.186Z
+date: 2020-03-30T23:52:40.342Z
 tags: 
 ---
 
