@@ -2,14 +2,14 @@
 title: Credits
 description: 
 published: true
-date: 2019-11-26T05:20:03.679Z
+date: 2020-03-31T00:27:52.091Z
 tags: 
 ---
 
 * **Nevrax** Providing **NeL** as an open source project.
 * **Winch Gate** Providing **Ryzom** along with its graphics assets as an open source project.
 
-# Contributors
+# Major Contributors
 * **sfb** Documenting NeL. CMake build system. Community leader.
 * **Botanic** _Tempest in the Aether_.
 * **Kaetemi** XAudio2-based sound driver. Streaming sound sources. FXAA anti-aliasing support. Python-based asset build pipeline. Assimp-based graphics exporter. Patchman documentation. OVR DK1 support.
