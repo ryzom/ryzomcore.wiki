@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2020-04-16T06:38:59.281Z
+date: 2020-04-16T06:55:00.324Z
 tags: 
 ---
 
@@ -323,4 +323,12 @@ Change a variable of a player: `changeVar <var> <val>`
 - SMOEAE
 - SMOEAEM
 
+## Commands
+
+- /a setPlayerFame <Faction> <desiredFame>
+  
+### Example 
+
+- Target yourself: /a setPlayerFame Karavan 50
+  
 
