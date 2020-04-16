@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2020-04-16T06:38:02.903Z
+date: 2020-04-16T06:38:33.626Z
 tags: 
 ---
 
@@ -41,7 +41,9 @@ Change a variable of a player: `changeVar <var> <val>`
 
 ### Example
 
+```
 /a changeVar SpeedVariationModifier 1
+```
 
 ## Characteristics prefixes
 
