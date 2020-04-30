@@ -2,7 +2,7 @@
 title: Credits
 description: 
 published: true
-date: 2020-03-31T00:27:52.091Z
+date: 2020-04-30T22:31:48.898Z
 tags: 
 ---
 
@@ -14,7 +14,7 @@ tags:
 * **Botanic** _Tempest in the Aether_.
 * **Kaetemi** XAudio2-based sound driver. Streaming sound sources. FXAA anti-aliasing support. Python-based asset build pipeline. Assimp-based graphics exporter. Patchman documentation. OVR DK1 support.
 * **dfighter** Refactoring of the GUI library. OpenGL3-based graphics driver. Qt-based tool ports. GUI editor.
-* **Nimetu** Enhancing the in-game webbrowser. Cross-platform support.
+* **Nimetu** Enhancing the in-game webbrowser. Music player. Cross-platform support.
 * **Kervala** Cross-platform support.
 * **Ulukyn** _Ryzom Forge_.
 * **SIELA1915** _Khaganat_.
