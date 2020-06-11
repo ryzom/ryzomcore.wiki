@@ -2,7 +2,7 @@
 title: NeL 3ds Max Plugins
 description: 
 published: true
-date: 2019-11-24T12:03:15.615Z
+date: 2020-06-11T17:55:57.512Z
 tags: 
 ---
 
@@ -19,4 +19,4 @@ tags:
 | max2017 | 2017 | 14.x (2015, 2017, 2019) | Yes | Yes | |
 | max2018 | 2018 | 14.x (2015, 2017, 2019) | Yes | Yes | |
 | max2019 | 2019 | 14.x (2015, 2017, 2019) | Yes | Yes | |
-| max2020 | 2020 | 14.x (2015, 2017, 2019) | Yes | Yes | |
+| max2020 | 2020, 2021 | 14.x (2015, 2017, 2019) | Yes | Yes | |
