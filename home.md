@@ -2,13 +2,13 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2020-11-13T09:45:22.324Z
+date: 2020-11-13T23:24:55.664Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:11:24.357Z
 ---
 
-**Ryzom Core** is the open source framework for developing MMORPGs, built upon **NeL**, the Nevrax Library game engine, and published under the [AGPLv3](https://www.gnu.org/licenses/agpl-3.0.en.html) license. Graphics assets from the Ryzom game are available under both the [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) and [Free Art License 1.3](https://www.gnu.org/licenses/fdl-1.3.en.html).
+**Ryzom Core** is the open source framework for developing MMORPGs, built upon **NeL**, the Nevrax Library game engine, and published under the [AGPLv3](https://www.gnu.org/licenses/agpl-3.0.en.html) license. Graphics assets from the Ryzom game are available under both the [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) and [Free Art License 1.3](https://artlibre.org/licence/lal/en/).
 
 > This page is a work in progress. Things are getting organized. Please browse through the archives on the left. The following is a loose collection of notes.
 {.is-info}
