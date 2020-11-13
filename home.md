@@ -2,13 +2,16 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2020-03-31T01:38:34.047Z
+date: 2020-11-13T09:45:22.324Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-24T11:11:24.357Z
 ---
 
 **Ryzom Core** is the open source framework for developing MMORPGs, built upon **NeL**, the Nevrax Library game engine, and published under the [AGPLv3](https://www.gnu.org/licenses/agpl-3.0.en.html) license. Graphics assets from the Ryzom game are available under both the [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) and [Free Art License 1.3](https://www.gnu.org/licenses/fdl-1.3.en.html).
 
 > This page is a work in progress. Things are getting organized. Please browse through the archives on the left. The following is a loose collection of notes.
+{.is-info}
 
 # Community
 
@@ -19,6 +22,7 @@ Support for the **Ryzom game**, operated by Winch Gate, as well as the **Ryzom F
 # Create your world
 
 > We need a Getting Started route for both **NeL**, using the Snowballs demo, and another route for **Ryzom Core**. It's important to advertise NeL as well, as starting out with Ryzom Core is overwhelming, and skips over several essential basics. Ryzom Forge interested folks should be forwarded to the Ryzom Forge team.
+{.is-info}
 
 * [I'm going to make my own game.](start_nel) Using NeL, the Nevrax Library, as your game engine, will help you bring your imagination to life in no time! Except that last 1%, that's like 99% of the time.
 * [My next game will be an MMORPG!](start_core) Enter the brave new world of Ryzom Core, and be overwhelmed by the possibilities and complexities of creating a massively populated world...
