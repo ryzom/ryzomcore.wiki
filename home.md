@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2020-11-13T23:29:04.560Z
+date: 2020-11-13T23:35:19.915Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:11:24.357Z
@@ -38,13 +38,19 @@ Support for the **Ryzom game**, operated by Winch Gate, as well as the **Ryzom F
 
 ## Ryzom Core
 
+> These repositories are currently being cleaned up. A work-in-progress can be found on the ryzomclassic-develop branch, though no support is provided at this moment.
+{.is-warning}
+
 For building your own game.
 
-* [Source Code](https://github.com/ryzom/ryzomcore) (Client and Server)
-* [Graphics](https://github.com/ryzom/ryzomcore-graphics) (Models and Landscapes)
+* [Source Code](https://github.com/ryzom/ryzomcore) (Client and Server — Complete)
+* [Graphics](https://github.com/ryzom/ryzomcore-graphics) (Models and Landscapes — Complete)
 * [Leveldesign](https://github.com/ryzom/ryzomcore-leveldesign) (Demo)
 
 ## Ryzom Forge
+
+> Support for **Ryzom Forge** is provided by Winch Gate, over on **[Ryzom.Chat](chat.ryzom.com)**.
+{.is-info}
 
 To contribute to the Ryzom game published by Winch Gate.
 
@@ -58,11 +64,11 @@ To contribute to the Ryzom game published by Winch Gate.
 
 # Contribute
 
-To contribute to this Wiki, you need to be a member of [the Ryzom Core organization on GitHub](https://github.com/ryzom). Contact [Kaetemi](kaetemi@gmail.com) to be added.
+To contribute to this Wiki, just sign up through [GitHub](https://github.com/ryzom). Contact [Kaetemi](kaetemi@gmail.com) in case of questions.
 
 # Notice
 
-Documentation on this site is available under both [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) and the [GNU FDL 1.3](https://www.gnu.org/licenses/fdl-1.3.en.html), unless otherwise specified by the source material.
+*Documentation on this site is available under both [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) and the [GNU FDL 1.3](https://www.gnu.org/licenses/fdl-1.3.en.html), unless otherwise specified by the source material.*
 
 ---
 ---
