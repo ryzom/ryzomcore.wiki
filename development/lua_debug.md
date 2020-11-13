@@ -2,7 +2,7 @@
 title: Debugging Lua Scripts
 description: Set up remote debugging for Lua scripts in the Ryzom client
 published: true
-date: 2020-11-13T06:52:53.867Z
+date: 2020-11-13T06:53:39.695Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-13T06:52:53.867Z
@@ -16,7 +16,7 @@ Copy https://raw.githubusercontent.com/pkulchenko/MobDebug/master/src/mobdebug.l
 
 Add `AllowDebugLua = 1;` to the `client.cfg` file.
 
-Build **luasocket** from https://github.com/diegonehab/luasocket, edit `Lua.props` to match the paths of your **Lua** build.
+Build **luasocket** from https://github.com/diegonehab/luasocket, edit `Lua.props` to match the paths of your **Lua** build, then just run the build project.
 
 For example:
 
