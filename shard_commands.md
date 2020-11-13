@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2020-11-13T23:24:38.358Z
+date: 2020-11-13T23:30:35.381Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -80,15 +80,15 @@ Change a variable of a player: `changeVar <var> <val>`
 
 ## Scores
 
-* hit_points
-* stamina
-* sap
-* focus
+* HitPoints
+* Stamina
+* Sap
+* Focus
 
 ### Example
 
 ```
-/a changeVar Basehit_points 100000
+/a changeVar BaseHitPoints 100000
 ```
 
 ## Skill prefixes
