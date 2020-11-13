@@ -2,7 +2,7 @@
 title: Debugging Lua Scripts
 description: Set up remote debugging for Lua scripts in the Ryzom client
 published: true
-date: 2020-11-13T06:53:39.695Z
+date: 2020-11-13T08:26:43.276Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-13T06:52:53.867Z
@@ -45,6 +45,8 @@ Open at least one `.lua` file from the project, otherwise the software will comp
 Start listening in your debugger (Project > Start Debugging Server in ZeroBrane).
 
 Launch the **Ryzom Core** client.
+
+Run `/ah show debug_info` to show the debug console.
 
 Run command `/ah lua require('mobdebug').start()` in the Ryzom client to connect the debugger.
 
