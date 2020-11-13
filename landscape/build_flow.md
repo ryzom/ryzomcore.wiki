@@ -2,8 +2,10 @@
 title: Landscape Build Flow
 description: 
 published: true
-date: 2019-11-26T04:31:52.765Z
+date: 2020-11-13T23:20:26.196Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-26T01:40:24.165Z
 ---
 
 The build flow is separated into two parts. Ecosystem and continent. ~~Smaller continents may depends on assets from main continents, such as tree shapes.~~
