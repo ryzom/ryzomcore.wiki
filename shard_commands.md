@@ -2,8 +2,10 @@
 title: Shard Commands
 description: 
 published: true
-date: 2020-04-16T06:55:00.324Z
+date: 2020-11-13T23:24:38.358Z
 tags: 
+editor: markdown
+dateCreated: 2020-04-16T06:28:26.363Z
 ---
 
 # changeVar
@@ -42,7 +44,7 @@ Change a variable of a player: `changeVar <var> <val>`
 ### Example
 
 ```
-/a changeVar SpeedVariationModifier 1
+/a changeVar SpeedVariationModifier 150
 ```
 
 ## Characteristics prefixes
@@ -54,19 +56,19 @@ Change a variable of a player: `changeVar <var> <val>`
 
 ## Characteristics
 
-* constitution _(HP max)_
-* metabolism _(HP regen)_
-* intelligence _(Sap max)_
-* wisdom _(Sap regen)_
-* strength _(Stamina max)_
-* well_balanced _(Stamina regen)_
-* dexterity _(Focus max)_
-* will _(Focus regen)_
+* Constitution _(HP max)_
+* Metabolism _(HP regen)_
+* Intelligence _(Sap max)_
+* Wisdom _(Sap regen)_
+* Strength _(Stamina max)_
+* WellBalanced _(Stamina regen)_
+* Dexterity _(Focus max)_
+* Will _(Focus regen)_
 
 ### Example
 
 ```
-/a changeVar Baseconsitution 1000
+/a changeVar BaseConstitution 1000
 ```
 
 ## Score prefixes
@@ -96,7 +98,7 @@ Change a variable of a player: `changeVar <var> <val>`
 * Modifier
 
 ## Skills
-
+### Craft
 - SC
 - SCA
 - SCAH
@@ -234,6 +236,9 @@ Change a variable of a player: `changeVar <var> <val>`
 - SCR2R
 - SCR2RE
 - SCR2REM
+
+### Fight
+
 - SF
 - SFM
 - SFM1
@@ -281,6 +286,9 @@ Change a variable of a player: `changeVar <var> <val>`
 - SFR2ALM
 - SFR2AR
 - SFR2ARM
+
+### Harvest
+
 - SH
 - SHF
 - SHFD
@@ -303,6 +311,9 @@ Change a variable of a player: `changeVar <var> <val>`
 - SHFPA
 - SHFPAE
 - SHFPAEM
+
+### Magic
+
 - SM
 - SMD
 - SMDA
@@ -325,10 +336,10 @@ Change a variable of a player: `changeVar <var> <val>`
 
 ## Commands
 
-- /a setPlayerFame <Faction> <desiredFame>
+- /a setFamePlayer <Faction> <desiredFame>
   
 ### Example 
 
-- Target yourself: /a setPlayerFame Karavan 50
+- Target yourself: /a setFamePlayer Karavan 50
   
 
