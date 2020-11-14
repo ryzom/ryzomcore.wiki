@@ -2,7 +2,7 @@
 title: Deploy Server Patch
 description: 
 published: true
-date: 2020-11-14T04:28:41.931Z
+date: 2020-11-14T04:29:09.980Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-14T03:33:58.414Z
@@ -10,7 +10,7 @@ dateCreated: 2020-11-14T03:33:58.414Z
 
 Once you've [prepared your server patch](./build_server_patch), and optionally prepared and pre-published your client patch (TODO: Link), you're ready to deploy the latest version to your servers.
 
-# Upload the patch
+# Upload the server patch
 
 The `c1_shard_patch.py` script, which was run in the previous step, prepared the new patch under `Y:\ryzomcore\pipeline\bridge_server`. Upload this folder to `/home/nevrax/bridge_server` on the VM which is running your [Patchman Bridge](./install_patchman).
 
@@ -38,7 +38,7 @@ Update and restart all patchman services.
 
 If it failed, try again. In case of serious failure (patchman does not come back online, for example), you must shut all shards and services down and [reinstall Patchman services](./install_patchman) to recover.
 
-# Distribute the next patch
+# Distribute the server patch
 
 The server patch can be distributed before shutting down the servers, only if none of the server layout has changed. Otherwise, you will have conflicting configurations, as Patchman is also used to update and deploy live configuration changes.
 
@@ -82,7 +82,7 @@ A backup of your SQL server is also advised.
 
 If you have a client patch, this is the time to publish your client patch version in the NeL domains SQL.
 
-# Install the patch
+# Install the server patch
 
 Hit the **Deploy** button on Patchman to publish all the latest configuration files.
 
