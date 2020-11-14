@@ -2,7 +2,7 @@
 title: Deploy Server Patch
 description: 
 published: true
-date: 2020-11-14T03:54:16.631Z
+date: 2020-11-14T03:54:38.104Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-14T03:33:58.414Z
@@ -51,7 +51,7 @@ The server patch can be distributed before shutting down the servers, only if no
 > Then, hit the **Deploy** button in the Patchman Terminal, before proceeding. This reconfigures all the servers.
 {.is-danger}
 
-To distribute the patch to all servers, issue the following command, substituting **demo** with your domain name, and **000018** with the applicable patch number, as can be found in the `bridge_server` folder.
+To distribute the patch to all servers, issue the following command in the Patchman Terminal, substituting **demo** with your domain name, and **000018** with the applicable patch number, as can be found in the `bridge_server` folder.
 
 ```
 terminal.install demo 000018 
