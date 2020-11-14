@@ -2,7 +2,7 @@
 title: Deploy Server Patch
 description: 
 published: true
-date: 2020-11-14T05:11:10.046Z
+date: 2020-11-14T05:13:12.147Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-14T03:33:58.414Z
@@ -96,3 +96,7 @@ terminal.launch demo 000018
 Verify the status through the admin panel.
 
 The shard will be up and running now. That's it.
+
+# Troubleshooting
+
+[Troubleshooting](/troubleshooting)
