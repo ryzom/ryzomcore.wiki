@@ -2,7 +2,7 @@
 title: Deploy Server Patch
 description: 
 published: true
-date: 2020-11-14T04:30:40.269Z
+date: 2020-11-14T04:55:58.644Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-14T03:33:58.414Z
@@ -56,7 +56,7 @@ To distribute the patch to all servers, issue the following command in the Patch
 terminal.install demo 000018 
 ```
 
-Verify **SPA States**, and wait for all servers in the domain to have finished downloading and unpacking the specified version.
+Verify **SPA States**, and wait for all servers in the domain to have finished downloading and unpacking the specified version. You will see something like `live 17 inst 18 untared` on all the SPAs.
 
 # Shut down the shards
 
