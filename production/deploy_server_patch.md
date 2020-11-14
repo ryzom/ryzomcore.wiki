@@ -2,13 +2,15 @@
 title: Deploy Server Patch
 description: 
 published: true
-date: 2020-11-14T04:55:58.644Z
+date: 2020-11-14T05:10:58.480Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-14T03:33:58.414Z
 ---
 
 Once you've [prepared your server patch](./build_server_patch), and optionally prepared and pre-published your client patch (TODO: Link), you're ready to deploy the latest version to your servers.
+
+This process works for both installing a new server, and for upgrading an existing server.
 
 # Upload the server patch
 
