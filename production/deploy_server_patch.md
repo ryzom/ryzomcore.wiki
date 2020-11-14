@@ -2,7 +2,7 @@
 title: Deploy Server Patch
 description: 
 published: true
-date: 2020-11-14T03:54:38.104Z
+date: 2020-11-14T03:55:14.789Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-14T03:33:58.414Z
@@ -58,4 +58,6 @@ terminal.install demo 000018
 ```
 
 Verify **SPA States**, and wait for all servers in the domain to have finished downloading and extracting the specified version.
+
+# Install the server patch
 
