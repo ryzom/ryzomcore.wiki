@@ -2,7 +2,7 @@
 title: Deploy Server Patch
 description: 
 published: true
-date: 2020-11-14T03:55:14.789Z
+date: 2020-11-14T04:03:18.045Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-14T03:33:58.414Z
@@ -52,12 +52,41 @@ The server patch can be distributed before shutting down the servers, only if no
 {.is-danger}
 
 To distribute the patch to all servers, issue the following command in the Patchman Terminal, substituting **demo** with your domain name, and **000018** with the applicable patch number, as can be found in the `bridge_server` folder.
-
 ```
 terminal.install demo 000018 
 ```
 
 Verify **SPA States**, and wait for all servers in the domain to have finished downloading and extracting the specified version.
 
-# Install the server patch
+# Shut down the shards
 
+If the shards are still running, shut them down now. This is a manual step. (TODO: Patchman should do this.)
+Assuming a domain named **demo**, issue the following commands from `/home/nevrax`, on each server. Shut down the VM with the Shard Unifier last.
+```
+cd bin
+./domain_demo stop
+```
+
+Verify on the web admin panel that all the services have gone offline.
+
+# Make backups
+
+This is a good time to download a backup snapshot of your shards from the Shard Unifier.
+* `/home/nevrax/demo/save_shard_lgs`
+* `/home/nevrax/demo/save_shard_bs`
+* `/home/nevrax/demo/save_shard_www`
+
+A backup of your SQL server is also advised.
+
+# Install the patch
+
+Hit the **Deploy** button on Patchman to publish all the latest configuration files.
+
+Issue the following command to switch over to the patched installation. Adjust as previously described.
+```
+terminal.launch demo 000018
+```
+
+Verify the status through the admin panel.
+
+The shard will be up and running now. That's it.
