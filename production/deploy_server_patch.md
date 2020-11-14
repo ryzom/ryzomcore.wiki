@@ -2,7 +2,7 @@
 title: Deploy Server Patch
 description: 
 published: true
-date: 2020-11-14T04:25:41.298Z
+date: 2020-11-14T04:26:13.359Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-14T03:33:58.414Z
