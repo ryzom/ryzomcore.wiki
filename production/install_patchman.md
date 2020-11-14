@@ -2,8 +2,10 @@
 title: Install Patchman
 description: 
 published: true
-date: 2020-02-15T07:49:07.265Z
+date: 2020-11-14T03:33:50.733Z
 tags: 
+editor: markdown
+dateCreated: 2020-02-15T06:41:38.014Z
 ---
 
 You can install Patchman on any new server that requires it, once you have [prepared your server](./server_preparation) and [installed all dependencies](./install_dependencies).
@@ -44,7 +46,7 @@ This will create or update the `admin_install.tgz` archive under `T:\bridge_serv
 
 Upload `patchman_service_local.cfg` from `admin_install` into `/home/nevrax` and edit the hostname in the config file to match the hostname of the server (e.g., `demo`, not the FQDN).
 
-Upload `T:\bridge_server\admin_install.tgz` to `/home/nevrax` on the server box and extract it there.
+Upload `Y:\ryzomcore\pipeline\bridge_server\admin_install.tgz` to `/home/nevrax` on the server box and extract it there.
 
 ```
 tar zxvf admin_install.tgz
