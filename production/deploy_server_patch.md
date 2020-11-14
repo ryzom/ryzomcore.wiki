@@ -2,7 +2,7 @@
 title: Deploy Server Patch
 description: 
 published: true
-date: 2020-11-14T04:26:13.359Z
+date: 2020-11-14T04:26:27.597Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-14T03:33:58.414Z
@@ -33,7 +33,7 @@ Update and restart all patchman services.
 * **Quit PAMs** to update the bridge file listing, wait for all the services to come back up
 * **Update PAMs**
 * Wait until it says **READY TO RESTART** (or any error state) on all services when hitting **PAM States**
-* Then **Quit PAMs** again to run the upgrade
+* Then **Quit PAMs** again to run the upgrade, wait for all the services to come back up
 * Check **Update PAMs**, to verify if all PAMs are at the latest version correctly, it will say **up to date**
 
 If it failed, try again. In case of serious failure (patchman does not come back online, for example), you must shut all shards and services down and [reinstall Patchman services](./install_patchman) to recover.
