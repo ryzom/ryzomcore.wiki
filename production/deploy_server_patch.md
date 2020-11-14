@@ -2,7 +2,7 @@
 title: Deploy Server Patch
 description: 
 published: true
-date: 2020-11-14T04:26:56.549Z
+date: 2020-11-14T04:28:41.931Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-14T03:33:58.414Z
@@ -77,6 +77,10 @@ This is a good time to download a backup snapshot of your shards from the Shard 
 * `/home/nevrax/demo/save_shard_www`
 
 A backup of your SQL server is also advised.
+
+# Publish the client patch
+
+If you have a client patch, this is the time to publish your client patch version in the NeL domains SQL.
 
 # Install the patch
 
