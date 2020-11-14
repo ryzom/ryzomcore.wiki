@@ -2,7 +2,7 @@
 title: Deploy Server Patch
 description: 
 published: true
-date: 2020-11-14T03:52:18.050Z
+date: 2020-11-14T03:52:45.612Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-14T03:33:58.414Z
@@ -14,7 +14,8 @@ Once you've [prepared your server patch](./build_server_patch), and optionally p
 
 The `c1_shard_patch.py` script, which was run in the previous step, prepared the new patch under `Y:\ryzomcore\pipeline\bridge_server`. Upload this folder to `/home/nevrax/bridge_server` on the VM which is running your [Patchman Bridge](./install_patchman).
 
-> It is recommended to automate this step using `rclone` or `rsync`. The following batch script is provided as an example.
+> It is recommended to automate this step using `rclone` or `rsync`.
+> The following batch script is provided as an example.
 >
 > `rem Remote sfo2 is a DigitalOcean Spaces storage with CDN`
 > `rclone copy "Y:\ryzomcore\pipeline\client_patch\patch" sfo2:ryzom/core/patch --verbose`
