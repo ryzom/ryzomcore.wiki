@@ -2,11 +2,17 @@
 title: Windows Compatibility Targets
 description: 
 published: true
-date: 2019-11-24T12:05:09.307Z
+date: 2020-11-14T00:05:02.652Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-24T12:05:09.307Z
 ---
 
 This table lists the highest running versions available for platforms no longer receiving support updates from the vendor.
+
+* The Ryzom Core client should be compatible with Windows XP and all later versions.
+* The 3ds Max plugins should be compatible with 3ds Max 9 and all later versions.
+* The Ryzom Core server should be compatible with any C++14 and later compilers.
 
 Underlined libraries require custom builds.
 
