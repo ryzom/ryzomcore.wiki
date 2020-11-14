@@ -2,7 +2,7 @@
 title: Deploy Server Patch
 description: 
 published: true
-date: 2020-11-14T04:03:18.045Z
+date: 2020-11-14T04:25:41.298Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-14T03:33:58.414Z
@@ -30,7 +30,7 @@ The `c1_shard_patch.py` script, which was run in the previous step, prepared the
 Launch the patchman terminal. Wait for all the services to connect.
 
 Update and restart all patchman services.
-* **Quit PAMs** to update the bridge file listing
+* **Quit PAMs** to update the bridge file listing, wait for all the services to come back up
 * **Update PAMs**
 * Wait until it says **READY TO RESTART** (or any error state) on all services when hitting **PAM States**
 * Then **Quit PAMs** again to run the upgrade
