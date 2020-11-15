@@ -2,7 +2,7 @@
 title: NeL and Ryzom Core Server Reference
 description: 
 published: true
-date: 2020-11-15T23:31:39.554Z
+date: 2020-11-15T23:40:18.540Z
 tags: 
 editor: markdown
 dateCreated: 2019-12-13T00:40:41.205Z
@@ -27,4 +27,5 @@ Programming reference for all NeL, NeLNS, and Ryzom Core services.
 ## Gameplay
 
 * AIS
-* EGS
+* [**EGS** - Entities Game Service](egs): Responsible for players, guilds, missions, outposts, combat rules, and frankly too many other things.
+* [**FES** - Frontend Service](fes): Player position propagation, network access to clients.
