@@ -1,0 +1,12 @@
+---
+title: Drawing Board
+description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
+published: true
+date: 2020-11-15T23:25:22.912Z
+tags: 
+editor: markdown
+dateCreated: 2020-11-15T23:25:22.912Z
+---
+
+> This space is intended for anyone to share their drafts and ideas for things which could be implemented into NeL or Ryzom Core. There's no guarantee anything in this area will actually be made. The goal is to share, and improve on, ideas. Whether or not you're experienced with any particular aspect of game development, this is the place to turn your ideas into reality.
+{.is-info}
