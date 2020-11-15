@@ -2,7 +2,7 @@
 title: NeL and Ryzom Core Server Reference
 description: 
 published: true
-date: 2020-11-15T23:30:23.360Z
+date: 2020-11-15T23:31:39.554Z
 tags: 
 editor: markdown
 dateCreated: 2019-12-13T00:40:41.205Z
@@ -22,6 +22,7 @@ Programming reference for all NeL, NeLNS, and Ryzom Core services.
 
 * [**TICKS** - _Tick Service_](ts): Synchronize time between services.
 * [**MS** - _Mirror Service_](ms): Provides Structure-of-Arrays shared memory to local processes, mirrors the same accross all physical machines in the shard. Used for entity visual properties, and fame tables of players, guilds, (tribes?) and civilizations. _(It's like Redis, but with direct memory access.)_
+* [**IOS** - IO Service](ios): Language and string operations.
 
 ## Gameplay
 
