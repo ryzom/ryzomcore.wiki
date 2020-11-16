@@ -2,7 +2,7 @@
 title: Game Item Manager
 description: 
 published: true
-date: 2020-11-16T00:21:46.793Z
+date: 2020-11-16T03:08:56.295Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-16T00:19:55.498Z
@@ -10,7 +10,7 @@ dateCreated: 2020-11-16T00:19:55.498Z
 
 `CGameItem` represents the state of a game item on the server. This is sent in two ways to the client. As a summary through the inventory update message or database, and as a CGameItemInfos structure, which compiles the item as POD which can be serialized. The item info window displays the contents of the CGameItemInfos structure. The inventory displays only the summary.
 
-Contents of `CGameItemInfos` are generally non-changing. In the off-event that an item has any of the entries that are in CGameItemInfos changed (for example, PhraseId,) the server must send an `ITEM_INFO:REFRESH_VERSION` message to the client. The client can then request the updated item info if it has any window open for the item. This should be an infrequent occurence. It can be tested by issueing a `renameItem` command.
+Contents of `CGameItemInfos` are generally non-changing. In the off-event that an item has any of the entries that are in CGameItemInfos changed (for example, CustomText,) the server must send an `ITEM_INFO:REFRESH_VERSION` message to the client. The client can then request the updated item info if it has any window open for the item. This should be an infrequent occurence. It can be tested by issueing a `renameItem` command.
 
 Values of CGameItem, which change the inventory summary, immediately must flag the inventory of this change. The updated summary will be directly sent for the client inventory slot.
 
