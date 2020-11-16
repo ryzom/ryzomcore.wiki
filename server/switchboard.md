@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2020-11-16T03:38:38.872Z
+date: 2020-11-16T03:39:14.120Z
 tags: 
 editor: markdown
 dateCreated: 2019-12-13T03:22:48.060Z
@@ -338,5 +338,5 @@ class IChannel
 };
 ```
 
-
+Should ideally write it, so that it can be battle-tested without an actual connection...
 
