@@ -2,7 +2,7 @@
 title: Game Item Manager
 description: 
 published: true
-date: 2020-11-16T03:11:01.612Z
+date: 2020-11-16T03:11:38.963Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-16T00:19:55.498Z
@@ -16,4 +16,4 @@ Values of CGameItem, which change the inventory summary, immediately must flag t
 
 For a guild inventory all clients share the same identical view of the databank. As a side effect, the guild inventory is unable to show whether an item's prerequirements are met by a player.
 
-References to CGameItem in EGS are held through the `CGameItemPtr`. While this structure currently manages a reference count on the item, items must be deleted cleanly through the deleteItem function, as this reference count may be removed again in the future.
+References to CGameItem in EGS are held through the `CGameItemPtr`. While this structure currently manages a reference count on the item, items must be deleted cleanly through the `CGameItemPtr::deleteItem` function, as this reference count may be removed again in the future.
