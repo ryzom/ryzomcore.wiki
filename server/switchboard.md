@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2020-11-16T03:41:17.481Z
+date: 2020-11-16T03:42:56.209Z
 tags: 
 editor: markdown
 dateCreated: 2019-12-13T03:22:48.060Z
@@ -344,3 +344,6 @@ class IChannel
 
 Should ideally write it, so that it can be battle-tested without an actual connection...
 
+We can easily pipe the legacy nel network service API on top of this through a generic NLNET service.
+
+Similarly, this could be piped on top of the legacy nel network API...
