@@ -2,8 +2,10 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2019-12-13T06:45:12.205Z
+date: 2020-11-16T03:30:22.147Z
 tags: 
+editor: markdown
+dateCreated: 2019-12-13T03:22:48.060Z
 ---
 
 #
@@ -290,3 +292,23 @@ TBD. Designed to just store data, cached, sharded, with timeout or memory limit 
 ## Dashboard node
 
 TBD. Provide a neato dashboard node. Provides info on the current state of the discovery service, essentially. Could be used to fetch stats from all the nodes as well.
+
+# Draft
+
+```
+/// Root class. This lets you set up a listening connection, and connect to other nodes.
+/// A service process creates one of these. Services instances register with the CSwitchboard.
+class CSwitchboard
+{
+  // Registers a service with CSwitchboard (for instance, LS).
+	void registerService(IService *service);
+};
+
+class IService
+{
+
+};
+```
+
+
+
