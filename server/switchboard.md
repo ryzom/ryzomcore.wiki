@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2020-11-16T03:30:26.423Z
+date: 2020-11-16T03:36:35.465Z
 tags: 
 editor: markdown
 dateCreated: 2019-12-13T03:22:48.060Z
@@ -300,13 +300,26 @@ TBD. Provide a neato dashboard node. Provides info on the current state of the d
 /// A service process creates one of these. Services instances register with the CSwitchboard.
 class CSwitchboard
 {
-  // Registers a service with CSwitchboard (for instance, LS).
+  /// Registers a service with CSwitchboard (for instance, LS).
 	void registerService(IService *service);
+  
+  /// Connection managed here directly.
+  void startListening(int port);
+  void connect(const std::string &host);
+  /// Or alternatively provide functions to push frames into the switchboard?
+  void clientConnected(IFrameChannel *);
+  void packetReceived(IFrameChannel *, IStream &packet);
+  // etcetera..
+  
 };
 
+/// Parent class of a service. This has some callbacks for new connections, etcetera.
 class IService
 {
-
+  /// A new peer makes a connection with this service. Each connection is represented by a channel.
+  /// Following the factory pattern, a new channel pointer is returned.
+  /// This allows connection-specific state to be stored more easily.
+	CSmartPtr<IChannel> channelConnected(IStream &payload);
 };
 ```
 
