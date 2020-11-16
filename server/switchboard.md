@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2020-11-16T03:40:51.026Z
+date: 2020-11-16T03:41:17.481Z
 tags: 
 editor: markdown
 dateCreated: 2019-12-13T03:22:48.060Z
@@ -334,6 +334,10 @@ class IChannel
   
   function receivedMessage(string name, IStream &msg);
   function receivedMessage(int id, IStream &msg);
+  // etcetera
+  
+  function disconnect();
+  function disconnected();
   // etcetera
 };
 ```
