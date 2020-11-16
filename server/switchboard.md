@@ -2,7 +2,7 @@
 title: Switchboard Proposal
 description: 
 published: true
-date: 2020-11-16T03:36:35.465Z
+date: 2020-11-16T03:38:38.872Z
 tags: 
 editor: markdown
 dateCreated: 2019-12-13T03:22:48.060Z
@@ -320,6 +320,21 @@ class IService
   /// Following the factory pattern, a new channel pointer is returned.
   /// This allows connection-specific state to be stored more easily.
 	CSmartPtr<IChannel> channelConnected(IStream &payload);
+};
+
+/// Represents a single virtual connection to a service.
+class IChannel
+{
+	function sendMessage(string name, IStream &msg);
+  function sendMessage(int id, IStream &msg);
+  function sendMessage(IStream &msg);
+  function addMessageHeader(IStream msg, string name);
+  function addMessageHeader(IStream msg, int id);
+  // etcetera
+  
+  function receivedMessage(string name, IStream &msg);
+  function receivedMessage(int id, IStream &msg);
+  // etcetera
 };
 ```
 
