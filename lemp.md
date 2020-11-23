@@ -2,8 +2,10 @@
 title: LEMP
 description: 
 published: true
-date: 2019-11-24T12:10:10.319Z
+date: 2020-11-23T14:41:23.842Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-24T12:10:10.319Z
 ---
 
 # Ubuntu 18.04 LTS
@@ -182,12 +184,16 @@ server {
 sudo nginx -t
 sudo service nginx reload
 ```
-Set up automatic certificate renewal, append `--renew-hook "/etc/init.d/nginx reload"`to the cron configuration.
+Set up automatic certificate renewal.
 ```
-sudo nano /etc/cron.d/certbot
+sudo nano /etc/letsencrypt/renewal-hooks/post/reload-services.sh
 ```
 ```
-0 */12 * * * root test -x /usr/bin/certbot -a \! -d /run/systemd/system && perl -e 'sleep int(rand(43200))' && certbot -q renew --renew-hook "/etc/init.d/nginx reload"
+#!/bin/sh
+service nginx reload
+```
+```
+sudo chmod 750 /etc/letsencrypt/renewal-hooks/post/reload-services.sh
 ```
 
 ## PHP
