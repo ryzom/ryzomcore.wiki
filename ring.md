@@ -2,7 +2,7 @@
 title: Ring
 description: 
 published: true
-date: 2020-11-28T01:56:44.852Z
+date: 2020-11-28T01:59:48.592Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:44:56.768Z
@@ -12,7 +12,7 @@ dateCreated: 2019-11-25T09:44:56.768Z
 
 # User guides
 
-> TODO: Write guides for users who want to use the Ryzom Ring editor.
+Guides for users who want to use the Ryzom Ring editor.
 
 * [Sessions, Scenarios and Acts](sessions_scenarios_acts)
 * [Entities, Walkpaths and Grouping](entities_walkpaths_grouping)
