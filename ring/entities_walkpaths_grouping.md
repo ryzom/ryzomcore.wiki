@@ -2,7 +2,7 @@
 title: Entities, Walkpaths and Grouping
 description: 
 published: true
-date: 2020-11-28T03:07:32.877Z
+date: 2020-11-28T04:50:35.683Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-28T01:58:24.598Z
@@ -11,7 +11,7 @@ dateCreated: 2020-11-28T01:58:24.598Z
 > You're in your newly created Scenario, or you're in someone else's Session, but you have no idea how to place anything on the map?
 {.is-info}
 
-An Entity is any object that at some point can be seen (NPCs, buildings, ...). Each Entity can have it's own settings.
+An Entity is any object that at some point can be seen (NPCs, buildings, ...). Each Entity can have its own settings.
 
 Some of them can walk or run, and for them you can build Regions or Routes to follow. A Region is a bordered area, where the NPC just walk around aimlessly, a Route is a path that you set up for them to follow.
 
