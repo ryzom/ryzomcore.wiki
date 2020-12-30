@@ -2,7 +2,7 @@
 title: LEMP
 description: 
 published: true
-date: 2020-11-23T14:41:23.842Z
+date: 2020-12-30T15:01:11.048Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T12:10:10.319Z
@@ -81,8 +81,6 @@ sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/privat
 ```
 Let's Encrypt! Generate a certificate for a domain
 ```
-sudo add-apt-repository ppa:certbot/certbot
-sudo aptitude update
 sudo aptitude install letsencrypt
 ```
 Set default configuration to handle Let's Encrypt and redirect to HTTPS
