@@ -2,7 +2,7 @@
 title: Server Preparation
 description: 
 published: true
-date: 2021-01-10T18:51:57.141Z
+date: 2021-01-10T18:56:14.003Z
 tags: 
 editor: markdown
 dateCreated: 2020-01-28T08:34:54.433Z
@@ -56,6 +56,8 @@ Reboot if you made any changes.
 
 Add the common domain name from the FQDN to the DNS resolution configuration. This allows you to reach servers under this domain name using just the hostname, which is what we'll do for convenience and portability.
 
+## When using netplan
+
 ```
 sudo nano /etc/netplan/01-netcfg.yaml
 ```
@@ -63,12 +65,15 @@ sudo nano /etc/netplan/01-netcfg.yaml
 Add a `search` entry under `nameservers` in the configuration file, specifying your domain.
 
 ```
+  ethernets:
+    ...:
       ...
       nameservers:
         search:
           - ryzom.dev
         addresses:
           - ...
+      ...
 ```
 
 Apply the configuration.
@@ -79,8 +84,11 @@ sudo netplan apply
 
 You should now see a `search ryzom.dev` entry in `/etc/resolv.conf`.
 
+> If you get the message `netplan: command not found`, follow the instructions for `resolv.conf`.
+{.is-info}
 
-<!--
+
+## When using resolv.conf
 
 ```
 sudo nano /etc/resolv.conf
@@ -93,8 +101,6 @@ nameserver 127.0.0.53
 options edns0
 search ryzom.dev
 ```
-
--->
 
 # SSH
 
