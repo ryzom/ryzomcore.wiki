@@ -2,7 +2,7 @@
 title: Server Preparation
 description: 
 published: true
-date: 2021-01-10T18:50:12.399Z
+date: 2021-01-10T18:51:57.141Z
 tags: 
 editor: markdown
 dateCreated: 2020-01-28T08:34:54.433Z
@@ -70,6 +70,14 @@ Add a `search` entry under `nameservers` in the configuration file, specifying y
         addresses:
           - ...
 ```
+
+Apply the configuration.
+
+```
+sudo netplan apply
+```
+
+You should now see a `search ryzom.dev` entry in `/etc/resolv.conf`.
 
 
 <!--
