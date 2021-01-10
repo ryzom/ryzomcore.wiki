@@ -2,7 +2,7 @@
 title: Install Patchman
 description: 
 published: true
-date: 2020-11-14T03:33:50.733Z
+date: 2021-01-10T18:47:27.956Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:41:38.014Z
@@ -71,7 +71,9 @@ Patchman services store their configuration data under `/home/nevrax/[domain]`, 
 The Patchman services can be stopped using `./admin stop`.
 You can use `screen -r` to monitor the Patchman services manually.
 
-While you haven't added the server to the server park configuration yet, you may see the debug message `getHost failed for hostName`.
+> While you haven't added the server to the server park configuration yet, you may see the debug message `getHost failed for hostName`.
+> If this issue persists, ensure you've correctly [setup the DNS lookup](./server_preparation) of your servers.
+{.is-info}
 
 # Next
 
