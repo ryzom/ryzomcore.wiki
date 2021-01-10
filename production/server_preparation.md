@@ -2,8 +2,10 @@
 title: Server Preparation
 description: 
 published: true
-date: 2020-02-15T07:43:20.932Z
+date: 2021-01-10T18:50:12.399Z
 tags: 
+editor: markdown
+dateCreated: 2020-01-28T08:34:54.433Z
 ---
 
 This applies when adding a server to your server park. It's recommended to use dedicated servers for your game services, and VMs for administrative and storage services.
@@ -55,6 +57,24 @@ Reboot if you made any changes.
 Add the common domain name from the FQDN to the DNS resolution configuration. This allows you to reach servers under this domain name using just the hostname, which is what we'll do for convenience and portability.
 
 ```
+sudo nano /etc/netplan/01-netcfg.yaml
+```
+
+Add a `search` entry under `nameservers` in the configuration file, specifying your domain.
+
+```
+      ...
+      nameservers:
+        search:
+          - ryzom.dev
+        addresses:
+          - ...
+```
+
+
+<!--
+
+```
 sudo nano /etc/resolv.conf
 ```
 
@@ -65,6 +85,8 @@ nameserver 127.0.0.53
 options edns0
 search ryzom.dev
 ```
+
+-->
 
 # SSH
 
