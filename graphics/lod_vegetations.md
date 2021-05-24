@@ -2,7 +2,7 @@
 title: LOD for Vegetations
 description: 
 published: true
-date: 2021-05-24T06:21:09.156Z
+date: 2021-05-24T06:23:11.609Z
 tags: 
 editor: markdown
 dateCreated: 2021-05-24T05:49:12.573Z
@@ -34,5 +34,13 @@ Select the front LOD
 
 Render To Texture, enable Projection, Pick the object
 
+Do the same for the side LOD
 
+Select both
+
+Add Diffuse map output
+
+Use existing unwrap channel
+
+Make sure the projection is still OK, repeat reset & move if necessary
 
