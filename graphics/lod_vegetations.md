@@ -2,7 +2,7 @@
 title: LOD for Vegetations
 description: 
 published: true
-date: 2021-05-24T05:59:30.136Z
+date: 2021-05-24T05:59:50.772Z
 tags: 
 editor: markdown
 dateCreated: 2021-05-24T05:49:12.573Z
@@ -28,5 +28,6 @@ Do the same on the side LOD
 
 Edit the material of the object so that any transparent materials are using a Standard material, with the texture Mono output set to the Alpha channel
 
-Set the Environment ambient color to white
+Set the Environment ambient color to white, and tint to black
+
 
