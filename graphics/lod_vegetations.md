@@ -2,7 +2,7 @@
 title: LOD for Vegetations
 description: 
 published: true
-date: 2021-05-24T06:35:27.318Z
+date: 2021-05-24T06:39:55.011Z
 tags: 
 editor: markdown
 dateCreated: 2021-05-24T05:49:12.573Z
@@ -51,3 +51,5 @@ Set the map size as needed, 4 times larger, rescale afterwards
 Set padding to 0 when rendering alpha, set to 8 when rendering color
 
 Select both and render
+
+Disable the opacity on the material for rendering the colors, just render alpha once
