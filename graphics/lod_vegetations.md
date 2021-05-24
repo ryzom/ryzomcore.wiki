@@ -2,7 +2,7 @@
 title: LOD for Vegetations
 description: 
 published: true
-date: 2021-05-24T06:24:07.505Z
+date: 2021-05-24T06:24:26.196Z
 tags: 
 editor: markdown
 dateCreated: 2021-05-24T05:49:12.573Z
@@ -47,3 +47,5 @@ Use existing unwrap channel
 (Make sure the projection is still OK, repeat reset & move if necessary)
 
 Set the map size as needed
+
+Select both and render
