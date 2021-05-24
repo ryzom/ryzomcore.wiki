@@ -2,7 +2,7 @@
 title: LOD for Vegetations
 description: 
 published: true
-date: 2021-05-24T06:23:11.609Z
+date: 2021-05-24T06:23:49.333Z
 tags: 
 editor: markdown
 dateCreated: 2021-05-24T05:49:12.573Z
@@ -22,6 +22,8 @@ Select the LOD and split it in a front and side view, using Detach
 
 On the front LOD add a Projection modifier
 
+Pick the object
+
 Reset the automatic projection, and move the projection cage forward, so it's in front of the tree
 
 Do the same on the side LOD
@@ -32,7 +34,7 @@ Set the Environment ambient color to white, and tint to black
 
 Select the front LOD
 
-Render To Texture, enable Projection, Pick the object
+Render To Texture, enable Projection(, Pick the object)
 
 Do the same for the side LOD
 
@@ -42,5 +44,5 @@ Add Diffuse map output
 
 Use existing unwrap channel
 
-Make sure the projection is still OK, repeat reset & move if necessary
+(Make sure the projection is still OK, repeat reset & move if necessary)
 
