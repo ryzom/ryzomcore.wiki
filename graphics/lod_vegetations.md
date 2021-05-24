@@ -2,7 +2,7 @@
 title: LOD for Vegetations
 description: 
 published: true
-date: 2021-05-24T06:24:26.196Z
+date: 2021-05-24T06:35:27.318Z
 tags: 
 editor: markdown
 dateCreated: 2021-05-24T05:49:12.573Z
@@ -46,6 +46,8 @@ Use existing unwrap channel
 
 (Make sure the projection is still OK, repeat reset & move if necessary)
 
-Set the map size as needed
+Set the map size as needed, 4 times larger, rescale afterwards
+
+Set padding to 0 when rendering alpha, set to 8 when rendering color
 
 Select both and render
