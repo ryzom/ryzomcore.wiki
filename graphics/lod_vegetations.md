@@ -2,7 +2,7 @@
 title: LOD for Vegetations
 description: 
 published: true
-date: 2021-05-24T05:51:13.734Z
+date: 2021-05-24T05:53:48.482Z
 tags: 
 editor: markdown
 dateCreated: 2021-05-24T05:49:12.573Z
@@ -19,3 +19,12 @@ Remove everything except the billboard and the object
 Disable any VertexTreePaint modifiers on the object
 
 Select the LOD and split it in a front and side view, using Detach
+
+On the front LOD add a Projection modifier
+
+Reset the automatic projection, and move the projection cage forward, so it's in front of the tree
+
+Do the same on the side LOD
+
+Edit the material of the object so that any transparent materials are using a Standard material, with the texture Mono output set to the Alpha channel
+
