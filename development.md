@@ -2,13 +2,17 @@
 title: Development Setup
 description: 
 published: true
-date: 2020-11-13T09:30:54.158Z
+date: 2021-06-03T23:51:38.986Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T08:35:39.392Z
 ---
 
 This doc will cover the setup of localhost shards for C++ debugging as well as for leveldesign.
+
+# Manual Configuration
+
+* [Web Server for Windows](./web_windows)
 
 # Debugging
 
