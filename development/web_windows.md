@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-04T00:20:27.674Z
+date: 2021-06-04T00:26:42.410Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -16,7 +16,7 @@ dateCreated: 2021-06-03T23:52:46.381Z
 
 # Folder Structure
 
-* __R:__
+* __Y:\ryzomcore__
   * **code**: https://github.com/ryzom/ryzomcore
   * **external**
     * **mariadb**
@@ -41,7 +41,7 @@ Set up MariaDB on port 9040, PHP-CGI on port 9041, and nginx on port 9042.
 Create the required storage directories in advance. Open a console window, and create an empty database in the data directory.
 
 ```
-cd R:\external\mariadb
+cd Y:\ryzomcore\external\mariadb
 .\bin\mysql_install_db --default-user --datadir=..\..\save\local_dev\mysql
 ```
 
@@ -51,7 +51,7 @@ Then, launch MariaDB on port 9040, using the data directory, with a unicode char
 .\bin\mysqld --no-defaults --port=9040 --datadir=..\..\save\local_dev\mysql --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci --console --standalone
 ```
 
-To test the installation, use `R:\external\mariadb\bin\mysql --port=9040` to connect manually to the server.
+To test the installation, use `Y:\ryzomcore\external\mariadb\bin\mysql --port=9040` to connect manually to the server.
 
 # PHP
 
@@ -69,7 +69,7 @@ extension=pdo_mysql
 Launch PHP-CGI on port 9041.
 
 ```
-cd R:\external\php
+cd Y:\ryzomcore\external\php
 php-cgi.exe -b 127.0.0.1:9041
 ```
 
@@ -90,13 +90,13 @@ http {
     server {
         listen       9042;
         server_name  localhost;
-        root         R:/code/web/public_php;
+        root         Y:/ryzomcore/code/web/public_php;
         index        index.php index.html index.htm;
         location ~ /\.ht {
             deny  all;
         }
         location /phpmyadmin {
-            root  R:/external;
+            root  Y:/ryzomcore/external;
             location ~ ^/phpmyadmin/(.+\.php)$ {
                 fastcgi_pass   127.0.0.1:9041;
                 fastcgi_index  index.php;
@@ -117,7 +117,7 @@ http {
 Launch nginx.
 
 ```
-cd R:\external\nginx
+cd Y:\ryzomcore\external\nginx
 nginx
 ```
 
@@ -125,7 +125,7 @@ nginx
 
 Browse to http://localhost:9042/.
 
-Set the SQL Port to `9040`, and the Users Directory to `R:/save/local_dev/www`.
+Set the SQL Port to `9040`, and the Users Directory to `Y:/ryzomcore/save/local_dev/www`.
 
 Configure. Check for errors.
 
@@ -154,11 +154,11 @@ Press the Settings cog icon, disable "Show databases navigation as tree", and **
 # Shutdown
 
 ```
-cd R:\external\nginx
+cd Y:\ryzomcore\external\nginx
 .\nginx -s stop
 taskkill /f /im nginx.exe
 taskkill /f /im php-cgi.exe
-cd R:\external\mariadb
+cd Y:\ryzomcore\external\mariadb
 .\bin\mysqladmin -u root shutdown
 
 ```
