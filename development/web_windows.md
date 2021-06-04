@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-04T00:10:27.805Z
+date: 2021-06-04T00:20:27.674Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -121,7 +121,7 @@ cd R:\external\nginx
 nginx
 ```
 
-# Web Setup
+# Ryzom Core Web Setup
 
 Browse to http://localhost:9042/.
 
@@ -135,25 +135,30 @@ Accounts for the admin tool (`nel_tool`) are separate from game accounts in the 
 
 # Set up phpMyAdmin
 
+Browse to http://localhost:9042/phpmyadmin/setup/.
 
+Push the **New server** button.
 
-# Draft
+Change the port to 9040, and enable "Allow logins without a password".
 
+Save, push the **Download** button, and move the downloaded `config.inc.php` file into the `phpmyadmin` folder.
 
-to stop
+Refresh to verify that setup is now disabled.
+
+Remove cookies for localhost, and login at http://localhost:9042/phpmyadmin/, with user `root` and no password, to access the databases.
+
+Go to http://localhost:9042/phpmyadmin/index.php?route=/check-relations, and click **Create**.
+
+Press the Settings cog icon, disable "Show databases navigation as tree", and **Apply**.
+
+# Shutdown
+
+```
+cd R:\external\nginx
 .\nginx -s stop
 taskkill /f /im nginx.exe
 taskkill /f /im php-cgi.exe
+cd R:\external\mariadb
 .\bin\mysqladmin -u root shutdown
-go to http://localhost:9042/phpmyadmin/setup/
-push New server
-port 9040
-enable "Allow logins without a password"
-save that and push download & copy it into the phpmyadmin folder
-refresh setup to verify that it got disabled
-remove cookies for localhost & login at http://localhost:9042/phpmyadmin/ to check that all the databases are there
-press the settings cog icon, disable "Show databases navigation as tree"
-apply
-goto http://localhost:9042/phpmyadmin/index.php?route=/check-relations
-click Create
-before disabling "nav as tree"
+
+```
