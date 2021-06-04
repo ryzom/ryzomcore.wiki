@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-04T00:05:58.994Z
+date: 2021-06-04T00:07:21.266Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -73,11 +73,11 @@ cd R:\external\php
 php-cgi.exe -b 127.0.0.1:9041
 ```
 
-# Draft
+# Nginx
 
+Put the following contents into `nginx.conf`.
 
-launch php-cgi 
-set nginx.conf to 
+```
 worker_processes  1;
 events {
     worker_connections  1024;
@@ -90,13 +90,13 @@ http {
     server {
         listen       9042;
         server_name  localhost;
-        root         Y:/ryzomclassic/code/web/public_php;
+        root         R:/code/web/public_php;
         index        index.php index.html index.htm;
         location ~ /\.ht {
             deny  all;
         }
         location /phpmyadmin {
-            root  Y:/ryzomclassic/external;
+            root  R:/external;
             location ~ ^/phpmyadmin/(.+\.php)$ {
                 fastcgi_pass   127.0.0.1:9041;
                 fastcgi_index  index.php;
@@ -112,6 +112,20 @@ http {
         }
     }
 }
+```
+
+Launch nginx.
+
+
+```
+cd R:\external\nginx
+nginx
+```
+
+# Draft
+
+
+
 launch nginx nginx
 browse to http://localhost:9042/
 set sql port to 9040 and set users directory to Y:/ryzomclassic/save/local_dev/www
