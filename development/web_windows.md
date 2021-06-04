@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-04T00:28:14.591Z
+date: 2021-06-04T00:29:26.823Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -147,7 +147,7 @@ Refresh to verify that setup is now disabled.
 
 Remove cookies for localhost, and login at http://localhost:9042/phpmyadmin/, with user `root` and no password, to access the databases.
 
-Go to http://localhost:9042/phpmyadmin/index.php?route=/check-relations, and click **Create**.
+Go to http://localhost:9042/phpmyadmin/index.php?route=/check-relations, and click **Create**, to create the `phpmyadmin` table.
 
 Press the Settings cog icon, disable "Show databases navigation as tree", and **Apply**.
 
