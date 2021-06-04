@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-04T00:29:26.823Z
+date: 2021-06-04T00:33:00.165Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -19,14 +19,10 @@ dateCreated: 2021-06-03T23:52:46.381Z
 * __Y:\ryzomcore__
   * **code**: https://github.com/ryzom/ryzomcore
   * **external**
-    * **mariadb**
-      * bin/mysqld.exe
-    * **php**
-      * php-cgi.exe
-    * **nginx**
-      * nginx.exe
-    * **phpmyadmin**
-      * index.php
+    * **mariadb**/bin/mysqld.exe
+    * **php**/php-cgi.exe
+    * **nginx**/nginx.exe
+    * **phpmyadmin**/index.php
   * **save**
     * **local_dev**
       * **mysql**: Storage for MariaDB
