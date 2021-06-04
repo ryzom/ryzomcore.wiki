@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-04T00:04:58.965Z
+date: 2021-06-04T00:05:30.328Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -51,6 +51,8 @@ Then, launch MariaDB on port 9040, using the data directory, with a unicode char
 .\bin\mysqld --no-defaults --port=9040 --datadir=..\..\save\local_dev\mysql --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci --console --standalone
 ```
 
+To test the installation, use `.\bin\mysql --port=9040` to connect manually to the server.
+
 # PHP
 
 Copy `copy php.ini-development` to `php.ini`.
@@ -72,7 +74,7 @@ php-cgi.exe -b 127.0.0.1:9041
 
 # Draft
 
-run mysql --port=9040 to connect manually
+
 launch php-cgi 
 set nginx.conf to 
 worker_processes  1;
