@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-04T00:26:42.410Z
+date: 2021-06-04T00:28:14.591Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -51,7 +51,7 @@ Then, launch MariaDB on port 9040, using the data directory, with a unicode char
 .\bin\mysqld --no-defaults --port=9040 --datadir=..\..\save\local_dev\mysql --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci --console --standalone
 ```
 
-To test the installation, use `Y:\ryzomcore\external\mariadb\bin\mysql --port=9040` to connect manually to the server.
+To test the installation, use `.\bin\mysql --port=9040` to connect manually to the server.
 
 # PHP
 
