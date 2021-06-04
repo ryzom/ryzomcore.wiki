@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-04T00:02:00.360Z
+date: 2021-06-04T00:03:01.828Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -38,27 +38,25 @@ Set up MariaDB on port 9040, PHP-CGI on port 9041, and nginx on port 9042.
 
 # MariaDB
 
-Open a console window, and create an empty database in the data directory.
+Create the required storage directories in advance. Open a console window, and create an empty database in the data directory.
 
 ```
 cd R:\external\mariadb
 .\bin\mysql_install_db --default-user --datadir=..\..\save\local_dev\mysql
 ```
 
-Then launch MariaDB on port 9040, using the data directory, with a unicode character set.
+Then, launch MariaDB on port 9040, using the data directory, with a unicode character set.
 
 ```
 .\bin\mysqld --no-defaults --port=9040 --datadir=..\..\save\local_dev\mysql --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci --console --standalone
 ```
 
+# PHP
+
 
 
 # Draft
 
-Set up mariadb on port 9040, php-cgi on port 9041, and nginx on port 9042
-create database .\bin\mysql_install_db --default-user --datadir=..\..\save\local_dev\mysql
-launch mariadb .\bin\mysqld --no-defaults --port=9040 --datadir=..\..\save\local_dev\mysql --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci --console --standalone
-make empty dirs in advance
 run mysql --port=9040 to connect manually
 launch php-cgi php-cgi.exe -b 127.0.0.1:9041
 set nginx.conf to 
