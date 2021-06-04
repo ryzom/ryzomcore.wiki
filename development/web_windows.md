@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-04T00:03:01.828Z
+date: 2021-06-04T00:04:58.965Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -53,12 +53,27 @@ Then, launch MariaDB on port 9040, using the data directory, with a unicode char
 
 # PHP
 
+Copy `copy php.ini-development` to `php.ini`.
 
+Search for `extension=`, and enable the following extensions.
+
+```
+extension=mbstring
+extension=mysqli
+extension=openssl
+extension=pdo_mysql
+```
+
+Launch PHP-CGI on port 9041.
+
+```
+php-cgi.exe -b 127.0.0.1:9041
+```
 
 # Draft
 
 run mysql --port=9040 to connect manually
-launch php-cgi php-cgi.exe -b 127.0.0.1:9041
+launch php-cgi 
 set nginx.conf to 
 worker_processes  1;
 events {
@@ -119,13 +134,6 @@ refresh setup to verify that it got disabled
 remove cookies for localhost & login at http://localhost:9042/phpmyadmin/ to check that all the databases are there
 press the settings cog icon, disable "Show databases navigation as tree"
 apply
-missed- for php install, copy php.ini-development to php.ini
-search for extension=
-enable
-extension=mbstring
-extension=mysqli
-extension=openssl
-extension=pdo_mysql
 goto http://localhost:9042/phpmyadmin/index.php?route=/check-relations
 click Create
 before disabling "nav as tree"
