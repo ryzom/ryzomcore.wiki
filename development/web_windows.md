@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-04T00:07:21.266Z
+date: 2021-06-04T00:10:18.063Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -116,24 +116,30 @@ http {
 
 Launch nginx.
 
-
 ```
 cd R:\external\nginx
 nginx
 ```
 
+# Web Setup
+
+Browse to http://localhost:9042/.
+
+Set the SQL Port to `9040`, and the Users Directory to `R:/save/local_dev/www`.
+
+Configure. Check for errors.
+
+You can now access http://localhost:9042/admin/ and http://localhost:9042/ams/ using `admin` as user and password.
+
+Accounts for the admin tool (`nel_tool`) are separate from game accounts in the `nel` database.
+
+# Set up phpMyAdmin
+
+
+
 # Draft
 
 
-
-launch nginx nginx
-browse to http://localhost:9042/
-set sql port to 9040 and set users directory to Y:/ryzomclassic/save/local_dev/www
-@arc (mlcdev)
-mariadb-5.5.29-winx64.zip
-nginx-1.21.0.zip
-php-7.4.20-Win32-vc15-x64.zip
-phpMyAdmin-5.1.0-all-languages.zip
 http://localhost:9042/admin/ user&pass admin
 http://localhost:9042/ams/ user&pass admin
 admin accounts are separate from nel db accounts
