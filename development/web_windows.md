@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-07T08:13:28.549Z
+date: 2021-06-07T08:18:27.138Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -31,6 +31,8 @@ dateCreated: 2021-06-03T23:52:46.381Z
 # Summary
 
 Set up MariaDB on port 9040, PHP-CGI on port 9041, and nginx on port 9042.
+
+Replace `Y:\ryzomcore` with your installation path.
 
 # MariaDB
 
