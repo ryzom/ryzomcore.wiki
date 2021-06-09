@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-07T08:21:02.097Z
+date: 2021-06-09T16:38:58.010Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -23,8 +23,8 @@ dateCreated: 2021-06-03T23:52:46.381Z
     * **php**/php-cgi.exe, ...
     * **nginx**/nginx.exe, ...
     * **phpmyadmin**/index.php, ...
-  * **save**
-    * **local_dev**
+  * **pipeline**
+    * **shard_dev**
       * **mysql**: Storage for MariaDB
       * **www**: Storage for WebIG, accessible by shard unifier (MFS, etc)
 
@@ -40,13 +40,13 @@ Create the required storage directories in advance. Open a console window, and c
 
 ```
 cd Y:\ryzomcore\external\mariadb
-.\bin\mysql_install_db --default-user --datadir=..\..\save\dev\mysql
+.\bin\mysql_install_db --default-user --datadir=..\..\pipeline\shard_dev\mysql
 ```
 
 Then, launch MariaDB on port 9040, using the data directory, with a unicode character set.
 
 ```
-.\bin\mysqld --no-defaults --port=9040 --datadir=..\..\save\dev\mysql --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci --console --standalone
+.\bin\mysqld --no-defaults --port=9040 --datadir=..\..\pipeline\shard_dev\mysql --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci --console --standalone
 ```
 
 To test the installation, use `.\bin\mysql --port=9040` to connect manually to the server.
@@ -123,7 +123,7 @@ nginx
 
 Browse to http://localhost:9042/.
 
-Set the SQL Port to `9040`, domain name to `dev`, domain database to `ring_dev`, and the Users Directory to `Y:/ryzomcore/save/dev/www`.
+Set the SQL Port to `9040`, domain name to `dev`, domain database to `ring_dev`, and the Users Directory to `Y:/ryzomcore/pipeline\shard_dev/www`.
 
 Configure. Check for errors.
 
