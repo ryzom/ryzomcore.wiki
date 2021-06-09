@@ -2,7 +2,7 @@
 title: Client Debugging in Production
 description: Debugging the client on a production server
 published: true
-date: 2021-06-09T14:16:28.139Z
+date: 2021-06-09T14:17:13.961Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-09T14:07:49.345Z
@@ -15,7 +15,7 @@ dateCreated: 2021-06-09T14:07:49.345Z
 
 Ensure you have a fully patched production client. This technique will use its data.
 
-Make sure your **Y:\ryzomcore\code** repository is checked out at the production revision, or a revision that is network compatible with the production build.
+Make sure your **Y:\ryzomcore\code** repository is checked out at the production revision, or a revision that is network and data compatible with the production build.
 
 Open the **Y:\ryzomcore\build\dev_x64\RyzomCore.sln** project, and switch it to **Debug** mode.
 
