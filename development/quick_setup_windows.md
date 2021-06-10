@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-10T08:16:48.689Z
+date: 2021-06-10T08:17:46.057Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -48,7 +48,7 @@ The pipeline setup script will as for your 3ds Max installation and binary signi
 > If you need to unmap the **R:\\** drive for other uses, run the **_r_uninit.bat** script. Just run **_r_init.bat** anytime you want to work on the Ryzom Core project again. The **R:\\** drive is also unmapped upon reboot.
 {.is-info}
 
-> You can get a code signing certificate from any reputable certificate shop. The cheapest Sectigo certificate from [Xolphin](https://www.xolphin.com/signatures/code#1) is sufficient.
+> You can get a code signing certificate from any reputable certificate shop. It is not necessary for development, but it is recommended when targeting production. The cheapest Sectigo certificate from [Xolphin](https://www.xolphin.com/signatures/code#1) is sufficient.
 {.is-info}
 
 ## 
