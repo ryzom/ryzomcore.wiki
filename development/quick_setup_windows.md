@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-10T07:58:01.161Z
+date: 2021-06-10T08:04:59.348Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -21,19 +21,26 @@ dateCreated: 2021-06-10T07:35:06.304Z
 
 ### Precompiled for Visual Studio 2019
 * **Source**: https://cdn.ryzom.dev/core/2019q4_external_v142_x64_src.7z *(151 MiB)*
-  * Extract to **C:\2019q4_external_v142_x64_src**
+  * Extract to **C:\\2019q4_external_v142_x64_src**
 * **Qt Source**: https://cdn.ryzom.dev/core/qt-everywhere-src-5.13.1.tar.xz *(480 MiB)*
-  * Extract to **C:\2019q4_external_v142_x64_src\qt-5.13.1**
+  * Extract to **C:\\2019q4_external_v142_x64_src\\qt-5.13.1**
 * **Binaries with Debug Symbols**: https://cdn.ryzom.dev/core/2019q4_external_v142_x64.7z *(920 MiB)*
-  * Extract to **C:\2019q4_external_v142_x64_src**
+  * Extract to **C:\\2019q4_external_v142_x64_src**
   
 ## Ryzom Core
 
 * **Quick Start Package**: ht tps://cdn.ryzom.dev/core/ryzomcore-quickstart-4.0-pre1.7z *(TBA)*
   * Extract to any directory. You will need about 250 GB of free space. In this guide we'll use **Y:\ryzomcore**.
   
-> Replace any occurence of **Y:\ryzomcore** in this guide with your installation folder.
+> Replace any occurence of **Y:\\ryzomcore** in this guide with your installation folder.
 {.is-info}
 
 # Configuration
+
+## 1
+
+Ensure that you do not have any drive called **R:\\** in your system. This procedure will map the project drive to **R:\\**, due to certain tools which only support absolute paths, or which have hardcoded paths.
+
+Run `_configure.bat` from the **Y:\\ryzomcore** folder. This script will detect the installation path, create some convenience shortcuts inside the installation folder, and run build pipeline setup script. If you move your installation to a different folder, just run this script again.
+
 
