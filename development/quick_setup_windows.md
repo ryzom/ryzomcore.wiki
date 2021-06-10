@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-10T08:04:59.348Z
+date: 2021-06-10T08:08:01.296Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -37,10 +37,12 @@ dateCreated: 2021-06-10T07:35:06.304Z
 
 # Configuration
 
-## 1
+## Initial Configuration
 
 Ensure that you do not have any drive called **R:\\** in your system. This procedure will map the project drive to **R:\\**, due to certain tools which only support absolute paths, or which have hardcoded paths.
 
-Run `_configure.bat` from the **Y:\\ryzomcore** folder. This script will detect the installation path, create some convenience shortcuts inside the installation folder, and run build pipeline setup script. If you move your installation to a different folder, just run this script again.
+Run `_configure.bat` from the **Y:\\ryzomcore** folder. This script will ask for the Python 2.7 installation path, detect the project installation path, create some convenience shortcuts inside the installation folder, and run build pipeline setup script. If you ever move your installation to a different folder, just run this script again.
 
+The pipeline setup script will as for your 3ds Max installation and binary signing tool settings. These are optional. Set 3ds Max availability to 0 to disable 3ds Max in the pipeline. Blank out the signing tool hash to disable binary signing.
 
+## 
