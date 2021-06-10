@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-10T12:18:46.227Z
+date: 2021-06-10T12:19:28.053Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -25,7 +25,7 @@ dateCreated: 2021-06-10T07:35:06.304Z
 * **Qt Source**: https://cdn.ryzom.dev/core/qt-everywhere-src-5.13.1.tar.xz *(480 MiB)*
   * Extract to **C:\\2019q4_external_v142_x64_src\\qt-5.13.1**
 * **Binaries with Debug Symbols**: https://cdn.ryzom.dev/core/2019q4_external_v142_x64.7z *(920 MiB)*
-  * Extract to **C:\\2019q4_external_v142_x64_src**
+  * Extract to **C:\\2019q4_external_v142_x64**
   
 ## Ryzom Core
 
