@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-10T07:43:31.162Z
+date: 2021-06-10T07:53:29.446Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -14,3 +14,26 @@ dateCreated: 2021-06-10T07:35:06.304Z
 * **Visual Studio 2019**: https://visualstudio.microsoft.com/vs/
 * **Python 2.7**: https://www.python.org/downloads/release/python-2718/
 * **Git**: https://community.chocolatey.org/packages/git
+
+# Downloads
+
+## 3rd Party Libraries
+
+### Precompiled for Visual Studio 2019
+* **Source**: https://cdn.ryzom.dev/core/2019q4_external_v142_x64_src.7z
+  * Extract to **C:\2019q4_external_v142_x64_src**
+* **Qt Source**: https://cdn.ryzom.dev/core/qt-everywhere-src-5.13.1.tar.xz
+  * Extract to **C:\2019q4_external_v142_x64_src\qt-5.13.1**
+* **Binaries**: https://cdn.ryzom.dev/core/2019q4_external_v142_x64.7z
+  * Extract to **C:\2019q4_external_v142_x64_src**
+  
+## Ryzom Core
+
+* **Quick Start Package**: https://cdn.ryzom.dev/core/ryzomcore-quickstart-4.0-pre1.7z
+  * Extract to any directory. You will need about 250 GB of free space. In this guide we'll use **Y:\ryzomcore**.
+  
+> Replace any occurence of **Y:\ryzomcore** in this guide with your installation folder.
+{.is-info}
+
+# Configuration
+
