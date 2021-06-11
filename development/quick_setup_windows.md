@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-11T12:11:21.214Z
+date: 2021-06-11T12:14:12.456Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -32,7 +32,7 @@ The **Ryzom Core Quick Start** package provides you with a fully preconfigured p
 ## Ryzom Core
 
 * **Quick Start Package**: ht tps://cdn.ryzom.dev/core/ryzomcore-quickstart-4.0-pre1.7z *(TBA)*
-  * Extract to any directory. You will need about 250 GB of free space. In this guide we'll use **Y:\ryzomcore**.
+  * Extract to any directory. You will need about **250 GB** of free space. In this guide we'll use **Y:\ryzomcore**.
   
 > Replace any occurence of **Y:\\ryzomcore** in this guide with your installation folder.
 {.is-info}
