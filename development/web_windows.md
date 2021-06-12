@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-09T16:39:35.554Z
+date: 2021-06-12T21:03:09.042Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -125,7 +125,7 @@ nginx
 
 Browse to http://localhost:9042/.
 
-Set the SQL Port to `9040`, domain name to `dev`, domain database to `ring_dev`, and the Users Directory to `Y:/ryzomcore/pipeline\shard_dev/www`.
+Set the SQL Port to `9040`, domain name to `dev`, domain database to `ring_dev`, and the Users Directory to `Y:/ryzomcore/pipeline/shard_dev/www`.
 
 Configure. Check for errors.
 
