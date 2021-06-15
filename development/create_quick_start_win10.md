@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2021-06-15T16:37:29.873Z
+date: 2021-06-15T16:38:54.855Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -25,7 +25,7 @@ Copy scripts from /**code/tools/quick_start_win10** to the project folder
 
 Copy /**pub/assets/interfaces** from previous package, the source bitmaps for these files are lost
 
-Copy /**pipeline/export** from the previous package to save A LOT OF TIME
+Copy /**pipeline/export** from the previous package to save A LOT OF TIME (if not, edit \_configure.bat to run the entire 1_export.py and 2_build.py processes, and restore the bat file at the end)
 
 run the **\_\_prepare_wipe.bat** script, this removes leveldesign, shard, and sound data from the pipeline/export folder
 
