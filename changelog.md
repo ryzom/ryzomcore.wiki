@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2021-06-15T16:58:04.235Z
+date: 2021-06-15T16:58:14.672Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -25,3 +25,4 @@ dateCreated: 2020-03-27T06:00:37.793Z
 * Right click to copy from ingame chat
 * Significant client performance improvements
 * Fixed a bug in WS that caused occasional shard crashes
+* Quick Start package now available
