@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2021-06-15T16:49:07.500Z
+date: 2021-06-15T16:49:32.918Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:11:24.357Z
@@ -29,7 +29,7 @@ Insert image button link for Ryzom Core 4 server. Insert image button link for Q
 * [I'm going to make my own game.](start_nel) Using NeL, the Nevrax Library, as your game engine, will help you bring your imagination to life in no time! Except that last 1%, that's like 99% of the time.
 * [My next game will be an MMORPG!](start_core) Enter the brave new world of Ryzom Core, and be overwhelmed by the possibilities and complexities of creating a massively populated world...
 * [I want to join an existing team.](join_team) Find something you like? Have a chat with the folks around here, we're nice, promise!
-* [I'd like to work on Ryzom.](https://en.wiki.ryzom.com/wiki/Portal:Forge) Please hold, while we transfer you to the Ryzom Forge.
+* [I'd like to work on the commercial Ryzom game.](https://en.wiki.ryzom.com/wiki/Portal:Forge) Please hold, while we transfer you to the Ryzom Forge.
 
 # Screenshots
 
