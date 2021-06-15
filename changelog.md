@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2021-06-15T17:02:25.044Z
+date: 2021-06-15T17:04:18.582Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -16,18 +16,20 @@ dateCreated: 2020-03-27T06:00:37.793Z
 
 ### 4.0 (June 2021)
 
-* Multiple shards can now run on a single server
-  * Fixed shared memory conflict of Mirror Service
-  * Fixed filename conflict of client IOS string cache
-* Ryzom Ring is functional again, several bugs fixed on client and server side
-* Support HTTPS for the login webserver
-* User interface windows snap while being dragged
-* Right click to copy from ingame chat
-* Significant client performance improvements
-* Usage of ucstring is deprecated in favour of UTF-8 strings everywhere
-* Streaming NeL Packages for on-the-fly downloading of client assets
-* Fixed several issues in the server
-  * Fixed a bug in WS that caused occasional shard crashes
-  * Fixed missing log contexts for game items in EGS
-  * Fixed 64-bit support in AIS script
-* Quick Start package for Windows now available
+* Multiple shards can now run on a single server.
+  * Fixed shared memory conflict of Mirror Service.
+  * Fixed filename conflict of client IOS string cache.
+* Ryzom Ring is functional again, several bugs fixed on client and server side.
+* Support HTTPS for the login webserver.
+* User interface windows snap while being dragged.
+* Right click to copy from ingame chat.
+* Significant client performance improvements.
+* Many bugfixes in asset build tools.
+* Fixed several glitches in the D3D backend.
+* Usage of ucstring is deprecated in favour of UTF-8 strings everywhere.
+* Streaming NeL Packages for on-the-fly downloading of client assets.
+* Many bugs fixed in the server code.
+  * Fixed a bug in WS that caused occasional shard crashes.
+  * Fixed missing log contexts for game items in EGS.
+  * Fixed 64-bit support in AIS script.
+* Quick Start package for Windows now available.
