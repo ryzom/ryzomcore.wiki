@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2021-06-15T17:00:52.870Z
+date: 2021-06-15T17:02:25.044Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -25,6 +25,7 @@ dateCreated: 2020-03-27T06:00:37.793Z
 * Right click to copy from ingame chat
 * Significant client performance improvements
 * Usage of ucstring is deprecated in favour of UTF-8 strings everywhere
+* Streaming NeL Packages for on-the-fly downloading of client assets
 * Fixed several issues in the server
   * Fixed a bug in WS that caused occasional shard crashes
   * Fixed missing log contexts for game items in EGS
