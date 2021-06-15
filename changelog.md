@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2021-06-15T17:04:18.582Z
+date: 2021-06-15T17:05:35.162Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -28,6 +28,7 @@ dateCreated: 2020-03-27T06:00:37.793Z
 * Fixed several glitches in the D3D backend.
 * Usage of ucstring is deprecated in favour of UTF-8 strings everywhere.
 * Streaming NeL Packages for on-the-fly downloading of client assets.
+* Hierarchical sound volume controllers are now enabled.
 * Many bugs fixed in the server code.
   * Fixed a bug in WS that caused occasional shard crashes.
   * Fixed missing log contexts for game items in EGS.
