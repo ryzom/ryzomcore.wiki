@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-15T14:34:39.525Z
+date: 2021-06-15T14:43:03.374Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -22,6 +22,7 @@ The **Ryzom Core Quick Start** package provides you with a fully preconfigured p
 
 * For developing and debugging Windows executables (client and development shard):
   * **Visual Studio 2019**: https://visualstudio.microsoft.com/vs/
+  * **Microsoft DirectX SDK (June 2010)**: https://www.microsoft.com/en-us/download/details.aspx?id=6812
 * For building Linux executables and building the production shard:
   * **Ubuntu 18.04 LTS for WSL 1**: https://www.microsoft.com/en-us/p/ubuntu-1804-lts/9n9tngvndl3q
 * For editing existing Ryzom assets:
