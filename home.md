@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2021-06-15T16:50:13.343Z
+date: 2021-06-15T17:48:55.775Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:11:24.357Z
@@ -42,7 +42,6 @@ Insert image button link for Ryzom Core 4 server (with Ryzom Ring). Insert image
 
 For building your own game.
 
-* **[Quick Start Package](development/quick_setup_windows)** *(Recommended — Includes all of the following)*
 * [Source Code](https://github.com/ryzom/ryzomcore) *(Client and Server — Complete)*
 * [Graphics](https://github.com/ryzom/ryzomcore_graphics) *(Models and Landscapes — Complete)*
 * [Leveldesign](https://github.com/ryzom/ryzomcore_leveldesign) *(Demo)*
@@ -53,7 +52,7 @@ For building your own game.
 > Support for **Ryzom Forge** is provided by Winch Gate, over on **[Ryzom.Chat](chat.ryzom.com)**.
 {.is-info}
 
-To contribute to the Ryzom game published by Winch Gate.
+To contribute to the commercial Ryzom game published by Winch Gate.
 
 * [Ryzom Client Source](https://gitlab.com/ryzom/ryzom-core) (Client only)
 * [Ryzom Server Source](https://gitlab.com/ryzom/ryzom-server) (Excl. Web and ARK)
