@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2021-06-15T16:48:42.979Z
+date: 2021-06-15T16:49:07.500Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:11:24.357Z
@@ -39,9 +39,6 @@ Insert image button link for Ryzom Core 4 server. Insert image button link for Q
 # Download
 
 ## Ryzom Core
-
-> These repositories are currently being cleaned up. A work-in-progress can be found on the **core4** branch, though no support is provided at this moment.
-{.is-warning}
 
 For building your own game.
 
