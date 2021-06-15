@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-12T15:28:05.770Z
+date: 2021-06-15T14:34:39.525Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -14,10 +14,18 @@ The **Ryzom Core Quick Start** package provides you with a fully preconfigured p
 
 * **Windows 10**: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
 * **Windows Terminal**: https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701
-* **Ubuntu 18.04 LTS for WSL 1**: https://www.microsoft.com/en-us/p/ubuntu-1804-lts/9n9tngvndl3q *(Optional. Required for production build.)*
-* **Visual Studio 2019**: https://visualstudio.microsoft.com/vs/
+* **Visual C++ Redistributable**: https://aka.ms/vs/16/release/vc_redist.x64.exe
 * **Python 2.7**: https://www.python.org/downloads/release/python-2718/
 * **Git**: https://community.chocolatey.org/packages/git
+
+# Optional
+
+* For developing and debugging Windows executables (client and development shard):
+  * **Visual Studio 2019**: https://visualstudio.microsoft.com/vs/
+* For building Linux executables and building the production shard:
+  * **Ubuntu 18.04 LTS for WSL 1**: https://www.microsoft.com/en-us/p/ubuntu-1804-lts/9n9tngvndl3q
+* For editing existing Ryzom assets:
+  * **3ds Max**: Version 9 or higher
 
 # Downloads
 
