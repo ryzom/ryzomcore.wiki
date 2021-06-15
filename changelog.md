@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2021-06-15T20:12:13.155Z
+date: 2021-06-15T20:12:40.900Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -16,7 +16,7 @@ The next major version is developed on the **develop** branch. The current major
 
 Each major version has a separate set of testing shards running. The **nightly** branch tracks behind the develop branch for the development testing server.
 
-A major version will be frozen and released approximately every 3 months, starting with version 4.0.
+A major version will be frozen and released approximately every 3 months, starting with version 4.0. Version 5.0 will be released around September 2021.
 
 # Changelog
 
