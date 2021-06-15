@@ -2,7 +2,7 @@
 title: Development Setup
 description: 
 published: true
-date: 2021-06-10T07:34:14.519Z
+date: 2021-06-15T16:06:43.059Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T08:35:39.392Z
@@ -12,11 +12,12 @@ This page documents the setup of localhost shards for C++ debugging as well as f
 
 # Quick Setup
 
-* [Quick Setup for Windows](quick_setup_windows) *(Requires Windows 10 and Visual Studio 2019)*
+* [Quick Start for Windows](quick_setup_windows) *(Requires Windows 10 and Visual Studio 2019)*
 
 # Manual Configuration
 
 * [Web Server for Windows](web_windows)
+* [Create the Quick Start package for Windows](create_quick_start_win10)
 
 # Debugging
 
