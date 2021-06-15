@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2021-06-15T16:49:32.918Z
+date: 2021-06-15T16:50:13.343Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:11:24.357Z
@@ -19,7 +19,7 @@ Support for the **Ryzom game**, operated by Winch Gate, as well as the **Ryzom F
 
 # Play
 
-Insert image button link for Ryzom Core 4 server. Insert image button link for Quick Start. Insert image button link for Ryzom game.
+Insert image button link for Ryzom Core 4 server (with Ryzom Ring). Insert image button link for Quick Start. Insert image button link for Ryzom game.
 
 # Create your world
 
