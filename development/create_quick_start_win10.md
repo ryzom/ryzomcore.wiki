@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2021-06-15T16:30:36.362Z
+date: 2021-06-15T16:37:06.052Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -21,11 +21,11 @@ ryzomcore_sound -> /sound
 ryzomcore_patchman -> /patchman
 ryzomcore_graphics -> /graphics
 
-Copy scripts from /code/tools/quick_start_win10 to the project folder
+Copy scripts from /**code/tools/quick_start_win10** to the project folder
 
-Copy /pub/assets/interfaces from previous package, the source bitmaps for these files are lost
+Copy /**pub/assets/interfaces** from previous package, the source bitmaps for these files are lost
 
-Copy /pipeline/export from the previous package to save A LOT OF TIME
+Copy /**pipeline/export** from the previous package to save A LOT OF TIME
 
 run the **\_\_prepare_wipe.bat** script, this removes leveldesign, shard, and sound data from the pipeline/export folder
 
@@ -35,7 +35,7 @@ Enter the build directory, and run **gcc_create.bat** and **vs_create.bat**
 
 Then from the root directory, run **gcc_vs_build.bat**, this will build all the executables (this takes a long time, wait for this to complete)
 
-Copy /distribution/utils from a previous package, these are 3rd party tools, look for updated exe if you want
+Copy /**distribution/utils** from a previous package, these are 3rd party tools, look for updated exe if you want
 
 Enter the distribution directory, run **all.bat**, this will arrange the tools and plugins for artist convenience, and also for the build pipeline
 
