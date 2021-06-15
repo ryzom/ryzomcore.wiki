@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2021-06-15T16:58:14.672Z
+date: 2021-06-15T17:00:52.870Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -24,5 +24,9 @@ dateCreated: 2020-03-27T06:00:37.793Z
 * User interface windows snap while being dragged
 * Right click to copy from ingame chat
 * Significant client performance improvements
-* Fixed a bug in WS that caused occasional shard crashes
-* Quick Start package now available
+* Usage of ucstring is deprecated in favour of UTF-8 strings everywhere
+* Fixed several issues in the server
+  * Fixed a bug in WS that caused occasional shard crashes
+  * Fixed missing log contexts for game items in EGS
+  * Fixed 64-bit support in AIS script
+* Quick Start package for Windows now available
