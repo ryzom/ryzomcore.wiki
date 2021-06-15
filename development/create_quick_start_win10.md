@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2021-06-15T16:30:06.153Z
+date: 2021-06-15T16:30:30.280Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -27,7 +27,7 @@ Copy /pub/assets/interfaces from previous package, the source bitmaps for these 
 
 Copy /pipeline/export from the previous package to save A LOT OF TIME
 
-run the **\_\_prepare_wipe.bat** script, this removes leveldesign data from the pipeline/export folder
+run the **\_\_prepare_wipe.bat** script, this removes leveldesign, shad, and sound data from the pipeline/export folder
 
 Run **\_configure.bat**, but close it when it asks for build quality etcetera
 
