@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-16T02:31:19.309Z
+date: 2021-06-16T02:32:05.374Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -67,5 +67,7 @@ The pipeline setup script will ask for your 3ds Max installation and binary sign
 
 > If you need to unmap the **R:\\** drive for other uses, run the **_r_uninit.bat** script. Run **_r_init.bat** anytime you want to work on the Ryzom Core project again. The **R:\\** drive is also unmapped upon reboot.
 {.is-info}
+
+The configuration may take a while. When it is done, press any key to close the configuration script.
 
 ## 
