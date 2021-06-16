@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-15T14:43:03.374Z
+date: 2021-06-16T02:22:09.507Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -29,6 +29,8 @@ The **Ryzom Core Quick Start** package provides you with a fully preconfigured p
   * **3ds Max**: Version 9 or higher
 
 # Downloads
+
+Download the following archives, and extract as specified.
 
 ## 3rd Party Libraries
 
