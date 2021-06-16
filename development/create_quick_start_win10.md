@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2021-06-16T19:40:17.261Z
+date: 2021-06-16T21:01:00.242Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -27,9 +27,9 @@ Copy /**pub/assets/interfaces** from previous package, the source bitmaps for th
 
 Copy /**pipeline/export** from the previous package to save A LOT OF TIME (if not, edit \_configure.bat to run the entire 1_export.py and 2_build.py processes, and restore the bat file at the end)
 
-run the **\_\_prepare_wipe.bat** script, this removes leveldesign, shard, and sound data from the pipeline/export folder
+While this is copying, proceed with building (until the \_\_prepare_wipe.bat step).
 
-Run **\_configure.bat**, but close it when it asks for build quality etcetera
+Run **\_configure.bat**, but **close it when it asks for build quality** etcetera
 
 Enter the build directory, and run **gcc_create.bat** and **vs_create.bat**
 
@@ -41,6 +41,8 @@ Enter the distribution directory, run **all.bat**, this will arrange the tools a
 
 In the **/external** folder, extract the latest **conemu**, **mariadb**, **nginx**, **php**, and **phpmyadmin**.
 
-~~Now you have all the tools ready, go back to the project folder, and run **\_configure.bat** again, and go through the entire process.~~
+Run the **\_\_prepare_wipe.bat** script, this removes leveldesign, shard, and sound data from the pipeline/export folder
 
-Run the **\_\_prepare_wipe.bat** script again, delete the **\_\_prepare_*.bat** scripts, and create a zip file.
+Create a zip file, excluding the **\_\_prepare_*.bat** scripts.
+
+~~Now you have all the tools ready, go back to the project folder, and run **\_configure.bat** again, and go through the entire process.~~
