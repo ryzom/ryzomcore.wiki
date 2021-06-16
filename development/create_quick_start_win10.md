@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2021-06-15T16:38:54.855Z
+date: 2021-06-16T19:30:58.884Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -43,4 +43,4 @@ In the **/external** folder, extract the latest **conemu**, **mariadb**, **nginx
 
 Now you have all the tools ready, go back to the project folder, and run **\_configure.bat** again, and go through the entire process.
 
-Run the **\_\_prepare_wipe.bat** script again, and create a zip file.
+Run the **\_\_prepare_wipe.bat** script again, delete the **\_\_prepare_*.bat** scripts, and create a zip file.
