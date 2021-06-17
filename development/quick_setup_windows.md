@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-17T14:29:19.322Z
+date: 2021-06-17T14:30:11.241Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -83,8 +83,6 @@ Run the **web_on.bat** script. This will launch MariaDB at port 9040, PHP-CGI at
 ![web_on.png](/development/web_on.png)
 
 Browse to **http://localhost:9042/setup/**, ensure the SQL port is set to 9040. The domain name should be dev, and the database ring_dev. The users directory should be **Y:/ryzomcore/pipeline/shard_dev/www**, using forward slashes, and no trailing slash.
-
-![web_setup.png](/development/web_setup.png)
 
 > Replace **Y:/ryzomcore** with your installation folder.
 {.is-warning}
