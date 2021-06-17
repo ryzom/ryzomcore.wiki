@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-17T14:18:05.687Z
+date: 2021-06-17T14:22:01.301Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -108,6 +108,12 @@ You should verify the configuration by checking the **shard** table in the **nel
 ![web_shard_check.png](/development/web_shard_check.png)
 
 There should be one shard. The value for **WsAddr** should match your hostname.
+
+### Create a player account
+
+Browse to **http://localhost:9042/ams/?page=register**, and create your player account. You can make as many accounts as you need for testing.
+
+To give your account developer privileges, go to the **user** table in the **nel** database. Enter **:DEV:** as new value for **Privilege** on the user.
 
 ## Run a Development Shard
 
