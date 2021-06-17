@@ -2,13 +2,35 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-17T15:32:15.816Z
+date: 2021-06-17T15:46:01.564Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
 ---
 
 The **Ryzom Core Quick Start** package provides you with a fully preconfigured project folder. Enabling you to easily get started with running the entire asset creation and development pipeline to build your own MMORPG, and to collaborate on the Ryzom Core technologies.
+
+# Downloads
+
+Download the following four archives, and extract as specified.
+  
+## Ryzom Core
+
+* **Quick Start Package**: ht tps://cdn.ryzom.dev/core/ryzomcore-quickstart-4.0-pre1.7z *(TBA)*
+  * Extract to any directory. You will need about **250 GB** of free space. In this guide we'll use **Y:\ryzomcore**.
+  
+> Replace any occurence of **Y:\\ryzomcore** in this guide with your installation folder.
+{.is-info}
+
+## 3rd Party Libraries
+
+### Precompiled for Visual Studio 2019
+* **Source**: https://cdn.ryzom.dev/core/2019q4_external_v142_x64_src.7z *(151 MiB)*
+  * Extract to **C:\\2019q4_external_v142_x64_src**
+* **Qt Source**: https://cdn.ryzom.dev/core/qt-everywhere-src-5.13.1.tar.xz *(480 MiB)*
+  * Extract to **C:\\2019q4_external_v142_x64_src\\qt-5.13.1**
+* **Binaries and Debug Symbols**: https://cdn.ryzom.dev/core/2019q4_external_v142_x64.7z *(920 MiB)*
+  * Extract to **C:\\2019q4_external_v142_x64**
 
 # Requirements
 
@@ -27,28 +49,6 @@ The **Ryzom Core Quick Start** package provides you with a fully preconfigured p
   * **Ubuntu 18.04 LTS for WSL 1**: https://www.microsoft.com/en-us/p/ubuntu-1804-lts/9n9tngvndl3q
 * For editing existing Ryzom assets:
   * **3ds Max**: Version 9 or higher
-
-# Downloads
-
-Download the following four archives, and extract as specified.
-
-## 3rd Party Libraries
-
-### Precompiled for Visual Studio 2019
-* **Source**: https://cdn.ryzom.dev/core/2019q4_external_v142_x64_src.7z *(151 MiB)*
-  * Extract to **C:\\2019q4_external_v142_x64_src**
-* **Qt Source**: https://cdn.ryzom.dev/core/qt-everywhere-src-5.13.1.tar.xz *(480 MiB)*
-  * Extract to **C:\\2019q4_external_v142_x64_src\\qt-5.13.1**
-* **Binaries and Debug Symbols**: https://cdn.ryzom.dev/core/2019q4_external_v142_x64.7z *(920 MiB)*
-  * Extract to **C:\\2019q4_external_v142_x64**
-  
-## Ryzom Core
-
-* **Quick Start Package**: ht tps://cdn.ryzom.dev/core/ryzomcore-quickstart-4.0-pre1.7z *(TBA)*
-  * Extract to any directory. You will need about **250 GB** of free space. In this guide we'll use **Y:\ryzomcore**.
-  
-> Replace any occurence of **Y:\\ryzomcore** in this guide with your installation folder.
-{.is-info}
 
 # Configuration
 
