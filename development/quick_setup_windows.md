@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-17T00:51:53.661Z
+date: 2021-06-17T00:54:25.502Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -70,10 +70,12 @@ The pipeline setup script will ask for your 3ds Max installation and binary sign
 
 The configuration may take a while. When it is done, press any key to close the configuration script.
 
-## 
+## Install 3ds Max Plugins
 
----
+If you have 3ds Max available, copy the appropriate build of 3ds Max plugins from **Y:\\ryzomcore\\distribution** directly into your 3ds Max installation folder.
 
-install max plugins from distribution folder
+## Configure Web
 
----
+## Run a Development Shard
+
+## Run the Client
