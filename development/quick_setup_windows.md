@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-17T15:19:12.019Z
+date: 2021-06-17T15:22:44.069Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -144,7 +144,8 @@ The development shard is stored under *Y:\ryzomcore\pipeline\shard_dev*. Its con
 
 Run the **client_dev.bat** script, log in, and play.
 
-If you get an error *"no mainland shard available"*, execute the `rsm.setWSState 901 OPEN "Shard up!"` command in the SU tab. In case the error persists, restart the mainland shard.
+> If you get an error *"no mainland shard available"*, execute the `rsm.setWSState 901 OPEN "Shard up!"` command in the SU tab. In case the error persists, stop and restart all the services.
+{.is-info}
 
 # Next
 
