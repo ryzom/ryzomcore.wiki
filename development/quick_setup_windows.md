@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-17T14:04:26.971Z
+date: 2021-06-17T14:18:05.687Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -76,6 +76,8 @@ If you have 3ds Max available, copy the appropriate build of 3ds Max plugins fro
 
 ## Configure Web
 
+### NeL and Ryzom Core
+
 Run the **web_on.bat** script. This will launch MariaDB at port 9040, PHP-CGI at port 9041, and Nginx on port 9042.
 
 ![web_on.png](/development/web_on.png)
@@ -86,6 +88,26 @@ Browse to **http://localhost:9042/setup/**, ensure the SQL port is set to 9040. 
 
 > Replace **Y:/ryzomcore** with your installation folder.
 {.is-warning}
+
+Click on **Configure** to initialize the databases. The default user and password for the development setup is **admin**.
+
+### phpMyAdmin
+
+Browse to **http://localhost:9042/phpmyadmin/**, and log in with the default root user with no password.
+
+There may be a warning on the bottom of the page, if so, click on **Find out why**, and then **Create** the phpMyAdmin database.
+
+For convenience, click on the settings cog icon, disable *"Show databases navigation as tree"*, and **Apply**.
+
+### Add domain and shard
+
+Browse to **Y:\ryzomcore\external** and run the **web_config.bat** script.
+
+You should verify the configuration by checking the **shard** table in the **nel** database using phpMyAdmin.
+
+![web_shard_check.png](/development/web_shard_check.png)
+
+There should be one shard. The value for **WsAddr** should match your hostname.
 
 ## Run a Development Shard
 
