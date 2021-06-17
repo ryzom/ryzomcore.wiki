@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-17T14:22:01.301Z
+date: 2021-06-17T14:29:19.322Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -103,7 +103,7 @@ For convenience, click on the settings cog icon, disable *"Show databases naviga
 
 Browse to **Y:\ryzomcore\external** and run the **web_config.bat** script.
 
-You should verify the configuration by checking the **shard** table in the **nel** database using phpMyAdmin.
+You can verify the configuration by checking the **shard** table in the **nel** database using phpMyAdmin.
 
 ![web_shard_check.png](/development/web_shard_check.png)
 
