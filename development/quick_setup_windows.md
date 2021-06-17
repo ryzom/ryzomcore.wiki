@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-17T15:31:34.096Z
+date: 2021-06-17T15:32:15.816Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -159,7 +159,7 @@ Run the **client_dev.bat** script, log in. Create a character, and play or launc
 * Add new creatures
 * Add new equipment
 * Populate the landscape
-* Set up a production shard
+* [Set up a production shard](../production)
 
 # Stopping the shard
 
