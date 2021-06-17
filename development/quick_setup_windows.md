@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-17T14:30:11.241Z
+date: 2021-06-17T15:14:34.061Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -113,6 +113,41 @@ Browse to **http://localhost:9042/ams/?page=register**, and create your player a
 
 To give your account developer privileges, go to the **user** table in the **nel** database. Enter **:DEV:** as new value for **Privilege** on the user.
 
-## Run a Development Shard
+# Play
+
+## Launch a Development Shard
+
+### Unifier
+
+Run the **shard_unifier.bat** script. This launches the Unifier which joins the mainland an Ring shards together, as well as the administrative services. Wait for all the services to remove \*\*INIT\*\* from their title, then switch to the **SU** tab.
+
+![run_shard_unifier.png](/development/run_shard_unifier.png)
+
+### Mainland
+
+To start the Mainland shard, run the **shard_mainland.bat** script. When all the tabs are opened, switch to the **EGS** tab. Wait for the services to finish \*\*INIT\*\*. EGS, GPMS, and IOS may take a while.
+
+![run_shard_mainland.png](/development/run_shard_mainland.png)
+
+> When the shard is ready, you may see `Executing query : [UPDATE shard SET shard_id = '901', WSOnline = '1', RequiredState = 'ds_open', MOTD = 'Shard up' WHERE shard_id = '901']` appearing in the *SU* log.
+{.is-info}
+
+### Ring
+
+Run **shard_ring.bat**. This will start the Ring shard. Switch to the **DSS** tab.
+
+![run_shard_ring.png](/development/run_shard_ring.png)
+
+The development shard is stored under *Y:\ryzomcore\pipeline\shard_dev*. Its configuration files are generated from the *patchman* repository.
 
 ## Run the Client
+
+Run the **client_dev.bat** script, log in, and play.
+
+# Next
+
+# Stopping the shard
+
+Close the ring window. When that is finished, the mainland window. Then the unifier.
+
+Run **web_off.bat**.
