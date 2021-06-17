@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-17T00:54:25.502Z
+date: 2021-06-17T14:04:26.971Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -75,6 +75,17 @@ The configuration may take a while. When it is done, press any key to close the 
 If you have 3ds Max available, copy the appropriate build of 3ds Max plugins from **Y:\\ryzomcore\\distribution** directly into your 3ds Max installation folder.
 
 ## Configure Web
+
+Run the **web_on.bat** script. This will launch MariaDB at port 9040, PHP-CGI at port 9041, and Nginx on port 9042.
+
+![web_on.png](/development/web_on.png)
+
+Browse to **http://localhost:9042/setup/**, ensure the SQL port is set to 9040. The domain name should be dev, and the database ring_dev. The users directory should be **Y:/ryzomcore/pipeline/shard_dev/www**, using forward slashes, and no trailing slash.
+
+![web_setup.png](/development/web_setup.png)
+
+> Replace **Y:/ryzomcore** with your installation folder.
+{.is-warning}
 
 ## Run a Development Shard
 
