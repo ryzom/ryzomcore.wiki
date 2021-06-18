@@ -2,13 +2,15 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-18T15:59:34.632Z
+date: 2021-06-18T16:05:27.598Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
 ---
 
 The **Ryzom Core Quick Start** package provides you with a fully preconfigured project folder. Enabling you to easily get started with running the entire asset creation and development pipeline to build your own MMORPG, and to collaborate on the Ryzom Core technologies.
+
+This release integrates the complete game development workflow in one package. Build new assets. Add new landscape. Create new missions. Design a new sound library. Develop the client, shard, and web tools. Orchestrate production servers.
 
 # Downloads
 
