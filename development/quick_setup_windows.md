@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-18T16:05:52.854Z
+date: 2021-06-18T16:08:55.323Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -107,7 +107,7 @@ You can verify the configuration by checking the **shard** table in the **nel** 
 
 ![web_shard_check.png](/development/web_shard_check.png)
 
-There should be one shard. The value for **WsAddr** should match your hostname.
+There should be one shard. The value for **WsAddr** should match your local hostname.
 
 ### Create a player account
 
