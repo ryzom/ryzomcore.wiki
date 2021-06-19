@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-19T15:16:17.964Z
+date: 2021-06-19T15:17:04.380Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -37,9 +37,9 @@ Download the following four archives, and extract as specified.
 # Requirements
 
 * **Windows 10**: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
-* **Windows Terminal**: https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701 (Remove in rev2)
+* **Windows Terminal**: https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701 <!-- Remove in rev2 -->
 * **Visual C++ Redistributable**: https://aka.ms/vs/16/release/vc_redist.x64.exe
-* **Python 2.7**: https://www.python.org/downloads/release/python-2718/ (Remove in rev2)
+* **Python 2.7**: https://www.python.org/downloads/release/python-2718/ <!-- Remove in rev2 -->
 * **Git**: https://community.chocolatey.org/packages/git
 
 # Optional
@@ -58,7 +58,7 @@ Download the following four archives, and extract as specified.
 
 Ensure that you do not have any drive called **R:\\** in your system. This procedure will map the project drive to **R:\\**, due to certain tools which only support absolute paths, or which have hardcoded paths. 3ds Max project files should be opened through this mapped drive.
 
-Run **_configure.bat** from the **Y:\\ryzomcore** folder. This script will ask for the Python 2.7 installation path, detect the project installation path, create some convenience shortcuts inside the installation folder, and run build pipeline setup script. If you ever move your installation to a different folder, just run this script again.
+Run **_configure.bat** from the **Y:\\ryzomcore** folder. This script will ask for the Python 2.7 installation path <!-- Remove in rev2 -->, detect the project installation path, create some convenience shortcuts inside the installation folder, and run build pipeline setup script. If you ever move your installation to a different folder, just run this script again.
 
 ![quick_configure_script.png](/development/quick_configure_script.png)
 
