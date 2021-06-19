@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-12T21:03:09.042Z
+date: 2021-06-19T18:36:16.175Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -64,6 +64,12 @@ extension=mbstring
 extension=mysqli
 extension=openssl
 extension=pdo_mysql
+```
+
+Set `extension_dir` to the recommended Windows value.
+
+```
+extension_dir = "ext"
 ```
 
 Launch PHP-CGI on port 9041.
