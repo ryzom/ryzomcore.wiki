@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-18T16:08:55.323Z
+date: 2021-06-19T15:16:17.964Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -37,9 +37,9 @@ Download the following four archives, and extract as specified.
 # Requirements
 
 * **Windows 10**: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
-* **Windows Terminal**: https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701
+* **Windows Terminal**: https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701 (Remove in rev2)
 * **Visual C++ Redistributable**: https://aka.ms/vs/16/release/vc_redist.x64.exe
-* **Python 2.7**: https://www.python.org/downloads/release/python-2718/
+* **Python 2.7**: https://www.python.org/downloads/release/python-2718/ (Remove in rev2)
 * **Git**: https://community.chocolatey.org/packages/git
 
 # Optional
