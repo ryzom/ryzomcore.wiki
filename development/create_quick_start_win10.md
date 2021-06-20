@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2021-06-19T15:17:31.140Z
+date: 2021-06-20T02:37:12.514Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -39,7 +39,7 @@ Copy /**distribution/utils** from a previous package, these are 3rd party tools,
 
 Enter the distribution directory, run **all.bat**, this will arrange the tools and plugins for artist convenience, and also for the build pipeline
 
-In the **/external** folder, extract the latest **conemu**, **mariadb**, **nginx**, **php**, and **phpmyadmin** <!-- Remove conemu, add python27 in rev2 --> (see [./web_windows](./web_windows))
+In the **/external** folder, extract the latest **conemu**, **mariadb**, **nginx**, **php**, and **phpmyadmin** <!-- Remove conemu, add python27 and rrdtool in rev2 --> (see [./web_windows](./web_windows))
 
 Run the **\_\_prepare_wipe.bat** script, this removes leveldesign, shard, and sound data from the pipeline/export folder
 
