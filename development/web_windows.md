@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2021-06-19T18:47:27.161Z
+date: 2021-06-20T03:23:03.497Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -60,6 +60,7 @@ Copy `copy php.ini-development` to `php.ini`.
 Search for `extension=`, and enable the following extensions.
 
 ```
+extension=gd2
 extension=mbstring
 extension=mysqli
 extension=openssl
