@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-20T05:37:57.950Z
+date: 2021-06-20T17:04:13.073Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -49,7 +49,7 @@ Download the following four archives, and extract as specified.
   * **Microsoft DirectX SDK (June 2010)**: https://www.microsoft.com/en-us/download/details.aspx?id=6812
 * For building Linux executables and building the production shard:
   * **Ubuntu 18.04 LTS for WSL 1**: https://www.microsoft.com/en-us/p/ubuntu-1804-lts/9n9tngvndl3q
-* For editing existing Ryzom assets:
+* For editing and rebuilding existing Ryzom graphics assets:
   * **3ds Max**: Version 9 or higher
 
 # Configuration
