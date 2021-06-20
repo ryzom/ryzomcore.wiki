@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-19T15:17:04.380Z
+date: 2021-06-20T05:37:57.950Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
