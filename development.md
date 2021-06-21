@@ -2,7 +2,7 @@
 title: Development Setup
 description: 
 published: true
-date: 2021-06-21T17:19:42.014Z
+date: 2021-06-21T20:58:49.603Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T08:35:39.392Z
@@ -19,7 +19,7 @@ This page documents the setup of localhost shards for C++ debugging as well as f
 # Manual Configuration
 
 * [Web Server for Windows](web_windows)
-* [Create the Quick Start package for Windows](create_quick_start_win10)
+* [Create the Quick Start package for Windows](create_quickstart_windows)
 
 # Debugging
 
