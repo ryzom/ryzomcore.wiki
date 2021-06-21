@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T17:03:09.480Z
+date: 2021-06-21T17:09:03.434Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -119,7 +119,9 @@ Run the **shard_unifier.bat** script. This launches the Unifier which joins the 
 
 To start the Mainland shard, run the **shard_mainland.bat** script. When all the tabs are opened, switch to the **EGS** tab. Wait for the services to launch. EGS, GPMS, and IOS may take a while.
 
-![run_shard_mainland.png](/development/run_shard_mainland.png)
+If any service fails to start, use the controls in the dashboard to restart the service. This may occur due to port conflicts.
+
+![core4_mainland_dash.png](/development/core4_mainland_dash.png)
 
 > When the shard is ready, you may see `Executing query : [UPDATE shard SET shard_id = '901', WSOnline = '1', RequiredState = 'ds_open', MOTD = 'Shard up' WHERE shard_id = '901']` appearing in the *SU* log.
 {.is-info}
@@ -149,6 +151,7 @@ Run the **client_dev.bat** script, log in. Create a character, and play or launc
 {.is-info}
 
 * Recompile the client and server
+* Using the shard admin tool
 * Add new creatures
 * Add new equipment
 * Add new landscape
