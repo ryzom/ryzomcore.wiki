@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T16:47:27.949Z
+date: 2021-06-21T16:52:23.751Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -87,29 +87,17 @@ If you have 3ds Max available, copy the appropriate build of 3ds Max plugins fro
 
 Run the **web_on.bat** script. This will launch MariaDB at port 9040, PHP-CGI at port 9041, and Nginx on port 9042.
 
-![web_on.png](/development/web_on.png)
+![web_on.png](/development/web_on.png) UPDATE PICTURE
 
 Browse to **http://localhost:9042/setup/install.php?dev**. The default values should already be filled in correctly.
 
-Ensure the SQL port is set to *9040*. The domain name should be *dev*, and the database *ring_dev*. The users directory should be *Y:/ryzomcore/pipeline/shard_dev/www*, using forward slashes, and no trailing slash. (Replace *Y:/ryzomcore* with your installation folder.)
+INSERT PICTURE HERE
 
 Click on **Configure** to initialize the databases. The default user and password for the development setup is **admin**.
 
-### phpMyAdmin
+You can verify the configuration by checking the **shard** table in the **nel** database using phpMyAdmin, which is located at **http://localhost:9042/phpmyadmin/**.
 
-~~Browse to **http://localhost:9042/phpmyadmin/**, and log in with the default root user with no password.~~
-
-~~There may be a warning on the bottom of the page, if so, click on **Find out why**, and then **Create** the phpMyAdmin database.~~
-
-~~For convenience, click on the settings cog icon, disable *"Show databases navigation as tree"*, and **Apply**.~~
-
-### Add domain and shard
-
-Browse to **Y:\ryzomcore\external** and run the **web_config.bat** script.
-
-You can verify the configuration by checking the **shard** table in the **nel** database using phpMyAdmin.
-
-![web_shard_check.png](/development/web_shard_check.png)
+![web_shard_check.png](/development/web_shard_check.png) UPDATE PICTURE
 
 There should be one shard. The value for **WsAddr** should match your local hostname.
 
@@ -125,13 +113,13 @@ To give your account developer privileges, go to the **user** table in the **nel
 
 ### Unifier
 
-Run the **shard_unifier.bat** script. This launches the Unifier which joins the mainland an Ring shards together, as well as the administrative services. Wait for all the services to remove \*\*INIT\*\* from their title, then switch to the **SU** tab.
+Run the **shard_unifier.bat** script. This launches the Unifier which joins the mainland an Ring shards together, as well as the administrative services. Wait for all the services to launch, then switch to the **SU** tab.
 
 ![run_shard_unifier.png](/development/run_shard_unifier.png)
 
 ### Mainland
 
-To start the Mainland shard, run the **shard_mainland.bat** script. When all the tabs are opened, switch to the **EGS** tab. Wait for the services to finish \*\*INIT\*\*. EGS, GPMS, and IOS may take a while.
+To start the Mainland shard, run the **shard_mainland.bat** script. When all the tabs are opened, switch to the **EGS** tab. Wait for the services to launch. EGS, GPMS, and IOS may take a while.
 
 ![run_shard_mainland.png](/development/run_shard_mainland.png)
 
@@ -171,6 +159,4 @@ Run the **client_dev.bat** script, log in. Create a character, and play or launc
 
 # Stopping the shard
 
-Close the ring window. When that is finished, the mainland window. Then the unifier.
-
-Run **web_off.bat**.
+Close the Ring window. When that is finished, the Mainland window. Then the Unifier. After that, close the Web.
