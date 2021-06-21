@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T17:16:29.660Z
+date: 2021-06-21T17:17:00.852Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -153,4 +153,4 @@ Run the **client_dev.bat** script, log in. Create a character, and play or launc
 
 # Stopping the shard
 
-Close the Ring window. When that is finished, the Mainland window. Then the Unifier. After that, close the Web.
+Close the Ring dashboard. When that is finished, the Mainland window. Then the Unifier. After that, close the Web.
