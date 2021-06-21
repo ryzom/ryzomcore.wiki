@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T16:53:32.193Z
+date: 2021-06-21T16:55:47.941Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -87,7 +87,7 @@ If you have 3ds Max available, copy the appropriate build of 3ds Max plugins fro
 
 Run the **web_on.bat** script. This will launch MariaDB at port 9040, PHP-CGI at port 9041, and Nginx on port 9042.
 
-![web_on.png](/development/web_on.png) UPDATE PICTURE
+![core4_web_dash.png](/development/core4_web_dash.png)
 
 Browse to **http://localhost:9042/setup/install.php?dev**. The default values should already be filled in correctly.
 
