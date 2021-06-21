@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T22:43:51.486Z
+date: 2021-06-21T22:45:03.897Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -144,7 +144,7 @@ Run the **client_dev.bat** script, log in. Create a character, and play or launc
 
 ## Rebuild assets
 
-Run /**cmd_build_gamedata.bat** from the main project directory to open the build pipeline console.
+Run **cmd_build_gamedata.bat** from the main project directory to open the build pipeline console.
 
 To rebuild leveldesign, run the **leveldesign_dev.bat** convenience script.
 
