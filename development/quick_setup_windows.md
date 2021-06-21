@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T17:09:54.548Z
+date: 2021-06-21T17:13:48.820Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -130,7 +130,7 @@ If any service fails to start, use the controls in the dashboard to restart the 
 
 Run **shard_ring.bat**. This will start the Ring shard. Switch to the **DSS** tab.
 
-![run_shard_ring.png](/development/run_shard_ring.png)
+![core4_ring_dash.png](/development/core4_ring_dash.png)
 
 The development shard is stored under *Y:\ryzomcore\pipeline\shard_dev*. Its configuration files are generated from the *patchman* repository.
 
@@ -152,6 +152,7 @@ Run the **client_dev.bat** script, log in. Create a character, and play or launc
 
 * Recompile the client and server
 * Using the shard admin tool
+* Reset the development shard
 * Add new creatures
 * Add new equipment
 * Add new landscape
