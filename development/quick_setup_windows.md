@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T16:56:51.908Z
+date: 2021-06-21T16:57:43.677Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -93,7 +93,7 @@ Browse to **http://localhost:9042/setup/install.php?dev**. The default values sh
 
 Click on **Configure** to initialize the databases. The default user and password for the development setup is **admin**.
 
-You can verify the configuration by checking the **shard** table in the **nel** database using phpMyAdmin, which is located at **http://localhost:9042/phpmyadmin/**.
+You can verify the configuration by checking the **shard** table in the **nel** database using phpMyAdmin, which is located at **http://localhost:9042/phpmyadmin/**. Log into the local database with the default **root** username and no password.
 
 ![web_shard_check.png](/development/web_shard_check.png)
 
