@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2021-06-21T04:24:52.942Z
+date: 2021-06-21T04:50:22.940Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -29,6 +29,8 @@ Copy /**pipeline/export** from the previous package to save A LOT OF TIME. (If n
 
 While this is still copying, you may proceed with building (up to, but excluding, the \_\_prepare_wipe.bat step in this guide).
 
+In the **/external** folder, extract the latest **conemu**, **mariadb**, **nginx**, **php**, **phpmyadmin**, **rrdtool**, and **python27**. (See [./web_windows](./web_windows).)
+
 Run **\_configure.bat**, but **close it when it asks for build quality** and so on.
 
 Enter the build directory, and run **gcc_create.bat** and **vs_create.bat**.
@@ -38,8 +40,6 @@ Then from the root directory, run **gcc_vs_build.bat**, this will build all the 
 Copy /**distribution/utils** from a previous package, these are 3rd party tools, look for updated exe if you want.
 
 Enter the distribution directory, run **all.bat**, this will arrange the tools and plugins for artist convenience, and also for the build pipeline.
-
-In the **/external** folder, extract the latest **conemu**, **mariadb**, **nginx**, **php**, **phpmyadmin**, **rrdtool**, and **python27**. (See [./web_windows](./web_windows).)
 
 Run the **\_\_prepare_wipe.bat** script, this removes leveldesign, shard, and sound data from the pipeline/export folder.
 
