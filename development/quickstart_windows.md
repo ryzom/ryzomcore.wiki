@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T17:18:39.879Z
+date: 2021-06-21T17:32:11.185Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -45,6 +45,7 @@ Download the following four archives, and extract as specified.
 * For developing and debugging Windows executables (client and development shard):
   * **Visual Studio 2019**: https://visualstudio.microsoft.com/vs/
   * **Microsoft DirectX SDK (June 2010)**: https://www.microsoft.com/en-us/download/details.aspx?id=6812
+  * **CMake**: https://cmake.org/
 * For building Linux executables and building the production shard:
   * **WSL 1** (not WSL 2): https://docs.microsoft.com/en-us/windows/wsl/install-win10
   * **Ubuntu 18.04 LTS for WSL 1**: https://www.microsoft.com/en-us/p/ubuntu-1804-lts/9n9tngvndl3q
@@ -136,6 +137,24 @@ Run the **client_dev.bat** script, log in. Create a character, and play or launc
 ![ryzom_play.jpg](/development/ryzom_play.jpg)
 
 ![ryzom_ring_editor.jpg](/development/ryzom_ring_editor.jpg)
+
+# Development
+
+## Recompile the client and server
+
+The scripts to set up the build projects are located under /**build**.
+
+To create all of the *Visual Studio 2019* projects for Windows builds, run the **vs_clean.bat** script to erase the existing folders, and then the **vs_create.bat** script. This will run CMake with the appropriate options.
+
+For client development, open the *RyzomCore.sln* project under the *dev_x64* folder. The server development is under the *server_x64* folder.
+
+In order to build Linux binaries, you'll need Ubuntu 18.04 LTS installed using WSL 1. Run the **gcc_apt_install.bat** script to install all requirements. Then run the **gcc_clean.bat** and **gcc_create.bat** script to prepare the build project folders.
+
+From the main project directory, run /**gcc_vs_build.bat** to build all projects.
+
+## Rebuild assets
+
+Run /**cmd_build_gamedata.bat** from the main project directory to open the build pipeline console.
 
 # Next
 
