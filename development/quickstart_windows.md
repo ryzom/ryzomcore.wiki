@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T18:00:53.182Z
+date: 2021-06-21T18:02:44.944Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -60,7 +60,7 @@ Ensure that you do not have any drive called **R:\\** in your system. This proce
 
 Run **\_configure.bat** from the **Y:\\ryzomcore** folder.
 
-This script will detect the project installation path, create some convenience shortcuts inside the installation folder, and run build pipeline setup script. If you ever move your installation to a different folder, just run this script again. Aside from using the 3rd party libraries and tools listed above, as well as the *R:\\* drive, the quick start package is fully self-contained, and does not affect any system-wide settings.
+This script will detect the project installation path, create some convenience shortcuts inside the installation folder, and run the build pipeline setup script. If you ever move your installation to a different folder, or want to change options, just run this script again. Aside from using the 3rd party libraries and tools listed above, as well as the *R:\\* drive, the quick start package is fully self-contained, and does not affect any system-wide settings.
 
 ![core4_configure.png](/development/core4_configure.png)
 
