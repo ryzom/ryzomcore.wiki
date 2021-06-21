@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2021-06-21T04:50:22.940Z
+date: 2021-06-21T04:51:10.528Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -25,11 +25,11 @@ Copy scripts from /**code/tool/quick_start_win10** to the project folder, exclud
 
 Copy /**pub/assets/interfaces** from previous package, the source bitmaps for these files are lost.
 
+In the /**external** folder, extract the latest **conemu**, **mariadb**, **nginx**, **php**, **phpmyadmin**, **rrdtool**, and **python27**. (See [./web_windows](./web_windows).)
+
 Copy /**pipeline/export** from the previous package to save A LOT OF TIME. (If not, edit \_configure.bat to run the entire 1_export.py and 2_build.py processes, and restore the bat file at the end.)
 
 While this is still copying, you may proceed with building (up to, but excluding, the \_\_prepare_wipe.bat step in this guide).
-
-In the **/external** folder, extract the latest **conemu**, **mariadb**, **nginx**, **php**, **phpmyadmin**, **rrdtool**, and **python27**. (See [./web_windows](./web_windows).)
 
 Run **\_configure.bat**, but **close it when it asks for build quality** and so on.
 
