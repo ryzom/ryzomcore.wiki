@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T20:52:37.321Z
+date: 2021-06-21T22:43:51.486Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -64,7 +64,9 @@ This script will detect the project installation path, create some convenience s
 
 ![core4_configure.png](/development/core4_configure.png)
 
-The pipeline setup script will ask for your 3ds Max installation and binary signing tool settings. These are optional. Set 3ds Max availability to 0 to disable 3ds Max in the pipeline. This is okay if you do not plan on modifying any existing assets, since prebuilt data is already included in the Quick Start package.
+The pipeline setup script will ask for your 3ds Max installation and binary signing tool settings. These are optional.
+
+Set 3ds Max availability to 0 to disable 3ds Max in the pipeline. This is okay if you do not plan on modifying any existing assets, since prebuilt data is already included in the Quick Start package.
 
 Blank out the signing tool hash if you do not have a code signing certificate.
 
