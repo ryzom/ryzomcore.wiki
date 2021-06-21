@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T03:50:22.419Z
+date: 2021-06-21T04:22:30.900Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -58,11 +58,15 @@ Download the following four archives, and extract as specified.
 
 Ensure that you do not have any drive called **R:\\** in your system. This procedure will map the project drive to **R:\\**, due to certain tools which only support absolute paths, or which have hardcoded paths. 3ds Max project files should be opened through this mapped drive.
 
-Run **_configure.bat** from the **Y:\\ryzomcore** folder. This script will ask for the Python 2.7 installation path <!-- Remove in rev2 -->, detect the project installation path, create some convenience shortcuts inside the installation folder, and run build pipeline setup script. If you ever move your installation to a different folder, just run this script again.
+Run **\_configure.bat** from the **Y:\\ryzomcore** folder.
+
+This script will ask for the Python 2.7 installation path <!-- Remove in rev2 -->, detect the project installation path, create some convenience shortcuts inside the installation folder, and run build pipeline setup script. If you ever move your installation to a different folder, just run this script again. Aside from the required 3rd party library archives above, the quick start package is fully self-contained.
 
 ![quick_configure_script.png](/development/quick_configure_script.png)
 
-The pipeline setup script will ask for your 3ds Max installation and binary signing tool settings. These are optional. Set 3ds Max availability to 0 to disable 3ds Max in the pipeline. This is okay if you do not plan on modifying any existing assets, since prebuilt data is already included in the Quick Start package. Blank out the signing tool hash if you do not have a code signing certificate.
+The pipeline setup script will ask for your 3ds Max installation and binary signing tool settings. These are optional. Set 3ds Max availability to 0 to disable 3ds Max in the pipeline. This is okay if you do not plan on modifying any existing assets, since prebuilt data is already included in the Quick Start package.
+
+Blank out the signing tool hash if you do not have a code signing certificate.
 
 > You can get a code signing certificate from any reputable certificate shop. It is not necessary for development, but it is recommended when targeting production. The cheapest Sectigo certificate from [Xolphin](https://www.xolphin.com/signatures/code#1) is sufficient.
 {.is-info}
