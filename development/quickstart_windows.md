@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T18:03:13.608Z
+date: 2021-06-21T20:52:37.321Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -183,7 +183,8 @@ Open the build pipeline console, and run **python b3_shard_dev.py** to reinitial
 * Updating translations
 * Add new creatures
 * Add new equipment
-* Add new landscape
+* Add a new Ring island
+* Add a new continent
 * Populate the landscape
 * [Set up a production shard](../production)
 
