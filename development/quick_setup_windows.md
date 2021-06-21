@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T04:22:30.900Z
+date: 2021-06-21T16:16:10.900Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -26,7 +26,7 @@ Download the following four archives, and extract as specified.
 
 ## 3rd Party Libraries (Required)
 
-### Precompiled for Visual Studio 2019
+### Precompiled using Visual Studio 2019
 * **Source**: https://cdn.ryzom.dev/core/2019q4_external_v142_x64_src.7z *(151 MiB)*
   * Extract to **C:\\2019q4_external_v142_x64_src**
 * **Qt Source**: https://cdn.ryzom.dev/core/qt-everywhere-src-5.13.1.tar.xz *(480 MiB)*
