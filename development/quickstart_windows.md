@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T17:40:48.283Z
+date: 2021-06-21T17:46:48.216Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -163,6 +163,16 @@ From the main project directory, run /**gcc_vs_build.bat** to build all projects
 When targeting production, run **executables_dev.bat** from the build pipeline console to update executables in the installation files.
 
 To update the artist tool folders, which are also used by the build pipeline, run **all.bat** from the /**distribution** directory.
+
+# Reset the development shard
+
+Make sure the shard, including the Web, is shut down.
+
+From the /**external** folder, run the **web_wipe.bat** script.
+
+Remove the **shard_dev** driectory, located under /**pipeline/**.
+
+Open the build pipeline console, and run **python b3_shard_dev.py** to reinitialize the shard. Then follow the steps above to reconfigure the Web.
 
 # Next
 
