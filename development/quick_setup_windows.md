@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T16:55:47.941Z
+date: 2021-06-21T16:56:51.908Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -91,13 +91,11 @@ Run the **web_on.bat** script. This will launch MariaDB at port 9040, PHP-CGI at
 
 Browse to **http://localhost:9042/setup/install.php?dev**. The default values should already be filled in correctly.
 
-INSERT PICTURE HERE
-
 Click on **Configure** to initialize the databases. The default user and password for the development setup is **admin**.
 
 You can verify the configuration by checking the **shard** table in the **nel** database using phpMyAdmin, which is located at **http://localhost:9042/phpmyadmin/**.
 
-![web_shard_check.png](/development/web_shard_check.png) UPDATE PICTURE
+![web_shard_check.png](/development/web_shard_check.png)
 
 There should be one shard. The value for **WsAddr** should match your local hostname.
 
