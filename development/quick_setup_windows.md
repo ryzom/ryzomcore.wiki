@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T17:13:48.820Z
+date: 2021-06-21T17:15:37.759Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -58,8 +58,6 @@ Download the following four archives, and extract as specified.
 Ensure that you do not have any drive called **R:\\** in your system. This procedure will map the project drive to **R:\\**, due to certain tools which only support absolute paths, or which have hardcoded paths. 3ds Max project files should be opened through this mapped drive.
 
 Run **\_configure.bat** from the **Y:\\ryzomcore** folder.
-
-<!-- Remove in rev2 -->
 
 This script will detect the project installation path, create some convenience shortcuts inside the installation folder, and run build pipeline setup script. If you ever move your installation to a different folder, just run this script again. Aside from using the 3rd party libraries and tools listed above, as well as the *R:\\* drive, the quick start package is fully self-contained, and does not affect any system-wide settings.
 
