@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2021-06-21T04:51:40.840Z
+date: 2021-06-21T04:53:15.854Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -27,7 +27,7 @@ Copy /**pub/assets/interfaces** from previous package, the source bitmaps for th
 
 In the /**external** folder, extract the latest **mariadb**, **nginx**, **php**, **phpmyadmin**, **rrdtool**, and **python27**. (See [./web_windows](./web_windows).)
 
-Copy /**pipeline/export** from the previous package to save A LOT OF TIME. (If not, edit \_configure.bat to run the entire 1_export.py and 2_build.py processes, and restore the bat file at the end.)
+Copy /**pipeline/export** from the previous package to save A LOT OF TIME. ~~If not, edit \_configure.bat to run the entire 1_export.py and 2_build.py processes, and restore the bat file at the end.~~
 
 While this is still copying, you may proceed with building (up to, but excluding, the \_\_prepare_wipe.bat step in this guide).
 
@@ -43,6 +43,6 @@ Enter the distribution directory, run **all.bat**, this will arrange the tools a
 
 Run the **\_\_prepare_wipe.bat** script, this removes leveldesign, shard, and sound data from the pipeline/export folder.
 
-Create a zip file, excluding the **\_\_prepare_*.bat** scripts.
+~~Now you have all the tools ready, go back to the project folder, and run the edited **\_configure.bat** again, and go through the entire process. Then run the **\_\_prepare_wipe.bat** script again, and restore the *\_configure.bat* script.~~
 
-~~Now you have all the tools ready, go back to the project folder, and run **\_configure.bat** again, and go through the entire process.~~
+Create a zip file, excluding the **\_\_prepare_*.bat** scripts.
