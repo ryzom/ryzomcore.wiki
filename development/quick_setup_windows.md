@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T16:57:55.404Z
+date: 2021-06-21T17:03:09.480Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -113,7 +113,7 @@ To give your account developer privileges, go to the **user** table in the **nel
 
 Run the **shard_unifier.bat** script. This launches the Unifier which joins the mainland an Ring shards together, as well as the administrative services. Wait for all the services to launch, then switch to the **SU** tab.
 
-![run_shard_unifier.png](/development/run_shard_unifier.png)
+![core4_unifier_dash.png](/development/core4_unifier_dash.png)
 
 ### Mainland
 
