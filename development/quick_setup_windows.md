@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T17:15:37.759Z
+date: 2021-06-21T17:16:29.660Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -121,9 +121,6 @@ If any service fails to start, use the controls in the dashboard to restart the 
 
 ![core4_mainland_dash.png](/development/core4_mainland_dash.png)
 
-> When the shard is ready, you may see `Executing query : [UPDATE shard SET shard_id = '901', WSOnline = '1', RequiredState = 'ds_open', MOTD = 'Shard up' WHERE shard_id = '901']` appearing in the *SU* log.
-{.is-info}
-
 ### Ring
 
 Run **shard_ring.bat**. This will start the Ring shard. Switch to the **DSS** tab.
@@ -137,9 +134,6 @@ The development shard is stored under *Y:\ryzomcore\pipeline\shard_dev*. Its con
 Run the **client_dev.bat** script, log in. Create a character, and play or launch the Ring editor.
 
 ![ryzom_play.jpg](/development/ryzom_play.jpg)
-
-> If you get an error *"no mainland shard available"*, execute the `rsm.setWSState 901 OPEN "Shard up!"` command in the SU tab. In case the error persists, stop and restart all the services.
-{.is-info}
 
 ![ryzom_ring_editor.jpg](/development/ryzom_ring_editor.jpg)
 
