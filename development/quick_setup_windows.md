@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T03:50:04.381Z
+date: 2021-06-21T03:50:22.419Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -92,11 +92,11 @@ Click on **Configure** to initialize the databases. The default user and passwor
 
 ### phpMyAdmin
 
-Browse to **http://localhost:9042/phpmyadmin/**, and log in with the default root user with no password.
+~~Browse to **http://localhost:9042/phpmyadmin/**, and log in with the default root user with no password.~~
 
-There may be a warning on the bottom of the page, if so, click on **Find out why**, and then **Create** the phpMyAdmin database.
+~~There may be a warning on the bottom of the page, if so, click on **Find out why**, and then **Create** the phpMyAdmin database.~~
 
-For convenience, click on the settings cog icon, disable *"Show databases navigation as tree"*, and **Apply**.
+~~For convenience, click on the settings cog icon, disable *"Show databases navigation as tree"*, and **Apply**.~~
 
 ### Add domain and shard
 
