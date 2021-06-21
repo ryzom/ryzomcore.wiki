@@ -2,7 +2,7 @@
 title: Quick Setup for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T16:16:10.900Z
+date: 2021-06-21T16:21:10.701Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -18,7 +18,7 @@ Download the following four archives, and extract as specified.
   
 ## Ryzom Core
 
-* **Quick Start Package**: https://cdn.ryzom.dev/core/ryzomcore-quickstart-4.0-pre1.7z *(8.6 GiB)*
+* **Quick Start Package**: UPDATING htt ps://cdn.ryzom.dev/core/ryzomcore-quickstart-4.0-pre1.7z *(8.6 GiB)*
   * Extract to any directory. You will need about **250 GB** of free space. In this guide we'll use **Y:\ryzomcore**.
   
 > Replace any occurence of **Y:\\ryzomcore** in this guide with your installation folder.
@@ -36,18 +36,17 @@ Download the following four archives, and extract as specified.
 
 # Requirements
 
-* **Windows 10**: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
-* **Windows Terminal**: https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701 <!-- Remove in rev2 -->
 * **Visual C++ Redistributable**: https://aka.ms/vs/16/release/vc_redist.x64.exe
-* **Python 2.7**: https://www.python.org/downloads/release/python-2718/ <!-- Remove in rev2 -->
-* **Git**: https://community.chocolatey.org/packages/git
 
 # Optional
 
+* For updating and contributing to the code and asset repositories:
+  * **Git**: https://www.sourcetreeapp.com/ or https://community.chocolatey.org/packages/git
 * For developing and debugging Windows executables (client and development shard):
   * **Visual Studio 2019**: https://visualstudio.microsoft.com/vs/
   * **Microsoft DirectX SDK (June 2010)**: https://www.microsoft.com/en-us/download/details.aspx?id=6812
 * For building Linux executables and building the production shard:
+  * **WSL 1** (not WSL 2): https://docs.microsoft.com/en-us/windows/wsl/install-win10
   * **Ubuntu 18.04 LTS for WSL 1**: https://www.microsoft.com/en-us/p/ubuntu-1804-lts/9n9tngvndl3q
 * For editing and rebuilding existing Ryzom graphics assets:
   * **3ds Max**: Version 9 or higher
