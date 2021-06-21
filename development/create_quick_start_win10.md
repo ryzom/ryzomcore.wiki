@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2021-06-20T02:37:12.514Z
+date: 2021-06-21T04:22:59.318Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -21,7 +21,7 @@ ryzomcore_sound -> /sound
 ryzomcore_patchman -> /patchman
 ryzomcore_graphics -> /graphics
 
-Copy scripts from /**code/tools/quick_start_win10** to the project folder
+Copy scripts from /**code/tool/quick_start_win10** to the project folder
 
 Copy /**pub/assets/interfaces** from previous package, the source bitmaps for these files are lost
 
