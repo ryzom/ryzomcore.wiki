@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2021-06-21T22:41:01.370Z
+date: 2021-06-21T22:41:19.744Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:11:24.357Z
@@ -36,6 +36,10 @@ Support for the **Ryzom game**, operated by Winch Gate, as well as the **Ryzom F
 [![mtp_target_08_th.jpg](/screenshots/thumb/mtp_target_08_th.jpg)](screenshots/mtp_target_08.jpg) [![moh_aa006_th.jpg](/screenshots/thumb/moh_aa006_th.jpg)](screenshots/moh_aa006.jpg) [![ryzom_th.jpg](/screenshots/thumb/ryzom_th.jpg)](https://atys.wiki.ryzom.com/wiki/Category:Official_Screenshots)
 [![tita_th.png](/screenshots/tita_th.png)](/screenshots/tita01.png) [![snowballs01_th.jpg](/screenshots/thumb/snowballs01_th.jpg)](/screenshots/snowballs01.jpg) [![polyverse01_th.png](/screenshots/polyverse01_th.png)](/screenshots/polyverse01.png)
 
+# Release Notes
+
+* [Changelog](changelog)
+
 # Source Downloads
 
 ## Ryzom Core
@@ -58,10 +62,6 @@ To contribute to the commercial Ryzom game published by Winch Gate.
 * [Ryzom Client Source](https://gitlab.com/ryzom/ryzom-core) (Client only)
 * [Ryzom Server Source](https://gitlab.com/ryzom/ryzom-server) (Excl. Web and ARK)
 * [Ryzom Forge Assets](https://gitlab.com/ryzom/ryzom-data) (Extra)
-
-# Release Notes
-
-* [Changelog](changelog)
 
 # Contribute
 
