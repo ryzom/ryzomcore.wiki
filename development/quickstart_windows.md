@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-06-21T17:32:11.185Z
+date: 2021-06-21T17:40:48.283Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -140,6 +140,14 @@ Run the **client_dev.bat** script, log in. Create a character, and play or launc
 
 # Development
 
+## Rebuild assets
+
+Run /**cmd_build_gamedata.bat** from the main project directory to open the build pipeline console.
+
+To rebuild leveldesign, run the **leveldesign_dev.bat** convenience script.
+
+The convenience scripts are self descriptive. Use the *build_gamedata* shortcut, and explore their contents in notepad to see how to issue commands to the build pipeline scripts directly.
+
 ## Recompile the client and server
 
 The scripts to set up the build projects are located under /**build**.
@@ -152,18 +160,18 @@ In order to build Linux binaries, you'll need Ubuntu 18.04 LTS installed using W
 
 From the main project directory, run /**gcc_vs_build.bat** to build all projects.
 
-## Rebuild assets
+When targeting production, run **executables_dev.bat** from the build pipeline console to update executables in the installation files.
 
-Run /**cmd_build_gamedata.bat** from the main project directory to open the build pipeline console.
+To update the artist tool folders, which are also used by the build pipeline, run **all.bat** from the /**distribution** directory.
 
 # Next
 
 > **TODO**: Link to next steps.
 {.is-info}
 
-* Recompile the client and server
-* Using the shard admin tool
 * Reset the development shard
+* Using the shard admin tool
+* Updating translations
 * Add new creatures
 * Add new equipment
 * Add new landscape
