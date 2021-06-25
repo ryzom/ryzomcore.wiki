@@ -2,7 +2,7 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2021-06-25T01:49:57.951Z
+date: 2021-06-25T01:50:33.643Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:54:30.698Z
@@ -26,10 +26,10 @@ dateCreated: 2019-11-24T11:54:30.698Z
 
 # Drivers
 
-* [Direct3D 9](direct3d9)
+* [Direct3D 9](direct3d9) *(Reference Implementation)*
 * [OpenGL 1.x](opengl1)
 * [OpenGL 3.x](opengl3)
-* [DirectSound](dsound) *(Deprecated)*
+* [DirectSound](dsound) *(Reference Implementation, Deprecated)*
 * [OpenAL](openal)
 * [FMod](fmod) *(Deprecated)*
 * [XAudio2](xaudio2)
