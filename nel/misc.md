@@ -2,8 +2,10 @@
 title: NeL Misc
 description: 
 published: true
-date: 2019-11-26T06:09:00.014Z
+date: 2021-06-25T01:01:54.959Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-26T05:42:01.653Z
 ---
 
 # Basics
@@ -785,10 +787,233 @@ void foo()
 }
 ```
 
-In the above examples we saw two ways to display the stopwatch timing information: getDuration and getAverageDuration. The method getDuration will only provide you with time information in milliseconds for the period after the last call to stop. That means if you call start and stop several times - you will only see the last, most recent call to stop. The other handy display method, getAverageDuration, display the average elapsed time for all calls to start and stop.
+In the above examples we saw two ways to display the stopwatch timing information: *getDuration* and *getAverageDuration*. The method getDuration will only provide you with time information in milliseconds for the period after the last call to stop. That means if you call start and stop several times - you will only see the last, most recent call to stop. The other handy display method, getAverageDuration, display the average elapsed time for all calls to start and stop.
 
 # Advanced
 
 ## Events and Managing Input
+
+NeL provides a sophisticated yet easy to use event system to provide your application with a variety of events. The event system is comprised of four primary components:
+
+* Events
+* Event Listeners
+* Event Emitters
+* The Event Server
+
+### Events
+
+Events are all based upon the *CEvent* class and have a unique ID using the *CClassId* interface. The header *nel/misc/events.h* has a full listing of available events and the event hierarchy and their corresponding unique IDs.
+
+### Event Listeners
+
+Event listeners are classes that implement the IEventListener class. The interface defines the basic callback mechanism necessary for the event server to distribute events appropriately. Their implementation is fairly straight-forward and dependent upon your needs. Here's a brief example:
+
+```c++
+class CMyEventListener : public IEventListener
+{
+	virtual void operator ()(const CEvent& event)
+	{
+		CEventChar ec = (CEventChar &) event; // here we know that we receive a CEventChar event
+		printf("%c", ec.Char);
+	}
+}
+```
+
+You can see that the event listener interface requires the operator overload for callbacks. In this example we have assumed that the event is a *CEventChar* event.
+
+In addition to the simple interface the NeL framework also provides an asynchronus event listener class called *CEventAsyncListener*. This handy utility class allows you to receive events through it and then make checks within your code on-demand. Rather than writing an event listener based on the interface that gets called at the emitting of an event you can check with the asynchronus listener at various points in your code.
+
+```c++
+int main(void)
+{
+	bool running = true;
+	// perform some setup
+	// ...
+
+	// Create a new async listener.
+	NLMISC::CEventListenerAsync asyncEventListener;
+
+	// Tell it to register itself with the event server.
+	asyncEventListener.addToServer(eventServer);
+
+	// main game loop.
+	while(running)
+	{
+		// some logic
+		//...
+
+		// Watch for ESC to be pushed and
+		// signal the end of the game
+		if(asyncEventListener.isKeyPushed(KeyESCAPE))
+			running=false;
+	}
+
+	// shutting down the listener.
+	asyncEventListener.removeFromServer(eventServer);
+
+	// shut down the rest of the game.
+	// ...
+}
+```
+
+This listener implementation only has five methods of interest to users since it focuses on keyboard input:
+
+* *addToServer* - this method takes an event server as an argument and adds itself to this server.
+* *removeFromServer* - this method takes an event server as an argument and removes itself from this server. 
+* *isKeyDown* - this method checks to see if the specified key (see the *TKey* enum) is currently down.
+* *isKeyPushed* - this method checks to see if the specified key has been pushed, the default (which can be overriden) is to only check for keys that have been pushed and released.
+* *reset* - this method resets the "down" states stored within this listener.
+
+### Event Emitters
+Event emitters are the systems that perform the low level work of getting input and information from the OS or hardware and then providing it to the event server. Event emitters are based upon the IEventEmitter interface. Typically developers using NeL will not need to author event emitters as the framework already has implementations of the most commonly used input methods.
+
+### The Event Server
+The Event Server is at the heart of the event system within NeL.
+
+TODO
+
+### Working With Events
+ddd
+
+#### Keyboard Input
+todo
+
+#### Mouse Input
+todo
+
+#### Game Device Input
+todo
+
+### Customizing the Event System
+ddd
+
+## Streams
+todo
+
+## Serialization
+
+NeL has a complex serialization system which was inspired by the serialization system provided in Java. At the root of this system is the concept that serializable classes implement a common method that can be relied upon to import and export data from a variety of sources and ultimately marshall a new object. The serialization system is much more than converting an object to a flat-file and a flat-file back into an object. The serialization system actually harnesses the stream system so that it serializes an object into a binary data buffer in memory so that the serialized object can be handled in whichever way you as a developer deems appropriate. You can write your own stream implementation or use any of the stock ones, such as writing to a flat-file, but you can also harness the abilities of NLNET to send the object across the wire from client to server and vice versa.
+
+### The Serial Method
+
+The first step to enabling a class to be serializable is to ensure that it implements the serial method. Take the following example:
+
+```c++
+class CFoo
+{
+public:
+	std::string SomeString;
+	void serial(IStream &stream)
+	{
+		stream.serial(SomeString);
+	}
+};
+```
+
+This may seem too simple to be true - but this is essentially what is necessary to enable a class to be serializable. Note that the object we serialized into the stream was a string. With the NeL systme you can only default-serialize primitives such as strings, integers, and so on. Any complex types you must write serial methods for. Assume that the above example contained an instance of the class CBar and you wanted that to be serialized. You would need to ensure that CBar also had a serial method and that it was listed in the serial method of the CFoo class.
+
+> The enum primitives must be serialized using the serialEnum or serialShortEnum methods instead of the standard serial template method. The serialEnum method will serialize the enum value to an sint32 value while the serialShortEnum method will serialize the enum value to an uint8 value.
+{.is-info}
+
+There are some exceptions to the primitives rule and the main, and most important, exception is that of containers. The stream interface provides methods to serialize containers and specialty containers. You can serialize most any STL containers using the streams interface, see this example:
+
+```c++
+class CBar
+{
+public:
+	std::string SomeString;
+	std::vector<std::string> ABunchOfStrings;
+
+	void serial(IStream &stream)
+	{
+		stream.serial(SomeString);
+		stream.serialCont(ABunchOfStrings);
+	}
+};
+```
+
+That summarizes what is needed to work with the vast majority of serialization situations. Beyond this you will need to understand how to serialize pointers, polymorphic objects and hierarchical objects.
+
+### Serializing Pointers
+
+When you encounter a pointer in your code that you would like to serialize whether it is a primitive or a non-primitive class or structure you will need to approach it slightly differently. NeL needs to be called with the serialPtr and serialContPtr methods so that it knows not to serialize the value of the object being passed (which may, in most cases, be the address of the object) but the actual object. NeL will output a value corresponding with a pointer and the data and in the event that the pointer is NULL NeL will output a zero (0). See this quick example:
+
+```c++
+class CBarPtrExample
+{
+public:
+	CBar *MyBar;
+	std::vector<CFoo *> ABunchOfFoos;
+
+	void serial(IStream &stream)
+	{
+		stream.serialPtr(MyBar);
+		stream.serialCont(ABunchOfFoos);
+	}
+};
+```
+
+NeL is intelligent in that while serializing data it will keep track of references to objects, preventing circular references as well as preventing duplicate work in the event that two objects reference the same object. Each time a pointer is de-referenced for writing NeL checks a table of the previous pointers processed and bypasses writing the data. At read-time the data structures are faithfully reconstructed.
+
+### Polymorphic Objects
+
+There are going to be many instances in which you are working with an interface that a concrete object implements with no knowledge of what that concrete implementation is. NeL provides a system that will be discussed in detail later in this handbook for working generating classes. To understand the polymorphic capabilities of NeL serialization a very brief primer is required in NeL's classable system.
+
+NeL has an interface called IClassable and two macros: NLMISC_DECLARE_CLASS and NLMISC_REGISTER_CLASS. For serializable objects you will actually implement IStreamable which extends IClassable. By implementing IStreamable and declaring/registering your class you can now generate your concrete object with a simple factory call.
+
+```c++
+class IBaseClass : public NLMISC::IStreamable
+{
+public:
+	// This is a pure virtual polymorphic class/method.
+	virtual void foo() = 0;
+};
+
+class CSomeClass : public IBaseClass
+{
+public:
+	uint32 TestInt;
+	virtual void foo() { return; }
+	void serial(NLMISC::IStream &stream)
+	{
+		stream.serial(TestInt);
+	}
+	NLMISC_DECLARE_CLASS(CSomeClass);
+};
+
+class CExampleClass
+{
+public:
+	IBaseClass *MyClass;
+
+	void serial(IStream &stream)
+	{
+		stream.serialPolyPtr(MyClass);
+	}
+};
+
+void main()
+{
+	// ...
+	NLMISC_REGISTER_CLASS(CSomeClass);
+	// ...
+}
+```
+
+The example above may seem convoluded at first - especially if you are unfamiliar with the classable system. We first created an interface that extends the IStreamable class which allows the serialization and stream system to manage this object as well as making the object capable of being generated by the classable class factory, this allows NeL to instantiate a new object of the concrete type by name, regardless of the interface that is being used. Next we create a concrete implementation of IBaseClass and a simple example class that serializes our new class. You'll see that we also used a new serialization method: serialPolyPtr. This method informs NeL that the object being serialized is polymorphic and that it should reference the classable system to identify the actual concrete type before serializing the object into a stream.
+
+### Handling File Format Evolution
+Todo
+
+### NeL File Headers
+Todo
+
+## Threading
+
+The NLMISC module of NeL has a mixture of tools for programmers to make their applications threaded and to ensure thread-safety. This ranges from interfaces and classes to enable simple thread execution and monitor to controls to ensure thread-safety.
+
+### IRunnable Objects
+
+The interface IRunnable is a basic interface that serves as the basis for most threaded logic. If you have any logic that you want executed you will create a sub-class of IRunnable. Here is the IRunnable interface:
 
 [Source](https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes)
