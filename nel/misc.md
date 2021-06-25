@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2021-06-25T01:11:09.746Z
+date: 2021-06-25T01:17:24.769Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-26T05:42:01.653Z
@@ -1384,5 +1384,334 @@ int main()
 Having discussed the pure NeL library system in the section above it is now important to discuss the application context system and safe singletons. Applicaiton contexts are a way for objects to traverse address spaces via relocation. Most Unix systems such as Linux use Position Indenendent Code (PIC) as a method to ensure that an application and all of its shared libraries are operating in the same address space. In overly simple terms when Linux loads a shared library it automatically relocates the symbols address spaces.
 
 Windows systems do not implement PIC and so each shared library (DLL) operates in an independent address space. To illustrate this imagine you have a singleton called CFoo and it has two methods, one called addFoo and the other called printFoos. This obscenely simple singleton will allow you add strings to a list and then print them off. The problem with Windows (and other platforms that do not support PIC) comes up when the application and a library or two libraries use the same singleton - the end up with different images of world based upon their address and execution space. Below is an example of the kind of behavior you would exhibit on a Windows-based system:
+
+```c++
+// main.cpp
+int main()
+{
+	// assume we did the library loading work, minus a context.
+	CBar *bar = getBarInstance();
+
+	// Now add some foo strings.
+	CFoo::instance().addFoo("main1");
+
+	// Initialize our bar library
+	bar->initFoos();
+
+	// Print out our list of foos.
+	CFoo::instance().printFoos();
+
+	// The above produces: main1
+
+	// Now ask the bar library to do the same.
+	bar->printFoos();
+
+	// The above produces: bar1, bar2
+}
+
+// bar.h
+class CBar {
+public:
+	void initFoos();
+	void printFoos();
+}
+
+// bar.cpp
+void CBar::initFoos()
+{
+	CFoo::instance().addFoo("bar1");
+	CFoo::instance().addFoo("bar2");
+}
+
+void CBar::printFoos()
+{
+	CFoo::instance().printFoos();
+}
+```
+
+Notice that the CBar library outputs something differently than the application itself? To overcome this the NeL developers created the NeL Context system and the concept of safe singletons.
+
+### Application and Library Contexts
+
+Applications created using the NeL network services macros automatically have an application context but all other applications may need to explicitly create one. All you need to do is create a new instance. You can also check using the INelContext interface if you want to avoid creating a context unless necessary. Pure NeL libraries based on the INelLibrary interface will also receive a copy of the loading application's context.
+
+```c++
+int main()
+{
+	CApplicationContext *myContext;
+	// Check to see if one was created.
+	// This would be important if you had other code before this.
+	if(!INelContext::isContextInitialised())
+		// If one does not exist, create a new one.
+		myContext = new CApplicationContext();
+	else
+		// If one does exist, retrieve its instance.
+		myContext = INelContext::getInstance();
+}
+```
+
+### Safe Singletons
+
+Safe singletons are singletons that are aware of the NeL context and can be used reliably in multiple libraries as well as the application. The NeL framework provides a couple useful macros to ease the creation of safe singletons: NLMISC_SAFE_SINGLETON_DECL, NLMISC_SAFE_SINGLETON_DECL_PTR and NLMISC_SAFE_SINGLETON_IMPL. The difference between NLMISC_SAFE_SINGLETON_DECL and NLMISC_SAFE_SINGLETON_DECL_PTR is that the former provides a reference to the singleton object and the latter provides a pointer to the singleton object. References are preferred as they tend to be a safer option to the pointer variation.
+
+Using these macros is pretty simple. When your your class definition, simply declare the DECL-variant you wish to implement in the private scope of your class definition. Then in the source where you define your concrete implementations of methods of your class use the NLMISC_SAFE_SINGLETON_IMPL macro.
+
+```c++
+// string_getter.h
+class CStringGetter
+{
+	NLMISC_SAFE_SINGLETON_DECL(CStringGetter)
+	std:string m_string;
+public:
+	void setString(std::string str);
+	std::string getString();
+};
+
+// string_getter.cpp
+NLMISC_SAFE_SINGLETON_IMPL(CStringGetter)
+
+void CStringGetter::setString(std::string str)
+{
+	m_string = str;
+}
+
+std::string CStringGetter::getString()
+{
+	return m_string;
+}
+
+
+// main.cpp
+int main()
+{
+	CStringGetter::getInstance().setString("somestring");
+	nlinfo("set the string to: %s", CStringGetter::getInstance().getString().c_str());
+}
+```
+
+## Class Management
+
+NeL provides a robust class factory system that it uses in a various places. The most notable place that it uses it is in the stream system (described in another section.) If you want classes that can be created by the stream system via poly pointers or if you want to add new shape/model types to the 3D system you will want to know how to use the class management facilities of NeL. This class factory system is actually very simple and involves two macros, an interface and a simple class factory: NLMISC_REGISTER_CLASS, NLMISC_DECLARE_CLASS and IClassable. Here's a simple sample to demonstrate:
+
+```c++
+// myclass.h
+class CMyClass : public IClassable
+{
+public:
+	CMyClass();
+	std::string getFunnyQuote();
+	NLMISC_DECLARE_CLASS(CMyClass);
+};
+
+// main.cpp
+int main()
+{
+	try
+	{
+		NLMISC_REGISTER_CLASS(CMyClass);
+	}
+	catch(ERegisteredClass &e)
+	{
+		nlinfo("CMyClass is already registered.");
+	}
+
+	try
+	{
+		CMyClass *foo = dynamic_cast<CMyClass *>(CClassRegistry::createClass("CMyClass"));
+	}
+	catch(EUnregisteredClass &e)
+	{
+		nlinfo("CMyClass wasn't registered.");
+	}
+}
+```
+
+In the above example we inherited IClassable on the class that we want the class registry to create and used the NLMISC_DECLARE_CLASS macro to automatically create required methods for the class registry system. Then in main we used the NLMISC_REGISTER_CLASS macro which actually registers this class with the registry for future creation requests. If you fail to use this macro and attempt to call createClass method the class registry will throw the EUnregisteredClass exception. If you accidentally call this macro twice in a runtime the class registry will throw the ERegisteredClass exception - which simply means this class is already registered. It is important to catch these exceptions so that you can be proactive in finding errors in your code. This is the essence of the class registry system. Do not be confused by the CClassId class - this class will be explained in later sections.
+
+Many plugin developers will put the NLMISC_REGISTER_CLASS macro calls in their implementation of INelLibrary's onLibraryLoad where firstTime is true - this means that as soon as the plugin is loaded by the client developer all of the classes within that plugin are registered with the class registry.
+
+## Custom Logging
+
+You may want to customize the logging system directly for your own needs - include "nel/misc/log.h".
+
+### Initialization
+
+If your program is not a "service" in the NeL terms (i.e. if it is not built on NLNET::IService),
+first call createDebug() to create the basic global loggers ErrorLog, WarningLog, InfoLog, DebugLog and AssertLog (the ones that are used by the nlerror, nlwarning, nlinfo, nldebug and nlassert macros).
+
+Then, you can attach some displayers to the global loggers (NLMISC::CLog objects).
+
+* NLMISC::CStdDisplayer is for stdout (the console, the VC++ output window...). It is attached by default to all of the five logger objects mentionned above.
+* NLMISC::CFileDisplayer is for a file.
+* NLMISC::CMsgBoxDisplayer is for a message box.
+* NLNET::CNetDisplayer is for a logging server (see CLogService in the nelns documentation).
+* You can can create your own displayer, in order to print the logged text onto a new target (for example, see the class CChatDisplayer in Snowballs 0.2) or to customize the filter on the header.
+
+Example (we assume CNetDisplayer allows to log via the network):
+
+```c++
+createDebug(); // automatically done in a "service"
+ NLNET::CNetDisplayer *nd = new CNetDisplayer(); // the address of the Logging Server is automatically retrieved using the Naming Service
+ if ( nd->connected() ) // this line is optional: here we don't want the displayer to attempt other connections if the first one failed
+ {
+     NLMISC::DebugLog.addDisplayer( nd );
+ }
+```
+
+### Logging Information
+
+How do you log a string without repeating the header? You can use the methods on NLMISC::CLog.
+
+Example:
+
+```c++
+NLMISC::DebugLog.displayNL ( "Dump of Values :" );
+ for ( int j=0; j!=height; ++j )
+ {
+     for ( int i=0; i!=width; ++i )
+     {
+         NLMISC::DebugLog.displayRaw( "%d ", Values[j][i] );
+     }
+     NLMISC::DebugLog.displayRawNL( ": line %d", j );
+ }
+```
+
+## Commands
+
+### Basic Command Creation
+
+Commands are a powerful real-time way of handling user command input. Commands are put to heavy use in the NLNET service code as you'll read later but can be used in many places. There are two main macros that govern the creation of commands in NeL: NLMISC_COMMAND and NLMISC_CATEGORISED_COMMAND. NLMISC_COMMAND calls NLMISC_CATEGORISED_COMMAND with a default category of "commands" so we'll discuss NLMISC_CATEGORISED_COMMAND indepth. Below is the definition of the macro.
+
+```c++
+NLMISC_CATEGORISED_COMMAND(category, name, help, args) {
+	// expression/logic here
+}
+```
+
+The NLMISC_CATEGORISED_COMMAND macro takes four parameters. The category parameter simply specifies the category of the command within the help system. This is particularly useful if you have a program or service with a large number of commands. The name parameter specifies the name of the command that the user will call to execute the command - this will make more sense later when we discuss using the NLMISC::ICommand::execute static method. The last two arguments, help and args are also for the help system. The help argument is a string that you provide to advise the user on what the command is and how to use it. The args argument is a string that you provide to explain the type and number of arguments to provide to the command system. Here is an example of a fully functioning command:
+
+```c++
+NLMISC_COMMAND(square, "display the square of the parameter", "<value>")
+{
+	// check the number of args passed.
+	if(args.size() != 1)
+		return false; // return not ok, too many arguments.
+
+	// convert the argument from a string to an integer
+	uint32 val = atoi(args[0].c_str());
+
+	log.displayNL("The square of %d is %d", val, val*val);
+
+	// return ok status.
+	return true;
+}
+```
+
+The block of logic defined above is actually your specialization of the abstract method NLMISC::ICommand::execute. When the system calls your command it will pass this block of logic the following arguments for you to work with:
+
+* rawCommandString - A std::string of the raw command string (as the user inputted it.)
+* args - A vector of std::string objects representing the arguments the user provided.
+* log - A reference to the CLog the system would prefer you to use.
+* quiet - A bool value representing whether or not the system would prefer that you not output logging
+* human - A bool value representing whether the input originated from a human user.
+
+### Executing Commands
+
+Once you have created commands if your application is a NLNET service you may begin using them immediate from the service console. However if you're programming a new console application or even a game you can capture user input and pass it directly the command system. This is a quick and easy way of creating a command console for clients. See the following code for an example of executing commands outside of the service infrastructure:
+
+```c++
+// assume that our "square" example above is in this example.
+
+int main()
+{
+	NLMISC::createDebug();
+
+	while(true)
+	{
+		// display our command prompt
+ 		std::cout << "> ";
+
+		// get input from the console.
+		std::string command;
+		std::getline(std::cin, command, '\n');
+
+		// exit the application
+
+		if(command == "quit")
+			break;
+
+		// attempt to execute the command entered by the user.
+		// For example assume the user entered "square 2"
+		NLMISC::ICommand::execute(command, NLMISC::InfoLog);
+
+	}
+}
+```
+
+You see here how we quickly developed an application in which a user can execute commands that you have created with a small amount of code.
+
+All commands should following the naming convention of NeL functions, for example: updateSomething and displayStuff.
+
+### Advanced Command Techniques
+
+The macros, interfaces and examples above will cover the vast majority of developer needs. But you will find circumstances where your command needs some special attention. There are two more advanced topics to cover with NeL commands: command friendship and object command handlers.
+
+#### Command Friendship
+
+At the core of the command system are the macros mentioned above which dynamically generate a new class for your command. If this command needed access to some private members of an object that, for example, displays the current thresholds you would need your command to be a friend of this other class. NeL provides two handy macros to accomplish this and all you need to do is use them in your class definition.
+
+```c++
+NLMISC_COMMAND_FRIEND(name)
+NLMISC_CATEGORISED_COMMAND_FRIEND(category, name)
+```
+
+#### Custom Command Handlers 
+
+The custom commands handler is a much more extensive subject.
+
+```c++
+// Basic custom command handler
+class CMyClass : public CCommandsHandler<CMyClass>
+{
+public:
+	NLMISC_COMMAND_HANDLER_TABLE_BEGIN(CMyClass)
+		NLMISC_COMMAND_HANDLER_ADD(CMyClass, theCommand1, "help", "args")
+		NLMISC_COMMAND_HANDLER_ADD(CMyClass, theCommand2, "other help", "other args")
+	NLMISC_COMMAND_HANDLER_TABLE_END
+
+	NLMISC_CLASS_COMMAND_DECL(theCommand1)
+	{
+		// some command logic here.
+	}
+
+ 	NLMISC_CLASS_COMMAND_DECL(theCommand1)
+	{
+		// some command logic here.
+	}
+};
+```
+
+TODO FINISH TALKING ABOUT THIS
+
+```c++
+class CMySubClass : public CMyClass
+{
+public:
+	NLMISC_COMMAND_HANDLER_TABLE_EXTEND_BEGIN(CMyClass)
+		NLMISC_COMMAND_HANDLER_ADD(CMyClass, addedCommand, "help", "args")
+	NLMISC_COMMAND_HANDLER_TABLE_END
+
+	NLMISC_CLASS_COMMAND_DECL(addedCommand)
+	{
+		// some command logic here.
+	}
+};
+```
+
+AND THIS 
+
+## Variables
+
+NeL provides a variable management layer. This variable management is an extension of the command system explained earlier and comes in two flavors: basic and dynamic. All variables have a naming convention to match the NeL naming convention for public members such as: MyVariable, SomeValue or UsefulSetting.
 
 [Source](https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes)
