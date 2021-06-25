@@ -2,8 +2,10 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2019-11-30T06:24:44.727Z
+date: 2021-06-25T01:49:41.408Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-24T11:54:30.698Z
 ---
 
   The Nevrax Library (NeL) is an open source game engine. It was originally developed by Nevrax from 2000 to 2007, and historically targets OpenGL 1.x and Direct3D 9. Between 2007 and 2010, the project was carried on by the community, under the name OpenNeL. The project scope was expanded in 2010, with the publishing of the Ryzom source code, merging the OpenNeL project and the commercial Ryzom game into the Ryzom Core project. In 2014, Winch Gate introduced the Ryzom Forge project, refocusing on the commercial game. The Ryzom Core project is maintained independently by community.
