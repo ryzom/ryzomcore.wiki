@@ -2,7 +2,7 @@
 title: Creating new AI Actions
 description: 
 published: true
-date: 2021-07-02T07:53:52.174Z
+date: 2021-07-02T07:57:48.632Z
 tags: 
 editor: markdown
 dateCreated: 2021-07-02T02:08:12.438Z
@@ -20,7 +20,9 @@ A script to generate a generic set of actions is available under *code/ryzom/too
 
 ### Total Damage Calculation
 
-The EGS ExponentialPower configuration value should always be one, since spell attack level for NPCs does not have an exponential power configuration modifier.
+Total Melee Damage = (EGS **MinDamage** + (EGS **DamageStep** * min(skill.Level, weapon.Quality))) * lerp(EGS Weapon**Dmg**, EGS Weapon**DmgMax**, weapon.**Damage**)
+
+The EGS ExponentialPower configuration value should always be 1, since spell attack level for NPCs does not have an exponential power configuration modifier. Hence, it's not listed in this document's calculation.
 
 ## Creature
 
@@ -50,5 +52,5 @@ The EGS ExponentialPower configuration value should always be one, since spell a
 
 ### Total Damage Calculation
 
-Total Magic Damage = DamageValue + (SpellPowerFactor * creature.AttackLevel)
+Total Magic Damage = **DamageValue** + (**SpellPowerFactor** * creature.**AttackLevel**)
 
