@@ -2,7 +2,7 @@
 title: Creating new AI Actions
 description: 
 published: true
-date: 2021-07-02T08:35:19.238Z
+date: 2021-07-02T08:35:52.106Z
 tags: 
 editor: markdown
 dateCreated: 2021-07-02T02:08:12.438Z
@@ -24,7 +24,7 @@ Phrase **DamageFactor** (from AI Action) = (aiaction.**DamageFactor** + **1.0**)
 
 Total Melee Damage = (EGS **MinDamage** + (EGS **DamageStep** * min(skill.Level, weapon.Quality))) * lerp(EGS Weapon**Dmg**, EGS Weapon**DmgMax**, weapon.**Damage**) * phrase.**DamageFactor**
 
-The EGS ExponentialPower configuration value should always be 1, since spell attack level for NPCs does not have an exponential power configuration modifier. Hence, it's not listed in this document's calculation.
+The EGS ExponentialPower configuration value should always be 1, since spell attack level for NPCs does not have an exponential power configuration modifier. Otherwise it cannot be balanced. Hence, it's not listed in this document's calculation.
 
 ## Creature
 
