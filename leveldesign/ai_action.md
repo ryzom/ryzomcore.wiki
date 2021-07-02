@@ -2,7 +2,7 @@
 title: Creating new AI Actions
 description: 
 published: true
-date: 2021-07-02T05:33:06.592Z
+date: 2021-07-02T07:53:44.053Z
 tags: 
 editor: markdown
 dateCreated: 2021-07-02T02:08:12.438Z
@@ -16,6 +16,11 @@ A script to generate a generic set of actions is available under *code/ryzom/too
 
 * **DamageFactor**: Damage factor, modified by skill and weapon
 * **DamageModifier**: Additional damage added on top of weapon and skill factored action
+* **ArmorFactor**: ?
+
+### Total Damage Calculation
+
+The EGS ExponentialPower configuration value should always be one, since spell attack level does not have an exponential power configuration modifier.
 
 ## Creature
 
