@@ -2,7 +2,7 @@
 title: Creating new AI Actions
 description: 
 published: true
-date: 2021-07-02T07:53:44.053Z
+date: 2021-07-02T07:53:52.174Z
 tags: 
 editor: markdown
 dateCreated: 2021-07-02T02:08:12.438Z
@@ -20,7 +20,7 @@ A script to generate a generic set of actions is available under *code/ryzom/too
 
 ### Total Damage Calculation
 
-The EGS ExponentialPower configuration value should always be one, since spell attack level does not have an exponential power configuration modifier.
+The EGS ExponentialPower configuration value should always be one, since spell attack level for NPCs does not have an exponential power configuration modifier.
 
 ## Creature
 
