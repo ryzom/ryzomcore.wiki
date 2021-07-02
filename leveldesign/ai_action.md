@@ -1,0 +1,44 @@
+---
+title: Creating new AI Actions
+description: 
+published: true
+date: 2021-07-02T02:08:12.438Z
+tags: 
+editor: markdown
+dateCreated: 2021-07-02T02:08:12.438Z
+---
+
+AI actions can be found under **leveldesign/game_elem/creature/npc/bestiary/aiaction**.
+
+# Combat
+
+## Creature
+
+## Melee
+
+## Range
+
+# Magic
+
+* **CastingTime**: Time to cast the spell (if -1, use the creature's AttackSpeed)
+* **PostActionTime**: Time to wait before doing the next action
+* **SapCost**: Sap used in casting
+* **HpCost**: HP used in casting
+* **Behaviour**: The casting animation to use, this should usually match the damage type
+
+## Damage
+
+* **Type**: DamageSpell
+* **DamageValue**: The base amount of damage that the spell will do, part of the total damage
+* **SpellPowerFactor**: Multiplied with the AttackLevel of the creature, and added to the total damage
+* **DamageType**: The type of magic damage (acid, cold, etc.)
+* **DamageScore**: Target score to which damage is done (HP, sap, etc.)
+
+## DoT
+
+* **Stackable**: Whether multiple spell effects can be stacked, or the spell gets canceled when a new one is cast
+
+### Total Damage Calculation
+
+Total Magic Damage = DamageValue + (SpellPowerFactor * creature.AttackLevel)
+
