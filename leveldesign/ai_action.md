@@ -2,13 +2,15 @@
 title: Creating new AI Actions
 description: 
 published: true
-date: 2021-07-02T02:08:12.438Z
+date: 2021-07-02T03:00:28.292Z
 tags: 
 editor: markdown
 dateCreated: 2021-07-02T02:08:12.438Z
 ---
 
 AI actions can be found under **leveldesign/game_elem/creature/npc/bestiary/aiaction**.
+
+A script to generate a generic set of actions is available under *code/ryzom/tools/extract_r2_required/generate_aiaction.py*.
 
 # Combat
 
