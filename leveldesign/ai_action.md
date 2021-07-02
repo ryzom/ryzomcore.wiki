@@ -2,7 +2,7 @@
 title: Creating new AI Actions
 description: 
 published: true
-date: 2021-07-02T08:32:33.722Z
+date: 2021-07-02T08:33:37.793Z
 tags: 
 editor: markdown
 dateCreated: 2021-07-02T02:08:12.438Z
@@ -14,8 +14,8 @@ A script to generate a generic set of actions is available under *code/ryzom/too
 
 # Combat
 
-* **DamageFactor**: Damage factor, further modified in damage calculation by skill and weapon
-* **DamageModifier**: Additional damage added on top of weapon and skill factored action
+* **DamageFactor**: Damage factor addition, further modified in damage calculation by skill and weapon
+* **DamageModifier**: Fixed additional damage added on top of weapon and skill factored action
 * **ArmorFactor**: ?
 
 ### Total Damage Calculation
