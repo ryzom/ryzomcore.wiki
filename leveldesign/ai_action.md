@@ -2,7 +2,7 @@
 title: Creating new AI Actions
 description: 
 published: true
-date: 2021-07-02T07:57:48.632Z
+date: 2021-07-02T08:32:33.722Z
 tags: 
 editor: markdown
 dateCreated: 2021-07-02T02:08:12.438Z
@@ -14,13 +14,15 @@ A script to generate a generic set of actions is available under *code/ryzom/too
 
 # Combat
 
-* **DamageFactor**: Damage factor, modified by skill and weapon
+* **DamageFactor**: Damage factor, further modified in damage calculation by skill and weapon
 * **DamageModifier**: Additional damage added on top of weapon and skill factored action
 * **ArmorFactor**: ?
 
 ### Total Damage Calculation
 
-Total Melee Damage = (EGS **MinDamage** + (EGS **DamageStep** * min(skill.Level, weapon.Quality))) * lerp(EGS Weapon**Dmg**, EGS Weapon**DmgMax**, weapon.**Damage**)
+Phrase Damage Factor (for AI Action) = (**DamageFactor** + **1.0**) * AI bot **DamageCoef**
+
+Total Melee Damage = (EGS **MinDamage** + (EGS **DamageStep** * min(skill.Level, weapon.Quality))) * lerp(EGS Weapon**Dmg**, EGS Weapon**DmgMax**, weapon.**Damage**) * **Phrase Damage Factor**
 
 The EGS ExponentialPower configuration value should always be 1, since spell attack level for NPCs does not have an exponential power configuration modifier. Hence, it's not listed in this document's calculation.
 
