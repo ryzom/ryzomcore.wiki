@@ -2,7 +2,7 @@
 title: Creating new AI Actions
 description: 
 published: true
-date: 2021-07-05T06:54:52.003Z
+date: 2021-07-05T10:44:57.825Z
 tags: 
 editor: markdown
 dateCreated: 2021-07-02T02:08:12.438Z
@@ -20,9 +20,11 @@ A script to generate a generic set of actions is available under *code/ryzom/too
 
 ### Total Damage Calculation
 
-~~Phrase **DamageFactor** (from AI Action) = (aiaction.**DamageFactor** + **1.0**) * AI bot **DamageCoef**~~
+**Total Fauna Creature Damage** = (100 * creature.**PlayerHpLevel** / creature.**NbHitToKillPlayer**) / (1.0 - **\_AverageDodgeFactor**)
 
-Total Melee Damage = (EGS **MinDamage** + (EGS **DamageStep** * min(skill.Level, weapon.Quality))) * lerp(EGS Weapon**Dmg**, EGS Weapon**DmgMax**, weapon.**Damage**) * phrase.**DamageFactor** (for players and maybe NPCs?)
+Phrase **DamageFactor** (from AI Action for NPC) = (aiaction.**DamageFactor** + **1.0**) * AI bot **DamageCoef**
+
+**Total NPC Melee Damage** = (EGS **MinDamage** + (EGS **DamageStep** * min(skill.Level, weapon.Quality))) * lerp(EGS Weapon**Dmg**, EGS Weapon**DmgMax**, weapon.**Damage**) * phrase.**DamageFactor**
 
 The EGS ExponentialPower configuration value should always be 1, since spell attack level for NPCs does not have an exponential power configuration modifier. Otherwise it cannot be balanced. Hence, it's not listed in this document's calculation.
 
@@ -54,5 +56,5 @@ The EGS ExponentialPower configuration value should always be 1, since spell att
 
 ### Total Damage Calculation
 
-Total Magic Damage = **DamageValue** + (**SpellPowerFactor** * creature.**AttackLevel**)
+**Total Magic Damage** = **DamageValue** + (**SpellPowerFactor** * creature.**AttackLevel**)
 
