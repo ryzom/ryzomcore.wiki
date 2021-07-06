@@ -2,7 +2,7 @@
 title: Creating new AI Actions
 description: 
 published: true
-date: 2021-07-06T01:16:41.559Z
+date: 2021-07-06T01:17:12.380Z
 tags: 
 editor: markdown
 dateCreated: 2021-07-02T02:08:12.438Z
@@ -21,6 +21,8 @@ A script to generate a generic set of actions is available under *code/ryzom/too
 ### Total Damage Calculation
 
 **Total Fauna Creature Damage** = (100 * creature.**PlayerHpLevel** / creature.**NbHitToKillPlayer**) ~~/ (1.0 - **\_AverageDodgeFactor**)~~
+
+Value \_AverageDodgeFactor is applied optionally depending on EGS ApplyAverageDodgeFactor flag.
 
 Phrase **DamageFactor** (from AI Action for NPC) = (aiaction.**DamageFactor** + **1.0**) * AI bot **DamageCoef**
 
