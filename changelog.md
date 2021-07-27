@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2021-06-15T20:16:16.959Z
+date: 2021-07-27T00:17:57.255Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -32,7 +32,7 @@ A major version will be frozen and released approximately every 3 months, if bre
 
 ## Releases
 
-### 4.0 (June 2021)
+### 4.0 (August 2021)
 
 Branch: **core4**
 Tag: **ryzomcore/v4.0**
