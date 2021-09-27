@@ -2,7 +2,7 @@
 title: LEMP for Ubuntu 20.04 LTS
 description: 
 published: true
-date: 2021-09-27T13:18:55.997Z
+date: 2021-09-27T13:20:59.742Z
 tags: 
 editor: markdown
 dateCreated: 2021-09-27T12:42:59.687Z
@@ -235,5 +235,6 @@ sudo mysql -u root
 ```
 CREATE USER 'user123'@localhost IDENTIFIED BY 'password123';
 GRANT ALL PRIVILEGES ON *.* TO 'user123'@localhost;
+GRANT GRANT OPTION ON *.* TO 'user123'@localhost;
 FLUSH PRIVILEGES;
 ```
