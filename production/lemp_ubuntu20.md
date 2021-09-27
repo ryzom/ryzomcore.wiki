@@ -2,7 +2,7 @@
 title: LEMP for Ubuntu 20.04 LTS
 description: 
 published: true
-date: 2021-09-27T13:01:45.541Z
+date: 2021-09-27T13:06:19.421Z
 tags: 
 editor: markdown
 dateCreated: 2021-09-27T12:42:59.687Z
@@ -220,18 +220,9 @@ echo "<?php phpinfo(); ?>" | sudo tee /var/www/html/info.php
 ```
 sudo aptitude install phpmyadmin
 ```
-No automatic install (tab, enter), automated password, don't put your root password here since it will be stored plaintext.
-
-https://mirzmaster.wordpress.com/2009/01/16/mysql-access-denied-for-user-debian-sys-maintlocalhost/
+No automatic web server install (tab, enter), automatic db config, automated password (blank), don't put your root password here since it will be stored plaintext.
 
 May replace `html` in path with `localhost` or with the public domain, whichever is needed.
 ```
 sudo ln -s  /usr/share/phpmyadmin /var/www/html/phpmyadmin
 ```
-https://stackoverflow.com/questions/48001569/phpmyadmin-count-parameter-must-be-an-array-or-an-object-that-implements-co
-
-Edit file '/usr/share/phpmyadmin/libraries/sql.lib.php' 
-
-Replace: `(count($analyzed_sql_results['select_expr'] == 1)` 
-
-With: `((count($analyzed_sql_results['select_expr']) == 1)`
