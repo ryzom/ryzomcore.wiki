@@ -2,7 +2,7 @@
 title: LEMP for Ubuntu 20.04 LTS
 description: 
 published: true
-date: 2021-09-27T13:28:43.915Z
+date: 2021-09-27T13:29:15.840Z
 tags: 
 editor: markdown
 dateCreated: 2021-09-27T12:42:59.687Z
@@ -242,6 +242,7 @@ FLUSH PRIVILEGES;
 ## Access www from home folder
 
 ```
+sudo apt install bindfs
 sudo nano /etc/fstab
 ```
 
@@ -249,4 +250,8 @@ Add the following to the end, replace `user123`.
 
 ```
 bindfs#/var/www /home/user123/www fuse force-user=user123,force-group=user123,create-for-user=www-data,create-for-group=www-data,chgrp-ignore,chown-ignore,x-systemd.requires=/home,nofail 0 0
+```
+
+```
+sudo mount -a
 ```
