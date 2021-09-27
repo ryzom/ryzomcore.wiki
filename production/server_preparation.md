@@ -2,7 +2,7 @@
 title: Server Preparation
 description: 
 published: true
-date: 2021-01-10T18:56:14.003Z
+date: 2021-09-27T01:23:55.233Z
 tags: 
 editor: markdown
 dateCreated: 2020-01-28T08:34:54.433Z
@@ -211,7 +211,7 @@ Reboot.
 
 If you don't have your own account on the box yet, create one.
 
-Additionally, create a `nevrax` account, which is the one that will be used to run all of the NeL and Ryzom Core services.
+Additionally, after creating your own account, create a `nevrax` account, which is the one that will be used to run all of the NeL and Ryzom Core services.
 
 From root, just run
 ```
