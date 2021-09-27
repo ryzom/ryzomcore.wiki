@@ -2,7 +2,7 @@
 title: LEMP for Ubuntu 20.04 LTS
 description: 
 published: true
-date: 2021-09-27T12:44:20.854Z
+date: 2021-09-27T12:46:29.581Z
 tags: 
 editor: markdown
 dateCreated: 2021-09-27T12:42:59.687Z
@@ -42,7 +42,7 @@ collation-server = utf8mb4_unicode_ci
 sudo /etc/init.d/mysql restart
 ```
 
-To create a development user with full privileges.
+To create a development user with full privileges. (Do NOT do this in production!)
 ```
 sudo mysql -u root -p
 ```
