@@ -2,7 +2,7 @@
 title: LEMP for Ubuntu 20.04 LTS
 description: 
 published: true
-date: 2021-09-27T13:20:59.742Z
+date: 2021-09-27T13:28:43.915Z
 tags: 
 editor: markdown
 dateCreated: 2021-09-27T12:42:59.687Z
@@ -237,4 +237,16 @@ CREATE USER 'user123'@localhost IDENTIFIED BY 'password123';
 GRANT ALL PRIVILEGES ON *.* TO 'user123'@localhost;
 GRANT GRANT OPTION ON *.* TO 'user123'@localhost;
 FLUSH PRIVILEGES;
+```
+
+## Access www from home folder
+
+```
+sudo nano /etc/fstab
+```
+
+Add the following to the end, replace `user123`.
+
+```
+bindfs#/var/www /home/user123/www fuse force-user=user123,force-group=user123,create-for-user=www-data,create-for-group=www-data,chgrp-ignore,chown-ignore,x-systemd.requires=/home,nofail 0 0
 ```
