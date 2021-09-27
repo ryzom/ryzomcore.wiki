@@ -2,7 +2,7 @@
 title: LEMP for Ubuntu 20.04 LTS
 description: 
 published: true
-date: 2021-09-27T12:46:29.581Z
+date: 2021-09-27T12:54:38.322Z
 tags: 
 editor: markdown
 dateCreated: 2021-09-27T12:42:59.687Z
@@ -25,7 +25,7 @@ sudo mysql_secure_installation
 ```
 Y to all questions.
 
-Update `/etc/my.cnf` to use `utf8mb4`.
+Update `/etc/mysql/my.cnf` to use `utf8mb4`. Add the following to the end of the configuration file.
 ```
 [client]
 default-character-set = utf8mb4
@@ -53,17 +53,19 @@ FLUSH PRIVILEGES;
 EXIT
 ```
 
-To allow remote connections.
+To allow remote connections, append this to the configuration.
 ```
 sudo nano /etc/mysql/my.cnf
 ```
 ```
-bind-address            = 0.0.0.0
+[mysqld]
+skip-networking=0
+skip-bind-address
 ```
 ```
 sudo /etc/init.d/mysql restart
 ```
-And configure a user for your remote IP.
+And configure a user for your remote IP through phpMyAdmin, once it's installed.
 
 ## Nginx
 
