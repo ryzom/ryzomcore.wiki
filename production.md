@@ -2,7 +2,7 @@
 title: Production
 description: 
 published: true
-date: 2020-11-14T04:04:58.675Z
+date: 2021-09-27T12:41:14.469Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T03:23:31.644Z
@@ -15,6 +15,9 @@ dateCreated: 2019-11-25T03:23:31.644Z
 * [Install Dependencies](install_dependencies)
 * [Install Patchman](install_patchman)
 
+## Install web server
+* [Install LEMP](./LEMP)
+
 ## Configure shards
 
 * [Configure Patchman](configure_patchman)
@@ -22,7 +25,7 @@ dateCreated: 2019-11-25T03:23:31.644Z
 ## Server patch deployment
 
 * [Build Server Patch](build_server_patch)
-* [Deploy Server Patch](deploy_server_patch)
+* [Deploy Server Patch](deploy_server_patch
 
 # Troubleshooting
 * [Troubleshooting](./troubleshooting)
