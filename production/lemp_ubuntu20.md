@@ -2,7 +2,7 @@
 title: LEMP for Ubuntu 20.04 LTS
 description: 
 published: true
-date: 2021-09-27T13:07:58.231Z
+date: 2021-09-27T13:18:55.997Z
 tags: 
 editor: markdown
 dateCreated: 2021-09-27T12:42:59.687Z
@@ -225,4 +225,15 @@ No automatic web server install (tab, enter), automatic db config, automated pas
 May replace `html` in path with `localhost` or with the public domain, whichever is needed.
 ```
 sudo ln -s  /usr/share/phpmyadmin /var/www/html/phpmyadmin
+```
+
+## Add personal MySQL account
+
+```
+sudo mysql -u root
+```
+```
+CREATE USER 'user123'@localhost IDENTIFIED BY 'password123';
+GRANT ALL PRIVILEGES ON *.* TO 'user123'@localhost;
+FLUSH PRIVILEGES;
 ```
