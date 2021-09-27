@@ -2,7 +2,7 @@
 title: LEMP for Ubuntu 20.04 LTS
 description: 
 published: true
-date: 2021-09-27T12:58:22.234Z
+date: 2021-09-27T13:01:45.541Z
 tags: 
 editor: markdown
 dateCreated: 2021-09-27T12:42:59.687Z
@@ -162,7 +162,6 @@ server {
 
 	root /var/www/example.com;
 	
-	ssl on;
 	ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;
 	ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
 
@@ -195,7 +194,7 @@ sudo chmod 750 /etc/letsencrypt/renewal-hooks/post/reload-services.sh
 
 ```
 sudo aptitude install php-fpm php-common php-mysql php-gd php-cli
-sudo systemctl status php7.2-fpm
+sudo systemctl status php7.4-fpm
 sudo nano /etc/nginx/sites-available/default
 ```
 Settings individual to each virtual host
