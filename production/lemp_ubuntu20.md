@@ -2,7 +2,7 @@
 title: LEMP for Ubuntu 20.04 LTS
 description: 
 published: true
-date: 2021-09-27T12:42:59.687Z
+date: 2021-09-27T12:44:20.854Z
 tags: 
 editor: markdown
 dateCreated: 2021-09-27T12:42:59.687Z
@@ -18,10 +18,6 @@ dateCreated: 2021-09-27T12:42:59.687Z
 * https://medium.com/@haotangio/how-to-properly-setup-mysql-5-7-for-production-on-ubuntu-16-04-dd4088286016
 
 ## MariaDB
-```
-sudo apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 0xF1656F24C74CD1D8
-sudo add-apt-repository 'deb [arch=amd64,arm64,ppc64el] http://mirrors.digitalocean.com/mariadb/repo/10.3/ubuntu bionic main'
-```
 ```
 sudo aptitude install mariadb-server mariadb-client
 sudo systemctl status mysql
