@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2021-09-27T06:58:52.082Z
+date: 2021-09-27T07:00:32.563Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -46,7 +46,16 @@ p7zip-full screen nano \
 
 # Notes
 
-Lua library version must match with libluabind-dev version.
+Lua library version must match with libluabind-dev version. You can check which version is required by attempting to install it.
+
+```
+root@loria:~# sudo apt install libluabind-dev
+Reading package lists... Done
+Building dependency tree
+Reading state information... Done
+The following additional packages will be installed:
+  libboost-dev libboost1.71-dev liblua5.2-0 liblua5.2-dev libluabind0.9.1d1 libncurses-dev libreadline-dev
+```
 
 Development libraries and debugging tools should be included for developer convenience in case of release problems.
 
