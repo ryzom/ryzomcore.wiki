@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2021-09-27T07:00:32.563Z
+date: 2021-09-27T07:00:54.854Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -49,7 +49,7 @@ p7zip-full screen nano \
 Lua library version must match with libluabind-dev version. You can check which version is required by attempting to install it.
 
 ```
-root@loria:~# sudo apt install libluabind-dev
+user@core:~# sudo apt install libluabind-dev
 Reading package lists... Done
 Building dependency tree
 Reading state information... Done
