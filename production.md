@@ -2,7 +2,7 @@
 title: Production
 description: 
 published: true
-date: 2021-09-27T13:08:39.273Z
+date: 2021-09-28T00:39:14.285Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T03:23:31.644Z
@@ -26,7 +26,7 @@ dateCreated: 2019-11-25T03:23:31.644Z
 ## Server patch deployment
 
 * [Build Server Patch](build_server_patch)
-* [Deploy Server Patch](deploy_server_patch
+* [Deploy Server Patch](deploy_server_patch)
 
 # Troubleshooting
 * [Troubleshooting](./troubleshooting)
