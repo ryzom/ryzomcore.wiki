@@ -2,8 +2,10 @@
 title: Sound
 description: 
 published: true
-date: 2020-03-31T01:37:07.705Z
+date: 2021-06-20T17:16:04.457Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-25T09:42:01.612Z
 ---
 
 > TODO: Doc sound from artist perspective.

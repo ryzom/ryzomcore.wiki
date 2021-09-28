@@ -2,8 +2,10 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2019-12-08T23:35:24.629Z
+date: 2021-06-20T17:17:10.629Z
 tags: 
+editor: markdown
+dateCreated: 2019-12-02T04:40:26.410Z
 ---
 
 In order to implement dynamic tribes, we need a mechanism to build the layout of tribe camps dynamically, based on leveldesign parameters, with customized behaviour per tribe.

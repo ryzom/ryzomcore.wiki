@@ -2,8 +2,10 @@
 title: OpenNeL Documentation
 description: 
 published: true
-date: 2019-11-26T06:17:28.017Z
+date: 2021-06-20T17:06:20.540Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-25T02:12:47.945Z
 ---
 
 _Archived from https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLDocumentation_

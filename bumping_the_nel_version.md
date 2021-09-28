@@ -2,8 +2,10 @@
 title: Bumping the NeL version
 description: 
 published: true
-date: 2019-11-24T12:05:50.602Z
+date: 2021-06-20T17:05:35.397Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-24T12:05:50.602Z
 ---
 
 Simply adjust the NeL version in `code/CMakeLists.txt`.

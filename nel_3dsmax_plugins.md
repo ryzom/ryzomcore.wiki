@@ -2,8 +2,10 @@
 title: NeL 3ds Max Plugins
 description: 
 published: true
-date: 2020-06-11T17:55:57.512Z
+date: 2021-06-20T17:05:24.642Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-24T12:02:36.186Z
 ---
 
 # Compatibility

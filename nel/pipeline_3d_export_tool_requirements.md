@@ -2,8 +2,10 @@
 title: Pipeline 3D Export Tool Requirements
 description: 
 published: true
-date: 2019-11-27T07:48:21.542Z
+date: 2021-06-20T17:17:01.570Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-27T07:47:47.939Z
 ---
 
 This page lists the requirements for creating export tools for 3D data which can be used by the pipeline.

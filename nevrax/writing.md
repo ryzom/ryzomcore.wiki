@@ -2,8 +2,10 @@
 title: Programmer's Guide to NeL
 description: 
 published: true
-date: 2019-11-25T01:27:42.216Z
+date: 2021-06-20T17:06:05.528Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-25T01:27:08.590Z
 ---
 
 _Archived from https://web.archive.org/web/20030609183400/http://www.nevrax.org/docs/writing.php3_

@@ -2,8 +2,10 @@
 title: NeL General Documentation: Introduction
 description: 
 published: true
-date: 2019-11-25T01:19:03.584Z
+date: 2021-06-20T17:05:59.535Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-25T01:19:03.584Z
 ---
 
 _Archived from https://web.archive.org/web/20030629213041/http://nevrax.org/docs/features_nel.php3_

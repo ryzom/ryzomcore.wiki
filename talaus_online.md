@@ -2,8 +2,10 @@
 title: Talaus Online
 description: 
 published: true
-date: 2019-11-24T11:59:38.129Z
+date: 2021-06-20T17:05:17.273Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-24T11:59:38.129Z
 ---
 
 A medieval fantasy MMORPG, developed by Neverborn Entertainment from 2003 to 2005. Planned for 2008. Canceled.

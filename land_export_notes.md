@@ -2,8 +2,10 @@
 title: Land Export Notes
 description: 
 published: true
-date: 2019-11-24T12:09:26.932Z
+date: 2021-06-20T17:05:41.436Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-24T12:09:26.932Z
 ---
 
 Land export tool exports both a non-heightmapped and heightmapped variant of the zone files.

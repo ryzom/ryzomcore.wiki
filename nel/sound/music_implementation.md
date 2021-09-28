@@ -2,8 +2,10 @@
 title: NeL Sound Music Implementation Notes
 description: 
 published: true
-date: 2019-11-25T08:33:24.410Z
+date: 2021-06-20T17:15:52.459Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-25T08:33:24.410Z
 ---
 
 There are two possible output paths for music. One is through the NeL Sound library driver, the other is through the OS provided multimedia libraries. The first method allows to place music in the in-game 3d scene, the second allows to use many media formats, and allows OS provided systems to interfere with the music volume to support applications which require the music to be turned off during voice calls, or while other multimedia applications are running with higher priority output.

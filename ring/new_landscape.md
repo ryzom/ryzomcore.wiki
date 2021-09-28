@@ -2,8 +2,10 @@
 title: Adding new landscape to Ryzom Ring
 description: 
 published: true
-date: 2020-03-30T23:53:26.678Z
+date: 2021-06-20T17:17:37.454Z
 tags: 
+editor: markdown
+dateCreated: 2020-03-30T23:51:38.437Z
 ---
 
 This assumes you already have, or have created, the 3D landscape tiles. If not, check out the [landscape documentation](../landscape). You should also already have an [R2 continent set up for your ecosystem](./new_ecosystem).

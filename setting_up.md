@@ -2,8 +2,10 @@
 title: Setting up
 description: 
 published: true
-date: 2019-11-24T12:00:58.075Z
+date: 2021-06-20T17:05:19.540Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-24T12:00:58.075Z
 ---
 
 # Checklist

@@ -2,8 +2,10 @@
 title: Unable to connect to SBS
 description: 
 published: true
-date: 2020-03-14T21:00:05.535Z
+date: 2021-06-20T17:17:31.495Z
 tags: 
+editor: markdown
+dateCreated: 2020-03-14T20:28:51.251Z
 ---
 
 # Symptoms

@@ -2,8 +2,10 @@
 title: Landscape
 description: 
 published: true
-date: 2019-11-26T02:35:57.986Z
+date: 2021-06-20T17:16:10.687Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-25T09:43:08.313Z
 ---
 
 Doc landscape creation from artist perpsective. Tile bank, ligo bricks modeling, pacs collision in villages, arrangement in world editor, flora prim placement, etc.

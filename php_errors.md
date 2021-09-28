@@ -2,8 +2,10 @@
 title: PHP Errors
 description: 
 published: true
-date: 2019-11-24T12:04:36.962Z
+date: 2021-06-20T17:05:29.365Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-24T12:04:36.962Z
 ---
 
 Deprecated: Methods with the same name as their class will not be constructors in a future version of PHP; sql_db has a deprecated constructor in /var/www/core.ryzom.dev/public_php/admin/functions_mysqli.php on line 34

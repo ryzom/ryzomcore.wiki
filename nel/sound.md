@@ -2,8 +2,10 @@
 title: NeL Sound
 description: 
 published: true
-date: 2019-11-27T06:26:25.863Z
+date: 2021-06-20T17:15:49.433Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-25T08:30:48.445Z
 ---
 
 Write some doc.

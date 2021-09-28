@@ -2,8 +2,10 @@
 title: Creating Sound Data
 description: 
 published: true
-date: 2019-11-27T06:10:39.206Z
+date: 2021-06-20T17:16:46.511Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-27T06:10:39.206Z
 ---
 
 # Directory Structure

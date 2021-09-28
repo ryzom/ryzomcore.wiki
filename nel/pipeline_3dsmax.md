@@ -2,8 +2,10 @@
 title: Pipeline 3ds Max
 description: 
 published: true
-date: 2019-11-27T07:44:23.091Z
+date: 2021-06-20T17:16:58.431Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-27T07:39:02.489Z
 ---
 
 **This article is part of the work in progress Pipeline V3. Documentation is written as it is being developed. It does not apply to the current build pipeline.**

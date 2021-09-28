@@ -2,8 +2,10 @@
 title: Pipeline Service Technical
 description: 
 published: true
-date: 2019-11-27T07:35:06.295Z
+date: 2021-06-20T17:16:52.542Z
 tags: 
+editor: markdown
+dateCreated: 2019-11-27T07:35:06.295Z
 ---
 
 **This article is part of the work in progress Pipeline V3. Documentation is written as it is being developed. It does not apply to the current build pipeline.**
