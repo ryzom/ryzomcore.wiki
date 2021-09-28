@@ -2,7 +2,7 @@
 title: Development Setup
 description: 
 published: true
-date: 2021-06-21T20:58:51.726Z
+date: 2021-09-28T23:16:40.115Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T08:35:39.392Z
@@ -15,6 +15,10 @@ This page documents the setup of localhost shards for C++ debugging as well as f
 * [Quick Start for Windows](quickstart_windows)
 
 # Development
+
+* [Build Ryzom Core on Windows](build_windows)
+* [Build Ryzom Core on Linux](build_linux)
+* [Build Ryzom Core on OSX](build_osx)
 
 # Manual Configuration
 
