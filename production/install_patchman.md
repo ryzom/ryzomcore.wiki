@@ -2,7 +2,7 @@
 title: Install Patchman
 description: 
 published: true
-date: 2021-06-20T17:17:25.572Z
+date: 2021-09-28T06:03:07.598Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:41:38.014Z
@@ -40,7 +40,7 @@ On the Windows build box, run the following build pipeline command.
 ```
 c1_shard_patch.py --admininstall
 ```
-This will create or update the `admin_install.tgz` archive under `T:\bridge_server`.
+This will create or update the `admin_install.tgz` archive under `Y:\ryzomcore\pipeline\bridge_server`.
 
 ## Installation
 
