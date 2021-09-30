@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-09-07T14:39:51.015Z
+date: 2021-09-30T13:07:58.750Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -45,7 +45,7 @@ Download the following four archives, and extract as specified.
 * For developing and debugging Windows executables (client and development shard):
   * **Visual Studio 2019**: https://visualstudio.microsoft.com/vs/
   * **Microsoft DirectX SDK (June 2010)**: https://www.microsoft.com/en-us/download/details.aspx?id=6812
-  * **CMake**: https://cmake.org/
+  * **CMake**: https://cmake.org/ or https://community.chocolatey.org/packages/cmake
 * For building Linux executables and building the production shard:
   * **WSL 1** (not WSL 2): https://docs.microsoft.com/en-us/windows/wsl/install-win10
   * **Ubuntu 18.04 LTS for WSL 1**: https://www.microsoft.com/en-us/p/ubuntu-1804-lts/9n9tngvndl3q
