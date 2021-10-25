@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-09-30T13:07:58.750Z
+date: 2021-10-25T08:45:09.320Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -37,6 +37,7 @@ Download the following four archives, and extract as specified.
 # Requirements
 
 * **Visual C++ Redistributable**: https://aka.ms/vs/16/release/vc_redist.x64.exe
+* **Microsoft .NET Framework 2.0**: https://www.microsoft.com/en-ph/download/details.aspx?id=25150
 
 # Optional
 
