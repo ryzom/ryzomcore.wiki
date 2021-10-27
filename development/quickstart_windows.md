@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2021-10-25T08:45:09.320Z
+date: 2021-10-27T10:16:40.853Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -119,7 +119,7 @@ Run the **shard_unifier.bat** script. This launches the Unifier which joins the 
 
 ### Mainland
 
-To start the Mainland shard, run the **shard_mainland.bat** script. When all the tabs are opened, switch to the **EGS** tab. Wait for the services to launch. EGS, GPMS, and IOS may take a while during the first run.
+To start the Mainland shard, run the **shard_mainland.bat** script. Wait for the services to launch. EGS, GPMS, and IOS may take a while during the first run. When all the tabs are opened, switch to the **EGS** tab.
 
 If any service fails to start, use the controls in the dashboard to restart the service. This may occur due to port conflicts.
 
