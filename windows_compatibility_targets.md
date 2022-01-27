@@ -2,7 +2,7 @@
 title: Windows Compatibility Targets
 description: 
 published: true
-date: 2021-06-20T17:05:32.635Z
+date: 2022-01-27T23:48:04.933Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T12:05:09.307Z
@@ -33,8 +33,8 @@ Older versions underlined.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Windows XP SP3 - 10 1903 | Windows 2000 SP4 | _Visual Studio 2008_ | _DirectX 9.0c (June 2008)_ | Python 2.7.2 | / | / | _3ds Max 2010-2012_ |
 | Windows XP SP3 - 10 1903 | Windows XP SP3 x86 | _Visual Studio 2010_ | DirectX 9.0c (June 2010) | / | / | _Qt 5.6.3_ (v100 build) | _3ds Max 2013-2014_ |
-| Windows 7 SP1 - 10 1903 | Windows XP SP3 x86 | Visual Studio 2019 | DirectX 9.0c (June 2010) | / | Python 3.7.3 vs141_xp | _Qt 5.6.3_ (vs141_xp build) | |
-| Windows 7 SP1 - 10 1903 | Windows 7 x64 | Visual Studio 2019 | DirectX 9.0c (June 2010) | / | Python 3.7.3 | Qt 5.12.3 | 3ds Max 2017-2020 |
+| Windows 7 SP1 - 10 1903 | Windows XP SP3 x86 | Visual Studio 2022 | DirectX 9.0c (June 2010) | / | Python 3.7.3 vs141_xp | _Qt 5.6.3_ (vs141_xp build) | |
+| Windows 7 SP1 - 10 1903 | Windows 7 x64 | Visual Studio 2022 | DirectX 9.0c (June 2010) | / | Python 3.7.3 | Qt 5.12.3 | 3ds Max 2017-2020 |
 | ReactOS | | WineD3D? | | | | |
 
 # MinGW
@@ -55,8 +55,8 @@ Older versions underlined. Python version refers to development libraries compat
 | Windows 2000 SP4 | Visual Studio 2008 TR1 SP1 | [_2.7.2 x86_](https://www.python.org/downloads/release/python-272/) official build |
 | Windows XP | Visual Studio 2008 TR1 SP1 | [2.7.16 x86](https://www.python.org/downloads/release/python-2716/) official build |
 | Windows XP | Visual Studio 2010 | [_3.4.4 x86_](https://www.python.org/downloads/release/python-344/) official build |
-| Windows XP | Visual Studio 2015 - 2019 | [3.7.3 x86](https://www.python.org/downloads/release/python-373/) built with v141_xp |
-| Windows 7 | Visual Studio 2015 - 2019 | [3.7.3 x64](https://www.python.org/downloads/release/python-373/) official build |
+| Windows XP | Visual Studio 2015 - 2022 | [3.7.3 x86](https://www.python.org/downloads/release/python-373/) built with v141_xp |
+| Windows 7 | Visual Studio 2015 - 2022 | [3.7.3 x64](https://www.python.org/downloads/release/python-373/) official build |
 
 With the Visual Studio 2015 - 2019 series, you automatically get the latest python installed.
 
