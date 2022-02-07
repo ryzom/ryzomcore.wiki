@@ -27,7 +27,7 @@ Download the following four archives, and extract as specified.
 ## 3rd Party Libraries (Required)
 
 ### Precompiled using Visual Studio 2019
-* **Source**: [https://cdn.ryzom.dev/core/2019q4_external_v142_x64_src.7z](https://linkify.me/bl2cKga) *(151 MiB)*
+* **Source**: https://cdn.ryzom.dev/core/2019q4_external_v142_x64_src.7z *(151 MiB)*
   * Extract to **C:\\2019q4_external_v142_x64_src**
 * **Qt Source**: https://cdn.ryzom.dev/core/qt-everywhere-src-5.13.1.tar.xz *(480 MiB)*
   * Extract to **C:\\2019q4_external_v142_x64_src\\qt-5.13.1**
