@@ -2,11 +2,14 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-02-19T03:49:30.496Z
+date: 2022-02-19T03:51:21.934Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
 ---
+
+> Adapted from "fr dossier 2002 / 1 - Projet NeL - Generalités" and "fr dossier 2001 / Projet NEL"
+{.is-info}
 
 # Goal
 
@@ -102,3 +105,5 @@ Here are 2 pictures, one of Everquest and one of Ryzom:
 ![ryzom.jpg](/postmortem/nel/ryzom.jpg)
 
 # Problems to be solved
+
+
