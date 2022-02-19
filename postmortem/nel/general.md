@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-02-19T03:29:23.540Z
+date: 2022-02-19T03:30:31.539Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -18,12 +18,9 @@ Research and development of technical solutions in the fields of artificial inte
 
 To design and develop a technological platform capable of supporting a very large, massively multiplayer online universe.
 
-To achieve this, the R&D team is focusing its research on three main areas
-* Network and communication
-* Artificial intelligence
-* 3D
+## R&D
 
-Here is a summary of the research carried out in 2001 in each of these three teams:
+In order to achieve this, the R&D team is focusing its research on three main areas. Here is a summary of the research carried out in 2001 in each of these three teams:
 
 ### Network and communication
 
