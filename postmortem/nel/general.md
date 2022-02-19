@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-02-19T03:34:48.229Z
+date: 2022-02-19T03:38:03.071Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -55,7 +55,22 @@ Here is a summary of the research that was carried out in 2002 in each of these 
 
 #### Network and communication
 
+- Research and development of an information sharing system (database) distributed in real time between the different distributed servers.
+- Research and development of a high level communication protocol allowing to exchange messages between servers of different versions.
+
 #### Artificial intelligence
+
+- Research and development of a filing system for the multi-agent system.
+- Research and development of an operator management system for the multi-agent system.
+- Research and development of a new architecture that can handle the new constraints (RAID Engine).
 
 #### 3D
 
+- Research and development of realistic water rendering (to model lakes, seas, rivers). 
+- Research and development of an optimization system for rich indoor 3D environments (streets, buildings, ...).
+- Research and development of a pre-calculated shadow system based on radiosity.
+- Research and development of the graphic rendering of the sky.
+- Research and development of a large-scale terrain production system.
+- Research and development of tools to allow non-programmers to play sounds and music as well as a realistic sound model to manage reverberations on walls and doors.
+
+# Background of the operation
