@@ -2,7 +2,7 @@
 title: Ryzom Postmortem
 description: 
 published: true
-date: 2022-02-19T03:15:10.123Z
+date: 2022-02-19T03:49:51.521Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T02:03:32.509Z
@@ -10,8 +10,6 @@ dateCreated: 2022-02-19T02:03:32.509Z
 
 # NeL
 * [General](nel/general)
-* fr dossier 2002 / 1 - Projet NeL - Generalités
-* fr dossier 2001 / Projet NEL
 
 ## 3D
 * fr dossier 2002 / Projet NeL - 3D - Architecture moteur REVIEWED
