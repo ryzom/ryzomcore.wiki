@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-02-19T03:38:03.071Z
+date: 2022-02-19T03:41:32.461Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -74,3 +74,17 @@ Here is a summary of the research that was carried out in 2002 in each of these 
 - Research and development of tools to allow non-programmers to play sounds and music as well as a realistic sound model to manage reverberations on walls and doors.
 
 # Background of the operation
+
+This project was born out of the coming together of the computer game and film industries. The idea is to research and develop innovative techniques that allow a level of immersion in the virtual universe without any loss of credibility (lack of fluidity or graphic inconsistency for example) and while offering a very complex realistic plant world.
+
+# State of the art and bibliographic research
+
+The company was created with the aim of developing massively multiplayer online entertainment products. So everything had to be developed from scratch. At the beginning of 2002, there were only 3 competing products, Ultima Online, Everquest and Asheron's Call. The most successful project was Everquest, the same as in 2001.
+
+The state of the art in 2002 is very similar to 2001 because the competition doesn't let out any information about their research and technological choices. So we can only base ourselves on our own research done in 2001.
+
+Concerning 3D, in classic offline games, the number of users is limited, the game follows a pre-defined scenario. This allows the complexity of the scene to be controlled at all times and the number of polygons to be displayed to be predictable. With the advent of online games, players can move anywhere they want. The number of players in a given location is therefore totally unpredictable, making it impossible to predict the number of polygons that will need to be displayed. Competitors have therefore chosen to reduce the number of polygons on the characters and on the field to the maximum. This leads to a very low graphic quality and when there are many players in the same place, the display becomes slow.
+
+The constraint of artificial intelligence in offline games is often reduced because the number of bots to manage is low, never more than 1000. Under these conditions, it is possible to develop intelligent algorithms without too much trouble. In online games, the servers must be able to handle several tens of thousands of bots. Competitors have therefore simplified the system to the point of simple state machines to avoid server overload.  This makes the bots very predictable, not very credible and therefore not interesting for the players.
+
+Server architectures in competitive online games are based on geography. Each server manages a static and predefined part of the universe. This causes big load problems when many players decide to go to the same place. With this architecture, it is also impossible to chat with players who are in another zone managed by another server. Another problem is the "teleportation" of players over a few meters due to lost messages. This breaks the immersion of the player and the credibility of the universe.
