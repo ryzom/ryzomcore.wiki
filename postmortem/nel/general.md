@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-02-19T03:43:07.488Z
+date: 2022-02-19T03:49:30.496Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -92,3 +92,13 @@ Server architectures in competitive online games are based on geography. Each se
 In the competition, there are 2 systems for updating clients. The first one consists in sending all the files that are different between the client and the server. When a big file has to be changed, even by one byte, it will have to be resent, which leads to unnecessary high throughput. The other system is based on differences. With each new version, a file is created containing the differences between the old version and the new version. The problem is when a player has not played for a long time, he has to get all the versions to get the final version.
  
 Here are 2 pictures, one of Everquest and one of Ryzom:
+
+**EverQuest**: You see a beach, the dunes are very square and not at all natural. The trees are all the same and not very detailed. The buildings in the distance are very simplistic.
+
+![everquest.jpg](/postmortem/nel/everquest.jpg)
+
+**Ryzom**: The terrain is much more curved, we have a much more distant vision, the buildings are complex and the characters very detailed.
+
+![ryzom.jpg](/postmortem/nel/ryzom.jpg)
+
+# Problems to be solved
