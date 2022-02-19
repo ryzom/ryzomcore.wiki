@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2021-07-27T00:18:15.741Z
+date: 2022-02-19T18:51:51.330Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -16,7 +16,7 @@ The next major version is developed on the **develop** branch. The current major
 
 Each major version has a separate set of testing shards running. The **nightly** branch tracks behind the develop branch for the development testing server.
 
-A major version will be frozen and released approximately every 3 months, if breaking changes were made, starting with version 4.0 in June 2021. Version 5.0 will be released around September 2021. Along with each major version, a minor version for the previous major versions will be released too. In case there are no breaking changes, only a minor version will be tagged. Fixes may be applied to the last three major versions at most.
+A major version will be frozen and released approximately every year, if breaking changes were made, starting with version 4.0 in February 2022. Version 5.0 will be released around February 2022. Every three months for the latest major version, a minor version will be released. Along with each major version, a minor version for the previous major versions will be released too. In case there are no breaking changes, only a minor version will be tagged. Fixes may be applied to the last three major versions at most.
 
 # Release Notes
 
@@ -32,7 +32,7 @@ A major version will be frozen and released approximately every 3 months, if bre
 
 ## Releases
 
-### 4.0 (August 2021)
+### 4.0 (February 2022)
 
 Branch: **core4**
 Tag: **ryzomcore/v4.0**
@@ -50,6 +50,7 @@ Tag: **ryzomcore/v4.0**
 * Usage of ucstring is deprecated in favour of UTF-8 strings everywhere. *(\*)*
 * Streaming NeL Packages for on-the-fly downloading of client assets.
 * Hierarchical sound volume controllers are now enabled. *(\*)*
+* Aligned CGameItem variables to cut server item inventory memory in half. *(\*)*
 * Multiple font files can be used for one style, and specified per language.
 * Many bugs fixed in the server code.
   * Fixed a bug in WS that caused occasional shard crashes.
