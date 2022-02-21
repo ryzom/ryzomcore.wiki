@@ -2,13 +2,18 @@
 title: NeL and Ryzom Core Server Reference
 description: 
 published: true
-date: 2021-06-20T17:17:13.506Z
+date: 2022-02-21T22:21:20.755Z
 tags: 
 editor: markdown
 dateCreated: 2019-12-13T00:40:41.205Z
 ---
 
 Programming reference for all NeL, NeLNS, and Ryzom Core services.
+
+# Setup
+
+* [Development Setup](/development)
+* [Production Setup](/production)
 
 # Services
 
