@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2021-06-20T17:17:52.442Z
+date: 2022-02-22T00:53:09.901Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -14,3 +14,4 @@ dateCreated: 2020-11-15T23:25:22.912Z
 * **[Procedural Tribe Camp Layout](/extended/procedural_tribe_camp_layout)**: Tribe camp layouting mechanism for implementing dynamic tribe behaviour.
 * **[Switchboard](/server/switchboard)**: Replace the duplication and variety of NLNET services protocols with a more cohesive design.
 * **[Wiki](wiki)**: Wiki organization notes
+* **[Quick Start v2 Notes](quick_start_v2)**: Development notes for the quick start scripts
