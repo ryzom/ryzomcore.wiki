@@ -2,7 +2,7 @@
 title: Quick Start v2 Notes
 description: 
 published: true
-date: 2022-02-22T01:01:22.703Z
+date: 2022-02-22T01:02:54.600Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-22T00:53:37.946Z
@@ -21,11 +21,12 @@ Additionally:
 
 # Specifics
 
-- [ ] Detect all **Visual Studio** build environments on Windows
-* [ ] *(Optional)* Install all build dependencies natively on Linux (supported distributions only)
-- [ ] Detect all **GCC** pipelines (w/ basic check if dev dependencies are installed) natively on Linux
+- [x] Detect all **Visual Studio** build environments on Windows
+- [x] Detect all 3ds Max installations and SDKs on Windows, and match with appropriate Visual Studio versions
 - [ ] Detect if Docker is installed
 - [ ] Setup Docker images on Windows and Linux
-- [ ] Detect all **GCC** pipelines in Docker images
-- [ ] *(Optional)* Detect all **GCC** pipelines on remote SSH hosts (for macOS / darling builds)
+- [ ] Detect all **GCC** pipelines (w/ basic check if dev dependencies are installed) in Docker images
+- [ ] *(Optional)* Install all build dependencies natively on Linux (supported distributions only)
+- [ ] Detect all **GCC** pipelines (w/ idem dependency check) natively on Linux
+- [ ] *(Optional)* Detect all **GCC** pipelines (w/ idem dependency check) on remote SSH hosts (for macOS / darling builds)
 - [ ] *(Optional)* Detect all **MinGW** pipelines in Docker images
