@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T04:50:36.560Z
+date: 2022-03-03T04:53:32.698Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -125,3 +125,8 @@ The difficulties to resolve are most of the time related to constraints that can
 - Be able to easily create new complex and predictable behaviors.
 
 ## 3D
+
+- A complex scene with moving entities must be able to move smoothly on the screen, knowing that the minimum specifications required include a 1GHz processor with 256 MB of Ram.
+- ~~The information needed to represent a universe, based on a new technology, had to be developed by 3D experts within a reasonable time frame.~~
+- ~~A very fast collision system allowing collisions between mathematical surfaces and characters had to be designed, tested and implemented.~~
+- The system must work on the majority of PC based machines despite the different standards and the very variable power of the machines.
