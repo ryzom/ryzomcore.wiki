@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T05:50:59.907Z
+date: 2022-03-03T05:54:47.892Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -130,9 +130,9 @@ The difficulties to resolve are most of the time related to constraints that can
 - ~~A very fast collision system allowing collisions between mathematical surfaces and characters had to be designed, tested and implemented.~~
 - The system must work on the majority of PC based machines despite the different standards and the very variable power of the machines.
 
-# Description of work — difficulties encountered
+# 2001 \[\[not included in 2002 document\]\]
 
-## 2001 \[\[not included in 2002 document\]\]
+## Description of work — difficulties encountered
 
 Here is the content of the work carried out during the year 2001, in the three branches of our research and development activity:
 
@@ -227,6 +227,30 @@ The path finding algorithm must be performed in less than 1 millisecond. A compa
 
 An original iso-surface representation has been invented to get around this obstacle (see document annex/doc/3d/training_path_finding.doc and annex/doc/3d/collision_data.doc).
 
+## Progress made - Results obtained - Originality of the solution chosen
+
+### 3D
+
+The rendering system for the terrain (see the annex/video/desert.avi) and the characters works (see the annex/exe/MRM executable).
+
+### Network
+
+Inter-server communication system in 5 layers (see document annex/doc/net/new_layer1_graph.doc and annex/doc/net/nelnet_uml.png and annex/doc/net/nel_net.doc).
+
+Priority-based distribution of data.
+Patch system for clients and servers that takes the best of the 2 existing methods.
+
+Implementation of a UDP network protocol with error recovery according to the importance of the lost data (see document annex/doc/net/frontend.doc).
+
+### Artificial Intelligence
+
+The agents are working.
+
+### What to do next
+
+- Optimization
+- Stability
+- Full-scale test
 
 
 
