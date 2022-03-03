@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T05:54:47.892Z
+date: 2022-03-03T05:57:08.934Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -132,7 +132,7 @@ The difficulties to resolve are most of the time related to constraints that can
 
 # 2001 \[\[not included in 2002 document\]\]
 
-## Description of work — difficulties encountered
+## Description of work — Difficulties encountered
 
 Here is the content of the work carried out during the year 2001, in the three branches of our research and development activity:
 
@@ -227,7 +227,7 @@ The path finding algorithm must be performed in less than 1 millisecond. A compa
 
 An original iso-surface representation has been invented to get around this obstacle (see document annex/doc/3d/training_path_finding.doc and annex/doc/3d/collision_data.doc).
 
-## Progress made - Results obtained - Originality of the solution chosen
+## Progress made — Results obtained — Originality of the solution chosen
 
 ### 3D
 
@@ -252,16 +252,33 @@ The agents are working.
 - Stability
 - Full-scale test
 
+# Bibliography
 
+## Network
 
+- \[Singhal/Zyda\] Singhal, S., Zyda, M. "Networked Virtual Environments". Addison-Wesley, 1999
+- \[GDC2000\] Bernier, Y. "Half-Life and TeamFortress Networking: Closing the loop on Scalable Network Gaming Backend Services".
+- \[GDC2001B\] Bernier, Y. "Latency Compensating Methods in Client/Server In-game Protocol Desgin and Optimization".
+- \[GDC2001T\] Terrano, M. Bettner, P. "1,500 Archers on a 28.8: Network Programming in Age of Empires and Beyond"
+- \[Tridgell\] Tridgell, A. "Efficient Algorithms for Sorting and Synchronization. http://samba.org/~tridge/phd_thesis.pdf
+- \[Kansal\] Kansal, A. Karandikar, A. "Jitter-free Audio Playout over Best Effort Packet Networks". ATM Forum International Symposium
 
+## Artificial Intelligence
 
+- \[Rhodes\] Rhodes, B. "PHISH-Nets: Planning Heuristically in Situated Hybrid Networks". MIT Media Arts and Sciences S.M. Thesis. http://rhodes.www.media.mit.edu/people/rhodes/Papers/PHISH-Nets/
+- \[Bryzon\] Bryson, J. Flack, J. "Emotion and Action Selection in an Artificial Life Model of Social Behavior in Non-Human Primates". http://www.ai.mit.edu/~joanna/publications.html
+- \[Sanza\] Sanza, C. "Evolution d’entités virtuelles coopératives par système de classifieurs". Thèse de Doctorat présentée à l’université Paul Sabatier de Toulouse. http://sr71bb.multimania.com/Publis.html
+- \[Burke\] Burke, R. Isla, D. Downie, M. Ivanov, Y. Blumberg, B. "Creature Smarts : The Art and Architecture of a Virtual Brain". GDC 2001, page 147. http://characters.www.media.mit.edu/groups/characters/
+- \[Reynolds\] Reynolds, C. "Steering Behaviors For Autonomous Characters" GDC1999, Miller Freeman Game Group, San Francisco, California. http://www.red3d.com/cwr/steer/
 
+## 3D
 
-
-
-
-
+- \[Hoppe1\] Hoppe, H. "Progressive Meshes". http://research.microsoft.com/siggraph96/96/progmeshes.htm
+- \[Hoppe2\] Hoppe, H. "Efficient Implementation of Progressive Meshes". Technical Report MSR-TR-98-02. January 1998
+- \[Hoppe3\] Hoppe, H. "Smooth View-dependent Level-of-detail Control and its application to terrain rendering". http://davinci.informatik.uni-kl.de/vis98/archive/tp/papers/svdlod.pdf
+- \[Duchaineau\] Duchaineau, M. Wolinsky, M. Sigeti, D. Miller, M. Aldrich, C. Mineev-Weinstein, M. "ROAMing Terrain: Real-time Optimally Adapting Meshes". October 19, 1997
+- \[Dobashi\] Dobashi, Y. "A simple, Efficient Method for Realistic Animation of Clouds". Computer Graphics Procedings 2000
+- \[Lee\] Lee, A. "Displaced Subdivision Surfaces" Compute Graphics Procedings 2000
 
 
 
