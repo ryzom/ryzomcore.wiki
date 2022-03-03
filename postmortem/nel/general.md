@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T07:32:39.256Z
+date: 2022-03-03T07:33:24.623Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -11,7 +11,7 @@ dateCreated: 2022-02-19T03:26:17.315Z
 > Adapted from "fr dossier 2002 / 1 - Projet NeL - Generalités" and "fr dossier 2001 / Projet NEL".
 {.is-info}
 
-# Goal
+# Goals
 
 ## Objective
 
