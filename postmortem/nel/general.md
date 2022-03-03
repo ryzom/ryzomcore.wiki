@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T06:02:55.947Z
+date: 2022-03-03T06:05:36.227Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -262,12 +262,17 @@ The agents are working.
 
 ## Network
 
+### 2001
+
 - \[Singhal/Zyda\] Singhal, S., Zyda, M. "Networked Virtual Environments". Addison-Wesley, 1999
 - \[GDC2000\] Bernier, Y. "Half-Life and TeamFortress Networking: Closing the loop on Scalable Network Gaming Backend Services".
 - \[GDC2001B\] Bernier, Y. "Latency Compensating Methods in Client/Server In-game Protocol Desgin and Optimization".
 - \[GDC2001T\] Terrano, M. Bettner, P. "1,500 Archers on a 28.8: Network Programming in Age of Empires and Beyond"
 - \[Tridgell\] Tridgell, A. "Efficient Algorithms for Sorting and Synchronization. http://samba.org/~tridge/phd_thesis.pdf
 - \[Kansal\] Kansal, A. Karandikar, A. "Jitter-free Audio Playout over Best Effort Packet Networks". ATM Forum International Symposium
+
+### 2002
+
 - Versant http://www.versant.com/get_collateral?collateralid=white_papers/ODBMSvsRDBMS.pdf
 - Gaillard, F. “Modélisation des connaissances et l'utilisation de bases de données objet en productique”. http://www.w3architect.com/static/people/fgaillard/these/TheseTOC.html
 - Gaillard, F. “Modélisation des connaissances et l'utilisation de bases de données objet en productique”. http://www.w3architect.com/static/people/fgaillard/these/04-LesSGBDO.html
@@ -277,11 +282,16 @@ The agents are working.
 
 ## Artificial Intelligence
 
+### 2001
+
 - \[Rhodes\] Rhodes, B. "PHISH-Nets: Planning Heuristically in Situated Hybrid Networks". MIT Media Arts and Sciences S.M. Thesis. http://rhodes.www.media.mit.edu/people/rhodes/Papers/PHISH-Nets/
 - \[Bryzon\] Bryson, J. Flack, J. "Emotion and Action Selection in an Artificial Life Model of Social Behavior in Non-Human Primates". http://www.ai.mit.edu/~joanna/publications.html
 - \[Sanza\] Sanza, C. "Evolution d’entités virtuelles coopératives par système de classifieurs". Thèse de Doctorat présentée à l’université Paul Sabatier de Toulouse. http://sr71bb.multimania.com/Publis.html
 - \[Burke\] Burke, R. Isla, D. Downie, M. Ivanov, Y. Blumberg, B. "Creature Smarts : The Art and Architecture of a Virtual Brain". GDC 2001, page 147. http://characters.www.media.mit.edu/groups/characters/
 - \[Reynolds\] Reynolds, C. "Steering Behaviors For Autonomous Characters" GDC1999, Miller Freeman Game Group, San Francisco, California. http://www.red3d.com/cwr/steer/
+
+### 2002
+
 - Bryson J. 2000. Hierarchy and Sequence vs. Full Parallelism in Action Selection. In From Animals to Animats 6 : Proceedings of the Sixth International Conference on Simulation of Adaptive Behavior. Meyer J-A., Berthoz A., Floreano D., Roitblat H. and Wilson S.W. (Eds.). The MIT Press/Bradford Books. pp. 147.
 - Gérard, P., Stolzmann, W. & Sigaud, O. 2001. YACS : a new Learning Classifier System using Anticipation. In Journal of Soft Computing : Special Issue on Learning Classifier Systems. To appear.
 - Girard B., Robert G. & Guillot A. 2001. Jeu Vidéo et Intelligence Artificielle Située. En  soumission à la revue InCognito.
@@ -305,12 +315,17 @@ The agents are working.
 
 ## 3D
 
+### 2001
+
 - \[Hoppe1\] Hoppe, H. "Progressive Meshes". http://research.microsoft.com/siggraph96/96/progmeshes.htm
 - \[Hoppe2\] Hoppe, H. "Efficient Implementation of Progressive Meshes". Technical Report MSR-TR-98-02. January 1998
 - \[Hoppe3\] Hoppe, H. "Smooth View-dependent Level-of-detail Control and its application to terrain rendering". http://davinci.informatik.uni-kl.de/vis98/archive/tp/papers/svdlod.pdf
 - \[Duchaineau\] Duchaineau, M. Wolinsky, M. Sigeti, D. Miller, M. Aldrich, C. Mineev-Weinstein, M. "ROAMing Terrain: Real-time Optimally Adapting Meshes". October 19, 1997
 - \[Dobashi\] Dobashi, Y. "A simple, Efficient Method for Realistic Animation of Clouds". Computer Graphics Procedings 2000
 - \[Lee\] Lee, A. "Displaced Subdivision Surfaces" Compute Graphics Procedings 2000
+
+### 2002
+
 - Ralf Stockholm Nielsen “Real Time rendering of atmospheric scattering for Flight Simulators” 2003
 - Jonathan Cohen, Chris Tchou, Tim Hawkins, and Paul Debevec. Real-time High Dynamic Range Texture Mapping, Eurographics Rendering Workshop 2001, London, England, June 2001
 - Preetham, A. J., Shirley. P, and Smits, B., "A Practical Analytic Model for Daylight," in SIGGRAPH, 1999
