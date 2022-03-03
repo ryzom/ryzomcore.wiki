@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T06:01:29.968Z
+date: 2022-03-03T06:02:55.947Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -24,6 +24,10 @@ To design and develop a technological platform capable of supporting a very larg
 ## R&D
 
 In order to achieve this, the R&D team is focusing its research on three main areas.
+
+- Network and communication
+- Artificial intelligence
+- 3D
 
 ### 2001
 
