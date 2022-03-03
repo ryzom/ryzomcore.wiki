@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T05:12:44.718Z
+date: 2022-03-03T05:21:26.266Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -151,10 +151,15 @@ Here is the content of the work carried out during the year 2001, in the three b
 - Initial system design, implementation, experimentation, iterative analysis and evolution.
 - The most important solutions requirements include the use of a CPU that minimizes UDP packet loss, which is related to the quality of the filtering algorithm (which translates into the quality of the picture that is displayed on the client).
 
-### Position management
+#### Position management
 
 - Initial system design, implementation, experimentation, iterative analysis and evolution.
 - The most important solution requirements concern the data structure for collision management, the use of a CPU for collision management and universe composition, and the bandwidth management for the LAN server.
+
+#### Representation of movements on the client side
+- Design of the initial system, implementation, experimentation, iterative analysis and evolution.
+- The most important solution requirements concern the quality of the animation (the universe is virtual but must not lose its credibility at any time, this concept being fundamental to the success of the project), the filtered data and UDP packet losses, the controlled actions (punch and backward movement, for example). [Kansal]
+
 
 
 ### Artificial intelligence
