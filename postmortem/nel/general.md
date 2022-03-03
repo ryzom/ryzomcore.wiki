@@ -2,13 +2,13 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T07:17:44.087Z
+date: 2022-03-03T07:32:39.256Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
 ---
 
-> Adapted from "fr dossier 2002 / 1 - Projet NeL - Generalités" and "fr dossier 2001 / Projet NEL". Text that is contained in the 2001 document, but not in the 2002 revision is struck through. Text that is new in the 2002 document is underlined.
+> Adapted from "fr dossier 2002 / 1 - Projet NeL - Generalités" and "fr dossier 2001 / Projet NEL".
 {.is-info}
 
 # Goal
@@ -31,7 +31,7 @@ In order to achieve this, the R&D team is focusing its research on three main ar
 
 ### 2001
 
-Here is a summary of the research carried out _in 2001_ in each of these three teams.
+Here is a summary of the research carried out in 2001 in each of these three teams.
 
 #### Network and communication
 
@@ -56,7 +56,7 @@ Here is a summary of the research carried out _in 2001_ in each of these three t
 - Create an audio environment that matches the quality of the visual environment in performance, using surround technology.
 - To render credible collision and path situations in natural and urban environments.
 
-### 2002 \[\[not included in 2001 document\]\]
+### 2002
 
 Here is a summary of the research that was carried out in 2002 in each of these three teams.
 
@@ -86,11 +86,11 @@ This project was born out of the coming together of the computer game and film i
 
 # State of the art and bibliographic research
 
-The company was created with the aim of developing massively multiplayer online entertainment products. So everything had to be developed from scratch. At the beginning of _2002_, there were only 3 competing products, Ultima Online, Everquest and Asheron's Call. The most successful project was Everquest, _the same as in 2001_.
+The company was created with the aim of developing massively multiplayer online entertainment products. So everything had to be developed from scratch. At the beginning of 200, there were only 3 competing products, Ultima Online, Everquest and Asheron's Call. The most successful project was Everquest, the same as in 2001.
 
-_The state of the art in 2002 is very similar to 2001 because the competition doesn't let out any information about their research and technological choices. So we can only base ourselves on our own research done in 2001._
+The state of the art in 2002 is very similar to 2001 because the competition doesn't let out any information about their research and technological choices. So we can only base ourselves on our own research done in 2001.
 
-## 2001 \[\[not included in 2002 document\]\]
+## 2001
 
 Concerning 3D, in classic offline games, the number of users is limited, the game follows a pre-defined scenario. This allows the complexity of the scene to be controlled at all times and the number of polygons to be displayed to be predictable. With the advent of online games, players can move anywhere they want. The number of players in a given location is therefore totally unpredictable, making it impossible to predict the number of polygons that will need to be displayed. Competitors have therefore chosen to reduce the number of polygons on the characters and on the field to the maximum. This leads to a very low graphic quality and when there are many players in the same place, the display becomes slow.
 
@@ -136,7 +136,7 @@ The difficulties to resolve are most of the time related to constraints that can
 - ~~A very fast collision system allowing collisions between mathematical surfaces and characters had to be designed, tested and implemented.~~
 - The system must work on the majority of PC based machines despite the different standards and the very variable power of the machines.
 
-# 2001 \[\[not included in 2002 document\]\]
+# 2001
 
 ## Description of work — Difficulties encountered
 
@@ -258,8 +258,7 @@ The agents are working.
 - Stability
 - Full-scale test
 
-# 2002 \[\[not included in 2001 document\]\]
-
+# 2002
 
 ## Description of work — Difficulties encountered
 
@@ -315,6 +314,32 @@ In 2001, the sky rendering consisted mainly of managing the basic clouds. The sy
 
 Following the research carried out in 2001, we raised a certain number of problems related to our technology, thus we decided to relaunch a research topic to correct the deficiencies and increase the immersion of the sound environment. It was necessary to solve the problems related to the installation and the modification of the sound environments in a tool, to manage the modifications of the sounds caused by the reverberation from the walls, the dynamic opening and closing of the doors which also changes greatly the surrounding sounds.
 
+## Progress made — Results obtained — Originality of the solution chosen
+
+### Network and communication
+
+The object database distributed between the servers as well as the robust communication system are operational and are two central elements of the servers in our application that is currently in operation.
+
+### Artificial intelligence
+
+The new system was implemented after a long research phase and is now working, currently managing more than 150,000 intelligent entities on 2 PC servers running Linux.
+
+### 3D
+
+The various research projects have led to very positive results on audio environments, improved terrain rendering, 
+
+water rendering, 
+
+![water_rendering.png](/postmortem/nel/water_rendering.png)
+
+optimization of indoor visualization, 
+
+![indoor_visualization.png](/postmortem/nel/indoor_visualization.png)
+
+and sky rendering.
+
+![sky_rendering.png](/postmortem/nel/sky_rendering.png)
+
 # Bibliography
 
 ## Network
@@ -369,7 +394,6 @@ Following the research carried out in 2001, we raised a certain number of proble
 - John Laird, Michael Van Lent "Developing an artificial intelligence engine". Proceedings of the 1999 Game Developpers Conference
 - Bruce M. Blumberg, Tinsley A. Galyeam " Multi-level direction of autonomous creatures for real time virtual environments ". MIT Media Lab.
 
-
 ## 3D
 
 ### 2001
@@ -404,17 +428,3 @@ Following the research carried out in 2001, we raised a certain number of proble
 - Foley, van Dam, Feiner, Hughes, “Computer Graphics”, principles and practice, The systems programming series, Second Edition in C, 1995, pp 675 – 680.
 - Site de RenderWare : http://www.renderware.com/
 - ACM Siggraph, “Computer Graphics”, Proceedings, 2000, Conservative Visibility Preprocessing Using Extended Projections pp 229 – 238.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
