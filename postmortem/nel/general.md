@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T05:21:26.266Z
+date: 2022-03-03T05:33:46.042Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -160,7 +160,18 @@ Here is the content of the work carried out during the year 2001, in the three b
 - Design of the initial system, implementation, experimentation, iterative analysis and evolution.
 - The most important solution requirements concern the quality of the animation (the universe is virtual but must not lose its credibility at any time, this concept being fundamental to the success of the project), the filtered data and UDP packet losses, the controlled actions (punch and backward movement, for example). [Kansal]
 
+#### Character control
 
+- Research via prototype developments on "point and click" and "direct control" systems.
+- The most important solution requirements concern an intuitive control system and the bandwidth requirements for transmitting information to the server.
+
+#### Server-to-Server Communication
+
+- Iterative development and further evolution of a communication system capable of handling the data rate required for massively online worlds.
+
+#### Updating client systems
+
+- Consider the different possibilities to optimize the distribution of the program updates and the data of the client system. One solution is to use the rsync software [Tridgell] which offers the advantages of the 2 traditional systems currently used in the industry.
 
 ### Artificial intelligence
 ### 3D
