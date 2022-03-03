@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T07:04:48.938Z
+date: 2022-03-03T07:06:15.347Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -272,6 +272,11 @@ Here is the breakdown of the work carried out during the year 2002 in the three 
 - Research in the different existing products like Versant, ObServer, ObjectStore, ...
 - Comparison of different solutions \[Versant\].
 - The existing solutions were not adapted to our specifications and did not support our constraints described previously, we thus had to carry out research (\[Gaillard1\] and in particular \[Gaillard2\]) on the operation of such system to develop our own framework.
+
+#### Robust inter-server communication
+
+- Initial system design, implementation, experimentation, iterative analysis and evolution
+- The most important solution requirements concern the design of a protocol allowing the distributed system to communicate even if the applications are not of the same protocol version.
 
 ### Artificial intelligence
 
