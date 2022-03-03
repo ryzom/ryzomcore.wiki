@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T05:42:48.402Z
+date: 2022-03-03T05:44:16.540Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -201,6 +201,13 @@ The most difficult challenge in terms of quality was the lighting (how to achiev
 
 The technical challenge was also to simplify very complex scenes for the rendering as well as to dynamically load scenes requiring large amounts of data without impacting the smoothness of the picture (see the video appendix/video/town.avi).
 
+#### Characters and plants
+
+The main difficulty was again the smoothness of the picture. Tests were carried out on different levels of detail. The results showed that the quality fluctuates significantly depending on the contents of the scene (plants, people or buildings). The solution considered was to fragment into different implementations depending on the type of data. The Multi Resolution Mesh techniques chosen at the end of the research constitute a considerable advance compared to the state of the art in this field.
+
+Another difficulty concerned the scalability of the characters (research and development of solutions to change the coloring and composition of the character meshes).
+
+Finally, research was undertaken to give the impression that the plants sway in the wind.
 
 
 
