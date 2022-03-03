@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T05:36:20.263Z
+date: 2022-03-03T05:36:58.434Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -180,6 +180,13 @@ Here is the content of the work carried out during the year 2001, in the three b
 - The team works closely with the ANIMAT LAB research lab on many of the more complicated problems they face.
 
 ### 3D
+
+Using the results of cutting-edge research as a starting point, the team specified and implemented a graphics engine infrastructure, creating a set of core technologies and data production tools.
+
+
+
+
+
 
 
 
