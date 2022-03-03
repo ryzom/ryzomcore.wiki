@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T05:33:46.042Z
+date: 2022-03-03T05:36:20.263Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -174,6 +174,11 @@ Here is the content of the work carried out during the year 2001, in the three b
 - Consider the different possibilities to optimize the distribution of the program updates and the data of the client system. One solution is to use the rsync software [Tridgell] which offers the advantages of the 2 traditional systems currently used in the industry.
 
 ### Artificial intelligence
+
+- The team has chosen to develop a multi-agent infrastructure and an implementation of the component requiring the assembly of complex and intelligent entities. A lot of work has been done in the past in the field of multi-agent systems research. However, no one has ever succeeded in applying these systems to the types of problems posed by massively online worlds.
+- The R&D work is iterative. The procedure includes the use of a "client" tool specifically developed to display and analyze the parameters inherent to each character. This allows for testing the behavior of the entities and reworking the systems based on the results.
+- The team works closely with the ANIMAT LAB research lab on many of the more complicated problems they face.
+
 ### 3D
 
 
