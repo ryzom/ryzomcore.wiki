@@ -1,8 +1,8 @@
 ---
-title: Ryzom Postmortem - NeL
+title: NeL Postmortem - General
 description: 
 published: true
-date: 2022-03-03T07:37:23.508Z
+date: 2022-03-03T07:39:42.509Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
