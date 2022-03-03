@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T05:41:13.075Z
+date: 2022-03-03T05:42:48.402Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -195,6 +195,11 @@ Asset production has been a very challenging part of the development, requiring 
 
 A few additional features were studied, some of which were adopted (such as water, clouds (see executable appendix/exe/clouds.exe) and grass) and some of which were not (such as open windows in a terrain using "portal" technology).
 
+#### Streets and buildings
+
+The most difficult challenge in terms of quality was the lighting (how to achieve a real-time rendering of indoor scenes equivalent to that of outdoor scenes, considering the difficulties related to the alternation of day/night, the movement of light sources, etc.).
+
+The technical challenge was also to simplify very complex scenes for the rendering as well as to dynamically load scenes requiring large amounts of data without impacting the smoothness of the picture (see the video appendix/video/town.avi).
 
 
 
