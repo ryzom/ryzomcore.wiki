@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T07:35:30.534Z
+date: 2022-03-03T07:37:23.508Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -80,7 +80,7 @@ Here is a summary of the research that was carried out in 2002 in each of these 
 - Research and development of a large-scale terrain production system.
 - Research and development of tools to allow non-programmers to play sounds and music as well as a realistic sound model to manage reverberations on walls and doors.
 
-# Background of the operation
+# Background of the project
 
 This project was born out of the coming together of the computer game and film industries. The idea is to research and develop innovative techniques that allow a level of immersion in the virtual universe without any loss of credibility (lack of fluidity or graphic inconsistency for example) and while offering a very complex realistic plant world.
 
