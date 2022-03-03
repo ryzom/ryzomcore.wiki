@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T04:58:43.320Z
+date: 2022-03-03T05:08:44.926Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -52,29 +52,29 @@ Here is a summary of the research carried out _in 2001_ in each of these three t
 - Create an audio environment that matches the quality of the visual environment in performance, using surround technology.
 - To render credible collision and path situations in natural and urban environments.
 
-### 2002
+### 2002 \[\[not included in 2001 document\]\]
 
-_Here is a summary of the research that was carried out in 2002 in each of these three teams._
+Here is a summary of the research that was carried out in 2002 in each of these three teams.
 
 #### Network and communication
 
-- _Research and development of an information sharing system (database) distributed in real time between the different distributed servers._
-- _Research and development of a high level communication protocol allowing to exchange messages between servers of different versions._
+- Research and development of an information sharing system (database) distributed in real time between the different distributed servers.
+- Research and development of a high level communication protocol allowing to exchange messages between servers of different versions.
 
 #### Artificial intelligence
 
-- _Research and development of a filing system for the multi-agent system._
-- _Research and development of an operator management system for the multi-agent system._
-- _Research and development of a new architecture that can handle the new constraints (RAID Engine)._
+- Research and development of a filing system for the multi-agent system.
+- Research and development of an operator management system for the multi-agent system.
+- Research and development of a new architecture that can handle the new constraints (RAID Engine).
 
 #### 3D
 
-- _Research and development of realistic water rendering (to model lakes, seas, rivers)._
-- _Research and development of an optimization system for rich indoor 3D environments (streets, buildings, ...)._
-- _Research and development of a pre-calculated shadow system based on radiosity._
-- _Research and development of the graphic rendering of the sky._
-- _Research and development of a large-scale terrain production system._
-- _Research and development of tools to allow non-programmers to play sounds and music as well as a realistic sound model to manage reverberations on walls and doors._
+- Research and development of realistic water rendering (to model lakes, seas, rivers).
+- Research and development of an optimization system for rich indoor 3D environments (streets, buildings, ...).
+- Research and development of a pre-calculated shadow system based on radiosity.
+- Research and development of the graphic rendering of the sky.
+- Research and development of a large-scale terrain production system.
+- Research and development of tools to allow non-programmers to play sounds and music as well as a realistic sound model to manage reverberations on walls and doors.
 
 # Background of the operation
 
@@ -118,7 +118,7 @@ The difficulties to resolve are most of the time related to constraints that can
 
 ## Artificial intelligence
 
-- The requirements have been revised upwards *\[from 10,000\]* and the system will have to be able to manage at least 75,000 intelligent entities per server in real time, knowing that a server is equivalent in power to a PC equipped with a dual INTEL 2GHz processor.
+- The requirements have been revised upwards *\[\[from 10,000\]\]* and the system will have to be able to manage at least 75,000 intelligent entities per server in real time, knowing that a server is equivalent in power to a PC equipped with a dual INTEL 2GHz processor.
 - ~~Data transfer to the client machine is not guaranteed.~~
 - Have a result that looks intelligent and consistent to the players.
 - Be able to easily create new complex and predictable behaviors.
@@ -129,3 +129,55 @@ The difficulties to resolve are most of the time related to constraints that can
 - ~~The information needed to represent a universe, based on a new technology, had to be developed by 3D experts within a reasonable time frame.~~
 - ~~A very fast collision system allowing collisions between mathematical surfaces and characters had to be designed, tested and implemented.~~
 - The system must work on the majority of PC based machines despite the different standards and the very variable power of the machines.
+
+# Description of work — difficulties encountered
+
+## 2001 \[\[not included in 2002 document\]\]
+
+Here is the content of the work carried out during the year 2001, in the three branches of our research and development activity:
+
+### Network and communication
+
+#### Communication between the server and the client.
+
+- Research into different methods used for Multi-User products. \[GDC2000\]
+- Network throughput analysis for PC based on different packet sizes.
+- Implementation of a TCP/IP solution followed by evaluation tests leading to a failure resulting in rejection of this solution.
+- Design and implementation of a UDP solution followed by an evaluation protocol.
+- The most important solution requirements include handling a very large number of small data packets, controlling packet loss and handling a large number of TCP/IP connections and their CPU monitoring.
+
+### Artificial intelligence
+### 3D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
