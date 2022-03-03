@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T07:34:35.730Z
+date: 2022-03-03T07:35:30.534Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -86,7 +86,7 @@ This project was born out of the coming together of the computer game and film i
 
 # State of the art and bibliographic research
 
-The company was created with the aim of developing massively multiplayer online entertainment products. So everything had to be developed from scratch. At the beginning of 200, there were only 3 competing products, Ultima Online, Everquest and Asheron's Call. The most successful project was Everquest, the same as in 2001.
+The company was created with the aim of developing massively multiplayer online entertainment products. So everything had to be developed from scratch. At the beginning of 2002, there were only 3 competing products, Ultima Online, Everquest and Asheron's Call. The most successful project was Everquest, the same as in 2001.
 
 The state of the art in 2002 is very similar to 2001 because the competition doesn't let out any information about their research and technological choices. So we can only base ourselves on our own research done in 2001.
 
