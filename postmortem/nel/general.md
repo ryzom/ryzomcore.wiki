@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T07:08:04.929Z
+date: 2022-03-03T07:17:44.087Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -287,6 +287,33 @@ So we had to do a lot of research to come up with a working system that solved t
 Research was required to design a much faster pathfinding system as well as tools to place such a large number of entities.
 
 ### 3D
+
+Using the results produced by Nevrax in the previous year, the team was able to conduct in-depth research in more specialized areas.
+
+#### Water rendering
+
+The 3D team researched and developed a visually realistic rendering system for the display of water bodies (seas, rivers or lakes).
+
+The less obvious difficulties to overcome are :
+- Management of the depth problem for large bodies of water.
+- Incompatibility with different commercially available graphics cards.
+- Simulation of the dynamics as well as minimizing the number of faces displayed.
+
+#### Optimization of indoor visualization
+
+The overall problems were the determination of the type of algorithm and managing to predict the extended behavior of this algorithm. Indeed, the algorithms used only partially met our expectations, so we chose as an approach to extend an already existing algorithm, knowing that the literature on the subject is abundant, we selected algorithms that favored the dynamism of the scene to those that were perfectly accurate but applied only to static structures with some dynamic objects.
+
+#### Improving terrain rendering
+
+Most of the research on terrain rendering was done in 2001. However, we continued the research on some particular areas of the terrain such as adding "noise" with macro textures to break the repetitions to the tiles system that we had set up in 2001 or pre-calculating the terrain shadows with a modified radiosity algorithm.
+
+#### Graphical rendering of the sky
+
+In 2001, the sky rendering consisted mainly of managing the basic clouds. The system being too static, we continued to do research on a more realistic and more dynamic cloud rendering. Moreover, we had to set up a system to display a sky (stars, moons, storms, sunrise and sunset, ...) of high visual quality without taking too much graphic resources.
+
+#### Audio environment
+
+Following the research carried out in 2001, we raised a certain number of problems related to our technology, thus we decided to relaunch a research topic to correct the deficiencies and increase the immersion of the sound environment. It was necessary to solve the problems related to the installation and the modification of the sound environments in a tool, to manage the modifications of the sounds caused by the reverberation from the walls, the dynamic opening and closing of the doors which also changes greatly the surrounding sounds.
 
 # Bibliography
 
