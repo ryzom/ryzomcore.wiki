@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T05:08:44.926Z
+date: 2022-03-03T05:11:31.233Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -145,6 +145,11 @@ Here is the content of the work carried out during the year 2001, in the three b
 - Implementation of a TCP/IP solution followed by evaluation tests leading to a failure resulting in rejection of this solution.
 - Design and implementation of a UDP solution followed by an evaluation protocol.
 - The most important solution requirements include handling a very large number of small data packets, controlling packet loss and handling a large number of TCP/IP connections and their CPU monitoring.
+
+#### Data filtering
+
+- Initial system design, implementation, experimentation, iterative analysis and evolution.
+- The most important solutions requirements include the use of a CPU that minimizes UDP packet loss, which is related to the quality of the filtering algorithm (which translates into the quality of the picture that is displayed on the client).
 
 ### Artificial intelligence
 ### 3D
