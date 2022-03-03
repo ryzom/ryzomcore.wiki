@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T04:54:49.192Z
+date: 2022-03-03T04:58:43.320Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -27,7 +27,7 @@ In order to achieve this, the R&D team is focusing its research on three main ar
 
 ### 2001
 
-Here is a summary of the research carried out in 2001 in each of these three teams.
+Here is a summary of the research carried out _in 2001_ in each of these three teams.
 
 #### Network and communication
 
@@ -54,27 +54,27 @@ Here is a summary of the research carried out in 2001 in each of these three tea
 
 ### 2002
 
-Here is a summary of the research that was carried out in 2002 in each of these three teams.
+_Here is a summary of the research that was carried out in 2002 in each of these three teams._
 
 #### Network and communication
 
-- Research and development of an information sharing system (database) distributed in real time between the different distributed servers.
-- Research and development of a high level communication protocol allowing to exchange messages between servers of different versions.
+- _Research and development of an information sharing system (database) distributed in real time between the different distributed servers._
+- _Research and development of a high level communication protocol allowing to exchange messages between servers of different versions._
 
 #### Artificial intelligence
 
-- Research and development of a filing system for the multi-agent system.
-- Research and development of an operator management system for the multi-agent system.
-- Research and development of a new architecture that can handle the new constraints (RAID Engine).
+- _Research and development of a filing system for the multi-agent system._
+- _Research and development of an operator management system for the multi-agent system._
+- _Research and development of a new architecture that can handle the new constraints (RAID Engine)._
 
 #### 3D
 
-- Research and development of realistic water rendering (to model lakes, seas, rivers). 
-- Research and development of an optimization system for rich indoor 3D environments (streets, buildings, ...).
-- Research and development of a pre-calculated shadow system based on radiosity.
-- Research and development of the graphic rendering of the sky.
-- Research and development of a large-scale terrain production system.
-- Research and development of tools to allow non-programmers to play sounds and music as well as a realistic sound model to manage reverberations on walls and doors.
+- _Research and development of realistic water rendering (to model lakes, seas, rivers)._
+- _Research and development of an optimization system for rich indoor 3D environments (streets, buildings, ...)._
+- _Research and development of a pre-calculated shadow system based on radiosity._
+- _Research and development of the graphic rendering of the sky._
+- _Research and development of a large-scale terrain production system._
+- _Research and development of tools to allow non-programmers to play sounds and music as well as a realistic sound model to manage reverberations on walls and doors._
 
 # Background of the operation
 
@@ -82,9 +82,9 @@ This project was born out of the coming together of the computer game and film i
 
 # State of the art and bibliographic research
 
-The company was created with the aim of developing massively multiplayer online entertainment products. So everything had to be developed from scratch. At the beginning of 2002, there were only 3 competing products, Ultima Online, Everquest and Asheron's Call. The most successful project was Everquest, the same as in 2001.
+The company was created with the aim of developing massively multiplayer online entertainment products. So everything had to be developed from scratch. At the beginning of _2002_, there were only 3 competing products, Ultima Online, Everquest and Asheron's Call. The most successful project was Everquest, _the same as in 2001_.
 
-The state of the art in 2002 is very similar to 2001 because the competition doesn't let out any information about their research and technological choices. So we can only base ourselves on our own research done in 2001.
+_The state of the art in 2002 is very similar to 2001 because the competition doesn't let out any information about their research and technological choices. So we can only base ourselves on our own research done in 2001._
 
 ~~Concerning 3D, in classic offline games, the number of users is limited, the game follows a pre-defined scenario. This allows the complexity of the scene to be controlled at all times and the number of polygons to be displayed to be predictable. With the advent of online games, players can move anywhere they want. The number of players in a given location is therefore totally unpredictable, making it impossible to predict the number of polygons that will need to be displayed. Competitors have therefore chosen to reduce the number of polygons on the characters and on the field to the maximum. This leads to a very low graphic quality and when there are many players in the same place, the display becomes slow.~~
 
