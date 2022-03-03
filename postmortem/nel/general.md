@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T06:05:36.227Z
+date: 2022-03-03T07:04:48.938Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -140,7 +140,7 @@ The difficulties to resolve are most of the time related to constraints that can
 
 ## Description of work — Difficulties encountered
 
-Here is the content of the work carried out during the year 2001, in the three branches of our research and development activity:
+Here is the breakdown of the work carried out during the year 2001 in the three branches of our research and development activity:
 
 ### Network and communication
 
@@ -258,6 +258,25 @@ The agents are working.
 - Stability
 - Full-scale test
 
+# 2002 \[\[not included in 2001 document\]\]
+
+
+## Description of work — Difficulties encountered
+
+Here is the breakdown of the work carried out during the year 2002 in the three branches of our research and development activity:
+
+### Network and communication
+
+#### Database of objects distributed between servers.
+- Initial system design, implementation, experimentation, iterative analysis and evolution
+- Research in the different existing products like Versant, ObServer, ObjectStore, ...
+- Comparison of different solutions \[Versant\].
+- The existing solutions were not adapted to our specifications and did not support our constraints described previously, we thus had to carry out research (\[Gaillard1\] and in particular \[Gaillard2\]) on the operation of such system to develop our own framework.
+
+### Artificial intelligence
+
+### 3D
+
 # Bibliography
 
 ## Network
@@ -273,9 +292,9 @@ The agents are working.
 
 ### 2002
 
-- Versant http://www.versant.com/get_collateral?collateralid=white_papers/ODBMSvsRDBMS.pdf
-- Gaillard, F. “Modélisation des connaissances et l'utilisation de bases de données objet en productique”. http://www.w3architect.com/static/people/fgaillard/these/TheseTOC.html
-- Gaillard, F. “Modélisation des connaissances et l'utilisation de bases de données objet en productique”. http://www.w3architect.com/static/people/fgaillard/these/04-LesSGBDO.html
+- \[Versant\] Versant http://www.versant.com/get_collateral?collateralid=white_papers/ODBMSvsRDBMS.pdf
+- \[Gaillard1\] Gaillard, F. “Modélisation des connaissances et l'utilisation de bases de données objet en productique”. http://www.w3architect.com/static/people/fgaillard/these/TheseTOC.html
+- \[Gaillard2\] Gaillard, F. “Modélisation des connaissances et l'utilisation de bases de données objet en productique”. http://www.w3architect.com/static/people/fgaillard/these/04-LesSGBDO.html
 - CORBA http://www.omg.org/gettingstarted/corbafaq.htm
 - TAO http://www.cs.wustl.edu/~schmidt/TAO.html
 - Banâtre, M. « Construction de systèmes et d’applications distribués », IRISA/INRIA, septembre 1999.
