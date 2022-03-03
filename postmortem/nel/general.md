@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T05:44:16.540Z
+date: 2022-03-03T05:50:59.907Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -209,11 +209,23 @@ Another difficulty concerned the scalability of the characters (research and dev
 
 Finally, research was undertaken to give the impression that the plants sway in the wind.
 
+#### Particle system
 
+It was necessary to develop a very powerful and comprehensive particle system to be able to create the 1000s of effects necessary to add life and movement to the universe. The system, like the other 3d systems, is totally dynamic. The number of particles generated depends on the capacity of the machine, the complexity of the scene, the number of particle systems, etc. (See appendix/doc/3d/training_particle_system.doc and the video appendix/video/realtime.avi).
 
+#### Audio environment
 
+Advances in PC performance and audio hardware are opening up new horizons for audio immersion. Working with experts in film sound effects, the team's goal was to design and develop a system for representing audio environments and creating and managing sound for a PC application. Notable changes were made to the sound mixing (as in movies, the objective is to accentuate the sound impressions and not to render reality). This also includes the management of the differences between day and night, weather conditions, seasons, etc... (See documents in appendix/doc/sound)
 
+#### Collision detection and path finding
 
+The completely new representation of the landscape posed a problem related to path finding and collision detection.
+
+Collision detection tests must be performed in less than 10 nanoseconds per moving object (too fast to allow disk access). 
+
+The path finding algorithm must be performed in less than 1 millisecond. A compact polygon representation would require about 100 GB (too large to fit on the server memory). The Bezier patch representation is too slow for a real time analysis.
+
+An original iso-surface representation has been invented to get around this obstacle (see document annex/doc/3d/training_path_finding.doc and annex/doc/3d/collision_data.doc).
 
 
 
