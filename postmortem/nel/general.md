@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T05:57:08.934Z
+date: 2022-03-03T06:00:10.159Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -262,6 +262,12 @@ The agents are working.
 - \[GDC2001T\] Terrano, M. Bettner, P. "1,500 Archers on a 28.8: Network Programming in Age of Empires and Beyond"
 - \[Tridgell\] Tridgell, A. "Efficient Algorithms for Sorting and Synchronization. http://samba.org/~tridge/phd_thesis.pdf
 - \[Kansal\] Kansal, A. Karandikar, A. "Jitter-free Audio Playout over Best Effort Packet Networks". ATM Forum International Symposium
+- Versant http://www.versant.com/get_collateral?collateralid=white_papers/ODBMSvsRDBMS.pdf
+- Gaillard, F. “Modélisation des connaissances et l'utilisation de bases de données objet en productique”. http://www.w3architect.com/static/people/fgaillard/these/TheseTOC.html
+- Gaillard, F. “Modélisation des connaissances et l'utilisation de bases de données objet en productique”. http://www.w3architect.com/static/people/fgaillard/these/04-LesSGBDO.html
+- CORBA http://www.omg.org/gettingstarted/corbafaq.htm
+- TAO http://www.cs.wustl.edu/~schmidt/TAO.html
+- Banâtre, M. « Construction de systèmes et d’applications distribués », IRISA/INRIA, septembre 1999.
 
 ## Artificial Intelligence
 
@@ -270,6 +276,26 @@ The agents are working.
 - \[Sanza\] Sanza, C. "Evolution d’entités virtuelles coopératives par système de classifieurs". Thèse de Doctorat présentée à l’université Paul Sabatier de Toulouse. http://sr71bb.multimania.com/Publis.html
 - \[Burke\] Burke, R. Isla, D. Downie, M. Ivanov, Y. Blumberg, B. "Creature Smarts : The Art and Architecture of a Virtual Brain". GDC 2001, page 147. http://characters.www.media.mit.edu/groups/characters/
 - \[Reynolds\] Reynolds, C. "Steering Behaviors For Autonomous Characters" GDC1999, Miller Freeman Game Group, San Francisco, California. http://www.red3d.com/cwr/steer/
+- Bryson J. 2000. Hierarchy and Sequence vs. Full Parallelism in Action Selection. In From Animals to Animats 6 : Proceedings of the Sixth International Conference on Simulation of Adaptive Behavior. Meyer J-A., Berthoz A., Floreano D., Roitblat H. and Wilson S.W. (Eds.). The MIT Press/Bradford Books. pp. 147.
+- Gérard, P., Stolzmann, W. & Sigaud, O. 2001. YACS : a new Learning Classifier System using Anticipation. In Journal of Soft Computing : Special Issue on Learning Classifier Systems. To appear.
+- Girard B., Robert G. & Guillot A. 2001. Jeu Vidéo et Intelligence Artificielle Située. En  soumission à la revue InCognito.
+- Guillot, A., Meyer, J.A. 2000. From SAB94 to SAB2000 : What’s new, animat ? In From Animals to Animats 6 : Proceedings of the Fifth Conference on Simulation of Adaptive Behavior. Meyer J.A. et al. (eds.). The MIT Press : Cambridge, MA. pp. 3-12.
+- Holland J.H. 1986. Escaping brittleness: the possibilities of general purpose algorithms applied to parallel rule-based systems. In Machine Learning 2. Michalski R. S., Carbonell J. G. & Mitchell  T. M. (Eds). Morgan-Kaufman Publishers, Inc. vol. 2, pp. 593-623.
+- Meyer J.A. & Guillot A. 1991. Simulation of adaptive behavior in animats : Review and prospect. In From animals to animats : Proceedings of the first international conference on Simulation of Adaptive Behavior. Meyer J.A. & Wilson S.W. (eds). The MIT Press : Cambridge, MA. pp. 2-14.
+- Meyer C. 1999. Solution Algorithmique Génétique pour l'Anticipation de Comportements Evolutifs. These de doctorat de l'université Paris 6 spécialité Informatique. LIP6. http://www.lip6.fr/reports/lip6.1999.015.html
+- Stolzmann W., Butz M.V., Goldberg D.E. & Hoffmann J. 2000. First cognitive capabilities in the Anticipatory Classifier System. In >From Animals to Animats 6 : Proceedings of the Sixth International Conference on Simulation of Adaptative Behavior. J.A. Meyer & al. (eds.).  The MIT Press/Bradford Books : Cambridge, MA. pp. 287-296.
+- Tinbergen, N. 1951. L'étude de l'instinct. Payot.
+- Wilson S.W. 1991. The Animat path to AI. In From animals to animats : Proceedings of the first international conference on Simulation of Adaptive Behavior. Meyer, J.A. et Wilson, S.W. (eds). The MIT Press : Cambridge, MA. pp. 15-21.
+- Wilson S.W. 1995. Classifier fitness based on accuracy. In Evolutionary Computation. vol. 3, num. 2, pp. 149-175.
+- Witkowski M. 1999. Integrating Unsupervised Learning, Motivation and Action Selection in an A-life Agent. In 5th European Conference on Artificial Life (ECAL-99). Floreano D., Mondada F. & Nicoud J.-D. (Eds). Springer : Lausanne. pp. 355-364.
+- Manuela Veloso & al. “Integrating planning and learning: the PRODIGY architecture”. School of Computer Science, Carnegie Mellon University.
+- A. Bryan Loyal, Joseph Bates “HAP, a reactive, adpative architecture for agents” . School of Computer Science, Carnegie Mellon University.
+- Rhodes, B. "PHISH-Nets: Planning Heuristically in Situated Hybrid Networks". MIT Media Arts and Sciences S.M. Thesis. http://rhodes.www.media.mit.edu/people/rhodes/Papers/PHISH-Nets/
+- Maes, P. “How to do the right thing”, AI laboratory, Massachussetts institute of technology
+- Fred Charles, Steven J. Mead, Marc Cavazza  “Behaviouroural interaction of characters for virtual storytelling”. School of Computing and Mathematics, University of Teeside, UK
+- John Laird, Michael Van Lent "Developing an artificial intelligence engine". Proceedings of the 1999 Game Developpers Conference
+- Bruce M. Blumberg, Tinsley A. Galyeam " Multi-level direction of autonomous creatures for real time virtual environments ". MIT Media Lab.
+
 
 ## 3D
 
@@ -279,6 +305,27 @@ The agents are working.
 - \[Duchaineau\] Duchaineau, M. Wolinsky, M. Sigeti, D. Miller, M. Aldrich, C. Mineev-Weinstein, M. "ROAMing Terrain: Real-time Optimally Adapting Meshes". October 19, 1997
 - \[Dobashi\] Dobashi, Y. "A simple, Efficient Method for Realistic Animation of Clouds". Computer Graphics Procedings 2000
 - \[Lee\] Lee, A. "Displaced Subdivision Surfaces" Compute Graphics Procedings 2000
+- Ralf Stockholm Nielsen “Real Time rendering of atmospheric scattering for Flight Simulators” 2003
+- Jonathan Cohen, Chris Tchou, Tim Hawkins, and Paul Debevec. Real-time High Dynamic Range Texture Mapping, Eurographics Rendering Workshop 2001, London, England, June 2001
+- Preetham, A. J., Shirley. P, and Smits, B., "A Practical Analytic Model for Daylight," in SIGGRAPH, 1999
+- Wang “Realistic and Fast Cloud Rendering”, Microsoft Corporation, 2003
+- BATAGELO, H. C., AND JUNIOR, I. C. 1999. Real-time shadow generation using bsp trees and stencil buffers. Dans le Proc. SIBGRAPI 99, 93–102.
+- BILODEAU, B., AND SONGY, M. 1999. Real time shadows. Au Creative Labs Sponsored Game Developer Conference, Creative Labs Inc. CARMACK, J. 2000. Publié sur le site de  NVIDIA.
+- CROW, F. C. 1977. Shadow algorithms for computer graphics. Dans le Proc. SIGGRAPH, ACM Press, ACM, 242–248.
+- EVERITT, C., AND KILGARD, M. J. 2002. Practical and robust stenciled shadow volumes for hardware-accelerated rendering. Tech. rep., NVIDIA.
+- HEIDMANN, T. 1991. Real shadows, real time. Dans le IRIS Universe, vol. 18, Silicon Graphics, Inc, 23–31.
+- KILGARD, M. J. 2001. Robust stencil shadow volumes. Dans la Présentation du CEDEC, Tokyo.
+- STAMMINGER, M., AND DRETTAKIS, G. 2002. Perspective shadow maps. Dans le Proc. SIGGRAPH, ACM Press, ACM, 557–562.
+- Hoppe, H. "Smooth View-dependent Level-of-detail Control and its application to terrain rendering". http://davinci.informatik.uni-kl.de/vis98/archive/tp/papers/svdlod.pdf
+- Duchaineau, M. Wolinsky, M. Sigeti, D. Miller, M. Aldrich, C. Mineev-Weinstein, M. "ROAMing Terrain: Real-time Optimally Adapting Meshes". October 19, 1997
+- Lee, A. "Displaced Subdivision Surfaces" Computer Graphics Procedings 2000
+- Foley, van Dam. “Computer Graphics”, second Edition. ISBN 0-201-84840-6
+- Siggraph 2000, Electronic Art And Animation Catalog, Ghali, Blythe, Sowizral, Kettner, “Introduction To Scene Graph”, pp 58-110.
+- [NN94] Nishita T., Nakamae, Method of displaying optical effects within water using accumulation buffer, Siggraph’94 Computer Graphics, pp 373-379
+- http://www.gamasutra.com/gdce/jensen/jensen_01.htm Deep-Water Animation and Rendering
+- Foley, van Dam, Feiner, Hughes, “Computer Graphics”, principles and practice, The systems programming series, Second Edition in C, 1995, pp 675 – 680.
+- Site de RenderWare : http://www.renderware.com/
+- ACM Siggraph, “Computer Graphics”, Proceedings, 2000, Conservative Visibility Preprocessing Using Extended Projections pp 229 – 238.
 
 
 
