@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T05:36:58.434Z
+date: 2022-03-03T05:41:13.075Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -183,9 +183,17 @@ Here is the content of the work carried out during the year 2001, in the three b
 
 Using the results of cutting-edge research as a starting point, the team specified and implemented a graphics engine infrastructure, creating a set of core technologies and data production tools.
 
+#### Rendering at the terrain level
 
+The 3D team has developed a new terrain entirely representing a natural and virtual environment.
+The less obvious difficulties to overcome are :
+- Representation of mathematical surfaces
+- Lighting
+- Data generation and CPU load
 
+Asset production has been a very challenging part of the development, requiring a re-design of some of the principles of the mathematical surface representation.
 
+A few additional features were studied, some of which were adopted (such as water, clouds (see executable appendix/exe/clouds.exe) and grass) and some of which were not (such as open windows in a terrain using "portal" technology).
 
 
 
