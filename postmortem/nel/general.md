@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T07:06:15.347Z
+date: 2022-03-03T07:08:04.929Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -279,6 +279,12 @@ Here is the breakdown of the work carried out during the year 2002 in the three 
 - The most important solution requirements concern the design of a protocol allowing the distributed system to communicate even if the applications are not of the same protocol version.
 
 ### Artificial intelligence
+
+Following our research on multi-agent systems carried out in 2001, we carried out research on classification systems and logical operators and then began full-scale tests. It turned out that the system, even with an important optimization, could not support the new specifications. Indeed, in the latter, the number of intelligent entities required in play doubled to more than 70,000. More problematically, the multi-agent systems were very difficult to control, due to their autonomous nature, by the people placing the game elements. This made it very difficult to create complex behaviors in a predictable way, which was necessary to create particular quests or events. 
+
+So we had to do a lot of research to come up with a working system that solved the previous problems. The system was named RAID Engine for Real-Time Army Invasion Deployment. In addition to being able to manage a very large number of entities, this system is capable of launching intelligent creature invasions.
+
+Research was required to design a much faster pathfinding system as well as tools to place such a large number of entities.
 
 ### 3D
 
