@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T07:33:24.623Z
+date: 2022-03-03T07:34:35.730Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -124,7 +124,7 @@ The difficulties to resolve are most of the time related to constraints that can
 
 ## Artificial intelligence
 
-- The requirements have been revised upwards *\[\[from 10,000\]\]* and the system will have to be able to manage at least 75,000 intelligent entities per server in real time, knowing that a server is equivalent in power to a PC equipped with a dual INTEL 2GHz processor.
+- The requirements have been revised upwards from 10,000 and the system will have to be able to manage at least 75,000 intelligent entities per server in real time, knowing that a server is equivalent in power to a PC equipped with a dual INTEL 2GHz processor.
 - ~~Data transfer to the client machine is not guaranteed.~~
 - Have a result that looks intelligent and consistent to the players.
 - Be able to easily create new complex and predictable behaviors.
