@@ -2,14 +2,13 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-03-03T04:53:32.698Z
+date: 2022-03-03T04:54:49.192Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
 ---
 
-> Adapted from "fr dossier 2002 / 1 - Projet NeL - Generalités" and "fr dossier 2001 / Projet NEL"
-> Text that is contained in the 2001 document, but not in the 2002 revision is struck through.
+> Adapted from "fr dossier 2002 / 1 - Projet NeL - Generalités" and "fr dossier 2001 / Projet NEL". Text that is contained in the 2001 document, but not in the 2002 revision is struck through. Text that is new in the 2002 document is underlined.
 {.is-info}
 
 # Goal
