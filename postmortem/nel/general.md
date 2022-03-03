@@ -2,7 +2,7 @@
 title: Ryzom Postmortem - NeL
 description: 
 published: true
-date: 2022-02-19T03:51:21.934Z
+date: 2022-03-03T04:45:45.505Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z
@@ -106,4 +106,16 @@ Here are 2 pictures, one of Everquest and one of Ryzom:
 
 # Problems to be solved
 
+The difficulties to resolve are most of the time related to constraints that can be listed by area:
 
+## Network and communication
+
+- ~~Incoming and outgoing download streams should not exceed 16 kbits per second per player.~~
+- Distributed systems split applications across multiple servers. A reliable, real-time solution is needed to share the millions of pieces of information.
+- Data rate limited to 100 Mbits per second for connections between servers.
+- The servers are supposed to be PCs with dual INTEL 2GHz processors running Linux.
+- ~~The servers responsible for managing client connections must support at least 1000 clients, each of which can send and receive 10 packets per second with an average size of 1.6 kbits.~~
+
+## Artificial intelligence
+
+## 3D
