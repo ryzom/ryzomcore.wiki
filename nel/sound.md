@@ -2,7 +2,7 @@
 title: NeL Sound
 description: 
 published: true
-date: 2022-03-04T23:50:40.776Z
+date: 2022-03-04T23:54:44.427Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T08:30:48.445Z
@@ -39,7 +39,7 @@ An environment sound object (envsound) is a node of an envsound tree, the root o
 
 Here is an example of an envsound tree, showing a geographical view and the tree view:
 
-envsound_tree.png
+![envsound_tree.png](/nel/sound/envsound_tree.png)
 
 ```
 -                      Root (world envsound)
@@ -88,5 +88,5 @@ EAX provides functionalities for sound occlusion/obstruction between a source an
 
 # Credits
 
-> Text on this pages is adapted from the NeL CVS archive documentation, © 2002 Nevrax Ltd., under GPL2 license.
+> Text on this page is adapted from the NeL CVS archive documentation, © 2002 Nevrax Ltd., under GPL2 license.
 {.is-info}
