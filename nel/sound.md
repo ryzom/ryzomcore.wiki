@@ -2,7 +2,7 @@
 title: NeL Sound
 description: 
 published: true
-date: 2022-03-04T23:48:41.746Z
+date: 2022-03-04T23:50:40.776Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T08:30:48.445Z
@@ -27,7 +27,7 @@ Both the environment sounds and the environmental effects can be dynamically cha
 
 Somes classes encapsulate the functionalities of common 3D audio API, such as OpenAL (http://www.openal.org) and DirectSound3D (http://www.microsoft.com/directx) with EAX (http://eax.creative.com): CSoundDriver, IListener, ISource, IBuffer.
 
-As in NeL 3D, the low level uses a dynamic library to provide a device-independant layer. At present time, a library for OpenAL has been made. OpenAL is a cross-platform, free softwaree API for 3D audio.
+As in NeL 3D, the low level uses a dynamic library to provide a device-independant layer. At present time, a library for OpenAL has been made. OpenAL is a cross-platform, free software API for 3D audio.
 
 ## High level library
 
@@ -86,5 +86,7 @@ EAX provides functionalities for sound occlusion/obstruction between a source an
 * [Music Implementation](music_implementation)
 * [ADPCM Implementation Notes](adpcm_implementation_notes)
 
-> Text adapted from NeL CVS archive documentation, © 2002 Nevrax Ltd., under GPL2 license.
+# Credits
+
+> Text on this pages is adapted from the NeL CVS archive documentation, © 2002 Nevrax Ltd., under GPL2 license.
 {.is-info}
