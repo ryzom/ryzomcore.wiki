@@ -2,7 +2,7 @@
 title: NeL CVS Archive
 description: 
 published: true
-date: 2022-03-05T06:29:51.949Z
+date: 2022-03-05T06:37:40.928Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:11:56.154Z
@@ -41,8 +41,7 @@ dateCreated: 2022-03-05T01:11:56.154Z
 * [How the login system works (old)](nel/net/login_system_old)
 * [UML Class Diagrams for NeL Net](nel/net/uml)
 * [How to create a service](nel/net/service_howto)
-* time
-* new services
+* [How does the time work on the shard](nel/net/time_system)
 * net
 * layer1
 * message recorder
