@@ -2,7 +2,7 @@
 title: NeL CVS Archive
 description: 
 published: true
-date: 2022-03-05T06:37:40.928Z
+date: 2022-03-05T06:43:44.930Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:11:56.154Z
@@ -15,7 +15,7 @@ dateCreated: 2022-03-05T01:11:56.154Z
 * [NeL](nel)
 * [NeL Whitepaper](nel/whitepaper)
 * [NeL General Presentation](nel/present)
-* [NeL (RYzom Kernel Object Library)](nel/rykol)
+* [NeL (RYzom Kernel Object Library)](nel/rykol) *(Rykol)*
 * [Coding and presentation conventions](nel/coding_howto)
 * [How to log information (for debugging purpose)](nel/log_howto)
 * [Samples](nel/samples)
