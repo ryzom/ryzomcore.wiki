@@ -2,7 +2,7 @@
 title: NeL Whitepaper
 description: 
 published: true
-date: 2022-03-05T02:36:03.503Z
+date: 2022-03-05T02:53:57.307Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T02:36:03.503Z
@@ -19,7 +19,7 @@ The NeL library is further divided into a few libraries: network, ai, 3d and mis
 
 A good example is the platform Nevrax intends to use NeL for. That platform uses the following architecture:
 
-\image html architect.png
+![architect.png](/nel/architect.png)
 
 # Building system
 
