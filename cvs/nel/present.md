@@ -2,7 +2,7 @@
 title: NeL General Presentation
 description: 
 published: true
-date: 2022-03-05T02:14:08.346Z
+date: 2022-03-05T02:14:42.496Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T02:14:08.346Z
@@ -56,7 +56,7 @@ As the platform would be useless without a game world, a sample game world data 
 
 The game data is produced using a set of tools, notably 3D Studio's Max for all 3D environment and models, painting programs for textures, spreadsheets for datas, and so on. When possible, conversion tools for these software are provided to allow people to produce painlessly their own environment and game experience.
 
-## Community
+# Community
 
 Beside the working core of NeL developpers, everyone may improve the NeL platform. There is a supported community for the development of NeL hosted by Nevrax in the nevrax.org domain. Various tools are available there to participate:
 
