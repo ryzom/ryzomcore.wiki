@@ -2,7 +2,7 @@
 title: NeL CVS Archive
 description: 
 published: true
-date: 2022-03-05T04:03:18.713Z
+date: 2022-03-05T04:10:19.287Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:11:56.154Z
@@ -22,7 +22,7 @@ dateCreated: 2022-03-05T01:11:56.154Z
 
 ## Misc
 
-* misc
+* [Misc](nel/misc)
 * event pump
 * event listener
 * event callback
