@@ -2,7 +2,7 @@
 title: The NeL Sound Engine
 description: 
 published: true
-date: 2022-03-05T04:05:54.273Z
+date: 2022-03-05T05:17:47.719Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T04:05:54.273Z
@@ -43,7 +43,7 @@ An environment sound object (envsound) is a node of an envsound tree, the root o
 
 Here is an example of an envsound tree, showing a geographical view and the tree view:
 
-\image html envsound_tree.png
+![envsound_tree.png](/nel/sound/envsound_tree.png)
 
 ```
 -                      Root (world envsound)
