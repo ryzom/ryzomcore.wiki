@@ -2,7 +2,7 @@
 title: NeL CVS Archive
 description: 
 published: true
-date: 2022-03-05T06:45:26.911Z
+date: 2022-03-05T06:50:30.264Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:11:56.154Z
@@ -43,9 +43,8 @@ dateCreated: 2022-03-05T01:11:56.154Z
 * [How to create a service](nel/net/service_howto)
 * [How does the time work on the shard](nel/net/time_system)
 * [The NeL Net Message Recorder](nel/net/message_recorder)
+* [NeL Net Layer 1](layer1)
 * net
-* layer1
-* message recorder
 
 # NeLNS
 
