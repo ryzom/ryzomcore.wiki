@@ -2,7 +2,7 @@
 title: NeL CVS Archive
 description: 
 published: true
-date: 2022-03-05T06:53:18.731Z
+date: 2022-03-05T06:56:06.589Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:11:56.154Z
@@ -37,14 +37,15 @@ dateCreated: 2022-03-05T01:11:56.154Z
 
 ## Net
 
+* [NeL Network Library](nel/net)
+* [Network engine](nel/net/network)
+* [UML Class Diagrams for NeL Net](nel/net/uml)
+* [NeL Net Layer 1](nel/net/layer1)
+* [The NeL Net Message Recorder](nel/net/message_recorder)
+* [How to create a service](nel/net/service_howto)
 * [How the login system works](nel/net/login_system)
 * [How the login system works (old)](nel/net/login_system_old)
-* [UML Class Diagrams for NeL Net](nel/net/uml)
-* [How to create a service](nel/net/service_howto)
 * [How does the time work on the shard](nel/net/time_system)
-* [The NeL Net Message Recorder](nel/net/message_recorder)
-* [NeL Net Layer 1](nel/net/layer1)
-* net
 
 # NeLNS
 
