@@ -2,7 +2,7 @@
 title: NeL CVS Archive
 description: 
 published: true
-date: 2022-03-05T03:01:09.158Z
+date: 2022-03-05T04:03:18.713Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:11:56.154Z
@@ -36,7 +36,7 @@ dateCreated: 2022-03-05T01:11:56.154Z
 
 ## sound
 
-* sound
+* [The NeL Sound Engine](nel/sound)
 
 ## Net
 
