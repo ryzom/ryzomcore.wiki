@@ -2,13 +2,16 @@
 title: Documentation
 description: 
 published: true
-date: 2021-06-20T17:05:56.558Z
+date: 2022-03-05T22:15:56.072Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
 ---
 
-_Archived from https://web.archive.org/web/20030327000110/http://www.nevrax.org/ and https://web.archive.org/web/20030505230219/http://www.nevrax.org/docs/_
+*Archived from*
+- *https://web.archive.org/web/20030327000110/http://www.nevrax.org/*
+- *https://web.archive.org/web/20030505230219/http://www.nevrax.org/docs/*
+- *https://web.archive.org/web/\*/http://www.nevrax.org/tikiwiki/img/wiki_up/\**
 
 # Other Pages
 
