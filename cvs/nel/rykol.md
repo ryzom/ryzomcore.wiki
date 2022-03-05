@@ -2,7 +2,7 @@
 title: NeL (RYzom Kernel Object Library)
 description: 
 published: true
-date: 2022-03-05T01:55:45.803Z
+date: 2022-03-05T05:19:18.233Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:55:45.803Z
@@ -13,7 +13,9 @@ dateCreated: 2022-03-05T01:55:45.803Z
 NeL is Nevrax kernel library for his game called Ryzom. This library contains a framework, a 3d engine, a ia engine and a network engine.
 
 # Documentations
- * Here there are link to different documentation parts:
+
+Here there are link to different documentation parts:
+
 - text
 - [misc](misc)
 - next text
