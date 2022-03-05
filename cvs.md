@@ -2,7 +2,7 @@
 title: NeL CVS Archive
 description: 
 published: true
-date: 2022-03-05T01:46:30.966Z
+date: 2022-03-05T01:46:45.305Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:11:56.154Z
@@ -14,6 +14,6 @@ dateCreated: 2022-03-05T01:11:56.154Z
 
 ## 3D
 
-* [Rendering Pipeline](nel/3d/overview)
+* [Rendering pipeline overview](nel/3d/overview)
 * [How to deal with 3D data](nel/3d/data_howto)
 * [How to compute and render strings](nel/3d/font_howto)
