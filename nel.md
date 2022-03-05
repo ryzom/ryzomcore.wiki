@@ -2,7 +2,7 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2021-06-25T01:50:35.889Z
+date: 2022-03-05T01:08:25.171Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:54:30.698Z
@@ -19,6 +19,10 @@ dateCreated: 2019-11-24T11:54:30.698Z
 * [NeL Georges](georges): Leveldesign sheet editing library.
 * [NeL Ligo](ligo): Leveldesign landscape placement library.
 * [NeL GUI](gui): In-game GUI system, with XML interface description and supporting texture atlas.
+
+# Services
+
+* [NeLNS](nelns): Network services.
 
 # Plugins
 
