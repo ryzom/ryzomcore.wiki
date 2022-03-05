@@ -2,7 +2,7 @@
 title: NeL CVS Archive
 description: 
 published: true
-date: 2022-03-05T07:15:05.893Z
+date: 2022-03-05T07:20:38.257Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:11:56.154Z
@@ -13,40 +13,40 @@ dateCreated: 2022-03-05T01:11:56.154Z
 # NeL
 
 * [NeL](nel)
-* [NeL Whitepaper](nel/whitepaper)
-* [NeL General Presentation](nel/present)
+* [NeL Whitepaper](nel/whitepaper) ★★★
+* [NeL General Presentation](nel/present) ★★
 * [NeL (RYzom Kernel Object Library)](nel/rykol) *(Rykol)*
-* [Coding and presentation conventions](nel/coding_howto)
-* [How to log information (for debugging purpose)](nel/log_howto)
-* [Samples](nel/samples)
+* [Coding and presentation conventions](nel/coding_howto) ★★★
+* [How to log information (for debugging purpose)](nel/log_howto) ★★
+* [Samples](nel/samples) ★
 
 ## Misc
 
 * [Misc](nel/misc)
-* [How to deal with events](nel/events_howto)
+* [How to deal with events](nel/events_howto) ★★★
 
 ## 3D
 
-* [Rendering pipeline overview](nel/3d/overview)
-* [How to deal with 3D data](nel/3d/data_howto)
-* [How to compute and render strings](nel/3d/font_howto)
+* [Rendering pipeline overview](nel/3d/overview) ★★
+* [How to deal with 3D data](nel/3d/data_howto) ★★
+* [How to compute and render strings](nel/3d/font_howto) ★★
 
 ## Sound
 
-* [The NeL Sound Engine](nel/sound)
+* [The NeL Sound Engine](nel/sound) ★★
 
 ## Net
 
-* [NeL Network Library](nel/net)
-* [Network engine](nel/net/network)
-* [UML Class Diagrams for NeL Net](nel/net/uml)
-* [NeL Net Layer 1](nel/net/layer1)
-* [The NeL Net Message Recorder](nel/net/message_recorder)
-* [How to create a service](nel/net/service_howto)
-* [How the login system works](nel/net/login_system)
-* [How the login system works (old)](nel/net/login_system_old)
-* [How does the time work on the shard](nel/net/time_system)
+* [NeL Network Library](nel/net) ★★★
+* [Network engine](nel/net/network) ★★
+* [UML Class Diagrams for NeL Net](nel/net/uml) ★
+* [NeL Net Layer 1](nel/net/layer1) ★★★
+* [The NeL Net Message Recorder](nel/net/message_recorder) ★
+* [How to create a service](nel/net/service_howto) ★★
+* [How the login system works](nel/net/login_system) ★★★
+* [How the login system works (old)](nel/net/login_system_old) ★
+* [How does the time work on the shard](nel/net/time_system) ★
 
 # NeLNS
 
-* [NeLNS (Nevrax Library Network Services)](nelns)
+* [NeLNS (Nevrax Library Network Services)](nelns) ★
