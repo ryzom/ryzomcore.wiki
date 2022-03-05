@@ -2,7 +2,7 @@
 title: How to create a service
 description: 
 published: true
-date: 2022-03-05T06:36:13.041Z
+date: 2022-03-05T06:36:35.107Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T06:36:13.041Z
@@ -18,7 +18,7 @@ A service is set of functionalities provided by a server.
 The class `NLNET::IService5` is the base class of all services.
 This class can be found in the file `nel/src/net/service_5.cpp` and `nel/include/nel/net/service_5.h`
 
-> The class \c NLNET::IService is still available but is **deprecated**.
+> The class `NLNET::IService` is still available but is **deprecated**.
 > You should transform your old services with the new service5.
 > service and service5 are not compatible so all services in the shard must be based on either the old one or the new one.
 {.is-warning}
