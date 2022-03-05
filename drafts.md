@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2022-02-22T00:53:44.053Z
+date: 2022-03-05T01:02:16.318Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -15,3 +15,4 @@ dateCreated: 2020-11-15T23:25:22.912Z
 * **[Switchboard](/server/switchboard)**: Replace the duplication and variety of NLNET services protocols with a more cohesive design.
 * **[Wiki](wiki)**: Wiki organization notes
 * **[Quick Start v2 Notes](quick_start_v2)**: Development notes for the quick start scripts
+* **[Missing Nevrax Documents](missing_docs)**: Missing documentaiton
