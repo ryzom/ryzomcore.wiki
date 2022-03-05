@@ -2,7 +2,7 @@
 title: How to create collisions in a landscape
 description: 
 published: true
-date: 2021-06-20T17:06:17.580Z
+date: 2022-03-05T22:18:45.714Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:57:14.531Z
@@ -64,7 +64,9 @@ Even if there is no need for an interior collision mesh, this mesh must be prese
   
 Here is a simple box placed on the landscape.
 
-**missing image simple_cube_visible.jpg**
+> **missing image simple_cube_visible.jpg**
+{.is-danger}
+
   
 The 'exterior' collision mesh prevents the player from crossing the visible mesh.
 The 'interior' collision mesh is of no use, but it has to be present.
@@ -84,7 +86,9 @@ Ramp raising from the ground, the player cannot walk under it.
 * The visible edges of the interior mesh prevent the user from falling out of the ramp
 * The superposed invisible edges of both the interior and the exterior meshes indicate a connection between the landscape and the ramp
 
-**missing image ramp_coll.jpg**
+> **missing image ramp_coll.jpg**
+{.is-danger}
+
   
 ## Objects informations and constraints
   
@@ -112,7 +116,9 @@ A connection between the landscape and the ramp, but the exterior mesh only bloc
   
 ![rampncollumn_0.jpg](/nel/rampncollumn_0.jpg)
   
-**missing image rampncollumn_1.jpg**
+> **missing image rampncollumn_1.jpg**
+{.is-danger}
+
   
 A collision at the base of the ramp.
   
