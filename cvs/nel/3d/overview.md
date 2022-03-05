@@ -1,8 +1,8 @@
 ---
-title: Rendering Pipeline
+title: Rendering pipeline overview
 description: 
 published: true
-date: 2022-03-05T01:17:14.589Z
+date: 2022-03-05T01:47:08.659Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:16:18.458Z
