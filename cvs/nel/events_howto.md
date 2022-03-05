@@ -2,7 +2,7 @@
 title: How to deal with events
 description: 
 published: true
-date: 2022-03-05T04:22:28.891Z
+date: 2022-03-05T05:09:52.223Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T04:22:28.891Z
@@ -59,15 +59,15 @@ A server is made of :
 
 When a call to the method pump is done, the server pumps its emitters for events. Events are stacked up in the list.
 
-![event_pump.png](/nel/misc/event_pump.png)
+![event_pump.svg](/nel/misc/event_pump.svg)
 
 Then, for each event, according to their id, the server applies the right callbacks stored in the multimap.
 
-![event_listener.png](/nel/misc/event_listener.png)
+![event_listener.svg](/nel/misc/event_listener.svg)
 
 As for emitters, both server and class know the IListener. The listener callback is the operator() which takes an event in parameter. Thus, the user defines the listener/callback he needs and adds it to the server.
 
-![event_callback.png](/nel/misc/event_callback.png)
+![event_callback.svg](/nel/misc/event_callback.svg)
 
 ## Example
 
