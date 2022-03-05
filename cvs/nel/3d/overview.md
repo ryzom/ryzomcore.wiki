@@ -1,8 +1,8 @@
 ---
-title: NeL 3D Overview
+title: Rendering Pipeline
 description: 
 published: true
-date: 2022-03-05T01:16:18.458Z
+date: 2022-03-05T01:17:14.589Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:16:18.458Z
