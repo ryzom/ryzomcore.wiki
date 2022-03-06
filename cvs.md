@@ -2,13 +2,13 @@
 title: Nevrax CVS Archive
 description: 
 published: true
-date: 2022-03-06T02:15:35.483Z
+date: 2022-03-06T02:17:29.900Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:11:56.154Z
 ---
 
-*Documentation recovered from the NeL CVS archive. Licensed under GPLv2, © 2000-2002, Nevrax Ltd.*
+*Documentation recovered from the NeL CVS archive is licensed under GPLv2, © 2000-2002, Nevrax Ltd.*
 
 # NeL
 
@@ -52,5 +52,8 @@ dateCreated: 2022-03-05T01:11:56.154Z
 * [NeLNS (Nevrax Library Network Services)](nelns) ★
 
 # Ryzom
+
+> This document set is incomplete.
+{.is-info}
 
 * [MP Generator](ryzom/mp_generator)
