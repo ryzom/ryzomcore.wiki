@@ -2,7 +2,7 @@
 title: Coding and presentation conventions
 description: 
 published: true
-date: 2022-03-06T22:22:19.204Z
+date: 2022-03-06T22:22:33.230Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:36:11.546Z
@@ -89,7 +89,7 @@ The following conventions are applied to names within these namespaces:
 * Iterators start with the prefix 'It' (uppercase I, lowercase t), then the name starting with an uppercase letter, e.g. ItTexture
 * Other types, enums and the like are prefixed with an uppercase T, then the name.
 * Globals function and values are prefixed by their namespace values, then follow the standard conventions, e.g. NLAI::createAttribut(), NLAI::ReactiveState
-* Preprocessor constants are in full uppercase, and consist of the namespace, an underscore character, then a name, with underscores as separators, e.g. NLMISC_MACRO, NL_OS_UNIX
+* Preprocessor constants are in full uppercase, and consist of the namespace, an underscore character, then a name, with underscores as separators, e.g. NLAI_MACRO, NL_OS_UNIX
 
 Note that there is no difference between variables and constants.
 
