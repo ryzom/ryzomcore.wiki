@@ -2,7 +2,7 @@
 title: How to build 3D nel object
 description: 
 published: true
-date: 2022-03-06T07:58:41.170Z
+date: 2022-03-06T08:20:49.859Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T07:50:50.059Z
@@ -34,7 +34,7 @@ Almost tools are distribuated under source format so there are **no tools binar
 
 Tools not given by Nevrax:
 -   You need to **install 3DSMAX 3 and character studio 3.**
--   You need to **download and install CYGWIN**( Unix terminal émulation for windows )**.**
+-   You need to **download and install CYGWIN** (Unix terminal émulation for windows).
 
 Nevrax's Tools are in /code/nel/tools directorie and in his subdirectories and there are 3 kind of tools.
 
@@ -63,10 +63,8 @@ Waiting for documentation.
 
 ## How to build a simple landscape
 
-|
-
-In this document i explain how to build a simple landscape under 3DS max , how do you paint, export, build and import data into snowball client.\
-This is not a full documentation, step like paint , export and build will be more documented further.\
+In this document i explain how to build a simple landscape under 3DS max , how do you paint, export, build and import data into snowball client.
+This is not a full documentation, step like paint , export and build will be more documented further.
 But you will have a preview of each step to make a simple land for snowball 2 client.
 
 Before read this document, you must have built 3DS MAX plugins and tools.
@@ -81,60 +79,58 @@ It appears five step to buid data. Let s go take a look to them.
 
 1.  Launch 3DSMAX.
 2.  Open a new MAX file.
-3.  Set the MAX units to Generic Units: **Customize -> Units Setup\
-    **
+3.  Set the MAX units to Generic Units: **Customize -> Units Setup**
 
-4.  Creation of a Quad-Patch of 160*160 with 4-5 segments. Follow number on screenshot after having read zone organisation:
+4.  Creation of a Quad-Patch of 160\*160 with 4-5 segments. Follow number on screenshot after having read zone organisation:
 
-    **Zone organisation:\
-    **Landscape is made of zone and each zone is a **Quad patch** object in 3DSMAX.
+    ___Zone organisation:___
+    Landscape is made of zone and each zone is a **Quad patch** object in 3DSMAX.
 
     > **missing image http://perso.club-internet.fr/neuser.jp/projets/Nevrax/inc/img/zoneorg.GIF**
     {.is-danger}
 
     -   **Quad patch size must be 160*160.**
-
     -   **Quad patch must have a unique name ( 0_AA to ??? )**
-
     -   **Quad patch position must correspond to his name.**
 
-    Correlation between name and position\
-    The name is composed of a numeric ( NUM ) coordiante and a alpha one ( ALPHA ).\
-    example 1:\
-    The upper left of zone named 3_aa.zone must be at **( 0 ; -480 )\
-    **(NUM = 3) and (ALPHA = aa = 0 ; ab = 1 ; ac = 2 ; ad = 2 ; ... )\
-    The upper left corner of the zone coordinate is :\
-    X = 160 * ALPHA = 160 * 0 = 0\
+    _Correlation between name and position_:
+    The name is composed of a numeric ( NUM ) coordiante and a alpha one ( ALPHA ).
+
+    _example 1:_
+    The upper left of zone named 3_aa.zone must be at **( 0 ; -480 )
+    **(NUM = 3) and (ALPHA = aa = 0 ; ab = 1 ; ac = 2 ; ad = 2 ; ... )
+    The upper left corner of the zone coordinate is :
+    X = 160 * ALPHA = 160 * 0 = 0
     Y = 160 * - NUM = 160 * 3 = -480
 
-    example 2:\
-    The upper left zone named 2_ae.zone must be at **( 640; -320 )**\
-    (NUM = 2) and (ALPHA = ae = 4... )\
-    The upper left corner of the zone coordinate is :\
-    X = 160 * ALPHA = 160 * 4 = 640\
+    _example 2:_
+    The upper left zone named 2_ae.zone must be at **( 640; -320 )**
+    (NUM = 2) and (ALPHA = ae = 4... )
+    The upper left corner of the zone coordinate is :
+    X = 160 * ALPHA = 160 * 4 = 640
     Y = 160 * - NUM = 160 * 2 = -320
 
-    Now we will build 4 zone named:**\
-    7_AN** : AN = 13 ( 13 * 160 , -7 * 160 ) -> **( 2080, -1120 )**\
-    **7_AO** : AN = 14 ( 14 * 160 , -7 * 160 ) -> **( 2240, -1120 )**\
-    **8_AN** : AN = 13 ( 13 * 160 , -8 * 160 ) -> **( 2080, -1280 )**\
-    **8_AO** : AN = 14 ( 14 * 160 , -8 * 160 ) -> **( 2240, -1280 )
+    _Now we will build 4 zone named:_
+    **7_AN** : AN = 13 ( 13 * 160 , -7 * 160 ) -> **( 2080, -1120 )**
+    **7_AO** : AN = 14 ( 14 * 160 , -7 * 160 ) -> **( 2240, -1120 )**
+    **8_AN** : AN = 13 ( 13 * 160 , -8 * 160 ) -> **( 2080, -1280 )**
+    **8_AO** : AN = 14 ( 14 * 160 , -8 * 160 ) -> **( 2240, -1280 )**
 
-    U****sual mistake:\
-    ****The entered position ( X,Y,Z ) under 3DSMAX are the middle of quad patch not upper left corner**. So we have to make an easy transformation **( X + 80 , Y - 80, Z )**.\
-    Under 3DSMAX middle position of our zones are:\
-    **7_AN** : ( 2080, -1120 ) -> **( 2160 ;-1200)**\
-    **7_AO** : ( 2240, -1120 **)** -> **( 2320 ;-1200)**\
-    **8_AN** : ( 2080, -1280 ) -> **( 2160 ;-1360)**\
-    **8_AO** : ( 2240, -1280 ) -> **( 2320 ;-1360)
+    ****Usual mistake:****
+    **The entered position ( X,Y,Z ) under 3DSMAX are the middle of quad patch not upper left corner. So we have to make an easy transformation **( X + 80 , Y - 80, Z )**.
+    Under 3DSMAX middle position of our zones are:
+    **7_AN** : ( 2080, -1120 ) -> **( 2160 ;-1200)**
+    **7_AO** : ( 2240, -1120 **)** -> **( 2320 ;-1200)**
+    **8_AN** : ( 2080, -1280 ) -> **( 2160 ;-1360)**
+    **8_AO** : ( 2240, -1280 ) -> **( 2320 ;-1360)**
     
     ![3dmaxzone.jpg](/nel/plugin_max/3dmaxzone.jpg)
 
-    4.1Select Object Menu.\
-    4.2 Select Quad patch.\
-    4.3Select Create\
-    4.4 Enter X,Y,Z position, size\
-    4.5 Enter lenght segs and width seg then click on top view and click Create button.\
+    4.1Select Object Menu.
+    4.2 Select Quad patch.
+    4.3 Select Create
+    4.4 Enter X,Y,Z position, size
+    4.5 Enter lenght segs and width seg then click on top view and click Create button.
     4.6 Now you can enter name of zone.
 
 5.  Repeat operation 4 for all four zone and **make sure to use the right Patch/Zone names and their position are correct**.
@@ -147,8 +143,8 @@ It appears five step to buid data. Let s go take a look to them.
 
     ![3dmaxzone2.jpg](/nel/plugin_max/3dmaxzone2.jpg)
 
-    8.1 Select the zone you want to convert.\
-    8.2 Select modify.\
+    8.1 Select the zone you want to convert.
+    8.2 Select modify.
     8.3 Select More , then a list appear , select Nel Convert.
 
 9.  Apply Nel Convert to all 4 zone.
@@ -157,13 +153,13 @@ It appears five step to buid data. Let s go take a look to them.
 
 **You must have created your own tile bank or downloaded snowball tile bank. Don't forget to set absolute path of bank with the tools tile_edit before select it under 3D studio.**
 
-1.  Now select your tile bank you have. The Tile Banks hold all textures, transition maps, displacement maps (for making geometric noise) and info about what vegetations set is connected to tiles.\
+1.  Now select your tile bank you have. The Tile Banks hold all textures, transition maps, displacement maps (for making geometric noise) and info about what vegetations set is connected to tiles.
     Follow number on screenshot
 
     ![3dsmaxtilebank.jpg](/nel/plugin_max/3dsmaxtilebank.jpg)
 
-    1.1 Select utilities.\
-    1.2 Select More, a list appears, select Nel Tile Bank.\
+    1.1 Select utilities.
+    1.2 Select More, a list appears, select Nel Tile Bank.
     1.2 Click on button named "click to choose a bank" and find your "file.bank". Button is renamed "Bank".
 
 2.  Select the first Patch you want to paint and make that **selected patch fill up your Perspective View**.
@@ -172,10 +168,10 @@ It appears five step to buid data. Let s go take a look to them.
 5.  Now you can Paint you patch with the tool that pops up.
 
 6.  Read** /code/nel/tools/3D/plugin_max/nel_patch_paint/user_guide.txt** to know key and read paint tool documentation.
-7.  Paint zone\
-    7.1 Press F1 to go in TILE MODE.\
-    7.2 Press Space Bar and select a snow texture.\
-    7.3 While pressing F5 and fill the zone.\
+7.  Paint zone
+    7.1 Press F1 to go in TILE MODE.
+    7.2 Press Space Bar and select a snow texture.
+    7.3 While pressing F5 and fill the zone.
     7.4 Quit tools with ECHAP key.
 8.  Finish painting all your Patches.
 
