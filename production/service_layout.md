@@ -2,7 +2,7 @@
 title: Service Layout
 description: An overview of services used in a production system
 published: true
-date: 2021-06-20T17:15:36.527Z
+date: 2022-03-05T02:52:58.120Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:58:15.582Z

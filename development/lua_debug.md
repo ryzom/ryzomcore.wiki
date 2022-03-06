@@ -2,7 +2,7 @@
 title: Debugging Lua Scripts
 description: Set up remote debugging for Lua scripts in the Ryzom client
 published: true
-date: 2021-06-21T20:57:56.518Z
+date: 2022-03-05T02:55:17.769Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-13T06:52:53.867Z

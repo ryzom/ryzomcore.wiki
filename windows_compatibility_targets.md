@@ -2,7 +2,7 @@
 title: Windows Compatibility Targets
 description: 
 published: true
-date: 2022-01-27T23:48:09.779Z
+date: 2022-03-05T02:37:44.983Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T12:05:09.307Z

@@ -2,7 +2,7 @@
 title: Creating Sound Data
 description: 
 published: true
-date: 2021-06-20T17:16:46.511Z
+date: 2022-03-05T02:54:17.744Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-27T06:10:39.206Z

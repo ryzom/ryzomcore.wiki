@@ -2,7 +2,7 @@
 title: Procedural Tribe Camp Layout
 description: 
 published: true
-date: 2021-06-20T17:17:10.629Z
+date: 2022-03-05T02:54:41.868Z
 tags: 
 editor: markdown
 dateCreated: 2019-12-02T04:40:26.410Z

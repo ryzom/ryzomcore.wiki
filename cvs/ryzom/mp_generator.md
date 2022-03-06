@@ -2,7 +2,7 @@
 title: MP Generator
 description: 
 published: true
-date: 2022-03-06T02:27:09.163Z
+date: 2022-03-06T02:27:12.276Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T02:24:38.768Z

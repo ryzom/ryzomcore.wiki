@@ -2,7 +2,7 @@
 title: Bandits!
 description: 
 published: true
-date: 2021-06-20T17:16:40.397Z
+date: 2022-03-05T02:54:11.708Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-27T05:38:53.149Z

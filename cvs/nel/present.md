@@ -2,7 +2,7 @@
 title: NeL General Presentation
 description: 
 published: true
-date: 2022-03-05T02:14:42.496Z
+date: 2022-03-05T02:57:05.435Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T02:14:08.346Z

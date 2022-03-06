@@ -2,7 +2,7 @@
 title: Wiki
 description: Organizing the wiki
 published: true
-date: 2021-06-20T17:18:29.513Z
+date: 2022-03-05T02:56:07.841Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:43:42.617Z
