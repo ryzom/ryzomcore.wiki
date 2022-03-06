@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-06T22:06:16.843Z
+date: 2022-03-06T22:08:50.939Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -57,7 +57,7 @@ Channel: ~~#nel~~
 * [CompilingNeLTools](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CompilingNeLTools "Compiling NeL Tools")
 * [Setting up MSVC.NET 2003 Quick Start](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLSetupQuickStart "no description")
 * [Viewing Nel 3D data](ObjectViewer)
-* [A Sample Hello World Client](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=HelloWorld "no description")
+* [A Sample Hello World Client](HelloWorld)
 * [Project Settings for New Projects](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NewProjectSettings "no description")
 
 ## Misc
