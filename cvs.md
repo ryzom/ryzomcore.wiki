@@ -2,7 +2,7 @@
 title: Nevrax CVS Archive
 description: 
 published: true
-date: 2022-03-06T02:45:38.132Z
+date: 2022-03-06T02:51:32.933Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:11:56.154Z
@@ -19,6 +19,7 @@ dateCreated: 2022-03-05T01:11:56.154Z
 * [Coding and presentation conventions](nel/coding_howto) ★★★
 * [How to log information (for debugging purpose)](nel/log_howto) ★★
 * [Samples](nel/samples) ★
+* [Manual for Nevrax Macros](nel/nevrax_macros_howto)
 
 ## Misc
 
