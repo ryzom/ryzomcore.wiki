@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-06T09:46:20.019Z
+date: 2022-03-06T09:51:06.231Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -134,7 +134,7 @@ Channel: ~~#nel~~
 
 # NeL Ligo Library
 
-* [NeLLigo](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLLigo "The NeL Ligo Library")
+* [The NeL Ligo Library](NeLLigo) ★★
 
 # NeL AI Library
 
@@ -147,4 +147,4 @@ Channel: ~~#nel~~
 
 # NeL Sound Library
 
-* [Sound Library](nel_sound) <!-- NeLSound -->
+* [Sound Library](nel_sound) ★ <!-- NeLSound -->
