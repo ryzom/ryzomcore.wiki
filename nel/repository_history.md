@@ -2,7 +2,7 @@
 title: Repository History
 description: 
 published: true
-date: 2022-03-06T04:38:11.572Z
+date: 2022-03-06T04:39:31.361Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T04:11:09.200Z
@@ -26,6 +26,7 @@ node "Ryzom Core Hg" as RyzomCoreHg
 node "Ryzom Server Hg" as RyzomServerHg
 RyzomCoreSVN -d-> RyzomCoreHg
 RyzomPrivateSVN -d-> RyzomServerHg
+RyzomCoreHg ...-r-> RyzomServerHg
 node "Ryzom Core Git" as RyzomCoreGit
 node "Ryzom Forge Server Git" as RyzomForgeServerGit
 RyzomCoreHg -d-> RyzomCoreGit
