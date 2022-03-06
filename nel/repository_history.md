@@ -2,7 +2,7 @@
 title: Repository History
 description: 
 published: true
-date: 2022-03-06T04:39:31.361Z
+date: 2022-03-06T04:41:52.851Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T04:11:09.200Z
@@ -37,3 +37,5 @@ RyzomForgeServerGit ...-l-> RyzomCoreGit
 Revision history was unfortunately not retained during the transition from CVS to SVN, and during the transition from SVN to Mercurial. The revision history from Mercurial is retained in the current Git repository.
 
 Currently, the Ryzom Core repository contains everything, but the private Server repository is still being used by Winch Gate for some stupid reasons, so we have to merge in their useless changes manually every so often.
+
+Ryzom Core is upstream from the commercial Ryzom game in the repository commit hierarchy. Commit branches based on the downstream commercial fork will generally not make it into the open source release.
