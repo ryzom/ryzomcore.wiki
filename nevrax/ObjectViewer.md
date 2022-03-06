@@ -2,7 +2,7 @@
 title: Viewing NeL 3D data
 description: 
 published: true
-date: 2022-03-06T21:30:06.308Z
+date: 2022-03-06T21:33:25.794Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T21:30:06.308Z
@@ -84,4 +84,4 @@ You should now see the gnu:
 * Click on the "Play" button. The gnu should move  
 
 ## Playing with particle system  
-Read [ParticleSystem](https://web.archive.org/web/20060522190439/http://www.nevrax.org/tikiwiki/tiki-index.php?page=ParticleSystem) page.
+Read [ParticleSystem](ParticleSystem) page.
