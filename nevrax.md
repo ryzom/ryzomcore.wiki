@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-06T22:03:22.527Z
+date: 2022-03-06T22:06:16.843Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -108,7 +108,7 @@ Channel: ~~#nel~~
 * [Tile Set](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=TileSet "What is a ))TileSet")
 * [Font Manager](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=FontManager "How to use <a href='tiki-editpage.php?page=%22+href%3D%22tiki-index.php%3Fpage%3DTileSet%22+class%3D%22wiki%22%3ETile+Set%3C%2Fa%3E%0D%0A%2A+%3Ca+title%3D%22How+to+use+' class='wiki'>?</a>FontManager")
 * [NeL 3D Data](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeL3DData "How to deal with 3d data")
-* [How to use Particle Systems](../opennel/ParticleSystem)
+* [How to use Particle Systems](./opennel/ParticleSystem)
 * [NeL Cluster System](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLClusterSystem "no description")
 * [Shapes](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NelShapes "no description")
 
