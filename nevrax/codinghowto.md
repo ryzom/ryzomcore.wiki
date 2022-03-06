@@ -2,7 +2,7 @@
 title: Coding and presentation conventions
 description: 
 published: true
-date: 2022-03-06T08:52:24.692Z
+date: 2022-03-06T22:22:04.270Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:36:11.546Z
@@ -27,23 +27,24 @@ There are very few restrictions on file names and locations. The following rules
 
 # File locations
 
-A quick check of the CVS source directory will show how files are organised within the source tree. The sources are organised in two levels. The first level specifies which part of the platform the source belongs to
-
+A quick check of the CVS source directory will show how files are organised within the source tree. The sources are organised in two levels. The first level specifies which part of the platform the source belongs to:  
 * nel
-* client
-* server
+* nelns
+* tool
 
-The second level specifies which logical part the file belongs to:
+The second level specifies the types of data:
+* include
+* src
+* samples
 
-* network
-* ai
+Note that include **only** contains public headers, if you have private headers, put them in src/.
+
+The third level specifies which logical part the file belongs to:
 * 3d
-* database
-* file
-* system
 * misc
+* net  
 
-This applies to basic source as well as include files, who are in a separate include tree and never along their source code files. Thus, an include declaration would be
+This applies to basic source as well as include files, who are in a separate include tree and never along their source code files. Thus, an include declaration would be:
 
 ```
 #include "nel/misc/steam.h"
@@ -66,9 +67,9 @@ All code files must begin with a specific header. The model of that header is de
   * bool (an equivalent to the hypothetical uint1 type)
   * void (empty type)
   * char (ASCII character, not to be confused with uint8/sint8)
-  * uchar (Unicode character, on 16 bits)
+  * ucchar (Unicode character, on 16 bits)
   * string (ASCII string)
-  * ustring (Unicode character string)
+  * ucstring (Unicode character string)
 
 As a general rule, the classic and sloppy use of short / int / long is proscribed, as is using a 'char' to represent a 8-bit number, unless this is required to call an external API.
 
@@ -88,7 +89,7 @@ The following conventions are applied to names within these namespaces:
 * Iterators start with the prefix 'It' (uppercase I, lowercase t), then the name starting with an uppercase letter, e.g. ItTexture
 * Other types, enums and the like are prefixed with an uppercase T, then the name.
 * Globals function and values are prefixed by their namespace values, then follow the standard conventions, e.g. NLAI::createAttribut(), NLAI::ReactiveState
-* Preprocessor constants are in full uppercase, and consist of the namespace, an underscore character, then a name, with underscores as separators, e.g. NLAI_MACRO, NL_OS_UNIX
+* Preprocessor constants are in full uppercase, and consist of the namespace, an underscore character, then a name, with underscores as separators, e.g. NLNET_MACRO, NL_OS_UNIX
 
 Note that there is no difference between variables and constants.
 
@@ -107,13 +108,13 @@ Source code is written using a flat style. In this style, the opening and closin
 ```
 class CDummy
 {
-        void dummy (uint32 b)
+    void dummy(uint32 b)
+    {
+        if (b == 0xDEADBEEF)
         {
-                if (b == 0xDEADBEEF)
-                {
-                        ...
-                }
+            // ...
         }
+    }
 };
 ```
 
