@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-06T03:30:44.982Z
+date: 2022-03-06T03:33:25.793Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -46,7 +46,7 @@ Channel: #nel
 * [Programmer's guide](writing)
 * [Nel Coding and presentation conventions](codinghowto)
 * [License](gpl)
-* [Nel extensions](nel_extensions)
+* [Nel extensions](nel_extensions) ★★★
 
 # NeL Network Library
 
@@ -67,17 +67,17 @@ Channel: #nel
 * [NeL 3d data](3d_data_howto)
 * [Rendering strings](font_howto)
 * [Sound Library](nel_sound)
-* [How to create landscape tile bank](tile_bank)
-* [How to create 3d NeL object](nel_3d_object) (doc written by Jean Philippe Neuser)
+* [How to create landscape tile bank](tile_bank) ★★★
+* [How to create 3d NeL object](nel_3d_object) (doc written by Jean Philippe Neuser) ★★★
 
 # NeL AI Library
 
-* [Features](features_nel_ai)
+* [Features](features_nel_ai) ★
 
 # NeL PACS Library
 
 * [Features](features_nel_pacs)
-* [How to create collisions in a landscape](creating_landscape_collisions) (doc written by Philippe Lamoureux)
+* [How to create collisions in a landscape](creating_landscape_collisions) (doc written by Philippe Lamoureux) ★★★
 
 # NeL Misc
 
