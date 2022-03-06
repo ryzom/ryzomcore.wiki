@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-06T09:51:06.231Z
+date: 2022-03-06T21:25:38.750Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -56,7 +56,7 @@ Channel: ~~#nel~~
 * Compiling [NeL](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeL "no description") libraries on [Windows](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CompilingNelWindows "no description") or on [GNU/Linux](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NelCompilingLinux "Compiling Nel with Linux")
 * [CompilingNeLTools](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CompilingNeLTools "Compiling NeL Tools")
 * [Setting up MSVC.NET 2003 Quick Start](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLSetupQuickStart "no description")
-* [Viewing Nel 3D data](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=ObjectViewer "Object Viewer")
+* [Viewing Nel 3D data](ObjectViewer)
 * [A Sample Hello World Client](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=HelloWorld "no description")
 * [Project Settings for New Projects](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NewProjectSettings "no description")
 
