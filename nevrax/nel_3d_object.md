@@ -2,7 +2,7 @@
 title: How to build 3D nel object
 description: 
 published: true
-date: 2022-03-06T08:20:49.859Z
+date: 2022-03-06T08:21:37.281Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T07:50:50.059Z
@@ -140,9 +140,9 @@ It appears five step to buid data. Let s go take a look to them.
 7.  **Save your max file because you cannot modify zone after convert !!!!**
 
 8.  Find the NelConvert modifier in the MAX menu, apply it to all the patches.
-
+    
     ![3dmaxzone2.jpg](/nel/plugin_max/3dmaxzone2.jpg)
-
+    
     8.1 Select the zone you want to convert.
     8.2 Select modify.
     8.3 Select More , then a list appear , select Nel Convert.
