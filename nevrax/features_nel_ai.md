@@ -2,7 +2,7 @@
 title: NeL AI Library : Features
 description: 
 published: true
-date: 2022-03-06T03:20:58.501Z
+date: 2022-03-06T03:21:05.864Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T03:20:58.501Z

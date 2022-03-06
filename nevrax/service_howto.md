@@ -2,7 +2,7 @@
 title: How to create a service
 description: 
 published: true
-date: 2022-03-06T03:40:54.471Z
+date: 2022-03-06T03:41:04.204Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T03:40:54.471Z

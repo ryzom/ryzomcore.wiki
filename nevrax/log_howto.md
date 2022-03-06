@@ -2,7 +2,7 @@
 title: How to log information (for debugging purpose)
 description: 
 published: true
-date: 2022-03-06T03:43:16.861Z
+date: 2022-03-06T03:43:20.953Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T03:43:16.861Z
