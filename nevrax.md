@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-06T22:17:36.135Z
+date: 2022-03-06T22:23:04.505Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -44,7 +44,6 @@ Channel: ~~#nel~~
 * [Introduction to NeL](features_nel)
 * [Nel FAQ](faq)
 * [Programmer's guide](writing)
-* [Nel Coding and presentation conventions](codinghowto)
 * [License](gpl)
 
 ## Getting started
@@ -63,7 +62,7 @@ Channel: ~~#nel~~
 
 * [How to contribute to NeL](ContributeToNeL)
 * [Nel extensions](nel_extensions) <!-- FileExtensions --> ★★★
-* [Coding Conventions](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CodingConventions "Coding and presentation conventions")
+* [Nel Coding and presentation conventions](codinghowto) <!-- CodingConventions -->
 * [Caching Time Critical Data](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CachingTimeCriticalData "no description")
 * [NeLSamples](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLSamples "NeL Sample descriptions")
 
