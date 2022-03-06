@@ -2,14 +2,21 @@
 title: The NeL Sound Engine
 description: 
 published: true
-date: 2022-03-06T08:52:57.372Z
+date: 2022-03-06T09:41:15.699Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T07:44:09.817Z
 ---
 
-Overview
---------
+## Features
+
+2D and 3D audio engine
+Management of localised environment sounds (migration between 3d and 2d effcts)
+Management of audio environment (effect of environment on sound, etc)
+Scripted composite sounds for environments including cross fades between randomly selected loops with an additional layer of randomly triggered spot sounds
+Open AL, Microsoft Direct Sound and fmod implementations
+
+## Overview
 
 The purpose of the NeL Sound Engine is to provide a high-level library to play sounds and apply environmental effects.
 
@@ -23,8 +30,7 @@ The environmental effects are combined to 3D areas. The sound engine chooses and
 
 Both the environment sounds and the environmental effects can be dynamically changed, using a tag to select them in a bank. For example, you could have a "day" and a "night" configuration for a single environmental effect.
 
-Architecture
-------------
+## Architecture
 
 ### Low level and driver
 
@@ -34,11 +40,11 @@ As in NeL 3D, the low level uses a dynamic library to provide a device-independa
 
 ### High level library
 
-The high-level library is intended for the game developers that write the game client. Is is made available through a small set of user include files, as in NeL 3D.
+The high-level library is intended for the game developers that write the game client. It is made available through a small set of user include files, as in NeL 3D.
 
 Although a great number of sources can be created by the user, sound cards and audio APIs limit the number of simultaneous sound sources to a small number (usually 32). The library is able to balance the sources to choose which ones have to be heard, depending on their priority and their distance from the listener.
 
-An environment sound object (envsound) is a node of an envsound tree, the root of which is returned by UAudioMixer::loadEnvSounds(). The root is the world envsound: it has no bounds. The areas of children envsounds have bounds and they must be totally included in the area of their parent envsound, so that the listener is located in one and only one envsound area
+An environment sound object (envsound) is a node of an envsound tree, the root of which is returned by UAudioMixer::loadEnvSounds(). The root is the world envsound: it has no bounds. The areas of children envsounds have bounds and they must be totally included in the area of their parent envsound, so that the listener is located in one and only one envsound area.
 
 Here is an example of an envsound tree, showing a geographical view and the tree view:
 
