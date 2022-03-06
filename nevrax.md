@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-06T09:19:11.620Z
+date: 2022-03-06T09:22:26.065Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -51,6 +51,7 @@ Channel: ~~#nel~~
 ## Getting started
 
 * [Nevrax Packages](NeLPackagesDescription)
+* [Getting NeL sources](CvsDoc)
 
 # NeL Network Library
 
