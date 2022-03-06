@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-06T09:17:07.337Z
+date: 2022-03-06T09:19:11.620Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -47,6 +47,10 @@ Channel: ~~#nel~~
 * [Nel Coding and presentation conventions](codinghowto)
 * [License](gpl)
 * [Nel extensions](nel_extensions) ★★★
+
+## Getting started
+
+* [Nevrax Packages](NeLPackagesDescription)
 
 # NeL Network Library
 
