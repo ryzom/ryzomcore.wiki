@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="svg91" version="1.1" class="st12" color-interpolation-filters="sRGB" xml:space="preserve" viewBox="0 0 510.236 311.811" height="4.33071in" width="7.08661in">
+<svg width="7.08661in" height="4.33071in" viewBox="0 0 510.236 311.811" xml:space="preserve" color-interpolation-filters="sRGB" class="st12" version="1.1" id="svg91" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg">
 	
 		
 			
 		
 	
 
-	<style id="style2" type="text/css">
+	<style type="text/css" id="style2">
 	
 		.st1 {marker-end:url(#mrkr4-6);stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.72}
 		.st2 {fill:#000000;fill-opacity:1;stroke:#000000;stroke-opacity:1;stroke-width:0.22222222222222}
@@ -24,9 +24,9 @@
 
 	<defs id="Markers">
 		<g id="lend4">
-			<path id="path4" style="stroke:none" d="M 2 1 L 0 0 L 2 -1 L 2 1"></path>
+			<path d="M 2 1 L 0 0 L 2 -1 L 2 1" style="stroke:none" id="path4"></path>
 		</g>
-		<marker overflow="visible" markerUnits="strokeWidth" orient="auto" refX="-8.5" class="st2" id="mrkr4-6">
+		<marker id="mrkr4-6" class="st2" refX="-8.5" orient="auto" markerUnits="strokeWidth" overflow="visible">
 			
 		</marker>
 	
@@ -41,53 +41,53 @@
 		
 		
 	</defs>
-	<g style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" transform="matrix(0.94341786,-0.32784543,0.3281452,0.94255606,18.000985,-180.90155)" id="shape5-1">
+	<g id="shape5-1" transform="matrix(0.94341786,-0.32784543,0.3281452,0.94255606,18.000985,-180.90155)" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title13">Lien courbé 3</title>
 			<desc id="desc15">(2) submitEvents()</desc>
 			
 			
-			<path style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="path17" class="st1" d="M 172.57,311.81 A 94.4807,94.4807 -180 0 0 2.84,305.99 l -0.16,0.32"></path>
-			<rect style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="rect19" class="st3" transform="rotate(19.179)" height="14.4001" width="98.022797" y="206.075" x="116.527"></rect>
-			<text style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="text21" class="st4" transform="rotate(19.179)" y="216.88" x="116.53">(2) submitEvents()</text>		</g><g style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" transform="matrix(0.87575701,-0.48240809,0.48317664,0.874364,-30.284547,-74.427689)" id="shape6-9">
+			<path d="M 172.57,311.81 A 94.4807,94.4807 -180 0 0 2.84,305.99 l -0.16,0.32" class="st1" id="path17" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none"></path>
+			<rect x="116.527" y="206.075" width="98.022797" height="14.4001" transform="rotate(19.179)" class="st3" id="rect19" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text x="116.53" y="216.88" transform="rotate(19.179)" class="st4" id="text21" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none">(2) submitEvents()</text>		</g><g id="shape6-9" transform="matrix(0.87575701,-0.48240809,0.48317664,0.874364,-30.284547,-74.427689)" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title24">Lien courbé 2</title>
 			<desc id="desc26">(1) pump()</desc>
 			
 			
-			<path style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="path28" class="st1" d="m 0,311.81 a 119.972,119.972 -180 0 0 233.2,6.3 l 0.08,-0.35"></path>
-			<rect style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="rect30" class="st3" transform="rotate(28.8866)" height="14.4001" width="56.009899" y="292.35699" x="271.30301"></rect>
-			<text style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="text32" class="st4" transform="rotate(28.8866)" y="303.16" x="271.29999">(1) pump()</text>		</g><g style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" transform="matrix(0.99658819,0,0,1.0053812,241.12534,-199.86547)" id="shape11-16">
+			<path d="m 0,311.81 a 119.972,119.972 -180 0 0 233.2,6.3 l 0.08,-0.35" class="st1" id="path28" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none"></path>
+			<rect x="271.30301" y="292.35699" width="56.009899" height="14.4001" transform="rotate(28.8866)" class="st3" id="rect30" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text x="271.29999" y="303.16" transform="rotate(28.8866)" class="st4" id="text32" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none">(1) pump()</text>		</g><g id="shape11-16" transform="matrix(0.99658819,0,0,1.0053812,241.12534,-199.86547)" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title35">Rectangle</title>
 			<desc id="desc37">Emitter</desc>
 			
 			
-			<rect style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="rect39" class="st5" height="56.692902" width="85.039398" y="255.118" x="0"></rect>
-			<text style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="text41" class="st6" y="288.85999" x="14.02">Emitter</text>		</g><g style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" transform="matrix(0.99477851,0,0,1.0053617,283.12498,-199.85681)" id="shape4-19">
+			<rect x="0" y="255.118" width="85.039398" height="56.692902" class="st5" id="rect39" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text x="14.02" y="288.85999" class="st6" id="text41" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none">Emitter</text>		</g><g id="shape4-19" transform="matrix(0.99477851,0,0,1.0053617,283.12498,-199.85681)" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title44">Haut/bas vers côté</title>
-			<path style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="path46" class="st7" d="m 0,311.81 v 42.52 h 70.87"></path>
-		</g><g style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" transform="matrix(1.0001355,0,0,0.99661167,354.37434,-112.37925)" id="shape3-22">
+			<path d="m 0,311.81 v 42.52 h 70.87" class="st7" id="path46" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none"></path>
+		</g><g id="shape3-22" transform="matrix(1.0001355,0,0,0.99661167,354.37434,-112.37925)" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title49">Rectangle.3</title>
 			<desc id="desc51">&lt;Class&gt;</desc>
 			
 			
-			<rect style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="rect53" class="st5" height="85.039398" width="141.73199" y="226.772" x="0"></rect>
-			<text style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="text57" class="st6" y="274.70001" x="37.849998">&lt;<tspan style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="tspan55" class="st8">Class</tspan>&gt;</text>		</g><g style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" transform="matrix(1.00135,0,0,0.99661171,28.124613,-113.12903)" id="shape1-26">
+			<rect x="0" y="226.772" width="141.73199" height="85.039398" class="st5" id="rect53" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text x="37.849998" y="274.70001" class="st6" id="text57" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none">&lt;<tspan class="st8" id="tspan55" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none">Class</tspan>&gt;</text>		</g><g id="shape1-26" transform="matrix(1.00135,0,0,0.99661171,28.124613,-113.12903)" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title60">Rectangle.1</title>
 			<desc id="desc62">CEventServer</desc>
 			
 			
-			<rect style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="rect64" class="st5" height="85.039398" width="184.252" y="226.772" x="0"></rect>
-			<text style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="text66" class="st6" y="274.69" x="36.099998">CEventServer</text>		</g><g transform="translate(77.9528,1.03517e-5)" id="shape2-29">
+			<rect x="0" y="226.772" width="184.252" height="85.039398" class="st5" id="rect64" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text x="36.099998" y="274.69" class="st6" id="text66" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none">CEventServer</text>		</g><g id="shape2-29" transform="translate(77.9528,1.03517e-5)">
 			<title id="title69">Sheet.2</title>
 			<desc id="desc71">fig. server getting events from a class using an emitter.</desc>
 			
 			
-			<rect id="rect73" class="st9" height="42.519699" width="354.33099" y="269.29099" x="0"></rect>
-			<text id="text75" class="st10" y="294.75" x="21.73">fig. server getting events from a class using an emitter.</text>		</g><g style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" transform="matrix(0.99479042,0,0,1.0030837,212.62457,-156.49582)" id="shape7-32">
+			<rect x="0" y="269.29099" width="354.33099" height="42.519699" class="st9" id="rect73"></rect>
+			<text x="21.73" y="294.75" class="st10" id="text75">fig. server getting events from a class using an emitter.</text>		</g><g id="shape7-32" transform="matrix(0.99479042,0,0,1.0030837,212.62457,-156.49582)" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title78">Côté vers haut/bas</title>
 			<desc id="desc80">_Emitters</desc>
 			
 			
-			<path style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="path82" class="st7" d="M 0,311.81 H 70.87 V 269.29"></path>
-			<rect style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="rect84" class="st3" height="14.4001" width="47.063" y="304.61099" x="11.9017"></rect>
-			<text style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none" id="text86" class="st11" y="315.41" x="11.9">_Emitters</text>		</g>
+			<path d="M 0,311.81 H 70.87 V 269.29" class="st7" id="path82" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none"></path>
+			<rect x="11.9017" y="304.61099" width="47.063" height="14.4001" class="st3" id="rect84" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text x="11.9" y="315.41" class="st11" id="text86" style="stroke-width:0.75;stroke-miterlimit:4;stroke-dasharray:none">_Emitters</text>		</g>
 </svg>

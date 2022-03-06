@@ -2,7 +2,7 @@
 title: UML Class Diagram (members)
 description: 
 published: true
-date: 2022-03-06T03:46:06.437Z
+date: 2022-03-06T08:53:05.971Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T03:46:02.838Z

@@ -2,7 +2,7 @@
 title: UML Class Diagram (methods)
 description: 
 published: true
-date: 2022-03-06T03:46:27.966Z
+date: 2022-03-06T08:53:09.282Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T03:46:25.450Z

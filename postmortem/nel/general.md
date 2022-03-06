@@ -2,7 +2,7 @@
 title: NeL Postmortem - General (2002)
 description: 
 published: true
-date: 2022-03-05T02:56:30.242Z
+date: 2022-03-06T09:08:22.884Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T03:26:17.315Z

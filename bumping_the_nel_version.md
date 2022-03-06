@@ -2,7 +2,7 @@
 title: Bumping the NeL version
 description: 
 published: true
-date: 2022-03-05T02:37:47.814Z
+date: 2022-03-06T08:49:05.173Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T12:05:50.602Z

@@ -2,7 +2,7 @@
 title: Programmer's Guide to NeL
 description: 
 published: true
-date: 2022-03-05T02:38:18.687Z
+date: 2022-03-06T08:53:20.799Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:27:08.590Z

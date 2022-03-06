@@ -2,7 +2,7 @@
 title: UML Class Diagrams for NeL Net
 description: 
 published: true
-date: 2022-03-05T06:28:18.898Z
+date: 2022-03-06T09:09:13.171Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T06:26:06.241Z

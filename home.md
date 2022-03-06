@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2022-03-05T02:37:18.384Z
+date: 2022-03-06T08:49:39.305Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:11:24.357Z

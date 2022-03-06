@@ -2,7 +2,7 @@
 title: Text file busy
 description: Troubleshooting.
 published: true
-date: 2022-03-05T02:55:21.283Z
+date: 2022-03-06T09:07:20.917Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-13T09:09:02.840Z

@@ -2,7 +2,7 @@
 title: The NeL Net Message Recorder
 description: 
 published: true
-date: 2022-03-06T03:45:10.881Z
+date: 2022-03-06T08:52:47.674Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T03:45:07.558Z

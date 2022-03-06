@@ -2,7 +2,7 @@
 title: NeL and Ryzom Core Server Reference
 description: 
 published: true
-date: 2022-03-05T02:54:44.729Z
+date: 2022-03-06T08:50:32.710Z
 tags: 
 editor: markdown
 dateCreated: 2019-12-13T00:40:41.205Z

@@ -2,7 +2,7 @@
 title: How to build 3D nel object
 description: 
 published: true
-date: 2022-03-06T08:21:40.502Z
+date: 2022-03-06T08:52:50.574Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T07:50:50.059Z

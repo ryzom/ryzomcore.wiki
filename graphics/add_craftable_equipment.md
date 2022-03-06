@@ -2,7 +2,7 @@
 title: Add Craftable Equipment
 description: 
 published: true
-date: 2022-03-05T02:56:13.608Z
+date: 2022-03-06T08:51:29.767Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-29T23:23:31.891Z

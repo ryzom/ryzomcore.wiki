@@ -2,7 +2,7 @@
 title: How to deal with 3D data
 description: 
 published: true
-date: 2022-03-05T02:56:46.766Z
+date: 2022-03-06T09:08:44.474Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:24:08.815Z

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="svg95" version="1.1" class="st13" color-interpolation-filters="sRGB" xml:space="preserve" viewBox="0 0 496.063 283.465" height="3.93701in" width="6.88976in">
+<svg width="6.88976in" height="3.93701in" viewBox="0 0 496.063 283.465" xml:space="preserve" color-interpolation-filters="sRGB" class="st13" version="1.1" id="svg95" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg">
 	
 		
 			
 		
 	
 
-	<style id="style2" type="text/css">
+	<style type="text/css" id="style2">
 	
 		.st1 {marker-end:url(#mrkr13-6);stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.72}
 		.st2 {fill:#000000;fill-opacity:1;stroke:#000000;stroke-opacity:1;stroke-width:0.22222222222222}
@@ -25,12 +25,12 @@
 
 	<defs id="Markers">
 		<g id="lend13">
-			<path id="path4" style="stroke:none" d="M 3 1 L 0 0 L 3 -1 L 3 1"></path>
+			<path d="M 3 1 L 0 0 L 3 -1 L 3 1" style="stroke:none" id="path4"></path>
 		</g>
-		<marker overflow="visible" markerUnits="strokeWidth" orient="auto" refX="-13" class="st2" id="mrkr13-6">
+		<marker id="mrkr13-6" class="st2" refX="-13" orient="auto" markerUnits="strokeWidth" overflow="visible">
 			
 		</marker>
-		<marker overflow="visible" markerUnits="strokeWidth" orient="auto" refX="-13.5" class="st2" id="mrkr13-35">
+		<marker id="mrkr13-35" class="st2" refX="-13.5" orient="auto" markerUnits="strokeWidth" overflow="visible">
 			
 		</marker>
 	
@@ -46,54 +46,54 @@
 		
 		
 	</defs>
-	<g style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" transform="matrix(0.91089391,0.41336116,-0.41404356,0.90939264,188.23974,-158.40146)" id="shape5-1">
+	<g id="shape5-1" transform="matrix(0.91089391,0.41336116,-0.41404356,0.90939264,188.23974,-158.40146)" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title16">Lien courbé 3</title>
 			<desc id="desc18">(1) pumpEvent(event)</desc>
 			
 			
-			<path style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="path20" class="st1" d="m 0,283.46 a 122.949,122.949 -180 0 0 164.02,6.49 l 0.27,-0.24"></path>
-			<rect style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="rect22" class="st3" transform="rotate(-24.444)" height="14.4001" width="116.052" y="317.89801" x="-111.739"></rect>
-			<text style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="text24" class="st4" transform="rotate(-24.444)" y="328.70001" x="-111.74">(1) pumpEvent(event)</text>		</g><g style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" transform="matrix(0.99662705,0,0,0.99229075,226.8739,-83.651561)" id="shape11-9">
+			<path d="m 0,283.46 a 122.949,122.949 -180 0 0 164.02,6.49 l 0.27,-0.24" class="st1" id="path20" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none"></path>
+			<rect x="-111.739" y="317.89801" width="116.052" height="14.4001" transform="rotate(-24.444)" class="st3" id="rect22" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text x="-111.74" y="328.70001" transform="rotate(-24.444)" class="st4" id="text24" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none">(1) pumpEvent(event)</text>		</g><g id="shape11-9" transform="matrix(0.99662705,0,0,0.99229075,226.8739,-83.651561)" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title27">Rectangle</title>
 			<desc id="desc29">IListener</desc>
 			
 			
-			<rect style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="rect31" class="st5" height="56.692902" width="85.039398" y="226.772" x="0"></rect>
-			<text style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="text33" class="st6" y="260.51999" x="8">IListener</text>		</g><g style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" transform="matrix(0.99483462,0,0,0.99673658,268.87362,-141.15899)" id="shape4-12">
+			<rect x="0" y="226.772" width="85.039398" height="56.692902" class="st5" id="rect31" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text x="8" y="260.51999" class="st6" id="text33" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none">IListener</text>		</g><g id="shape4-12" transform="matrix(0.99483462,0,0,0.99673658,268.87362,-141.15899)" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title36">Haut/bas vers côté</title>
-			<path style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="path38" class="st7" d="M 0,283.46 V 198.43 H 70.87"></path>
-		</g><g style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" transform="matrix(0.99484964,0,0,0.99663514,340.12365,-183.88392)" id="shape3-15">
+			<path d="M 0,283.46 V 198.43 H 70.87" class="st7" id="path38" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none"></path>
+		</g><g id="shape3-15" transform="matrix(0.99484964,0,0,0.99663514,340.12365,-183.88392)" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title41">Rectangle.3</title>
 			<desc id="desc43">&lt;Class&gt;</desc>
 			
 			
-			<rect style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="rect45" class="st5" height="85.039398" width="141.73199" y="198.425" x="0"></rect>
-			<text style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="text49" class="st6" y="246.36" x="37.849998">&lt;<tspan style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="tspan47" class="st8">Class</tspan>&gt;</text>		</g><g style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" transform="matrix(0.99728861,0,0,0.99661249,13.873867,-183.87898)" id="shape1-19">
+			<rect x="0" y="198.425" width="141.73199" height="85.039398" class="st5" id="rect45" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text x="37.849998" y="246.36" class="st6" id="text49" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none">&lt;<tspan class="st8" id="tspan47" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none">Class</tspan>&gt;</text>		</g><g id="shape1-19" transform="matrix(0.99728861,0,0,0.99661249,13.873867,-183.87898)" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title52">Rectangle.1</title>
 			<desc id="desc54">CEventServer</desc>
 			
 			
-			<rect style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="rect56" class="st5" height="85.039398" width="184.252" y="198.425" x="0"></rect>
-			<text style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="text58" class="st6" y="246.34" x="36.099998">CEventServer</text>		</g><g transform="translate(36.8504,-7.08662)" id="shape2-22">
+			<rect x="0" y="198.425" width="184.252" height="85.039398" class="st5" id="rect56" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text x="36.099998" y="246.34" class="st6" id="text58" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none">CEventServer</text>		</g><g id="shape2-22" transform="translate(36.8504,-7.08662)">
 			<title id="title61">Sheet.2</title>
 			<desc id="desc63">fig. server calling listener(s) callback associated with curr...</desc>
 			
 			
-			<rect id="rect65" class="st9" height="42.519699" width="425.19699" y="240.94501" x="0"></rect>
-			<text id="text67" class="st10" y="266.39999" x="23.309999">fig. server calling listener(s) callback associated with current event.</text>		</g><g style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" transform="matrix(0.99477922,0,0,0.99612703,198.37344,-225.69501)" id="shape7-25">
+			<rect x="0" y="240.94501" width="425.19699" height="42.519699" class="st9" id="rect65"></rect>
+			<text x="23.309999" y="266.39999" class="st10" id="text67">fig. server calling listener(s) callback associated with current event.</text>		</g><g id="shape7-25" transform="matrix(0.99477922,0,0,0.99612703,198.37344,-225.69501)" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title70">Côté vers haut/bas</title>
 			<desc id="desc72">_Listeners</desc>
 			
 			
-			<path style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="path74" class="st7" d="M 0,283.46 H 70.87 V 368.5"></path>
-			<rect style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="rect76" class="st3" height="14.4001" width="49.611801" y="276.26501" x="10.6273"></rect>
-			<text style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="text78" class="st11" y="287.06" x="10.63">_Listeners</text>		</g><g style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" transform="matrix(0.99993047,0,0,1,311.6252,-113.58487)" id="shape6-30">
+			<path d="M 0,283.46 H 70.87 V 368.5" class="st7" id="path74" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none"></path>
+			<rect x="10.6273" y="276.26501" width="49.611801" height="14.4001" class="st3" id="rect76" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text x="10.63" y="287.06" class="st11" id="text78" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none">_Listeners</text>		</g><g id="shape6-30" transform="matrix(0.99993047,0,0,1,311.6252,-113.58487)" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title81">Sheet.6</title>
-			<path style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none" id="path83" class="st12" d="M 0,283.46 H 132.01"></path>
-		</g><g transform="translate(318.898,-85.0394)" id="shape8-36">
+			<path d="M 0,283.46 H 132.01" class="st12" id="path83" style="stroke-width:0.750001;stroke-miterlimit:4;stroke-dasharray:none"></path>
+		</g><g id="shape8-36" transform="translate(318.898,-85.0394)">
 			<title id="title86">Sheet.8</title>
 			<desc id="desc88">(2) operator()(event)</desc>
 			
 			
-			<text id="text90" class="st11" y="277.14001" x="13.09">(2) operator()(event)</text>		</g>
+			<text x="13.09" y="277.14001" class="st11" id="text90">(2) operator()(event)</text>		</g>
 </svg>

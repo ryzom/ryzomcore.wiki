@@ -2,7 +2,7 @@
 title: Install Patchman
 description: 
 published: true
-date: 2022-03-05T02:54:57.715Z
+date: 2022-03-06T08:53:30.393Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:41:38.014Z

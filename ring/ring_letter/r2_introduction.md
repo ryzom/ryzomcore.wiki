@@ -2,8 +2,10 @@
 title: R² An Introduction
 description: 
 published: true
-date: 2019-11-27T05:35:12.786Z
+date: 2022-03-06T09:08:37.557Z
 tags: 
+editor: markdown
+dateCreated: 2022-03-06T09:08:34.773Z
 ---
 
 This is the first of a series of articles about the next expansion pack for Ryzom: The Ryzom Ring (also known as R²). It runs through the information that has already been released and paves the way for the articles to come.

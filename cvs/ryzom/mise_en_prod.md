@@ -2,7 +2,7 @@
 title: Pushing to production
 description: 
 published: true
-date: 2022-03-06T02:40:08.039Z
+date: 2022-03-06T09:07:59.991Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T02:40:01.987Z

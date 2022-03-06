@@ -2,7 +2,7 @@
 title: Editing and Animation Tools
 description: 
 published: true
-date: 2022-03-05T02:54:02.952Z
+date: 2022-03-06T09:08:29.162Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-27T05:37:55.806Z

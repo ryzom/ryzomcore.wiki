@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="svg533" xml:space="preserve" viewBox="0 0 751.18 552.76" version="1.1" color-interpolation-filters="sRGB" height="7.6772in" width="10.433in" class="st17">
+<svg class="st17" width="10.433in" height="7.6772in" color-interpolation-filters="sRGB" version="1.1" viewBox="0 0 751.18 552.76" xml:space="preserve" id="svg533" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg">
 	<title id="title2">login_system</title>
 	
 		
@@ -8,7 +8,7 @@
 		
 	
 
-	<style id="style4" type="text/css">
+	<style type="text/css" id="style4">
 	
 		.st1 {fill:#ffffff;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.72}
 		.st2 {fill:#000000;font-family:Calibri;font-size:0.666664em}
@@ -32,15 +32,15 @@
 
 	<defs id="Markers">
 		<g id="lend13">
-			<path id="path6" d="m3 1-3-1 3-1v2"></path>
+			<path d="m3 1-3-1 3-1v2" id="path6"></path>
 		</g>
-		<marker refX="33" orient="auto" overflow="visible" class="st6" id="mrkr13-27">
+		<marker id="mrkr13-27" class="st6" overflow="visible" orient="auto" refX="33">
 			
 		</marker>
-		<marker refX="-34.5" orient="auto" overflow="visible" class="st6" id="mrkr13-29">
+		<marker id="mrkr13-29" class="st6" overflow="visible" orient="auto" refX="-34.5">
 			
 		</marker>
-		<marker refX="-34.5" orient="auto" overflow="visible" class="st15" id="mrkr13-161">
+		<marker id="mrkr13-161" class="st15" overflow="visible" orient="auto" refX="-34.5">
 			
 		</marker>
 	
@@ -102,13 +102,13 @@
 			
 			
 		
-	</defs><g style="stroke-miterlimit:4;stroke-width:1.125006;stroke-dasharray:none" id="g27" stroke-width="0.75" transform="translate(402.52,-198.42)">
+	</defs><g transform="translate(402.52,-198.42)" stroke-width="0.75" id="g27" style="stroke-miterlimit:4;stroke-width:1.125006;stroke-dasharray:none">
 				<title id="title19">Sheet.16</title>
 				<desc id="desc21">Shard</desc>
 				
 				
-				<rect style="stroke-width:1.125006;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect23" stroke-width=".75" stroke-miterlimit="3" height="334.48999" width="334.48999" y="218.27" class="st1"></rect>
-				<text style="stroke-width:1.125006;stroke-miterlimit:4;stroke-dasharray:none" id="text25" stroke-width="0.75" stroke-miterlimit="3" y="229.47" x="4" class="st2">Shard</text>			</g><g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g39" transform="translate(416.69,-433.7)">
+				<rect class="st1" y="218.27" width="334.48999" height="334.48999" stroke-miterlimit="3" stroke-width=".75" id="rect23" x="0" style="stroke-width:1.125006;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+				<text class="st2" x="4" y="229.47" stroke-miterlimit="3" stroke-width="0.75" id="text25" style="stroke-width:1.125006;stroke-miterlimit:4;stroke-dasharray:none">Shard</text>			</g><g transform="translate(416.69,-433.7)" id="g39" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
 				<title id="title29">Square.14</title>
 				<desc id="desc31">Welcome Service</desc>
 				
@@ -116,8 +116,8 @@
 				
 				
 				
-				<rect style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect33" stroke-width=".5625" stroke-miterlimit="3" height="70.865997" width="70.865997" y="481.89001" class="st3"></rect>
-				<text style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="text37" stroke-width="0.5625" stroke-miterlimit="3" y="514.91998" x="19.98" class="st2">Welcome<tspan style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="tspan35" stroke-width="0.5625" stroke-miterlimit="3" dy="1.2em" x="23.799999" class="st4">Service</tspan></text>			</g><g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g51" transform="translate(441.5,-221.1)">
+				<rect class="st3" y="481.89001" width="70.865997" height="70.865997" stroke-miterlimit="3" stroke-width=".5625" id="rect33" x="0" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+				<text class="st2" x="19.98" y="514.91998" stroke-miterlimit="3" stroke-width="0.5625" id="text37" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Welcome<tspan class="st4" x="23.799999" dy="1.2em" stroke-miterlimit="3" stroke-width="0.5625" id="tspan35" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Service</tspan></text>			</g><g transform="translate(441.5,-221.1)" id="g51" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
 				<title id="title41">Square.19</title>
 				<desc id="desc43">FrontEnd Service</desc>
 				
@@ -125,8 +125,8 @@
 				
 				
 				
-				<rect style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect45" stroke-width=".5625" stroke-miterlimit="3" height="70.865997" width="70.865997" y="481.89001" class="st3"></rect>
-				<text style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="text49" stroke-width="0.5625" stroke-miterlimit="3" y="514.91998" x="20.49" class="st2">FrontEnd<tspan style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="tspan47" stroke-width="0.5625" stroke-miterlimit="3" dy="1.2em" x="23.799999" class="st4">Service</tspan></text>			</g><g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g63" transform="translate(540.71,-221.1)">
+				<rect class="st3" y="481.89001" width="70.865997" height="70.865997" stroke-miterlimit="3" stroke-width=".5625" id="rect45" x="0" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+				<text class="st2" x="20.49" y="514.91998" stroke-miterlimit="3" stroke-width="0.5625" id="text49" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">FrontEnd<tspan class="st4" x="23.799999" dy="1.2em" stroke-miterlimit="3" stroke-width="0.5625" id="tspan47" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Service</tspan></text>			</g><g transform="translate(540.71,-221.1)" id="g63" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
 				<title id="title53">Square.18</title>
 				<desc id="desc55">FrontEnd Service</desc>
 				
@@ -134,8 +134,8 @@
 				
 				
 				
-				<rect style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect57" stroke-width=".5625" stroke-miterlimit="3" height="70.865997" width="70.865997" y="481.89001" class="st3"></rect>
-				<text style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="text61" stroke-width="0.5625" stroke-miterlimit="3" y="514.91998" x="20.49" class="st2">FrontEnd<tspan style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="tspan59" stroke-width="0.5625" stroke-miterlimit="3" dy="1.2em" x="23.799999" class="st4">Service</tspan></text>			</g><g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g75" transform="translate(632.84,-221.1)">
+				<rect class="st3" y="481.89001" width="70.865997" height="70.865997" stroke-miterlimit="3" stroke-width=".5625" id="rect57" x="0" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+				<text class="st2" x="20.49" y="514.91998" stroke-miterlimit="3" stroke-width="0.5625" id="text61" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">FrontEnd<tspan class="st4" x="23.799999" dy="1.2em" stroke-miterlimit="3" stroke-width="0.5625" id="tspan59" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Service</tspan></text>			</g><g transform="translate(632.84,-221.1)" id="g75" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
 				<title id="title65">Square.20</title>
 				<desc id="desc67">FrontEnd Service</desc>
 				
@@ -143,32 +143,32 @@
 				
 				
 				
-				<rect style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect69" stroke-width=".5625" stroke-miterlimit="3" height="70.865997" width="70.865997" y="481.89001" class="st3"></rect>
-				<text style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="text73" stroke-width="0.5625" stroke-miterlimit="3" y="514.91998" x="20.49" class="st2">FrontEnd<tspan style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="tspan71" stroke-width="0.5625" stroke-miterlimit="3" dy="1.2em" x="23.799999" class="st4">Service</tspan></text>			</g><g id="g85" transform="rotate(78.69 489.87 610.79)">
+				<rect class="st3" y="481.89001" width="70.865997" height="70.865997" stroke-miterlimit="3" stroke-width=".5625" id="rect69" x="0" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+				<text class="st2" x="20.49" y="514.91998" stroke-miterlimit="3" stroke-width="0.5625" id="text73" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">FrontEnd<tspan class="st4" x="23.799999" dy="1.2em" stroke-miterlimit="3" stroke-width="0.5625" id="tspan71" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Service</tspan></text>			</g><g transform="rotate(78.69 489.87 610.79)" id="g85">
 				<title id="title81">Line connector.21</title>
 				
 					
 				
-				<path id="path83" d="m7.92 552.76h128.34" class="st5"></path>
-			</g><g id="g91" transform="rotate(48.013 712.26 841.91)">
+				<path class="st5" d="m7.92 552.76h128.34" id="path83"></path>
+			</g><g transform="rotate(48.013 712.26 841.91)" id="g91">
 				<title id="title87">Line connector.22</title>
 				
 					
 				
-				<path id="path89" d="m7.92 552.76h174.48" class="st5"></path>
-			</g><g id="g97" transform="rotate(33.341 949.51 1088.5)">
+				<path class="st5" d="m7.92 552.76h174.48" id="path89"></path>
+			</g><g transform="rotate(33.341 949.51 1088.5)" id="g97">
 				<title id="title93">Line connector.23</title>
 				
 					
 				
-				<path id="path95" d="m7.92 552.76h241.67" class="st5"></path>
-			</g><g id="g107" transform="translate(433.7 -340.16)">
+				<path class="st5" d="m7.92 552.76h241.67" id="path95"></path>
+			</g><g transform="translate(433.7 -340.16)" id="g107">
 				<title id="title99">Sheet.39</title>
 				<desc id="desc101">cnx6</desc>
 				
 				
-				<rect id="rect103" height="16" width="29.543" y="536.76" class="st7"></rect>
-				<text id="text105" y="547.15997" x="7.2199998" class="st2">cnx6</text>			</g><g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g119" stroke-width="0.5625" stroke-miterlimit="3" transform="translate(630.71,-453.54)">
+				<rect class="st7" y="536.76" width="29.543" height="16" id="rect103"></rect>
+				<text class="st2" x="7.2199998" y="547.15997" id="text105">cnx6</text>			</g><g transform="translate(630.71,-453.54)" stroke-miterlimit="3" stroke-width="0.5625" id="g119" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
 				<title id="title109">Square.45</title>
 				<desc id="desc111">Naming Service</desc>
 				
@@ -176,38 +176,38 @@
 				
 				
 				
-				<rect style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect113" stroke-width=".5625" stroke-miterlimit="3" height="70.865997" width="70.865997" y="481.89001" class="st3"></rect>
-				<text style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="text117" stroke-width="0.5625" stroke-miterlimit="3" y="514.91998" x="22.84" class="st2">Naming<tspan style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="tspan115" stroke-width="0.5625" stroke-miterlimit="3" dy="1.2em" x="23.799999" class="st4">Service</tspan></text>			</g><g id="g125" transform="matrix(-.68606 .72754 .72754 .68606 262.57 -280.01)">
+				<rect class="st3" y="481.89001" width="70.865997" height="70.865997" stroke-miterlimit="3" stroke-width=".5625" id="rect113" x="0" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+				<text class="st2" x="22.84" y="514.91998" stroke-miterlimit="3" stroke-width="0.5625" id="text117" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Naming<tspan class="st4" x="23.799999" dy="1.2em" stroke-miterlimit="3" stroke-width="0.5625" id="tspan115" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Service</tspan></text>			</g><g transform="matrix(-.68606 .72754 .72754 .68606 262.57 -280.01)" id="g125">
 				<title id="title121">Line connector.46</title>
 				
 					
 				
-				<path id="path123" d="m7.92 552.76h214.16" class="st8"></path>
-			</g><g id="g131" transform="matrix(-.31248 .94993 .94993 .31248 139.65 -73.51)">
+				<path class="st8" d="m7.92 552.76h214.16" id="path123"></path>
+			</g><g transform="matrix(-.31248 .94993 .94993 .31248 139.65 -73.51)" id="g131">
 				<title id="title127">Line connector.47</title>
 				
 					
 				
-				<path id="path129" d="m7.92 552.76h162.17" class="st8"></path>
-			</g><g id="g137" transform="rotate(76.438 620.34 748.05)">
+				<path class="st8" d="m7.92 552.76h162.17" id="path129"></path>
+			</g><g transform="rotate(76.438 620.34 748.05)" id="g137">
 				<title id="title133">Line connector.48</title>
 				
 					
 				
-				<path id="path135" d="m7.92 552.76h158.29" class="st8"></path>
-			</g><g id="g143" transform="matrix(-.99379 .1113 .1113 .99379 603.2 -450.11)">
+				<path class="st8" d="m7.92 552.76h158.29" id="path135"></path>
+			</g><g transform="matrix(-.99379 .1113 .1113 .99379 603.2 -450.11)" id="g143">
 				<title id="title139">Line connector.49</title>
 				
 					
 				
-				<path id="path141" d="m7.3 555.83 0.33 0.14a219.84 219.84-180 0 0 170.64-3.21" class="st8"></path>
-			</g><g id="g155" transform="translate(666.14 -428.74)">
+				<path class="st8" d="m7.3 555.83 0.33 0.14a219.84 219.84-180 0 0 170.64-3.21" id="path141"></path>
+			</g><g transform="translate(666.14 -428.74)" id="g155">
 				<title id="title145">Sheet.50</title>
 				<desc id="desc147">port 50000</desc>
 				
 				
-				<rect id="rect149" height="21.26" width="36.85" y="531.5" class="st7"></rect>
-				<text id="text153" y="539.72998" x="11.48" class="st2">port<tspan id="tspan151" dy="1.2em" x="8.29" class="st4">50000</tspan></text>			</g><g style="stroke-width:1.125006;stroke-miterlimit:4;stroke-dasharray:none" id="g165" stroke-width="0.75" stroke-miterlimit="3" transform="translate(119.06,-92.126)">
+				<rect class="st7" y="531.5" width="36.85" height="21.26" id="rect149"></rect>
+				<text class="st2" x="11.48" y="539.72998" id="text153">port<tspan class="st4" x="8.29" dy="1.2em" id="tspan151">50000</tspan></text>			</g><g transform="translate(119.06,-92.126)" stroke-miterlimit="3" stroke-width="0.75" id="g165" style="stroke-width:1.125006;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title157">Cloud</title>
 			<desc id="desc159">Internet</desc>
 			
@@ -227,8 +227,8 @@
 			
 			
 			
-			<path style="stroke-width:1.125006;stroke-miterlimit:4;stroke-dasharray:none" id="path161" stroke-width=".75" stroke-miterlimit="3" d="m 45.02,534.84 a 72.033,34.724 -180 0 0 108.05,10.3 72.033,34.724 -180 0 0 108.05,-10.3 36.017,17.362 -180 0 0 45.02,-16.81 A 36.017,17.362 -180 0 0 261.12,501.22 72.033,34.724 -180 0 0 153.07,490.92 72.033,34.724 -180 0 0 45.02,501.22 36.017,17.362 -180 0 0 0,518.03 36.017,17.362 -180 0 0 45.02,534.84 Z" class="st1"></path>
-			<text style="stroke-width:1.125006;stroke-miterlimit:4;stroke-dasharray:none" id="text163" stroke-width="0.75" stroke-miterlimit="3" y="520.42999" x="139.81" class="st2">Internet</text>		</g><g id="g235" transform="translate(198.42 -14.173)">
+			<path class="st1" d="m 45.02,534.84 a 72.033,34.724 -180 0 0 108.05,10.3 72.033,34.724 -180 0 0 108.05,-10.3 36.017,17.362 -180 0 0 45.02,-16.81 A 36.017,17.362 -180 0 0 261.12,501.22 72.033,34.724 -180 0 0 153.07,490.92 72.033,34.724 -180 0 0 45.02,501.22 36.017,17.362 -180 0 0 0,518.03 36.017,17.362 -180 0 0 45.02,534.84 Z" stroke-miterlimit="3" stroke-width=".75" id="path161" style="stroke-width:1.125006;stroke-miterlimit:4;stroke-dasharray:none"></path>
+			<text class="st2" x="139.81" y="520.42999" stroke-miterlimit="3" stroke-width="0.75" id="text163" style="stroke-width:1.125006;stroke-miterlimit:4;stroke-dasharray:none">Internet</text>		</g><g transform="translate(198.42 -14.173)" id="g235">
 			
 				
 				
@@ -247,55 +247,55 @@
 			<title id="title167">Desktop PC</title>
 			<g id="g179">
 				<title id="title169">Sheet.29</title>
-				<path id="path171" d="m9.3 538.14h-9.3v14.62h42.52v-14.62h-9.3v-1.99h3.98v-25.91h-31.89v25.91h3.99z" class="st9"></path>
-				<path id="path173" d="m9.3 538.14h-9.3v14.62h42.52v-14.62h-9.3v-1.99h3.98v-25.91h-31.89v25.91h3.99v1.99" class="st10"></path>
-				<path id="path175" d="m9.3 538.14h23.92" class="st10"></path>
-				<path id="path177" d="m9.3 536.15h23.92" class="st10"></path>
+				<path class="st9" d="m9.3 538.14h-9.3v14.62h42.52v-14.62h-9.3v-1.99h3.98v-25.91h-31.89v25.91h3.99z" id="path171"></path>
+				<path class="st10" d="m9.3 538.14h-9.3v14.62h42.52v-14.62h-9.3v-1.99h3.98v-25.91h-31.89v25.91h3.99v1.99" id="path173"></path>
+				<path class="st10" d="m9.3 538.14h23.92" id="path175"></path>
+				<path class="st10" d="m9.3 536.15h23.92" id="path177"></path>
 			</g>
-			<g id="g197" transform="translate(21.924 -1.3287)">
+			<g transform="translate(21.924 -1.3287)" id="g197">
 				<title id="title181">Sheet.30</title>
-				<path id="path183" d="m0 552.76h13.95v-11.96h-13.95zm15.28-9.97h1.99v-1.99h-1.99z" class="st9"></path>
-				<path id="path185" d="m0 552.76h13.95v-11.96h-13.95v11.96" class="st11"></path>
-				<path id="path187" d="m0 544.78h13.95" class="st11"></path>
-				<path id="path189" d="m0 548.77h13.95" class="st11"></path>
-				<path id="path191" d="m0.66 546.78h12.63" class="st11"></path>
-				<path id="path193" d="m7.97 548.11h3.99v-2.66h-3.99v2.66" class="st11"></path>
-				<path id="path195" d="m15.28 542.79h1.99v-1.99h-1.99v1.99" class="st11"></path>
+				<path class="st9" d="m0 552.76h13.95v-11.96h-13.95zm15.28-9.97h1.99v-1.99h-1.99z" id="path183"></path>
+				<path class="st11" d="m0 552.76h13.95v-11.96h-13.95v11.96" id="path185"></path>
+				<path class="st11" d="m0 544.78h13.95" id="path187"></path>
+				<path class="st11" d="m0 548.77h13.95" id="path189"></path>
+				<path class="st11" d="m0.66 546.78h12.63" id="path191"></path>
+				<path class="st11" d="m7.97 548.11h3.99v-2.66h-3.99v2.66" id="path193"></path>
+				<path class="st11" d="m15.28 542.79h1.99v-1.99h-1.99v1.99" id="path195"></path>
 			</g>
-			<g id="g223" transform="translate(1.3287 -10.962)">
+			<g transform="translate(1.3287 -10.962)" id="g223">
 				<title id="title199">Sheet.31</title>
-				<path id="path201" d="m33.38 544.62h1.5v-0.5h-1.5zm-24.41-3.49v-14.95h21.92v14.95zm-1 1h23.92v-16.95h1v-0.99h-25.91v18.93h0.99zm-7.97 9.63h3.99v-1.33h-3.99zm23.25 1h8.64v-0.67h-8.64zm15.28-1.67h1.33v-0.66h-1.33zm0 1.33h1.33v-0.66h-1.33z" class="st12"></path>
-				<path id="path203" d="m33.38 544.62h1.5v-0.5h-1.5v0.5" class="st11"></path>
-				<path id="path205" d="m8.97 541.13v-14.95h21.92v14.95h-21.92" class="st11"></path>
-				<path id="path207" d="m7.97 542.13h23.92v-16.95h1v-0.99h-25.91v18.93h0.99v-0.99" class="st11"></path>
-				<path id="path209" d="m3.99 545.61h31.89" class="st11"></path>
-				<path id="path211" d="m11.96 547.11v-1.5" class="st11"></path>
-				<path id="path213" d="m19.93 547.11v-1.5" class="st11"></path>
-				<path id="path215" d="m0 551.76h3.99v-1.33h-3.99v1.33" class="st11"></path>
-				<path id="path217" d="m23.25 552.76h8.64v-0.67h-8.64v0.67" class="st11"></path>
-				<path id="path219" d="m38.53 551.09h1.33v-0.66h-1.33v0.66" class="st11"></path>
-				<path id="path221" d="m38.53 552.42h1.33v-0.66h-1.33v0.66" class="st11"></path>
+				<path class="st12" d="m33.38 544.62h1.5v-0.5h-1.5zm-24.41-3.49v-14.95h21.92v14.95zm-1 1h23.92v-16.95h1v-0.99h-25.91v18.93h0.99zm-7.97 9.63h3.99v-1.33h-3.99zm23.25 1h8.64v-0.67h-8.64zm15.28-1.67h1.33v-0.66h-1.33zm0 1.33h1.33v-0.66h-1.33z" id="path201"></path>
+				<path class="st11" d="m33.38 544.62h1.5v-0.5h-1.5v0.5" id="path203"></path>
+				<path class="st11" d="m8.97 541.13v-14.95h21.92v14.95h-21.92" id="path205"></path>
+				<path class="st11" d="m7.97 542.13h23.92v-16.95h1v-0.99h-25.91v18.93h0.99v-0.99" id="path207"></path>
+				<path class="st11" d="m3.99 545.61h31.89" id="path209"></path>
+				<path class="st11" d="m11.96 547.11v-1.5" id="path211"></path>
+				<path class="st11" d="m19.93 547.11v-1.5" id="path213"></path>
+				<path class="st11" d="m0 551.76h3.99v-1.33h-3.99v1.33" id="path215"></path>
+				<path class="st11" d="m23.25 552.76h8.64v-0.67h-8.64v0.67" id="path217"></path>
+				<path class="st11" d="m38.53 551.09h1.33v-0.66h-1.33v0.66" id="path219"></path>
+				<path class="st11" d="m38.53 552.42h1.33v-0.66h-1.33v0.66" id="path221"></path>
 			</g>
-			<g id="g233" transform="translate(-18.74 13.604)">
+			<g transform="translate(-18.74 13.604)" id="g233">
 				<title id="title225">Sheet.32</title>
 				<desc id="desc227">Client</desc>
 				
 				
-				<rect id="rect229" height="13.604" width="80" y="539.15" class="st13"></rect>
-				<text id="text231" y="548.34998" x="30.6" class="st2">Client</text>			</g>
-		</g><g id="g241" transform="matrix(-.84461 .53538 .53538 .84461 183.12 -135.21)">
+				<rect class="st13" y="539.15" width="80" height="13.604" id="rect229"></rect>
+				<text class="st2" x="30.6" y="548.34998" id="text231">Client</text>			</g>
+		</g><g transform="matrix(-.84461 .53538 .53538 .84461 183.12 -135.21)" id="g241">
 			<title id="title237">Line connector.34</title>
 			
 				
 			
-			<path id="path239" d="m7.92 552.76h299.17" class="st8"></path>
-		</g><g style="stroke-miterlimit:4;stroke-width:1.125006;stroke-dasharray:none" id="g251" stroke-width="0.75" transform="translate(14.173,-212.6)">
+			<path class="st8" d="m7.92 552.76h299.17" id="path239"></path>
+		</g><g transform="translate(14.173,-212.6)" stroke-width="0.75" id="g251" style="stroke-miterlimit:4;stroke-width:1.125006;stroke-dasharray:none">
 			<title id="title243">Sheet.17</title>
 			<desc id="desc245">Login Server</desc>
 			
 			
-			<rect style="stroke-width:1.125006;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect247" stroke-width=".75" stroke-miterlimit="3" height="325.98001" width="334.48999" y="226.77" class="st1"></rect>
-			<text style="stroke-width:1.125006;stroke-miterlimit:4;stroke-dasharray:none" id="text249" stroke-width="0.75" stroke-miterlimit="3" y="237.97" x="4" class="st2">Login Server</text>		</g><g style="stroke-miterlimit:4;stroke-width:0.750004;stroke-dasharray:none" id="g271" stroke-width="0.5625" transform="translate(92.126,-453.54)">
+			<rect class="st1" y="226.77" width="334.48999" height="325.98001" stroke-miterlimit="3" stroke-width=".75" id="rect247" x="0" style="stroke-width:1.125006;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text class="st2" x="4" y="237.97" stroke-miterlimit="3" stroke-width="0.75" id="text249" style="stroke-width:1.125006;stroke-miterlimit:4;stroke-dasharray:none">Login Server</text>		</g><g transform="translate(92.126,-453.54)" stroke-width="0.5625" id="g271" style="stroke-miterlimit:4;stroke-width:0.750004;stroke-dasharray:none">
 			<title id="title253">Database</title>
 			<desc id="desc255">NeL Database (mySql)</desc>
 			
@@ -314,11 +314,11 @@
 				
 			
 			
-			<g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g269" stroke-width="0.5625" stroke-miterlimit="3">
-			<path style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="path257" d="m 0,490.75 v 53.15 a 35.435,8.8587 -180 1 0 70.87,0 v -53.15 a 35.435,8.8587 -180 1 0 -70.87,0 z" class="st9"></path>
-			<path style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="path259" d="m 0,490.75 v 53.15 a 35.435,8.8587 -180 1 0 70.87,0 v -53.15 a 35.435,8.8587 -180 1 0 -70.87,0" class="st10"></path>
-			<path style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="path261" d="m 0,490.75 a 35.435,8.8587 -180 0 0 70.87,0" class="st10"></path>
-			<text style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="text267" y="514.54999" x="29.18" class="st2">NeL<tspan style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="tspan263" stroke-width="0.5625" stroke-miterlimit="3" dy="1.2em" x="20.23" class="st4">Database</tspan><tspan style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="tspan265" stroke-width="0.5625" stroke-miterlimit="3" dy="1.2em" x="23.139999" class="st4">(mySql)</tspan></text>		</g></g><g style="stroke-miterlimit:4;stroke-width:0.750004;stroke-dasharray:none" id="g283" stroke-width="0.5625" transform="translate(42.52,-283.46)">
+			<g stroke-miterlimit="3" stroke-width="0.5625" id="g269" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
+			<path class="st9" d="m 0,490.75 v 53.15 a 35.435,8.8587 -180 1 0 70.87,0 v -53.15 a 35.435,8.8587 -180 1 0 -70.87,0 z" id="path257" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></path>
+			<path class="st10" d="m 0,490.75 v 53.15 a 35.435,8.8587 -180 1 0 70.87,0 v -53.15 a 35.435,8.8587 -180 1 0 -70.87,0" id="path259" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></path>
+			<path class="st10" d="m 0,490.75 a 35.435,8.8587 -180 0 0 70.87,0" id="path261" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></path>
+			<text class="st2" x="29.18" y="514.54999" id="text267" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">NeL<tspan class="st4" x="20.23" dy="1.2em" stroke-miterlimit="3" stroke-width="0.5625" id="tspan263" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Database</tspan><tspan class="st4" x="23.139999" dy="1.2em" stroke-miterlimit="3" stroke-width="0.5625" id="tspan265" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">(mySql)</tspan></text>		</g></g><g transform="translate(42.52,-283.46)" stroke-width="0.5625" id="g283" style="stroke-miterlimit:4;stroke-width:0.750004;stroke-dasharray:none">
 			<title id="title273">Square</title>
 			<desc id="desc275">Web server (Apache)</desc>
 			
@@ -326,37 +326,37 @@
 			
 			
 			
-			<rect style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect277" stroke-width=".5625" stroke-miterlimit="3" height="113.39" width="113.39" y="439.37" class="st3"></rect>
-			<text style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="text281" stroke-width="0.5625" stroke-miterlimit="3" y="493.66" x="38" class="st2">Web server<tspan style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="tspan279" stroke-width="0.5625" stroke-miterlimit="3" dy="1.2em" x="42.150002" class="st4">(Apache)</tspan></text>		</g><g id="g291" transform="matrix(-.44721 .89443 .89443 .44721 -366.84 -147.99)">
+			<rect class="st3" y="439.37" width="113.39" height="113.39" stroke-miterlimit="3" stroke-width=".5625" id="rect277" x="0" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text class="st2" x="38" y="493.66" stroke-miterlimit="3" stroke-width="0.5625" id="text281" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Web server<tspan class="st4" x="42.150002" dy="1.2em" stroke-miterlimit="3" stroke-width="0.5625" id="tspan279" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">(Apache)</tspan></text>		</g><g transform="matrix(-.44721 .89443 .89443 .44721 -366.84 -147.99)" id="g291">
 			<title id="title287">Line connector.9</title>
 			
 				
 			
-			<path id="path289" d="m7.91 552.43 0.36-0.02a662.27 662.27 0 0 1 55.11 0.35" class="st8"></path>
-		</g><g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g329" stroke-width="0.5625" stroke-miterlimit="3" transform="translate(212.6,-333.07)">
-			<title id="title293">Sheet.7</title><g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g327" stroke-width="0.5625" stroke-miterlimit="3">
-			<g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g299" transform="translate(0,-16.354)">
+			<path class="st8" d="m7.91 552.43 0.36-0.02a662.27 662.27 0 0 1 55.11 0.35" id="path289"></path>
+		</g><g transform="translate(212.6,-333.07)" stroke-miterlimit="3" stroke-width="0.5625" id="g329" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
+			<title id="title293">Sheet.7</title><g stroke-miterlimit="3" stroke-width="0.5625" id="g327" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
+			<g transform="translate(0,-16.354)" id="g299" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
 				<title id="title295">Square.3</title>
 				
 					
 				
-				<rect style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect297" stroke-width=".5625" stroke-miterlimit="3" height="54.512001" width="54.512001" y="498.23999" class="st3"></rect>
+				<rect class="st3" y="498.23999" width="54.512001" height="54.512001" stroke-miterlimit="3" stroke-width=".5625" id="rect297" x="0" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></rect>
 			</g>
-			<g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g305" transform="translate(5.4512,-10.902)">
+			<g transform="translate(5.4512,-10.902)" id="g305" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
 				<title id="title301">Square.4</title>
 				
 					
 				
-				<rect style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect303" stroke-width=".5625" stroke-miterlimit="3" height="54.512001" width="54.512001" y="498.23999" class="st3"></rect>
+				<rect class="st3" y="498.23999" width="54.512001" height="54.512001" stroke-miterlimit="3" stroke-width=".5625" id="rect303" x="0" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></rect>
 			</g>
-			<g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g311" transform="translate(10.902,-5.4512)">
+			<g transform="translate(10.902,-5.4512)" id="g311" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
 				<title id="title307">Square.5</title>
 				
 					
 				
-				<rect style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect309" stroke-width=".5625" stroke-miterlimit="3" height="54.512001" width="54.512001" y="498.23999" class="st3"></rect>
+				<rect class="st3" y="498.23999" width="54.512001" height="54.512001" stroke-miterlimit="3" stroke-width=".5625" id="rect309" x="0" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></rect>
 			</g>
-			<g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g325" transform="translate(16.354)">
+			<g transform="translate(16.354)" id="g325" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
 				<title id="title313">Square.6</title>
 				<desc id="desc315">NeL Login Webpages</desc>
 				
@@ -364,9 +364,9 @@
 				
 				
 				
-				<rect style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect317" stroke-width=".5625" stroke-miterlimit="3" height="54.512001" width="54.512001" y="498.23999" class="st3"></rect>
-				<text style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="text323" stroke-width="0.5625" stroke-miterlimit="3" y="518.29999" x="21" class="st2">NeL<tspan style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="tspan319" stroke-width="0.5625" stroke-miterlimit="3" dy="1.2em" x="18.559999" class="st4">Login</tspan><tspan style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="tspan321" stroke-width="0.5625" stroke-miterlimit="3" dy="1.2em" x="10.15" class="st4">Webpages</tspan></text>			</g>
-		</g></g><g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g341" stroke-width="0.5625" stroke-miterlimit="3" transform="translate(119.06,-360)">
+				<rect class="st3" y="498.23999" width="54.512001" height="54.512001" stroke-miterlimit="3" stroke-width=".5625" id="rect317" x="0" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+				<text class="st2" x="21" y="518.29999" stroke-miterlimit="3" stroke-width="0.5625" id="text323" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">NeL<tspan class="st4" x="18.559999" dy="1.2em" stroke-miterlimit="3" stroke-width="0.5625" id="tspan319" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Login</tspan><tspan class="st4" x="10.15" dy="1.2em" stroke-miterlimit="3" stroke-width="0.5625" id="tspan321" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Webpages</tspan></text>			</g>
+		</g></g><g transform="translate(119.06,-360)" stroke-miterlimit="3" stroke-width="0.5625" id="g341" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title331">Square.3</title>
 			<desc id="desc333">Php module</desc>
 			
@@ -374,14 +374,14 @@
 			
 			
 			
-			<rect style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect335" stroke-width=".5625" stroke-miterlimit="3" height="36.849998" width="36.849998" y="515.90997" class="st3"></rect>
-			<text style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="text339" stroke-width="0.5625" stroke-miterlimit="3" y="531.92999" x="12.16" class="st2">Php <tspan style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="tspan337" stroke-width="0.5625" stroke-miterlimit="3" dy="1.2em" x="6.0100002" class="st4">module</tspan></text>		</g><g id="g347" transform="rotate(14.036 2067.5 970.27)">
+			<rect class="st3" y="515.90997" width="36.849998" height="36.849998" stroke-miterlimit="3" stroke-width=".5625" id="rect335" x="0" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text class="st2" x="12.16" y="531.92999" stroke-miterlimit="3" stroke-width="0.5625" id="text339" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Php <tspan class="st4" x="6.0100002" dy="1.2em" stroke-miterlimit="3" stroke-width="0.5625" id="tspan337" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">module</tspan></text>		</g><g transform="rotate(14.036 2067.5 970.27)" id="g347">
 			<title id="title343">Line connector.12</title>
 			
 				
 			
-			<path id="path345" d="m7.91 552.29 0.36-0.02a677.09 677.09 0 0 1 79.39 0.49" class="st8"></path>
-		</g><g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g359" stroke-width="0.5625" stroke-miterlimit="3" transform="translate(248.03,-432.28)">
+			<path class="st8" d="m7.91 552.29 0.36-0.02a677.09 677.09 0 0 1 79.39 0.49" id="path345"></path>
+		</g><g transform="translate(248.03,-432.28)" stroke-miterlimit="3" stroke-width="0.5625" id="g359" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title349">Square.11</title>
 			<desc id="desc351">Login Service</desc>
 			
@@ -389,120 +389,120 @@
 			
 			
 			
-			<rect style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect353" stroke-width=".5625" stroke-miterlimit="3" height="70.865997" width="70.865997" y="481.89001" class="st3"></rect>
-			<text style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="text357" stroke-width="0.5625" stroke-miterlimit="3" y="514.91998" x="26.74" class="st2">Login<tspan style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="tspan355" stroke-width="0.5625" stroke-miterlimit="3" dy="1.2em" x="23.799999" class="st4">Service</tspan></text>		</g><g id="g365" transform="matrix(.93335 -.35898 -.35898 -.93335 354.33 671.82)">
+			<rect class="st3" y="481.89001" width="70.865997" height="70.865997" stroke-miterlimit="3" stroke-width=".5625" id="rect353" x="0" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text class="st2" x="26.74" y="514.91998" stroke-miterlimit="3" stroke-width="0.5625" id="text357" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Login<tspan class="st4" x="23.799999" dy="1.2em" stroke-miterlimit="3" stroke-width="0.5625" id="tspan355" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Service</tspan></text>		</g><g transform="matrix(.93335 -.35898 -.35898 -.93335 354.33 671.82)" id="g365">
 			<title id="title361">Line connector.13</title>
 			
 				
 			
-			<path id="path363" d="m0 552.76h90.43" class="st14"></path>
-		</g><g id="g371" transform="rotate(62.16 285.1 493.91)">
+			<path class="st14" d="m0 552.76h90.43" id="path363"></path>
+		</g><g transform="rotate(62.16 285.1 493.91)" id="g371">
 			<title id="title367">Line connector.33</title>
 			
 				
 			
-			<path id="path369" d="m7.92 552.76h248.53" class="st8"></path>
-		</g><g id="g377" transform="translate(318.9 -469.13)">
+			<path class="st8" d="m7.92 552.76h248.53" id="path369"></path>
+		</g><g transform="translate(318.9 -469.13)" id="g377">
 			<title id="title373">Line connector.15</title>
 			
 				
 			
-			<path id="path375" d="m7.92 552.76h89.88" class="st8"></path>
-		</g><g id="g387" transform="translate(155.91 -176.25)">
+			<path class="st8" d="m7.92 552.76h89.88" id="path375"></path>
+		</g><g transform="translate(155.91 -176.25)" id="g387">
 			<title id="title379">Sheet.27</title>
 			<desc id="desc381">cnx1</desc>
 			
 			
-			<rect id="rect383" height="16" width="28.346" y="536.76" class="st7"></rect>
-			<text id="text385" y="547.15997" x="6.6199999" class="st2">cnx1</text>		</g><g id="g397" transform="translate(79.37 -417.2)">
+			<rect class="st7" y="536.76" width="28.346" height="16" id="rect383"></rect>
+			<text class="st2" x="6.6199999" y="547.15997" id="text385">cnx1</text>		</g><g transform="translate(79.37 -417.2)" id="g397">
 			<title id="title389">Sheet.35</title>
 			<desc id="desc391">cnx2</desc>
 			
 			
-			<rect id="rect393" height="16" width="29.543" y="536.76" class="st7"></rect>
-			<text id="text395" y="547.15997" x="7.2199998" class="st2">cnx2</text>		</g><g id="g407" transform="translate(198.42 -481.89)">
+			<rect class="st7" y="536.76" width="29.543" height="16" id="rect393"></rect>
+			<text class="st2" x="7.2199998" y="547.15997" id="text395">cnx2</text>		</g><g transform="translate(198.42 -481.89)" id="g407">
 			<title id="title399">Sheet.36</title>
 			<desc id="desc401">cnx3</desc>
 			
 			
-			<rect id="rect403" height="16" width="25.512" y="536.76" class="st7"></rect>
-			<text id="text405" y="547.15997" x="5.1999998" class="st2">cnx3</text>		</g><g id="g417" transform="translate(178.58 -417.2)">
+			<rect class="st7" y="536.76" width="25.512" height="16" id="rect403"></rect>
+			<text class="st2" x="5.1999998" y="547.15997" id="text405">cnx3</text>		</g><g transform="translate(178.58 -417.2)" id="g417">
 			<title id="title409">Sheet.37</title>
 			<desc id="desc411">cnx4</desc>
 			
 			
-			<rect id="rect413" height="16" width="25.071" y="536.76" class="st7"></rect>
-			<text id="text415" y="547.15997" x="4.98" class="st2">cnx4</text>		</g><g id="g427" transform="translate(363.28 -467.72)">
+			<rect class="st7" y="536.76" width="25.071" height="16" id="rect413"></rect>
+			<text class="st2" x="4.98" y="547.15997" id="text415">cnx4</text>		</g><g transform="translate(363.28 -467.72)" id="g427">
 			<title id="title419">Sheet.38</title>
 			<desc id="desc421">cnx5</desc>
 			
 			
-			<rect id="rect423" height="16" width="27.906" y="536.76" class="st7"></rect>
-			<text id="text425" y="547.15997" x="6.4000001" class="st2">cnx5</text>		</g><g id="g437" transform="translate(368.5 -168.25)">
+			<rect class="st7" y="536.76" width="27.906" height="16" id="rect423"></rect>
+			<text class="st2" x="6.4000001" y="547.15997" id="text425">cnx5</text>		</g><g transform="translate(368.5 -168.25)" id="g437">
 			<title id="title429">Sheet.40</title>
 			<desc id="desc431">cnx7</desc>
 			
 			
-			<rect id="rect433" height="16" width="28.346" y="536.76" class="st7"></rect>
-			<text id="text435" y="547.15997" x="6.6199999" class="st2">cnx7</text>		</g><g id="g443" transform="matrix(-.81442 .58028 .58028 .81442 -108.15 -277.26)">
+			<rect class="st7" y="536.76" width="28.346" height="16" id="rect433"></rect>
+			<text class="st2" x="6.6199999" y="547.15997" id="text435">cnx7</text>		</g><g transform="matrix(-.81442 .58028 .58028 .81442 -108.15 -277.26)" id="g443">
 			<title id="title439">Line connector</title>
 			
 				
 			
-			<path id="path441" d="m7.92 552.76h61.69" class="st8"></path>
-		</g><g style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="g455" stroke-width="0.5625" stroke-miterlimit="3" transform="translate(221.1,-260.79)">
+			<path class="st8" d="m7.92 552.76h61.69" id="path441"></path>
+		</g><g transform="translate(221.1,-260.79)" stroke-miterlimit="3" stroke-width="0.5625" id="g455" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">
 			<title id="title445">Sheet.26</title>
 			<desc id="desc447">Patch Directory</desc>
 			
 			
-			<rect style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" x="0" id="rect449" stroke-width=".5625" stroke-miterlimit="3" height="62.362" width="62.362" y="490.39001" class="st1"></rect>
-			<text style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="text453" stroke-width="0.5625" stroke-miterlimit="3" y="519.16998" x="22.07" class="st2">Patch<tspan style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none" id="tspan451" stroke-width="0.5625" stroke-miterlimit="3" dy="1.2em" x="16.07" class="st4">Directory</tspan></text>		</g><g id="g461" transform="rotate(217.66 61.255 370.49)">
+			<rect class="st1" y="490.39001" width="62.362" height="62.362" stroke-miterlimit="3" stroke-width=".5625" id="rect449" x="0" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none"></rect>
+			<text class="st2" x="22.07" y="519.16998" stroke-miterlimit="3" stroke-width="0.5625" id="text453" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Patch<tspan class="st4" x="16.07" dy="1.2em" stroke-miterlimit="3" stroke-width="0.5625" id="tspan451" style="stroke-width:0.750004;stroke-miterlimit:4;stroke-dasharray:none">Directory</tspan></text>		</g><g transform="rotate(217.66 61.255 370.49)" id="g461">
 			<title id="title457">Line connector.41</title>
 			
 				
 			
-			<path id="path459" d="m7.92 552.76h74.43" class="st8"></path>
-		</g><g id="g473" transform="translate(317.48 -474.8)">
+			<path class="st8" d="m7.92 552.76h74.43" id="path459"></path>
+		</g><g transform="translate(317.48 -474.8)" id="g473">
 			<title id="title463">Sheet.42</title>
 			<desc id="desc465">port 49999</desc>
 			
 			
-			<rect id="rect467" height="21.26" width="36.85" y="531.5" class="st7"></rect>
-			<text id="text471" y="539.72998" x="11.48" class="st2">port<tspan id="tspan469" dy="1.2em" x="8.29" class="st4">49999</tspan></text>		</g><g id="g485" transform="translate(70.866 -258.66)">
+			<rect class="st7" y="531.5" width="36.85" height="21.26" id="rect467"></rect>
+			<text class="st2" x="11.48" y="539.72998" id="text471">port<tspan class="st4" x="8.29" dy="1.2em" id="tspan469">49999</tspan></text>		</g><g transform="translate(70.866 -258.66)" id="g485">
 			<title id="title475">Sheet.43</title>
 			<desc id="desc477">port 80</desc>
 			
 			
-			<rect id="rect479" height="21.26" width="28.346" y="531.5" class="st7"></rect>
-			<text id="text483" y="539.72998" x="7.23" class="st2">port<tspan id="tspan481" dy="1.2em" x="10.12" class="st4">80</tspan></text>		</g><g id="g497" transform="translate(240.94 -411.02)">
+			<rect class="st7" y="531.5" width="28.346" height="21.26" id="rect479"></rect>
+			<text class="st2" x="7.23" y="539.72998" id="text483">port<tspan class="st4" x="10.12" dy="1.2em" id="tspan481">80</tspan></text>		</g><g transform="translate(240.94 -411.02)" id="g497">
 			<title id="title487">Sheet.44</title>
 			<desc id="desc489">port 49998</desc>
 			
 			
-			<rect id="rect491" height="21.26" width="34.016" y="531.5" class="st7"></rect>
-			<text id="text495" y="539.72998" x="10.06" class="st2">port<tspan id="tspan493" dy="1.2em" x="6.8699999" class="st4">49998</tspan></text>		</g><g id="g503" transform="translate(566.93 -34.472)">
+			<rect class="st7" y="531.5" width="34.016" height="21.26" id="rect491"></rect>
+			<text class="st2" x="10.06" y="539.72998" id="text495">port<tspan class="st4" x="6.8699999" dy="1.2em" id="tspan493">49998</tspan></text>		</g><g transform="translate(566.93 -34.472)" id="g503">
 			<title id="title499">Line connector.23</title>
 			
 				
 			
-			<path id="path501" d="m0 552.76h39.91" class="st14"></path>
-		</g><g id="g513" transform="translate(618.84 -28.346)">
+			<path class="st14" d="m0 552.76h39.91" id="path501"></path>
+		</g><g transform="translate(618.84 -28.346)" id="g513">
 			<title id="title505">Sheet.52</title>
 			<desc id="desc507">CBufNetBase connection</desc>
 			
 			
-			<rect id="rect509" height="12.252" width="104" y="540.5" class="st7"></rect>
-			<text id="text511" y="549.03003" x="4" class="st2">CBufNetBase connection</text>		</g><g id="g519" transform="translate(566.93 -20.299)">
+			<rect class="st7" y="540.5" width="104" height="12.252" id="rect509"></rect>
+			<text class="st2" x="4" y="549.03003" id="text511">CBufNetBase connection</text>		</g><g transform="translate(566.93 -20.299)" id="g519">
 			<title id="title515">Line connector.25</title>
 			
 				
 			
-			<path id="path517" d="m0 552.76h39.91" class="st16"></path>
-		</g><g id="g529" transform="translate(618.84 -14.173)">
+			<path class="st16" d="m0 552.76h39.91" id="path517"></path>
+		</g><g transform="translate(618.84 -14.173)" id="g529">
 			<title id="title521">Sheet.54</title>
 			<desc id="desc523">CUnified connection</desc>
 			
 			
-			<rect id="rect525" height="12.252" width="104" y="540.5" class="st7"></rect>
-			<text id="text527" y="549.03003" x="4" class="st2">CUnified connection</text>		</g>
+			<rect class="st7" y="540.5" width="104" height="12.252" id="rect525"></rect>
+			<text class="st2" x="4" y="549.03003" id="text527">CUnified connection</text>		</g>
 <metadata id="metadata531">login_system</metadata></svg>
