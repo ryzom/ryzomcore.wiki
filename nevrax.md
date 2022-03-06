@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-06T03:33:25.793Z
+date: 2022-03-06T03:34:05.204Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -35,9 +35,9 @@ The official NeL chat system is on IRC. Feel free to come if you have some quest
 
 You can find more informations about the freenode irc network here.
 
-Server: irc.freenode.net
+Server: ~~irc.freenode.net~~
 
-Channel: #nel
+Channel: ~~#nel~~
 
 # NeL General Documentation
 
