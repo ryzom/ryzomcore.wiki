@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-05T22:16:04.709Z
+date: 2022-03-06T03:17:02.871Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -12,6 +12,7 @@ dateCreated: 2019-11-25T01:12:37.825Z
 - *https://web.archive.org/web/20030327000110/http://www.nevrax.org/*
 - *https://web.archive.org/web/20030505230219/http://www.nevrax.org/docs/*
 - *https://web.archive.org/web/\*/http://www.nevrax.org/tikiwiki/img/wiki_up/\**
+- *https://web.archive.org/web/20061213093621/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLDocumentations*
 
 # Other Pages
 
