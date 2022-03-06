@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-06T07:36:53.207Z
+date: 2022-03-06T08:00:09.776Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -70,7 +70,7 @@ Channel: ~~#nel~~
 * [Rendering strings](font_howto)
 * [Sound Library](nel_sound)
 * [How to create landscape tile bank](tile_bank) ★★★
-* [How to create 3d NeL object](nel_3d_object) (doc written by Jean Philippe Neuser) ★★★
+* [How to create 3d NeL object](nel_3d_object) (doc written by Jean Philippe Neuser) ★
 
 # NeL AI Library
 
