@@ -2,7 +2,7 @@
 title: How to create collisions in a landscape
 description: 
 published: true
-date: 2022-03-06T08:52:27.636Z
+date: 2022-03-06T09:44:46.065Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:57:14.531Z
@@ -43,7 +43,7 @@ Copy the original snowball.gr and snowballs.rbank files from /snowballs/data/pac
   * Load a .max Zone file
   * Create a mesh
   * Export its .shape file in /snowballs/data/shapes
-  * Select the whole scenery objects and export the instance group file, replacing the old /snowballs/data/zone/<zone>.ig file
+  * Select the whole scenery objects and export the instance group file, replacing the old /snowballs/data/zone/\<zone\>.ig file
   * Create an interior collision mesh (explained hereafter)
   * Create an exterior collision mesh (explained hereafter)
   * Select all the collision meshes and export the collisions (Utilities / NeL Export / Export collisions), point to the /build_gamedata/processes/rbank/cmb/ directory
