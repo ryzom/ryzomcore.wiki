@@ -2,7 +2,7 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2022-03-06T08:49:56.111Z
+date: 2022-03-06T09:35:42.004Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:54:30.698Z
@@ -14,6 +14,7 @@ dateCreated: 2019-11-24T11:54:30.698Z
 
 * [NeL Misc](misc): General library handling system abstraction. Implements threading, file serialization, general utility classes specific to game development, and other common features.
 * [NeL Net](net): Network messaging library for distributed services.
+* [NeL Web](web): Web technologies utility library. HTTP, etc.
 * [NeL 3D](3d): The 3D engine. Landscape, LOD, clusters, etc.
 * [NeL Sound](sound): Sound engine. 3D sound positioning, portals and clusters, filters and reverb effects, etc.
 * [NeL Georges](georges): Leveldesign sheet editing library.
