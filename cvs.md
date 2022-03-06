@@ -2,7 +2,7 @@
 title: NeL CVS Archive
 description: 
 published: true
-date: 2022-03-05T07:20:38.257Z
+date: 2022-03-06T02:15:13.552Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:11:56.154Z
@@ -50,3 +50,7 @@ dateCreated: 2022-03-05T01:11:56.154Z
 # NeLNS
 
 * [NeLNS (Nevrax Library Network Services)](nelns) ★
+
+# Ryzom
+
+* [MP Generator](ryzom/mp_generator)
