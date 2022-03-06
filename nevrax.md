@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-06T09:42:13.577Z
+date: 2022-03-06T09:44:13.061Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -143,9 +143,8 @@ Channel: ~~#nel~~
 # NeL PACS Library
 
 * [Features](features_nel_pacs)
-* [How to create collisions in a landscape](creating_landscape_collisions) (doc written by Philippe Lamoureux) ★★★
+* [How to create collisions in a landscape](creating_landscape_collisions) (doc written by Philippe Lamoureux) <!-- LandscapeCollisions --> ★★★
 * [NeLPacs](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLPacs "NeL Pacs Library")
-* [Landscape Collisions](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=LandscapeCollisions "How to create collisions in a landscape")
 
 # NeL Sound Library
 
