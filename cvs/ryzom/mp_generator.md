@@ -2,7 +2,7 @@
 title: MP Generator
 description: 
 published: true
-date: 2022-03-06T02:24:38.768Z
+date: 2022-03-06T02:27:09.163Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T02:24:38.768Z
@@ -19,8 +19,8 @@ dateCreated: 2022-03-06T02:24:38.768Z
 - Verify that your **L:\\Moulinette MP\\raw_material_generation.cfg** is correct, especially for the variables
   - LevelDesignPath = "L:\\"
   - TranslationPath = "R:\\code\\ryzom\\translation\\" 
-  > The cfg is replaced each time you copy it from **\\\\server\\code\\**... => you may have to change this line if necessary (if you don't have a R:)
-  {.is-warning}
+> The cfg is replaced each time you copy it from **\\\\server\\code\\**... => you may have to change this line if necessary (if you don't have a R:)
+{.is-warning}
 - execute mp_generator.exe in this dir
 - Look log.log for any possible error.
 - Check Files To Commit (see below)
