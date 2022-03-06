@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-06T09:32:15.121Z
+date: 2022-03-06T09:42:13.577Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -149,5 +149,4 @@ Channel: ~~#nel~~
 
 # NeL Sound Library
 
-* [Sound Library](nel_sound)
-* [NeLSound](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLSound "NeL Sound library")
+* [Sound Library](nel_sound) <!-- NeLSound -->
