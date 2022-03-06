@@ -2,33 +2,33 @@
 title: Repository History
 description: 
 published: true
-date: 2022-03-06T04:19:23.403Z
+date: 2022-03-06T04:25:01.359Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T04:11:09.200Z
 ---
 
 
-The original NeL CVS was a subset of the Ryzom CVS used at Nevrax. This subset forked to OpenNeL. A subset of the full repository was brought in when the project renamed to Ryzom Core. A private fork for the server was kept by Winch Gate for some time.
+The original NeL CVS was a subset of the Ryzom CVS used at Nevrax. This subset forked to OpenNeL. A subset of the full repository was brought in when the project renamed to Ryzom Core. A private fork for the server was kept by Winch Gate for some time, which remains as a separate server repository that complicates merges.
 
 @startuml
 node "NeL CVS" as NeLCVS
 node "Ryzom CVS" as RyzomCVS
-RyzomCVS -> NeLCVS
+RyzomCVS -l-> NeLCVS
 node "OpenNeL SVN" as OpenNeLSVN
-NeLCVS -> OpenNeLSVN
+NeLCVS -d-> OpenNeLSVN
 node "Ryzom Core SVN" as RyzomCoreSVN
 node "Ryzom Private SVN" as RyzomPrivateSVN
-OpenNeLSVN -> RyzomCoreSVN
-RyzomCVS -> RyzomCoreSVN
-RyzomCVS -> RyzomPrivateSVN
+OpenNeLSVN -d-> RyzomCoreSVN
+RyzomCVS ---> RyzomCoreSVN
+RyzomCVS -d-> RyzomPrivateSVN
 node "Ryzom Core Hg" as RyzomCoreHg
 node "Ryzom Server Hg" as RyzomServerHg
-RyzomCoreSVN -> RyzomCoreHg
-RyzomPrivateSVN -> RyzomServerHg
+RyzomCoreSVN -d-> RyzomCoreHg
+RyzomPrivateSVN -d-> RyzomServerHg
 node "Ryzom Core Git" as RyzomCoreGit
 node "Ryzom Forge Server Git" as RyzomForgeServerGit
-RyzomCoreHg -> RyzomCoreGit
-RyzomServerHg -> RyzomForgeServerGit
-RyzomForgeServerGit -> RyzomCoreGit
+RyzomCoreHg -d-> RyzomCoreGit
+RyzomServerHg -d-> RyzomForgeServerGit
+RyzomForgeServerGit -l-> RyzomCoreGit
 @enduml
