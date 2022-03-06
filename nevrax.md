@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-06T22:08:50.939Z
+date: 2022-03-06T22:11:39.002Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -62,7 +62,7 @@ Channel: ~~#nel~~
 
 ## Misc
 
-* [How to contribute to NeL](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=ContributeToNeL "How to contribute to NeL")
+* [How to contribute to NeL](ContributeToNeL)
 * [File Extensions](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=FileExtensions "Filename extensions")
 * [Coding Conventions](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CodingConventions "Coding and presentation conventions")
 * [Caching Time Critical Data](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CachingTimeCriticalData "no description")
