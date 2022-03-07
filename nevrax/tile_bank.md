@@ -2,11 +2,14 @@
 title: The tile banks used in NeL landscape
 description: 
 published: true
-date: 2022-03-06T08:53:15.170Z
+date: 2022-03-07T08:41:54.168Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:49:26.559Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 A NeL tile bank is a binary file in which is stored bitmap filenames that are used to map the landscape.
 
