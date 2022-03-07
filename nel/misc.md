@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2022-03-07T11:32:32.757Z
+date: 2022-03-07T11:33:10.734Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-26T05:42:01.653Z
@@ -44,7 +44,7 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 
 # Maths
 * Quaternion classes for quaternion maths
-* Matrix classes for 3d maths
+* Matrix classes for 3D maths
 * 2D and 3D vector classes in integer, single precision and double precision float implementations
 * Plane class with associated functionality - projection of vector onto plane, polygon or line segment clipping against plane, etc.
 * Bounding box and bounding sphere implementations with 1001 associated utility routines
