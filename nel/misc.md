@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2022-03-07T10:45:59.830Z
+date: 2022-03-07T10:54:04.773Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-26T05:42:01.653Z
@@ -10,7 +10,7 @@ dateCreated: 2019-11-26T05:42:01.653Z
 
 
 # Basics
-* [Handling Command Line Options](cmd_args)
+* [Handling Command Line Options](cmd_args) *(TODO)*
 * [Using Logging](log)
 * [Using Config Files](config)
 * [Basic Debugging](debug_basics)
