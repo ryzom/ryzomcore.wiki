@@ -2,11 +2,14 @@
 title: How to create collisions in a landscape
 description: 
 published: true
-date: 2022-03-06T09:44:46.065Z
+date: 2022-03-07T08:42:26.150Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:57:14.531Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 _Archived from https://web.archive.org/web/20030609155621/http://www.nevrax.org/docs/contrib/creating_landscape_collisions.html_
 
