@@ -2,18 +2,18 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-07T09:34:41.716Z
+date: 2022-03-07T09:35:26.222Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
 ---
 
 [19365918](19365918) Hello world
-[19365962](19365962)
-[19365966](19365966)
-[19366046](19366046)
-[24674306](24674306)
-[27197446](27197446)
+[19365962](19365962) Building land created with the world editor using the build pipeline ( WIP )
+[19365966](19365966) Character Creation (WIP)
+[19366046](19366046) Official Ryzom Client for GNU/Linux
+[24674306](24674306) GSoC14:Ryzom App Improvements
+[27197446](27197446) Account Management System:Achievements Plugin Hooks
 [3ds-Max-on-Linux_25460750](3ds-Max-on-Linux_25460750)
 [Account-Management-System_13729793](Account-Management-System_13729793)
 [Add-Armor-Part-Item_884934](Add-Armor-Part-Item_884934)
