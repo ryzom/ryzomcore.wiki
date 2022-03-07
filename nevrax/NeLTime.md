@@ -2,11 +2,14 @@
 title: Time system
 description: 
 published: true
-date: 2022-03-07T08:32:10.940Z
+date: 2022-03-07T08:40:38.996Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T08:32:10.940Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 # Introduction  
 This page will describe all classes related to the time on NeL. All these classes are in the NeLMisc library.  
