@@ -2,11 +2,14 @@
 title: NeL extentions
 description: 
 published: true
-date: 2022-03-06T22:17:08.790Z
+date: 2022-03-07T08:41:38.081Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:44:22.134Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 This document briefly describes the different filename extensions used and/or created by Nevrax for their library. If you have any suggestion, missing extention, please report to us
 
