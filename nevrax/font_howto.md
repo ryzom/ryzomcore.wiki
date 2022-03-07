@@ -2,11 +2,14 @@
 title: How to compute and render strings
 description: 
 published: true
-date: 2022-03-06T08:52:36.269Z
+date: 2022-03-07T08:41:47.375Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T07:42:13.622Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 ### Summary
 
