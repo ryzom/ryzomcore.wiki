@@ -2,11 +2,14 @@
 title: How to log information (for debugging purpose)
 description: 
 published: true
-date: 2022-03-06T08:52:41.863Z
+date: 2022-03-07T08:40:28.979Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T03:43:16.861Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 This document explains how to log some information (into the screen, into a file or to a logging server), e.g. in order to debug your code.
 
@@ -79,12 +82,12 @@ How to log a string without repeating the header ? Use the methods of [NLMISC::
 Example :
  ```
  NLMISC::DebugLog.displayNL ( "Dump of Values :" );
- for ( int j=0; j!=[height](https://web.archive.org/web/20030807190155/http://www.nevrax.org/docs/doxygen/nel/driver__opengl__extension__def_8h.html#a390); ++j )
+ for ( int j=0; j!=height; ++j )
  {
-     for ( int i=0; i!=[width](https://web.archive.org/web/20030807190155/http://www.nevrax.org/docs/doxygen/nel/driver__opengl__extension__def_8h.html#a389); ++i )
+     for ( int i=0; i!=width; ++i )
      {
          NLMISC::DebugLog.displayRaw( "%d ", Values[j][i] );
      }
      NLMISC::DebugLog.displayRawNL( ": line %d", j );
  }
- ``
+ ```
