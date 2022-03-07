@@ -2,11 +2,17 @@
 title: Application Contexts
 description: 
 published: true
-date: 2022-03-07T10:56:36.315Z
+date: 2022-03-07T11:02:26.813Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:56:36.315Z
 ---
+
+> This piece of documentation is quite old. Please help review it!
+{.is-warning}
+
+> The below explanation is largely wrong, at least on the Windows part. The issue is that under Windows we build NeL as static libraries, and then create multiple DLLs (as plugins) and executables. Each with their own static copy of the NeL libraries. Meaning, each shared library has their own static copy of the NeL library. Under Linux we are either building completely static executables, or building NeL entirely as dynamic libraries. The way NeL mixes static and dynamic builds for plugins is really a big no-no.
+{.is-danger}
 
 Having discussed the pure NeL library system in the section above it is now important to discuss the application context system and safe singletons. Applicaiton contexts are a way for objects to traverse address spaces via relocation. Most Unix systems such as Linux use Position Indenendent Code (PIC) as a method to ensure that an application and all of its shared libraries are operating in the same address space. In overly simple terms when Linux loads a shared library it automatically relocates the symbols address spaces.
 
@@ -115,3 +121,5 @@ int main()
 	nlinfo("set the string to: %s", CStringGetter::getInstance().getString().c_str());
 }
 ```
+
+[Source](https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes)
