@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2022-03-07T11:33:10.734Z
+date: 2022-03-07T11:36:45.853Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-26T05:42:01.653Z
@@ -14,13 +14,13 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 
 # Console, Configuration, and Debugging
 * [Handling Command Line Options](cmd_args) *(TODO)*
-* [Using Logging](log): Debugging macros (assertions, debugging information, warnings,...) w/ link to displayers
-* [Console Commands](console_command): This system is handy for managing a command line at run time.
+* [Using Logging](log): Debugging macros (assertions, debugging information, warnings,...) linked to displayers
+* [Console Commands](console_command): This system is handy for managing a command line at run time
 * [Console Variables](console_variable)
 * [Basic Debugging](debug_basics)
-* [Custom Logging](log_custom): Displayer system which abstracts the displayer (may be stdout, a file, a console window, etc.)
-* A log message management system based on displayers. Provides message filtering functionality and support for multiple simultaneous displayers.
-* [Using Config Files](config): A configuration file loading and management system capable of detecting changes to configuration
+* [Custom Logging](log_custom): Abstracted displayer system (may be stdout, a file, a console window, etc.)
+* Log filtering functionality.
+* [Using Config Files](config): A configuration file system capable of detecting and reloading changes to configuration
 
 # Unicode and Internationalization
 * [String Utilities](string): Unicode string management
@@ -38,7 +38,7 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 * [Events and Managing Input](events_input): Generalised event management system (c/f windows) used for input (keyboard, mouse, etc)
 * System information retrieval (retrieves info on the system OS, processor, RAM)
 * [Time Tools](timer): OS independent time retrieval (retrieves time from local machine's clock)
-* [Threading](threading): OS independent thread & mutex management with Posix and Windows implementations
+* [Threading](threading): OS independent thread & mutex management with POSIX and Windows implementations
 * [Library Loading](dynamic_libraries)
 * [Application Contexts](app_context)
 
