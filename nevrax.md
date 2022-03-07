@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-07T09:19:29.116Z
+date: 2022-03-07T09:21:40.816Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -61,7 +61,6 @@ Channel: ~~#nel~~
 
 * [How to contribute to NeL](ContributeToNeL)
 * [Nel Coding and presentation conventions](codinghowto) <!-- CodingConventions -->
-* [Caching Time Critical Data](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CachingTimeCriticalData "no description")
 * [NeL Sample descriptions](NeLSamples)
 
 # NeL Misc
@@ -95,6 +94,7 @@ Channel: ~~#nel~~
 * [Viewing NeL 3D data](ObjectViewer)
 * [Rendering strings](font_howto)
 * [How to create landscape tile bank](tile_bank) ★★★
+* [Caching Time Critical Data](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CachingTimeCriticalData "no description")
 * [How to create 3D NeL object](nel_3d_object) (doc written by Jean Philippe Neuser) ★
 * [NeL3D](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeL3D "NeL 3D library")
 * [Tile Bank](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=TileBank "no description")
