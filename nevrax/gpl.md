@@ -2,11 +2,14 @@
 title: License
 description: 
 published: true
-date: 2022-03-06T08:52:39.140Z
+date: 2022-03-07T08:39:41.218Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T03:23:44.721Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 ## NeL License
 
