@@ -2,7 +2,7 @@
 title: Nel Network Library
 description: 
 published: true
-date: 2022-03-07T08:40:49.449Z
+date: 2022-03-07T08:45:33.292Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T03:30:16.122Z
@@ -37,6 +37,43 @@ Target Platforms
 The Nevrax team expect to run GNU/Linux servers for their first product. As such, GNU/Linux is the primary target operating system.
 
 NeL Net is currently tested on GNU/Linux and Microsoft Windows NT platforms.
+
+# Features  
+
+## General Features  
+
+* A layer based architecture with API access to every layer
+* Client application API
+* Encapsulation of process of connection to Shard Front End
+* Encapsulation of buffering and data transmission to Shard Front End
+* Encapsulation of reception and decoding of messages within data packets received from shard
+* Current implementation is based on TCP/IP  
+
+## Shard Back End application ('service') Framework and API  
+
+* Framework for developing new services
+* Abstraction of inter-service connections with disconnection and reconnection management
+* Management of transmission of messages to other services (with buffering)
+* Management of reception and treatment of messages from other services (with buffering)
+* Management of time synchronisation
+* Management of log messages with consolidation and filtering tools
+* Centralised shard administration and management
+* Current implementation is based on TCP/IP  
+
+## Shard Front End application API  
+
+* All features pertaining to back end services
+* Multi-threaded client-communication management for large numbers of client connections
+* Separation of incoming messages from the shard back end and incoming messages from clients
+* Login authentication
+* Mechanisms for monitoring growth of output data packets to the application program
+* Current implementation is based on TCP/IP  
+
+## Login / logout management  
+
+* Automated system fo registration of shards with Login Manager
+* API for connection of client application to Login Manager, for login and password authentication and for valid shard list retrieval by the client.
+* API for selection of a shard (for an authenticated user), selection of least loaded front end server on the shard for client connection and secure system for establishing the client connection.
 
 Statement of requirements
 =========================
