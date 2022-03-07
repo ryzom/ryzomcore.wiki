@@ -2,11 +2,14 @@
 title: Frequently Asked Questions
 description: 
 published: true
-date: 2022-03-06T08:52:33.186Z
+date: 2022-03-07T08:39:31.066Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:23:57.020Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 Welcome to the Nevrax FAQ! The intent of this document is to answer many of the recurring questions that appear on the NeL mailing list. It is also intended to serve as a repository of information for people who want to know more about NeL.
 
