@@ -2,7 +2,7 @@
 title: How to deal with events
 description: 
 published: true
-date: 2022-03-06T08:52:30.361Z
+date: 2022-03-07T08:34:45.822Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T08:27:26.607Z
@@ -22,12 +22,14 @@ The interface provides a callback. A listener must implements this interface. Ex
 
 In the following example, the listener is supposed to have been added to an event server along with the event type EventCharId:
 
+```c++
 CCallback cb;
-server.addListener ([EventCharId](https://web.archive.org/web/20030609165752/http://www.nevrax.org/docs/doxygen/nel/namespaceNLMISC.html#a254), &cb);
+server.addListener (EventCharId, &cb);
 
 When this callback is called whith such event it prints the char :
-
 ```
+
+```c++
 class CCallback : public IEventListener
 {
 	virtual void operator ()(const CEvent& event)
@@ -68,7 +70,7 @@ Here is an example of the use of the special listener CEventListenerAsync (defin
 
 Rq : This listener stores key states : if a key is pressed its value is on, else it's off.
 
-```
+```c++
 // declaring a listener
 CEventListenerAsync asyncListener;
 
@@ -99,7 +101,7 @@ asyncListener.removeFromServer(Server);
 
 Notes about the listener CEventListenerAsync : this listener adds two types of event to a server : EventKeyUpId and EventKeyDownId.
 
-```
+```c++
 void CEventListenerAsync::addToServer (CEventServer& server)
 {
 	server.addListener (EventKeyUpId, this);
@@ -109,7 +111,7 @@ void CEventListenerAsync::addToServer (CEventServer& server)
 
 The remove method is similar to add method, we must precise both event id and listener to be removed.
 
-```
+```c++
 void CEventListenerAsync::removeFromServer (CEventServer& server)
 {
 	server.removeListener (EventKeyUpId, this);
