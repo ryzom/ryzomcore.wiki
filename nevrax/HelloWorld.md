@@ -2,11 +2,14 @@
 title: A Sample Hello World Client
 description: 
 published: true
-date: 2022-03-06T22:10:30.141Z
+date: 2022-03-07T08:39:57.513Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T22:10:30.141Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 A very minimal client example can be created that will print the text "Hello, World!" in the upper left of the screen. The program expects to be run from the Snowballs bin directory (it needs a font from the data directory, as well as a bunch of the dll's).  
   
