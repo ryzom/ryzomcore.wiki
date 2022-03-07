@@ -2,11 +2,14 @@
 title: NeL General Documentation: Introduction
 description: 
 published: true
-date: 2022-03-05T02:38:12.803Z
+date: 2022-03-07T08:38:30.606Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:19:03.584Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 _Archived from https://web.archive.org/web/20030629213041/http://nevrax.org/docs/features_nel.php3_
 
