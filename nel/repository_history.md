@@ -2,7 +2,7 @@
 title: Repository History
 description: 
 published: true
-date: 2022-03-06T08:52:12.303Z
+date: 2022-03-07T07:50:53.335Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T04:11:09.200Z
@@ -16,14 +16,12 @@ node "Ryzom CVS" as RyzomCVS
 RyzomCVS -l-> NeLCVS
 node "OpenNeL SVN" as OpenNeLSVN
 NeLCVS -d-> OpenNeLSVN
-node "Ryzom Core SVN" as RyzomCoreSVN
 node "Ryzom Private SVN" as RyzomPrivateSVN
-OpenNeLSVN -d-> RyzomCoreSVN
-RyzomCVS ---> RyzomCoreSVN
 RyzomCVS -d-> RyzomPrivateSVN
 node "Ryzom Core Hg" as RyzomCoreHg
-node "Ryzom Server Hg" as RyzomServerHg
-RyzomCoreSVN -d-> RyzomCoreHg
+node "Ryzom Private Server Hg" as RyzomServerHg
+RyzomPrivateSVN -> RyzomCoreHg
+OpenNeLSVN -d-> RyzomCoreHg
 RyzomPrivateSVN -d-> RyzomServerHg
 RyzomCoreHg ...-r-> RyzomServerHg
 node "Ryzom Core Git" as RyzomCoreGit
@@ -37,4 +35,4 @@ Revision history was unfortunately not retained during the transition from CVS t
 
 Currently, the Ryzom Core repository contains everything, but the private Server repository is still being used by Winch Gate for some stupid reasons, so we have to merge in their useless changes manually every so often.
 
-Ryzom Core is upstream from the commercial Ryzom game in the repository commit hierarchy. Commit branches based on the downstream commercial fork will generally not make it into the open source release.
+Ryzom Core is upstream from the commercial Ryzom game in the repository commit hierarchy. Commit branches based on the downstream commercial Ryzom fork will generally not make it into the open source release without significant efforts. Changes based on the latest Ryzom Core 4 branch (**core4**) can be merged into the commercial game directly (using the **feature/core4-atys** branch).
