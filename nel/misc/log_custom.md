@@ -2,7 +2,7 @@
 title: Custom Logging
 description: 
 published: true
-date: 2022-03-07T11:04:17.869Z
+date: 2022-03-07T13:54:31.602Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T11:04:17.869Z
@@ -21,7 +21,7 @@ Then, you can attach some displayers to the global loggers (NLMISC::CLog objects
 * NLMISC::CFileDisplayer is for a file.
 * NLMISC::CMsgBoxDisplayer is for a message box.
 * NLNET::CNetDisplayer is for a logging server (see CLogService in the nelns documentation).
-* You can can create your own displayer, in order to print the logged text onto a new target (for example, see the class CChatDisplayer in Snowballs 0.2) or to customize the filter on the header.
+* You can can [create your own displayer](./log_displayer_custom), in order to print the logged text onto a new target (for example, see the class CChatDisplayer in Snowballs 0.2) or to customize the filter on the header.
 
 Example (we assume CNetDisplayer allows to log via the network):
 
