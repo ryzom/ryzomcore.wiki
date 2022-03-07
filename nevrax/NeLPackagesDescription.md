@@ -2,11 +2,14 @@
 title: Nevrax Packages
 description: 
 published: true
-date: 2022-03-06T09:21:01.582Z
+date: 2022-03-07T08:39:47.510Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T09:21:01.582Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 [NeL](https://web.archive.org/web/20071028144717/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeL "no description") + basic tools under GNU/GPL licenses
 --------------------------------------------------------------------------------------------------------------------------------------------------------------\
