@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2022-03-07T11:18:35.880Z
+date: 2022-03-07T11:20:27.194Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-26T05:42:01.653Z
@@ -48,7 +48,7 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 * System for management of internationaly localised text
 * OS independent time retrieval (retrieves time from local machine's clock)
 
-# Miscelaneous 3D primitives & Utilities
+# Miscellaneous 3D primitives & Utilities
 
 * Bounding box and bounding sphere implementations with 1001 associated utility routines
 * Complete implementation of different formats of RGBA colour representations
@@ -70,3 +70,8 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 * Functionality for loading and treating bitmaps of different formats
 * A system for queuing tasks for threads to process. This system is handy for things like background loading.
 * Complete implementation of arbitrary sized bit arrays
+
+# Sources
+
+* https://web.archive.org/web/20070418012757/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLMisc
+* https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes
