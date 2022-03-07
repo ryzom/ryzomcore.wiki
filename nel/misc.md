@@ -2,13 +2,13 @@
 title: NeL Misc
 description: 
 published: true
-date: 2022-03-07T11:39:11.371Z
+date: 2022-03-07T13:19:52.075Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-26T05:42:01.653Z
 ---
 
-The NeL Misc library contains all the core types and functionality and utilities necessary to use the Net, 3D or PACS libraries.
+The NeL Misc library contains all the core types, functionality and utilities necessary to use the Net, 3D or PACS libraries.
 
 It also includes a handful of handy utilities that don't belong in any of the other libraries.
 
