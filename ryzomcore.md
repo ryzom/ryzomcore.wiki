@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-07T09:42:48.902Z
+date: 2022-03-07T09:46:23.390Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -12,12 +12,19 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [19365918](19365918) Hello world
 [Coding-Standards_884836](Coding-Standards_884836)
 [Contact-Us_884829](Contact-Us_884829)
+[Contributing-to-Ryzom_4096022](Contributing-to-Ryzom_4096022)
+[Developer-Guide_24248353](Developer-Guide_24248353)
+[Developers-FAQ_884831](Developers-FAQ_884831)
 
 ## Misc
 [Config-Files_19365964](Config-Files_19365964)
 
 ## 3D
 [3ds-Max-on-Linux_25460750](3ds-Max-on-Linux_25460750)
+[Converting-Assets-to-COLLADA_19365975](Converting-Assets-to-COLLADA_19365975)
+[Creating-A-Tile-Bank_884912](Creating-A-Tile-Bank_884912)
+[Custom-3D-Mesh-Node_19366019](Custom-3D-Mesh-Node_19366019)
+[Diffuse-tiles_19365942](Diffuse-tiles_19365942)
 
 ## Net
 [Chat-Sample_19365915](Chat-Sample_19365915)
@@ -29,16 +36,29 @@ dateCreated: 2019-11-25T02:38:16.541Z
 
 ## Build Pipeline
 [Build-Pipeline-V3-Wishlist_19365959](Build-Pipeline-V3-Wishlist_19365959)
+[Exporter-Editor-Design-Document_27197444](Exporter-Editor-Design-Document_27197444)
+[File-Conversion-Graph_15925256](File-Conversion-Graph_15925256)
+[Gamedata-Build-Pipeline_19365957](Gamedata-Build-Pipeline_19365957)
+
+## Georges
+[Georges-Editor-Qt_884893](Georges-Editor-Qt_884893)
+[Georges_884891](Georges_884891)
 
 ## Hacks
 [BNP-File-Manager_884897](BNP-File-Manager_884897)
 
 # GSoC
 [24674306](24674306) GSoC14:Ryzom App Improvements
+[GSoC-Application-Template_19366040](GSoC-Application-Template_19366040)
+[GSoC-for-Ryzom-Core_19366036](GSoC-for-Ryzom-Core_19366036)
+[GSoC-Writing-Proposals_19366038](GSoC-Writing-Proposals_19366038)
+[GSoC2009_19365982](GSoC2009_19365982)
+[GSOC_19365993](GSOC_19365993)
 
 # Ryzom Core
 ## Web
 [Admin-Guide_884895](Admin-Guide_884895)
+[Database-Structure_11075587](Database-Structure_11075587)
 
 ## Compile
 [19366046](19366046) Official Ryzom Client for GNU/Linux
@@ -52,6 +72,19 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [CMake-Options_884903](CMake-Options_884903)
 [Compilation-Benchmark_19365940](Compilation-Benchmark_19365940)
 [Compiling-With-Code-Blocks_19365973](Compiling-With-Code-Blocks_19365973)
+[Create-External-Libs_19365977](Create-External-Libs_19365977)
+[Creating-a-Client_19365895](Creating-a-Client_19365895)
+[Creating-Your-Own-Game-Using-Ryzom-Core_884852](Creating-Your-Own-Game-Using-Ryzom-Core_884852)
+[crosscompile-osx-on-ubuntu_19366065](crosscompile-osx-on-ubuntu_19366065)
+[Debian-Packaging_19366023](Debian-Packaging_19366023)
+[Getting-Source_884833](Getting-Source_884833)
+[GetYourOwnWorld_19366001](GetYourOwnWorld_19366001)
+
+## Builds
+[Downloads_24248367](Downloads_24248367)
+[Downloads-for-Linux_1409028](Downloads-for-Linux_1409028)
+[Downloads-for-Mac_1409030](Downloads-for-Mac_1409030)
+[Downloads-for-Windows_1409026](Downloads-for-Windows_1409026)
 
 ## Graphics
 [Animation-Name-Structure_19365955](Animation-Name-Structure_19365955)
@@ -68,11 +101,13 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Adding-new-land_19365953](Adding-new-land_19365953)
 [Adding-A-New-Continent_19365945](Adding-A-New-Continent_19365945)
 [Adding-Buildings_19365951](Adding-Buildings_19365951)
+[Creating-New-Land-Files-with-OVQt_15925286](Creating-New-Land-Files-with-OVQt_15925286)
 
 ## Gameplay
 [Adding-In-Game-Titles_884921](Adding-In-Game-Titles_884921)
 [Adding-Factions-and-Tribe_884931](Adding-Factions-and-Tribe_884931)
 [Brick-Parameters-for-Magic-Actions_9404505](Brick-Parameters-for-Magic-Actions_9404505)
+[Editing-character-speed_9404520](Editing-character-speed_9404520)
 
 ## Leveldesign
 [Add-Armor-Part-Item_884934](Add-Armor-Part-Item_884934)
@@ -84,6 +119,9 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Adding-quests_884937](Adding-quests_884937)
 [Changing-or-Setting-a-Mission-Icon_15073284](Changing-or-Setting-a-Mission-Icon_15073284)
 [Configuring-NPC-Chat-Parameters_15925291](Configuring-NPC-Chat-Parameters_15925291)
+[Creating-Named-Items_884909](Creating-Named-Items_884909)
+[Creating-Spires_5013521](Creating-Spires_5013521)
+[Gamedev-Interfaces-Encyclopedia_19365999](Gamedev-Interfaces-Encyclopedia_19365999)
 
 ## Troubleshooting
 [Client-Connect-Errors_3801115](Client-Connect-Errors_3801115)
@@ -97,44 +135,10 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Configuring-Ryzom-Ring-Server_4096003](Configuring-Ryzom-Ring-Server_4096003)
 [Configuring-the-Character-Achievement-App_5013536](Configuring-the-Character-Achievement-App_5013536)
 [Connecting-to-the-Shard-From-the-Internet-and-LAN_15925252](Connecting-to-the-Shard-From-the-Internet-and-LAN_15925252)
+[Creating-and-Deploying-Patches-with-Patch-Gen_15925281](Creating-and-Deploying-Patches-with-Patch-Gen_15925281)
+[Everything-Server-Ubuntu_19365997](Everything-Server-Ubuntu_19365997)
 
 # Unsorted
-[Contributing-to-Ryzom_4096022](Contributing-to-Ryzom_4096022)
-[Converting-Assets-to-COLLADA_19365975](Converting-Assets-to-COLLADA_19365975)
-[Create-External-Libs_19365977](Create-External-Libs_19365977)
-[Creating-a-Client_19365895](Creating-a-Client_19365895)
-[Creating-A-Tile-Bank_884912](Creating-A-Tile-Bank_884912)
-[Creating-and-Deploying-Patches-with-Patch-Gen_15925281](Creating-and-Deploying-Patches-with-Patch-Gen_15925281)
-[Creating-Named-Items_884909](Creating-Named-Items_884909)
-[Creating-New-Land-Files-with-OVQt_15925286](Creating-New-Land-Files-with-OVQt_15925286)
-[Creating-Spires_5013521](Creating-Spires_5013521)
-[Creating-Your-Own-Game-Using-Ryzom-Core_884852](Creating-Your-Own-Game-Using-Ryzom-Core_884852)
-[crosscompile-osx-on-ubuntu_19366065](crosscompile-osx-on-ubuntu_19366065)
-[Custom-3D-Mesh-Node_19366019](Custom-3D-Mesh-Node_19366019)
-[Database-Structure_11075587](Database-Structure_11075587)
-[Debian-Packaging_19366023](Debian-Packaging_19366023)
-[Developer-Guide_24248353](Developer-Guide_24248353)
-[Developers-FAQ_884831](Developers-FAQ_884831)
-[Diffuse-tiles_19365942](Diffuse-tiles_19365942)
-[Downloads-for-Linux_1409028](Downloads-for-Linux_1409028)
-[Downloads-for-Mac_1409030](Downloads-for-Mac_1409030)
-[Downloads-for-Windows_1409026](Downloads-for-Windows_1409026)
-[Downloads_24248367](Downloads_24248367)
-[Editing-character-speed_9404520](Editing-character-speed_9404520)
-[Everything-Server-Ubuntu_19365997](Everything-Server-Ubuntu_19365997)
-[Exporter-Editor-Design-Document_27197444](Exporter-Editor-Design-Document_27197444)
-[File-Conversion-Graph_15925256](File-Conversion-Graph_15925256)
-[Gamedata-Build-Pipeline_19365957](Gamedata-Build-Pipeline_19365957)
-[Gamedev-Interfaces-Encyclopedia_19365999](Gamedev-Interfaces-Encyclopedia_19365999)
-[Georges-Editor-Qt_884893](Georges-Editor-Qt_884893)
-[Georges_884891](Georges_884891)
-[Getting-Source_884833](Getting-Source_884833)
-[GetYourOwnWorld_19366001](GetYourOwnWorld_19366001)
-[GSoC-Application-Template_19366040](GSoC-Application-Template_19366040)
-[GSoC-for-Ryzom-Core_19366036](GSoC-for-Ryzom-Core_19366036)
-[GSoC-Writing-Proposals_19366038](GSoC-Writing-Proposals_19366038)
-[GSoC2009_19365982](GSoC2009_19365982)
-[GSOC_19365993](GSOC_19365993)
 [GUI-Editor_17825794](GUI-Editor_17825794)
 [Guide_19366003](Guide_19366003)
 [Help-Us-Code_4653060](Help-Us-Code_4653060)
