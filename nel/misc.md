@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2022-03-07T14:11:14.608Z
+date: 2022-03-07T14:14:38.208Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-26T05:42:01.653Z
@@ -66,4 +66,5 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 
 # Sources
 * https://web.archive.org/web/20070418012757/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLMisc
+* https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLDocumentation
 * https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes
