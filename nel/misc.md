@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2022-03-07T13:55:57.503Z
+date: 2022-03-07T13:59:24.346Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-26T05:42:01.653Z
@@ -14,14 +14,14 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 
 # Console, Configuration, and Debugging
 * [Handling Command Line Options](cmd_args) *(TODO)*
-* [Using Logging](log): Debugging macros (assertions, debugging information, warnings,...) linked to displayers
+* [Logging](log): Debugging macros (assertions, debugging information, warnings,...) linked to displayers
+* [Log Displayer](log_displayer): Abstracted displayer system (may be stdout, a file, a console window, etc.)
+* [Custom Logging](log_custom): Support for multiple simultaneous log displayers.
+* [Custom Log Displayer](log_displayer_custom): Create your own log displayer
+* Log filtering functionality.
 * [Console Commands](console_command): This system is handy for managing a command line at run time
 * [Console Variables](console_variable)
 * [Basic Debugging](debug_basics)
-* [Log Displayer](log_displayer): Abstracted displayer system (may be stdout, a file, a console window, etc.)
-* [Custom Logging](log_custom)
-* [Custom Log Displayer](log_displayer_custom): Create your own log displayer
-* Log filtering functionality.
 * [Using Config Files](config): A configuration file system capable of detecting and reloading changes to configuration
 
 # Unicode and Internationalization
