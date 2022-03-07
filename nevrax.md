@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-07T09:04:11.173Z
+date: 2022-03-07T09:06:32.511Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -77,7 +77,7 @@ Channel: ~~#nel~~
 * [Features](features_nel_net)
 * [General Presentation](nelnet) <!-- NeLNet -->
 * [Login system](login_system)
-* [How to create a service](service_howto)
+* [How to create a service (2002)](service_howto)
 * [How to create a service (2004)](NeLService)
 * [Time management](time_system)
 * [Message Recorder](message_recorder)
