@@ -2,7 +2,7 @@
 title: NeL 3d pipeline overview
 description: 
 published: true
-date: 2022-03-07T08:41:29.042Z
+date: 2022-03-07T09:28:39.628Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T07:38:55.277Z
@@ -29,13 +29,13 @@ This traversal must eval the transform's animated value to get the final parent 
 
 This traversal composes each transform's matrix with the parent one to get the final world matrix. This pass is used to perform hierarchical animation of models.
 
-### Load balancing traversal
-
-For each model traversed this traversal evaluates what rendering resources the model requires. It counts the number of primitives that it needs to have rendered and amount of vram used by their textures.
-
 ### View determination and culling traversal
 
 This traversal clips models that are not visible. It uses clusters/portals for interiors and a frustrum clipping for exteriors.
+
+### Load balancing traversal
+
+For each model traversed this traversal evaluates what rendering resources the model requires. It counts the number of primitives that it needs to have rendered and amount of vram used by their textures.
 
 ### Detail animation traversal
 
