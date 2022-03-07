@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-07T12:26:24.914Z
+date: 2022-03-07T13:35:54.366Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -35,7 +35,6 @@ dateCreated: 2019-11-25T02:38:16.541Z
 
 ## Misc
 [NeL-Misc_884863](NeL-Misc_884863)
-[Config-Files_19365964](Config-Files_19365964)
 [Logging-Displayers_19366034](Logging-Displayers_19366034)
 [Logging_19366032](Logging_19366032)
 [Ryzom-Core-Time-Units_15925504](Ryzom-Core-Time-Units_15925504)
@@ -111,6 +110,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Ryzom-Core-Project-Structure_884861](Ryzom-Core-Project-Structure_884861)
 [Ryzom-Core-Technology-Overview_9404465](Ryzom-Core-Technology-Overview_9404465)
 [WIP---Ryzom-Core-Guide_283344898](WIP---Ryzom-Core-Guide_283344898)
+[Config-Files_19365964](Config-Files_19365964)
 
 ## Web
 [Admin-Guide_884895](Admin-Guide_884895)
