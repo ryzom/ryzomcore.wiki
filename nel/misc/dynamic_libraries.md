@@ -2,7 +2,7 @@
 title: Library Loading
 description: 
 published: true
-date: 2022-03-07T10:55:52.730Z
+date: 2022-03-07T14:18:32.615Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:52.730Z
@@ -10,7 +10,7 @@ dateCreated: 2022-03-07T10:55:52.730Z
 
 NeL provides a set of classes and macros to ease the loading and initialization of library loading. This is a system that NeL refers to as "Pure NeL Libraries." The essence of this system is the CLibrary class and the INelLibrary interface. As a client developer (using a pure NeL library) you will use the CLibrary class extensively. As a plugin/module developer you will use the INelLibrary interface. Before you can use a plugin or module you must create it.
 
-### Pure NeL Library Creation
+# Pure NeL Library Creation
 
 Your first step in creating a pure NeL library will be to create the library class that will be loaded. This class inherits from the interface INelLibrary and provides a handful of methods to the library loading mechanism. There are two important methods to be implemented on this class: onLibraryLoaded and onLibraryUnloaded. They both accept a bool for a parameter. This parameter (called firstTime and lastTime, respectively) specifies the order in which this class is loaded and unloaded. Finally there's an important macro that you will need to use called NLMISC_DECL_PURE_LIB - this does the hard work of exporting your library in a manner that the CLibrary class can access it. Here's an example of a pure NeL library:
 
@@ -56,7 +56,7 @@ The method onLibraryUnloaded is called after each unloading/release of the libra
 
 Finally there's the NLMISC_DECL_PURE_LIB macro. You don't really need to know much about this other than that it must be issued in your implementation so that the CLibrary system can access the symbol to load your newly created INelLibrary implementation.
 
-### Pure NeL Library Loading
+# Pure NeL Library Loading
 
 While you may never create a plugin/library using the INelLibrary interface explained above hopefully you will find need to load a plugin using this system. Loading a plugin using the CLibrary system is fairly easy. The system does provide you with a variety of useful utility methods as well. Before we get to the meat of loading a library we should talk about a couple of the utilities that are provided through the static public members of the CLibrary class
 
@@ -120,7 +120,7 @@ int main()
 }
 ```
 
-### Exposing Symbols
+# Exposing Symbols
 
 Having taken the time to load the library does you little good if you have no method of exposing functions from the DLL. In the following example we'll illustrate how you can create an interface to represent your library API, implement the logic, and then expose the ability to create these classes from outside code after loading the library. A couple key concepts to keep in mind is that this technique is based upon your creation function definition existing in your source (client) code and the implementation of this creation function existing within your DLL.
 
@@ -203,7 +203,7 @@ The next step is to name this function - you need to provide a string name, pref
 
 Finally when you're ready to use your new library you will use your CLibrary handle to retrieve the creation function symbol through it's string name and then call it to invoke it's logic, which in this case is to return a new Tool object. The call to getSymbolAddress in the example above and the cast of the resulting object demonstrates this functionality.
 
-### Library Versioning
+# Library Versioning
 
 If this is a library where changes to the API could occur and be shipped with code not recompiled against the import library you will more than likely want to implement library versioning. This is a technique in which you specify a version number in your concrete implementation and only increment it when you believe that functionality changes or API changes will break code using the former library version. This uses the exact same technique as the creation function example above with a small twist.
 
