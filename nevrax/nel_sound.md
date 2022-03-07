@@ -2,11 +2,14 @@
 title: The NeL Sound Engine
 description: 
 published: true
-date: 2022-03-06T09:41:15.699Z
+date: 2022-03-07T08:42:32.419Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T07:44:09.817Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 ## Features
 
