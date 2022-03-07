@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2022-03-07T11:32:19.415Z
+date: 2022-03-07T11:32:32.757Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-26T05:42:01.653Z
@@ -42,10 +42,6 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 * [Library Loading](dynamic_libraries)
 * [Application Contexts](app_context)
 
-# Bitmap Utilities
-* Complete implementation of different formats of RGBA colour representations
-* Functionality for loading and treating bitmaps of different formats
-
 # Maths
 * Quaternion classes for quaternion maths
 * Matrix classes for 3d maths
@@ -57,6 +53,10 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 * Reference counting system with smart pointers
 * Block and pool based memory managers for minimisation of memory fragmentation
 * A Fifo manager that houses arbitrary non-uniform sized data blocks. The fifo size is dynamic but memory allocation and liberation is minimal.
+
+# Bitmap Utilities
+* Complete implementation of different formats of RGBA colour representations
+* Functionality for loading and treating bitmaps of different formats
 
 # Utilities
 * A system for queuing tasks for threads to process. This system is handy for things like background loading.
