@@ -2,7 +2,7 @@
 title: Console Variables
 description: 
 published: true
-date: 2022-03-07T11:05:26.767Z
+date: 2022-03-07T11:05:38.010Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T11:05:26.767Z
@@ -105,3 +105,5 @@ The NeL framework provides a variety of existing built-in variables for use. Bel
 | PacsRetrieveVerbose | uint | Allow retrieve position to dump info | nel | NLPACS |
 
 When developing your game or application you should keep a table of available variables similar to this for a quick reference.
+
+[Source](https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes)
