@@ -1,8 +1,8 @@
 ---
-title: Create your own log displayer
-description: 
+title: Custom Log Displayer
+description: Create your own log displayer
 published: true
-date: 2022-03-07T13:55:21.852Z
+date: 2022-03-07T13:56:16.009Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T13:55:21.852Z
