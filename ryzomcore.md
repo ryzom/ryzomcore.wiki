@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-07T13:36:17.877Z
+date: 2022-03-07T14:23:56.795Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -34,9 +34,9 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Tutorials_24248365](Tutorials_24248365)
 
 ## Misc
-[NeL-Misc_884863](NeL-Misc_884863)
-[Logging-Displayers_19366034](Logging-Displayers_19366034)
-[Logging_19366032](Logging_19366032)
+[NeL-Misc_884863](NeL-Misc_884863) ➜ [NeL Misc](/nel/misc)
+[Logging-Displayers_19366034](Logging-Displayers_19366034) ➜ [Custom Log Displayer](/nel/misc/log_displayer_custom)
+[Logging_19366032](Logging_19366032) ➜ [Logging](/nel/misc/log) [Custom Log](/nel/misc/log_custom)
 [The-BNP-Make-Frontend_15925261](The-BNP-Make-Frontend_15925261)
 
 ## 3D
