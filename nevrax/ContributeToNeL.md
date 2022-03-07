@@ -2,11 +2,14 @@
 title: How to contribute to NeL
 description: 
 published: true
-date: 2022-03-06T22:15:23.968Z
+date: 2022-03-07T08:40:03.887Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T22:14:52.859Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 You found a bug or ported NeL to a new OS and you want to share that with others but you don't know how to do that? Perfect, you are on the perfect page!  
   
