@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-06T22:23:04.505Z
+date: 2022-03-07T08:18:47.844Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -50,30 +50,26 @@ Channel: ~~#nel~~
 
 * [Nevrax Packages](NeLPackagesDescription)
 * [Getting NeL sources](CvsDoc)
-* Adding Required Libraries for [Windows](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLRequiredLibrariesWindows "Adding required libraries to Windows") or for [GNU/Linux](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLRequiredLibrariesLinux "Adding required libraries with Linux")
-* Compiling [NeL](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeL "no description") libraries on [Windows](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CompilingNelWindows "no description") or on [GNU/Linux](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NelCompilingLinux "Compiling Nel with Linux")
-* [CompilingNeLTools](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CompilingNeLTools "Compiling NeL Tools")
-* [Setting up MSVC.NET 2003 Quick Start](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLSetupQuickStart "no description")
-* [Viewing Nel 3D data](ObjectViewer)
+* ~~Adding Required Libraries for [Windows](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLRequiredLibrariesWindows "Adding required libraries to Windows") or for [GNU/Linux](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLRequiredLibrariesLinux "Adding required libraries with Linux")~~
+* ~~Compiling [NeL](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeL "no description") libraries on [Windows](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CompilingNelWindows "no description") or on [GNU/Linux](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NelCompilingLinux "Compiling Nel with Linux")~~
+* ~~[CompilingNeLTools](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CompilingNeLTools "Compiling NeL Tools")~~
+* ~~[Setting up MSVC.NET 2003 Quick Start](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLSetupQuickStart "no description")~~
 * [A Sample Hello World Client](HelloWorld)
-* [Project Settings for New Projects](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NewProjectSettings "no description")
+* ~~[Project Settings for New Projects](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NewProjectSettings "no description")~~
 
 ## Misc
 
 * [How to contribute to NeL](ContributeToNeL)
-* [Nel extensions](nel_extensions) <!-- FileExtensions --> ★★★
 * [Nel Coding and presentation conventions](codinghowto) <!-- CodingConventions -->
 * [Caching Time Critical Data](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CachingTimeCriticalData "no description")
-* [NeLSamples](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLSamples "NeL Sample descriptions")
+* [NeL Sample descriptions](NeLSamples)
 
 # NeL Misc
 
-* [Features](features_nel_misc)
+* [Features](features_nel_misc) <!-- NeLMisc -->
 * [Event management](events_howto)
-* [Log System](log_howto)
-* [NeLMisc](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLMisc "NeL Misc library")
-* [Logging](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLLogging "How to log information (for debugging purpose) ?")
-* [Creating Custom Displayers for Logging](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLLoggingDisplayers "no description")
+* [How to log information (for debugging purpose)](log_howto) <!-- NeLLogging -->
+* [Creating Custom Displayers for Logging](NeLLoggingDisplayers)
 * [Time classes](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLTime "Timing system on NeL")
 * [NeLEvents](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLEvents "How to deal with NeL events") : Events classes
 
@@ -96,11 +92,13 @@ Channel: ~~#nel~~
 # NeL 3d Library
 
 * [Features](features_nel_3d)
-* [NeL 3d overview](3d_overview)
-* [NeL 3d data](3d_data_howto)
+* [NeL 3D overview](3d_overview)
+* [NeL 3D data](3d_data_howto)
+* [Nel extensions](nel_extensions) <!-- FileExtensions --> ★★★
+* [Viewing NeL 3D data](ObjectViewer)
 * [Rendering strings](font_howto)
 * [How to create landscape tile bank](tile_bank) ★★★
-* [How to create 3d NeL object](nel_3d_object) (doc written by Jean Philippe Neuser) ★
+* [How to create 3D NeL object](nel_3d_object) (doc written by Jean Philippe Neuser) ★
 * [NeL3D](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeL3D "NeL 3D library")
 * [Tile Bank](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=TileBank "no description")
 * [Tile Set](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=TileSet "What is a ))TileSet")
