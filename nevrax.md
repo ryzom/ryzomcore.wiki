@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-07T09:09:12.851Z
+date: 2022-03-07T09:16:12.905Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -84,7 +84,7 @@ Channel: ~~#nel~~
 * [UML Class Diagram (members)](nelnet_uml)
 * [UML Class Diagram (methods)](nelnet_uml2)
 * [Net Layer 1](NeLNetLayer1)
-* [Net Layer 6 aka Module Layer](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLNetLayer6 "NeL Layer 6 (aka Module layer)")
+* [Net Layer 6 aka Module Layer](NeLNetLayer6)
 * [Login System](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=LoginSystem "How the login system works")
 
 # NeL 3d Library
