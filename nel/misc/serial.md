@@ -2,7 +2,7 @@
 title: Serialization
 description: 
 published: true
-date: 2022-03-07T10:54:33.905Z
+date: 2022-03-07T10:54:51.996Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:54:33.905Z
@@ -123,3 +123,5 @@ Todo
 
 ### NeL File Headers
 Todo
+
+[Source](https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes)
