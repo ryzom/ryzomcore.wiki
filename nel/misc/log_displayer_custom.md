@@ -2,7 +2,7 @@
 title: Custom Log Displayer
 description: Create your own log displayer
 published: true
-date: 2022-03-07T13:56:16.009Z
+date: 2022-03-07T13:57:19.674Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T13:55:21.852Z
@@ -28,9 +28,7 @@ virtual void doDisplay (const NLMISC::CLog::TDisplayInfo &args, const char *mess
 
 The "message" carries the actual message logged by the call, ala nlinfo and friends. It's the most important variable in the method call. If nothing else you should handle this member. Note that the CLightMemDisplayer does this, it ignores the "args" member entirely and logs only the "message". This is not to say that the "args" member is not important. It contains a wealth of useful information. All of the information that creates the header of a NeL log entry is retreived from the "args" member. The bold text is an example of the header:
 
-```
-2005/03/12 14:50:29 INF 4440 MS system_info.cpp 511 NLMISC::CSystemInfo::getProcessorFrequency : SI: CSystemInfo: Processor frequency is 1599 MHz
-```
+**2005/03/12 14:50:29 INF 4440 MS system_info.cpp 511 NLMISC::CSystemInfo::getProcessorFrequency** : SI: CSystemInfo: Processor frequency is 1599 MHz
 
 Here's the TDisplayInfo structure:
 
@@ -83,10 +81,10 @@ The IDisplayer interface also implements a handful of useful static methods for 
 Note that all four methods return a "const char \*".
 
 ```c++
- static const char *  logTypeToString (CLog::TLogType logType, bool longFormat=false)
-static const char *  dateToHumanString ()
-static const char *  dateToHumanString (time_t date)
-static const char *  dateToComputerString (time_t date)
+static const char *logTypeToString (CLog::TLogType logType, bool longFormat=false)
+static const char *dateToHumanString ()
+static const char *dateToHumanString (time_t date)
+static const char *dateToComputerString (time_t date)
 ```
 
 The logTypeToString method converts "args.LogType" to a human readable string. If you look at the TLogType you will see that it is an enum with members like:
@@ -142,10 +140,10 @@ bool  noDisplayer () const
 
 This displayer takes logging information and formats it like the file logging output and appends it to a TextCtrl on a custom dialog box.
 
-wxDisplayer.h
+###wxDisplayer.h
 
 ```c++
- class CWxDisplayer : virtual public NLMISC::IDisplayer
+class CWxDisplayer : virtual public NLMISC::IDisplayer
 {
 public:
     CWxDisplayer(dlgDebug *dlgDebug, bool eraseLastLog = false, const char *displayerName = "", bool raw = false);
@@ -162,7 +160,7 @@ private:
 };
 ```
 
-wxDisplayer.cpp
+###wxDisplayer.cpp
 
 ```c++
 CWxDisplayer::CWxDisplayer(dlgDebug *dlgDebug, bool eraseLastLog, const char *displayerName, bool raw)
