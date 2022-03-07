@@ -2,7 +2,7 @@
 title: NeL 3D Library : Features
 description: 
 published: true
-date: 2022-03-07T08:41:24.701Z
+date: 2022-03-07T09:27:43.236Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T07:37:58.547Z
@@ -101,11 +101,11 @@ Features
 
 -   Support for environment mapping, multi-texturing, texture-colouration.
 -   Tools: more or less complete support for 3ds max materials
+-   Vertex and pixel shader implementations for GeForce3 and above
 
 *To be developed :*
 
 -   Support for bump mapping
--   Vertex and pixel shader implementations for GeForce3 and above
 
 ### Particle system
 
@@ -114,7 +114,7 @@ Features
 -   Forces can be applied to particles
 -   Support for simple collision shapes for particles
 -   Support for LOD with distance
--   Tools: custom WYSIWYG editor
+-   Tools: custom WYSIWYG editor in the ObjectViewer
 
 *To be developed :*
 
