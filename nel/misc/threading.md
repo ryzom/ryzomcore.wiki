@@ -1,0 +1,128 @@
+---
+title: Threading
+description: 
+published: true
+date: 2022-03-07T10:55:17.419Z
+tags: 
+editor: markdown
+dateCreated: 2022-03-07T10:55:17.419Z
+---
+
+The NLMISC module of NeL has a mixture of tools for programmers to make their applications threaded and to ensure thread-safety. This ranges from interfaces and classes to enable simple thread execution and monitor to controls to ensure thread-safety.
+
+### IRunnable Objects
+
+The interface IRunnable is a basic interface that serves as the basis for most threaded logic. If you have any logic that you want executed you will create a sub-class of IRunnable. Here is the IRunnable interface:
+
+```c++
+class IRunnable
+{
+public:
+	// Called when a thread is run.
+	virtual void run()=0;
+ 	virtual ~IRunnable() { }
+	virtual void getName(std::string &result) const { result = "NoName"; }
+};
+```
+
+You can see that the interface is fairly simple. All you're required to do is implement the run method with your logic. You don't have to implement the getName method but it is highly advisable that you do for troubleshooting. You will soon have logs filled with a thread name of "NoName" and a thread ID that outside of a debugger makes no sense. Below is an example of some logic created within IRunnable that can be threaded.
+
+```c++
+class HelloLoopThread : public IRunnable
+{
+	void run()
+	{
+		while(true)
+				printf("Hello World!\n");
+	}
+
+	void getName(std::string &result) const
+	{
+		result = "HelloLoopThread";
+	}
+};
+```
+
+### Thread Management
+
+Simply having an instance of an IRunnable object does you no good - you must have some way to create a thread and manage that thread. This is where the IThread class comes into play. The IThread class provides an interface to store an instance of a thread that you will manage but also provides a couple useful static methods. We'll start with the static methods: create and getCurrentThread. Both of these static methods return an instance of an IThread object. The method getCurrentThread will provide you with the instance of the thread your code is currently executing in but the most important method is the static create method.
+
+The create method is the method you use to convert IRunnable objects into threads. It takes an IRunnable object and a the stack size. If the stack size you provide is 0 - then it will use the default stack size as determined by the OS. Only provide a stack size if you have a specific reason for doing so - in nearly all scenarios providing only the runnable instance is sufficient.
+
+Once you have created a thread object it isn't automatically running - you will have to manipulate it as you see fit which includes starting it. In addition to a method to start it the IThread class provides you with a few more essential methods for controlling the thread: start, terminate, wait and isRunning. The start method starts the thread, terminate will kill the thread before it reaches it's natural exit point, wait will force your current logic to block (wait) for the thread to complete and finally isRunning provides a bool return value to tell you if the object is currently running. Assuming that you have created the runnable from the previous example, here is an example of how you would manipulate the HelloLoopThread:
+
+```c++
+void threadManager()
+{
+	 IThread *helloThread = IThread::create(new HelloLoopThread());
+	helloThread->start();
+
+	nlSleep(100);
+	if(helloThread->isRunning()) // assume it's stick in an infinite loop.
+		helloThread->terminate();
+}
+```
+
+### Task Manager
+
+Not all instances of IRunnable must be convverted into thread objects. Another alternative is the task manager system. You can see an example of this at work in the CAsyncFileManager class. This class is a perfect example of implementing performance critical components of a game in a thread-safe way.
+
+### Mutexes
+
+When you create a mutex you will typically use the generic CMutex which is actually a CFairMutex. You do have a variety of mutex types available but in almost all instances you should be fine using the CMutex class. There are a couple important things to note about the use of any of the NeL mutex implementations. You must never attempt to share a mutex across processes. You also must not call enter in succession - each enter must be followed by a leave before calling enter again.and always enter and leave in the same order.
+
+* CFairMutex (or CMutex) - this is a fair mutex.
+* CUnfairMutex - this is a classic mutex and can be assumed to not be fair.
+* CFastMutex - this is an unfair mutex with low-level optimizations for speed.
+* CSharedMutex - this is a method of sharing a mutex between processes without explicitly sharing the handle. This is very advanced.
+
+Using a mutex with NeL is very simple, to illustrate here's a brief example:
+
+```c++
+class CMyClass
+{
+ 	// Create a mutex.
+	CMutex m_Mutex;
+public:
+	void setValue(uint32 val)
+	{
+
+		// enter the mutex.
+		m_Mutex.enter();
+
+		// work with the values you want to be threadsafe.
+		m_MyVal = val;
+
+		// exit the mutex.
+		m_Mutex.leave();
+	}
+};
+```
+
+In almost all scenarios you will use CMutex but in some special, specific cases you may use CFastMutex where speed is of the essence and you are not worried about thread-lock.
+
+### Synchronized Objects
+
+So you can see above how you quickly used the low level mutex classes to make a block of code thread-safe. But there's a much easier and more reliable way of making a specific variable thread-safe. The synchronized objects templates are the most common way of implementing thread safety in NeL. By wrapping your variable in the provided templates you effectively force any access to the variable to be thread-safe. There are two main synchronized object templates:
+
+* CFairSynchronized (CSynchronized) - this is uses a fair mutex to ensure thread-safety.
+* CUnfairSynchronized - this uses an unfair mutex to ensure thread-safety.
+
+Of the two templates the most frequently used one is CSynchronized. CUnfairSynchronized is only used in cases where performance is of a concern and thread-lock is not considered to be an issue. The following example shows how to use the CSynchronized template to protect a member:
+
+```c++
+class CMyClass
+{
+	CSynchronized<uint32> m_Foo;
+public:
+	// the member m_Foo will be thread-safe for the duration of the scope of this method.
+
+	void setFooValue(uint32 val)
+	{
+		// Get an accessor to the member.
+		CSynchronized<CFoo>::CAccessor access(m_Foo);
+		// Set the value.
+		access.value() = val;
+	}
+};
+```
