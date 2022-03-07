@@ -2,31 +2,31 @@
 title: Particle Systems
 description: 
 published: true
-date: 2022-03-06T22:01:53.199Z
+date: 2022-03-07T08:42:04.619Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T22:01:53.199Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 ## Playing with Particle Systems
 
 * Launch the [ObjectViewer](../nel/ObjectViewer)
 * Open the particules window in the menu "Window" -\> "Particle"
 * Load a particle system right clicking on the "PS" tree and Select "Load"
-> **missing image http://www.opennel.org/confluence/download/attachments/196671/ov_3.png**
-{.is-danger}
+  ![ov_3.png](/nel/3d/particle_system/ov_3.png)
 * Select the particule system snow.ps in the shapes/ directory.
 * You can press the "Play" button to start the particle system.
 
-> **missing imagehttp://www.opennel.org/confluence/download/attachments/196671/ov\_4.png**
-{.is-danger}
+![ov_4.png](/nel/3d/particle_system/ov_4.png)
 
 _snow.ps_ has a rectangular emitter to emit particle on top of the camera called EmitSnow. This emitter emits PartSnow particles. PartSnow is a basic particle that display a look-at texture. There's two forces that affect the particle system. The first is a Brownian Force to generate a random force that simulates the wind and a Directional Force that simulates gravity.
 
 The resulting is a basic snow effect.
 
-> **missing imagehttp://www.opennel.org/confluence/download/attachments/196671/ov\_5.png**
-{.is-danger}
+![ov_5.png](/nel/3d/particle_system/ov_5.png)
 
 Common Problems
 
@@ -49,34 +49,26 @@ Simulation of particle trajectories is done in an incremental way so if the fram
 
 Forces should be tagged to be in "world" coordinate system, as shown in the screenshot below. Possibly the emitted particles should be tagged to be in world too, especially if the effect is moving, so they remain at their spawn position in the world (if there's no gravity) and the effect thus leaves a trail.
 
-> **missing image http://www.opennel.org/confluence/download/attachments/196671/force.jpg**
-{.is-danger}
+![force.jpg](/nel/3d/particle_system/force.jpg)
 
-Some samples
+## Some samples
 
 You will find some examples (.max and .shape) of material here: https://web.archive.org/web/20050428012503/http://hulud.planet-d.net/?item=19&lang=en
 
-## Screenshots
-
-## Particle Effects Screenshots  
-([view as slideshow](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots))
-
-[](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=1&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) [](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=2&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) [](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=3&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) [](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=4&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) 
-
-Ribbon Effect Fountain Effect \#2 
-
-[](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=5&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) [](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=6&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) [](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=7&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) [](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=8&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) 
-
-Shockwave Effect Smoke Effect
-
-[](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=9&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) [](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=10&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) [](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=11&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) [](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=12&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) 
-
-Rain Effects 
-
-[](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=13&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) [](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=14&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) [](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=15&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) [](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=16&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) 
-
-Fountain Effect 
-
-[](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=17&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) [](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=18&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) [](https://web.archive.org/web/20080905202831/http://www.opennel.org/confluence/plugins/advanced/gallery-slideshow.action?imageNumber=19&pageId=196671&decorator=popup&galleryTitle=Particle+Effects+Screenshots) 
-
-Particle System with 3D Meshes 
+## Particle Effects Screenshots
+![image071.jpg](/nel/3d/particle_system/image071.jpg) ![image073.jpg](/nel/3d/particle_system/image073.jpg)
+### Rain Effects
+![image075.jpg](/nel/3d/particle_system/image075.jpg) ![image077.jpg](/nel/3d/particle_system/image077.jpg)
+### Ribbon Effect
+![image079.jpg](/nel/3d/particle_system/image079.jpg)
+### Fountain Effect 
+![image081.jpg](/nel/3d/particle_system/image081.jpg)
+### Smoke Effect
+![image083.jpg](/nel/3d/particle_system/image083.jpg)
+### Shockwave Effect
+![image085.jpg](/nel/3d/particle_system/image085.jpg)
+### Fountain Effect \#2
+![image087.jpg](/nel/3d/particle_system/image087.jpg)
+### Particle System with 3D Meshes 
+![image089.jpg](/nel/3d/particle_system/image089.jpg) ![image091.jpg](/nel/3d/particle_system/image091.jpg)
+![image093.jpg](/nel/3d/particle_system/image093.jpg) ![image095.jpg](/nel/3d/particle_system/image095.jpg) ![image097.jpg](/nel/3d/particle_system/image097.jpg) ![image099.jpg](/nel/3d/particle_system/image099.jpg)
