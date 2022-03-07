@@ -2,7 +2,7 @@
 title: OpenNeL Documentation
 description: 
 published: true
-date: 2022-03-06T21:53:22.430Z
+date: 2022-03-07T13:37:58.246Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:12:47.945Z
@@ -32,7 +32,7 @@ _Archived from https://web.archive.org/web/20080724090531/http://www.opennel.org
 
 ## [General Overview of NLMISC](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLMisc)
   * [Logging](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLLogging)
-  * [Creating Custom Displayers for Logging](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLLoggingDisplayers)
+  * [Creating Custom Displayers for Logging](NeLLoggingDisplayers)
   * [Time classes](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLTime)
   * [Events classes](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLEvents)
   * \[Dynamic library complience and safe singleton\]
