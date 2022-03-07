@@ -2,7 +2,7 @@
 title: Events and Managing Inputs
 description: 
 published: true
-date: 2022-03-07T14:04:03.703Z
+date: 2022-03-07T14:05:41.195Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:53:39.022Z
@@ -209,4 +209,6 @@ todo
 # Customizing the Event System
 ddd
 
-[Source](https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes)
+# Source
+* https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes
+* https://web.archive.org/web/20080905203345/http://www.opennel.org/confluence/display/NEL/NeLEvents
