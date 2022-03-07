@@ -2,7 +2,7 @@
 title: Using Logging
 description: 
 published: true
-date: 2022-03-07T10:47:48.765Z
+date: 2022-03-07T10:48:05.180Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:47:48.765Z
@@ -53,3 +53,5 @@ FILE OUTPUT (date time logger debug_string):
 ```
 
 Because NeL allows you to create multi-threaded programs these macros use mutual exclusions (mutex) to ensure no data is corrupted and the displayed text not interlaced. You will become very familiar with using the nlinfo macro as it is the most commonly used macro.
+
+[Source](https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes)
