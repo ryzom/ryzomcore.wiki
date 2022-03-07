@@ -2,11 +2,14 @@
 title: Viewing NeL 3D data
 description: 
 published: true
-date: 2022-03-06T21:46:08.784Z
+date: 2022-03-07T08:41:42.851Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T21:30:06.308Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 ## Introduction  
 Object Viewer is the tool used to display NeL shapes, animations, particle systems and other NeL data.  
@@ -71,8 +74,7 @@ Now you can launch the exectuable, a windows should happen with yellow axis.
 * Then press "Open" button.  
 You should now see the gnu:  
 
-> **missing image http://www.nevrax.org/tikiwiki/img/wiki_up/ov_2.jpg**
-{.is-danger}
+![ov_2.jpg](/nel/3d/ov_2.jpg)
 
 ## Playing with animations  
 
