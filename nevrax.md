@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-07T09:29:04.257Z
+date: 2022-03-07T09:31:35.033Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -93,7 +93,6 @@ Channel: ~~#nel~~
 * [Nel extensions](nel_extensions) <!-- FileExtensions --> ★★★
 * [Viewing NeL 3D data](ObjectViewer)
 * [Rendering strings](font_howto)
-* [How to create landscape tile bank](tile_bank) ★★★
 * [How to create 3D NeL object](nel_3d_object) (doc written by Jean Philippe Neuser) ★
 * [Tile Bank](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=TileBank "no description")
 * [Tile Set](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=TileSet "What is a ))TileSet")
@@ -113,6 +112,7 @@ Channel: ~~#nel~~
 
 ## Tilebank
 
+* [The tile banks used in NeL landscape](tile_bank) ★★★ <!-- TileBank -->
 * [Tilebank Part 1 ](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=TileTextures "no description"): Creating textures
 * [Tilebank Part 2 ](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CreatingATileBank "no description"): Assembly
 * [Tilebank Part 3](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=VegetableSets "no description") : Adding vegetation
