@@ -2,11 +2,14 @@
 title: How to build 3D nel object
 description: 
 published: true
-date: 2022-03-06T08:52:50.574Z
+date: 2022-03-07T08:41:59.644Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T07:50:50.059Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 This web page have been made by the communauty of Nevrax. This is an exaustive documentation which have to be improved by communauty in order to allow people to access all the power of Nel engine.
 
