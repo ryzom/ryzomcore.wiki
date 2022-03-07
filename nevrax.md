@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-07T09:16:12.905Z
+date: 2022-03-07T09:19:29.116Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -76,7 +76,7 @@ Channel: ~~#nel~~
 
 * [Features](features_nel_net)
 * [General Presentation](nelnet) <!-- NeLNet -->
-* [Login system](login_system)
+* [How the login system works](login_system) <!-- LoginSystem -->
 * [How to create a service (2002)](service_howto)
 * [How to create a service (2004)](NeLService)
 * [Time management](time_system)
@@ -85,7 +85,6 @@ Channel: ~~#nel~~
 * [UML Class Diagram (methods)](nelnet_uml2)
 * [Net Layer 1](NeLNetLayer1)
 * [Net Layer 6 aka Module Layer](NeLNetLayer6)
-* [Login System](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=LoginSystem "How the login system works")
 
 # NeL 3d Library
 
