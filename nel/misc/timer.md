@@ -1,8 +1,8 @@
 ---
-title: Time Tools
-description: 
+title: Timing Systems
+description: OS independent time retrieval
 published: true
-date: 2022-03-07T10:52:56.608Z
+date: 2022-03-07T14:08:49.134Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:52:56.608Z
@@ -10,7 +10,17 @@ dateCreated: 2022-03-07T10:52:56.608Z
 
 The NeL framework provides a number of tools for timing and profiling NeL-based applications and games. The most commonly used tool is the hierarchical timer which allows you to see overall execution of code as well as atomic breakdowns of scopes or sections of code within the hierarchy. There are many ways to use this and customize it to your specific needs. NeL also provides a much simpler tool called a stop watch, which meters the execution time between two points in code execution. Both of these options will be covered in this section.
 
-### Hierarchical Timer
+# System Time
+
+## CTime in time\_nl.h
+
+CTime contains only static methods to get the time, in second since Unix epoch, in millisecond or using processor ticks. Check time\_nl.h or Doxygen for more information.
+
+## CCPUTimeStat in cpu\_time\_stat.h
+
+Only works on Unices. Allows accurate timing measures for both cpu and process (at least at OS timing accuracy). Check cpu\_time\_stat.h or Doxygen for more information.
+
+# Hierarchical Timer
 
 NeL provides a handful of very useful timer tools for troubleshooting and profiling the performance of NeL-based applications. The most commonly used tool is the hierarchical timer. The hierarchical timer is comprised largely if the CHTimer class and a handful of utility macros: H_AUTO, H_AUTO_USE, H_AUTO_DECL, H_BEFORE and H_AFTER. The hierarchical timer gives you the ability to gather time statistics for an entire function or a block of code and provides some methods for managing the data the timer collects as well as reporting this data someplace useful (typically the log.)
 
@@ -110,7 +120,57 @@ NLMISC::CHTimer::displaySummary();
 
 That is the essentials of using the hierarchical timer classes. Please refer to the API documentation for some more information on the CHTimer class. There are several methods on that class to display the benchmarking and timing data in meaningful ways. It is also important to note that these macros perform no logic when NeL is compiled in RELEASE mode.
 
-### Stop Watch
+## CHTimer in hierarchical\_timer.h
+
+Allows to accurately measure performance of routines, and displays results hierarchically. It's the best way to know what is slow in your program. It's really easy to use and give you good measures.
+
+* Create a function to activate/deactivate the bench.
+
+```c++
+void switchBench()
+{
+    static bool benching = false;
+    benching = !benching;
+    if(benching)
+    {
+        nlinfo("Start of benchmark");
+        CHTimer::startBench();
+    }
+    else
+    {
+        nlinfo("End of benchmark");
+        CHTimer::endBench();
+        CHTimer::display(InfoLog, CHTimer::TotalTime, true, true);
+        CHTimer::displayHierarchicalByExecutionPathSorted(InfoLog, CHTimer::TotalTime, true, 64, 3);
+    }
+}
+```
+
+* Then add H\_BEFORE and H\_AFTER around each code block you want to bench.
+
+```c++
+H_BEFORE( nameofbenchinlist );
+// ... your code to bench ...
+H_AFTER( nameofbenchinlist );
+```
+
+* If you use H\_AUTO, it'll bench the current scope.
+
+```c++
+void func()
+{
+  H_AUTO( func ); // it'll bench the func() scope
+  // ...some code...
+  if(i<j)
+  {
+    H_AUTO( func_less ); // it'll bench the if() scope
+    // ...some code...
+  }
+  // ...some code...
+}
+```
+
+# Stop Watch
 
 The stop watch class is used for performance measurement and statistics. It allows you to measure the time elapsed with controls like start, stop, pause, and resume. It gives you more flexibility to measure specific metrics at the loss of the automation and reporting abilities of the hierarchal timer. It's very handy for troubleshooting where the hierarchal timer is useful for profiling and overall performance monitoring. The stop watch controls are fairly basic, see this example for a common scenario:
 
@@ -171,4 +231,68 @@ void foo()
 
 In the above examples we saw two ways to display the stopwatch timing information: *getDuration* and *getAverageDuration*. The method getDuration will only provide you with time information in milliseconds for the period after the last call to stop. That means if you call start and stop several times - you will only see the last, most recent call to stop. The other handy display method, getAverageDuration, display the average elapsed time for all calls to start and stop.
 
-[Source](https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes)
+## CStopWatch in stop\_watch.h
+
+Stopwatch class used for performance measurements and statistics. It allows you to measure the time elapsed with controls like ''start'', ''stop'', ''pause'', and ''resume''.  
+Check stop\_watch.h or Doxygen for more information.
+
+* Simple Stop Watch usage is straight forward:
+
+```c++
+void foo()
+{
+    // create the stop watch.
+    NLMISC::CStopWatch stopWatch;
+    // start the timer.
+    stopWatch.start();
+    // ... process some code here.
+    // stop the timer.
+    stopWatch.stop();
+    // and output the results.
+    nlinfo("Time Elapsed in Milliseconds: %d", stopWatch.getDuration());
+}
+```
+
+* Some slightly more advanced options are:
+
+```c++
+void foo()
+{
+    // create the stop watch.
+    NLMISC::CStopWatch stopWatch;
+
+    // start the timer.
+    stopWatch.start();
+
+    // ... process some code here.
+
+    // pause the timer..
+    stopWatch.pause();
+
+    // ... process some code that shouldn't affect your dynamically.
+    // add the time we want to assume the above code took.
+    stopWatch.addTime( /* time here is in ticks... */ 1500 );
+
+    // resume the timer.
+    stopWatch.resume();
+
+    // ... process some code here.
+
+    // stop the timer.
+    stopWatch.stop();
+
+    // start the timer.
+    stopWatch.start();
+    // ... process the same code here.
+    // stop the timer.
+    stopWatch.stop();
+
+    // and output the results.
+    nlinfo("Time Elapsed in Milliseconds: %d", stopWatch.getDuration());
+    nlinfo("Average Time of Both start/stop calls in Milliseconds: %d", stopWatch.getAverageDuration());
+}
+```
+
+# Source 
+* https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes
+* https://web.archive.org/web/20080905203307/http://www.opennel.org/confluence/display/NEL/NeLTime
