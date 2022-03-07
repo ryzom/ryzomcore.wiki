@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-07T08:18:47.844Z
+date: 2022-03-07T08:29:59.968Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -70,7 +70,7 @@ Channel: ~~#nel~~
 * [Event management](events_howto)
 * [How to log information (for debugging purpose)](log_howto) <!-- NeLLogging -->
 * [Creating Custom Displayers for Logging](NeLLoggingDisplayers)
-* [Time classes](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLTime "Timing system on NeL")
+* [Time system](NeLTime)
 * [NeLEvents](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLEvents "How to deal with NeL events") : Events classes
 
 # NeL Network Library
