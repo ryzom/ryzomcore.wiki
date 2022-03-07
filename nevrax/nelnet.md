@@ -2,7 +2,7 @@
 title: Nel Network Library
 description: 
 published: true
-date: 2022-03-07T08:45:33.292Z
+date: 2022-03-07T08:49:18.867Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T03:30:16.122Z
@@ -173,13 +173,13 @@ The login manager and account manager are standalone programs at an isolated sit
 
 In a nutshell the network support layers include:
 
-|                          |                                                                                                                                                                |
-|--------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|  Layer 4 (Top Layer)     |  Inter-Service message addressing layer Handles routing of messages to services, encapsulating connection to naming service and handling of lost connections.  |
-|  Layer 3                 |  Message management layer(Handling of asynchronous message passing, and callbacks)                                                                             |
-|  Layer 2                 |  Serialised data management layer Supports the standard serial() mechanism provided by NeL for handling data streams.                                          |
-|  Layer 1                 |  Data block management layer(buffering and structuring of data with generic serialization system) Also provides multi-threading listening system for services  |
-|  Layer 0 (Bottom Layer)  |  Data transfer layerAbstraction of the network API and links (PC may be across a network, or local messaging)                                                  |
+|                          |   |                                                                                                                                                             |
+|--------------------------|---|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|  Layer 4 (Top Layer)     |  Inter-Service message addressing layer | Handles routing of messages to services, encapsulating connection to naming service and handling of lost connections.  |
+|  Layer 3                 |  Message management layer | (Handling of asynchronous message passing, and callbacks)                                                                             |
+|  Layer 2                 |  Serialised data management layer | Supports the standard serial() mechanism provided by NeL for handling data streams.                                          |
+|  Layer 1                 |  Data block management layer | (buffering and structuring of data with generic serialization system) Also provides multi-threading listening system for services  |
+|  Layer 0 (Bottom Layer)  |  Data transfer layer | Abstraction of the network API and links (PC may be across a network, or local messaging)                                                  |
 
 
 Layer 0
@@ -237,7 +237,12 @@ Layer 3 includes the following classes:
 Layer 4
 -------
 
+* CUnifiedNetwork : Inter-Service message addressing layer. Handles routing of messages to services, encapsulating connection to naming service and handling of lost connections.  
+
 **** Document under construction
+
+[Here](./nelnet_uml) and [here](./nelnet_uml2) are the (not very up to date) UML diagram of the 4 network layers.  
+Note: The layer 4 name changed and the diagram uses the old name (CNetManager).
 
 System Services
 ---------------
@@ -297,15 +302,13 @@ The network library presents a generic service skeleton, which includes the base
 
 -   Redirects the system signals to NeL handler routines
 
--   Connects to the Log Service
-
--   Connects to the Time Service and synchronises clock with universal time
-
--   Creates and registers callbacks for network layer 3
+-   Creates and registers callbacks for network layer 4
 
 -   Sets up the service's 'listen' socket
 
 -   Registers itself with the Naming Service
+
+-   Connects itself with the Admin Executor Service
 
 The skeleton also handles exceptions and housekeeping when the program exits (whether cleanly or not)
 
