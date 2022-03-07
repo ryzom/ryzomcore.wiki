@@ -2,11 +2,14 @@
 title: The NeL Ligo Library
 description: 
 published: true
-date: 2022-03-06T09:50:13.456Z
+date: 2022-03-07T08:42:09.364Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T09:50:13.456Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 ## Generating large landscapes
 
