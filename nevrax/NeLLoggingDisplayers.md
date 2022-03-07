@@ -2,11 +2,14 @@
 title: Creating Custom Logging Displayers
 description: 
 published: true
-date: 2022-03-07T08:26:31.271Z
+date: 2022-03-07T08:40:34.150Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T08:26:31.271Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 ## The IDisplayer Interface class  
 The NLMISC::IDisplayer interface class is at the core of this system. All of the following classes implement this interface:  
