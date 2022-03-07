@@ -2,7 +2,7 @@
 title: OpenNeL Documentation
 description: 
 published: true
-date: 2022-03-07T13:38:09.120Z
+date: 2022-03-07T13:39:17.564Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:12:47.945Z
@@ -36,7 +36,7 @@ _Archived from https://web.archive.org/web/20080724090531/http://www.opennel.org
   * [Time classes](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLTime)
   * [Events classes](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLEvents)
   * \[Dynamic library complience and safe singleton\]
-  * [NeLDisplayer](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLDisplayer)
+  * [NeLDisplayer](NeLDisplayer)
 
 ### [Network Layers](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLNetLayers)
   * [General Overview of NLNET](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLNet)
