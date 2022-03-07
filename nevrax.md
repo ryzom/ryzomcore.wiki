@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-07T09:21:40.816Z
+date: 2022-03-07T09:22:00.552Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -94,7 +94,6 @@ Channel: ~~#nel~~
 * [Viewing NeL 3D data](ObjectViewer)
 * [Rendering strings](font_howto)
 * [How to create landscape tile bank](tile_bank) ★★★
-* [Caching Time Critical Data](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CachingTimeCriticalData "no description")
 * [How to create 3D NeL object](nel_3d_object) (doc written by Jean Philippe Neuser) ★
 * [NeL3D](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeL3D "NeL 3D library")
 * [Tile Bank](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=TileBank "no description")
@@ -104,6 +103,7 @@ Channel: ~~#nel~~
 * [How to use Particle Systems](./opennel/ParticleSystem)
 * [NeL Cluster System](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLClusterSystem "no description")
 * [Shapes](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NelShapes "no description")
+* [Caching Time Critical Data](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CachingTimeCriticalData "no description")
 
 ## 3DSMax Exporting
 
