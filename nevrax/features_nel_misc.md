@@ -2,15 +2,18 @@
 title: NeL Misc Library : Features
 description: 
 published: true
-date: 2022-03-06T08:24:47.053Z
+date: 2022-03-07T08:40:19.181Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T08:24:44.268Z
 ---
 
+> Archived copy. Do not update.
+{.is-danger}
+
 ## Introduction
 
-The Misc library contains all the core types and functionality and utilities necessary to use the Net, AI, 3D or PACS libraries.
+The NeL Misc library contains all the core types and functionality and utilities necessary to use the Net, AI, 3D or PACS libraries.
 
 It also includes a handful of handy utilities that don't belong in any of the other libraries.
 
@@ -21,7 +24,6 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 -   base data types
 -   platform independent data type definitions such as sint32, uint32, etc
 -   exception base class
--   debugging macros
 -   debugging macros (assertions, debugging information, warnings,...) w/ link to displayers
 -   A fistfull of handy common routines and classes - maths, string manipulation, etc
 -   Reference counting system with smart pointers
