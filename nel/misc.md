@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2022-03-07T14:06:11.613Z
+date: 2022-03-07T14:11:14.608Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-26T05:42:01.653Z
@@ -18,7 +18,7 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 * [Log Displayer](log_displayer): Abstracted displayer system (may be stdout, a file, a console window, etc.)
 * [Custom Logging](log_custom): Support for multiple simultaneous log displayers.
 * [Custom Log Displayer](log_displayer_custom): Create your own log displayer
-* Log filtering functionality.
+* Log filtering functionality
 * [Console Commands](console_command): This system is handy for managing a command line at run time
 * [Console Variables](console_variable)
 * [Basic Debugging](debug_basics)
@@ -33,7 +33,7 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 * [File and Path Management](file_path): A Search path management system for locating data files
 * [Creating and Using Big Files](bnp)
 * [Creating and Using XML Packs](xml_pack)
-* [Class Registry](class_registry): The Class registry which allows instantiation of polymorphic classes by name.
+* [Class Registry](class_registry): The Class registry which allows instantiation of polymorphic classes by name
 
 # Cross-platform Portability
 * Base data types, platform independent data type definitions such as sint32, uint32, etc., and exception base classes
@@ -45,7 +45,7 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 # Events and Threading
 * [Events and Managing Input](events_input): Generalised event management system (c/f windows) used for input (keyboard, mouse, etc)
 * [Threading](threading): OS independent thread & mutex management with POSIX and Windows implementations
-* A system for queuing tasks for threads to process. This system is handy for things like background loading.
+* A system for queuing tasks for threads to process. This system is handy for things like background loading
 
 # Maths
 * Quaternion classes for quaternion maths
