@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2022-03-07T13:33:44.189Z
+date: 2022-03-07T13:55:57.503Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-26T05:42:01.653Z
@@ -19,7 +19,8 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 * [Console Variables](console_variable)
 * [Basic Debugging](debug_basics)
 * [Log Displayer](log_displayer): Abstracted displayer system (may be stdout, a file, a console window, etc.)
-* [Custom Log Displayer](log_custom)
+* [Custom Logging](log_custom)
+* [Custom Log Displayer](log_displayer_custom): Create your own log displayer
 * Log filtering functionality.
 * [Using Config Files](config): A configuration file system capable of detecting and reloading changes to configuration
 
