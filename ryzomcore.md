@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-07T12:19:30.357Z
+date: 2022-03-07T12:26:24.914Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -22,12 +22,24 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Help-Us_19365928](Help-Us_19365928)
 [How-to-articles_28311568](How-to-articles_28311568)
 [Naming-conventions-for-files_19365935](Naming-conventions-for-files_19365935)
+[Open-Source-FAQ_884826](Open-Source-FAQ_884826)
+[Reference-Guides_884854](Reference-Guides_884854)
+[Revise-Documentation_306741250](Revise-Documentation_306741250)
+[Road-Map_3801119](Road-Map_3801119)
+[Roadmap-Proposal_24248324](Roadmap-Proposal_24248324)
+[Ryzom-Licenses_884848](Ryzom-Licenses_884848)
+[TasksInProgress_19366014](TasksInProgress_19366014)
+[Terminology_9404467](Terminology_9404467)
+[Trash_24248357](Trash_24248357)
+[Tutorials_24248365](Tutorials_24248365)
 
 ## Misc
 [NeL-Misc_884863](NeL-Misc_884863)
 [Config-Files_19365964](Config-Files_19365964)
 [Logging-Displayers_19366034](Logging-Displayers_19366034)
 [Logging_19366032](Logging_19366032)
+[Ryzom-Core-Time-Units_15925504](Ryzom-Core-Time-Units_15925504)
+[The-BNP-Make-Frontend_15925261](The-BNP-Make-Frontend_15925261)
 
 ## 3D
 [NeL-3D_884865](NeL-3D_884865)
@@ -37,12 +49,19 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Custom-3D-Mesh-Node_19366019](Custom-3D-Mesh-Node_19366019)
 [Diffuse-tiles_19365942](Diffuse-tiles_19365942)
 [Making-custom-loading-screens-with-progress-indicator_5505028](Making-custom-loading-screens-with-progress-indicator_5505028)
+[Object-Viewer-Qt_884885](Object-Viewer-Qt_884885)
+[Object-Viewer_884883](Object-Viewer_884883)
+[Particle-System-Editor_3342347](Particle-System-Editor_3342347)
+[Particle-System_15073317](Particle-System_15073317)
+[Setting-up-Ryzom-studio_28311569](Setting-up-Ryzom-studio_28311569)
 
 ## PACS
 [NeL-Pacs_884869](NeL-Pacs_884869)
 
 ## Sound
 [NeL-Sound_884867](NeL-Sound_884867)
+[NLSOUND-Music-Implementation-Notes_19366043](NLSOUND-Music-Implementation-Notes_19366043) ➜ [NeL Sound Music Implementation Notes](/nel/sound/music_implementation)
+[Sound-Driver-QA_19366053](Sound-Driver-QA_19366053)
 
 ## Ligo
 [NeL-Ligo_884871](NeL-Ligo_884871)
@@ -55,6 +74,10 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Account-Management-System_13729793](Account-Management-System_13729793)
 [27197446](27197446) Account Management System:Achievements Plugin Hooks
 [AMS-Design-Info_13729795](AMS-Design-Info_13729795)
+[Plugins-Management-for-AMS_27197442](Plugins-Management-for-AMS_27197442)
+[Quick-Start-SQL-Setup-Script_3801106](Quick-Start-SQL-Setup-Script_3801106)
+[Ryzom-AMS-Plugin-Hooks_22609926](Ryzom-AMS-Plugin-Hooks_22609926)
+[Setup-the-AMS_13729799](Setup-the-AMS_13729799)
 
 ## Build Pipeline
 [Build-Pipeline-V3-Wishlist_19365959](Build-Pipeline-V3-Wishlist_19365959)
@@ -81,10 +104,22 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [GSOC_19365993](GSOC_19365993)
 
 # Ryzom Core
+[Product-requirements_22609925](Product-requirements_22609925)
+[Projects-using-Ryzom-Core_4653077](Projects-using-Ryzom-Core_4653077)
+[Ryzom-Core-Features_884824](Ryzom-Core-Features_884824)
+[Ryzom-Core-Home_360451](Ryzom-Core-Home_360451)
+[Ryzom-Core-Project-Structure_884861](Ryzom-Core-Project-Structure_884861)
+[Ryzom-Core-Technology-Overview_9404465](Ryzom-Core-Technology-Overview_9404465)
+[WIP---Ryzom-Core-Guide_283344898](WIP---Ryzom-Core-Guide_283344898)
+
 ## Web
 [Admin-Guide_884895](Admin-Guide_884895)
 [Database-Structure_11075587](Database-Structure_11075587)
 [NeL-Dashboard_19365932](NeL-Dashboard_19365932)
+[Ryzom-Core-Drupal-Module_3801117](Ryzom-Core-Drupal-Module_3801117)
+[Setup-the-drupal-module_13729840](Setup-the-drupal-module_13729840)
+[Web-Services-Installer-Design-Doc_20971524](Web-Services-Installer-Design-Doc_20971524)
+[Web-Services_24248349](Web-Services_24248349)
 
 ## Compile
 [19366046](19366046) Official Ryzom Client for GNU/Linux
@@ -114,12 +149,19 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [MinGW-Compile_24248345](MinGW-Compile_24248345)
 [MinGW-External-Libraries_24248340](MinGW-External-Libraries_24248340)
 [MinGW_24248336](MinGW_24248336)
+[Run-Client-on-Windows_8224777](Run-Client-on-Windows_8224777)
+[Run-Server-on-Windows_8224775](Run-Server-on-Windows_8224775)
+[Ryzom-Build-Memory-Requirements_15925273](Ryzom-Build-Memory-Requirements_15925273)
+[STLport_19366016](STLport_19366016)
+[VS2013-External-Libraries_35258370](VS2013-External-Libraries_35258370)
 
 ## Builds
 [Downloads_24248367](Downloads_24248367)
 [Downloads-for-Linux_1409028](Downloads-for-Linux_1409028)
 [Downloads-for-Mac_1409030](Downloads-for-Mac_1409030)
 [Downloads-for-Windows_1409026](Downloads-for-Windows_1409026)
+[Official-Ryzom-client-for-Ubuntu-and-Debian_19366048](Official-Ryzom-client-for-Ubuntu-and-Debian_19366048)
+[Open-Shard_884850](Open-Shard_884850)
 
 ## Graphics
 [Animation-Name-Structure_19365955](Animation-Name-Structure_19365955)
@@ -128,11 +170,15 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [19365966](19365966) Character Creation (WIP)
 [Character-Creation_9404469](Character-Creation_9404469)
 [Importing-MAX-Assets_15073366](Importing-MAX-Assets_15073366)
+[RyzomCharacterCreation_19366012](RyzomCharacterCreation_19366012)
+[Using-Max-Assets_9404477](Using-Max-Assets_9404477)
+[Using-MAX-Plugins_15073369](Using-MAX-Plugins_15073369)
 
 ## Interface
 [Adding-Music-To-Menus_8224772](Adding-Music-To-Menus_8224772)
 [GUI-Editor_17825794](GUI-Editor_17825794)
 [Ingame-browser_11763715](Ingame-browser_11763715)
+[UI-Editing_19366050](UI-Editing_19366050)
 
 ## Sound
 [How-to-play-sound-ingame_19365994](How-to-play-sound-ingame_19365994)
@@ -145,6 +191,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Creating-New-Land-Files-with-OVQt_15925286](Creating-New-Land-Files-with-OVQt_15925286)
 [Landscape-Texture-Constraints_9404471](Landscape-Texture-Constraints_9404471)
 [Landscape_19366007](Landscape_19366007)
+[Vegtable-Sets-Information_19365913](Vegtable-Sets-Information_19365913)
 
 ## Gameplay
 [Adding-In-Game-Titles_884921](Adding-In-Game-Titles_884921)
@@ -169,6 +216,24 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Gamedev-Interfaces-Encyclopedia_19365999](Gamedev-Interfaces-Encyclopedia_19365999)
 [List-of-Brick-Parameters_884857](List-of-Brick-Parameters_884857)
 [Mapping-Simple-Primitives_884899](Mapping-Simple-Primitives_884899)
+[Work-with-creature-sheets_19365985](Work-with-creature-sheets_19365985)
+[Work-with-sheets_19365983](Work-with-sheets_19365983)
+[Working-with-creature-sheets_5505038](Working-with-creature-sheets_5505038)
+[Working-with-sheets_5505040](Working-with-sheets_5505040)
+[World-Editor-NPC-Documentation_15925297](World-Editor-NPC-Documentation_15925297)
+[World-Editor_884881](World-Editor_884881)
+[World-Sheet-Settings_884907](World-Sheet-Settings_884907)
+[WorldSheet_19365979](WorldSheet_19365979)
+[Writing-PDSS-Scripts_884877](Writing-PDSS-Scripts_884877)
+[Using-the-World-Editor_884846](Using-the-World-Editor_884846)
+
+## Server
+[Ryzom-Service-Architecture_884873](Ryzom-Service-Architecture_884873)
+[Server-Commands_9404473](Server-Commands_9404473)
+[Shard-Commands_19365937](Shard-Commands_19365937)
+[Shard-Services_24248351](Shard-Services_24248351)
+[Various-Entity-Game-Service-Settings_15925269](Various-Entity-Game-Service-Settings_15925269)
+[Using-the-Mirror-Service_884875](Using-the-Mirror-Service_884875)
 
 ## Troubleshooting
 [Client-Connect-Errors_3801115](Client-Connect-Errors_3801115)
@@ -184,74 +249,9 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Connecting-to-the-Shard-From-the-Internet-and-LAN_15925252](Connecting-to-the-Shard-From-the-Internet-and-LAN_15925252)
 [Creating-and-Deploying-Patches-with-Patch-Gen_15925281](Creating-and-Deploying-Patches-with-Patch-Gen_15925281)
 [Everything-Server-Ubuntu_19365997](Everything-Server-Ubuntu_19365997)
-
-# Unsorted
-[NLSOUND-Music-Implementation-Notes_19366043](NLSOUND-Music-Implementation-Notes_19366043) ➜ [NeL Sound Music Implementation Notes](/nel/sound/music_implementation)
-[Object-Viewer-Qt_884885](Object-Viewer-Qt_884885)
-[Object-Viewer_884883](Object-Viewer_884883)
-[Official-Ryzom-client-for-Ubuntu-and-Debian_19366048](Official-Ryzom-client-for-Ubuntu-and-Debian_19366048)
-[Open-Shard_884850](Open-Shard_884850)
-[Open-Source-FAQ_884826](Open-Source-FAQ_884826)
-[Particle-System-Editor_3342347](Particle-System-Editor_3342347)
-[Particle-System_15073317](Particle-System_15073317)
-[Plugins-Management-for-AMS_27197442](Plugins-Management-for-AMS_27197442)
-[Product-requirements_22609925](Product-requirements_22609925)
-[Projects-using-Ryzom-Core_4653077](Projects-using-Ryzom-Core_4653077)
-[Quick-Start-SQL-Setup-Script_3801106](Quick-Start-SQL-Setup-Script_3801106)
-[Reference-Guides_884854](Reference-Guides_884854)
-[Revise-Documentation_306741250](Revise-Documentation_306741250)
-[Road-Map_3801119](Road-Map_3801119)
-[Roadmap-Proposal_24248324](Roadmap-Proposal_24248324)
-[Run-Client-on-Windows_8224777](Run-Client-on-Windows_8224777)
-[Run-Server-on-Windows_8224775](Run-Server-on-Windows_8224775)
-[Ryzom-AMS-Plugin-Hooks_22609926](Ryzom-AMS-Plugin-Hooks_22609926)
-[Ryzom-Build-Memory-Requirements_15925273](Ryzom-Build-Memory-Requirements_15925273)
-[Ryzom-Core-Drupal-Module_3801117](Ryzom-Core-Drupal-Module_3801117)
-[Ryzom-Core-Features_884824](Ryzom-Core-Features_884824)
-[Ryzom-Core-Home_360451](Ryzom-Core-Home_360451)
-[Ryzom-Core-Project-Structure_884861](Ryzom-Core-Project-Structure_884861)
-[Ryzom-Core-Technology-Overview_9404465](Ryzom-Core-Technology-Overview_9404465)
-[Ryzom-Core-Time-Units_15925504](Ryzom-Core-Time-Units_15925504)
-[Ryzom-Licenses_884848](Ryzom-Licenses_884848)
-[Ryzom-Service-Architecture_884873](Ryzom-Service-Architecture_884873)
-[RyzomCharacterCreation_19366012](RyzomCharacterCreation_19366012)
-[Server-Commands_9404473](Server-Commands_9404473)
-[Setting-up-Ryzom-studio_28311569](Setting-up-Ryzom-studio_28311569)
-[Setup-the-AMS_13729799](Setup-the-AMS_13729799)
-[Setup-the-drupal-module_13729840](Setup-the-drupal-module_13729840)
-[Shard-Commands_19365937](Shard-Commands_19365937)
-[Shard-Services_24248351](Shard-Services_24248351)
-[Sound-Driver-QA_19366053](Sound-Driver-QA_19366053)
-[STLport_19366016](STLport_19366016)
-[TasksInProgress_19366014](TasksInProgress_19366014)
-[Terminology_9404467](Terminology_9404467)
-[The-BNP-Make-Frontend_15925261](The-BNP-Make-Frontend_15925261)
-[Trash_24248357](Trash_24248357)
-[Tutorials_24248365](Tutorials_24248365)
-[UI-Editing_19366050](UI-Editing_19366050)
-[Using-Max-Assets_9404477](Using-Max-Assets_9404477)
-[Using-MAX-Plugins_15073369](Using-MAX-Plugins_15073369)
-[Using-the-Mirror-Service_884875](Using-the-Mirror-Service_884875)
-[Using-the-World-Editor_884846](Using-the-World-Editor_884846)
-[Various-Entity-Game-Service-Settings_15925269](Various-Entity-Game-Service-Settings_15925269)
-[Vegtable-Sets-Information_19365913](Vegtable-Sets-Information_19365913)
 [VMUbuntuCoreServer_9076743](VMUbuntuCoreServer_9076743)
-[VS2013-External-Libraries_35258370](VS2013-External-Libraries_35258370)
-[Web-Services-Installer-Design-Doc_20971524](Web-Services-Installer-Design-Doc_20971524)
-[Web-Services_24248349](Web-Services_24248349)
-[WIP---Ryzom-Core-Guide_283344898](WIP---Ryzom-Core-Guide_283344898)
-[Work-with-creature-sheets_19365985](Work-with-creature-sheets_19365985)
-[Work-with-sheets_19365983](Work-with-sheets_19365983)
-[Working-with-creature-sheets_5505038](Working-with-creature-sheets_5505038)
-[Working-with-sheets_5505040](Working-with-sheets_5505040)
-[World-Editor-NPC-Documentation_15925297](World-Editor-NPC-Documentation_15925297)
-[World-Editor_884881](World-Editor_884881)
-[World-Sheet-Settings_884907](World-Sheet-Settings_884907)
-[WorldSheet_19365979](WorldSheet_19365979)
-[Writing-PDSS-Scripts_884877](Writing-PDSS-Scripts_884877)
 
-
-### AIS
+# AI Script
 [AI-Event-Action-Begin-State_15925449](AI-Event-Action-Begin-State_15925449)
 [AI-Event-Action-Code_15925519](AI-Event-Action-Code_15925519)
 [AI-Event-Action-Condition-If-Else_15925454](AI-Event-Action-Condition-If-Else_15925454)
