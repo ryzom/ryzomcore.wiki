@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2022-03-07T13:59:24.346Z
+date: 2022-03-07T14:06:11.613Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-26T05:42:01.653Z
@@ -40,7 +40,7 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 * System information retrieval (retrieves info on the system OS, processor, RAM)
 * [Application Contexts](app_context)
 * [Library Loading](dynamic_libraries)
-* [Time Tools](timer): OS independent time retrieval (retrieves time from local machine's clock)
+* [Timing Systems](timer): OS independent time retrieval (retrieves time from local machine's clock)
 
 # Events and Threading
 * [Events and Managing Input](events_input): Generalised event management system (c/f windows) used for input (keyboard, mouse, etc)
