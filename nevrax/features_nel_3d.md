@@ -2,11 +2,14 @@
 title: NeL 3D Library : Features
 description: 
 published: true
-date: 2022-03-06T07:38:04.432Z
+date: 2022-03-07T08:41:24.701Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T07:37:58.547Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 Introduction
 ------------
