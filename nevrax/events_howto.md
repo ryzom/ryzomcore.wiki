@@ -2,11 +2,14 @@
 title: How to deal with events
 description: 
 published: true
-date: 2022-03-07T08:34:45.822Z
+date: 2022-03-07T08:40:23.921Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T08:27:26.607Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 ### Overall view
 
