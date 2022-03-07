@@ -2,11 +2,14 @@
 title: NeL 3d pipeline overview
 description: 
 published: true
-date: 2022-03-06T08:52:21.741Z
+date: 2022-03-07T08:41:29.042Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T07:38:55.277Z
 ---
+
+> Archived copy. Do not update.
+{.is-danger}
 
 The rendering process is composed of several traversals. Each traversal acts on their models using an observer. The rendering process is done following this pipeline:
 
