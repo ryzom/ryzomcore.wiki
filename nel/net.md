@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T07:00:54.518Z
+date: 2022-03-08T07:03:08.726Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -70,6 +70,8 @@ API class: CNamingClient
 * Registers the application service's name with the naming service.
 * Retrieves the IP address and port number for a named service.
 * See technical documentation for details
+
+* [How does the time work on the shard](time_system)
 
 ### Login Service
 
