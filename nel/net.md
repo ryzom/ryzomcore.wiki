@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T07:18:40.519Z
+date: 2022-03-08T07:19:22.954Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -74,11 +74,11 @@ API class: CNamingClient
 * Retrieves the IP address and port number for a named service.
 * See technical documentation for details
 
-### Login Service
+### Login System
 
 * [Login Service](login_system): Service that handles the database of users permitted to connect to shards. NeL provides a skeleton program that includes the communication protocols for the Login Service.
 
-### Admin Services
+### Service Administration
 
 NeL provides the base mechanisms for administering a NeL shard. Two basic services are provided:
 
