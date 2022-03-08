@@ -2,11 +2,13 @@
 title: Layer 3
 description: Message Management
 published: true
-date: 2022-03-08T03:38:19.014Z
+date: 2022-03-08T03:42:36.783Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:38:19.014Z
 ---
 
-> TODO
-{.is-danger}
+Layer 3 includes the following classes:
+* `CCallbackNetBase`: Functionality common to client and server
+* `CCallbackClient`: Client-specific functionality
+* `CCallbackServer`: Server-specific functionality
