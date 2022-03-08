@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-08T19:38:06.982Z
+date: 2022-03-08T19:39:48.845Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -96,7 +96,7 @@ Channel: ~~#nel~~
 * [How to create 3D NeL object](nel_3d_object) (doc written by Jean Philippe Neuser) ★
 * [How to use Particle Systems](./opennel/ParticleSystem)
 * [NeL Cluster System](NeLClusterSystem)
-* [Shapes](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NelShapes "no description")
+* [Shapes](NelShapes)
 * [Caching Time Critical Data](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CachingTimeCriticalData "no description")
 
 ## 3DSMax Exporting
