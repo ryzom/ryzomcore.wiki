@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-08T00:27:41.242Z
+date: 2022-03-08T00:28:02.293Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -10,7 +10,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 
 # NeL
 [index](index)
-[19365918](19365918) ➜ Hello world [Create a Hello World application](/nel/hello_world)
+[19365918](19365918) Hello world ➜ [Create a Hello World application](/nel/hello_world)
 [Coding-Standards_884836](Coding-Standards_884836)
 [Contact-Us_884829](Contact-Us_884829)
 [Contributing-to-Ryzom_4096022](Contributing-to-Ryzom_4096022)
