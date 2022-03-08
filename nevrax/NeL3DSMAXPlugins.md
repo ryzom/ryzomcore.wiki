@@ -2,7 +2,7 @@
 title: Introduction to the NeL Plugins for 3ds Max
 description: 
 published: true
-date: 2022-03-08T20:08:05.518Z
+date: 2022-03-08T20:23:27.860Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T19:52:00.588Z
@@ -85,18 +85,24 @@ Let's start with ![img/wiki_up//image014.jpg](/nel/plugin_max/image014.jpg) this
 * Proper Naming Convention  
 When you press \[Export Model\] a dialog box will appear asking for location and filename for the .shape file you are creating.  
   
+> **missing image image016.png**
+{.is-danger}
+
 ![img/wiki_up//image016.png](/nel/plugin_max/image016.png)  
   
 
 ### Exporting a Skeleton  
 Knowledge of Character Studio would be a great help for this section. CS is pretty easy and artist friendly to get started, but it has its quirks and problems. This section will be outlining proper exporting of a biped/skeleton already completed. The Character Creation Guide will have complete instructions on how to use CS the best for Talaus.  
+
+> **missing image image018.png image020.png**
+{.is-danger}
   
 Exporting a skeleton can only be done when the biped is in figure mode. Select any one of the bones in your skeleton and click on the \[Motion Panel\] ![img/wiki_up//image018.png](/nel/plugin_max/image018.png). Now click the \[Figure Mode\] button ![img/wiki_up//image020.png](/nel/plugin_max/image020.png). Now you are in Figure Mode. If you want to do any type of animation DO NOT forget to turn off Figure Mode. This insures your rigs initial state is not damaged by moving and setting keyframes while still in Figure Mode. Now that your in Figure Mode, go to your \[NeL Tools\] and click \[Export Skeleton\] ![img/wiki_up//image022.jpg](/nel/plugin_max/image022.jpg). A dialog box will appear asking where and what name to save the .skel file.  
   
 ![img/wiki_up//image024.png](/nel/plugin_max/image024.png)  
   
 Name the .skel file using the appropriate naming convention.  
-  
+
 
 ### Exporting Model Animations  
 When you have completed the animation(s) you will export them as an .anim file(s). When you're animating you need to animate in "cycles" or "clips". These animations can be looped and mixed together in game. So a walk can turn into a run gradually or sharply without any noticeable popping.  
