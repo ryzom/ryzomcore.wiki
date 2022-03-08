@@ -2,15 +2,13 @@
 title: dsfd
 description: 
 published: true
-date: 2022-03-08T07:30:49.197Z
+date: 2022-03-08T07:36:35.249Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:48:48.365Z
 ---
 
 ## Common Functionality
-
-ddd
 
 ### Sending Emails
 
@@ -44,10 +42,6 @@ The _attachedFile_ argument is also option by should contain the path and filena
 // Send an email using the defaults defined by the service (config file) or by a previous call to setDefaultEmailParams().
 sendEmail("", "", "", "Test email.", "This is just a test, probably something important.");
 ```
-
-### Message Management
-
-
 
 ### NeL Network Services
 
@@ -94,14 +88,3 @@ This is enough to get your service running but isn't getting your service to do 
 
 The notion of callbacks starts in an earlier layer of the NeL network module: layer 3, the message management layer. This layer, which will be discussed
 
-#### Working With Unified Networking
-
-ddd
-
-#### Commands and Variables in Services
-
-ddd
-
-### Creating Network Modules
-
-ddd
