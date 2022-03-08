@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T03:11:37.840Z
+date: 2022-03-08T03:12:29.311Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -84,11 +84,11 @@ Layer 3 includes the following classes:
 
 Document under construction
 
-# System Services
+## System Services
 
 The following system services are provided as part of NeL. For each of these services there exists an API class that may be instantiated in any app-specific service in order to encapsulate the system service's functionality.
 
-## The Naming Service
+### The Naming Service
 
 A standalone program used by all services to reference each other.
 
@@ -102,7 +102,7 @@ API class: CNamingClient
 * Retrieves the IP address and port number for a named service.
 * See technical documentation for details
 
-# Service Skeleton
+## Service Skeleton
 
 The network library presents a generic service skeleton, which includes the base functions of a distributed service. At initialisation time it performs the following:
 
