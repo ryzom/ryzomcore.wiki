@@ -1,8 +1,8 @@
 ---
 title: How to compute and render strings
 description: 
-published: true
-date: 2022-03-06T09:08:47.273Z
+published: false
+date: 2022-03-08T20:35:57.322Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:50:37.883Z
