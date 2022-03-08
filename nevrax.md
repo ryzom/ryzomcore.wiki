@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-08T19:33:43.397Z
+date: 2022-03-08T19:38:06.982Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -95,7 +95,7 @@ Channel: ~~#nel~~
 * [Rendering strings](font_howto) ~~[Font Manager](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=FontManager "How to use <a href='tiki-editpage.php?page=%22+href%3D%22tiki-index.php%3Fpage%3DTileSet%22+class%3D%22wiki%22%3ETile+Set%3C%2Fa%3E%0D%0A%2A+%3Ca+title%3D%22How+to+use+' class='wiki'>?</a>FontManager")~~
 * [How to create 3D NeL object](nel_3d_object) (doc written by Jean Philippe Neuser) ★
 * [How to use Particle Systems](./opennel/ParticleSystem)
-* [NeL Cluster System](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLClusterSystem "no description")
+* [NeL Cluster System](NeLClusterSystem)
 * [Shapes](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NelShapes "no description")
 * [Caching Time Critical Data](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CachingTimeCriticalData "no description")
 
