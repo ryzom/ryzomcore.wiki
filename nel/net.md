@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T03:43:19.631Z
+date: 2022-03-08T03:44:26.116Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -32,43 +32,6 @@ The NeL networking library is designed as a six layer architecture with each lay
 * [Layer 5 (Top Layer)](layer_5): Unified network services.
 * [Layer 6 (Modules)](layer_6): Network modules.
 
-<!--
-## Layer 0
-
-Layer 0 includes the following classes:
-* CSock: Base interface and behavior definition for hierarchical descendents
-* CTcpSock: Implementation of a socket class for the TCP/IP protocol
-* CUdpSock: Implementation of a socket class for the UDP protocol
-
-## Layer 1
-
-Layer 1 includes the following classes:
-
-* CBufNetBase: Buffer functionality common to client and server
-* CBufClient: Implements client-specific buffer functionality
-* CBufServer: Implements server-specific buffer functionality
-
-## Layer 2
-
-Layer 2 includes the following classes:
-
-* CStreamNetBase: Stream functionality common to client and server
-* CStreamClient: Client-specific stream functionality
-* CStreamServer: Server-specific stream functionality
-
-## Layer 3
-
-Layer 3 includes the following classes:
-
-* CCallbackNetBase: Functionality common to client and server
-* CCallbackClient: Client-specific functionality
-* CCallbackServer: Server-specific functionality
-
-## Layer 4
-
-Document under construction
--->
-
 ## Service Skeleton
 
 <!-- IService documentation goes here -->
@@ -85,7 +48,7 @@ The skeleton also handles exceptions and housekeeping when the program exits (wh
 
 ## System Services
 
-> See NeL NS
+> Should we remove the separate entry for NeL NS and make it part of NeL Net? The services and their client APIs are an integral part of NeL Net.
 {.is-info}
 
 The following system services are provided as part of NeL. For each of these services there exists an API class that may be instantiated in any app-specific service in order to encapsulate the system service's functionality.
