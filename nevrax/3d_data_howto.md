@@ -2,7 +2,7 @@
 title: How to deal with 3d data
 description: 
 published: true
-date: 2022-03-07T08:41:33.314Z
+date: 2022-03-08T19:33:24.166Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T07:40:52.423Z
@@ -28,25 +28,32 @@ To get some NeL binary 3d files, you can:
 
 ### Build a simple mesh
 
-Ok, First you will need to build a simple mesh. A mesh is a class that handle one 3d object. It contains the vertices, the primitives, and pointers on materials. The mesh class is [NL3D::CMesh](https://web.archive.org/web/20030609160216/http://www.nevrax.org/docs/doxygen/nel/classNL3D_1_1CMesh.html).
+Ok, First you will need to build a simple mesh. A mesh is a class that handle one 3d object. It contains the vertices, the primitives, and pointers on materials. The mesh class is NL3D::CMesh.
 
-The class [NL3D::CMesh::CMeshBuild](https://web.archive.org/web/20030609160216/http://www.nevrax.org/docs/doxygen/nel/structNL3D_1_1CMesh_1_1CMeshBuild.html) is used to build this mesh. Just fill it with appropriate values:
+The class NL3D::CMesh::CMeshBuild is used to build this mesh. Just fill it with appropriate values:
 
--   VertexFlags will received flags that describe vertices format like in CVertexBuffer. Following flags can be used IDRV_VF_XYZ (x, y, z local value, must be present), IDRV_VF_NORMAL (normal, should be present for lighted material), IDRV_VF_COLOR (vertex diffuse color), IDRV_VF_SPECULAR (vertex specular color), IDRV_VF_UV[IDRV_VF_MAXSTAGES] (flags for each UV channel used, max IDRV_VF_MAXSTAGES UV channels), IDRV_VF_W[IDRV_VF_MAXW] (flags for each weighting channel used). Some exemple:
-    -   IDRV_VF_XYZ|IDRV_VF_NORMAL, simple lighted vertex
-    -   IDRV_VF_XYZ|IDRV_VF_NORMAL|IDRV_VF_UV[0]|IDRV_VF_UV[1], simple lighted vertex with two mapping channels
-    -   IDRV_VF_XYZ|IDRV_VF_NORMAL|IDRV_VF_W[0]|IDRV_VF_W[1]|IDRV_VF_W[2]|IDRV_VF_W[3], simple lighted vertex with 4 weights for skinning matrix.
--   Materials is an array of materials. Resize it and fill it with your materials data. See material_howto for more information.
--   Vertices is the vertex array. Only local x, y and z coordinates are stored here. Resize it and fill it.
--   Faces is the triangle array. Each triangle is composed by 3 [NL3D::CMesh::CCorner](https://web.archive.org/web/20030609160216/http://www.nevrax.org/docs/doxygen/nel/structNL3D_1_1CMesh_1_1CCorner.html) and a material Id. The corner must be fill like this:
-    -   Vertex must receive the vertex id used at this corner.
-    -   Normal must receive the local normalized normal at this corner.
-    -   Uvs must receive the UV values for each mapping channels defined in VertexFlags.
-    -   Color must receive the diffuse color if IDRV_VF_COLOR is defined in VertexFlags.
-    -   Specular must receive the specular color if IDRV_VF_COLOR is defined in VertexFlags.
-    -   Weights must receive the weight values for each weighting channels defined in VertexFlags.
+* VertexFlags will received flags that describe vertices format like in CVertexBuffer. Following flags can be used:
+  * **IDRV\_VF\_XYZ**: x, y, z local value, must be present
+  * **IDRV\_VF\_NORMAL**: normal, should be present for lighted material
+  * **IDRV\_VF\_COLOR**: vertex diffuse color
+  * **IDRV\_VF\_SPECULAR**: vertex specular color
+  * **IDRV\_VF\_UV\[IDRV\_VF\_MAXSTAGES\]**: flags for each UV channel used, max IDRV\_VF\_MAXSTAGES UV channels
+  * **IDRV\_VF\_W\[IDRV\_VF\_MAXW\]**: flags for each weighting channel used
+  Some examples:  
+    * **IDRV\_VF\_XYZ | IDRV\_VF\_NORMAL**: simple lighted vertex
+    * **IDRV\_VF\_XYZ | IDRV\_VF\_NORMAL|IDRV\_VF\_UV\[0\] | IDRV\_VF\_UV\[1\]**: simple lighted vertex with two mapping channels
+    * **IDRV\_VF\_XYZ | IDRV\_VF\_NORMAL|IDRV\_VF\_W\[0\] | IDRV\_VF\_W\[1\] | IDRV\_VF\_W\[2\] | IDRV\_VF\_W\[3\]**: simple lighted vertex with 4 weights for skinning matrix.
+* Materials is an array of materials. Resize it and fill it with your materials data.
+* Vertices is the vertex array. Only local x, y and z coordinates are stored here. Resize it and fill it.
+* Faces is the triangle array. Each triangle is composed by 3 CMesh::CCorner and a material Id. The corner must be fill like this:
+  * Vertex must receive the vertex id used at this corner.
+  * Normal must receive the local normalized normal at this corner.
+  * Uvs must receive the UV values for each mapping channels defined in VertexFlags.
+  * Color must receive the diffuse color if IDRV\_VF\_COLOR is defined in VertexFlags.
+  * Specular must receive the specular color if IDRV\_VF\_COLOR is defined in VertexFlags.
+  * Weights must receive the weight values for each weighting channels defined in VertexFlags.
 
-```
+```c++
 // Let's assume that those namespaces are used: NL3D, NLMISC
 
 // My building struct
@@ -67,20 +74,20 @@ CShapeStream streamableMesh (&myMesh)
 // Ok, ready to export
 ```
 
-You have normals, colors and uvs per vertex per triangle. Once you have filled all those values, call [NL3D::CMesh::build](https://web.archive.org/web/20030609160216/http://www.nevrax.org/docs/doxygen/nel/classNL3D_1_1CMesh.html#a4)() on the mesh. [NL3D::CMesh::build](https://web.archive.org/web/20030609160216/http://www.nevrax.org/docs/doxygen/nel/classNL3D_1_1CMesh.html#a4)() will optimize your corners by merging the same one.
+You have normals, colors and uvs per vertex per triangle. Once you have filled all those values, call NL3D::CMesh::build() on the mesh. NL3D::CMesh::build() will optimize your corners by merging the same one.
 
-To simplify the serialization of a shape, use the class [NL3D::CShapeStream](https://web.archive.org/web/20030609160216/http://www.nevrax.org/docs/doxygen/nel/classNL3D_1_1CShapeStream.html) construct with your shape pointer and serialize it. This class will serial a valid .shape file with header and polymorphic serialization of the shape, materials and textures. Here is the code of [NL3D::CShapeStream::serial](https://web.archive.org/web/20030609160216/http://www.nevrax.org/docs/doxygen/nel/classNL3D_1_1CShapeStream.html#a4)():
+To simplify the serialization of a shape, use the class NL3D::CShapeStream construct with your shape pointer and serialize it. This class will serial a valid .shape file with header and polymorphic serialization of the shape, materials and textures. Here is the code of NL3D::CShapeStream::serial():
 
-```
-void CShapeStream::serial([NLMISC::IStream](https://web.archive.org/web/20030609160216/http://www.nevrax.org/docs/doxygen/nel/classNLMISC_1_1IStream.html) &f) throw(NLMISC::EStream)
+```c++
+void CShapeStream::serial(NLMISC::IStream &f) throw(NLMISC::EStream)
 {
-		// First, serial an header or checking if it is correct
-		f.serialCheck ((uint32)'PAHS');
+    // First, serial an header or checking if it is correct
+    f.serialCheck ((uint32)'PAHS');
 
-		// Then, serial the shape
-		f.serialPolyPtr (_Shape);
+    // Then, serial the shape
+    f.serialPolyPtr (_Shape);
 
-		// Ok, it's done
+    // Ok, it's done
 }
 ```
 
@@ -94,54 +101,54 @@ It's coming..
 
 Now you have build your data, you must know how to serial a NeL class. Let's assume that you want to read a landscape zone from a file:
 
-```
+```c++
 // Let's assume that those namespaces are used: NL3D, NLMISC
 
 // Your object to load into
-CZone                   zone;
+CZone zone;
 
 // Create an input file stream
-CIFile                  fileIn;
+CIFile fileIn;
 
 // Open your file for writing
-if (fileIn.open ("myZoneFile.zone"))
+if (fileIn.open("myZoneFile.zone"))
 {
-	// Catch some error
-	try
-	{
-		// Read your object
-		zone.serial (fileIn);
-	}
-	catch (CException& except)
-	{
-		// Handle errors. File truncated, bad version, etc...
-	}
+    // Catch some error
+    try
+    {
+        // Read your object
+        zone.serial(fileIn);
+    }
+    catch (CException& except)
+    {
+        // Handle errors. File truncated, bad version, etc...
+    }
 }
 ```
 
 Then how to write a shape in a file ? Easy too..
 
-```
+```c++
 // Let's assume that those namespaces are used: NL3D, NLMISC
 
 // Your shape to write
-CShapeStream    shape;
+CShapeStream        shape;
 
 // Create an output file stream
-COFile                  fileOut;
+COFile                        fileOut;
 
 // Open your file for writing
 if (fileOut.open ("myExportedFile.shape"))
 {
-	// Catch some error
-	try
-	{
-		// Write your object
-		shape.serial (fileOut);
-	}
-	catch (CException& except)
-	{
-		// Handle error. Disk full, etc...
-	}
+    // Catch some error
+    try
+    {
+        // Write your object
+        shape.serial (fileOut);
+    }
+    catch (CException& except)
+    {
+        // Handle error. Disk full, etc...
+    }
 }
 ```
