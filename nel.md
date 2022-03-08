@@ -2,7 +2,7 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2022-03-07T11:53:14.924Z
+date: 2022-03-08T00:07:35.283Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:54:30.698Z
@@ -41,6 +41,7 @@ The Nevrax Library (NeL) is an open source game engine. It was originally develo
 * [NeL CEGUI](cegui): Allows using CEGUI as a GUI engine using the NeL 3D library.
 
 # Contributing
+
 * [Coding conventions](coding_conventions): Coding conventions and style guide to be followed for the NeL and Ryzom Core projects.
 * [How to submit a patch](submit_patch): How to submit a patch by preparing a Pull Request on GitHub.
 
@@ -53,6 +54,11 @@ It is not a complete out-of-the-box solution for absolutely any game that can be
 Any technology developed for new NeL-based products should be fed back into NeL to allow the library to evolve and to stay at the leading edge.
 
 The NeL developers work closely with product development teams to ensure that the solutions provided by NeL are perfectly adapted to the requirements of their product. In the case of Ryzom, in a nutshell, the product contains animated characters walking around and interacting with each other in indoor and outdoor environments.
+
+# Developer Notes
+
+* [Windows Compatibility Targets](windows_compatibility_targets)
+* [Bumping the NeL version](version_bump)
 
 # See Also
 
