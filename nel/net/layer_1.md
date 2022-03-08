@@ -2,13 +2,18 @@
 title: Layer 1
 description: Data Block Management
 published: true
-date: 2022-03-08T03:36:17.670Z
+date: 2022-03-08T03:41:59.629Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:36:17.670Z
 ---
 
 This is commonly referred to as Network Layer 1\. This layer is responsible for buffering data for presentation to the lower level transports. It interacts with the generic NeL serialization and streaming system to send and receive data to the higher layers. It also contains the multi-threaded listening system for services. This layer should not typically be used directly by developers using the NeL framework.
+
+Layer 1 includes the following classes:
+* `CBufNetBase`: Buffer functionality common to client and server
+* `CBufClient`: Implements client-specific buffer functionality
+* `CBufServer`: Implements server-specific buffer functionality
 
 # Server Structure
 
