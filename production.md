@@ -2,7 +2,7 @@
 title: Production
 description: 
 published: true
-date: 2022-03-06T08:50:23.129Z
+date: 2022-03-08T00:12:08.779Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T03:23:31.644Z
@@ -16,7 +16,7 @@ dateCreated: 2019-11-25T03:23:31.644Z
 * [Install Patchman](install_patchman)
 
 ## Install web server
-* [LEMP for Ubuntu 18.04 LTS](./LEMP)
+* [LEMP for Ubuntu 18.04 LTS](lemp_ubuntu18)
 * [LEMP for Ubuntu 20.04 LTS](lemp_ubuntu20)
 
 ## Configure shards
