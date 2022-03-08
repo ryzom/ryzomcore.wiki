@@ -2,7 +2,7 @@
 title: Code Compatibility Target
 description: 
 published: true
-date: 2022-03-08T00:37:56.437Z
+date: 2022-03-08T00:39:05.392Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T12:02:00.722Z
@@ -30,7 +30,7 @@ Plugins for 3ds Max must target Visual Studio 2008 on Windows XP.
 
 ## Client
 
-The Ryzom Client should currently target Visual Studio 2008 on Windows XP (TODO: Specify the equivalent Linux target) for maximal end-user compatibility.
+The Ryzom Client should currently target Visual Studio 2008 on Windows XP for maximal end-user compatibility. We'd like to maximize it down to Visual Studio 2005 on Windows 98 for retro computing needs, if possible! On Linux, target GCC9 on SteamRT with static libraries.
 
 Previously, support was provided down to Visual Studio 6 on Windows 98 and NT using STLport.
 
