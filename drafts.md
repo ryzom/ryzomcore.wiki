@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2022-03-08T22:32:56.750Z
+date: 2022-03-08T22:35:05.331Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -33,6 +33,7 @@ dateCreated: 2020-11-15T23:25:22.912Z
 * [Todo Sound](todo_sound)
 * [Todo VR](todo_vr)
 * [List of vertex programs](list_vps)
+* [Additional translations for VR](translation_vr)
 
 # Documentation WIP
 * **[3D Tile Algorithm](3d_tile_algorithm)**
