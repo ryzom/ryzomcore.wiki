@@ -2,7 +2,7 @@
 title: Chat-Sample_19365915
 description: 
 published: true
-date: 2022-03-08T05:01:04.165Z
+date: 2022-03-08T05:01:21.543Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:40:06.824Z
@@ -36,7 +36,9 @@ This sample shows basic usage of the NLNET::CCallbackClient and CCallbackServer 
 
 The server defines the CChatService class, which is an IService. The following macro puts together most of the service work and defines the main routine:
 
-`NLNET_SERVICE_MAIN (CChatService, "CS", "chat_service", 0, EmptyCallbackArray, "", "");`
+```c++
+NLNET_SERVICE_MAIN (CChatService, "CS", "chat_service", 0, EmptyCallbackArray, "", "");
+```
 
 This service only needs to implement three methods, which are very basic:  
 init() sets up the CCallbackServer to receive connections from the clients and sets the appropriate callback arrays.  
@@ -45,7 +47,7 @@ release() deletes the CCallbackServer
 
 Callbacks are NLNET's way of transforming a message on the network into logic. Every message has a name and you define a callback based on that name so that the proper function gets called. For example, here is the callback array for the chat sample's service:
 
-```
+```c++
 #define NB_CB 1 TCallbackItem CallbackArray[NB_CB] = { { "CHAT", clientSentChat } }; 
 ```
 
