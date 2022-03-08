@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T07:22:32.874Z
+date: 2022-03-08T07:27:06.048Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -51,6 +51,7 @@ The skeleton also handles exceptions and housekeeping when the program exits (wh
 ### Guides
 
 * [How to create a service](service_create)
+* [Sending and receiving network messages](message_callback)
 * [How to use the network message recorder](message_recorder)
 
 ## Network Services (Layer 5, NeL NS)
