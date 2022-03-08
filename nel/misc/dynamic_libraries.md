@@ -2,7 +2,7 @@
 title: Library Loading
 description: 
 published: true
-date: 2022-03-07T14:18:32.615Z
+date: 2022-03-08T20:46:42.237Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:52.730Z
@@ -233,7 +233,7 @@ extern "C"
 
 This uses, as stated above, the same technique for exposing symbols as the creation system but we have a small wrinkle. The version is defined in itool.h - this is important to note because both the software implementing the library and the library itself are using this version. However if you changed the API, incremented the version, and then ran the new library with the old software (meaning, you changed the API but did not recompile the software using the API) it has the ability to compare the version the library is using versus the API version it's build to expect. So you could do a comparison when you load the library:
 
-```
+```c++
 // main.cpp
 #include "itool.h"
 #include <nel/misc/dynloadlib.h>
