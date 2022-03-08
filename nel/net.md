@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T04:57:45.436Z
+date: 2022-03-08T05:00:29.751Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -69,55 +69,25 @@ API class: CNamingClient
 
 # Samples
 
-* [chat](samples/chat): A basic client/server chat system that use NeL.  
-* [class\_transport](samples/class_transport): 
-  This project demonstrates the usage of the CTransportClass class. This class allows services to send easily some class to another service. It manages different class version (For example, the sender class can have different variables than the receiver class)  
-  
-
-* [login\_system](samples/login_system): 
-This examples shows you how to use the login system provided by NeL to connects/check/identify clients.  
-  
-
-* [multi\_shards](samples/multi_shards): 
-
-* [net\_layer3](samples/net_layer3): 
-This project demonstrates the usage of layer 3 (NLNET: :CCallbackClient, NLNET: :CCallbackServer) and the  
-service framework (NLNET: :IService). It contains three programs: a client, a front-end service and a ping service.
-
-* The client connects to a front-end server at localhost:37000\. It sends pings and expects pongs (ping replies).
-* The front-end server expects pings, and forward them to the real ping server (known as "PS" in the naming service). When the ping server sends a pong back, the front-end server forwards it to the client.
-* The ping service (PS) expects pings and sends pongs back.  
-To run the front-end service and the ping service, ensure their config files, frontend\_service.cfg and ping\_service.cfg,  
-are located in the directory where they are run. These files state the address of the naming service.  
-  
-
-* [net\_layer4](samples/net_layer4): 
-This project demonstrates the usage of layer 4 (NLNET: :CNetManager), the service framework (NLNET: :IService), and the connection and disconnection callbacks. It contains three programs: a client, a front-end service and a ping service.  
-The functionalities are close to the ones of the previous sample.  
-  
-
-* The client connects to a front-end server at localhost:37000\. It sends pings and expects pongs (ping replies).
-* This front-end server expects pings, and forward them to the real ping server. When the ping server sends a pong back,the front-end server forwards it to the client. Even if the connection to the ping server is broken, our  
-front-end server will keep storing the ping messages and will forward them when the connection is restored, thanks to layer 4\.  
-
-* The ping service (PS) expects pings and sends pongs back.  
-To run the front-end service and the ping service, ensure their config files, frontend\_service.cfg and ping\_service.cfg,  
-are located in the directory where they are run. These files state the address of the naming service.  
-  
-
-* [net\_layer5](samples/net_layer5): 
-This project demonstrates the usage of layer 5 (NLNET: :CUnifiedNetwork), the service framework (NLNET: :IService), and the connection and disconnection callbacks. It contains a set of services that communicate between them. The functionalities are close to the ones of the previous sample but they add some features like unified callback array, and so on.  
-  
-
-* [service](samples/service): 
-This is a very simple service example to describes the architecture to create services.  
-  
-
-* [udp](samples/udp):
-This project demonstrates the usage of a client/server architecture for benching an UDP connection. The server listen on TCP port and UDP port for new incoming client. When a client is connected, it communicates on the TCP port to set the bench and after it uses the UDP port to bench the connection. The server log information on text file and send some info on the client using the TCP connection.  
-  
-
-## udp\_ping  
+* **[chat](samples/chat)**: A basic client/server chat system that use NeL.  
+* **class\_transport**: This project demonstrates the usage of the CTransportClass class. This class allows services to send easily some class to another service. It manages different class version (For example, the sender class can have different variables than the receiver class)
+* **login\_system**: This examples shows you how to use the login system provided by NeL to connects/check/identify clients.  
+* **multi\_shards**
+* **net\_layer3**: This project demonstrates the usage of layer 3 (NLNET: :CCallbackClient, NLNET: :CCallbackServer) and the service framework (NLNET: :IService). It contains three programs: a client, a front-end service and a ping service.
+  * The client connects to a front-end server at localhost:37000\. It sends pings and expects pongs (ping replies).
+  * The front-end server expects pings, and forward them to the real ping server (known as "PS" in the naming service). When the ping server sends a pong back, the front-end server forwards it to the client.
+  * The ping service (PS) expects pings and sends pongs back.  
+  To run the front-end service and the ping service, ensure their config files, frontend\_service.cfg and ping\_service.cfg, are located in the directory where they are run. These files state the address of the naming service.
+* **net\_layer4**: This project demonstrates the usage of layer 4 (NLNET: :CNetManager), the service framework (NLNET: :IService), and the connection and disconnection callbacks. It contains three programs: a client, a front-end service and a ping service.  
+  The functionalities are close to the ones of the previous sample.  
+  * The client connects to a front-end server at localhost:37000\. It sends pings and expects pongs (ping replies).
+  * This front-end server expects pings, and forward them to the real ping server. When the ping server sends a pong back,the front-end server forwards it to the client. Even if the connection to the ping server is broken, our front-end server will keep storing the ping messages and will forward them when the connection is restored, thanks to layer 4.
+  * The ping service (PS) expects pings and sends pongs back.  
+  To run the front-end service and the ping service, ensure their config files, frontend\_service.cfg and ping\_service.cfg, are located in the directory where they are run. These files state the address of the naming service.  
+* **net\_layer5**: This project demonstrates the usage of layer 5 (NLNET: :CUnifiedNetwork), the service framework (NLNET: :IService), and the connection and disconnection callbacks. It contains a set of services that communicate between them. The functionalities are close to the ones of the previous sample but they add some features like unified callback array, and so on.
+* **service**: This is a very simple service example to describes the architecture to create services.  
+* **udp**: This project demonstrates the usage of a client/server architecture for benching an UDP connection. The server listen on TCP port and UDP port for new incoming client. When a client is connected, it communicates on the TCP port to set the bench and after it uses the UDP port to bench the connection. The server log information on text file and send some info on the client using the TCP connection.  
+* **udp\_ping**
 
 # Sources
 * https://web.archive.org/web/20070814142925/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLNet
