@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-07T09:33:48.350Z
+date: 2022-03-08T19:24:53.114Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -63,7 +63,7 @@ Channel: ~~#nel~~
 * [Nel Coding and presentation conventions](codinghowto) <!-- CodingConventions -->
 * [NeL Sample descriptions](NeLSamples)
 
-# NeL Misc
+# NeL Misc ✓
 
 * [Features](features_nel_misc) <!-- NeLMisc -->
 * [Event management](events_howto) <!-- NeLEvents -->
@@ -71,7 +71,7 @@ Channel: ~~#nel~~
 * [Creating Custom Displayers for Logging](NeLLoggingDisplayers)
 * [Time system](NeLTime)
 
-# NeL Network Library
+# NeL Network Library ✓
 
 * [Features](features_nel_net)
 * [General Presentation](nelnet) <!-- NeLNet -->
