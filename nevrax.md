@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-08T19:41:15.589Z
+date: 2022-03-08T19:50:39.034Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -101,7 +101,7 @@ Channel: ~~#nel~~
 
 ## 3DSMax Exporting
 
-* [Introduction For The 3D Studio Max Plugins](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeL3DSMAXPlugins "NeL 3DS MAX Plugins")
+* [Introduction For The 3D Studio Max Plugins](NeL3DSMAXPlugins)
 * [Creating A Landscape Using the Neverborn Create Matrix](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CreatingALandscape "Creating a landscape")
 * [Creating Landscape using 3DSMAX](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLCreateLandscacpe "no description")
 * [Painting A Landscape](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=PaintingALandscape "no description")
