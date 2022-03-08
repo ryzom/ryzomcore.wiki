@@ -2,7 +2,7 @@
 title: How to deal with 3d data
 description: 
 published: true
-date: 2022-03-08T19:33:24.166Z
+date: 2022-03-08T19:35:50.739Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T07:40:52.423Z
@@ -28,11 +28,11 @@ To get some NeL binary 3d files, you can:
 
 ### Build a simple mesh
 
-Ok, First you will need to build a simple mesh. A mesh is a class that handle one 3d object. It contains the vertices, the primitives, and pointers on materials. The mesh class is NL3D::CMesh.
+Ok, First you will need to build a simple mesh. A mesh is a class that handle one 3d object. It contains the vertices, the primitives, and pointers on materials. The mesh class is `NL3D::CMesh`.
 
-The class NL3D::CMesh::CMeshBuild is used to build this mesh. Just fill it with appropriate values:
+The class `NL3D::CMesh::CMeshBuild` is used to build this mesh. Just fill it with appropriate values:
 
-* VertexFlags will received flags that describe vertices format like in CVertexBuffer. Following flags can be used:
+* `VertexFlags` will received flags that describe vertices format like in `CVertexBuffer`. Following flags can be used:
   * **IDRV\_VF\_XYZ**: x, y, z local value, must be present
   * **IDRV\_VF\_NORMAL**: normal, should be present for lighted material
   * **IDRV\_VF\_COLOR**: vertex diffuse color
@@ -43,15 +43,15 @@ The class NL3D::CMesh::CMeshBuild is used to build this mesh. Just fill it wit
     * **IDRV\_VF\_XYZ | IDRV\_VF\_NORMAL**: simple lighted vertex
     * **IDRV\_VF\_XYZ | IDRV\_VF\_NORMAL|IDRV\_VF\_UV\[0\] | IDRV\_VF\_UV\[1\]**: simple lighted vertex with two mapping channels
     * **IDRV\_VF\_XYZ | IDRV\_VF\_NORMAL|IDRV\_VF\_W\[0\] | IDRV\_VF\_W\[1\] | IDRV\_VF\_W\[2\] | IDRV\_VF\_W\[3\]**: simple lighted vertex with 4 weights for skinning matrix.
-* Materials is an array of materials. Resize it and fill it with your materials data.
-* Vertices is the vertex array. Only local x, y and z coordinates are stored here. Resize it and fill it.
-* Faces is the triangle array. Each triangle is composed by 3 CMesh::CCorner and a material Id. The corner must be fill like this:
-  * Vertex must receive the vertex id used at this corner.
-  * Normal must receive the local normalized normal at this corner.
-  * Uvs must receive the UV values for each mapping channels defined in VertexFlags.
-  * Color must receive the diffuse color if IDRV\_VF\_COLOR is defined in VertexFlags.
-  * Specular must receive the specular color if IDRV\_VF\_COLOR is defined in VertexFlags.
-  * Weights must receive the weight values for each weighting channels defined in VertexFlags.
+* `Materials` is an array of materials. Resize it and fill it with your materials data.
+* `Vertices` is the vertex array. Only local x, y and z coordinates are stored here. Resize it and fill it.
+* `Faces` is the triangle array. Each triangle is composed by 3 `CMesh::CCorner` and a material Id. The corner must be fill like this:
+  * `Vertex` must receive the vertex id used at this corner.
+  * `Normal` must receive the local normalized normal at this corner.
+  * `Uvs` must receive the UV values for each mapping channels defined in `VertexFlags`.
+  * `Color` must receive the diffuse color if `IDRV_VF_COLOR` is defined in `VertexFlags`.
+  * `Specular` must receive the specular color if `IDRV_VF_COLOR` is defined in `VertexFlags`.
+  * `Weights` must receive the weight values for each weighting channels defined in `VertexFlags`.
 
 ```c++
 // Let's assume that those namespaces are used: NL3D, NLMISC
