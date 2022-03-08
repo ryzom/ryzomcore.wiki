@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T03:09:46.421Z
+date: 2022-03-08T03:11:37.840Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -42,39 +42,43 @@ In a nutshell the network support layers include:
 | Layer 1 | Data block management layer. | (buffering and structuring of data with generic serialization system). Also provides multi-threading listening system for services. |
 | Layer 0 (Bottom Layer) | Data transfer layer. | Abstraction of the network API and links (PC may be across a network, or local messaging) |
 
+> CLEANUP: Deduplicate table and below. Update with Layer 5/6. Make a page for each layer.
+{.is-warning}
+
+
 # Documentation
 
 ## Layer 0
 
 Layer 0 includes the following classes:
 
-* CSock : Base interface and behavior definition for hierarchical descendents
-* CTcpSock : Implementation of a socket class for the TCP/IP protocol
-* CUdpSock : Implementation of a socket class for the UDP protocol
+* CSock: Base interface and behavior definition for hierarchical descendents
+* CTcpSock: Implementation of a socket class for the TCP/IP protocol
+* CUdpSock: Implementation of a socket class for the UDP protocol
 
 ## Layer 1
 
 Layer 1 includes the following classes:
 
-* CBufNetBase : Buffer functionality common to client and server
-* CBufClient : Implements client-specific buffer functionality
-* CBufServer : Implements server-specific buffer functionality
+* CBufNetBase: Buffer functionality common to client and server
+* CBufClient: Implements client-specific buffer functionality
+* CBufServer: Implements server-specific buffer functionality
 
 ## Layer 2
 
 Layer 2 includes the following classes:
 
-* CStreamNetBase : Stream functionality common to client and server
-* CStreamClient : Client-specific stream functionality
-* CStreamServer : Server-specific stream functionality
+* CStreamNetBase: Stream functionality common to client and server
+* CStreamClient: Client-specific stream functionality
+* CStreamServer: Server-specific stream functionality
 
 ## Layer 3
 
 Layer 3 includes the following classes:
 
-* CCallbackNetBase : Functionality common to client and server
-* CCallbackClient : Client-specific functionality
-* CCallbackServer : Server-specific functionality
+* CCallbackNetBase: Functionality common to client and server
+* CCallbackClient: Client-specific functionality
+* CCallbackServer: Server-specific functionality
 
 ## Layer 4
 
