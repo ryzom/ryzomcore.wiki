@@ -1,8 +1,8 @@
 ---
 title: Login System
-description: 
+description: How does the login system work
 published: true
-date: 2022-03-08T07:21:18.479Z
+date: 2022-03-08T07:22:52.179Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T07:21:18.479Z
