@@ -2,7 +2,7 @@
 title: Layer 1
 description: Data Block Management
 published: true
-date: 2022-03-08T03:41:59.629Z
+date: 2022-03-08T03:46:40.832Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:36:17.670Z
@@ -59,7 +59,7 @@ When a receive thread detects that a socket is disconnected it pushes a a discon
 
 A Unix pipe is added in every select set. This is so that the select can be stopped when there is a new connection to add to its set or when the server is required to exit. Similarly, the listen thread performs a select on the listen socket and the wake-up pipe.
 
-Under Windows, the wake-up mechanism is not implemented. Instead, the select timeouts are shorter.
+Under Windows, the wake-up mechanism [waits on an Event object](https://docs.microsoft.com/en-us/windows/win32/sync/using-event-objects).
 
 ## Thread Synchronization
 
