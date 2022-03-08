@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2022-03-08T22:42:50.999Z
+date: 2022-03-08T23:35:01.821Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -40,6 +40,7 @@ dateCreated: 2020-11-15T23:25:22.912Z
 * [meshvp_wind_tree vertex program](wind_tree_vp)
 * [NeL GPU program](gpu_program)
 * [PACS jumping](pacs_jumping): A model for implementing jumping ingame using PACS that emphasises gameplay over realistic physics
+* [Basic Architecture of the Ryzom Services](architecture_ryzom_services)
 
 # Documentation WIP
 * **[3D Tile Algorithm](3d_tile_algorithm)**
