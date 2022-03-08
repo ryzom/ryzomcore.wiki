@@ -2,7 +2,7 @@
 title: OpenNeL Documentation
 description: 
 published: true
-date: 2022-03-08T01:53:58.374Z
+date: 2022-03-08T07:01:54.577Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:12:47.945Z
@@ -39,13 +39,13 @@ _Archived from https://web.archive.org/web/20080724090531/http://www.opennel.org
   * [NeLDisplayer](NeLDisplayer)
 
 ### Network Layers
-  * [Network Layers](NeLNetLayers)
-  * [Layer 1](NeLNetLayer1)
-  * [Layer 6](NeLNetLayer6)
-  * [General Overview of NLNET](NeLNet)
-  * [Services](NeLService)
+  * ~~[Network Layers](NeLNetLayers)~~
+  * ~~[Layer 1](NeLNetLayer1)~~
+  * ~~[Layer 6](NeLNetLayer6)~~
+  * ~~[General Overview of NLNET](NeLNet)~~
+  * ~~[Services](NeLService)~~
   * [Login System](LoginSystem)
-  * [Chat Sample](NeLSampleNetChat)
+  * ~~[Chat Sample](NeLSampleNetChat)~~
 
 ### [General Overview of NL3D](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeL3D)
   * [Tile Bank](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/TileBank)
