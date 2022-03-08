@@ -2,7 +2,7 @@
 title: Login System Overview
 description: 
 published: true
-date: 2022-03-08T01:51:46.321Z
+date: 2022-03-08T07:16:20.251Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T01:51:46.321Z
@@ -44,9 +44,7 @@ Here is the steps:
 
 Here it is a picture that displays different system with interaction between them:
 
-> login\_system.png
-{.is-danger}
-
+![login_system.svg](/nel/net/login_system.svg)
 
 * LS: Login Service (a single unique LS services the entire shard set) that accept connection from web server on port 49990 and accept Welcome Service on port 49998\.
 * WS: Welcome Service (one for each shard).
