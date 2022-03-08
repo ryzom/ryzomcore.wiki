@@ -2,7 +2,7 @@
 title: Games
 description: Games created using NeL or the Ryzom Core
 published: true
-date: 2022-03-06T08:49:33.876Z
+date: 2022-03-08T00:21:04.172Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:56:41.916Z
@@ -45,7 +45,7 @@ Medieval fantasy MMORPG. Independently developed by Neverborn Entertainment betw
 
 Web: https://web.archive.org/web/20051217220952/http://www.neverborn.net/
 
-* [Concept Art](/talaus_online)
+* [Concept Art](talaus_online)
 
 ## Werewolf
 
