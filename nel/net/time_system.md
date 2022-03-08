@@ -2,11 +2,14 @@
 title: How does the time work on the shard
 description: 
 published: true
-date: 2022-03-08T07:07:11.785Z
+date: 2022-03-08T07:07:43.166Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T07:07:11.785Z
 ---
+
+> This piece of documentation is quite old. Please help review it!
+{.is-warning}
 
 > Move these paragraphs to NeL Misc
 {.is-warning}
