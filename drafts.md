@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2022-03-08T22:40:14.766Z
+date: 2022-03-08T22:41:32.516Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -39,6 +39,7 @@ dateCreated: 2020-11-15T23:25:22.912Z
 * [render_trav.cpp vertex program](render_trav_vp)
 * [meshvp_wind_tree vertex program](wind_tree_vp)
 * [NeL GPU program](gpu_program)
+* [PACS jumping](pacs_jumping): A model for implementing jumping ingame using PACS that emphasises gameplay over realistic physics
 
 # Documentation WIP
 * **[3D Tile Algorithm](3d_tile_algorithm)**
