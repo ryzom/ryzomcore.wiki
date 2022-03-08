@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T03:16:54.490Z
+date: 2022-03-08T03:29:11.219Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -18,32 +18,23 @@ A complete TCP/IP implementation of the low level network layers is provided. A 
 
 # Design Outline
 
-The NeL network library provides a single solution which caters for all of the Server -> Client, Client -> Server and Inter-Process communication requirements.
-
-This solution is structured as a number of layers that are stacked on top of each other. The API gives the app programmers direct access to all of the layers.
-
-There is a program skeleton for the programs within a shard who are capable of communicating with each other via layer 5 messages. Programs of this form are referred to as 'Services'.
-
-The backup system is a standalone service (a service being a process which exposes a standard message interface) which will encapsulate a 3rd party database.
-
-The login manager and account manager are standalone programs at an isolated site.
-
-In a nutshell the network support layers include:
-
-| | | |
-| --- | --- | --- |
-| Layer 4 (Top Layer) | Inter-Service message addressing layer. | Handles routing of messages to services, encapsulating connection to naming service and handling of lost connections. |
-| Layer 3 | Message management layer. | (Handling of asynchronous message passing, and callbacks) |
-| Layer 2 | Serialised data management layer. | Supports the standard serial() mechanism provided by NeL for handling data streams. |
-| Layer 1 | Data block management layer. | (buffering and structuring of data with generic serialization system). Also provides multi-threading listening system for services. |
-| Layer 0 (Bottom Layer) | Data transfer layer. | Abstraction of the network API and links (PC may be across a network, or local messaging) |
-
-> CLEANUP: Deduplicate table and below. Update with Layer 5/6. Make a page for each layer.
-{.is-warning}
-
+The NeL network library provides a single solution which caters for all of the Server -> Client, Client -> Server and Inter-Process communication requirements. This solution is structured as a number of layers that are stacked on top of each other. The API gives the app programmers direct access to all of the layers. There is a program skeleton for the programs within a shard who are capable of communicating with each other via layer 5 messages. Programs of this form are referred to as 'Services'.
 
 # Documentation
 
+## Network Layers
+
+* [Layer 0 (Bottom Layer)](layer_0): Data transfer layer. Abstraction of the network API and links (PC may be across a network, or local messaging).
+* [Layer 1](layer_1): Data block management layer. Buffering and structuring of data with generic serialization system. Also provides multi-threading listening system for services. 
+* [Layer 2](layer_2): Serialised data management layer. Supports the standard serial() mechanism provided by NeL for handling data streams.
+* [Layer 3](layer_3): Message management layer. Handling of asynchronous message passing, and callbacks.
+* [Layer 4](layer_4): Inter-Service message addressing layer. Handles routing of messages to services, encapsulating connection to naming service and handling of lost connections.
+* [Layer 5 (Top Layer)](layer_5):
+* [Layer 6 (Modules)](layer_6):
+
+> TODO: Make sure the descriptions are up to date from the Manual
+{.is-warning}
+<!--
 ## Layer 0
 
 Layer 0 includes the following classes:
@@ -79,8 +70,26 @@ Layer 3 includes the following classes:
 ## Layer 4
 
 Document under construction
+-->
+
+## Service Skeleton
+
+<!-- IService documentation goes here -->
+
+The network library presents a generic service skeleton, which includes the base functions of a distributed service. At initialisation time it performs the following:
+
+* Reads and interprets configuration file and command line parameters
+* Redirects the system signals to NeL handler routines
+* Creates and registers callbacks for network layer 3
+* Sets up the service's 'listen' socket
+* Registers itself with the Naming Service
+
+The skeleton also handles exceptions and housekeeping when the program exits (whether cleanly or not)
 
 ## System Services
+
+> See NeL NS
+{.is-info}
 
 The following system services are provided as part of NeL. For each of these services there exists an API class that may be instantiated in any app-specific service in order to encapsulate the system service's functionality.
 
@@ -98,19 +107,9 @@ API class: CNamingClient
 * Retrieves the IP address and port number for a named service.
 * See technical documentation for details
 
-## Service Skeleton
-
-The network library presents a generic service skeleton, which includes the base functions of a distributed service. At initialisation time it performs the following:
-
-* Reads and interprets configuration file and command line parameters
-* Redirects the system signals to NeL handler routines
-* Creates and registers callbacks for network layer 3
-* Sets up the service's 'listen' socket
-* Registers itself with the Naming Service
-
-The skeleton also handles exceptions and housekeeping when the program exits (whether cleanly or not)
-
 # Samples
+
+<!-- Samples goes here. Chat sample -->
 
 # Sources
 * https://web.archive.org/web/20070814142925/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLNet
