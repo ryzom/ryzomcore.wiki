@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T06:59:15.806Z
+date: 2022-03-08T06:59:33.528Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -50,7 +50,7 @@ The skeleton also handles exceptions and housekeeping when the program exits (wh
 
 * [How to create a service](service_create)
 
-## Network Services (NeL NS)
+## Network Services (Layer 5, NeL NS)
 
 > Should we remove the separate entry for NeL NS and make it part of NeL Net? The services and their client APIs are an integral part of NeL Net. This also overlaps with Layer 5 to some extent! Only NS and AS/AES are relevant from NLNET pov. LS not so much?
 {.is-info}
