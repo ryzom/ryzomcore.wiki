@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2022-03-08T22:36:04.361Z
+date: 2022-03-08T22:37:09.557Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -35,6 +35,7 @@ dateCreated: 2020-11-15T23:25:22.912Z
 * [List of vertex programs](list_vps)
 * [Additional translations for VR](translation_vr)
 * [Useful tools and libraries for shader code](shader_tools)
+* [Instancing using Geometry programs](geom_instancing)
 
 # Documentation WIP
 * **[3D Tile Algorithm](3d_tile_algorithm)**
