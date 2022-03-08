@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T06:57:32.908Z
+date: 2022-03-08T06:58:42.547Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -14,7 +14,7 @@ The first objective of NeL Net is to provide a complete OS-independent data tran
 
 The current [feature requirement list](feature_requirements) for NeL Net corresponds to the application architecture for Nevrax' first product, Ryzom. This notably includes the requirement for a centralised login validation system at a separate geographical location from the universe servers.
 
-NeL Net provides a single solution which caters for all of the Server -> Client, Client -> Server and Inter-Process communication requirements. This solution is structured as a number of layers that are stacked on top of each other. The API gives the app programmers direct access to all of the layers. There is a program skeleton for the programs within a shard who are capable of communicating with each other via layer 5 messages. Programs of this form are referred to as 'Services'.
+NeL Net provides a single solution which caters for all of the Server -> Client, Client -> Server and Inter-Process communication requirements. This solution is structured as a number of layers that are stacked on top of each other. The API gives the app programmers direct access to all of the layers.
 
 A complete TCP/IP implementation of the low level network layers is provided. A UDP implementation may be developed at a later date.
 
@@ -36,7 +36,7 @@ The NeL networking library is designed as a six layer architecture with each lay
 
 <!-- IService documentation goes here -->
 
-There is a program skeleton for the programs within a shard who are capable of communicating with each other via layer 5 messages. Programs of this form are referred to as 'Services'.
+There is a program skeleton for the programs within a shard who are capable of communicating with each other via layer 5 messages. Programs of this form are referred to as *Services*.
 
 The network library presents a generic service skeleton, which includes the base functions of a distributed service. At initialisation time it performs the following:
 
