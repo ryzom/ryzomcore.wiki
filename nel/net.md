@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T07:34:50.113Z
+date: 2022-03-08T07:35:16.123Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -56,8 +56,7 @@ The skeleton also handles exceptions and housekeeping when the program exits (wh
 
 ## Network Services (Layer 5, NS)
 
-> Should we remove the separate entry for NeL NS and make it part of NeL Net? The services and their client APIs are an integral part of NeL Net. This also overlaps with Layer 5 to some extent! Only NS and AS/AES are relevant from NLNET pov. LS not so much? Ryzom is using some weird alternative universe implementation that's half based on layer 6.
-{.is-info}
+<!-- Should we remove the separate entry for NeL NS and make it part of NeL Net? The services and their client APIs are an integral part of NeL Net. This also overlaps with Layer 5 to some extent! Only NS and AS/AES are relevant from NLNET pov. LS not so much? Ryzom is using some weird alternative universe implementation that's half based on layer 6. -->
 
 The following system services are provided as part of NeL. For each of these services there exists an API class that may be instantiated in any app-specific service in order to encapsulate the system service's functionality.
 
