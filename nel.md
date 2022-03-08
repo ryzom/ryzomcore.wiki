@@ -2,7 +2,7 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2022-03-08T01:14:45.698Z
+date: 2022-03-08T01:14:54.694Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:54:30.698Z
@@ -29,7 +29,7 @@ The Nevrax Library (NeL) is an open source game engine. It was originally develo
 * [NeL GUI](gui): In-game GUI system, with XML interface description and supporting texture atlas.
 * [NeL PACS](pacs): Graph-based 2.5D collision detection library.
 * [NeL Sound](sound): Sound engine. 3D sound positioning, portals and clusters, filters and reverb effects, etc.
-* [NeL Georges](georges): Leveldesign sheet editing library.
+* [NeL Georges](georges): Leveldesign data sheet editing library.
 * [NeL Ligo](ligo): Leveldesign landscape placement library.
 
 ## Services
