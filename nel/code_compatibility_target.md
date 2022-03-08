@@ -2,7 +2,7 @@
 title: Code Compatibility Target
 description: 
 published: true
-date: 2022-03-08T00:37:26.774Z
+date: 2022-03-08T00:37:56.437Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T12:02:00.722Z
@@ -16,7 +16,7 @@ The NeL libraries strive for a maximum compatibility. The minimum has been set t
 
 ## Tools
 
-Tools and samples may target up to Visual Studio 2019 on Windows 7, and GCC9 on Ubuntu 18.04 LTS.
+Tools and samples may target Visual Studio 2019 on Windows 7, and GCC9 on Ubuntu 18.04 LTS.
 
 MFC is no longer officially supported under Visual Studio 2019, but the libraries can still be installed, though it is a risk. The last version with official MFC support is Visual Studio 2017.
 
@@ -40,4 +40,4 @@ The server should target GCC9 on Ubuntu 18.04LTS.
 
 ## Tools
 
-Tools and samples may target up to Visual Studio 2019 on Windows 7, and GCC9 on Ubuntu 18.04 LTS.
+Tools and samples may target Visual Studio 2019 on Windows 7, and GCC9 on Ubuntu 18.04 LTS.
