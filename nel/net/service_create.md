@@ -2,23 +2,23 @@
 title: How to create a service
 description: 
 published: true
-date: 2022-03-08T06:55:34.843Z
+date: 2022-03-08T08:15:18.342Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T06:55:34.843Z
 ---
 
-A service is set of functionalities provided by a server. The class `NLNET::IService` is the base class of all services.  
-This class can be found in the file *nel/src/net/service.cpp* and *nel/include/nel/net/service.h*
+The heart and power of the NeL network module is layer five, Unified Networking. This is the delivered framework providing functionality for server-to-server communication as well as the necessary functionality to participate in a NeL Network Services (or NeLNS) shard. The NeLNS services will be discussed in detail in future chapters but the one service that will is critically important to this chapter is the Naming Service, or NS. The Naming Service provides a universal lookup system for the unified network classes, it allows you as a service developer to programmatically find other services within your shard by name.
 
-`NLNET::IService` performs automatically the basic functionalities of any service, such as registration to the Naming Service, server start-up and shutdown, argument and config file parsing.
+A service is set of functionalities provided by a server. The class `NLNET::IService` is the base class of all services. This class can be found in the file *nel/src/net/service.cpp* and *nel/include/nel/net/service.h*
 
-`NLNET::IService` base class is located in NeL, but user-defined services are located in /code/nelns.
+The `NLNET::IService` skeleton automatically performs the basic functionalities of any service, such as registration to the Naming Service, server start-up and shutdown, argument and config file parsing. The `NLNET::IService` base class is located in NeL, but the service applications are located in /code/nelns.
 
 A shard is a set of services and contains standard services (that are in */code/nelns*) and your services.  
-To create a shard you must have at least the naming\_service running, other services are optional but should be launch. All services try to connect to the *admin\_executor\_service* on the localhost so you should run it on every server to prevent this connection from failing (services retry to connect to the *admin\_executor\_service* evenly).  
-You can launch the *admin\_service* if you want to use the admin system.  
-You can launch the *login\_service* and *welcome\_service* if you want to use client authentification.
+
+To create a shard you must have at least the naming\_service running, other services are optional but should be launched as well.
+
+All services try to connect to the *admin\_executor\_service* on the localhost so you should run it on every server to prevent this connection from failing (services retry to connect to the *admin\_executor\_service* evenly). You can launch the *admin\_service* if you want to use the admin system. You can launch the *login\_service* and *welcome\_service* if you want to use client authentification.
 
 ## How to create a user-defined service?
 
