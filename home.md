@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2022-03-06T08:49:39.305Z
+date: 2022-03-08T01:22:05.877Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:11:24.357Z
@@ -14,7 +14,7 @@ dateCreated: 2019-11-24T11:11:24.357Z
 
 The **Ryzom Core open-source community** can be reached via IRC at **[#ryzom on FreeGameDev.net](https://freegamedev.net/irc/#ryzom)**, or through the **[Ryzom Core Discord](https://discord.gg/xjSBVkSmCy)**.
 
-Support for the **Ryzom game**, operated by Winch Gate, as well as the **Ryzom Forge** team, can be reached through **[Ryzom.Chat](https://chat.ryzom.com)**.
+Support for the commercial **Ryzom game**, operated by Winch Gate, as well as the **Ryzom Forge** team, can be reached through **[Ryzom.Chat](https://chat.ryzom.com)**.
 
 
 # Play
@@ -23,12 +23,11 @@ Support for the **Ryzom game**, operated by Winch Gate, as well as the **Ryzom F
 
 # Create your world
 
-> **TODO**: We need a Getting Started route for both **NeL**, using the Snowballs demo, and another route for **Ryzom Core**. It's important to advertise NeL as well, as starting out with Ryzom Core is overwhelming, and skips over several essential basics. Ryzom Forge interested folks should be forwarded to the Ryzom Forge team.
-{.is-info}
+<!-- We need a Getting Started route for both **NeL**, using the Snowballs demo, and another route for **Ryzom Core**. It's important to advertise NeL as well, as starting out with Ryzom Core is overwhelming, and skips over several essential basics. Ryzom Forge interested folks should be forwarded to the Ryzom Forge team. -->
 
-* [I'm going to make my own game.](start_nel) Using NeL, the Nevrax Library, as your game engine, will help you bring your imagination to life in no time! Except that last 1%, that's like 99% of the time.
-* [My next game will be an MMORPG!](start_core) Enter the brave new world of Ryzom Core, and be overwhelmed by the possibilities and complexities of creating a massively populated world...
-* [I want to join an existing team.](join_team) Find something you like? Have a chat with the folks around here, we're nice, promise!
+* [I'm going to make my own game.](nel) Using NeL, the Nevrax Library, as your game engine, will help you bring your imagination to life in no time! Except that last 1%, that's like 99% of the time. <!-- Make a separate intro route page start_nel? -->
+* [My next game will be an MMORPG!](development/quickstart_windows) Enter the brave new world of Ryzom Core, and be overwhelmed by the possibilities and complexities of creating a massively populated world... <!-- Make a separate start_core? -->
+* [I want to join an existing team.](https://freegamedev.net/irc/#ryzom) Find something you like? Have a chat with the folks around here, we're nice, promise! <!-- join_team page todo -->
 * [I'd like to work on the commercial Ryzom game.](https://en.wiki.ryzom.com/wiki/Portal:Forge) Please hold, while we transfer you to the Ryzom Forge.
 
 # Screenshots
