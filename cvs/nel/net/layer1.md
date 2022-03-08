@@ -1,8 +1,8 @@
 ---
 title: NeL Net Layer 1
 description: 
-published: true
-date: 2022-03-06T09:08:52.907Z
+published: false
+date: 2022-03-08T20:36:19.556Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T06:52:33.237Z
