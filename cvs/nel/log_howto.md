@@ -1,8 +1,8 @@
 ---
 title: How to log information (for debugging purpose)
 description: 
-published: true
-date: 2022-03-06T09:07:32.838Z
+published: false
+date: 2022-03-08T20:35:21.192Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T02:08:26.197Z
