@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T07:03:08.726Z
+date: 2022-03-08T07:04:39.712Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -48,6 +48,8 @@ The network library presents a generic service skeleton, which includes the base
 
 The skeleton also handles exceptions and housekeeping when the program exits (whether cleanly or not)
 
+### Guides
+
 * [How to create a service](service_create)
 
 ## Network Services (Layer 5, NeL NS)
@@ -71,8 +73,6 @@ API class: CNamingClient
 * Retrieves the IP address and port number for a named service.
 * See technical documentation for details
 
-* [How does the time work on the shard](time_system)
-
 ### Login Service
 
 Service that handles the database of users permitted to connect to shards. NeL provides a skeleton program that includes the communication protocols for the Login Service.
@@ -91,6 +91,10 @@ NeL provides the base mechanisms for administering a NeL shard. Two basic servic
 * This is the relay for the Admin Service.
 * Fetches statistics on the local machine and relays them to the Admin Service.
 * Launches and controls the services running on the local machine.
+
+### Guides
+
+* [How does the time work on the shard](time_system)
 
 # Samples
 
