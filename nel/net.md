@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T03:33:13.057Z
+date: 2022-03-08T03:37:51.444Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -26,9 +26,9 @@ The NeL networking module is designed as a six layer architecture with each laye
 
 * [Layer 0 (Bottom Layer)](layer_0): Data transfer layer. Abstraction of the network API and links (PC may be across a network, or local messaging).
 * [Layer 1](layer_1): Data block management layer. Buffering and structuring of data with generic serialization system. Also provides multi-threading listening system for services. 
-* [Layer 2](layer_2): Serialised data management layer. Supports the standard serial() mechanism provided by NeL for handling data streams.
+* [Layer 2](layer_2): ***Deprecated.*** Serialised data management layer. Supports the standard serial() mechanism provided by NeL for handling data streams.
 * [Layer 3](layer_3): Message management layer. Handling of asynchronous message passing, and callbacks.
-* [Layer 4](layer_4): Inter-Service message addressing layer. Handles routing of messages to services, encapsulating connection to naming service and handling of lost connections.
+* [Layer 4](layer_4): ***Deprecated.*** Inter-Service message addressing layer. Handles routing of messages to services, encapsulating connection to naming service and handling of lost connections.
 * [Layer 5 (Top Layer)](layer_5):
 * [Layer 6 (Modules)](layer_6):
 
