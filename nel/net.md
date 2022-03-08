@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T04:49:52.758Z
+date: 2022-03-08T04:51:46.364Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -30,7 +30,7 @@ The NeL networking library is designed as a six layer architecture with each lay
 * [Layer 3](layer_3): Message management layer. Handling of asynchronous message passing, and callbacks.
 * [Layer 4](layer_4): ***Deprecated.*** Inter-Service message addressing layer. Handles routing of messages to services, encapsulating connection to naming service and handling of lost connections.
 * [Layer 5 (Top Layer)](layer_5): Unified network services. Discovery automation through a naming service makes services addressable by functional name.
-* [Layer 6 (Modules)](layer_6): Network modules.
+* [Layer 6 (Modules)](layer_6): Network modules. Generated C++ interfaces for message passing, with multiple module instances in a single service process.
 
 ## Service Skeleton
 
