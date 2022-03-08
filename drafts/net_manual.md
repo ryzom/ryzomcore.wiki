@@ -2,7 +2,7 @@
 title: dsfd
 description: 
 published: true
-date: 2022-03-08T04:42:40.529Z
+date: 2022-03-08T04:44:18.552Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:48:48.365Z
@@ -111,11 +111,50 @@ There are a number of callback types available in NeL's networking framework:
 
 Below are some of the function template definitions:
 
-    // A base message callback. typedef void (*TMsgCallback) (CMessage &msgin, TSockId from, CCallbackNetBase &netbase); // A base network callback. typedef void (*TNetCallback) ( TSockId from, void *arg ); // A unified message callback typedef void (*TUnifiedMsgCallback) (CMessage &msgin, const std::string &serviceName, TServiceId sid); // A unified network callback typedef void (*TUnifiedNetCallback) (const std::string &serviceName, TServiceId sid, void *arg); 
+```c++
+// A base message callback.
+typedef void (*TMsgCallback) (CMessage &msgin, TSockId from, CCallbackNetBase &netbase);
+// A base network callback.
+typedef void (*TNetCallback) ( TSockId from, void *arg );
+// A unified message callback
+typedef void (*TUnifiedMsgCallback) (CMessage &msgin, const std::string &serviceName, TServiceId sid);
+
+// A unified network callback
+typedef void (*TUnifiedNetCallback) (const std::string &serviceName, TServiceId sid, void *arg);
+```
 
 A message callback is the function called whenever a message name is mapped to the function through a callback array. A service callback is called whenever the function is provided to the unified network system as a method to call when services by a specific short name come up and down. This will be explained in more detail in the section about NeL services and the unified network system. Below is a brief example of the two callback templates in implementation:
 
-    // A couple base message callback functions. void cbTestRecv(CMessage &msgin, TSockId from, CCallbackNetBase &netbase) { CMessage msgout("TS_ACK"); Client->send(msgout); nlinfo( "Received TEST from server, sending TS_ACK back"); } void cbTestAck(CMessage &msgin, TSockId from, CCallbackNetBase &netbase) { nlinfo( "Received TS_ACK from a client."); } // A unified message callback function void cbPing(CMessage &msgin, const std::string &serviceName, TServiceId sid) { CMessage msgout("PONG"); CUnifiedNetwork::getInstance()->send("PS", msgout); nlinfo( "Received PING from %s, send PONG to Ping Service", serviceName.c_str()); } // A unified service callback function void cbUpTS(const std::string &serviceName, TServiceId sid, void *arg) { nlinfo("Test Service connecting"); sendPing(); } 
+```c++
+// A couple base message callback functions.
+void cbTestRecv(CMessage &msgin, TSockId from, CCallbackNetBase &netbase)
+{
+        CMessage msgout("TS_ACK");
+        Client->send(msgout);
+        nlinfo( "Received TEST from server, sending TS_ACK back");
+}
+void cbTestAck(CMessage &msgin, TSockId from, CCallbackNetBase &netbase)
+{
+         nlinfo( "Received TS_ACK from a client.");
+}
+
+// A unified message callback function
+void cbPing(CMessage &msgin, const std::string &serviceName, TServiceId sid)
+{
+        CMessage msgout("PONG");
+        CUnifiedNetwork::getInstance()->send("PS", msgout);
+
+        nlinfo( "Received PING from %s, send PONG to Ping Service", serviceName.c_str());
+}
+
+
+// A unified service callback function
+void cbUpTS(const std::string &serviceName, TServiceId sid, void *arg)
+{
+        nlinfo("Test Service connecting");
+        sendPing();
+}
+```
 
 ##### Callback Arrays
 
@@ -123,7 +162,15 @@ The callback arrays are simply a way of mapping a message name to a callback fun
 
 Callback arrays are only used for unified message function mapping and never for unified network functions - the latter are always assigned directly to a short name through the unified network system. Here is an example callback array for the above examples:
 
-    /* * Callback array for messages received from a client */ TUnifiedCallbackItem CallbackArray[] = { { "PING", cbPing }, }; 
+```c++
+/*
+ * Callback array for messages received from a client
+ */
+TUnifiedCallbackItem CallbackArray[] =
+{
+        { "PING", cbPing },
+};
+```
 
 You can see we took the message name we expected to receive from the other service and mapped it to our function that implemented the function specification for unified message callback functions. Both callback array types use this same message-to-function mapping.
 
@@ -151,17 +198,27 @@ To create a service you will first need to define your service class. This class
 
 The default config directory and default log directory can be an empty string ("") in which case the service will use the current working directory, or in otherwords it'll look for its configuration and write its logs to the directory that the service was run from. In the example above we used "EmptyCallbackArray" for the service callback array. This is a delivered callback variable that has no callbacks listed for the service. Callbacks will discussed in a later section. The long service name is important because the service will search the default configuration directory for this name plus _.cfg_ for its configuration. The short service name is how you will refer to **all running instances** of this service. Finally the service class name is the class you defined earlier. The only method that requires implementation is the _init()_ method, however it need not require any logic. Here is a brief example in code:
 
-    class CTestService : public IService { public: /* * Initialization */ void init() { } }; NLNET_SERVICE_MAIN( CTestService, "TS", "test_service", 37000, EmptyCallbackArray, "", "" ) 
+```c++
+class CTestService : public IService
+{
+public:
+
+        /*
+         * Initialization
+         */
+        void init() { }
+};
+
+NLNET_SERVICE_MAIN( CTestService, "TS", "test_service", 37000, EmptyCallbackArray, "", "" )
+```
 
 There are three methods that you may implement that the service system will call and what are some common uses:
 
-Service MethodProbable Uses
-
-initInitialize service callbacks, other callback services if communicating with non-services, loading data, etc.,
-
-updateCalled every loop. This is where you would start implementing your service logic.
-
-releaseDisconnecting any non-service callback servers, releasing memory, etc.
+|Service Method|Probable Uses|
+|--- |--- |
+|init|Initialize service callbacks, other callback services if communicating with non-services, loading data, etc.,|
+|update|Called every loop. This is where you would start implementing your service logic.|
+|release|Disconnecting any non-service callback servers, releasing memory, etc.|
 
 This is enough to get your service running but isn't getting your service to do critically important tasks like receive messages from other services. To accomplish this we will need to learn about callback and setting up callback arrays.
 
