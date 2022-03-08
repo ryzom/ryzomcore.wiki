@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T07:28:34.966Z
+date: 2022-03-08T07:34:08.444Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -54,7 +54,7 @@ The skeleton also handles exceptions and housekeeping when the program exits (wh
 * [Sending and receiving network messages](message_callback)
 * [How to use the network message recorder](message_recorder)
 
-## Network Services (Layer 5, NeL NS)
+## Network Services (Layer 5, NS)
 
 > Should we remove the separate entry for NeL NS and make it part of NeL Net? The services and their client APIs are an integral part of NeL Net. This also overlaps with Layer 5 to some extent! Only NS and AS/AES are relevant from NLNET pov. LS not so much?
 {.is-info}
