@@ -2,7 +2,7 @@
 title: dsfd
 description: 
 published: true
-date: 2022-03-08T03:48:48.365Z
+date: 2022-03-08T04:42:40.529Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:48:48.365Z
@@ -40,7 +40,10 @@ Actually sending emails through this function is very easy. Note that if you con
 
 The _attachedFile_ argument is also option by should contain the path and filename of the file you want to send. The email functionality will look up the file, determine the mime-type based on a limited hard coded list and then uuencode it so that it appears as a standard attachment in standards-complant mail clients.
 
-    // Send an email using the defaults defined by the service (config file) or by a previous call to setDefaultEmailParams(). sendEmail("", "", "", "Test email.", "This is just a test, probably something important."); 
+```c++
+// Send an email using the defaults defined by the service (config file) or by a previous call to setDefaultEmailParams().
+sendEmail("", "", "", "Test email.", "This is just a test, probably something important.");
+```
 
 ### Message Management
 
@@ -52,11 +55,28 @@ In addition to this use of the message management functionality it is, as said e
 
 The work done to facilitate serialization and streaming in the _NLMISC_ module has not gone to waste, it is also hard at work here in the _NLNET_ module and is the core concept behind the _CMessage_ class. In its simplest form the _CMessage_ class has a name and is a stream of variables loaded in a specific order. A quick example in code may clarify:
 
-    // Define some data to be sent. std::string playerStr = "playername: bob"; uint32 playerHitPoints = 32; // Create a message. CMessage messageToSend("PLRINFO"); messageToSend.serial(playerStr); messageToSend.serial(playerHitPoints); 
+```c++
+// Define some data to be sent.
+std::string playerStr = "playername: bob";
+uint32 playerHitPoints = 32;
+
+// Create a message.
+CMessage messageToSend("PLRINFO");
+messageToSend.serial(playerStr);
+messageToSend.serial(playerHitPoints);
+```
 
 You can see it is as simple as the serialization system is explained in earlier chapters: you call the object's _serial_ method with an argument of the variable you would like to serialize. Since this class is based on the _CMemStream_ class from _NLMISC_ you may use any of the documented serialization methods, including those to serialize containers. Just like in ordinary serialization, order is critically important. When reading a message you must read the variables in the order that they were added:
 
-    // Define the data to be received. std::string playerStr; uint32 playerHitPoints; // Read a message. messageRecvd.serial(playerStr); messageRecvd.serial(playerHitPoints); 
+```c++
+// Define the data to be received.
+std::string playerStr;
+uint32 playerHitPoints;
+
+// Read a message.
+messageRecvd.serial(playerStr);
+messageRecvd.serial(playerHitPoints);
+```
 
 Messages also have a number of other useful methods for figuring out more information about them. For example depending on upon whether a message is being sent or received reflects what the _serial_ methods do: if a message is being sent the variables are added to the stream and if the message is being received the data is read from the message stream and assigned in to the variable. You can verify this through the _isReading()_ method of the message.
 
@@ -76,27 +96,18 @@ Callback functions are the easiest concept to explain.  There are two function t
 
 There are a number of callback types available in NeL's networking framework:
 
-Callback NameUseDescription
-
-TNetCallbackBothThis callback definition is used for _connection_ and _disconnection_ calls. You can define a function using this format and register it at a low level (to CBufNetBase) or all the way up to the upper layers of the NeL network framework (e.g. CCallbackServer.)
-
-TMsgCallbackBothThis is commonly used for messages received by a CCallbackServer or CCallbackClient to handle messages which are received and have an unknown/undefinde callback handler. It's used in non-unified callback arrays (see also TCallbackItem below) and for pre-dispatch message processing.
-
-TRemoteClientCallbackInternal (AS)This is used by the admin layer of NeLNS.
-
-TNewClientCallbackExternal (FS)This is a callback for the CLoginServer class used by frontends. It allows the WS to signal the frontend that a new player has identified and is now connected.
-
-TNewCookieCallbackExternal (FS)This is a callbackf or the CLoginServer class used by frontends. It allows frontend developers to be aware of when a new cookie has become acceptable.
-
-TDisconnectClientCallbackExternal (FS)This is a callback for the CLoginServer class used by frontends. It allows the WS to inform a frontend that it should disconnect a player (double login.)
-
-TBroadcastCallbackExternalThis is for unified servers - it allows service developers to be notified when a new service is registered or unregistered with the naming service.
-
-TNetManagerCallbackInternal (L4)This is part of the CNetManager (aka Layer 4) portion of the NeL networking framework. It has been deprecated and should not be actively used.
-
-TUnifiedNetCallbackExternalThis is for unified services. It allows service developers to be notified when services come online or go offline in a manner that is more flexible than using the TBroadcastCallback directly with the CNamingClient.
-
-TUnifiedMsgCallbackExternalThis defines the functions that are mapped to message names through the TUnifiedCallbackItem callback array. This is the function template you write your unified message handling through.
+|Callback Name|Use|Description|
+|--- |--- |--- |
+|TNetCallback|Both|This callback definition is used for connection and disconnection calls. You can define a function using this format and register it at a low level (to CBufNetBase) or all the way up to the upper layers of the NeL network framework (e.g. CCallbackServer.)|
+|TMsgCallback|Both|This is commonly used for messages received by a CCallbackServer or CCallbackClient to handle messages which are received and have an unknown/undefinde callback handler. It's used in non-unified callback arrays (see also TCallbackItem below) and for pre-dispatch message processing.|
+|TRemoteClientCallback|Internal (AS)|This is used by the admin layer of NeLNS.|
+|TNewClientCallback|External (FS)|This is a callback for the CLoginServer class used by frontends. It allows the WS to signal the frontend that a new player has identified and is now connected.|
+|TNewCookieCallback|External (FS)|This is a callbackf or the CLoginServer class used by frontends. It allows frontend developers to be aware of when a new cookie has become acceptable.|
+|TDisconnectClientCallback|External (FS)|This is a callback for the CLoginServer class used by frontends. It allows the WS to inform a frontend that it should disconnect a player (double login.)|
+|TBroadcastCallback|External|This is for unified servers - it allows service developers to be notified when a new service is registered or unregistered with the naming service.|
+|TNetManagerCallback|Internal (L4)|This is part of the CNetManager (aka Layer 4) portion of the NeL networking framework. It has been deprecated and should not be actively used.|
+|TUnifiedNetCallback|External|This is for unified services. It allows service developers to be notified when services come online or go offline in a manner that is more flexible than using the TBroadcastCallback directly with the CNamingClient.|
+|TUnifiedMsgCallback|External|This defines the functions that are mapped to message names through the TUnifiedCallbackItem callback array. This is the function template you write your unified message handling through.|
 
 Below are some of the function template definitions:
 
