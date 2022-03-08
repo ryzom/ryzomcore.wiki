@@ -2,7 +2,7 @@
 title: OpenNeL Documentation
 description: 
 published: true
-date: 2022-03-07T13:41:20.089Z
+date: 2022-03-08T01:41:51.983Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:12:47.945Z
@@ -38,11 +38,18 @@ _Archived from https://web.archive.org/web/20080724090531/http://www.opennel.org
   * \[Dynamic library complience and safe singleton\]
   * [NeLDisplayer](NeLDisplayer)
 
-### [Network Layers](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLNetLayers)
+### Network Layers
+  * [Network Layers](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLNetLayers)
   * [General Overview of NLNET](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLNet)
   * [Services](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLService)
   * [Login System](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/LoginSystem)
   * [Chat Sample](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLSampleNetChat)
+### Network Layers
+  * [Network Layers](NeLNetLayers)
+  * [General Overview of NLNET](NeLNet)
+  * [Services](NeLService)
+  * [Login System](LoginSystem)
+  * [Chat Sample](NeLSampleNetChat)
 
 ### [General Overview of NL3D](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeL3D)
   * [Tile Bank](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/TileBank)
