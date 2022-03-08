@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T07:18:04.329Z
+date: 2022-03-08T07:18:40.519Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -76,7 +76,7 @@ API class: CNamingClient
 
 ### Login Service
 
-*Login Service*: Service that handles the database of users permitted to connect to shards. NeL provides a skeleton program that includes the communication protocols for the Login Service.
+* [Login Service](login_system): Service that handles the database of users permitted to connect to shards. NeL provides a skeleton program that includes the communication protocols for the Login Service.
 
 ### Admin Services
 
