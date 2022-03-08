@@ -2,7 +2,7 @@
 title: How to create a service
 description: 
 published: true
-date: 2022-03-08T08:15:18.342Z
+date: 2022-03-08T08:20:33.777Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T06:55:34.843Z
@@ -22,24 +22,50 @@ All services try to connect to the *admin\_executor\_service* on the localhost s
 
 ## How to create a user-defined service?
 
-* Create a class inherited from `NLNET::IService`.
-* Create an array of callbacks. 
-  Example:
-  ```c++
-  void cbPing(CMessage &msgin, const std::string &serviceName, uint16 sid)
-  {
-      // Process the ping message
-  }
-  
-  TUnifiedCallbackItem CallbackArray[] =
-  {
-      { "PING", cbPing }
-  };
-  ```
+The first step in working with NeLNS is understanding that NeLNS provides the essential framework for a server but provides no game functionality. For example the Snowballs technology demo requires three services in addition to NeLNS: a frontend service (FES), a position service (POS) and a chat service (CHAT). The FES is the most common service - every shard will need an implementation of at least one FES, but the other two services implement game logic.
 
-* Reimplement the methods `init()`, `update()` and `release() `of the class if you need to (optional).
+### Service class
 
-  After each call to `update()`, the service will update all network connections (and call your callbacks), check if config files have changed and flush buffers of outgoing data.
+To create a service you will first need to define your service class. This class must inherit the _NLNET::IService_ class - this is the basis for all NLNET services.
+
+```c++
+class CMyService : public IService
+{
+public:
+    /// Initialization
+    void init() { }
+};
+```
+
+There are three methods that you may implement that the service system will call and what are some common uses:
+
+|Service Method|Probable Uses|
+|--- |--- |
+|init|Initialize service callbacks, other callback services if communicating with non-services, loading data, etc.,|
+|update|Called every loop. This is where you would start implementing your service logic.|
+|release|Disconnecting any non-service callback servers, releasing memory, etc.|
+
+Reimplement the methods `init()`, `update()` and `release() `of the class if you need to (optional). After each call to `update()`, which is done by the service skeleton every 100ms, the service will update all network connections (and call your callbacks), check if config files have changed, and flush all buffers of outgoing data.
+
+This is enough to get your service running but isn't getting your service to do critically important tasks like receive messages from other services. To accomplish this we will need to learn about callback and setting up callback arrays.
+
+### Message callbacks
+
+The notion of callbacks starts in an earlier layer of the NeL network module: layer 3, the message management layer.
+
+Create an array of callbacks. These are just global functions.
+
+```c++
+void cbPing(CMessage &msgin, const std::string &serviceName, uint16 sid)
+{
+    // Process the ping message
+}
+
+TUnifiedCallbackItem CallbackArray[] =
+{
+    { "PING", cbPing }
+};
+```
 
 * Add in your source file the `NLNET\_SERVICE\_MAIN` line, with the following arguments:
   * The name of your class (or `NLNET::IService` if you do not inherit from it.) *(\*)*
