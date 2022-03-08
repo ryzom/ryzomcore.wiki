@@ -2,7 +2,7 @@
 title: Statement of Feature Requirements
 description: 
 published: true
-date: 2022-03-08T03:17:35.430Z
+date: 2022-03-08T03:21:13.589Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:06:07.641Z
@@ -110,3 +110,7 @@ The Network library addresses the following problems:
 -   Investigate ways of adding a UDP channel from shard to client (looks tricky)
 -   Add support for data compression
 -   Optimisation of communication between services running on the same server (via pipes and/ or shared memory)
+
+# Future Plans
+
+The purely network library is typically self-contained, and not much subject to modification, unless one wants to change the entire paradigm around which the platform runs. Addition of a specific and non-standard network or network API would be the only reason one would change layer 1.
