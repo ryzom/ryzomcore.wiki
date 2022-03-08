@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2022-03-08T01:57:51.380Z
+date: 2022-03-08T01:59:16.501Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-26T05:42:01.653Z
@@ -12,7 +12,9 @@ The NeL Misc library contains all the core types, functionality and utilities ne
 
 It also includes a handful of handy utilities that don't belong in any of the other libraries.
 
-# Console, Configuration, and Debugging
+# Documentation
+
+## Console, Configuration, and Debugging
 * [Handling Command Line Options](cmd_args) *(TODO)*
 * [Logging](log): Debugging macros (assertions, debugging information, warnings,...) linked to displayers
 * [Log Displayer](log_displayer): Abstracted displayer system (may be stdout, a file, a console window, etc.)
@@ -24,43 +26,43 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 * [Basic Debugging](debug_basics)
 * [Using Config Files](config): A configuration file system capable of detecting and reloading changes to configuration
 
-# Unicode and Internationalization
+## Unicode and Internationalization
 * [String Utilities](string): Unicode string management
 * [Internationalization](i18n): System for management of internationaly localised text
 
-# File Serialization and Path Management
+## File Serialization and Path Management
 * [Serialization](serial)
 * [File and Path Management](file_path): A Search path management system for locating data files
 * [Creating and Using Big Files](bnp)
 * [Creating and Using XML Packs](xml_pack)
 * [Class Registry](class_registry): The Class registry which allows instantiation of polymorphic classes by name
 
-# Cross-platform Portability
+## Cross-platform Portability
 * Base data types, platform independent data type definitions such as sint32, uint32, etc., and exception base classes
 * System information retrieval (retrieves info on the system OS, processor, RAM)
 * [Application Contexts](app_context)
 * [Library Loading](dynamic_libraries)
 * [Timing Systems](timer): OS independent time retrieval (retrieves time from local machine's clock)
 
-# Events and Threading
+## Events and Threading
 * [Events and Managing Input](events_input): Generalised event management system (c/f windows) used for input (keyboard, mouse, etc)
 * [Threading](threading): OS independent thread & mutex management with POSIX and Windows implementations
 * A system for queuing tasks for threads to process. This system is handy for things like background loading
 
-# Maths
+## Maths
 * Quaternion classes for quaternion maths
 * Matrix classes for 3D maths
 * 2D and 3D vector classes in integer, single precision and double precision float implementations
 * Plane class with associated functionality - projection of vector onto plane, polygon or line segment clipping against plane, etc.
 * Bounding box and bounding sphere implementations with 1001 associated utility routines
 
-# Memory management
+## Memory management
 * Reference counting system with smart pointers
 * Block and pool based memory managers for minimisation of memory fragmentation
 * A Fifo manager that houses arbitrary non-uniform sized data blocks. The fifo size is dynamic but memory allocation and liberation is minimal.
 * Complete implementation of arbitrary sized bit arrays
 
-# Bitmap Utilities
+## Bitmap Utilities
 * Complete implementation of different formats of RGBA colour representations
 * Functionality for loading and treating bitmaps of different formats
 
