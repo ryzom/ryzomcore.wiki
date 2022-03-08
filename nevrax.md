@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-08T19:39:48.845Z
+date: 2022-03-08T19:41:15.589Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -97,7 +97,7 @@ Channel: ~~#nel~~
 * [How to use Particle Systems](./opennel/ParticleSystem)
 * [NeL Cluster System](NeLClusterSystem)
 * [Shapes](NelShapes)
-* [Caching Time Critical Data](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CachingTimeCriticalData "no description")
+* [Caching Time Critical Data](CachingTimeCriticalData)
 
 ## 3DSMax Exporting
 
