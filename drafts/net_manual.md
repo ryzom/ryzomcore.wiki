@@ -2,7 +2,7 @@
 title: dsfd
 description: 
 published: true
-date: 2022-03-08T07:28:25.806Z
+date: 2022-03-08T07:30:49.197Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:48:48.365Z
@@ -73,14 +73,13 @@ The default config directory and default log directory can be an empty string ("
 class CTestService : public IService
 {
 public:
-
         /*
          * Initialization
          */
         void init() { }
 };
 
-NLNET_SERVICE_MAIN( CTestService, "TS", "test_service", 37000, EmptyCallbackArray, "", "" )
+NLNET_SERVICE_MAIN(CTestService, "TS", "test_service", 37000, EmptyCallbackArray, "", "")
 ```
 
 There are three methods that you may implement that the service system will call and what are some common uses:
