@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T05:06:05.976Z
+date: 2022-03-08T05:11:28.443Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -36,6 +36,8 @@ The NeL networking library is designed as a six layer architecture with each lay
 
 <!-- IService documentation goes here -->
 
+There is a program skeleton for the programs within a shard who are capable of communicating with each other via layer 5 messages. Programs of this form are referred to as 'Services'.
+
 The network library presents a generic service skeleton, which includes the base functions of a distributed service. At initialisation time it performs the following:
 
 * Reads and interprets configuration file and command line parameters
@@ -46,14 +48,14 @@ The network library presents a generic service skeleton, which includes the base
 
 The skeleton also handles exceptions and housekeeping when the program exits (whether cleanly or not)
 
-## System Services
+## System Services (NeL NS)
 
 > Should we remove the separate entry for NeL NS and make it part of NeL Net? The services and their client APIs are an integral part of NeL Net. This also overlaps with Layer 5 to some extent! Only NS and AS/AES are relevant from NLNET pov. LS not so much?
 {.is-info}
 
 The following system services are provided as part of NeL. For each of these services there exists an API class that may be instantiated in any app-specific service in order to encapsulate the system service's functionality.
 
-### The Naming Service
+### Naming Service
 
 A standalone program used by all services to reference each other.
 
@@ -66,6 +68,25 @@ API class: CNamingClient
 * Registers the application service's name with the naming service.
 * Retrieves the IP address and port number for a named service.
 * See technical documentation for details
+
+### Login Service
+
+Service that handles the database of users permitted to connect to shards. NeL provides a skeleton program that includes the communication protocols for the Login Service.
+
+### Admin Services
+
+NeL provides the base mechanisms for administering a NeL shard. Two basic services are provided:
+
+#### Admin Service (1 per Shard)
+
+* Provides an entry point for cluster administration.
+* Provides access to logging information and mechanisms for starting or restarting services
+
+#### Admin Executor Service (1 per Server)
+
+* This is the relay for the Admin Service.
+* Fetches statistics on the local machine and relays them to the Admin Service.
+* Launches and controls the services running on the local machine.
 
 # Samples
 
