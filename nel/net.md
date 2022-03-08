@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T07:22:20.169Z
+date: 2022-03-08T07:22:32.874Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -78,10 +78,6 @@ API class: CNamingClient
 
 Service that handles the database of users permitted to connect to shards. NeL provides a skeleton program that includes the communication protocols for the Login Service.
 
-#### Guides
-
-* [How does the login system work](login_system)
-
 ### Service Administration
 
 NeL provides the base mechanisms for administering a NeL shard. Two basic services are provided:
@@ -99,6 +95,7 @@ NeL provides the base mechanisms for administering a NeL shard. Two basic servic
 
 ### Guides
 
+* [How does the login system work](login_system)
 * [How does the time work on the shard](time_system)
 
 # Samples
