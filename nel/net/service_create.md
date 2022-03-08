@@ -2,7 +2,7 @@
 title: How to create a service
 description: 
 published: true
-date: 2022-03-08T08:20:33.777Z
+date: 2022-03-08T08:24:41.942Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T06:55:34.843Z
@@ -45,7 +45,7 @@ There are three methods that you may implement that the service system will call
 |update|Called every loop. This is where you would start implementing your service logic.|
 |release|Disconnecting any non-service callback servers, releasing memory, etc.|
 
-Reimplement the methods `init()`, `update()` and `release() `of the class if you need to (optional). After each call to `update()`, which is done by the service skeleton every 100ms, the service will update all network connections (and call your callbacks), check if config files have changed, and flush all buffers of outgoing data.
+Reimplement the methods `init()`, `update()` and `release() `of the class if you need to (optional). After each call to `update()`, which is done by the service skeleton every 100ms by default, the service will update all network connections (and call your callbacks), check if config files have changed, and flush all buffers of outgoing data.
 
 This is enough to get your service running but isn't getting your service to do critically important tasks like receive messages from other services. To accomplish this we will need to learn about callback and setting up callback arrays.
 
@@ -67,16 +67,23 @@ TUnifiedCallbackItem CallbackArray[] =
 };
 ```
 
-* Add in your source file the `NLNET\_SERVICE\_MAIN` line, with the following arguments:
-  * The name of your class (or `NLNET::IService` if you do not inherit from it.) *(\*)*
-  * The short name of your service (for example *"PS"* for ping service.)
-  * Its long name (for example *"ping\_service"* for ping service.) *(\*\*)*
-  * The chosen port number (set it to 0 for "auto-assigned by the naming service")
-  * The callback array
-  Example:
-  ```c+++
-  NLNET_SERVICE_MAIN(CMyService, "MS", "my_service", 0, CallbackArray);
-  ```
+## Main function macro
+  
+Following the class definition and implementation of methods you will need to, in your source file, declare the class as a service using the NLNET\_SERVICE\_MAIN. This macro has seven (7) arguments:
+
+1. Service Class Name: e.g. CMyService (or `NLNET::IService` if you do not inherit from it.) *(\*)*
+2. Short Service Name: e.g. "MYS"
+3. Long Service Name: e.g. "my\_service" *(\*\*)*
+4. Service Running TCP Port: e.g. set to 0 for auto-assignment
+5. Service Callback Array: e.g. CallbackArray
+6. Service Default Config Directory: e.g. "/opt/nel/etc"
+7. Service Default Log Directory: e.g. "/opt/nel/var/log"
+
+The default config directory and default log directory can be an empty string ("") in which case the service will use the current working directory, or in otherwords it'll look for its configuration and write its logs to the directory that the service was run from. In the example above we used "EmptyCallbackArray" for the service callback array. This is a delivered callback variable that has no callbacks listed for the service. Callbacks will discussed in a later section. The long service name is important because the service will search the default configuration directory for this name plus _.cfg_ for its configuration. The short service name is how you will refer to **all running instances** of this service. Finally the service class name is the class you defined earlier. The only method that requires implementation is the _init()_ method, however it need not require any logic. Here is a brief example in code:
+
+```c++
+NLNET_SERVICE_MAIN(CMyService, "MYS", "my_service", 0, CallbackArray, "", "")
+```
 
 > *(\*)* If your service does nothing other than calling your callbacks, i.e. `init()`, `update()` and `release()` are empty, you don't need to create a new class: you can use `NLMISC::IService` directly and write `NLMISC::IService` instead of `CMyService`.
 {.is-info}
