@@ -2,11 +2,14 @@
 title: Login System
 description: How does the login system work
 published: true
-date: 2022-03-08T07:22:52.179Z
+date: 2022-03-08T08:30:40.983Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T07:21:18.479Z
 ---
+
+> This piece of documentation is quite old. Please help review it!
+{.is-warning}
 
 This document briefly describes the connection process of a client to a shard running a NeL-based system.
 
