@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T03:39:44.780Z
+date: 2022-03-08T03:40:25.334Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -32,13 +32,10 @@ The NeL networking module is designed as a six layer architecture with each laye
 * [Layer 5 (Top Layer)](layer_5): Unified network services.
 * [Layer 6 (Modules)](layer_6): Network modules.
 
-> TODO: Make sure the descriptions are up to date from the Manual
-{.is-warning}
 <!--
 ## Layer 0
 
 Layer 0 includes the following classes:
-
 * CSock: Base interface and behavior definition for hierarchical descendents
 * CTcpSock: Implementation of a socket class for the TCP/IP protocol
 * CUdpSock: Implementation of a socket class for the UDP protocol
