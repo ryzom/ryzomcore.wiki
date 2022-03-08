@@ -2,7 +2,7 @@
 title: NeL Misc
 description: 
 published: true
-date: 2022-03-07T14:14:38.208Z
+date: 2022-03-08T01:57:51.380Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-26T05:42:01.653Z
@@ -63,6 +63,17 @@ It also includes a handful of handy utilities that don't belong in any of the ot
 # Bitmap Utilities
 * Complete implementation of different formats of RGBA colour representations
 * Functionality for loading and treating bitmaps of different formats
+
+# Samples
+These samples illustrate the usage of the Misc library. 
+
+* [command](samples/command): How to create commands and execute them using ICommand class. It's a generic system to create and execute commands at run time. (It is used in all services, Snowballs client and so on.)
+* [configfile](samples/configfile): How to use a NeL configuration file. (This system is used in all services, snowballs client...).
+* [debug](samples/debug): How to use basic debug features that are used everywhere in NeL.
+* [i18n](samples/i18n): How to use text internationalisation.
+* [log](samples/log): Use the log and displayer system that is a generic way to generate output (on screen, file...).
+* [strings](samples/strings): Basic program to check if NeL types are valid.
+* [types_check](samples/types_check): Basic program to check if NeL types are valid.
 
 # Sources
 * https://web.archive.org/web/20070418012757/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLMisc
