@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T03:29:11.219Z
+date: 2022-03-08T03:33:13.057Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -14,15 +14,15 @@ The first objective of NeL Net is to provide a complete OS-independent data tran
 
 The current [feature requirement list](feature_requirements) for NeL Net corresponds to the application architecture for Nevrax' first product, Ryzom. This notably includes the requirement for a centralised login validation system at a separate geographical location from the universe servers.
 
+NeL Net provides a single solution which caters for all of the Server -> Client, Client -> Server and Inter-Process communication requirements. This solution is structured as a number of layers that are stacked on top of each other. The API gives the app programmers direct access to all of the layers. There is a program skeleton for the programs within a shard who are capable of communicating with each other via layer 5 messages. Programs of this form are referred to as 'Services'.
+
 A complete TCP/IP implementation of the low level network layers is provided. A UDP implementation may be developed at a later date.
-
-# Design Outline
-
-The NeL network library provides a single solution which caters for all of the Server -> Client, Client -> Server and Inter-Process communication requirements. This solution is structured as a number of layers that are stacked on top of each other. The API gives the app programmers direct access to all of the layers. There is a program skeleton for the programs within a shard who are capable of communicating with each other via layer 5 messages. Programs of this form are referred to as 'Services'.
 
 # Documentation
 
 ## Network Layers
+
+The NeL networking module is designed as a six layer architecture with each layer starting at zero building upon the previous layer and providing the developer with increasing functionality. We'll cover all six layers through the course of this section, including the two deprecated layers, layer two and layer four. The goal of the NeL networking module is to provide a simple elegant interface to facilitate the three primary forms of network communication: client to server, server to client and server to server. While most developers using NeL will only use layers three through six the NLNET module provides developers with direct access to all layers.
 
 * [Layer 0 (Bottom Layer)](layer_0): Data transfer layer. Abstraction of the network API and links (PC may be across a network, or local messaging).
 * [Layer 1](layer_1): Data block management layer. Buffering and structuring of data with generic serialization system. Also provides multi-threading listening system for services. 
