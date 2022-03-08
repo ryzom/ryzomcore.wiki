@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T06:57:07.366Z
+date: 2022-03-08T06:57:32.908Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -24,13 +24,13 @@ A complete TCP/IP implementation of the low level network layers is provided. A 
 
 The NeL networking library is designed as a six layer architecture with each layer starting at zero building upon the previous layer and providing the developer with increasing functionality. We'll cover all six layers through the course of this section, including the two deprecated layers, layer two and layer four. The goal of the NeL networking library is to provide a simple elegant interface to facilitate the three primary forms of network communication: client to server, server to client and server to server. While most developers using NeL will only use layers three through six the NLNET library provides developers with direct access to all layers.
 
-* **[Layer 0 (Bottom Layer)](layer_0)**: Data transfer layer. Abstraction of the network API and links (PC may be across a network, or local messaging).
-* **[Layer 1](layer_1)**: Data block management layer. Buffering and structuring of data with generic serialization system. Also provides multi-threading listening system for services. 
-* **[Layer 2](layer_2)**: ***Deprecated.*** Serialised data management layer. Supports the standard serial() mechanism provided by NeL for handling data streams.
-* **[Layer 3](layer_3)**: Message management layer. Handling of asynchronous message passing, and callbacks.
-* **[Layer 4](layer_4)**: ***Deprecated.*** Inter-Service message addressing layer. Handles routing of messages to services, encapsulating connection to naming service and handling of lost connections.
-* **[Layer 5 (Top Layer)](layer_5)**: Unified network services. Discovery automation through a naming service makes services addressable by functional name.
-* **[Layer 6 (Modules)](layer_6)**: Network modules. Generated C++ interfaces for message passing, with multiple module instances in a single service process. Throws layer 5 out of the window, to some extent.
+* [Layer 0 (Bottom Layer)](layer_0): Data transfer layer. Abstraction of the network API and links (PC may be across a network, or local messaging).
+* [Layer 1](layer_1): Data block management layer. Buffering and structuring of data with generic serialization system. Also provides multi-threading listening system for services. 
+* [Layer 2](layer_2): ***Deprecated.*** Serialised data management layer. Supports the standard serial() mechanism provided by NeL for handling data streams.
+* [Layer 3](layer_3): Message management layer. Handling of asynchronous message passing, and callbacks.
+* [Layer 4](layer_4): ***Deprecated.*** Inter-Service message addressing layer. Handles routing of messages to services, encapsulating connection to naming service and handling of lost connections.
+* [Layer 5 (Top Layer)](layer_5): Unified network services. Discovery automation through a naming service makes services addressable by functional name.
+* [Layer 6 (Modules)](layer_6): Network modules. Generated C++ interfaces for message passing, with multiple module instances in a single service process. Throws layer 5 out of the window, to some extent.
 
 ## Service Skeleton
 
