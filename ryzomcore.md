@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-08T00:28:02.293Z
+date: 2022-03-08T00:32:23.469Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -21,7 +21,6 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Help-Us-Document_15073295](Help-Us-Document_15073295)
 [Help-Us_19365928](Help-Us_19365928)
 [How-to-articles_28311568](How-to-articles_28311568)
-[Naming-conventions-for-files_19365935](Naming-conventions-for-files_19365935)
 [Open-Source-FAQ_884826](Open-Source-FAQ_884826)
 [Reference-Guides_884854](Reference-Guides_884854)
 [Revise-Documentation_306741250](Revise-Documentation_306741250)
@@ -226,6 +225,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [WorldSheet_19365979](WorldSheet_19365979)
 [Writing-PDSS-Scripts_884877](Writing-PDSS-Scripts_884877)
 [Using-the-World-Editor_884846](Using-the-World-Editor_884846)
+[Naming-conventions-for-files_19365935](Naming-conventions-for-files_19365935)
 
 ## Server
 [Ryzom-Service-Architecture_884873](Ryzom-Service-Architecture_884873)
