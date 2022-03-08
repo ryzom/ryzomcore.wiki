@@ -2,7 +2,7 @@
 title: OpenNeL Documentation
 description: 
 published: true
-date: 2022-03-08T01:41:51.983Z
+date: 2022-03-08T01:44:12.721Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:12:47.945Z
@@ -46,6 +46,8 @@ _Archived from https://web.archive.org/web/20080724090531/http://www.opennel.org
   * [Chat Sample](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLSampleNetChat)
 ### Network Layers
   * [Network Layers](NeLNetLayers)
+  * [Layer 1](NeLNetLayer1)
+  * [Layer 6](NeLNetLayer6)
   * [General Overview of NLNET](NeLNet)
   * [Services](NeLService)
   * [Login System](LoginSystem)
