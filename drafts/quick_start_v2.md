@@ -2,7 +2,7 @@
 title: Quick Start v2 Notes
 description: 
 published: true
-date: 2022-03-06T08:51:20.457Z
+date: 2022-03-08T00:25:25.741Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-22T00:53:37.946Z
@@ -23,7 +23,7 @@ Additionally:
 
 - [x] Detect all **Visual Studio** build environments on Windows
 - [x] Detect all 3ds Max installations and SDKs on Windows, and match with appropriate Visual Studio versions
-- [ ] Prepare x86 and x64 Docker images based on SteamRT for static Linux client builds, plus native Ubuntu 18 and 20 LTS server builds
+- [x] Prepare x86 and x64 Docker images based on SteamRT for static Linux client builds, plus native Ubuntu 18 and 20 LTS server builds
 - [ ] Detect if Docker is installed
 - [ ] Setup Docker images on Windows and Linux
 - [ ] Detect all **GCC** pipelines (w/ basic check if dev dependencies are installed) in Docker images
