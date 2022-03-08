@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T08:26:38.169Z
+date: 2022-03-08T08:27:31.012Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -128,4 +128,4 @@ NeL provides the base mechanisms for administering a NeL shard. Two basic servic
 * https://web.archive.org/web/20070814142925/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLNet
 * https://web.archive.org/web/20080905203045/http://www.opennel.org/confluence/display/NEL/NeLNet
 * https://web.archive.org/web/20080905202434/http://www.opennel.org/confluence/display/NEL/NeLNetLayers
-* https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLDocumentation
+* https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes
