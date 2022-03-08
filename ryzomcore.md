@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-08T03:10:32.058Z
+date: 2022-03-08T05:02:42.483Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -65,7 +65,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 
 ## Net
 [NeL-Net_19365924](NeL-Net_19365924) ➜ [NeL Net](/nel/net)
-[Chat-Sample_19365915](Chat-Sample_19365915)
+[Chat-Sample_19365915](Chat-Sample_19365915) ➜ [Chat Sample](/nel/net/samples/chat)
 
 ## AMS
 [Account-Management-System_13729793](Account-Management-System_13729793)
