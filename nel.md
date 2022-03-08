@@ -2,7 +2,7 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2022-03-08T00:13:20.559Z
+date: 2022-03-08T00:23:24.290Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:54:30.698Z
@@ -57,9 +57,11 @@ The NeL developers work closely with product development teams to ensure that th
 
 # Developer Notes
 
+* [Code Compatibility Target](code_compatibility_target)
 * [Windows Compatibility Targets](windows_compatibility_targets)
 * [3ds Max Plugin Compatibility](plugin_max_compatibility)
 * [Bumping the NeL version](version_bump)
+
 # See Also
 
 * [Games using NeL](games)
