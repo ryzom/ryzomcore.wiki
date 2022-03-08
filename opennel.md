@@ -2,7 +2,7 @@
 title: OpenNeL Documentation
 description: 
 published: true
-date: 2022-03-08T01:53:38.652Z
+date: 2022-03-08T01:53:58.374Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:12:47.945Z
@@ -38,12 +38,6 @@ _Archived from https://web.archive.org/web/20080724090531/http://www.opennel.org
   * \[Dynamic library complience and safe singleton\]
   * [NeLDisplayer](NeLDisplayer)
 
-### Network Layers
-  * [Network Layers](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLNetLayers)
-  * [General Overview of NLNET](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLNet)
-  * [Services](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLService)
-  * [Login System](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/LoginSystem)
-  * [Chat Sample](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLSampleNetChat)
 ### Network Layers
   * [Network Layers](NeLNetLayers)
   * [Layer 1](NeLNetLayer1)
