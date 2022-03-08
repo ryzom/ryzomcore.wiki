@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2022-03-08T00:16:50.583Z
+date: 2022-03-08T00:17:11.069Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -15,15 +15,15 @@ dateCreated: 2020-11-15T23:25:22.912Z
 
 * **[Procedural Tribe Camp Layout](/extended/procedural_tribe_camp_layout)**: Tribe camp layouting mechanism for implementing dynamic tribe behaviour.
 * **[Switchboard](/server/switchboard)**: Replace the duplication and variety of NLNET services protocols with a more cohesive design.
-* **[Quick Start v2 Notes](quick_start_v2)**: Development notes for the quick start scripts
 * **[Building Game Data](building_game_data)**: How to use the gamedata build pipeline
 
 # Developer Notes
 
 * **[Missing Nevrax Documents](missing_docs)**: List of missing documentation that is known to exist
+* **[Quick Start v2 Notes](quick_start_v2)**: Development notes for the quick start scripts
+* **[Land Export Notes](land_export_notes)**
 * **[Compile on Ubuntu](compile_on_ubuntu)**
 * **[PHP Errors](php_errors)**
-* **[Land Export Notes](land_export_notes)**
 * **[Setting up](setting_up)**
 * **[Wiki](wiki)**: Wiki organization notes
 
