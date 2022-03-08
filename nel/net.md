@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T07:35:16.123Z
+date: 2022-03-08T07:39:01.649Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z
@@ -96,7 +96,7 @@ NeL provides the base mechanisms for administering a NeL shard. Two basic servic
 ### Guides
 
 * [How does the login system work](login_system)
-* [How does the time work on the shard](time_system)
+* [How does time synchronization work on the shard](time_system)
 
 # Samples
 
