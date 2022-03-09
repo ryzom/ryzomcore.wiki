@@ -2,7 +2,7 @@
 title: Repository History
 description: 
 published: true
-date: 2022-03-09T02:16:34.039Z
+date: 2022-03-09T02:29:44.549Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T04:11:09.200Z
@@ -38,3 +38,12 @@ Revision history was unfortunately not retained during the transition from CVS t
 Currently, the Ryzom Core repository contains everything, but the private Server repository is still being used by Winch Gate for some stupid reasons, so we have to merge in their useless changes manually every so often.
 
 Ryzom Core is upstream from the commercial Ryzom game in the repository commit hierarchy. Commit branches based on the downstream commercial Ryzom fork will generally not make it into the open source release without significant efforts. Changes based on the latest Ryzom Core 4 branch (**core4**) can be merged into the commercial game directly (using the **feature/core4-atys** branch).
+
+# Archives
+
+* **NeL CVS**: A [complete Nevrax NeL CVS archive dated March 2007](https://cdn.ryzom.dev/pub/code/nel-cvs2.tar.gz) is available, and is assumed to be the last revision.
+* Ryzom CVS: Not available. A private copy should still exist with someone at Winch Gate, unless they didn't keep it.
+* **OpenNeL SVN**: [Revision 712 (August 2008)](https://cdn.ryzom.dev/pub/code/opennel-svn-r712.7z), from the [SourceForge NeL SVN Repository](https://nel.svn.sourceforge.net/svnroot/nel). No known complete backup exists. No revision history retained. Complete copy may exist at SourceForge, or at any SVN monitoring websites at the time, if they happen to keep backups.
+* **NeL SVN**: Deleted by Ulukyn from the old web server, view the [web index at IA](https://web.archive.org/web/20080922005034/http://dev.ryzom.com/repositories/show/nel). No known backup exists. No revision history retained. Complete copy may exist at any SVN monitoring websites, if they happen to keep backups.
+  > i have no any backups, before i update the configuration, servers are backuped locally and when moved from old web server to new one, we swicth to mercurial, so it's probably the same than the current ones
+* Ryzom Private SVN: A private backup of revision 1 and 5143 (the last revision) exists. No known complete backup exists. Some revision history is retained in the Ryzom Server Hg and Git repository.
