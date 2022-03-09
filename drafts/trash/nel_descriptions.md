@@ -2,30 +2,12 @@
 title: NeL Descriptions
 description: 
 published: true
-date: 2022-03-08T03:20:06.486Z
+date: 2022-03-09T09:45:05.371Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T00:38:17.566Z
 ---
 
-Administration
---------------
-
-NeL provides the base mechanisms for administering a NeL shard. Two basic services are provided:
-
-The **Admin Service** (1 per shard)
-
--   Provides an entry point for cluster administration.
-
--   Provides access to logging information and mechanisms for starting or restarting services
-
-The **Admin Executor** (1 per server)
-
--   This is the relay for the Admin Service.
-
--   Fetches statistics on the local machine and relays them to the Admin Service
-
--   Launches and controls the services running on the local machine.
 
 Future plans
 ============
