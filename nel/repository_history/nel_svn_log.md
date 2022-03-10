@@ -2,7 +2,7 @@
 title: NeL SVN Revision Logs
 description: 
 published: true
-date: 2022-03-10T06:08:17.780Z
+date: 2022-03-10T06:52:03.965Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T02:20:59.524Z
@@ -163,6 +163,8 @@ trunk/nel/tools/3d/tile_edit_qt/items_edit_dlg.cpp 1546 history download (+62 -6
 trunk/nel/tools/3d/tile_edit_qt/items_edit_dlg.h 1546 history download (+28 -28) diffs… 79 more files in changeset.
 
 # From Ryzom archive
+
+https://web.archive.org/web/20080922201323/http://dev.ryzom.com:80/repositories/revisions/nel
 
 |#|||Date|Author|Comment|
 |--- |--- |--- |--- |--- |--- |
