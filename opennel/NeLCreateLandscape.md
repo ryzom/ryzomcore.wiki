@@ -2,7 +2,7 @@
 title: Creating Landscape using 3DSMAX
 description: 
 published: true
-date: 2022-03-10T11:35:38.182Z
+date: 2022-03-10T11:36:21.619Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T11:35:38.182Z
@@ -30,7 +30,7 @@ These types of tiles will be painted on to the landscape. The individual tile te
 
 resolutions: ''128x128'' and ''256x256''
 
-Tiles are grouped by [TileSet](TileSet). Contraints for tiles in the same tileset:
+Tiles are grouped by [TileSet](./TileSet). Contraints for tiles in the same tileset:
 
 * The up and down pixel border of tiles must be the same.
 * The left and right pixel border of tiles must be the same.
@@ -45,9 +45,9 @@ You will need at least 12 different rotations for a set and there are a maximum 
 
 Finally you will need to make displacement tiles. Displacement tiles work like bump maps. They are 8bit TGA files of ''32x32'' pixels. Each tileset can have 16 differents displacement tiles.
 
-For more information on creating the various types of tiles, please read: [TileSet](TileSet)
+For more information on creating the various types of tiles, please read: [TileSet](./TileSet)
 
-### Step Two: Create a [TileBank](TileBank)
+### Step Two: Create a [TileBank](./TileBank)
 
 The tilebank file is edited with ''tile\_edit.exe''. You can find this project in CVS at code/nel/tools/3d/tile\_edit
 
@@ -56,16 +56,16 @@ The tilebank file is edited with ''tile\_edit.exe''. You can find this project i
 * You have to list your displacement tiles too.
 * You have to define one or several land. A land is a set of tileset.
 
-You can view and use the [TileBank](TileBank) from Snowballs at: \[Snowballs TileBank|FileDownloads^snowballs\_tilebank.zip|Snowballs TileBank\]
+You can view and use the [TileBank](./TileBank) from Snowballs at: \[Snowballs TileBank|FileDownloads^snowballs\_tilebank.zip|Snowballs TileBank\]
 
 When you open it using tile\_edit, remember the following:
 
 * Don't forget to change the absolute path of the bank in tile\_edit. Or you will not be able to see the texture in the tool.
 * If prompted with the question: "What the tile set's children are for?" The answer is: nothing, it is obsolete.
 
-For more information on using the Tile Edit tool, see: [CreatingATileBank](CreatingATileBank)
+For more information on using the Tile Edit tool, see: [CreatingATileBank](./CreatingATileBank)
 
-For more information on the structure of a tile bank, see: [TileBank](TileBank)
+For more information on the structure of a tile bank, see: [TileBank](./TileBank)
 
 ### Step Three: Create Zone Geometry
 
