@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2022-03-10T20:17:00.922Z
+date: 2022-03-10T20:18:40.957Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -43,6 +43,7 @@ dateCreated: 2020-11-15T23:25:22.912Z
 * [Basic Architecture of the Ryzom Services](architecture_ryzom_services)
 * [NeL Shaders](nel_shaders)
 * [Quad Chain](quad_chain)
+* [Character Animations](character_animations)
 
 # Documentation WIP
 * **[3D Tile Algorithm](3d_tile_algorithm)**
