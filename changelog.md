@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2022-03-10T20:36:31.407Z
+date: 2022-03-10T20:36:54.357Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -60,7 +60,7 @@ Tag: **ryzomcore/v4.0**
 
  *(\*)* Not fully merged into the **core4-atys** branch.
  
- ## NeL 0.7.0 (December 2009)
+ ### NeL 0.7.0 (December 2009)
 
 * New 3DSMAX Plugin: Tree Painter.
 * New 3DSMAX Plugin: Advanced Patch Editing.
