@@ -2,7 +2,7 @@
 title: Games
 description: Games created using NeL or the Ryzom Core
 published: true
-date: 2022-03-08T00:21:04.172Z
+date: 2022-03-10T11:04:45.034Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:56:41.916Z
@@ -52,6 +52,8 @@ Web: https://web.archive.org/web/20051217220952/http://www.neverborn.net/
 Fantasy MMORPG. Independently developed by NeL community member *sfb*, *Ironic Entertainment*. Canceled.
 
 Web: https://web.archive.org/web/20141217131317/http://ironicentertainment.org/
+
+* [Description](werewolf)
 
 ## Tempest in the Aether
 
