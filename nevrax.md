@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-10T07:51:04.336Z
+date: 2022-03-10T08:12:22.285Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -109,7 +109,7 @@ Channel: ~~#nel~~
 ## Tilebank
 
 * [The tile banks used in NeL landscape](tile_bank) ★★★ <!-- TileBank --> <!-- TileSet -->
-* [Tilebank Part 1 ](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=TileTextures "no description"): Creating textures
+* [Tilebank Part 1 ](TileTextures): Creating textures
 * [Tilebank Part 2 ](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=CreatingATileBank "no description"): Assembly
 * [Tilebank Part 3](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=VegetableSets "no description") : Adding vegetation
 
