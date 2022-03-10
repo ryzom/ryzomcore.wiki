@@ -1,8 +1,8 @@
 ---
-title: Scene traversal sequence
+title: Scene Traversal Pipeline
 description: 
 published: true
-date: 2022-03-10T12:07:07.098Z
+date: 2022-03-10T12:07:23.782Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T12:05:21.592Z
