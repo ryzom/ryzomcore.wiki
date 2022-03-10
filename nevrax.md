@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-10T08:33:53.810Z
+date: 2022-03-10T08:38:02.887Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -112,7 +112,7 @@ Channel: ~~#nel~~
 * [Tilebank Part 1 ](TileTextures): Creating textures
 * [Tilebank Part 2 ](CreatingATileBank): Assembly
 * [Tile bank transitions](TileEdit)
-* [Tilebank Part 3](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=VegetableSets "no description") : Adding vegetation
+* [Tilebank Part 3](VegetableSets) : Adding vegetation
 
 # NeL Georges Library
 
