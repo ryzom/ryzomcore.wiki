@@ -2,15 +2,13 @@
 title: Requirements
 description: 
 published: true
-date: 2022-03-10T11:46:27.655Z
+date: 2022-03-10T11:47:33.134Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T11:46:27.655Z
 ---
 
 ## Target Platforms
-
-NeL's 3D library is structured in layers built on top of a common driver layer. The Nevrax team worked with an OpenGL and DirectX implementation of the driver layer.
 
 NeL is currently tested on Linux and Windows platforms.
 
