@@ -1,14 +1,17 @@
 ---
-title: Landscape build pipeline
+title: Landscape generation pipeline
 description: 
 published: true
-date: 2022-03-10T07:18:33.943Z
+date: 2022-03-10T07:21:45.179Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:18:33.943Z
 ---
 
 > This piece of documentation is quite old. Please help review it!
+{.is-warning}
+
+> First part is duplicate of **Creating Landscape using 3DSMAX**
 {.is-warning}
 
 > ## \[Nel\] Landscape generation pipeline
