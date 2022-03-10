@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-10T01:41:59.994Z
+date: 2022-03-10T07:22:36.610Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -103,7 +103,7 @@ Channel: ~~#nel~~
 
 * [Introduction For The 3D Studio Max Plugins](NeL3DSMAXPlugins)
 * [Creating A Landscape Using the Neverborn Create Matrix](CreatingALandscape)
-* [Creating Landscape using 3DSMAX](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLCreateLandscacpe "no description")
+* [Creating Landscape using 3DSMAX](NeLCreateLandscacpe)
 * [Painting A Landscape](https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=PaintingALandscape "no description")
 
 ## Tilebank
