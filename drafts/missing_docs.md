@@ -2,7 +2,7 @@
 title: Missing Nevrax Docs
 description: 
 published: true
-date: 2022-03-10T08:51:12.223Z
+date: 2022-03-10T09:59:36.417Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:02:40.246Z
@@ -30,6 +30,7 @@ https://web.archive.org/web/\*/http://mtp-target.dyndns.org/wiki/uploads/\*
 https://web.archive.org/web/\*/http://mtp-target.dyndns.org/wiki/\*
 https://web.archive.org/web/20050428123917/http://project-x.holodeck.info/pmwiki/pmwiki.php/Main/TileEdit
 https://web.archive.org/web/\*/http://zerodeux.net/misc/nel/\*
+https://web.archive.org/web/20090326061432/http://dev.ryzom.com/projects/nel/wiki
 
 # Links
 http://www.mantris.net/spex/nel/
