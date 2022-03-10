@@ -2,7 +2,7 @@
 title: OpenNeL Documentation
 description: 
 published: true
-date: 2022-03-10T11:28:35.981Z
+date: 2022-03-10T11:39:53.682Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:12:47.945Z
@@ -49,25 +49,6 @@ Copy into a https://quilljs.com/ first, then copy into https://puppypaste.com/ (
   * ~~[Services](NeLService)~~
   * [Login System](LoginSystem)
   * ~~[Chat Sample](NeLSampleNetChat)~~
-
-### General Overview of NL3D
-  * [General Overview of NL3D](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeL3D)
-  * [Tile Bank](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/TileBank)
-  * [Tile Set](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/TileSet)
-  * [Font Manager](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/FontManager)
-  * [NeL 3D Data](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeL3DData)
-  * [Particle Systems](ParticleSystem)
-  * [NeL Cluster System](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLClusterSystem)
-  * [Shapes](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NelShapes)
-  * [Using the ShapeBank to Cache Time Critical Data](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/CachingTimeCriticalData)
-  * [Using the CEGUI Renderer Plugin](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/CeguiNelRenderer)
-  * [Introduction For The 3D Studio Max Plugins](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeL3DSMAXPlugins)
-  * [Creating A Landscape Using the Neverborn Create Matrix](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/CreatingALandscape)
-  * [Creating Landscape using 3DSMAX](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLCreateLandscape)
-  * \[Painting A Landscape\]
-  * [Tilebank Part 1](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/TileTextures) : Creating textures
-  * [Tilebank Part 2](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/CreatingATileBank) : Assembly
-  * [Tilebank Part 3](https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/VegetableSets) : Adding vegetation
 
 ### General Overview of NL3D
   * [General Overview of NL3D](NeL3D)
