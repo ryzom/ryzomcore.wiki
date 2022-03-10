@@ -2,11 +2,15 @@
 title: Using the CEGUI Renderer Plugin
 description: 
 published: true
-date: 2022-03-10T11:19:31.077Z
+date: 2022-03-10T11:20:32.792Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T11:02:00.689Z
 ---
+
+> This piece of documentation is quite old. Please help review it! The plugin was last tested with CEGUI 0.5.0.
+{.is-warning}
+
 
 ## Introduction
 
