@@ -2,7 +2,7 @@
 title: Missing Nevrax Docs
 description: 
 published: true
-date: 2022-03-10T07:33:41.483Z
+date: 2022-03-10T07:40:13.673Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:02:40.246Z
@@ -24,10 +24,10 @@ http://www.gamasutra.com/view/feature/1421/propagation_of_visual_entity_.php
 https://web.archive.org/web/20050207195812/http://pc.ign.com/articles/522/522874p1.html
 
 # Magic Image Sources
-https://web.archive.org/web/*/http://mtp-target.dyndns.org/wiki/uploads/*
+https://web.archive.org/web/\*/http://mtp-target.dyndns.org/wiki/uploads/\*
 
 # Magic Wiki Sources
-https://web.archive.org/web/*/http://mtp-target.dyndns.org/wiki/*
+https://web.archive.org/web/\*/http://mtp-target.dyndns.org/wiki/\*
 
 # Links
 http://www.mantris.net/spex/nel/
