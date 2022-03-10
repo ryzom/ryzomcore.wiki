@@ -2,7 +2,7 @@
 title: OpenNeL Documentation
 description: 
 published: true
-date: 2022-03-10T10:43:02.198Z
+date: 2022-03-10T10:45:26.590Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:12:47.945Z
@@ -13,7 +13,7 @@ _Archived from https://web.archive.org/web/20080724090531/http://www.opennel.org
 * [OpenNeL Manual by sfb](https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes)
 
 Porting procedure:
-Copy into a Word document, then copy into https://puppypaste.com/ (don't copy straight, it causes formatting issues). Copy html tables into https://jmalarcon.github.io/markdowntables/
+Copy into a https://quilljs.com/ first, then copy into https://puppypaste.com/ (don't copy straight, it causes formatting issues). Copy html tables into https://jmalarcon.github.io/markdowntables/
 
 ## Getting Started
 
