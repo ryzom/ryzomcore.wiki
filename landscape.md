@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-10T07:18:50.382Z
+date: 2022-03-10T07:22:07.107Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -17,4 +17,4 @@ Doc landscape creation from artist perpsective. Tile bank, ligo bricks modeling,
 
 # Technical
 [Build Flow](build_flow)
-[Landscape build pipeline](build_pipeline)
+[Landscape generation pipeline](generation_pipeline)
