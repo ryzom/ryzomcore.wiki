@@ -2,7 +2,7 @@
 title: Creating a landscape using the Neverborn Create Matrix script
 description: 
 published: true
-date: 2022-03-10T01:51:04.858Z
+date: 2022-03-10T07:36:58.812Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T01:51:04.858Z
@@ -18,13 +18,11 @@ A free heightmap editor is available from http://hme.sourceforge.net.
 
 ### Run the 3D Studio Max script
 
-> **missing image http://www.nevrax.org/tikiwiki/img/wiki_up/level0.png**
-{.is-danger}
+![level0.png](/nel/3d/level0.png)
 
 ### Select nel\_create\_matrix.ms script
 
-> **missing image http://www.nevrax.org/tikiwiki/img/wiki_up/level0.png**
-{.is-danger}
+![level0b.png](/nel/3d/level0b.png)
 
 ### Configure script parameters
 
