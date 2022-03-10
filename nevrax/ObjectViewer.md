@@ -2,7 +2,7 @@
 title: Viewing NeL 3D data
 description: 
 published: true
-date: 2022-03-07T08:41:42.851Z
+date: 2022-03-10T07:39:10.178Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T21:30:06.308Z
@@ -22,8 +22,7 @@ First, be sure that you already compile NeL.
 * Open the workspace object\_viewer\_exe.dsw that is in the directory nel\\tools\\3d\\object\_viewer\_exe.
 * Select the good project
 
-> **missing image http://www.nevrax.org/tikiwiki/img/wiki_up/ov_1.jpg**
-{.is-danger}
+![ov_1.png](/nel/3d/ov_1.png)
 
 * Open Menu "Build" -\> "Set Active Configuration..." and select "object\_viewer\_exe - Win32 ReleaseDebug"
 * Menu "Build" -\> "Compile"  
