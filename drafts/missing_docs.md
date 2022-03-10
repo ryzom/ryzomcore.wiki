@@ -2,7 +2,7 @@
 title: Missing Nevrax Docs
 description: 
 published: true
-date: 2022-03-10T10:10:12.458Z
+date: 2022-03-10T10:11:53.465Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:02:40.246Z
@@ -38,6 +38,7 @@ https://web.archive.org/web/20030505230219/http://www.nevrax.org/docs/
 https://web.archive.org/web/20041016193151/http://mtp-target.dyndns.org/wiki/
 https://web.archive.org/web/20050428123917/http://project-x.holodeck.info/pmwiki/pmwiki.php/Main/TileEdit
 https://web.archive.org/web/20071026085101/http://www.nevrax.org/tikiwiki/tiki-index.php?page=NeLDocumentations
+https://web.archive.org/web/20080724090531/http://www.opennel.org/confluence/display/NEL/NeLDocumentation
 https://web.archive.org/web/20090326061432/http://dev.ryzom.com/projects/nel/wiki
 https://web.archive.org/web/20100509060405/http://dev.ryzom.com/projects/ryzom/wiki
 https://khaganat.net/wikhan/fr:tag:informatique:ryzom_core:start
