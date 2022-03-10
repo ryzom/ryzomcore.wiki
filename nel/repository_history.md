@@ -2,7 +2,7 @@
 title: Repository History
 description: 
 published: true
-date: 2022-03-10T06:06:41.241Z
+date: 2022-03-10T06:11:29.835Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T04:11:09.200Z
@@ -41,7 +41,7 @@ Ryzom Core is upstream from the commercial Ryzom game in the repository commit h
 
 # Archives
 
-* **NeL CVS**: A [complete Nevrax NeL CVS archive dated March 2007](https://cdn.ryzom.dev/pub/code/nel-cvs2.tar.gz) is available, and is assumed to be the last revision.
+* **NeL CVS**: A [complete Nevrax NeL CVS archive dated March 2007](https://cdn.ryzom.dev/pub/code/nel-cvs2.tar.gz) is available.
 * Ryzom CVS: Not available. A private copy should still exist with someone at Winch Gate, unless they didn't keep it.
 * **OpenNeL SVN**: [Revision 712 (August 2008)](https://cdn.ryzom.dev/pub/code/opennel-svn-r712.7z), from the [SourceForge NeL SVN Repository](https://nel.svn.sourceforge.net/svnroot/nel). No known backup of the complete revision history exists. No revision history retained. Repository at SourceForge is gone. Complete copy may exist at any SVN monitoring websites at the time, if they happen to keep backups. [OpenNeL SVN Revision Logs from IRC](opennel_svn_log)
 * **NeL SVN**: Deleted by Ulukyn from the old web server, view the [web index at IA](https://web.archive.org/web/20080922005034/http://dev.ryzom.com/repositories/show/nel). No known backup exists. No revision history retained. Complete copy may exist at any SVN monitoring websites, if they happen to keep backups. [NeL SVN Revision Logs](nel_svn_log).
