@@ -2,7 +2,7 @@
 title: Missing Nevrax Docs
 description: 
 published: true
-date: 2022-03-10T03:52:47.354Z
+date: 2022-03-10T04:00:11.041Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:02:40.246Z
@@ -30,3 +30,6 @@ https://sourceforge.net/p/werewolf2/code/commit_browser
 http://www.virtualcitizenship.org/
 http://www.opennel.org/fisheye/browse/OpenNeL/trunk/nel/src/3d/driver/direct3d
 https://web.archive.org/web/\*/http://www.mtp-target.org/download/\*
+http://zerotacg.homeip.net/pub/bnp/
+https://web.archive.org/web/\*/http://atyscape.diwi.org/trac\*
+https://web.archive.org/web/20120615171042/http://atyscape.diwi.org/trac/wiki
