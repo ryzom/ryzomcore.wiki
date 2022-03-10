@@ -2,7 +2,7 @@
 title: Login Cookie Random Seed
 description: 
 published: true
-date: 2022-03-10T20:22:16.760Z
+date: 2022-03-10T20:22:41.134Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T20:22:00.989Z
@@ -110,4 +110,28 @@ Also allowing a user to seed the randomizer to a predictable value (given some s
 
 Something roughly in this style should be a few bits safer in more usage contexts anyways...
 
-    // datetime in seconds    uint32 t = (uint32)time(NULL);    // counter    static uint32 n = 0;    // seed once    static bool seed = true;    if (seed)    {        // seed the randomizer        srand((uint)(CTime::getPerformanceTime() & 0xFFFFFFFF));        // start the counter at a random value        n = (uint32)rand();        seed = false;    }    // random value    uint32 r = (uint32)rand();    // increase counter    ++n;    // 12bits for the time (in second) => loop in 1 hour    // 10bits for random => 1024 values    // 10bits for the inc number    return ((t & 0xFFF) << 20) | ((r & 0x3FF) << 10) | (r & 0x3FF);
+```c++
+    // datetime in seconds
+    uint32 t = (uint32)time(NULL);
+    // counter
+    static uint32 n = 0;
+    // seed once
+    static bool seed = true;
+    if (seed)
+    {
+        // seed the randomizer
+        srand((uint)(CTime::getPerformanceTime() & 0xFFFFFFFF));
+        // start the counter at a random value
+        n = (uint32)rand();
+        seed = false;
+    }
+    // random value
+    uint32 r = (uint32)rand();
+    // increase counter
+    ++n;
+
+    // 12bits for the time (in second) => loop in 1 hour
+    // 10bits for random => 1024 values
+    // 10bits for the inc number
+    return ((t & 0xFFF) << 20) | ((r & 0x3FF) << 10) | (r & 0x3FF);
+```
