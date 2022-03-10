@@ -2,7 +2,7 @@
 title: Using the CEGUI Renderer Plugin
 description: 
 published: true
-date: 2022-03-10T11:17:28.151Z
+date: 2022-03-10T11:19:31.077Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T11:02:00.689Z
@@ -43,7 +43,7 @@ Creating a MORG is an extremely daunting and complex task. Even when using NeL t
 Everyone enjoys eye candy... Please note that the screenshots below have v-sync enabled (i.e. fps are limited by the monitor's refresh rate).
 
 
-![screenshot000.jpg](/nel/cegui/thumb/screenshot000.jpg) ![screenshot001.jpg](/nel/cegui/thumb/screenshot001.jpg) ![screenshot002.jpg](/nel/cegui/thumb/screenshot002.jpg) ![Demo Controls with Transparency](/nel/cegui/thumb/screenshot003.jpg) ![Editing Text](/nel/cegui/thumb/screenshot004.jpg) ![Windows with Demo Controls](/nel/cegui/thumb/screenshot005.jpg)
+[![screenshot000.jpg](/nel/cegui/thumb/screenshot000.jpg)](/nel/cegui/screenshot000.jpg) [![screenshot001.jpg](/nel/cegui/thumb/screenshot001.jpg)](/nel/cegui/screenshot001.jpg) [![screenshot002.jpg](/nel/cegui/thumb/screenshot002.jpg)](/nel/cegui/screenshot002.jpg) [![Demo Controls with Transparency](/nel/cegui/thumb/screenshot003.jpg)](/nel/cegui/screenshot003.jpg) [![Editing Text](/nel/cegui/thumb/screenshot004.jpg)](/nel/cegui/screenshot004.jpg) [![Windows with Demo Controls](/nel/cegui/thumb/screenshot005.jpg)](/nel/cegui/screenshot005.jpg)
 
 **Usage**
 
