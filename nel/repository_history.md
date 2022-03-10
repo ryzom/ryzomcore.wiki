@@ -2,7 +2,7 @@
 title: Repository History
 description: 
 published: true
-date: 2022-03-09T02:32:41.063Z
+date: 2022-03-10T02:08:54.358Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T04:11:09.200Z
@@ -44,6 +44,6 @@ Ryzom Core is upstream from the commercial Ryzom game in the repository commit h
 * **NeL CVS**: A [complete Nevrax NeL CVS archive dated March 2007](https://cdn.ryzom.dev/pub/code/nel-cvs2.tar.gz) is available, and is assumed to be the last revision.
 * Ryzom CVS: Not available. A private copy should still exist with someone at Winch Gate, unless they didn't keep it.
 * **OpenNeL SVN**: [Revision 712 (August 2008)](https://cdn.ryzom.dev/pub/code/opennel-svn-r712.7z), from the [SourceForge NeL SVN Repository](https://nel.svn.sourceforge.net/svnroot/nel). No known backup of the complete revision history exists. No revision history retained. Complete copy may exist at SourceForge, or at any SVN monitoring websites at the time, if they happen to keep backups.
-* **NeL SVN**: Deleted by Ulukyn from the old web server, view the [web index at IA](https://web.archive.org/web/20080922005034/http://dev.ryzom.com/repositories/show/nel). No known backup exists. No revision history retained. Complete copy may exist at any SVN monitoring websites, if they happen to keep backups.
+* **NeL SVN**: Deleted by Ulukyn from the old web server, view the [web index at IA](https://web.archive.org/web/20080922005034/http://dev.ryzom.com/repositories/show/nel). No known backup exists. No revision history retained. Complete copy may exist at any SVN monitoring websites, if they happen to keep backups. [NeL SVN Revision Logs from IRC](nel_svn_log).
   > i have no any backups, before i update the configuration, servers are backuped locally and when moved from old web server to new one, we swicth to mercurial, so it's probably the same than the current ones
 * Ryzom Private SVN: A private complete backup of revision 1 and 5143 (the last revision) exists. No known backup of the complete revision history exists. Some revision history is retained in the Ryzom Server Hg and Git repository.
