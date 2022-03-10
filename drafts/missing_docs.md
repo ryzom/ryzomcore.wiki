@@ -2,7 +2,7 @@
 title: Missing Nevrax Docs
 description: 
 published: true
-date: 2022-03-10T07:31:14.980Z
+date: 2022-03-10T07:33:41.483Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:02:40.246Z
@@ -25,6 +25,9 @@ https://web.archive.org/web/20050207195812/http://pc.ign.com/articles/522/522874
 
 # Magic Image Sources
 https://web.archive.org/web/*/http://mtp-target.dyndns.org/wiki/uploads/*
+
+# Magic Wiki Sources
+https://web.archive.org/web/*/http://mtp-target.dyndns.org/wiki/*
 
 # Links
 http://www.mantris.net/spex/nel/
