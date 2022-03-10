@@ -2,7 +2,7 @@
 title: Missing Nevrax Docs
 description: 
 published: true
-date: 2022-03-10T03:48:17.061Z
+date: 2022-03-10T03:51:37.793Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:02:40.246Z
@@ -22,3 +22,9 @@ dateCreated: 2022-03-05T01:02:40.246Z
 # Links
 http://www.gamasutra.com/view/feature/1421/propagation_of_visual_entity_.php
 http://www.mantris.net/spex/nel/
+http://www.ohloh.net/projects/11205?p=Mtp+Target
+http://www.mekensleep.com/
+https://web.archive.org/web/\*/http://summyblog.free.fr/ryzom/\*
+https://web.archive.org/web/\*/http://summyblog.free.fr/nel\*
+https://sourceforge.net/p/werewolf2/code/commit_browser
+http://www.virtualcitizenship.org/
