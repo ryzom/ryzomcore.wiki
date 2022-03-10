@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2022-03-10T20:36:54.357Z
+date: 2022-03-10T20:38:06.423Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -62,12 +62,11 @@ Tag: **ryzomcore/v4.0**
  
  ### NeL 0.7.0 (December 2009)
 
-* New 3DSMAX Plugin: Tree Painter.
-* New 3DSMAX Plugin: Advanced Patch Editing.
-* New 3DSMAX Support: Installer available for 3DSMAX 2010.
+* New 3ds Max Plugin: Tree Painter.
+* New 3ds Max Plugin: Advanced Patch Editing.
 * Linux Support: Expanded OpenGL support on Linux.
-* Mac OSX Support: Added non-native OSX Support (requires X Windows).
-* Added 64-bit platform support. (experimental)
+* Mac OSX Support: Added non-native OSX Support. *(Requires X Windows)*
+* Added 64-bit platform support. *(Experimental)*
 * Added Qt-based Tools: Words Dictionary, Message Box, Tile Editor, NeLNS Launcher.
 * Added XAudio2 Sound Driver.
 * Completed OpenAL Sound Driver.
