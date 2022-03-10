@@ -2,7 +2,7 @@
 title: Creating the tile bank
 description: 
 published: true
-date: 2022-03-10T08:32:17.301Z
+date: 2022-03-10T08:43:33.062Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T08:32:17.301Z
@@ -138,7 +138,7 @@ After you have successfully edited a tileset you need to add this tileset to you
 # Glossary of terms  
 
 * Tilebank: A Group Of Lands
-* Land: An Ordered Group Of TileSets?
+* Land: An Ordered Group Of TileSets
 * Tileset: A Group Of Tiles
 * Tile: A 128x128 Or 256x256 Pixel Square Image Block Of Terrain Surface
 * TGA: The Native Format Required For Tiles
