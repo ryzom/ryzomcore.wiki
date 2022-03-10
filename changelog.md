@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2022-03-06T08:49:08.335Z
+date: 2022-03-10T20:36:31.407Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -16,7 +16,7 @@ The next major version is developed on the **develop** branch. The current major
 
 Each major version has a separate set of testing shards running. The **nightly** branch tracks behind the develop branch for the development testing server.
 
-A major version will be frozen and released approximately every year, if breaking changes were made, starting with version 4.0 in February 2022. Version 5.0 will be released around February 2022. Every three months for the latest major version, a minor version will be released. Along with each major version, a minor version for the previous major versions will be released too. In case there are no breaking changes, only a minor version will be tagged. Fixes may be applied to the last three major versions at most.
+A major version will be frozen and released approximately every year, if breaking changes were made, starting with version 4.0 in April 2022. Version 5.0 will be released around April 2022. Every three months for the latest major version, a minor version will be released. Along with each major version, a minor version for the previous major versions will be released too. In case there are no breaking changes, only a minor version will be tagged. Fixes may be applied to the last three major versions at most.
 
 # Release Notes
 
@@ -32,7 +32,7 @@ A major version will be frozen and released approximately every year, if breakin
 
 ## Releases
 
-### 4.0 (February 2022)
+### 4.0 (April 2022)
 
 Branch: **core4**
 Tag: **ryzomcore/v4.0**
@@ -59,3 +59,17 @@ Tag: **ryzomcore/v4.0**
 * Quick Start package for Windows now available.
 
  *(\*)* Not fully merged into the **core4-atys** branch.
+ 
+ ## NeL 0.7.0 (December 2009)
+
+* New 3DSMAX Plugin: Tree Painter.
+* New 3DSMAX Plugin: Advanced Patch Editing.
+* New 3DSMAX Support: Installer available for 3DSMAX 2010.
+* Linux Support: Expanded OpenGL support on Linux.
+* Mac OSX Support: Added non-native OSX Support (requires X Windows).
+* Added 64-bit platform support. (experimental)
+* Added Qt-based Tools: Words Dictionary, Message Box, Tile Editor, NeLNS Launcher.
+* Added XAudio2 Sound Driver.
+* Completed OpenAL Sound Driver.
+* Default build environment changed to CMake.
+* Tons of bug fixes.
