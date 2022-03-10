@@ -2,13 +2,13 @@
 title: Scene traversal sequence
 description: 
 published: true
-date: 2022-03-10T12:07:00.144Z
+date: 2022-03-10T12:07:07.098Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T12:05:21.592Z
 ---
 
-The rendering process is composed of several traversals. Each traversal acts on their models using virtual methods. The rendering process is done following this pipeline:
+The rendering process is composed of several traversals. Each traversal acts on their models using virtual methods. The rendering process is done following this pipeline.
 
 ## Transform Animation Traversal
 
