@@ -2,7 +2,7 @@
 title: Missing Nevrax Docs
 description: 
 published: true
-date: 2022-03-06T08:51:17.617Z
+date: 2022-03-10T03:48:04.649Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:02:40.246Z
@@ -14,3 +14,10 @@ dateCreated: 2022-03-05T01:02:40.246Z
 * annex/doc/net/new_layer1_graph.doc
 * annex/doc/net/nel_net.doc
 * annex/doc/net/frontend.doc
+
+
+# Found
+[tile_bank.doc](/doc/tile_bank.doc)
+
+# Links
+http://www.gamasutra.com/view/feature/1421/propagation_of_visual_entity_.php
