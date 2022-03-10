@@ -2,7 +2,7 @@
 title: OpenNeL Revision Logs from IRC
 description: 
 published: true
-date: 2022-03-10T06:03:36.236Z
+date: 2022-03-10T06:04:53.243Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T02:30:03.181Z
@@ -10,20 +10,250 @@ dateCreated: 2022-03-10T02:30:03.181Z
 
 # From FishEye archive
 
-**294** by acemtp 21 November 2007, 11:08:37 -0600 (62 hours ago) CHANGED: autogen.sh is executable
-trunk/nelns/autogen.sh 294 history download (+0 -0) diffs
-**295** by acemtp 21 November 2007, 11:25:37 -0600 (62 hours ago) no comment
-trunk/nel/autogen.sh 295 history download (+0 -0) diffs
-**296** by acemtp 21 November 2007, 11:26:07 -0600 (62 hours ago) no comment
-trunk/nelns/services_8.sln 296 history download (+40 -0) diffs
-trunk/nelns/login_service/login_service_8.vcproj 296 history download (+1 -1) diffs
-**297** by mattraykowski 21 November 2007, 12:35:26 -0600 (61 hours ago) ADDED: snowballs media
+https://web.archive.org/web/20071124055126/http://www.opennel.org/fisheye/browse/OpenNeL297 by mattraykowski on 21 November 2007, 12:35:26 -0600 (61 hours ago) ADDED: snowballs media
 trunk/media/maps/gnu_collar.tga 297 history download (+0) new
 trunk/media/landscape/tiles/transitions/AlphaNoiseC/Psd/alpha_noisec_07.psd 297 history download (+0) new
 trunk/media/landscape/tiles/transitions/AlphaNoiseB/Psd/alpha_noiseb_13.psd 297 history download (+0) new
 trunk/media/maps/tree_bot.tga 297 history download (+0) new
 trunk/media/landscape/tiles/transitions/AlphaNoiseB/alpha_noiseb_20.dds 297 history download (+0) new
 … 251 more files in changeset.
+296 by acemtp on 21 November 2007, 11:26:07 -0600 (62 hours ago) no comment
+trunk/nelns/services_8.sln 296 history download (+40 -0) diffs
+trunk/nelns/login_service/login_service_8.vcproj 296 history download (+1 -1) diffs
+295 by acemtp on 21 November 2007, 11:25:37 -0600 (62 hours ago) no comment
+trunk/nel/autogen.sh 295 history download (+0 -0) diffs
+294 by acemtp on 21 November 2007, 11:08:37 -0600 (63 hours ago) CHANGED: autogen.sh is executable
+trunk/nelns/autogen.sh 294 history download (+0 -0) diffs
+293 by acemtp on 21 November 2007, 10:51:42 -0600 (63 hours ago) CHANGED: new the file is executable
+trunk/snowballs2/autogen.sh 293 history download (+0 -0) diffs
+292 by mattraykowski on 21 November 2007, 09:31:44 -0600 (64 hours ago) UPDATE: Fixed IStream namespace references
+UPDATE: Fixed some 'assumed' STL functionality to be explicit.
+trunk/nel/tools/pacs/build_indoor_rbank/main.cpp 292 history download (+1 -1) diffs
+trunk/nel/tools/pacs/build_ig_boxes/main.cpp 292 history download (+1 -1) diffs
+trunk/nel/tools/3d/object_viewer/vegetable_dlg.cpp 292 history download (+1 -1) diffs
+trunk/nel/tools/pacs/build_rbank/build_surf.cpp 292 history download (+8 -0) diffs
+trunk/nel/tools/3d/zone_dump/zone_dump.cpp 292 history download (+2 -2) diffs
+… 1 more file in changeset.
+291 by mattraykowski on 21 November 2007, 09:29:03 -0600 (64 hours ago) UPDATE: fixed a bad include
+trunk/nel/include/nel/sound/sound_anim_marker.h 291 history download (+1 -1) diffs
+290 by spex_sf on 20 November 2007, 15:04:49 -0600 (3 days ago) FIXED: removed STLport dependencies for Snowballs; fix for issue NEL-16
+trunk/snowballs2/configure.ac 290 history download (+0 -9) diffs
+trunk/snowballs2/automacros/am_stlport.m4 290 history deleted
+289 by mattraykowski on 20 November 2007, 14:35:13 -0600 (3 days ago) UPDATE: Fixed namespace issue for NEL-16
+trunk/nel/src/pacs/chain.cpp 289 history download (+3 -3) diffs
+288 by mattraykowski on 20 November 2007, 14:26:54 -0600 (3 days ago) UPDATE: Fixed call to deallocate for NEL-16
+trunk/nel/src/3d/driver/direct3d/driver_direct3d.h 288 history download (+1 -1) diffs
+287 by mattraykowski on 20 November 2007, 13:49:27 -0600 (3 days ago) UPDATE: Fix udp sample to have compliant hash func and use defines.
+trunk/nel/samples/net/udp/bench_service.cpp 287 history download (+6 -3) diffs
+286 by mattraykowski on 20 November 2007, 13:47:50 -0600 (3 days ago) MERGE: this is the result of merging branch_mtr_nostlport with trunk (NEL-16)
+trunk/nel/src/3d/tile_far_bank.cpp 286 history download (+2 -2) diffs
+trunk/nel/src/3d/driver/direct3d/stddirect3d.h 286 history download (+5 -1) diffs
+trunk/nel/src/sound/driver/dsound/listener_dsound.h 286 history download (+0 -5) diffs
+trunk/nel/src/3d/point_light.h 286 history download (+3 -2) diffs
+trunk/nel/src/ligo/zone_bank.cpp 286 history download (+1 -0) diffs
+… 77 more files in changeset.
+285 by mattraykowski on 20 November 2007, 07:19:11 -0600 (3 days ago) REMOVED: Extra, deprecated code.
+trunk/nel/src/misc/Makefile.am 285 history download (+0 -1) diffs
+trunk/nel/src/misc/string_stream.cpp 285 history deleted
+284 by mattraykowski on 19 November 2007, 12:04:22 -0600 (4 days ago) UPDATE: Fixes plugin_max to work with MAX9
+UPDATE: bin2c compiles on vc8
+UPDATE: zviewer compiles on vc8
+UPDATE: Regenerated nel_patch_paint files with bin2c
+trunk/nel/tools/3d/plugin_max/nel_patch_paint/light.cpp 284 history download (+1 -1) diffs
+trunk/nel/tools/3d/plugin_max/nel_patch_paint/_small.cpp 284 history download (+1 -1) diffs
+trunk/tool/bin2c/bin2c.cpp 284 history download (+2 -1) diffs
+trunk/nel/tools/3d/plugin_max/nel_patch_paint/_4.cpp 284 history download (+1 -1) diffs
+trunk/nel/tools/3d/plugin_max/nel_patch_paint/_11.cpp 284 history download (+1 -1) diffs
+… 26 more files in changeset.
+283 by acemtp on 19 November 2007, 10:15:58 -0600 (4 days ago) CHANGED: new url
+trunk/nelns/NEWS 283 history download (+1 -1) diffs
+282 by mattraykowski on 15 November 2007, 11:40:22 -0600 (8 days ago) made a copy
+tags/NEL_0_5_0 282 history download (+0) new
+281 by mattraykowski on 15 November 2007, 11:39:50 -0600 (8 days ago) ADDED: tags svn dir
+tags 281 history download (+0) new
+280 by spex_sf on 15 November 2007, 01:15:39 -0600 (9 days ago) FIXED: OpenGL crash when using VBO-ARB and NV-VP together. Resolves issue NEL-34
+trunk/nel/src/3d/driver/opengl/driver_opengl_vertex.cpp 280 history download (+18 -53) diffs
+279 by mattraykowski on 14 November 2007, 15:56:07 -0600 (9 days ago) ADDED: Build configs for ogg/vorbis for OpenAL driver.
+UPDATE: Provided music methods with parameter names
+UPDATE: Added crude getSongTitle logic
+trunk/nel/automacros/vorbis.m4 279 history download (+122) new
+trunk/nel/configure.ac 279 history download (+3 -0) diffs
+trunk/nel/src/sound/driver/openal/sound_driver_al.h 279 history download (+26 -10) diffs
+trunk/nel/src/sound/driver/openal/Makefile.am 279 history download (+2 -2) diffs
+trunk/nel/automacros/ogg.m4 279 history download (+102) new
+… 1 more file in changeset.
+278 by mattraykowski on 14 November 2007, 14:03:13 -0600 (9 days ago) ADDED: Experimenting with NeL within wxWidgets
+personal/sfb/libs/entmodel/include/igameeventlistener.h 278 history download (+1 -0) diffs
+personal/sfb/libs/entmodel/src/gameeventserver.cpp 278 history download (+108 -105) diffs
+personal/sfb/wxObjectViewer/wxobjectviewerapp.h 278 history download (+81) new
+personal/sfb/libs/entmodel/include/Makefile.am 278 history download (+1 -1) diffs
+personal/sfb/wxObjectViewer/Makefile 278 history download (+85) new
+… 10 more files in changeset.
+277 by mattraykowski on 13 November 2007, 11:07:27 -0600 (10 days ago) ADDED: names to parameters
+trunk/nel/src/sound/driver/openal/sound_driver_al.cpp 277 history download (+9 -9) diffs
+276 by mattraykowski on 13 November 2007, 08:13:38 -0600 (10 days ago) UPDATE: Fixed font name.
+trunk/nel/samples/3d/font/main.cpp 276 history download (+1 -1) diffs
+275 by spex_sf on 12 November 2007, 13:15:03 -0600 (11 days ago) ADDED: info lines for detected OpenGL extensions; helper for NEL-34; FIXED: Windows only code path now used in Linux as well
+trunk/nel/src/3d/driver/opengl/driver_opengl.cpp 275 history download (+6 -5) diffs
+274 by spex_sf on 12 November 2007, 13:12:07 -0600 (11 days ago) ADDED: info lines for detected OpenGL extensions; helper for NEL-34
+trunk/nel/src/3d/driver/opengl/driver_opengl_extension.h 274 history download (+51 -3) diffs
+273 by acemtp on 11 November 2007, 07:20:17 -0600 (12 days ago) FIXED: driver_fmod compiles with the latest extern_8 on windows. NEL-27
+trunk/nel/src/sound/driver/fmod/music_channel_fmod.cpp 273 history download (+2 -1) diffs
+trunk/nel/src/sound/driver/fmod/listener_fmod.cpp 273 history download (+1 -1) diffs
+trunk/nel/samples/all_8.sln 273 history download (+40 -18) diffs
+trunk/nel/src/sound/driver/fmod/sound_driver_fmod.cpp 273 history download (+2 -2) diffs
+trunk/nel/src/sound/driver/fmod/stdfmod.h 273 history download (+4 -7) diffs
+… 2 more files in changeset.
+272 by acemtp on 11 November 2007, 05:46:28 -0600 (12 days ago) TYPOFIX: in comments
+ADDED: all driver enum
+trunk/nel/src/sound/driver/openal/driver_openal_8.vcproj 272 history download (+488) new
+trunk/nel/samples/all_8.sln 272 history download (+115 -31) diffs
+trunk/nel/src/sound/driver/openal/sound_driver_al.h 272 history download (+2 -2) diffs
+trunk/nel/samples/georges/georges_sample_8.vcproj 272 history download (+2 -2) diffs
+trunk/nel/src/sound/driver/sound_driver.h 272 history download (+4 -3) diffs
+… 4 more files in changeset.
+271 by mattraykowski on 08 November 2007, 19:14:45 -0600 (15 days ago) UPDATE: Fixed hashfuncs
+UPDATE: Removed use of std::hash_map<>::hasher
+UPDATE: Fixed some min/max in Direct3D and fixed a custom allocator call.
+UPDATE: Completely removed the use of CSTLBlockList and…
+branches/branch_mtr_nostlport/nel/src/3d/driver/direct3d/driver_direct3d_texture.cpp 271 history download (+1 -1) diffs
+branches/branch_mtr_nostlport/nel/include/nel/misc/string_mapper.h 271 history download (+4 -0) diffs
+branches/branch_mtr_nostlport/nel/src/3d/driver/direct3d/driver_direct3d_material.cpp 271 history download (+1 -1) diffs
+branches/branch_mtr_nostlport/nel/src/sound/context_sound.h 271 history download (+4 -0) diffs
+branches/branch_mtr_nostlport/nel/src/3d/ps_allocator.h 271 history download (+1 -1) diffs
+… 6 more files in changeset.
+270 by mattraykowski on 08 November 2007, 12:04:23 -0600 (15 days ago) UPDATE: Fixing some more namespace issues.
+branches/branch_mtr_nostlport/nel/src/3d/mesh_mrm.cpp 270 history download (+3 -3) diffs
+branches/branch_mtr_nostlport/nel/include/nel/misc/mem_stream.h 270 history download (+1 -1) diffs
+branches/branch_mtr_nostlport/nel/src/3d/tile_bank.cpp 270 history download (+6 -6) diffs
+branches/branch_mtr_nostlport/nel/src/3d/tile_far_bank.cpp 270 history download (+2 -2) diffs
+269 by mattraykowski on 08 November 2007, 11:43:52 -0600 (15 days ago) UPDATE: Fixed namespace issue.
+branches/branch_mtr_nostlport/nel/src/3d/cluster.cpp 269 history download (+1 -1) diffs
+268 by mattraykowski on 08 November 2007, 11:42:52 -0600 (15 days ago) UPDATE: Cross-commit from trunk of a fix for GL headers.
+branches/branch_mtr_nostlport/nel/src/3d/driver/opengl/driver_opengl_texture.cpp 268 history download (+8 -1) diffs
+https://web.archive.org/web/20071124055151/http://www.opennel.org/fisheye/changelog/OpenNeL
+
+297 by mattraykowski on 21 November 2007, 12:35:26 -0600 (61 hours ago) ADDED: snowballs media
+trunk/media/maps/gnu_collar.tga 297 history download (+0) new
+trunk/media/landscape/tiles/transitions/AlphaNoiseC/Psd/alpha_noisec_07.psd 297 history download (+0) new
+trunk/media/landscape/tiles/transitions/AlphaNoiseB/Psd/alpha_noiseb_13.psd 297 history download (+0) new
+trunk/media/maps/tree_bot.tga 297 history download (+0) new
+trunk/media/landscape/tiles/transitions/AlphaNoiseB/alpha_noiseb_20.dds 297 history download (+0) new
+… 251 more files in changeset.
+296 by acemtp on 21 November 2007, 11:26:07 -0600 (62 hours ago) no comment
+trunk/nelns/services_8.sln 296 history download (+40 -0) diffs
+trunk/nelns/login_service/login_service_8.vcproj 296 history download (+1 -1) diffs
+295 by acemtp on 21 November 2007, 11:25:37 -0600 (62 hours ago) no comment
+trunk/nel/autogen.sh 295 history download (+0 -0) diffs
+294 by acemtp on 21 November 2007, 11:08:37 -0600 (63 hours ago) CHANGED: autogen.sh is executable
+trunk/nelns/autogen.sh 294 history download (+0 -0) diffs
+293 by acemtp on 21 November 2007, 10:51:42 -0600 (63 hours ago) CHANGED: new the file is executable
+trunk/snowballs2/autogen.sh 293 history download (+0 -0) diffs
+292 by mattraykowski on 21 November 2007, 09:31:44 -0600 (64 hours ago) UPDATE: Fixed IStream namespace references
+UPDATE: Fixed some 'assumed' STL functionality to be explicit.
+trunk/nel/tools/pacs/build_indoor_rbank/main.cpp 292 history download (+1 -1) diffs
+trunk/nel/tools/pacs/build_ig_boxes/main.cpp 292 history download (+1 -1) diffs
+trunk/nel/tools/3d/object_viewer/vegetable_dlg.cpp 292 history download (+1 -1) diffs
+trunk/nel/tools/pacs/build_rbank/build_surf.cpp 292 history download (+8 -0) diffs
+trunk/nel/tools/3d/zone_dump/zone_dump.cpp 292 history download (+2 -2) diffs
+… 1 more file in changeset.
+291 by mattraykowski on 21 November 2007, 09:29:03 -0600 (64 hours ago) UPDATE: fixed a bad include
+trunk/nel/include/nel/sound/sound_anim_marker.h 291 history download (+1 -1) diffs
+290 by spex_sf on 20 November 2007, 15:04:49 -0600 (3 days ago) FIXED: removed STLport dependencies for Snowballs; fix for issue NEL-16
+trunk/snowballs2/configure.ac 290 history download (+0 -9) diffs
+trunk/snowballs2/automacros/am_stlport.m4 290 history deleted
+289 by mattraykowski on 20 November 2007, 14:35:13 -0600 (3 days ago) UPDATE: Fixed namespace issue for NEL-16
+trunk/nel/src/pacs/chain.cpp 289 history download (+3 -3) diffs
+288 by mattraykowski on 20 November 2007, 14:26:54 -0600 (3 days ago) UPDATE: Fixed call to deallocate for NEL-16
+trunk/nel/src/3d/driver/direct3d/driver_direct3d.h 288 history download (+1 -1) diffs
+287 by mattraykowski on 20 November 2007, 13:49:27 -0600 (3 days ago) UPDATE: Fix udp sample to have compliant hash func and use defines.
+trunk/nel/samples/net/udp/bench_service.cpp 287 history download (+6 -3) diffs
+286 by mattraykowski on 20 November 2007, 13:47:50 -0600 (3 days ago) MERGE: this is the result of merging branch_mtr_nostlport with trunk (NEL-16)
+trunk/nel/src/3d/tile_far_bank.cpp 286 history download (+2 -2) diffs
+trunk/nel/src/3d/driver/direct3d/stddirect3d.h 286 history download (+5 -1) diffs
+trunk/nel/src/sound/driver/dsound/listener_dsound.h 286 history download (+0 -5) diffs
+trunk/nel/src/3d/point_light.h 286 history download (+3 -2) diffs
+trunk/nel/src/ligo/zone_bank.cpp 286 history download (+1 -0) diffs
+… 77 more files in changeset.
+285 by mattraykowski on 20 November 2007, 07:19:11 -0600 (3 days ago) REMOVED: Extra, deprecated code.
+trunk/nel/src/misc/Makefile.am 285 history download (+0 -1) diffs
+trunk/nel/src/misc/string_stream.cpp 285 history deleted
+284 by mattraykowski on 19 November 2007, 12:04:22 -0600 (4 days ago) UPDATE: Fixes plugin_max to work with MAX9
+UPDATE: bin2c compiles on vc8
+UPDATE: zviewer compiles on vc8
+UPDATE: Regenerated nel_patch_paint files with bin2c
+trunk/nel/tools/3d/plugin_max/nel_patch_paint/light.cpp 284 history download (+1 -1) diffs
+trunk/nel/tools/3d/plugin_max/nel_patch_paint/_small.cpp 284 history download (+1 -1) diffs
+trunk/tool/bin2c/bin2c.cpp 284 history download (+2 -1) diffs
+trunk/nel/tools/3d/plugin_max/nel_patch_paint/_4.cpp 284 history download (+1 -1) diffs
+trunk/nel/tools/3d/plugin_max/nel_patch_paint/_11.cpp 284 history download (+1 -1) diffs
+… 26 more files in changeset.
+283 by acemtp on 19 November 2007, 10:15:58 -0600 (4 days ago) CHANGED: new url
+trunk/nelns/NEWS 283 history download (+1 -1) diffs
+282 by mattraykowski on 15 November 2007, 11:40:22 -0600 (8 days ago) made a copy
+tags/NEL_0_5_0 282 history download (+0) new
+281 by mattraykowski on 15 November 2007, 11:39:50 -0600 (8 days ago) ADDED: tags svn dir
+tags 281 history download (+0) new
+280 by spex_sf on 15 November 2007, 01:15:39 -0600 (9 days ago) FIXED: OpenGL crash when using VBO-ARB and NV-VP together. Resolves issue NEL-34
+trunk/nel/src/3d/driver/opengl/driver_opengl_vertex.cpp 280 history download (+18 -53) diffs
+279 by mattraykowski on 14 November 2007, 15:56:07 -0600 (9 days ago) ADDED: Build configs for ogg/vorbis for OpenAL driver.
+UPDATE: Provided music methods with parameter names
+UPDATE: Added crude getSongTitle logic
+trunk/nel/automacros/vorbis.m4 279 history download (+122) new
+trunk/nel/configure.ac 279 history download (+3 -0) diffs
+trunk/nel/src/sound/driver/openal/sound_driver_al.h 279 history download (+26 -10) diffs
+trunk/nel/src/sound/driver/openal/Makefile.am 279 history download (+2 -2) diffs
+trunk/nel/automacros/ogg.m4 279 history download (+102) new
+… 1 more file in changeset.
+278 by mattraykowski on 14 November 2007, 14:03:13 -0600 (9 days ago) ADDED: Experimenting with NeL within wxWidgets
+personal/sfb/libs/entmodel/include/igameeventlistener.h 278 history download (+1 -0) diffs
+personal/sfb/libs/entmodel/src/gameeventserver.cpp 278 history download (+108 -105) diffs
+personal/sfb/wxObjectViewer/wxobjectviewerapp.h 278 history download (+81) new
+personal/sfb/libs/entmodel/include/Makefile.am 278 history download (+1 -1) diffs
+personal/sfb/wxObjectViewer/Makefile 278 history download (+85) new
+… 10 more files in changeset.
+277 by mattraykowski on 13 November 2007, 11:07:27 -0600 (10 days ago) ADDED: names to parameters
+trunk/nel/src/sound/driver/openal/sound_driver_al.cpp 277 history download (+9 -9) diffs
+276 by mattraykowski on 13 November 2007, 08:13:38 -0600 (10 days ago) UPDATE: Fixed font name.
+trunk/nel/samples/3d/font/main.cpp 276 history download (+1 -1) diffs
+275 by spex_sf on 12 November 2007, 13:15:03 -0600 (11 days ago) ADDED: info lines for detected OpenGL extensions; helper for NEL-34; FIXED: Windows only code path now used in Linux as well
+trunk/nel/src/3d/driver/opengl/driver_opengl.cpp 275 history download (+6 -5) diffs
+274 by spex_sf on 12 November 2007, 13:12:07 -0600 (11 days ago) ADDED: info lines for detected OpenGL extensions; helper for NEL-34
+trunk/nel/src/3d/driver/opengl/driver_opengl_extension.h 274 history download (+51 -3) diffs
+273 by acemtp on 11 November 2007, 07:20:17 -0600 (12 days ago) FIXED: driver_fmod compiles with the latest extern_8 on windows. NEL-27
+trunk/nel/src/sound/driver/fmod/music_channel_fmod.cpp 273 history download (+2 -1) diffs
+trunk/nel/src/sound/driver/fmod/listener_fmod.cpp 273 history download (+1 -1) diffs
+trunk/nel/samples/all_8.sln 273 history download (+40 -18) diffs
+trunk/nel/src/sound/driver/fmod/sound_driver_fmod.cpp 273 history download (+2 -2) diffs
+trunk/nel/src/sound/driver/fmod/stdfmod.h 273 history download (+4 -7) diffs
+… 2 more files in changeset.
+272 by acemtp on 11 November 2007, 05:46:28 -0600 (12 days ago) TYPOFIX: in comments
+ADDED: all driver enum
+trunk/nel/src/sound/driver/openal/driver_openal_8.vcproj 272 history download (+488) new
+trunk/nel/samples/all_8.sln 272 history download (+115 -31) diffs
+trunk/nel/src/sound/driver/openal/sound_driver_al.h 272 history download (+2 -2) diffs
+trunk/nel/samples/georges/georges_sample_8.vcproj 272 history download (+2 -2) diffs
+trunk/nel/src/sound/driver/sound_driver.h 272 history download (+4 -3) diffs
+… 4 more files in changeset.
+271 by mattraykowski on 08 November 2007, 19:14:45 -0600 (15 days ago) UPDATE: Fixed hashfuncs
+UPDATE: Removed use of std::hash_map<>::hasher
+UPDATE: Fixed some min/max in Direct3D and fixed a custom allocator call.
+UPDATE: Completely removed the use of CSTLBlockList and…
+branches/branch_mtr_nostlport/nel/src/3d/driver/direct3d/driver_direct3d_texture.cpp 271 history download (+1 -1) diffs
+branches/branch_mtr_nostlport/nel/include/nel/misc/string_mapper.h 271 history download (+4 -0) diffs
+branches/branch_mtr_nostlport/nel/src/3d/driver/direct3d/driver_direct3d_material.cpp 271 history download (+1 -1) diffs
+branches/branch_mtr_nostlport/nel/src/sound/context_sound.h 271 history download (+4 -0) diffs
+branches/branch_mtr_nostlport/nel/src/3d/ps_allocator.h 271 history download (+1 -1) diffs
+… 6 more files in changeset.
+270 by mattraykowski on 08 November 2007, 12:04:23 -0600 (15 days ago) UPDATE: Fixing some more namespace issues.
+branches/branch_mtr_nostlport/nel/src/3d/mesh_mrm.cpp 270 history download (+3 -3) diffs
+branches/branch_mtr_nostlport/nel/include/nel/misc/mem_stream.h 270 history download (+1 -1) diffs
+branches/branch_mtr_nostlport/nel/src/3d/tile_bank.cpp 270 history download (+6 -6) diffs
+branches/branch_mtr_nostlport/nel/src/3d/tile_far_bank.cpp 270 history download (+2 -2) diffs
+269 by mattraykowski on 08 November 2007, 11:43:52 -0600 (15 days ago) UPDATE: Fixed namespace issue.
+branches/branch_mtr_nostlport/nel/src/3d/cluster.cpp 269 history download (+1 -1) diffs
+268 by mattraykowski on 08 November 2007, 11:42:52 -0600 (15 days ago) UPDATE: Cross-commit from trunk of a fix for GL headers.
+branches/branch_mtr_nostlport/nel/src/3d/driver/opengl/driver_opengl_texture.cpp 268 history download (+8 -1) diffs
 
 # From IRC
 
