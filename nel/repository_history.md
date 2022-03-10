@@ -2,7 +2,7 @@
 title: Repository History
 description: 
 published: true
-date: 2022-03-10T05:56:55.586Z
+date: 2022-03-10T06:00:05.115Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T04:11:09.200Z
@@ -11,7 +11,7 @@ dateCreated: 2022-03-06T04:11:09.200Z
 The original NeL CVS was a subset of the Ryzom CVS used at Nevrax. This subset forked to OpenNeL. A subset of the full repository was brought in when the project renamed to Ryzom Core. A private fork for the server was kept by Winch Gate for some time, which remains as a separate server repository that complicates merges.
 
 @startuml
-node "NeL CVS" as NeLCVS
+node "NeL CVS (2000 to March 2007)" as NeLCVS
 node "Ryzom CVS" as RyzomCVS
 RyzomCVS -l-> NeLCVS
 node "OpenNeL SVN (... to August 2008)" as OpenNeLSVN
