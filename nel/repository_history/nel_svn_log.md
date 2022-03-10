@@ -1,8 +1,8 @@
 ---
-title: NeL SVN Revision Logs from IRC
+title: NeL SVN Revision Logs
 description: 
 published: true
-date: 2022-03-10T02:33:51.202Z
+date: 2022-03-10T02:38:10.289Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T02:20:59.524Z
