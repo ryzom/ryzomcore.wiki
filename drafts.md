@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2022-03-10T20:38:58.843Z
+date: 2022-03-10T20:40:07.311Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -11,24 +11,28 @@ dateCreated: 2020-11-15T23:25:22.912Z
 > This space is intended for anyone to share their drafts and ideas for things which could be implemented into NeL or Ryzom Core, as well as for incomplete documentation and working notes. There's no guarantee anything in this area will actually be made. The goal is to share, and improve on, ideas. Whether or not you're experienced with any particular aspect of game development, this is the place to turn your ideas into reality.
 {.is-info}
 
+# Documentation WIP
+* [Building Game Data](building_game_data): How to use the gamedata build pipeline
+* [3D Tile Algorithm](3d_tile_algorithm)
+* [Shard Commands](shard_commands)
+
 # Working Drafts
 
-* **[Procedural Tribe Camp Layout](/extended/procedural_tribe_camp_layout)**: Tribe camp layouting mechanism for implementing dynamic tribe behaviour.
-* **[Switchboard](/server/switchboard)**: Replace the duplication and variety of NLNET services protocols with a more cohesive design.
-* **[Building Game Data](building_game_data)**: How to use the gamedata build pipeline
+* [Procedural Tribe Camp Layout](/extended/procedural_tribe_camp_layout): Tribe camp layouting mechanism for implementing dynamic tribe behaviour.
+* [Switchboard](/server/switchboard): Replace the duplication and variety of NLNET services protocols with a more cohesive design.
 
 # Developer Notes
 
-* **[Missing Nevrax Documents](missing_docs)**: List of missing documentation that is known to exist
-* **[Quick Start v2 Notes](quick_start_v2)**: Development notes for the quick start scripts
-* **[Land Export Notes](land_export_notes)**
-* **[Compile on Ubuntu](compile_on_ubuntu)**
-* **[PHP Errors](php_errors)**
-* **[Setting up](setting_up)**
-* **[Wiki](wiki)**: Wiki organization notes
-* **[Todo](todo)**
-* **[GLSL Programs](glsl_programs)**
-* **[Steps in building landscape](steps_building_landsape)**
+* [Missing Nevrax Documents](missing_docs): List of missing documentation that is known to exist
+* [Quick Start v2 Notes](quick_start_v2): Development notes for the quick start scripts
+* [Land Export Notes](land_export_notes)
+* [Compile on Ubuntu](compile_on_ubuntu)
+* [PHP Errors](php_errors)
+* [Setting up](setting_up)
+* [Wiki](wiki): Wiki organization notes
+* [Todo](todo)
+* [GLSL Programs](glsl_programs)
+* [Steps in building landscape](steps_building_landsape)
 * [Background music notes](background_music_notes)
 * [Todo Sound](todo_sound)
 * [Todo VR](todo_vr)
@@ -47,10 +51,6 @@ dateCreated: 2020-11-15T23:25:22.912Z
 * [Character Animations](character_animations)
 * [Login Cookie Random Seed](login_cookie_rand_seed)
 
-# Documentation WIP
-* **[3D Tile Algorithm](3d_tile_algorithm)**
-* **[Shard Commands](shard_commands)**
-
 # Recycle Bin
 
-* **[NeL Descriptions](trash/nel_descriptions)**
+* [NeL Descriptions](trash/nel_descriptions)
