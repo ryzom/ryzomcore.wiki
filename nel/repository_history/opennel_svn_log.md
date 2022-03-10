@@ -2,11 +2,30 @@
 title: OpenNeL Revision Logs from IRC
 description: 
 published: true
-date: 2022-03-10T02:30:03.181Z
+date: 2022-03-10T06:03:36.236Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T02:30:03.181Z
 ---
+
+# From FishEye archive
+
+**294** by acemtp 21 November 2007, 11:08:37 -0600 (62 hours ago) CHANGED: autogen.sh is executable
+trunk/nelns/autogen.sh 294 history download (+0 -0) diffs
+**295** by acemtp 21 November 2007, 11:25:37 -0600 (62 hours ago) no comment
+trunk/nel/autogen.sh 295 history download (+0 -0) diffs
+**296** by acemtp 21 November 2007, 11:26:07 -0600 (62 hours ago) no comment
+trunk/nelns/services_8.sln 296 history download (+40 -0) diffs
+trunk/nelns/login_service/login_service_8.vcproj 296 history download (+1 -1) diffs
+**297** by mattraykowski 21 November 2007, 12:35:26 -0600 (61 hours ago) ADDED: snowballs media
+trunk/media/maps/gnu_collar.tga 297 history download (+0) new
+trunk/media/landscape/tiles/transitions/AlphaNoiseC/Psd/alpha_noisec_07.psd 297 history download (+0) new
+trunk/media/landscape/tiles/transitions/AlphaNoiseB/Psd/alpha_noiseb_13.psd 297 history download (+0) new
+trunk/media/maps/tree_bot.tga 297 history download (+0) new
+trunk/media/landscape/tiles/transitions/AlphaNoiseB/alpha_noiseb_20.dds 297 history download (+0) new
+… 251 more files in changeset.
+
+# From IRC
 
 **spex_sf** * r**298** */trunk/nel/src/3d/driver/opengl/driver_opengl.cpp* FIXED: glXChooseVisual() needs alpha width to pick a visual with alpha for correct cloud rendering. Fixes NEL-40, but needs more tests. Stealth change in regard to FBO-rendering (bloom textures), may not work.
 **spex_sf** * r**299** */trunk/snowballs2/client/src/client.cpp* FIXED: screenies are not upsidedown anymore
