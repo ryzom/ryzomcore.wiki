@@ -2,13 +2,13 @@
 title: Ring
 description: 
 published: true
-date: 2022-03-11T10:11:53.931Z
+date: 2022-03-11T10:12:14.312Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:44:56.768Z
 ---
 
-Players have been dreaming of it since the appearance of MMO’s. The Ryzom Ring does it! For the 1st time, MMORPG players will be given the tools they need to create their own game spaces and scenarios. The Ring allows players to be creators, giving them the power to decide the way they want to play, offering a unique game experience to the whole community that has never seen within an MMORPG. 
+Players have been dreaming of it since the appearance of MMO’s. The Ryzom Ring does it! For the first time, MMORPG players will be given the tools they need to create their own game spaces and scenarios. The Ring allows players to be creators, giving them the power to decide the way they want to play, offering a unique game experience to the whole community that has never seen within an MMORPG. 
 
 That’s what the Ryzom Ring is all about!
 
