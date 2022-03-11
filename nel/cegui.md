@@ -2,13 +2,13 @@
 title: NeL CEGUI
 description: 
 published: true
-date: 2022-03-11T03:23:38.797Z
+date: 2022-03-11T07:58:33.647Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-11T03:05:52.606Z
 ---
 
-> This piece of documentation is quite old. Please help review it! The plugin was last tested with CEGUI 0.5.0.
+> This piece of documentation is quite old. Please help review it! The plugin was last tested with CEGUI 0.5.0 or 0.6.1.
 {.is-warning}
 
 Ironic Entertainment is pleased to present this technical demo which brings together the excellent 3D windowing and widget toolkit [CEGUI](http://cegui.org.uk/) with the powerful MMORPG framework [NeL](https://wiki.ryzom.dev/). The result: a robust windowing and widget toolkit solution that fills a sizable gap in the NeL framework and allows developers access to future CEGUI improvements as well as CEGUI toolset enhancements.
