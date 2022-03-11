@@ -2,7 +2,7 @@
 title: NeL CEGUI
 description: 
 published: true
-date: 2022-03-11T03:15:59.879Z
+date: 2022-03-11T03:20:31.983Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-11T03:05:52.606Z
@@ -65,7 +65,7 @@ Thanks for your interest in the NeL CEGUI Technical Demo!
 
 # Helping Out
 
-If you have experienced a problem related to NeL renderer or want to help fix or add features in NeLRenderer please report them on the [GitHub issue tracker](https://github.com/ryzom/ryzomcore/issues).
+If you have experienced a problem related to the NeL Renderer for CEGUI, or want to help fix or add features, please report them on the [GitHub issue tracker](https://github.com/ryzom/ryzomcore/issues).
 
 # Credits
 
