@@ -2,7 +2,7 @@
 title: Nevrax CVS Archive
 description: 
 published: false
-date: 2022-03-11T02:45:03.934Z
+date: 2022-03-11T02:47:05.649Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:11:56.154Z
@@ -28,9 +28,9 @@ dateCreated: 2022-03-05T01:11:56.154Z
 
 ## 3D
 
-* [Rendering pipeline overview](nel/3d/overview) ★★ (traversals, etc - programmer)
-* [How to deal with 3D data](nel/3d/data_howto) ★★ (making shape data - programmer)
-* [How to compute and render strings](nel/3d/font_howto) ★★ (font rendering - programmer)
+* [Rendering pipeline overview](nel/3d/overview) ★★
+* [How to deal with 3D data](nel/3d/data_howto) ★★
+* [How to compute and render strings](nel/3d/font_howto) ★★
 
 ## Sound
 
