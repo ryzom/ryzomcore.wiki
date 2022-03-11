@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-11T04:34:26.377Z
+date: 2022-03-11T04:38:07.756Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -56,6 +56,8 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Object-Viewer_884883](Object-Viewer_884883)
 [Particle-System-Editor_3342347](Particle-System-Editor_3342347)
 [Particle-System_15073317](Particle-System_15073317)
+[Using-Max-Assets_9404477](Using-Max-Assets_9404477)
+[Using-MAX-Plugins_15073369](Using-MAX-Plugins_15073369)
 
 ## Graphics (Graphics Implementation (adding char sheets etc)) (Ryzom Core - Game Specific)
 [Animation-Name-Structure_19365955](Animation-Name-Structure_19365955)
@@ -65,8 +67,6 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Character-Creation_9404469](Character-Creation_9404469)
 [Importing-MAX-Assets_15073366](Importing-MAX-Assets_15073366)
 [RyzomCharacterCreation_19366012](RyzomCharacterCreation_19366012)
-[Using-Max-Assets_9404477](Using-Max-Assets_9404477)
-[Using-MAX-Plugins_15073369](Using-MAX-Plugins_15073369)
 [Setting-up-Ryzom-studio_28311569](Setting-up-Ryzom-studio_28311569)
 
 ## Landscape
