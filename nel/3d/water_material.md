@@ -2,32 +2,28 @@
 title: Water Shader Effects
 description: Simple Lightweight Water Shader Effects  for use in Realtime Interactive 3D Environments
 published: true
-date: 2022-03-11T11:23:43.652Z
+date: 2022-03-11T11:26:05.205Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-11T11:20:21.385Z
 ---
 
-This document demonstrates the disassembly of a water shader effect that makes use of a technique known as Environment Mapped Bump Mapping.  
+This document demonstrates the disassembly of the water shader effect that makes use of a technique known as Environment Mapped Bump Mapping.
 
 Level designer input:
-
 -   Environment maps (reflections for day, night, both under and above water)
 -   2 Bump maps (bump maps for large and small waves)
 -   Diffuse map (very large scale color modification)
 -   Scale and movement speed of the 2 wave maps
 
 High level game input:
-
 -   Day/night balance
 -   Animation time
 
 Final output:
-
 -   Animated water with reflections that depend on the time of the day
 
 A quick overview of how this specific implementation works:
-
 -   The engine's C++ code calculates the input data for the vertex shader by combining the parameters set by the level designer and the dynamic high level game input. It also pre-generates a combined environment map from the day/night factor on a regular interval.
 -   The vertex shader uses this input along with other input such as the world matrix and observer position, to calculate the on-screen positions of the vertices, as well as the uvs that the pixel shader will use for the four textures.
 -   Finally the pixel shader blends everything nicely together, and you get this:
@@ -101,7 +97,7 @@ as opposed to the OpenGL implemenation which requires it to be written out compl
       DP4 o[HPOS].w, c[3], v[0];
 ```
 
-In reality, the m4x4 operation of Direct3D's vertex program language is really just a shorthand for the actual 4 dot products that will appear in the assembled bytecode. And as the comment clearly describes, this line, or these four lines, are pretty much all that's needed to transform a vertex to it's final position on screen.
+In reality, the m4x4 operation of Direct3D's vertex program language is really just a shorthand for the actual 4 dot products that will appear in the assembled bytecode. And as the comment clearly describes, this line, or these four lines, are pretty much all that's needed to transform a vertex to its final position on screen.
 
 The v\[0\] parameter references the first vector in the vertex buffer, which in this case is the vertex position. The total number of allowed vertex vector input registers is fixed at 12 for all vertex shader versions from 1.0 up to 3.0.
 
