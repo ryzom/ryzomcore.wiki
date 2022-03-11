@@ -2,16 +2,13 @@
 title: Deploying NeL+NeLNS+Snowballs on Ubuntu 7.10
 description: 
 published: true
-date: 2022-03-11T08:43:21.321Z
+date: 2022-03-11T08:43:33.615Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-11T08:41:12.235Z
 ---
 
 Roughly based on the guide from here: [http://www.opennel.org/confluence/display/~tao/Debian+4.0r1+Quick+Guide](http://www.opennel.org/confluence/display/%7Etao/Debian+4.0r1+Quick+Guide)
-
-![](deployment_ubuntu_files/linkext7.gif)
-
   
 Installation of NeL, NeLNS and Snowballs with CMake under Ubuntu 7.10 (made using a default installation on a VPS at Gandi)
 
