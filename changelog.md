@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2022-03-10T20:38:06.423Z
+date: 2022-03-11T02:32:23.265Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -32,7 +32,7 @@ A major version will be frozen and released approximately every year, if breakin
 
 ## Releases
 
-### 4.0 (April 2022)
+### Ryzom Core & NeL 4.0 (April 2022)
 
 Branch: **core4**
 Tag: **ryzomcore/v4.0**
