@@ -2,7 +2,7 @@
 title: NeL CEGUI
 description: 
 published: true
-date: 2022-03-11T03:22:42.548Z
+date: 2022-03-11T03:23:38.797Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-11T03:05:52.606Z
@@ -39,9 +39,9 @@ To use the sample binaries, download one and extract it, preserving paths. Then 
 
 # Details
 
-Included on this page is our release of the driver, a demo for that driver, and the source for the demo. Our NeL Renderer for CEGUI is licensed under the terms of the [AGPLv3](https://www.gnu.org/licenses/agpl-3.0.en.html), which is the same license that NeL uses.
+Included on this page is our release of the plugin, a demo for that plugin, and the source for the demo. Our NeL Renderer for CEGUI is licensed under the terms of the [AGPLv3](https://www.gnu.org/licenses/agpl-3.0.en.html), which is the same license that NeL uses.
 
-Ironic Entertainment has written a driver which uses NeL as its rendering layer. Release mode of both the demo and the driver are, in NeL terms, "ReleaseDebug." The frame-rate locks at the speed of your monitor's refresh rate. Despite the fact the windows are titled "Demo 7" this is a full reimplementation of the actual Demo 7 release. Please note that this is only a Tech Demo, rather a proof concept application to show the feasibility of integrating NeL and CEGUI. Code quality is not of production quality but is sufficient to prove that the concept is a workable solution.
+Ironic Entertainment has written a plugin which uses NeL as its rendering layer. Release mode of both the demo and the driver are, in NeL terms, "ReleaseDebug." The frame-rate locks at the speed of your monitor's refresh rate. Despite the fact the windows are titled "Demo 7" this is a full reimplementation of the actual Demo 7 release. Please note that this is only a Tech Demo, rather a proof concept application to show the feasibility of integrating NeL and CEGUI. Code quality is not of production quality but is sufficient to prove that the concept is a workable solution.
 
 A simple input driver has been added to the renderer. If you wish you may just disable this input driver by using the `deactivate()` or `deactivateInput()` methods.
 
