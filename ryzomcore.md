@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-11T04:38:26.533Z
+date: 2022-03-11T04:42:51.640Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -69,15 +69,17 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Artist-Guide_24248359](Artist-Guide_24248359)
 [Asset-Archive-Fixes_19365920](Asset-Archive-Fixes_19365920)
 
-## Landscape
+## Landscape Creation
+[Landscape-Texture-Constraints_9404471](Landscape-Texture-Constraints_9404471) duplicate of multiple articles, need to check
+[Vegtable-Sets-Information_19365913](Vegtable-Sets-Information_19365913)
+
+## Landscape Implementation
 [19365962](19365962) Building land created with the world editor using the build pipeline ( WIP )
 [Adding-new-land_19365953](Adding-new-land_19365953)
 [Adding-A-New-Continent_19365945](Adding-A-New-Continent_19365945)
 [Adding-Buildings_19365951](Adding-Buildings_19365951)
 [Creating-New-Land-Files-with-OVQt_15925286](Creating-New-Land-Files-with-OVQt_15925286)
-[Landscape-Texture-Constraints_9404471](Landscape-Texture-Constraints_9404471)
-[Landscape_19366007](Landscape_19366007)
-[Vegtable-Sets-Information_19365913](Vegtable-Sets-Information_19365913)
+[Landscape_19366007](Landscape_19366007) notes
 
 > a
 ---
