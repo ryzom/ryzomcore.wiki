@@ -2,7 +2,7 @@
 title: Deploying NeL+NeLNS+Snowballs on Ubuntu 7.10
 description: 
 published: true
-date: 2022-03-11T08:41:12.235Z
+date: 2022-03-11T08:43:07.094Z
 tags: 
 editor: ckeditor
 dateCreated: 2022-03-11T08:41:12.235Z
@@ -12,161 +12,161 @@ dateCreated: 2022-03-11T08:41:12.235Z
 <figure class="image"><img src="deployment_ubuntu_files/linkext7.gif" alt=""></figure>
 <p><br>Installation of NeL, NeLNS and Snowballs with CMake under Ubuntu 7.10 (made using a default installation on a VPS at Gandi)</p>
 <h3><strong>Update your software.</strong></h3>
-<p>aptitude update
-  aptitude upgrade</p>
+<pre><code class="language-plaintext">aptitude update
+aptitude upgrade</code></pre>
 <h3><strong>Install the prerequisite packages.</strong></h3>
 <p>Keep selecting this text to the right until it stops moving, and then copy it, cause you won't see all of it immediately.</p>
-<p>aptitude install subversion make cmake gcc glibc-doc manpages-dev autoconf automake autotools-dev libtool flex bison libc6-dev zlib1g-dev linux-kernel-headers libxml2-dev libfreetype6-dev libopenal0a libopenal-dev libjpeg62-dev xorg-dev libalut-dev g++ libgtk2.0-dev libogg-dev libvorbis-dev libcegui-mk2-0c2a libcegui-mk2-dev libgl1-mesa-dev libglu1-mesa-dev mesa-utils libmysqlclient15-dev</p>
+<pre><code class="language-plaintext">aptitude install subversion make cmake gcc glibc-doc manpages-dev autoconf automake autotools-dev libtool flex bison libc6-dev zlib1g-dev linux-kernel-headers libxml2-dev libfreetype6-dev libopenal0a libopenal-dev libjpeg62-dev xorg-dev libalut-dev g++ libgtk2.0-dev libogg-dev libvorbis-dev libcegui-mk2-0c2a libcegui-mk2-dev libgl1-mesa-dev libglu1-mesa-dev mesa-utils libmysqlclient15-dev</code></pre>
 <p>Here's some useful tools that might come in handy too on a server.</p>
-<p>aptitude install nano postfix screen</p>
+<pre><code class="language-plaintext">aptitude install nano postfix screen</code></pre>
 <h3><strong>Get the NeL source.</strong></h3>
 <p>First go to some directory with about 2GB space (for compiling), where you'll keep the nel source files.</p>
-<p>cd .
-  mkdir opennel
-  svn co https://nel.svn.sourceforge.net/svnroot/nel/trunk opennel</p>
+<pre><code class="language-plaintext">cd .
+mkdir opennel
+svn co https://nel.svn.sourceforge.net/svnroot/nel/trunk opennel</code></pre>
 <h3><strong>Build and install.</strong></h3>
 <p>NeL</p>
-<p>cd opennel
-  cd nel
-  mkdir cmake
-  cd cmake
-  cmake -G "Unix Makefiles" ..
-  make install</p>
+<pre><code class="language-plaintext">cd opennel
+cd nel
+mkdir cmake
+cd cmake
+cmake -G "Unix Makefiles" ..
+make install</code></pre>
 <p>NeLNS</p>
-<p>cd ..
-  cd ..
-  cd nelns
-  mkdir cmake
-  cd cmake
-  cmake -G "Unix Makefiles" ..
-  make install</p>
+<pre><code class="language-plaintext">cd ..
+cd ..
+cd nelns
+mkdir cmake
+cd cmake
+cmake -G "Unix Makefiles" ..
+make install</code></pre>
 <p>Snowballs2</p>
-<p>cd ..
-  cd ..
-  cd snowballs2
-  mkdir cmake
-  cd cmake
-  cmake -G "Unix Makefiles" ..
-  make install</p>
+<pre><code class="language-plaintext">cd ..
+cd ..
+cd snowballs2
+mkdir cmake
+cd cmake
+cmake -G "Unix Makefiles" ..
+make install</code></pre>
 <h3><strong>Setting up the NeLNS Login Service</strong></h3>
 <h3><strong>Launching the NeLNS Login Service</strong></h3>
 <h3><strong>Setting up a Shard</strong></h3>
 <p>Set the NSHost in the common NeLNS service configuration to the NS of the shard, set the WindowStyle to NONE and configure the error report mail addresses and smtp server. Make a backup of your config after it's ok.</p>
-<p>cd /usr/local/share/nel/nelns/
-  nano common.cfg</p>
-<p>// By default, use WIN displayer.
-  // When running inside a console, you should change this to NONE.
-  WindowStyle = "NONE";
+<pre><code class="language-plaintext">cd /usr/local/share/nel/nelns/
+nano common.cfg</code></pre>
+<pre><code class="language-plaintext">// By default, use WIN displayer.
+// When running inside a console, you should change this to NONE.
+WindowStyle = "NONE";
 
-  // By default, use the naming service at localhost.
-  // The naming service is used to link services together into one single shard.
-  NSHost = "127.0.0.1";
+// By default, use the naming service at localhost.
+// The naming service is used to link services together into one single shard.
+NSHost = "127.0.0.1";
 
-  DontUseAES = 1;
+DontUseAES = 1;
 
-  NegFiltersDebug &nbsp; &nbsp;+= { "NETL", "NET" };
-  NegFiltersInfo &nbsp; &nbsp; += { "NETL" };
-  NegFiltersWarning &nbsp;+= { };
+NegFiltersDebug    += { "NETL", "NET" };
+NegFiltersInfo     += { "NETL" };
+NegFiltersWarning  += { };
 
-  // Where to send error reports.
-  DefaultEmailSMTP = "127.0.0.1";
-  DefaultEmailFrom = "nelns@kaetemi.be";
-  DefaultEmailTo = "opennel@kaetemi.be";</p>
-<p>cp common.cfg bkp.common.cfg</p>
+// Where to send error reports.
+DefaultEmailSMTP = "127.0.0.1";
+DefaultEmailFrom = "nelns@kaetemi.be";
+DefaultEmailTo = "opennel@kaetemi.be";</code></pre>
+<pre><code class="language-plaintext">cp common.cfg bkp.common.cfg</code></pre>
 <p>Configure the NeLNS Welcome Service to use the correct ShardId as known by the Login Service, there can only be one WS running per ShardId. Set the LSHost to point to your Login Service. Make another backup.</p>
-<p>nano welcome_service.cfg</p>
-<p>// Link the common configuration file.
-  RootConfigFilename = "common.cfg";
+<pre><code class="language-plaintext">nano welcome_service.cfg</code></pre>
+<pre><code class="language-plaintext">// Link the common configuration file.
+RootConfigFilename = "common.cfg";
 
-  DisplayedVariables += { "", "@OnlineFS|frontends", "@OnlineUsers|users", "NbOnlineUsers|OnlineUsersNumber" };
+DisplayedVariables += { "", "@OnlineFS|frontends", "@OnlineUsers|users", "NbOnlineUsers|OnlineUsersNumber" };
 
-  // Address of the Login Service.
-  LSHost = "ls.shards.kaetemi.be";
+// Address of the Login Service.
+LSHost = "ls.shards.kaetemi.be";
 
-  // Short name of the Frontend Service.
-  FrontendServiceName = "FS";
+// Short name of the Frontend Service.
+FrontendServiceName = "FS";
 
-  // Value that identifies the shard in the database. Must be unique for each different shard.
-  ShardId = 309;
+// Value that identifies the shard in the database. Must be unique for each different shard.
+ShardId = 309;
 
-  ExpectedServices = { };
+ExpectedServices = { };
 
-  PlayerLimit = 1000;
+PlayerLimit = 1000;
 
-  // Access level to shard:
-  // 0: only dev
-  // 1: dev + privileged users (see also OpenGroups variable)
-  // 2: open for all
-  ShardOpen = 2;
+// Access level to shard:
+// 0: only dev
+// 1: dev + privileged users (see also OpenGroups variable)
+// 2: open for all
+ShardOpen = 2;
 
-  // File that contains the ShardOpen value (used to override ShardOpen value through AES' command createFile)
-  // For instance, ShardOpen default value is 0, then AES creates a file to set ShardOpen to 2. If WS crashes,
-  // ShardOpen is still set to 2 when it relaunches...
-  ShardOpenStateFile = "";
+// File that contains the ShardOpen value (used to override ShardOpen value through AES' command createFile)
+// For instance, ShardOpen default value is 0, then AES creates a file to set ShardOpen to 2. If WS crashes,
+// ShardOpen is still set to 2 when it relaunches...
+ShardOpenStateFile = "";
 
-  // Privileged Groups
-  OpenGroups = "";
+// Privileged Groups
+OpenGroups = "";
 
-  DontUseAES = 1;
+DontUseAES = 1;
 
-  // Set what the game is.
-  ClientApplication = "snowballs2";</p>
-<p>cp welcome_service.cfg bkp.welcome_service.cfg</p>
+// Set what the game is.
+ClientApplication = "snowballs2";</code></pre>
+<pre><code class="language-plaintext">cp welcome_service.cfg bkp.welcome_service.cfg</code></pre>
 <p>Set the UniqueOnShardServices for the NeLNS Naming Service, and make a backup again.</p>
-<p>nano naming_service.cfg</p>
-<p>// Link the common configuration file.
-  RootConfigFilename = "common.cfg";
+<pre><code class="language-plaintext">nano naming_service.cfg</code></pre>
+<pre><code class="language-plaintext">// Link the common configuration file.
+RootConfigFilename = "common.cfg";
 
-  DisplayedVariables += { "", "@Services|nsServices" };
+DisplayedVariables += { "", "@Services|nsServices" };
 
-  SId = 1;
+SId = 1;
 
-  DontUseNS = 1;
-  DontUseAES = 1;
+DontUseNS = 1;
+DontUseAES = 1;
 
-  NegFiltersDebug = { "NETL" };
-  NegFiltersInfo = { "NETL" };
+NegFiltersDebug = { "NETL" };
+NegFiltersInfo = { "NETL" };
 
-  UniqueOnShardServices = { "WS", "POS", "CHAT" };
-  UniqueByMachineServices = { };</p>
-<p>cp naming_service.cfg bkp.naming_service.cfg</p>
+UniqueOnShardServices = { "WS", "POS", "CHAT" };
+UniqueByMachineServices = { };</code></pre>
+<pre><code class="language-plaintext">cp naming_service.cfg bkp.naming_service.cfg</code></pre>
 <p>Set the NSHost in the common Snowballs service configuration to the NS of the shard, set the WindowStyle to NONE and configure the error report mail addresses and smtp server, and make a backup as usual.</p>
-<p>cd /usr/local/share/nel/snowballs/
-  nano common.cfg</p>
-<p>// By default, use WIN displayer.
-  // When running inside a console, you should change this to NONE.
-  WindowStyle = "NONE";
+<pre><code class="language-plaintext">cd /usr/local/share/nel/snowballs/
+nano common.cfg</code></pre>
+<pre><code class="language-plaintext">// By default, use WIN displayer.
+// When running inside a console, you should change this to NONE.
+WindowStyle = "NONE";
 
-  // By default, use the naming service at localhost.
-  // The naming service is used to link services together into one single shard.
-  NSHost = "127.0.0.1";
+// By default, use the naming service at localhost.
+// The naming service is used to link services together into one single shard.
+NSHost = "127.0.0.1";
 
-  DontUseAES = 1;
+DontUseAES = 1;
 
-  NegFiltersDebug &nbsp; &nbsp;+= { "NETL", "NET" };
-  NegFiltersInfo &nbsp; &nbsp; += { "NETL" };
-  NegFiltersWarning &nbsp;+= { };
+NegFiltersDebug    += { "NETL", "NET" };
+NegFiltersInfo     += { "NETL" };
+NegFiltersWarning  += { };
 
-  // Where to send error reports.
-  DefaultEmailSMTP = "127.0.0.1";
-  DefaultEmailFrom = "snowballs2@kaetemi.be";
-  DefaultEmailTo = "opennel@kaetemi.be";</p>
-<p>cp common.cfg bkp.common.cfg</p>
+// Where to send error reports.
+DefaultEmailSMTP = "127.0.0.1";
+DefaultEmailFrom = "snowballs2@kaetemi.be";
+DefaultEmailTo = "opennel@kaetemi.be";</code></pre>
+<pre><code class="language-plaintext">cp common.cfg bkp.common.cfg</code></pre>
 <p>Snowballs2 Position Service<br>Snowballs2 Chat Service<br>Snowballs2 Frontend Services</p>
 <h3><strong>Launching a Shard</strong></h3>
 <p>Go to a dir where it's safe to have random log.log files dropped, launch 'screen', make new sessions for every service, and launch every one of them.</p>
-<p>cd ~
-  screen</p>
+<pre><code class="language-plaintext">cd ~
+screen</code></pre>
 <p>Hit Enter</p>
-<p>welcome_service</p>
+<pre><code class="language-plaintext">welcome_service</code></pre>
 <p>Hit Ctrl-A, Ctrl-C (hold down Ctrl and type A then C) to create a new session.</p>
-<p>naming_service</p>
+<pre><code class="language-plaintext">naming_service</code></pre>
 <p>Ctrl-A, Ctrl-C</p>
-<p>sno_position</p>
+<pre><code class="language-plaintext">sno_position</code></pre>
 <p>Ctrl-A, Ctrl-C</p>
-<p>sno_chat</p>
+<pre><code class="language-plaintext">sno_chat</code></pre>
 <p>Ctrl-A, Ctrl-C</p>
-<p>sno_frontend</p>
+<pre><code class="language-plaintext">sno_frontend</code></pre>
 <p>You can then use Ctrl-A, Ctrl-N to switch between the sessions in screen.<br>To get out of your terminal without killing the sessions, you can detach the screen sessions by pressing Ctrl-A, Ctrl-D, and you'll be back in your normal console, after which you can safely kill your remote connection without losing the services.<br>To regain control of the screens, type:</p>
-<p>screen -r</p>
+<pre><code class="language-plaintext">screen -r</code></pre>
 <p>If your terminal is killed while screen is open, screen is automatically detached, and you can regain control of the sessions again in the same way.<br>To kill a session, you can either use Ctrl-A, Ctrl-K, or Ctrl-C out of the service and type exit to close the session.</p>
