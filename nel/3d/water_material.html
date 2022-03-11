@@ -1,0 +1,253 @@
+<!--
+title: Water Shader Effects
+description: Simple Lightweight Water Shader Effects  for use in Realtime Interactive 3D Environments
+published: true
+date: 2022-03-11T11:20:21.385Z
+tags: 
+editor: ckeditor
+dateCreated: 2022-03-11T11:20:21.385Z
+-->
+
+<p>This document demonstrates the disassembly of a water shader effect that makes use of a technique known as Environment Mapped Bump Mapping.<br><br>&nbsp;</p>
+<p>Level designer input:</p>
+<ul>
+  <li>Environment maps (reflections for day, night, both under and above water)</li>
+  <li>2 Bump maps (bump maps for large and small waves)</li>
+  <li>Diffuse map (very large scale color modification)</li>
+  <li>Scale and movement speed of the 2 wave maps</li>
+</ul>
+<p>High level game input:</p>
+<ul>
+  <li>Day/night balance</li>
+  <li>Animation time</li>
+</ul>
+<p>Final output:</p>
+<ul>
+  <li>Animated water with reflections that depend on the time of the day</li>
+</ul>
+<p>&nbsp;</p>
+<p>A quick overview of how this specific implementation works:</p>
+<ul>
+  <li>The engine's C++ code calculates the input data for the vertex shader by combining the parameters set by the level designer and the dynamic high level game input. It also pre-generates a combined environment map from the day/night factor on a regular interval.</li>
+  <li>The vertex shader uses this input along with other input such as the world matrix and observer position, to calculate the on-screen positions of the vertices, as well as the uvs that the pixel shader will use for the four textures.</li>
+  <li>Finally the pixel shader blends everything nicely together, and you get this:</li>
+</ul>
+<p>&nbsp;</p>
+<p>IMAGE GOES HERE</p>
+<p><br>&nbsp;</p>
+<h1><strong>Disassembling the Vertex and Pixel Programs</strong></h1>
+<p>&nbsp;</p>
+<h2><i>The Vertex Programs</i></h2>
+<p>&nbsp;</p>
+<p>For quick reference, this is the vertex program for Direct3D using Vertex Shader profile 1.0:</p>
+<pre><code class="language-plaintext">vertexshader water_vs_1_0 = asm
+{
+ &nbsp;&nbsp;&nbsp;&nbsp; vs_1_0
+ &nbsp;&nbsp;&nbsp;&nbsp; dcl_position v0
+ &nbsp;&nbsp;&nbsp;&nbsp; m4x4 oPos, v0, c0 // transform vertex in view space
+ &nbsp;&nbsp;&nbsp;&nbsp; dp4 oFog, c4, v0; // setup fog
+ &nbsp;&nbsp;&nbsp;&nbsp; mul r3, v0, c5; // compute bump 0 uv's
+ &nbsp;&nbsp;&nbsp;&nbsp; add oT0, r3, c[6];
+ &nbsp;&nbsp;&nbsp;&nbsp; mul r3, v0, c7; // compute bump 1 uv's
+ &nbsp;&nbsp;&nbsp;&nbsp; add oT1, r3, c8;
+ &nbsp;&nbsp;&nbsp;&nbsp; add r0, c9, -v0; // r1 = eye - vertex
+ &nbsp;&nbsp;&nbsp;&nbsp; dp3 r1, r0, r0; // r1 = eye - vertex, r2 = (eye - vertex)^2
+ &nbsp;&nbsp;&nbsp;&nbsp; rsq r1, r1.x; // r1 = eye - vertex, r2 = 1/d(eye, vertex)
+ &nbsp;&nbsp;&nbsp;&nbsp; mul r0, r0, r1;
+ &nbsp;&nbsp;&nbsp;&nbsp; mad oT2, -r0, c10, c10; // envmap tex coord
+ &nbsp;&nbsp;&nbsp;&nbsp; dp4 oT3.x, v0, c11; // compute uv for diffuse texture
+ &nbsp;&nbsp;&nbsp;&nbsp; dp4 oT3.y, v0, c12;
+};</code></pre>
+<p>&nbsp;</p>
+<p>And this is the one used with OpenGL using NV Vertex Program 1.0:</p>
+<pre><code class="language-plaintext">      !!VP1.0
+      DP4 o[HPOS].x, c[0], v[0]; #transform vertex in view space
+      DP4 o[HPOS].y, c[1], v[0];
+      DP4 o[HPOS].z, c[2], v[0];
+      DP4 o[HPOS].w, c[3], v[0];
+      DP4 o[FOGC], c[4], v[0]; #setup fog
+      MUL R3, v[0], c[5]; #compute bump 0 uv's
+      ADD o[TEX0], R3, c[6];
+      MUL R3, v[0], c[7]; #compute bump 1 uv's
+      ADD o[TEX1], R3, c[8];
+      ADD R0, c[9], -v[0]; #r1 = eye - vertex
+      DP3 R1, R0, R0; #r1 = eye - vertex, r2 = (eye - vertex)^2
+      RSQ R1, R1.x; #r1 = eye - vertex, r2 = 1/d(eye, vertex)
+      MUL R0, R0, R1;
+      MAD o[TEX2], -R0, c[10], c[10]; #envmap tex coord
+      DP4 o[TEX3].x, v[0], c[11]; #compute uv for diffuse texture
+      DP4 o[TEX3].y, v[0], c[12];
+      END</code></pre>
+<p>&nbsp;</p>
+<p><br>&nbsp;</p>
+<h2><i>A Disassembly of the Vertex Programs</i></h2>
+<p>&nbsp;</p>
+<p>The Direct3D and OpenGL versions of the Vertex Program are pretty much the same. Two small differences lie at the beginning, where the Direct3D vertex program begins with an input register declaration that is used to check the validity of the vertex buffer. The other difference is that it needs only one written instruction to multiply a 4-component vector with a 4x4 matrix</p>
+<pre><code class="language-plaintext"> &nbsp;&nbsp;&nbsp;&nbsp; m4x4 oPos, v0, c0 // transform vertex in view space</code></pre>
+<p>as opposed to the OpenGL implemenation which requires it to be written out completely.</p>
+<pre><code class="language-plaintext"> &nbsp;&nbsp;&nbsp;&nbsp; DP4 o[HPOS].x, c[0], v[0]; #transform vertex in view space
+ &nbsp;&nbsp;&nbsp;&nbsp; DP4 o[HPOS].y, c[1], v[0];
+ &nbsp;&nbsp;&nbsp;&nbsp; DP4 o[HPOS].z, c[2], v[0];
+ &nbsp;&nbsp;&nbsp;&nbsp; DP4 o[HPOS].w, c[3], v[0];</code></pre>
+<p>In reality, the m4x4 operation of Direct3D's vertex program language is really just a shorthand for the actual 4 dot products that will appear in the assembled bytecode. And as the comment clearly describes, this line, or these four lines, are pretty much all that's needed to transform a vertex to it's final position on screen.</p>
+<p>The v[0] parameter references the first vector in the vertex buffer, which in this case is the vertex position. The total number of allowed vertex vector input registers is fixed at 12 for all vertex shader versions from 1.0 up to 3.0.</p>
+<p>The world view projection matrix is placed in the constant vector registers by the engine's C++ code, and makes use of the 4 registers from c[0] to c[3]. The constant registers are set once before the vertex program is executed, and cannot be changed by the vertex program itself. There are 96 constant registers available in vertex profile 1.x, and at least 256 guaranteed from version 2.0 and upwards (allowing up to 64 matrices to be set). Some graphics cards may support more, and this can be checked by calling the relevant functions of the graphics api.</p>
+<p>The result is written into the output register o[HPOS] which contains the 4-component position information, and is eventually sent to the pixel program.</p>
+<p>&nbsp;</p>
+<p>In the next line of the vertex program, the fog value is calculated. The fog register a special case, as it is one of the only output registers of the vertex program to holed only 1 floating point value, as opposed to the other output registers which hold 4 floating point values. Like all other registers, the usage of this register works the same in both OpenGL and Direct3D.</p>
+<pre><code class="language-plaintext"> &nbsp;&nbsp;&nbsp;&nbsp; DP4 o[FOGC], c[4], v[0]; #setup fog</code></pre>
+<p>The c[4] constant register is set by the engine and contains a row from the world view projection matrix. The dot product of this with the position of the vertex returns the fog intensity. This value cannot be used in the fragment program, but is applied by the fixed pipeline afterwards. In vertex profile 3.0 this output register no longer exists, as all the output registers have been collapsed into 12 general purpose output registers.</p>
+<p>&nbsp;</p>
+<p>The two lines which follow calculate the uv coordinates of the bump map providing the smaller details. This uses a temporary register R3 for it's intermediate calculations.</p>
+<pre><code class="language-plaintext"> &nbsp;&nbsp;&nbsp;&nbsp; MUL R3, v[0], c[5]; #compute bump 0 uv's
+ &nbsp;&nbsp;&nbsp;&nbsp; ADD o[TEX0], R3, c[6];</code></pre>
+<p>Basically, the position of the vertex is multiplied with the scaling defined by the artist that's setup in c[5], and this value is added together with the texture offset located in constant register c[6] that's calculated by the engine based on the game animation time.</p>
+<p>&nbsp;</p>
+<p>For the large scale detail bump map, the same calculation is used.</p>
+<pre><code class="language-plaintext"> &nbsp;&nbsp;&nbsp;&nbsp; MUL R3, v[0], c[7]; #compute bump 1 uv's
+ &nbsp;&nbsp;&nbsp;&nbsp; ADD o[TEX1], R3, c[8];</code></pre>
+<p>Here the scale is in c[7] and the offset is in c[8]. The uv coordinate is written into the o[TEX1] texture coordinate output registers, of which there are 8 in all vertex profiles up to 2.0, and which are part of the 12 general purpose output registers of vertex profile 3.0.</p>
+<p>&nbsp;</p>
+<p>The environment map's texture coordinates make use of the c[9] constant register which is set up by the engine to contain only the observer height, with the other values zeroed out. First the difference between the height of the observer and the position of the vertex in the water is calculated, and placed in the temporary register R0. The dot product of this value with itself is placed in R1, the inverse square root of this value is taken using the RSQ instruction, and multiplied with the negative position of the vertex that was located in R0.</p>
+<pre><code class="language-plaintext"> &nbsp;&nbsp;&nbsp;&nbsp; ADD R0, c[9], -v[0]; #r1 = eye - vertex
+ &nbsp;&nbsp;&nbsp;&nbsp; DP3 R1, R0, R0; #r1 = eye - vertex, r2 = (eye - vertex)^2
+ &nbsp;&nbsp;&nbsp;&nbsp; RSQ R1, R1.x; #r1 = eye - vertex, r2 = 1/d(eye, vertex)
+ &nbsp;&nbsp;&nbsp;&nbsp; MUL R0, R0, R1;
+ &nbsp;&nbsp;&nbsp;&nbsp; MAD o[TEX2], -R0, c[10], c[10]; #envmap tex coord</code></pre>
+<p>This gives the negative reflection which is negated, multiplied with and added to the c[10] constant register which contains the (0.5, 0.5) values in order to scale the values from the -1.0 to 1.0 range into a 0.0 to 1.0 value range, which is placed in the o[TEX2] texture coordinate output register.</p>
+<p>&nbsp;</p>
+<p>The last two lines set up the diffuse texture by using some magic values that are located in the c[11] and c[12] registers.</p>
+<pre><code class="language-plaintext"> &nbsp;&nbsp;&nbsp;&nbsp; DP4 o[TEX3].x, v[0], c[11]; #compute uv for diffuse texture
+ &nbsp;&nbsp;&nbsp;&nbsp; DP4 o[TEX3].y, v[0], c[12];</code></pre>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h3><i>Translation of the Vertex Program to a High Level shading language</i></h3>
+<p>&nbsp;</p>
+<p>Here's the discussed vertex program again, this time in nVidia's Cg language:</p>
+<pre><code class="language-plaintext">void vp_water(
+ &nbsp;&nbsp;&nbsp;&nbsp; // Per vertex parameters
+ &nbsp;&nbsp;&nbsp;&nbsp; float4 position : POSITION,
+ &nbsp;&nbsp;&nbsp; 
+ &nbsp;&nbsp;&nbsp;&nbsp; // Vertex program constants
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform float4x4 cWorldViewProj, // c[0-3] world * view * projection
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform float4 cFog, // c[4] fog vector
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform float2 cBump0Scale, // c[5]
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform float2 cBump0Offset, // c[6]
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform float2 cBump1Scale, // c[7]
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform float2 cBump1Offset, // c[8]
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform float4 cObserverHeight, // c[9]
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform float4 cDiffuseUvLookup0, // c[11]
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform float4 cDiffuseUvLookup1, // c[12]
+ &nbsp;&nbsp;&nbsp; 
+ &nbsp;&nbsp;&nbsp;&nbsp; // Output to fragment program
+ &nbsp;&nbsp;&nbsp;&nbsp; out float4 oPos : POSITION,
+ &nbsp;&nbsp;&nbsp;&nbsp; out float oFog : FOG,
+ &nbsp;&nbsp;&nbsp;&nbsp; out float2 oTex0 : TEXCOORD0,
+ &nbsp;&nbsp;&nbsp;&nbsp; out float2 oTex1 : TEXCOORD1,
+ &nbsp;&nbsp;&nbsp;&nbsp; out float2 oTex2 : TEXCOORD2,
+ &nbsp;&nbsp;&nbsp;&nbsp; out float2 oTex3 : TEXCOORD3)
+{
+ &nbsp;&nbsp;&nbsp;&nbsp; oPos = mul(cWorldViewProj, position);
+ &nbsp;&nbsp;&nbsp;&nbsp; oFog = dot(cFog, position);
+ &nbsp;&nbsp;&nbsp;&nbsp; oTex0 = (position.xy * cBump0Scale) + cBump0Offset;
+ &nbsp;&nbsp;&nbsp;&nbsp; oTex1 = (position.xy * cBump1Scale) + cBump1Offset;
+ &nbsp;&nbsp;&nbsp;&nbsp; float4 negPosition = cObserverHeight - position;
+ &nbsp;&nbsp;&nbsp;&nbsp; float reflection = dot(negPosition, negPosition);
+ &nbsp;&nbsp;&nbsp;&nbsp; reflection = rsqrt(reflection);
+ &nbsp;&nbsp;&nbsp;&nbsp; float4 reflectionRay = negPosition * reflection;
+ &nbsp;&nbsp;&nbsp;&nbsp; oTex2 = (-reflectionRay.xy * float2(0.5, 0.5)) + float2(0.5, 0.5);
+ &nbsp;&nbsp;&nbsp;&nbsp; oTex3.x = dot(position, cDiffuseUvLookup0);
+ &nbsp;&nbsp;&nbsp;&nbsp; oTex3.y = dot(position, cDiffuseUvLookup1);
+}</code></pre>
+<h3><i>The Fragment Programs</i></h3>
+<p>&nbsp;</p>
+<p>Fragment programs are also commonly called pixel shaders in the Direct3D library. For quick reference, here's the fragment program used for the water in Direct3D:</p>
+<pre><code class="language-plaintext">pixelshader water_ps_2_0 = asm
+{
+ &nbsp;&nbsp;&nbsp;&nbsp; ps_2_0;
+ &nbsp;&nbsp;&nbsp;&nbsp; dcl t0.xy;
+ &nbsp;&nbsp;&nbsp;&nbsp; dcl t1.xy;
+ &nbsp;&nbsp;&nbsp;&nbsp; dcl t2.xy;
+ &nbsp;&nbsp;&nbsp;&nbsp; dcl t3.xy;
+ &nbsp;&nbsp;&nbsp;&nbsp; dcl_2d s0;
+ &nbsp;&nbsp;&nbsp;&nbsp; dcl_2d s1;
+ &nbsp;&nbsp;&nbsp;&nbsp; dcl_2d s2;
+ &nbsp;&nbsp;&nbsp;&nbsp; dcl_2d s3;
+ &nbsp;&nbsp;&nbsp;&nbsp; // read bump map 0
+ &nbsp;&nbsp;&nbsp;&nbsp; texld r0, t0, s0;
+ &nbsp;&nbsp;&nbsp;&nbsp; //bias result (include scaling)
+ &nbsp;&nbsp;&nbsp;&nbsp; mad r0.xy, r0, c0.z, c0;
+ &nbsp;&nbsp;&nbsp;&nbsp; add r0.xy, r0, t1;
+ &nbsp;&nbsp;&nbsp;&nbsp; // read bump map 1
+ &nbsp;&nbsp;&nbsp;&nbsp; texld r0, r0, s1;
+ &nbsp;&nbsp;&nbsp;&nbsp; // bias result (include scaling)
+ &nbsp;&nbsp;&nbsp;&nbsp; mad r0.xy, r0, c1.z, c1;
+ &nbsp;&nbsp;&nbsp;&nbsp; // add envmap coord
+ &nbsp;&nbsp;&nbsp;&nbsp; add r0.xy, r0, t2;
+ &nbsp;&nbsp;&nbsp;&nbsp; // read envmap
+ &nbsp;&nbsp;&nbsp;&nbsp; texld r0, r0, s2;
+ &nbsp;&nbsp;&nbsp;&nbsp; // read diffuse
+ &nbsp;&nbsp;&nbsp;&nbsp; texld r1, t3, s3;
+ &nbsp;&nbsp;&nbsp;&nbsp; mul r0, r0, r1;
+ &nbsp;&nbsp;&nbsp;&nbsp; mov oC0, r0
+};</code></pre>
+<p>&nbsp;</p>
+<p>To save you from some more boring code, I'll leave out the OpenGL one.</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h3><i>Disassembling the Fragment Program</i></h3>
+<p>&nbsp;</p>
+<p>The Direct3D vertex shader assembly starts with some type declarations, stating that it requires the xy values in t0 to t3, which are the texture coordinates interpolated from the values coming from the vertex shader, as well as the four texture samplers located in s0 to s3.</p>
+<p>&nbsp;</p>
+<p>To read a value from a texture at a given uv coordinate, the texld instruction is used.</p>
+<pre><code class="language-plaintext"> &nbsp;&nbsp;&nbsp;&nbsp; texld&nbsp; r0, t0, s0;</code></pre>
+<p>This reads the color value at t0 in s0 to r0. The first texture was originally given to the engine by the artist as a heightmap, however, the engine turns this into a DsDt texture, containing reflect/refract offsets derived at load time from the original height map, which are used to calculate the texture coordinate offset for the second bump map.</p>
+<pre><code class="language-plaintext"> &nbsp;&nbsp;&nbsp;&nbsp; mad&nbsp;&nbsp;&nbsp; r0.xy, r0, c0.z, c0;
+ &nbsp;&nbsp;&nbsp;&nbsp; add&nbsp;&nbsp;&nbsp; r0.xy, r0, t1;</code></pre>
+<p>This is a technique commonly known as Environment Mapped Bump Mapping, or EMBM in short. The mad instruction first multiplies this value with a scaling factor set by the engine, which determines how heavy the bump reflection looks, and then added together with the first two values in this constant which are set to the negative of half this scaling factor, to properly handle the offset that was induced by the scaling. The final offset value is then added to the texture coordinate of the second wave map, to get it's final texture coordinate. This value is then used in the same manner to calculate the offset for the environment map.</p>
+<pre><code class="language-plaintext"> &nbsp;&nbsp;&nbsp;&nbsp; texld&nbsp; r0, r0, s1;
+ &nbsp;&nbsp;&nbsp;&nbsp; mad&nbsp;&nbsp;&nbsp; r0.xy, r0, c1.z, c1;
+ &nbsp;&nbsp;&nbsp;&nbsp; add&nbsp;&nbsp; r0.xy, r0, t2;</code></pre>
+<p>Now that all the necessary values have been calculated, it is simply a matter of reading in the value of the environment and diffuse maps.</p>
+<pre><code class="language-plaintext"> &nbsp;&nbsp;&nbsp;&nbsp; // read envmap
+ &nbsp;&nbsp;&nbsp;&nbsp; texld r0, r0, s2;
+ &nbsp;&nbsp;&nbsp;&nbsp; // read diffuse
+ &nbsp;&nbsp;&nbsp;&nbsp; texld r1, t3, s3;</code></pre>
+<p>The environment map is multiplied with the diffuse map.</p>
+<pre><code class="language-plaintext"> &nbsp;&nbsp;&nbsp;&nbsp; mul r0, r0, r1;
+ &nbsp;&nbsp;&nbsp;&nbsp; mov oC0, r0</code></pre>
+<p>And finally the final colour for this pixel is written into the color output register oC0.</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h3><i>The Fragment Program translated into nVidia Cg</i></h3>
+<p>&nbsp;</p>
+<p>Here's the fragment program again, translated into nVidia's higher level Cg shading language:</p>
+<pre><code class="language-plaintext">void fp_water(
+ &nbsp;&nbsp;&nbsp;&nbsp; // Per pixel parameters
+ &nbsp;&nbsp;&nbsp;&nbsp; float2 bump0TexCoord : TEXCOORD0,
+ &nbsp;&nbsp;&nbsp;&nbsp; float2 bump1TexCoord : TEXCOORD1,
+ &nbsp;&nbsp;&nbsp;&nbsp; float2 envMapTexCoord : TEXCOORD2,
+ &nbsp;&nbsp;&nbsp;&nbsp; float2 diffuseTexCoord : TEXCOORD3,
+ &nbsp;&nbsp;&nbsp; 
+ &nbsp;&nbsp;&nbsp;&nbsp; // Fragment program constants
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform float4 cBump0ScaleBias,
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform float4 cBump1ScaleBias,
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform sampler2D bump0Tex : TEX0,
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform sampler2D bump1Tex : TEX1,
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform sampler2D envMapTex : TEX2,
+ &nbsp;&nbsp;&nbsp;&nbsp; uniform sampler2D diffuseTex : TEX3,
+ &nbsp;&nbsp;&nbsp; 
+ &nbsp;&nbsp;&nbsp;&nbsp; // Output color
+ &nbsp;&nbsp;&nbsp;&nbsp; out float4 oCol : COLOR)
+{
+ &nbsp;&nbsp;&nbsp;&nbsp; float2 bmValue = tex2D(bump0Tex, bump0TexCoord).xy;
+ &nbsp;&nbsp;&nbsp;&nbsp; bmValue = (bmValue * cBump0ScaleBias.z) + (cBump0ScaleBias.xy);
+ &nbsp;&nbsp;&nbsp;&nbsp; bmValue = bmValue + bump1TexCoord;
+ &nbsp;&nbsp;&nbsp;&nbsp; bmValue = tex2D(bump1Tex, bmValue).xy;
+ &nbsp;&nbsp;&nbsp;&nbsp; bmValue = (bmValue * cBump1ScaleBias.z) + (cBump1ScaleBias.xy);
+ &nbsp;&nbsp;&nbsp;&nbsp; bmValue = bmValue + envMapTexCoord;
+ &nbsp;&nbsp;&nbsp;&nbsp; float4 envMap = tex2D(envMapTex, bmValue);
+ &nbsp;&nbsp;&nbsp;&nbsp; float4 diffuse = tex2D(diffuseTex, diffuseTexCoord);
+ &nbsp;&nbsp;&nbsp;&nbsp; oCol = envMap * diffuse;
+}</code></pre>
+<p>&nbsp;</p>
