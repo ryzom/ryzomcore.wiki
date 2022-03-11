@@ -2,7 +2,7 @@
 title: NeL CEGUI
 description: 
 published: true
-date: 2022-03-11T03:20:31.983Z
+date: 2022-03-11T03:22:42.548Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-11T03:05:52.606Z
@@ -51,17 +51,17 @@ Thanks for your interest in the NeL CEGUI Technical Demo!
 
 ## Binaries
 
-[NeL CEGUI win32 Demo v1.0 (Debug Mode)](https://cdn.ryzom.dev/core/nel-cegui-demo-bin-win32-debugmode_v1.0.zip)
+[NeL CEGUI Win32 Demo v1.0 (Debug Mode)](https://cdn.ryzom.dev/core/nel-cegui-demo-bin-win32-debugmode_v1.0.zip)
 
-[NeL CEGUI win32 Demo v1.0 (Release Debug Mode)](https://cdn.ryzom.dev/core/nel-cegui-demo-bin-win32-releasedebugmode_v1.0.zip)
+[NeL CEGUI Win32 Demo v1.0 (Release Debug Mode)](https://cdn.ryzom.dev/core/nel-cegui-demo-bin-win32-releasedebugmode_v1.0.zip)
 
-[NeL CEGUI Demo Datafiles v1.0](https://github.com/ryzom/ryzomcore/tree/core4/nel/samples/3d/cegui/datafiles)
+[NeL CEGUI Demo Datafiles](https://github.com/ryzom/ryzomcore/tree/core4/nel/samples/3d/cegui/datafiles) *(Source Repository)*
 
 ## Source Code:
 
-[NeL CEGUI Demo Source v1.0](https://github.com/ryzom/ryzomcore/tree/core4/nel/samples/3d/cegui)
+[NeL CEGUI Demo Source](https://github.com/ryzom/ryzomcore/tree/core4/nel/samples/3d/cegui) *(Source Repository)*
 
-[NeL CEGUI Plugin Source v1.0](https://github.com/ryzom/ryzomcore/tree/core4/nel/src/cegui)
+[NeL CEGUI Plugin Source](https://github.com/ryzom/ryzomcore/tree/core4/nel/src/cegui) *(Source Repository)*
 
 # Helping Out
 
