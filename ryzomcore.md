@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-11T04:33:17.637Z
+date: 2022-03-11T04:34:26.377Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -46,7 +46,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [NeL-3D_884865](NeL-3D_884865)
 [Custom-3D-Mesh-Node_19366019](Custom-3D-Mesh-Node_19366019)
 
-## Graphics (NeL - Basics)
+## Graphics (Graphics Creation (making ,editing, exporting)) (NeL - Basics)
 [3ds-Max-on-Linux_25460750](3ds-Max-on-Linux_25460750)
 [Converting-Assets-to-COLLADA_19365975](Converting-Assets-to-COLLADA_19365975)
 [Creating-A-Tile-Bank_884912](Creating-A-Tile-Bank_884912)
@@ -57,7 +57,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Particle-System-Editor_3342347](Particle-System-Editor_3342347)
 [Particle-System_15073317](Particle-System_15073317)
 
-## Graphics (Ryzom Core - Game Specific)
+## Graphics (Graphics Implementation (adding char sheets etc)) (Ryzom Core - Game Specific)
 [Animation-Name-Structure_19365955](Animation-Name-Structure_19365955)
 [Artist-Guide_24248359](Artist-Guide_24248359)
 [Asset-Archive-Fixes_19365920](Asset-Archive-Fixes_19365920)
