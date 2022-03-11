@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2022-03-11T00:13:29.799Z
+date: 2022-03-11T00:17:52.055Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -54,6 +54,7 @@ dateCreated: 2020-11-15T23:25:22.912Z
 * [Entity Type Bugs](entity_type_bugs)
 * [Interactive Entities](interactive_entities)
 * [Feature Wishlist](feature_wishlist)
+* [NeL Material](nel_material)
 
 # Recycle Bin
 
