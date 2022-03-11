@@ -2,15 +2,13 @@
 title: Water Shader Effects
 description: Simple Lightweight Water Shader Effects  for use in Realtime Interactive 3D Environments
 published: true
-date: 2022-03-11T11:21:57.272Z
+date: 2022-03-11T11:23:43.652Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-11T11:20:21.385Z
 ---
 
 This document demonstrates the disassembly of a water shader effect that makes use of a technique known as Environment Mapped Bump Mapping.  
-  
- 
 
 Level designer input:
 
@@ -34,14 +32,11 @@ A quick overview of how this specific implementation works:
 -   The vertex shader uses this input along with other input such as the world matrix and observer position, to calculate the on-screen positions of the vertices, as well as the uvs that the pixel shader will use for the four textures.
 -   Finally the pixel shader blends everything nicely together, and you get this:
 
-IMAGE GOES HERE
+![nel_water.jpg](/nel/3d/nel_water.jpg)
 
-  
- 
+# Disassembling the Vertex and Pixel Programs
 
-# **Disassembling the Vertex and Pixel Programs**
-
-## *The Vertex Programs*
+## The Vertex Programs
 
 For quick reference, this is the vertex program for Direct3D using Vertex Shader profile 1.0:
 
@@ -89,10 +84,7 @@ And this is the one used with OpenGL using NV Vertex Program 1.0:
       END
 ```
 
-  
- 
-
-## *A Disassembly of the Vertex Programs*
+## A Disassembly of the Vertex Programs
 
 The Direct3D and OpenGL versions of the Vertex Program are pretty much the same. Two small differences lie at the beginning, where the Direct3D vertex program begins with an input register declaration that is used to check the validity of the vertex buffer. The other difference is that it needs only one written instruction to multiply a 4-component vector with a 4x4 matrix
 
@@ -162,11 +154,11 @@ The last two lines set up the diffuse texture by using some magic values that ar
       DP4 o[TEX3].y, v[0], c[12];
 ```
 
-### *Translation of the Vertex Program to a High Level shading language*
+### Translation of the Vertex Program to a High Level shading language
 
 Here's the discussed vertex program again, this time in nVidia's Cg language:
 
-```plaintext
+```c
 void vp_water(
       // Per vertex parameters
       float4 position : POSITION,
@@ -204,7 +196,7 @@ void vp_water(
 }
 ```
 
-### *The Fragment Programs*
+### The Fragment Programs
 
 Fragment programs are also commonly called pixel shaders in the Direct3D library. For quick reference, here's the fragment program used for the water in Direct3D:
 
@@ -242,7 +234,7 @@ pixelshader water_ps_2_0 = asm
 
 To save you from some more boring code, I'll leave out the OpenGL one.
 
-### *Disassembling the Fragment Program*
+### Disassembling the Fragment Program
 
 The Direct3D vertex shader assembly starts with some type declarations, stating that it requires the xy values in t0 to t3, which are the texture coordinates interpolated from the values coming from the vertex shader, as well as the four texture samplers located in s0 to s3.
 
@@ -285,11 +277,11 @@ The environment map is multiplied with the diffuse map.
 
 And finally the final colour for this pixel is written into the color output register oC0.
 
-### *The Fragment Program translated into nVidia Cg*
+### The Fragment Program translated into nVidia Cg
 
 Here's the fragment program again, translated into nVidia's higher level Cg shading language:
 
-```plaintext
+```c
 void fp_water(
       // Per pixel parameters
       float2 bump0TexCoord : TEXCOORD0,
