@@ -2,7 +2,7 @@
 title: Water Shader Effects
 description: Simple Lightweight Water Shader Effects  for use in Realtime Interactive 3D Environments
 published: true
-date: 2022-03-11T11:26:05.205Z
+date: 2022-03-11T11:27:00.449Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-11T11:20:21.385Z
@@ -150,7 +150,7 @@ The last two lines set up the diffuse texture by using some magic values that ar
       DP4 o[TEX3].y, v[0], c[12];
 ```
 
-### Translation of the Vertex Program to a High Level shading language
+## Translation of the Vertex Program to a High Level shading language
 
 Here's the discussed vertex program again, this time in nVidia's Cg language:
 
@@ -192,7 +192,7 @@ void vp_water(
 }
 ```
 
-### The Fragment Programs
+## The Fragment Programs
 
 Fragment programs are also commonly called pixel shaders in the Direct3D library. For quick reference, here's the fragment program used for the water in Direct3D:
 
@@ -230,7 +230,7 @@ pixelshader water_ps_2_0 = asm
 
 To save you from some more boring code, I'll leave out the OpenGL one.
 
-### Disassembling the Fragment Program
+## Disassembling the Fragment Program
 
 The Direct3D vertex shader assembly starts with some type declarations, stating that it requires the xy values in t0 to t3, which are the texture coordinates interpolated from the values coming from the vertex shader, as well as the four texture samplers located in s0 to s3.
 
