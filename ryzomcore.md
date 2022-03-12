@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-11T04:42:51.640Z
+date: 2022-03-12T06:27:44.497Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -53,7 +53,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Diffuse-tiles_19365942](Diffuse-tiles_19365942)
 [Making-custom-loading-screens-with-progress-indicator_5505028](Making-custom-loading-screens-with-progress-indicator_5505028)
 [Object-Viewer-Qt_884885](Object-Viewer-Qt_884885)
-[Object-Viewer_884883](Object-Viewer_884883)
+[Object-Viewer_884883](Object-Viewer_884883) ➜ [Object Viewer](/graphics/object_viewer)
 [Particle-System-Editor_3342347](Particle-System-Editor_3342347)
 [Particle-System_15073317](Particle-System_15073317)
 [Using-Max-Assets_9404477](Using-Max-Assets_9404477)
