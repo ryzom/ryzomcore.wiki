@@ -2,18 +2,23 @@
 title: Graphics
 description: 
 published: true
-date: 2022-03-06T08:49:36.564Z
+date: 2022-03-12T06:18:59.664Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
 ---
 
-Doc graphics creation from artist perspective.
+# Creation
 
-# Equipment
+* [Object Viewer](object_viewer)
+
+## Shapes
+
+* [LOD for Vegetations](lod_vegetations) <!-- move to landscape -->
+
+# Implementation
+
+## Equipment
 
 * [Add craftable equipment](add_craftable_equipment)
 
-# Misc
-
-* [LOD for Vegetations](lod_vegetations)
