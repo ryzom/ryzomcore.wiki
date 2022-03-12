@@ -2,7 +2,7 @@
 title: Graphics
 description: 
 published: true
-date: 2022-03-12T11:54:35.264Z
+date: 2022-03-12T23:13:32.503Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
@@ -30,7 +30,7 @@ Characters, consisting of either one model or multiple models with a common inte
 NeL offers several features specific to rendering trees, such as radial normals and wind swaying effects. Additionally, LOD billboarding can be used to efficiently render a large number of trees, plants, and other static items such as signboards at a far distance.
 
 * [Anatomy of a tree](tree_anatomy)
-* [LOD for Vegetations](lod_vegetations)
+* [Rendering the billboard LOD for vegetation](lod_vegetations)
 
 ## Other 3D Software
 
