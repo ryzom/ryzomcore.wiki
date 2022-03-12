@@ -2,7 +2,7 @@
 title: Introduction to the NeL Plugins for 3ds Max
 description: 
 published: true
-date: 2022-03-12T06:51:49.781Z
+date: 2022-03-12T06:53:23.817Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-12T06:51:49.781Z
@@ -11,9 +11,9 @@ dateCreated: 2022-03-12T06:51:49.781Z
 > This documentation was made with 3ds Max 7.0.
 {.is-warning}
 
-The purpose of this guide is to show how to use the plugins you will receive to make content for the game. Always stay up to date with the current build of plugins. Always uninstall older versions before installing new ones. After you have completed the installation of the new plugins, launch 3DS MAX.  
+The purpose of this guide is to show how to use the plugins you will receive to make content for the game. Always stay up to date with the current build of plugins. Always uninstall older versions before installing new ones. After you have completed the installation of the new plugins, launch 3ds Max.  
   
-Once MAX has loaded, click the \[Utilities\] ![img/wiki_up//image003.jpg](/nel/plugin_max/image003.jpg) tab on the right side of the interface. Click \[Button Sets\] ![img/wiki_up//image004.jpg](/nel/plugin_max/image004.jpg) to add NeL Export to the list. The \[Button Sets Window\] will pop up, scroll down to find NeL Tools. Drag NeL Export to the right panel to replace it with something already on the list, press ok when finished.  
+Once 3ds Max has loaded, click the \[Utilities\] ![img/wiki_up//image003.jpg](/nel/plugin_max/image003.jpg) tab on the right side of the interface. Click \[Button Sets\] ![img/wiki_up//image004.jpg](/nel/plugin_max/image004.jpg) to add NeL Export to the list. The \[Button Sets Window\] will pop up, scroll down to find NeL Tools. Drag NeL Export to the right panel to replace it with something already on the list, press ok when finished.  
   
 ![img/wiki_up//image005.jpg](/nel/plugin_max/image005.jpg)  
   
