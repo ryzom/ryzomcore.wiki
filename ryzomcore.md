@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-12T06:54:44.972Z
+date: 2022-03-12T07:40:17.433Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -47,7 +47,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Custom-3D-Mesh-Node_19366019](Custom-3D-Mesh-Node_19366019)
 
 ## Graphics (Graphics Creation (making ,editing, exporting)) (NeL - Basics)
-[3ds-Max-on-Linux_25460750](3ds-Max-on-Linux_25460750)
+[3ds-Max-on-Linux_25460750](3ds-Max-on-Linux_25460750) ➜ [3ds Max 9 on Linux using Wine](/graphics/max9_linux_wine)
 [Converting-Assets-to-COLLADA_19365975](Converting-Assets-to-COLLADA_19365975)
 [Creating-A-Tile-Bank_884912](Creating-A-Tile-Bank_884912)
 [Diffuse-tiles_19365942](Diffuse-tiles_19365942)
