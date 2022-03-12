@@ -1,8 +1,8 @@
 ---
-title: Object Viewer
+title: Basic operation of Object Viewer
 description: 
 published: true
-date: 2022-03-12T06:26:23.045Z
+date: 2022-03-12T06:42:41.427Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-12T06:26:23.045Z
