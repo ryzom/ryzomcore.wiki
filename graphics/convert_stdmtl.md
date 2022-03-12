@@ -2,17 +2,15 @@
 title: Convert NeL Material to Standard (Legacy) material
 description: 
 published: true
-date: 2022-03-12T07:46:34.027Z
+date: 2022-03-12T07:48:26.175Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:41:19.953Z
 ---
 
-Use this script to "fix" the asset in 3ds max.  
-Converts the NeLMaterial into a StandardMaterial  
-so that the exporter can make sense of it.
+If you are having trouble exporting models to another software tool, use this script to "fix" the asset in 3ds Max. Itonverts the NeL Material into a Standard (Legacy) material so that the exporter can make sense of it.
 
-```plaintext
+```lua
 fn fix_texture_file_name t =
 (
     if t == undefined then return "unknown.png" 
@@ -105,6 +103,3 @@ fn fix_asset =
 
 fix_asset()
 ```
-
-For batch conversion, just loop through the max files and use  
-exportFile "foo.dae" using:OpenCOLLADAExporter
