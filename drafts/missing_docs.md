@@ -2,7 +2,7 @@
 title: Missing Nevrax Docs
 description: 
 published: true
-date: 2022-03-12T05:19:33.820Z
+date: 2022-03-12T05:19:44.994Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:02:40.246Z
@@ -34,7 +34,7 @@ https://web.archive.org/web/20100509060405/http://dev.ryzom.com/projects/ryzom/w
 
 # NeL Wikis
 https://web.archive.org/web/20030505230219/http://www.nevrax.org/docs/
-http://web.archive.org/web/20021101101634/http://perso.club-internet.fr/neuser.jp/projets/Nevrax/HowTo3DSMAX_BuildZone.htm
+https://web.archive.org/web/20021101101634/http://perso.club-internet.fr/neuser.jp/projets/Nevrax/HowTo3DSMAX_BuildZone.htm
 https://web.archive.org/web/20060530042848/http://www.hulud.org/nel/doc/media/3dsmax_artist_guide/
 https://web.archive.org/web/20041016193151/http://mtp-target.dyndns.org/wiki/
 https://web.archive.org/web/20050428123917/http://project-x.holodeck.info/pmwiki/pmwiki.php/Main/TileEdit
