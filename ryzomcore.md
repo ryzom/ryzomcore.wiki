@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-12T23:42:31.144Z
+date: 2022-03-12T23:49:09.977Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -126,7 +126,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 
 # GSoC
 [24674306](24674306) GSoC14:Ryzom App Improvements
-[GSoC-Application-Template_19366040](GSoC-Application-Template_19366040)
+[GSoC-Application-Template_19366040](GSoC-Application-Template_19366040) ➜ [GSoC Application Template](/gsoc/application_template)
 [GSoC-for-Ryzom-Core_19366036](GSoC-for-Ryzom-Core_19366036) ➜ [Google Summer of Code](/gsoc)
 [GSoC-Writing-Proposals_19366038](GSoC-Writing-Proposals_19366038)
 [GSoC2009_19365982](GSoC2009_19365982)
