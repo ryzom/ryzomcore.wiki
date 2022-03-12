@@ -2,7 +2,7 @@
 title: Google Summer of Code
 description: 
 published: true
-date: 2022-03-12T23:04:56.713Z
+date: 2022-03-12T23:08:38.387Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-12T22:49:22.722Z
@@ -32,7 +32,7 @@ If you're reading this page you may not be asking yourself this question. Just i
 
 Before you apply we encourage you to look at our [list of ideas](ideas_list_2023) and see if anything here is something you're interested in. It's crucial to your success that you choose and create a project proposal based on work that you'll be motivated by and that you will find interesting. Our list of ideas is merely a collection of suggestions which you could take on or morph into something more suitable for your own needs.
 
-We also encourage you to contact us through our IRC channel [#ryzom on FreeGameDev.net](https://freegamedev.net/irc/#ryzom). It's helpful for both you and the rest of the community if you get to know us and we get to know you. We hope to be working closely with you! Working with the community and the organizational administrators will also help you create a good, detailed project proposal and increase your chances of being selected.
+We also encourage you to contact us through our IRC channel [#ryzom on FreeGameDev.net](https://freegamedev.net/irc/#ryzom), or through the [Ryzom Core Discord](https://discord.gg/xjSBVkSmCy). It's helpful for both you and the rest of the community if you get to know us and we get to know you. We hope to be working closely with you! Working with the community and the organizational administrators will also help you create a good, detailed project proposal and increase your chances of being selected.
 
 ### How to apply
 
