@@ -2,13 +2,13 @@
 title: Convert NeL Material to Standard (Legacy) material
 description: 
 published: true
-date: 2022-03-12T07:48:26.175Z
+date: 2022-03-12T07:48:51.848Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:41:19.953Z
 ---
 
-If you are having trouble exporting models to another software tool, use this script to "fix" the asset in 3ds Max. Itonverts the NeL Material into a Standard (Legacy) material so that the exporter can make sense of it.
+If you are having trouble exporting models to another software tool, or issues rendering out moudels, use this script to "fix" the asset in 3ds Max. It converts the NeL Material into a Standard (Legacy) material so that the exporter can make sense of it.
 
 ```lua
 fn fix_texture_file_name t =
