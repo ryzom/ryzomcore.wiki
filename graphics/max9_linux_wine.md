@@ -2,7 +2,7 @@
 title: 3ds Max 9 on Linux using Wine
 description: 
 published: true
-date: 2022-03-12T07:37:49.857Z
+date: 2022-03-12T07:39:10.903Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:32:01.574Z
@@ -11,6 +11,8 @@ dateCreated: 2019-11-25T02:32:01.574Z
 > This covers the installation of the 3ds Max 9 trial, specifically, and is not applicable to newer versions of 3ds Max.
 {.is-warning}
 
+> All the assets in the graphics repository are currently guaranteed to work with 3ds Max 9.
+{.is-info}
 
 ### Create the Wine Prefix
 
