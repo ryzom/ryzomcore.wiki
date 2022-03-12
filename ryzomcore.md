@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-12T07:41:29.185Z
+date: 2022-03-12T07:50:23.424Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -48,7 +48,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 
 ## Graphics (Graphics Creation (making ,editing, exporting)) (NeL - Basics)
 [3ds-Max-on-Linux_25460750](3ds-Max-on-Linux_25460750) ➜ [3ds Max 9 on Linux using Wine](/graphics/max9_linux_wine)
-[Converting-Assets-to-COLLADA_19365975](Converting-Assets-to-COLLADA_19365975)
+[Converting-Assets-to-COLLADA_19365975](Converting-Assets-to-COLLADA_19365975) ➜ [Convert NeL Material to Standard (Legacy) material](/graphics/convert_stdmtl)
 [Creating-A-Tile-Bank_884912](Creating-A-Tile-Bank_884912)
 [Diffuse-tiles_19365942](Diffuse-tiles_19365942)
 [Making-custom-loading-screens-with-progress-indicator_5505028](Making-custom-loading-screens-with-progress-indicator_5505028)
