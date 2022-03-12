@@ -2,7 +2,7 @@
 title: Google Summer of Code
 description: 
 published: true
-date: 2022-03-12T23:08:38.387Z
+date: 2022-03-12T23:49:48.546Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-12T22:49:22.722Z
@@ -57,7 +57,7 @@ See the GSoC [timeline FAQ](https://developers.google.com/open-source/gsoc/timel
 
 * [List of ideas for GSoC 2023](ideas_2023)
 * [Student application template](application_template)
-* [How to write a GSoC proposal](proposal_writing)
+* [Writing a GSoC proposal](proposal_writing)
 
 ## Past participation history
 
