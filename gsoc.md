@@ -2,7 +2,7 @@
 title: Google Summer of Code
 description: 
 published: true
-date: 2022-03-12T23:03:22.418Z
+date: 2022-03-12T23:03:33.258Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-12T22:49:22.722Z
@@ -17,7 +17,7 @@ The Google Summer of Code is a program to encourage involvement in open source p
 
 ### What is Ryzom Core
 
-In the simplest terms Ryzom Core is a complete MMORPG platform. It comes with fully functional tools, services, client and more. It provides all of the base functionality needed to create a sandbox MMORPG and provides a powerful data-driven means of expanding the game world.
+In the simplest terms Ryzom Core is a complete open source MMORPG platform. It comes with fully functional tools, services, client and more. It provides all of the base functionality needed to create a sandbox MMORPG and provides a powerful data-driven means of expanding the game world.
 
 Ryzom Core, simply put, is a platform for the creation of new and exciting worlds.
 
