@@ -2,7 +2,7 @@
 title: Graphics
 description: 
 published: true
-date: 2022-03-12T10:31:46.523Z
+date: 2022-03-12T10:37:13.124Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
@@ -18,7 +18,9 @@ The Ryzom world was originally built using 3ds Max 3.1 CS as the 3D modeling sof
 * [3ds Max 9 on Linux using Wine](max9_linux_wine)
 * [Convert NeL Material to Standard (Legacy) material](convert_stdmtl)
 
-### Characters and animations
+### Characters, Skeletons and Animations
+
+Characters, consisting of either one model or multiple models with a common interface, can be animated using a skeleton, as well as using morph targets. A multi-resolution-mesh algorithm takes care of smooth LOD balancing, to allow for battles between a large number of players and creatures.
 
 > TODO
 {.is-danger}
@@ -45,3 +47,8 @@ Stand-alone utilities to take advantage of NeL features, without relying on any 
 ## Equipment
 
 * [Add craftable equipment](add_craftable_equipment)
+
+# See also
+
+* [NeL 3D](/nel/3d)
+* [Landscape](/landscape)
