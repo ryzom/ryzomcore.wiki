@@ -2,7 +2,7 @@
 title: Graphics
 description: 
 published: true
-date: 2022-03-12T06:40:36.295Z
+date: 2022-03-12T06:50:29.814Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
@@ -12,6 +12,7 @@ dateCreated: 2019-11-25T09:42:26.934Z
 
 * [Basic operation of Object Viewer](object_viewer)
 * [Creating particle systems using Object Viewer](particle_system)
+* [Introduction to the NeL Plugins for 3ds Max](plugin_max)
 
 ## Shapes
 
