@@ -2,7 +2,7 @@
 title: Graphics
 description: 
 published: true
-date: 2022-03-12T07:46:16.657Z
+date: 2022-03-12T10:31:46.523Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
@@ -10,23 +10,38 @@ dateCreated: 2019-11-25T09:42:26.934Z
 
 # Creation
 
-## 3ds Max
+## Autodesk 3ds Max
+
+The Ryzom world was originally built using 3ds Max 3.1 CS as the 3D modeling software. It is currently the only feasible option to take advantage of all NeL-specific features.
+
 * [Introduction to the NeL Plugins for 3ds Max](plugin_max)
 * [3ds Max 9 on Linux using Wine](max9_linux_wine)
 * [Convert NeL Material to Standard (Legacy) material](convert_stdmtl)
 
-### Vegetation (Landscape)
+### Characters and animations
 
-* [LOD for Vegetations](lod_vegetations) <!-- move to landscape -->
+> TODO
+{.is-danger}
 
-## Object Viewer
+### Vegetations
+
+NeL offers several features specific to rendering trees, such as radial normals and wind swaying effects. Additionally, LOD billboarding can be used to efficiently render a large number of trees, plants, and other static items such as signboards at a far distance.
+
+* [Anatomy of a tree](tree_anatomy)
+* [LOD for Vegetations](lod_vegetations)
+
+## Other 3D Software
+
+To use other 3D modeling software, such as Blender, you do not need any additional plugins. Files from Blender can be directly exported by the tools included in the build pipeline, as part of the automated export processes.
+
+Stand-alone utilities to take advantage of NeL features, without relying on any particular 3D modeling software, are pending.
+
+## NeL Object Viewer
 * [Basic operation of Object Viewer](object_viewer)
 * [Creating particle systems using Object Viewer](particle_system)
-
 
 # Implementation
 
 ## Equipment
 
 * [Add craftable equipment](add_craftable_equipment)
-
