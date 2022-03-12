@@ -2,13 +2,13 @@
 title: Graphics
 description: 
 published: true
-date: 2022-03-12T11:53:21.821Z
+date: 2022-03-12T11:54:35.264Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
 ---
 
-# Creation
+# Creation Tools
 
 ## Autodesk 3ds Max
 
@@ -42,7 +42,7 @@ Stand-alone utilities to take advantage of NeL features, without relying on any 
 * [Basic operation of Object Viewer](object_viewer)
 * [Creating particle systems using Object Viewer](particle_system)
 
-# Implementation
+# Implementation Guides
 
 ## Equipment
 
