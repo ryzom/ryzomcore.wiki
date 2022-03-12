@@ -2,7 +2,7 @@
 title: Graphics
 description: 
 published: true
-date: 2022-03-12T11:52:45.205Z
+date: 2022-03-12T11:53:21.821Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
@@ -12,7 +12,7 @@ dateCreated: 2019-11-25T09:42:26.934Z
 
 ## Autodesk 3ds Max
 
-The Ryzom world was originally built using 3ds Max 3.1 CS as the 3D modeling software. It is currently the only feasible option to take advantage of all NeL-specific features.
+The Ryzom world was originally built using 3ds Max 3.1 CS as the 3D modeling software. Using any version of 3ds Max is currently the only feasible option to take advantage of all NeL-specific features.
 
 * [Introduction to the NeL Plugins for 3ds Max](plugin_max)
 * [3ds Max 9 on Linux using Wine](max9_linux_wine)
