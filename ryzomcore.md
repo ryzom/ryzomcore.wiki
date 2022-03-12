@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-12T07:50:23.424Z
+date: 2022-03-12T07:51:12.047Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -49,8 +49,6 @@ dateCreated: 2019-11-25T02:38:16.541Z
 ## Graphics (Graphics Creation (making ,editing, exporting)) (NeL - Basics)
 [3ds-Max-on-Linux_25460750](3ds-Max-on-Linux_25460750) ➜ [3ds Max 9 on Linux using Wine](/graphics/max9_linux_wine)
 [Converting-Assets-to-COLLADA_19365975](Converting-Assets-to-COLLADA_19365975) ➜ [Convert NeL Material to Standard (Legacy) material](/graphics/convert_stdmtl)
-[Creating-A-Tile-Bank_884912](Creating-A-Tile-Bank_884912)
-[Diffuse-tiles_19365942](Diffuse-tiles_19365942)
 [Making-custom-loading-screens-with-progress-indicator_5505028](Making-custom-loading-screens-with-progress-indicator_5505028)
 [Object-Viewer-Qt_884885](Object-Viewer-Qt_884885)
 [Object-Viewer_884883](Object-Viewer_884883) ➜ [Basic operation of Object Viewer](/graphics/object_viewer)
@@ -72,6 +70,8 @@ dateCreated: 2019-11-25T02:38:16.541Z
 ## Landscape Creation
 [Landscape-Texture-Constraints_9404471](Landscape-Texture-Constraints_9404471) duplicate of multiple articles, need to check
 [Vegtable-Sets-Information_19365913](Vegtable-Sets-Information_19365913)
+[Creating-A-Tile-Bank_884912](Creating-A-Tile-Bank_884912)
+[Diffuse-tiles_19365942](Diffuse-tiles_19365942)
 
 ## Landscape Implementation
 [19365962](19365962) Building land created with the world editor using the build pipeline ( WIP )
