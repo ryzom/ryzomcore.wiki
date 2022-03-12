@@ -2,7 +2,7 @@
 title: Google Summer of Code
 description: 
 published: true
-date: 2022-03-12T23:03:33.258Z
+date: 2022-03-12T23:04:33.584Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-12T22:49:22.722Z
@@ -14,6 +14,9 @@ dateCreated: 2022-03-12T22:49:22.722Z
 The Google Summer of Code is a program to encourage involvement in open source project. Originally intended for students, since 2019 it has expanded to allow any interested participants to sign up.
 
 ## Information for students
+
+> This piece of documentation is quite old. Please help review it!
+{.is-warning}
 
 ### What is Ryzom Core
 
