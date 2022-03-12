@@ -2,7 +2,7 @@
 title: Graphics
 description: 
 published: true
-date: 2022-03-12T10:37:13.124Z
+date: 2022-03-12T10:44:12.349Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
