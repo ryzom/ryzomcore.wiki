@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-12T06:43:32.574Z
+date: 2022-03-12T06:54:44.972Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -57,7 +57,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Particle-System-Editor_3342347](Particle-System-Editor_3342347)
 [Particle-System_15073317](Particle-System_15073317) ➜ [Creating particle systems using Object Viewer](/graphics/particle_system)
 [Using-Max-Assets_9404477](Using-Max-Assets_9404477)
-[Using-MAX-Plugins_15073369](Using-MAX-Plugins_15073369)
+[Using-MAX-Plugins_15073369](Using-MAX-Plugins_15073369) ➜ [Introduction to the NeL Plugins for 3ds Max](/graphics/plugin_max)
 [Importing-MAX-Assets_15073366](Importing-MAX-Assets_15073366)
 
 ## Graphics (Graphics Implementation (adding char sheets etc)) (Ryzom Core - Game Specific)
