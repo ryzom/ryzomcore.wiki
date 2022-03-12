@@ -2,7 +2,7 @@
 title: Graphics
 description: 
 published: true
-date: 2022-03-12T07:26:44.103Z
+date: 2022-03-12T07:38:23.762Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
@@ -12,6 +12,7 @@ dateCreated: 2019-11-25T09:42:26.934Z
 
 ## 3ds Max
 * [Introduction to the NeL Plugins for 3ds Max](plugin_max)
+* [3ds Max 9 on Linux using Wine](max9_linux_wine)
 
 ### Vegetation (Landscape)
 
