@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-13T02:03:54.878Z
+date: 2022-03-13T02:10:20.455Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -16,8 +16,8 @@ Landscapes in NeL are created using Bézier patches. While texture tiles are pai
 
 <!-- Doc landscape creation from artist perpsective. Tile bank, ligo bricks modeling, pacs collision in villages -->
 
-* [How to create a NeL landscape](landscape/zone_create)
-* [Creating a landscape using the Neverborn Create Matrix script](landscape/zone_create_matrix)
+* [How to create a NeL landscape](zone_create)
+* [Creating a landscape using the Neverborn Create Matrix script](zone_create_matrix)
 
 # Implementation Guides
 
