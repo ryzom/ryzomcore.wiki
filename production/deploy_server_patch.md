@@ -2,7 +2,7 @@
 title: Deploy Server Patch
 description: 
 published: true
-date: 2022-03-06T08:53:23.819Z
+date: 2022-03-13T07:00:38.939Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-14T03:33:58.414Z
@@ -62,7 +62,7 @@ Verify **SPA States**, and wait for all servers in the domain to have finished d
 
 # Shut down the shards
 
-If the shards are still running, shut them down now. This is a manual step. (TODO: Patchman should do this.)
+If the shards are still running, shut them down now. This is a **manual** step, that should be done by Patchman in the future.
 Assuming a domain named **demo**, issue the following commands from `/home/nevrax`, on each server. Shut down the VM with the Shard Unifier last.
 ```
 cd bin
