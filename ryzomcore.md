@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-13T12:01:41.321Z
+date: 2022-03-13T22:09:39.479Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -44,7 +44,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 
 ## 3D
 [NeL-3D_884865](NeL-3D_884865)
-[Custom-3D-Mesh-Node_19366019](Custom-3D-Mesh-Node_19366019)
+[Custom-3D-Mesh-Node_19366019](Custom-3D-Mesh-Node_19366019) ➜ [Create and render a custom mesh node](/nel/3d/mesh_custom)
 
 ## Graphics (Graphics Creation (making ,editing, exporting)) (NeL - Basics)
 [3ds-Max-on-Linux_25460750](3ds-Max-on-Linux_25460750) ➜ [3ds Max 9 on Linux using Wine](/graphics/max9_linux_wine)
