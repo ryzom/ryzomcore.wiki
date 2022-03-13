@@ -2,7 +2,7 @@
 title: Creating the tile bank
 description: 
 published: true
-date: 2022-03-13T04:50:36.346Z
+date: 2022-03-13T05:12:42.509Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T04:50:36.346Z
@@ -10,7 +10,7 @@ dateCreated: 2022-03-13T04:50:36.346Z
 
 Images have red highlighted areas to give focus to the area of discussion, or part of the interface, you will interact with.
 
-# Step 1 - Adding a land  
+# Adding a land  
 Adding a land just needs you to enter the name you want to call the land.  
 
 ![tile_bank_manager_step_a.png](/nel/3d/tile_bank/tile_bank_manager_step_a.png)
@@ -19,7 +19,7 @@ Adding a land just needs you to enter the name you want to call the land.
 
 ![tile_bank_manager_step_c.png](/nel/3d/tile_bank/tile_bank_manager_step_c.png)
 
-# Step 2 - Adding a tile set  
+# Adding a tile set  
 Adding a tileset requires you to enter a name too.  
 
 ![tile_bank_manager_step_d.png](/nel/3d/tile_bank/tile_bank_manager_step_d.png)
@@ -29,7 +29,7 @@ Adding a tileset requires you to enter a name too.
 ![tile_bank_manager_step_c.png](/nel/3d/tile_bank/tile_bank_manager_step_c.png)
   
 
-# Step 3 - Editing a tile set
+# Editing a tile set
 
 This might be the most important part. After you click on the lower edit tileset button you get the tile bank manager. Here you can add any type of tiles you need for drawing them to a landscape. When you have opened the manager this brings us directly to Step4\.  
 
@@ -37,7 +37,7 @@ This might be the most important part. After you click on the lower edit tileset
 
 ![tile_bank_manager_add_bank.png](/nel/3d/tile_bank/tile_bank_manager_add_bank.png)
 
-# Step 4 - Adding tiles to a tile set
+# Adding tiles to a tile set
 
 On the left side of this editor dialog you will find five groups of radio buttons.  
   
@@ -102,7 +102,7 @@ You add the displacement maps with the same method.
 
 ![tile_bank_manager_add_displacement.png](/nel/3d/tile_bank/tile_bank_manager_add_displacement.png)
   
-# Step 5 - Assigning tile set order to a land  
+# Assigning tile set order to a land  
 
 After you have successfully edited a tileset you need to add this tileset to your land.  
   
