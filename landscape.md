@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-13T07:21:18.280Z
+date: 2022-03-13T07:21:46.963Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -48,6 +48,7 @@ A landscape can be painted using one tileset. The painter tool will randomly pic
 
 <!-- Instance groups -->
 <!-- Light mapping -->
+<!-- Building collisions -->
 
 ### Flora or vegetation
 
