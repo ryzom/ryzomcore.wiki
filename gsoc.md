@@ -2,7 +2,7 @@
 title: Google Summer of Code
 description: 
 published: true
-date: 2022-03-12T23:51:16.097Z
+date: 2022-03-13T01:31:14.455Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-12T22:49:22.722Z
@@ -30,7 +30,7 @@ If you're reading this page you may not be asking yourself this question. Just i
 
 ### Before you begin
 
-Before you apply we encourage you to look at our [list of ideas](ideas_list_2023) and see if anything here is something you're interested in. It's crucial to your success that you choose and create a project proposal based on work that you'll be motivated by and that you will find interesting. Our list of ideas is merely a collection of suggestions which you could take on or morph into something more suitable for your own needs.
+Before you apply we encourage you to look at our [list of ideas](ideas_list) and see if anything here is something you're interested in. It's crucial to your success that you choose and create a project proposal based on work that you'll be motivated by and that you will find interesting. Our list of ideas is merely a collection of suggestions which you could take on or morph into something more suitable for your own needs.
 
 We also encourage you to contact us through our IRC channel [#ryzom on FreeGameDev.net](https://freegamedev.net/irc/#ryzom), or through the [Ryzom Core Discord](https://discord.gg/xjSBVkSmCy). It's helpful for both you and the rest of the community if you get to know us and we get to know you. We hope to be working closely with you! Working with the community and the organizational administrators will also help you create a good, detailed project proposal and increase your chances of being selected.
 
@@ -55,7 +55,7 @@ See the GSoC [timeline FAQ](https://developers.google.com/open-source/gsoc/timel
 > We're currently not participating in the Google Summer of Code program. Check back next year! Keep in mind, there is no guarantee that Google will run this program during any particular year in the future, nor that we will be selected to participate. Any documents listing future dates are tentative.
 {.is-warning}
 
-* [List of ideas for GSoC 2023](ideas_2023)
+* [List of ideas for GSoC](ideas_list)
 * [Student application template](application_template)
 * [Writing a GSoC proposal](proposal_writing)
 
