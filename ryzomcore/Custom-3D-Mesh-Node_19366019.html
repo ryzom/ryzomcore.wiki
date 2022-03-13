@@ -2,69 +2,33 @@
 title: Custom-3D-Mesh-Node_19366019
 description: 
 published: true
-date: 2022-03-06T09:00:43.296Z
+date: 2022-03-13T12:04:19.377Z
 tags: 
 editor: ckeditor
 dateCreated: 2019-11-25T02:41:54.258Z
 -->
 
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Ryzom Core : Custom 3D Mesh Node</title>
-        <link rel="stylesheet" href="styles/site.css" type="text/css" />
-        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    </head>
-
-    <body class="theme-default aui-theme-default">
-        <div id="page">
-            <div id="main" class="aui-page-panel">
-                <div id="main-header">
-                    <div id="breadcrumb-section">
-                        <ol id="breadcrumbs">
-                            <li class="first">
-                                <span><a href="index.html">Ryzom Core</a></span>
-                            </li>
-                                                    <li>
-                                <span><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></span>
-                            </li>
-                                                    <li>
-                                <span><a href="Developer-Guide_24248353.html">Developer Guide</a></span>
-                            </li>
-                                                </ol>
-                    </div>
-                    <h1 id="title-heading" class="pagetitle">
-                                                <span id="title-text">
-                            Ryzom Core : Custom 3D Mesh Node
-                        </span>
-                    </h1>
-                </div>
-
-                <div id="content" class="view">
-                    <div class="page-metadata">
-                        
-        
-    
-        
-    
-        
-        
-            Created by <span class='author'> Matthew Lagoe</span>, last modified by <span class='editor'> Jan Boon</span> on Jun 20, 2014
-                        </div>
-                    <div id="main-content" class="wiki-content group">
-                    <h2 id="Custom3DMeshNode-/*&lt;![CDATA[*/div.rbtoc1574648413251{padding:0px;}div.rbtoc1574648413251ul{list-style:disc;margin-left:0px;}div.rbtoc1574648413251li{margin-left:0px;padding-left:0px;}/*]]&gt;*/#Custom3DMeshNode-FirstPart#Custom3DMeshNode-FirstPartSecondPart#"><style type='text/css'>/*<![CDATA[*/
-div.rbtoc1574648413251 {padding: 0px;}
-div.rbtoc1574648413251 ul {list-style: disc;margin-left: 0px;}
-div.rbtoc1574648413251 li {margin-left: 0px;padding-left: 0px;}
-
-/*]]>*/</style><div class='toc-macro rbtoc1574648413251'>
-<ul class='toc-indentation'>
-<li><a href='#Custom3DMeshNode-'></a></li>
-<li><a href='#Custom3DMeshNode-FirstPart'>First Part</a></li>
-<li><a href='#Custom3DMeshNode-SecondPart'>Second Part</a></li>
+<ol>
+  <li><a href="index.html">Ryzom Core</a></li>
+  <li><a href="Ryzom-Core-Home_360451.html">Ryzom Core Home</a></li>
+  <li><a href="Developer-Guide_24248353.html">Developer Guide</a></li>
+</ol>
+<h1>Ryzom Core : Custom 3D Mesh Node&nbsp;</h1>
+<p>Created by Matthew Lagoe, last modified by Jan Boon on Jun 20, 2014</p>
+<h2>/*&lt;![CDATA[*/ div.rbtoc1574648413251 {padding: 0px;} div.rbtoc1574648413251 ul {list-style: disc;margin-left: 0px;} div.rbtoc1574648413251 li {margin-left: 0px;padding-left: 0px;} /*]]&gt;*/</h2>
+<ul>
+  <li>&nbsp;</li>
+  <li><a href="#Custom3DMeshNode-FirstPart">First Part</a></li>
+  <li><a href="#Custom3DMeshNode-SecondPart">Second Part</a></li>
 </ul>
-</div></h2><h2 id="Custom3DMeshNode-FirstPart">First Part</h2><p>In this part we will see how to create and render a custom node.</p><p>To create our custom node, we'll need to create a new class driver, because all fonctions to create an 3D object, to begin with nothing, are not implemented in UDriver as CDriverUser. UDriver and CDriverUser are user class of an IDriver instance.<br/>Then them class don't implement we need, we going to create a new class name MDriver implementation of CDriverUser.</p><p>What do we need ? First MDriver must manage the Vertex Buffer and Index buffer. But we need to rendu them too.</p><p>If we look at IDriver class, we can see 3 interestings functions : activeVertexBuffer (CVertexBuffer &amp;VB), activeIndexBuffer(CIndexBuffer &amp;IB) and renderTriangles(CMaterial &amp;mat, uint32 firstIndex, uint32 ntris). They return bool.</p><p>We have now :</p><p>file m_driver.h :</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">#ifndef M_DRIVER_H
+<h2>First Part</h2>
+<p>In this part we will see how to create and render a custom node.</p>
+<p>To create our custom node, we'll need to create a new class driver, because all fonctions to create an 3D object, to begin with nothing, are not implemented in UDriver as CDriverUser. UDriver and CDriverUser are user class of an IDriver instance.<br>Then them class don't implement we need, we going to create a new class name MDriver implementation of CDriverUser.</p>
+<p>What do we need ? First MDriver must manage the Vertex Buffer and Index buffer. But we need to rendu them too.</p>
+<p>If we look at IDriver class, we can see 3 interestings functions : activeVertexBuffer (CVertexBuffer &amp;VB), activeIndexBuffer(CIndexBuffer &amp;IB) and renderTriangles(CMaterial &amp;mat, uint32 firstIndex, uint32 ntris). They return bool.</p>
+<p>We have now :</p>
+<p>file m_driver.h :</p>
+<pre><code class="language-plaintext">#ifndef M_DRIVER_H
 #define M_DRIVER_H
 #include &lt;nel/3d/driver_user.h&gt;
 using namespace NL3D;
@@ -78,9 +42,11 @@ class MDriver : public NL3D::CDriverUser
     virtual bool activeIndexBuffer(CIndexBuffer &amp;IB);
     virtual bool renderTriangles(CMaterial &amp;mat, uint32 firstIndex, uint32 ntris);
 };
-#endif //  M_DRIVER_H</pre>
-</div></div><p>We only use IDriver instance.</p><p> </p><p>file m_driver.cpp :</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">#include &quot;../include/m_driver.h&quot;
+#endif //  M_DRIVER_H</code></pre>
+<p>We only use IDriver instance.</p>
+<p>&nbsp;</p>
+<p>file m_driver.cpp :</p>
+<pre><code class="language-plaintext">#include "../include/m_driver.h"
 using namespace NLMISC;
 using namespace NL3D;
 MDriver::MDriver()
@@ -105,9 +71,12 @@ bool MDriver::activeIndexBuffer(CIndexBuffer &amp;IB)
 bool MDriver::renderTriangles(CMaterial &amp;mat, uint32 firstIndex, uint32 ntris)
 {
     return _Driver-&gt;renderTriangles(mat, firstIndex, ntris);
-}</pre>
-</div></div><p>We can now create our custom 3D node.</p><p> </p><p>For this tutorial we going to create a 3D cube. The displayCube function will do it.</p><p>In file main.cpp we going to put only minimum code.</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">#include &lt;nel/misc/path.h&gt;
+}</code></pre>
+<p>We can now create our custom 3D node.</p>
+<p>&nbsp;</p>
+<p>For this tutorial we going to create a 3D cube. The displayCube function will do it.</p>
+<p>In file main.cpp we going to put only minimum code.</p>
+<pre><code class="language-plaintext">#include &lt;nel/misc/path.h&gt;
 #include &lt;nel/misc/file.h&gt;
 #include &lt;nel/misc/common.h&gt;
 #include &lt;nel/3d/u_scene.h&gt;
@@ -117,7 +86,7 @@ bool MDriver::renderTriangles(CMaterial &amp;mat, uint32 firstIndex, uint32 ntri
 #include &lt;nel/3d/u_camera.h&gt;
 #include &lt;nel/3d/u_driver.h&gt;
 #include &lt;nel/3d/u_instance.h&gt;
-#include &quot;../include/m_driver.h&quot;
+#include "../include/m_driver.h"
 using namespace NLMISC;
 using namespace NL3D;
 //We create an MDriver instance here because fonctions displayCube and main will need it.
@@ -134,7 +103,7 @@ void displayCube()
     CVertexBuffer vb;
     
     //Must determinate the format for vertex
-    //Later we&#39;ll see that we could add other informations as the color for exemple
+    //Later we'll see that we could add other informations as the color for exemple
     vb.setVertexFormat (CVertexBuffer::PositionFlag); 
     vb.setNumVertices (8);
     {
@@ -184,9 +153,9 @@ sint main(int argc, char **argv)
         // create a window in 800x600
         Driver-&gt;setDisplay(NL3D::UDriver::CMode(800, 600, 32, true),true, false);
         // set the title
-        Driver-&gt;setWindowTitle(ucstring(&quot;NeL shape viewer&quot;));
+        Driver-&gt;setWindowTitle(ucstring("NeL shape viewer"));
         // can use both dds and tga textures for shapes
-        CPath::remapExtension (&quot;dds&quot;, &quot;tga&quot;, true);
+        CPath::remapExtension ("dds", "tga", true);
         // Create a scene
         NL3D::UScene *Scene = Driver-&gt;createScene(true);
         if (!Scene) throw 4;
@@ -237,34 +206,51 @@ sint main(int argc, char **argv)
         return EXIT_FAILURE;
     }
     return EXIT_SUCCESS;
-}</pre>
-</div></div><h2 id="Custom3DMeshNode-SecondPart">Second Part</h2><p> </p><p>In this part you learn how to move the object and change the color of vertex.</p><p> </p><p>You have create a cube you only see a rectangle because the cube don't move and it have no color to distinc face.</p><p>So we going to set up this.</p><p> </p><p>For moving an object you need to modify it, to do this you can use matrix. When you have a matrix you can move, rotate and scale an 3d object.</p><p> </p><p>You can create a matrix alone but if you want see modification of four object the driver must manage matrix too. So we'll add news functions to MDriver :</p><p>setupViewMatrix (const CMatrix &amp;mtx) and setupModelMatrix(const CMatrix &amp;mtx).</p><p> </p><p>Add this to m_driver.h :</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">    virtual void  setupViewMatrix (const CMatrix &amp;mtx);
-    virtual void  setupModelMatrix(const CMatrix &amp;mtx);</pre>
-</div></div><p>And this to m_driver.cpp :</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">void  MDriver::setupViewMatrix (const CMatrix &amp;mtx)
+}</code></pre>
+<h2>Second Part</h2>
+<p>&nbsp;</p>
+<p>In this part you learn how to move the object and change the color of vertex.</p>
+<p>&nbsp;</p>
+<p>You have create a cube you only see a rectangle because the cube don't move and it have no color to distinc face.</p>
+<p>So we going to set up this.</p>
+<p>&nbsp;</p>
+<p>For moving an object you need to modify it, to do this you can use matrix. When you have a matrix you can move, rotate and scale an 3d object.</p>
+<p>&nbsp;</p>
+<p>You can create a matrix alone but if you want see modification of four object the driver must manage matrix too. So we'll add news functions to MDriver :</p>
+<pre><code class="language-plaintext">setupViewMatrix (const CMatrix &amp;mtx) and setupModelMatrix(const CMatrix &amp;mtx).</code></pre>
+<p>&nbsp;</p>
+<p>Add this to m_driver.h :</p>
+<pre><code class="language-plaintext">    virtual void  setupViewMatrix (const CMatrix &amp;mtx);
+    virtual void  setupModelMatrix(const CMatrix &amp;mtx);</code></pre>
+<p>And this to m_driver.cpp :</p>
+<pre><code class="language-plaintext">void  MDriver::setupViewMatrix (const CMatrix &amp;mtx)
 {
     _Driver-&gt;setupViewMatrix (mtx);
 }
 void  MDriver::setupModelMatrix(const CMatrix &amp;mtx)
 {
     _Driver-&gt;setupModelMatrix(mtx);
-}</pre>
-</div></div><p>Now you can add to your fonction displayCube :</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">    CMatrix mtx;
+}</code></pre>
+<p>Now you can add to your fonction displayCube :</p>
+<pre><code class="language-plaintext">    CMatrix mtx;
     mtx.identity();
     Driver-&gt;setupViewMatrix (mtx);
-    Driver-&gt;setupModelMatrix (mtx);</pre>
-</div></div><p>But if you compile and run, nothing apend because you have not set mofication for matrix.</p><p>Try to add this between Driver-&gt;setupViewMatrix (mtx); and Driver-&gt;setupModelMatrix (mtx); :</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">    mtx.translate(CVector(0.5,0.5,0.5));
+    Driver-&gt;setupModelMatrix (mtx);</code></pre>
+<p>But if you compile and run, nothing apend because you have not set mofication for matrix.</p>
+<p>Try to add this between Driver-&gt;setupViewMatrix (mtx); and Driver-&gt;setupModelMatrix (mtx); :</p>
+<pre><code class="language-plaintext">    mtx.translate(CVector(0.5,0.5,0.5));
     _RotX +=0.005;
     mtx.rotateX(_RotX );
-    mtx.rotateY(_RotY );</pre>
-</div></div><p>and this after MDriver *Driver = MDriver::createDriver(); :</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">float _RotX = 0;
-float _RotY = 0;</pre>
-</div></div><p>Compile and run to see the result</p><p> </p><p>The result need some color...</p><p> </p><p>so modifify that :</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">     vb.setVertexFormat (CVertexBuffer::PositionFlag); 
+    mtx.rotateY(_RotY );</code></pre>
+<p>and this after MDriver *Driver = MDriver::createDriver(); :</p>
+<pre><code class="language-plaintext">float _RotX = 0;
+float _RotY = 0;</code></pre>
+<p>Compile and run to see the result</p>
+<p>&nbsp;</p>
+<p>The result need some color...</p>
+<p>&nbsp;</p>
+<p>so modifify that :</p>
+<pre><code class="language-plaintext">     vb.setVertexFormat (CVertexBuffer::PositionFlag); 
      vb.setNumVertices (8);
      {
          CVertexBufferReadWrite vba;
@@ -278,9 +264,9 @@ float _RotY = 0;</pre>
          vba.setVertexCoord (5, CVector (0.20, 0.2, 0.0));
          vba.setVertexCoord (6, CVector (0.2, 0.2, 0.20));
          vba.setVertexCoord (7, CVector (0, 0.2, 0.20));
-     }</pre>
-</div></div><p>by that :</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">    vb.setVertexFormat (CVertexBuffer::PositionFlag |CVertexBuffer::PrimaryColorFlag);
+     }</code></pre>
+<p>by that :</p>
+<pre><code class="language-plaintext">    vb.setVertexFormat (CVertexBuffer::PositionFlag |CVertexBuffer::PrimaryColorFlag);
     vb.setNumVertices (8);
     {
         CVertexBufferReadWrite vba;
@@ -301,9 +287,9 @@ float _RotY = 0;</pre>
         vba.setColor(6, NLMISC::CRGBA (0,255,0));
         vba.setVertexCoord (7, CVector (0, 0.2, 0.20));
         vba.setColor(7,NLMISC::CRGBA (0,255,0));
-    }</pre>
-</div></div><p>It's ok now, but i think you would like to modify object with your keyboard now. So add this after the &quot;else if&quot; for KeyF3 :</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">    else if (Driver-&gt;AsyncListener.isKeyPushed(KeyUP))
+    }</code></pre>
+<p>It's ok now, but i think you would like to modify object with your keyboard now. So add this after the "else if" for KeyF3 :</p>
+<pre><code class="language-plaintext">    else if (Driver-&gt;AsyncListener.isKeyPushed(KeyUP))
     {
                 _RotX+=0.05;
     }
@@ -318,9 +304,11 @@ float _RotY = 0;</pre>
     else if (Driver-&gt;AsyncListener.isKeyPushed(KeyRIGHT))
     {
                 _RotY+=0.05;
-    }</pre>
-</div></div><p>Add all key/transmormation that you want ;)</p><p> </p><p>all code for main.cpp</p><div class="code panel pdl" style="border-width: 1px;"><div class="codeContent panelContent pdl">
-<pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: cpp; gutter: false; theme: Confluence" data-theme="Confluence">#include &lt;nel/misc/path.h&gt;
+    }</code></pre>
+<p>Add all key/transmormation that you want ;)</p>
+<p>&nbsp;</p>
+<p>all code for main.cpp</p>
+<pre><code class="language-plaintext">#include &lt;nel/misc/path.h&gt;
 #include &lt;nel/misc/file.h&gt;
 #include &lt;nel/misc/common.h&gt;
 #include &lt;nel/3d/u_scene.h&gt;
@@ -330,7 +318,7 @@ float _RotY = 0;</pre>
 #include &lt;nel/3d/u_camera.h&gt;
 #include &lt;nel/3d/u_driver.h&gt;
 #include &lt;nel/3d/u_instance.h&gt;
-#include &quot;../include/m_driver.h&quot;
+#include "../include/m_driver.h"
 using namespace NLMISC;
 using namespace NL3D;
 MDriver *Driver = MDriver::createDriver();
@@ -407,9 +395,9 @@ sint main(int argc, char **argv)
         // create a window in 800x600
         Driver-&gt;setDisplay(NL3D::UDriver::CMode(800, 600, 32, true),true, false);
         // set the title
-        Driver-&gt;setWindowTitle(ucstring(&quot;NeL shape viewer&quot;));
+        Driver-&gt;setWindowTitle(ucstring("NeL shape viewer"));
         // can use both dds and tga textures for shapes
-        CPath::remapExtension (&quot;dds&quot;, &quot;tga&quot;, true);
+        CPath::remapExtension ("dds", "tga", true);
         // Create a scene
         NL3D::UScene *Scene = Driver-&gt;createScene(true);
         if (!Scene) throw 4;
@@ -475,18 +463,6 @@ sint main(int argc, char **argv)
         return EXIT_FAILURE;
     }
     return EXIT_SUCCESS;
-}</pre>
-</div></div>
-                    </div>
-
-                    
-                                                      
-                </div>             </div> 
-            <div id="footer" role="contentinfo">
-                <section class="footer-body">
-                    <p>Document generated by Confluence on Nov 24, 2019 20:20</p>
-                    <div id="footer-logo"><a href="http://www.atlassian.com/">Atlassian</a></div>
-                </section>
-            </div>
-        </div>     </body>
-</html>
+}</code></pre>
+<p>Document generated by Confluence on Nov 24, 2019 20:20</p>
+<p><a href="http://www.atlassian.com/">Atlassian</a></p>
