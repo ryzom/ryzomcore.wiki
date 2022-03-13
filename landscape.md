@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-13T07:21:46.963Z
+date: 2022-03-13T09:01:32.344Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -56,6 +56,8 @@ NeL offers several features specific to rendering trees, such as radial normals 
 
 * [Anatomy of a tree](tree_anatomy)
 * [Rendering the billboard LOD for vegetation](lod_vegetations)
+
+For microvegetation, see the Tile Editor above.
 
 # Implementation Guides
 
