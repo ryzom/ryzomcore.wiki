@@ -1,8 +1,8 @@
 ---
-title: Painting a landscape
+title: Painting the landscape texture placement
 description: 
 published: true
-date: 2022-03-13T03:20:11.647Z
+date: 2022-03-13T09:03:37.185Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T03:20:11.647Z
