@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-13T05:20:08.613Z
+date: 2022-03-13T07:08:22.471Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -20,6 +20,7 @@ Tiling textures for a NeL landscape can be created in any graphics program, and 
 * [How to create textures for the tile bank](tile_textures)
 * [Creating the tile bank](tile_bank_create)
 * [Notes on transition tiles](tile_transitions)
+* [Adding microvegetation sets](veget_set)
 
 ## Autodesk 3ds Max
 
