@@ -2,7 +2,7 @@
 title: Google Summer of Code
 description: 
 published: true
-date: 2022-03-13T01:31:14.455Z
+date: 2022-03-13T01:32:30.448Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-12T22:49:22.722Z
@@ -62,8 +62,12 @@ See the GSoC [timeline FAQ](https://developers.google.com/open-source/gsoc/timel
 ## Past participation history
 
 Ryzom Core has participated in GSoC during 2009, 2010, 2011, 2012, and 2013, so far, in collaboration with the [WorldForge](https://www.worldforge.org/) project.
-* [Application for GSoC 2011](application_2011)
-* [List of ideas for GSoC 2011](ideas_2011)
+<!-- Just make a named page for each project individually! -->
+* [Projects of GSoC 2009](projects_2009)
+* [Projects of GSoC 2010](projects_2010)
+* [Projects of GSoC 2011](projects_2011)
+* [Projects of GSoC 2012](projects_2012)
+* [Projects of GSoC 2013](projects_2013)
 
 ## Helpful links
 
