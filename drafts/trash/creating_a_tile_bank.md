@@ -2,7 +2,7 @@
 title: Creating-A-Tile-Bank_884912
 description: 
 published: true
-date: 2022-03-13T10:21:22.871Z
+date: 2022-03-13T21:59:57.652Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:41:27.877Z
@@ -41,7 +41,7 @@ Change the path to C:\\Database\\landscape\\\_texture\_tiles\\.
 
 At this point you should click save.
 
-![](attachments/884912/1081346.jpg)
+![tut2.jpg](/nel/3d/tile_bank/tut2.jpg)
 
 8\. Navigate to C:\\Database\\Landscape\\\_texture\_tiles\\jungle And open the contents of 1-junglemousse,12-vasejungle,displace and Transitions\\ AlphaNoiseA in Photoshop (You can also use Gimp if you like).
 
@@ -55,38 +55,38 @@ So in short yes you have to use double images now, but it will just use the one 
 
 11\. Select> Diffuse,128x128 and then right click in the empty area to the right and choose "Add".
 
-![](attachments/884912/1081347.jpg)
+![tut3.jpg](/nel/3d/tile_bank/tut3.jpg)
 
-![](attachments/884912/1081348.jpg)
+![tut4.jpg](/nel/3d/tile_bank/tut4.jpg)
 
 12\. Navigate to jungle\\1-junglemousse, Select all the 128x128 .tga images (4 total) and click "OK".
 
-![](attachments/884912/1081349.jpg)
+![tut5.jpg](/nel/3d/tile_bank/tut5.jpg)
 
-![](attachments/884912/1081350.jpg)
+![tut6.jpg](/nel/3d/tile_bank/tut6.jpg)
 
 13\. Select> Diffuse,256x256 and then right click in the empty area to the right and choose "Add", Repeat step 12 this time selecting all 10 256x256 images.
 
-![](attachments/884912/1081351.jpg)
+![tut7.jpg](/nel/3d/tile_bank/tut7.jpg)
 
 14\. Select> Diffuse,Transitions and select the first square on the right.  
 Right click, Select replace and choose any 128x128 texture from the 1-junglemousse set.   
 Do the same to the remaining squares using the 4 128x128 1-junglemousse textures randomly.
 
-![](attachments/884912/1081352.jpg)
+![tut15.jpg](/nel/3d/tile_bank/tut15.jpg)
 
 15\. Select> Alpha,Transitions and Click "Batch load...".  
 Navigate to C:\\Database\\Landscape\\\_texture\_tiles\\jungleTransitions\\AlphaNoiseA and select alpha\_noise\_00.tga and click "OK".  
 At this point you will be prompted to reuse the rotation of the alpha tiles, select "Yes".
 
-![](attachments/884912/1081353.jpg)
+![tut10.jpg](/nel/3d/tile_bank/tut10.jpg)
 
-![](attachments/884912/1081354.jpg)
+![tut9.jpg](/nel/3d/tile_bank/tut9.jpg)
 
 16\. This is an optional step but we will do it for the tutorial, We will add some displacement grey scale maps that will deform the surface when in the players line of site.  
 Select> Displace, right click and replace the first six squares with j\_foret 1-4 from the displace folder randomly, click "OK".
 
-![](attachments/884912/1081355.jpg)
+![tut11.jpg](/nel/3d/tile_bank/tut11.jpg)
 
 > Extra> Using at least a small 32x32 grey scale is recommended with all textures to give it extra lighting detail.
 
@@ -96,20 +96,20 @@ Select> Displace, right click and replace the first six squares with j\_foret 1-
 Under "Surface data" add 12 and for TestTileSetTwo add 21 (12 will make grass kick up from the players feet, 21 = dirt).  
 Click "Save".
 
-![](attachments/884912/1081356.jpg)
+![tut12.jpg](/nel/3d/tile_bank/tut12.jpg)
 
 19\. At this point we should test out the bank in max.  
 Open 3DSMAX, Add a plane and make it 128x128.  
 Click in the "Top" of the view cube and fill the view port with the plane.
 
-![](attachments/884912/1081357.jpg)
+![tut18.jpg](/nel/3d/painter/tut18.jpg)
 
-![](attachments/884912/1081358.jpg)
+![tut13.jpg](/nel/3d/painter/tut13.jpg)
 
 20\. With the plane selected goto the modifier drop down menu and select "NeL Convert".  
 Go back the the modifier again and select "NeL Painter".
 
-![](attachments/884912/1081359.jpg)
+![tut14.jpg](/nel/3d/painter/tut14.jpg)
 
 <!-- This step is reused in painter tutorial --> 21\. Goto the tools menu and click "NeL Tile Bank".  
 Navigate to your TestBank.bank.
@@ -121,7 +121,7 @@ The terrain painter screen should pop up.
 Begin painting and you should get smooth blending like you see in the picture below.  
 Note> Scroll down to "Painting Landscape With NeL Patch Painter" for the NeL Painter user guide.
 
-![](attachments/884912/1081361.jpg)
+![tut17.jpg](/nel/3d/painter/tut17.jpg)
 
 ## Creating Landscape in 3DSMAX (status= testing and writing draft docs.
 
@@ -129,28 +129,28 @@ Note> Scroll down to "Painting Landscape With NeL Patch Painter" for the NeL Pai
 
 To begin painting your landscape just select the tile (Or tiles) you would like to paint and frame them in the view port, Then open NeL Painter.
 
-![](attachments/884912/1081362.jpg)
+![nel_painter_cheatsheet.jpg](/nel/3d/painter/nel_painter_cheatsheet.jpg)
 
 ## Attachments:
 
-![](images/icons/bullet_blue.gif) [tut1.jpg](attachments/884912/1081345.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut2.jpg](attachments/884912/1081346.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut3.jpg](attachments/884912/1081347.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut4.jpg](attachments/884912/1081348.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut5.jpg](attachments/884912/1081349.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut6.jpg](attachments/884912/1081350.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut7.jpg](attachments/884912/1081351.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut15.jpg](attachments/884912/1081352.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut10.jpg](attachments/884912/1081353.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut9.jpg](attachments/884912/1081354.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut11.jpg](attachments/884912/1081355.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut12.jpg](attachments/884912/1081356.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut18.jpg](attachments/884912/1081357.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut13.jpg](attachments/884912/1081358.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut14.jpg](attachments/884912/1081359.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut16.jpg](attachments/884912/1081360.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [tut17.jpg](attachments/884912/1081361.jpg) (image/jpeg)  
-![](images/icons/bullet_blue.gif) [NeLPainterCheatsheet.jpg](attachments/884912/1081362.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut1.jpg](/ryzomcore/attachments/884912/1081345.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut2.jpg](/ryzomcore/attachments/884912/1081346.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut3.jpg](/ryzomcore/attachments/884912/1081347.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut4.jpg](/ryzomcore/attachments/884912/1081348.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut5.jpg](/ryzomcore/attachments/884912/1081349.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut6.jpg](/ryzomcore/attachments/884912/1081350.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut7.jpg](/ryzomcore/attachments/884912/1081351.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut15.jpg](/ryzomcore/attachments/884912/1081352.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut10.jpg](/ryzomcore/attachments/884912/1081353.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut9.jpg](/ryzomcore/attachments/884912/1081354.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut11.jpg](/ryzomcore/attachments/884912/1081355.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut12.jpg](/ryzomcore/attachments/884912/1081356.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut18.jpg](/ryzomcore/attachments/884912/1081357.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut13.jpg](/ryzomcore/attachments/884912/1081358.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut14.jpg](/ryzomcore/attachments/884912/1081359.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut16.jpg](/ryzomcore/attachments/884912/1081360.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [tut17.jpg](/ryzomcore/attachments/884912/1081361.jpg) (image/jpeg)  
+![](images/icons/bullet_blue.gif) [NeLPainterCheatsheet.jpg](/ryzomcore/attachments/884912/1081362.jpg) (image/jpeg)  
 
 Document generated by Confluence on Nov 24, 2019 20:18
 
