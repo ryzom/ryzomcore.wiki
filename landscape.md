@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-13T02:38:56.487Z
+date: 2022-03-13T03:19:30.115Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -29,6 +29,10 @@ Landscapes in NeL are created using Bézier patches, which are more flexible tha
 
 * [How to create a NeL landscape](zone_create)
 * [Creating a landscape using the Neverborn Create Matrix script](zone_create_matrix)
+
+### Texture painting
+
+* [Painting a landscape](zone_painter)
 
 # Implementation Guides
 
