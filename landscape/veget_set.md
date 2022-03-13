@@ -2,7 +2,7 @@
 title: Adding microvegetation sets
 description: 
 published: true
-date: 2022-03-13T07:10:05.361Z
+date: 2022-03-13T07:12:19.121Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T07:10:05.361Z
@@ -39,3 +39,13 @@ Assemble the veget set using the object viewer.
 # Add to tile bank
 
 Add the veget set into the tileset using tile editor.
+
+# Credits
+
+## Authors
+
+* Lionel Berenguier
+
+## Source
+
+* https://web.archive.org/web/20071013123141/http://www.nevrax.org/tikiwiki/tiki-index.php?page=VegetableSets
