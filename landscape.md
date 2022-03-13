@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-13T07:16:50.549Z
+date: 2022-03-13T07:21:18.280Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -12,7 +12,7 @@ dateCreated: 2019-11-25T09:43:08.313Z
 
 ## NeL Tile Editor
 
-Tiling textures for a NeL landscape can be created in any graphics program, and imported using the Tile Editor tool. Landscape diffuse tiles are authored at 127 by 127px, and 254 by 254px. The image border must be duplicated every 128th line, forming 128 by 128px and 256 by 256px final textures, to allow interpolation to work correctly when the textures are in a texture atlas. A 256px texture is technically equivalent to 4 textures of 128px that have their own design on the shared edges. <!-- Can this be avoided using modern sparse texture techniques? --> Alpha map tiles are used to transition between two diffuse tiles, and are likewise 128 by 128px. The same requirement of duplicate edges applies to all matching edges of the transition maps. Coarse displacement tiles of 32 by 32px can be used as bump maps that will be applied by the landscape lightmapper to give the landscape a rougher and more varied texture at a distance. <!-- Keep this brief. -->
+Tiling textures for a NeL landscape can be created in any graphics program, and imported using the Tile Editor tool. Landscape diffuse tiles are authored at 127 by 127px, and 254 by 254px. The image border must be duplicated every 128th line, forming 128 by 128px and 256 by 256px final textures, to allow interpolation to work correctly when the textures are in a texture atlas. A 256px texture is technically equivalent to 4 textures of 128px that have their own design on the shared edges. <!-- Can this be avoided using modern sparse texture techniques? --> Alpha map tiles are used to transition between two diffuse tiles, and are likewise 128 by 128px. The same requirement of duplicate edges applies to all matching edges of the transition maps. Coarse displacement tiles of 32 by 32px can be used as bump maps that will be applied by the landscape lightmapper to give the landscape a rougher and more varied texture at a distance. <!-- Keep this more brief. -->
 
 <!-- Doc landscape creation from artist perpsective. Tile bank -->
 
@@ -24,7 +24,7 @@ Tiling textures for a NeL landscape can be created in any graphics program, and 
 
 ## Autodesk 3ds Max
 
-The only currently available software to create NeL landscape is 3ds Max. A standalone landscape editing tool is pending.
+The only currently available software to create NeL landscape is 3ds Max. A standalone landscape editing tool is pending. <!-- Keep this very brief. -->
 
 <!-- ligo bricks modeling, pacs collision in villages -->
 
@@ -37,11 +37,21 @@ Landscapes in NeL are created using Bézier patches, which are more flexible tha
 
 ### Texture painting
 
+A landscape can be painted using one tileset. The painter tool will randomly pick diffuse textures, and use the transition textures to fade between the different materials. A bump displacement can also be selected to add roughness to the far terrain lightmapping, and nearby terrain subdivision. In addition, vertex coloring can be painted on, to increase the terrain's color and texture variety. <!-- Keep this brief. -->
+
 * [Painting a landscape](zone_painter)
+
+### Static scene construction
+
+> Todo
+{.is-danger}
+
+<!-- Instance groups -->
+<!-- Light mapping -->
 
 ### Flora or vegetation
 
-NeL offers several features specific to rendering trees, such as radial normals and wind swaying effects. Additionally, LOD billboarding can be used to efficiently render a large number of trees, plants, and other static items such as signboards at a far distance.
+NeL offers several features specific to rendering trees, such as radial normals and wind swaying effects. Additionally, LOD billboarding can be used to efficiently render a large number of trees, plants, and other static items such as signboards at a far distance. <!-- Keep this brief. -->
 
 * [Anatomy of a tree](tree_anatomy)
 * [Rendering the billboard LOD for vegetation](lod_vegetations)
