@@ -2,13 +2,21 @@
 title: Creating the tile bank
 description: 
 published: true
-date: 2022-03-13T05:12:42.509Z
+date: 2022-03-13T10:15:39.849Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T04:50:36.346Z
 ---
 
 Images have red highlighted areas to give focus to the area of discussion, or part of the interface, you will interact with.
+
+Launch the Tile Editor tool (Y:\\ryzomcore\\tile_edit)  
+You should get...
+
+![tut1.jpg](/nel/3d/tile_bank/tut1.jpg)
+
+Click on the button next to "Absolute path".  
+Change the path to Y:\\ryzomcore\\graphics\\landscape\\\_texture\_tiles\\. <!-- Todo. Use .nel root project folder in the Tile Editor -->
 
 # Adding a land  
 Adding a land just needs you to enter the name you want to call the land.  
