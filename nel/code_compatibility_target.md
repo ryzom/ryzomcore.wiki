@@ -2,7 +2,7 @@
 title: Code Compatibility Target
 description: 
 published: true
-date: 2022-03-13T09:08:13.808Z
+date: 2022-03-13T09:08:32.222Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T12:02:00.722Z
@@ -12,7 +12,7 @@ dateCreated: 2019-11-24T12:02:00.722Z
 
 ## Libraries
 
-The NeL libraries strive for a maximum compatibility. The minimum has been set to Visual Studio 2005 on Windows XP (TODO: Specify the equivalent Linux target.) That is, C++03. One of the reasons being, a large amount of legacy content has been authored in 3ds Max. The last tested version that can successfully export the content is 3ds Max 2010, which requires the plugins to be built under Visual Studio 2008. The last version that runs under Wine is 3ds Max 9, which requires Visual Studio 2005. Additionally, as Ryzom is slowly entering the space of retro gaming, it seems fit to keep support for the original game requirements to a reasonable extent.
+The NeL libraries strive for a maximum compatibility. The minimum has been set to Visual Studio 2005 on Windows XP (TODO: Specify the equivalent Linux target.) That is, C++03. One of the reasons being, a large amount of legacy content has been authored in 3ds Max. The last tested version that can successfully export the content is 3ds Max 2010, which requires the plugins to be built under Visual Studio 2008. The last version that runs under Wine is 3ds Max 9, which requires Visual Studio 2005. Additionally, as Ryzom is slowly entering the space of retro gaming, it seems fit to keep support for the original game requirements to some reasonable extent.
 
 ## Tools
 
