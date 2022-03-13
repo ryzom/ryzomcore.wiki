@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-13T03:21:37.676Z
+date: 2022-03-13T03:25:57.082Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -15,6 +15,7 @@ dateCreated: 2019-11-25T09:43:08.313Z
 Tiling textures for a NeL landscape can be created in any graphics program, and imported using the Tile Editor tool. Landscape diffuse tiles are authored at 127 by 127px, and 254 by 254px. The image border must be duplicated every 128th line, forming 128 by 128px and 256 by 256px final textures, to allow interpolation to work correctly when the textures are in a texture atlas. A 256px texture is technically equivalent to 4 textures of 128px that have their own design on the shared edges. <!-- Can this be avoided using modern sparse texture techniques? --> Alpha map tiles are used to transition between two diffuse tiles, and are likewise 128 by 128px. The same requirement of duplicate edges applies to all matching edges of the transition maps. Coarse displacement tiles of 32 by 32px can be used as bump maps that will be applied by the landscape lightmapper to give the landscape a rougher and more varied texture at a distance.
 
 * [What are tile banks and tile sets](tile_bank)
+* [How to create textures for the tile bank](tile_textures)
 
 ## Autodesk 3ds Max
 
