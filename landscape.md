@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-13T01:49:21.396Z
+date: 2022-03-13T01:54:55.831Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -12,7 +12,11 @@ dateCreated: 2019-11-25T09:43:08.313Z
 
 # Autodesk 3ds Max
 
+Landscapes in NeL are created using Bézier patches. While texture tiles are painted at a fixed subdivision level, the patch mesh itself can have varying levels of subdivision for modeling more detail into the landscape. The only currently available software to create NeL landscape is 3ds Max. A standalone landscape editing tool is pending.
+
 <!-- Doc landscape creation from artist perpsective. Tile bank, ligo bricks modeling, pacs collision in villages -->
+
+* [How to create a NeL Zone](landscape/zone_create)
 
 # Implementation Guides
 
