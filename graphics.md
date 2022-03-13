@@ -2,7 +2,7 @@
 title: Graphics
 description: 
 published: true
-date: 2022-03-13T05:56:21.937Z
+date: 2022-03-13T07:15:09.904Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
@@ -31,13 +31,6 @@ Using the NeL Material plugin, several special effects such as cube map reflecti
 
 > TODO
 {.is-danger}
-
-### Vegetations
-
-NeL offers several features specific to rendering trees, such as radial normals and wind swaying effects. Additionally, LOD billboarding can be used to efficiently render a large number of trees, plants, and other static items such as signboards at a far distance.
-
-* [Anatomy of a tree](tree_anatomy)
-* [Rendering the billboard LOD for vegetation](lod_vegetations)
 
 ## Other 3D Software
 
