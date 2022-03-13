@@ -2,11 +2,21 @@
 title: Painting the landscape texture placement
 description: 
 published: true
-date: 2022-03-13T09:03:37.185Z
+date: 2022-03-13T10:18:26.561Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T03:20:11.647Z
 ---
+
+# Select the tile bank
+
+Go to the tools menu and click "NeL Tile Bank".
+
+Navigate to your tile bank, and select it.
+
+![tut16.jpg](/nel/3d/painter/tut16.jpg)
+
+# Paint the landscape
 
 Select the entire world
 
