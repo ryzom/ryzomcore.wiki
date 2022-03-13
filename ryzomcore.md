@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-13T07:14:01.108Z
+date: 2022-03-13T07:23:11.444Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -49,7 +49,6 @@ dateCreated: 2019-11-25T02:38:16.541Z
 ## Graphics (Graphics Creation (making ,editing, exporting)) (NeL - Basics)
 [3ds-Max-on-Linux_25460750](3ds-Max-on-Linux_25460750) ➜ [3ds Max 9 on Linux using Wine](/graphics/max9_linux_wine)
 [Converting-Assets-to-COLLADA_19365975](Converting-Assets-to-COLLADA_19365975) ➜ [Convert NeL Material to Standard (Legacy) material](/graphics/convert_stdmtl)
-[Making-custom-loading-screens-with-progress-indicator_5505028](Making-custom-loading-screens-with-progress-indicator_5505028)
 [Object-Viewer-Qt_884885](Object-Viewer-Qt_884885)
 [Object-Viewer_884883](Object-Viewer_884883) ➜ [Basic operation of Object Viewer](/graphics/object_viewer)
 [Particle-System-Editor_3342347](Particle-System-Editor_3342347)
@@ -199,6 +198,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [GUI-Editor_17825794](GUI-Editor_17825794)
 [Ingame-browser_11763715](Ingame-browser_11763715)
 [UI-Editing_19366050](UI-Editing_19366050)
+[Making-custom-loading-screens-with-progress-indicator_5505028](Making-custom-loading-screens-with-progress-indicator_5505028)
 
 ## Sound
 [How-to-play-sound-ingame_19365994](How-to-play-sound-ingame_19365994)
