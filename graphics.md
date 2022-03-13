@@ -2,7 +2,7 @@
 title: Graphics
 description: 
 published: true
-date: 2022-03-13T01:05:22.687Z
+date: 2022-03-13T05:56:21.937Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
@@ -41,7 +41,7 @@ NeL offers several features specific to rendering trees, such as radial normals 
 
 ## Other 3D Software
 
-To use other 3D modeling software, such as Blender, you do not need any additional plugins. Files from Blender can be directly exported by the tools included in the build pipeline, as part of the automated export processes. At the moment this does not allow you to take advantage of any NeL specific features. Animation exporting is currently not supported yet.
+To use other 3D modeling software, such as Blender, you do **not** need any additional plugins. Files from Blender can be directly exported by the tools included in the build pipeline, as part of the automated export processes. At the moment this does not allow you to take advantage of any NeL specific features. Animation exporting is currently not supported yet.
 
 Stand-alone utilities to take advantage of NeL features, without relying on any particular 3D modeling software, are pending.
 
