@@ -2,11 +2,14 @@
 title: How to create a NeL zone
 description: 
 published: true
-date: 2022-03-13T02:01:04.917Z
+date: 2022-03-13T02:02:43.415Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T01:55:40.821Z
 ---
+
+> This piece of documentation is quite old. Please help review it!
+{.is-warning}
 
 The developers have not yet create a standalone editor, so at the moment there is no easy and fast way like e.g. the Quake editor to build a map and directly import it into client. At the time of initial development, the developer had chosen to take advantage of the powerful 3ds Max usually used for 3D game modeling.
 
@@ -148,6 +151,9 @@ It appears five step to buid data. Let s go take a look to them.
 
 **Make sure you have installed cygwin.**
 
+> This piece of documentation is quite old. Please help review it!
+{.is-danger}
+
 1.  Run **build_gamedata/0_setup.bat** , this batch create some subdirectories and files **build_gamedata**.
 2.  Select all zones.
 3.  As you select Nel Tile bank tools, select Nel export tools: **Utilities->More->Nel Export.**
@@ -155,6 +161,9 @@ It appears five step to buid data. Let s go take a look to them.
 5.  You can close 3D studio.
 
 #### Build zones
+
+> This piece of documentation is quite old. Please help review it!
+{.is-danger}
 
 1.  Open **build_gamedata/cfg/site.cfg** and change directory name to reflect yours directories.
 2.  Open **build_gamadata/cfg/properties.cfg** and change path of bank_name and farbank_name.
