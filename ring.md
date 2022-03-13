@@ -1,8 +1,8 @@
 ---
-title: Ring
+title: Ryzom Ring (R²)
 description: 
 published: true
-date: 2022-03-11T10:12:18.146Z
+date: 2022-03-13T06:14:02.610Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:44:56.768Z
