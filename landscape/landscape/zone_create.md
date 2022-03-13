@@ -2,58 +2,33 @@
 title: How to create a NeL zone
 description: 
 published: true
-date: 2022-03-13T01:55:40.821Z
+date: 2022-03-13T02:01:04.917Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T01:55:40.821Z
 ---
 
-Nevrax doesn't have build his own editor and at the moment there is no easy and fast way like Quake editor to build a map and directly import it into client.
-
-Nevrax has choosed to take advantage of the powerfull 3DSMAX usually use for 3D game modeling.
-
-The disadvantage, Nevrax doesn't import 3dsmax files ( .max or .dxf ). So there is a set of tools wich has to be used to make 3dsmax objects ( mesh , animation , particule system, .. ) importable by a Nel client like snowball.
-
-I propose to explain the way to how to build 3D nel object.
-
-# How to ...
-
-First we have to configure some tools ( not all for the moment ).
+The developers have not yet create a standalone editor, so at the moment there is no easy and fast way like e.g. the Quake editor to build a map and directly import it into client. At the time of initial development, the developer had chosen to take advantage of the powerful 3ds Max usually used for 3D game modeling.
 
 ## How to build, install and configure tools
 
-This documentation **we suppose you have build snowball** and it s running because you need to be able to build snowball to continue here.
+First we have to configure some tools. In this document **we assume you have built Snowballs**, and it's running, because you need to be able to build Snowballs to continue here.
 
-Almost tools are distribuated under source format so there are **no tools binaries available at the moment** and you will have to build all of them.
+Almost tools are distributed under source format. There are no tools binaries available at the moment, and you will have to build all of them.
 
-Tools not given by Nevrax:
--   You need to **install 3DSMAX 3 and character studio 3.**
--   You need to **download and install CYGWIN** (Unix terminal émulation for windows).
+Tools not provided by the developer:
+-   You need to **install 3ds Max**
 
-Nevrax's Tools are in /code/nel/tools directorie and in his subdirectories and there are 3 kind of tools.
+NeL's Tools are in the /code/nel/tools directory, and in its subdirectories, and there are 3 kind of tools.
 
-### Plugins and tools for 3DSMAX.
+### Plugins and tools for 3ds Max
 
-Plugins and tools have to be compiled as all others tools. Compilation ol tools is well documented and i recommand you to read this documents.
+Plugins and tools have to be compiled as all others tools. Compilation of tools is well documented and I recommand you to read these documents.
 
--   **/code/nel/tools/3D/plugin_max/compilation_notes.txt**
--   **/code/nel/tools/3D/plugin_max/compilation_notes_vc7.txt**
+-   /code/nel/tools/3d/plugin_max/compilation_notes.txt
+-   /code/nel/tools/3d/plugin_max/compilation_notes_vc7.txt
 
-You can find documentation about how to paint zone under 3D studio.zone.
-
-#### How to paint zone under 3D studio.
-
-Waiting for documentation.
-
-### Tools use for convert 3DSMAX data to be used by Nel client.
-
-> **document missing**
-{.is-danger}
-
-### Others tools like Object viewer, Tile edit, Zviewer,...
-
-> **document missing**
-{.is-danger}
+You can find documentation about how to paint zone under these folders as well.
 
 ## How to build a simple landscape
 
