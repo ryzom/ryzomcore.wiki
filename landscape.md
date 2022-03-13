@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-13T10:27:39.134Z
+date: 2022-03-13T10:28:06.757Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -47,7 +47,7 @@ A landscape can be painted using one tile bank. The painter tool will randomly p
 
 ### Static scene construction
 
-> Todo
+> Todo.
 {.is-danger}
 
 <!-- Instance groups -->
@@ -67,7 +67,7 @@ For microvegetation, see the Tile Editor above.
 
 <!-- arrangement in world editor, flora prim placement, etc -->
 
-> TODO
+> Todo.
 {.is-danger}
 
 # Technical Notes
