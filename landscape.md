@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-13T03:25:57.082Z
+date: 2022-03-13T04:37:08.978Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -25,7 +25,7 @@ The only currently available software to create NeL landscape is 3ds Max. A stan
 
 ### Landscape geometry
 
-Landscapes in NeL are created using Bézier patches, which are more flexible than a height field and can do things like make creases, concave elevations, holes and more. While texture tiles are painted at a fixed subdivision level, the patch mesh itself can have varying levels of subdivision for modeling more detail into the landscape.
+Landscapes in NeL are created using Bézier patches, which are more flexible than a height field and can do things like make creases, concave elevations, holes and more. While texture tiles are painted at a fixed subdivision level, the patch mesh itself can have varying levels of subdivision for modeling more detail into the landscape where needed.
 
 * [How to create a NeL landscape](zone_create)
 * [Creating a landscape using the Neverborn Create Matrix script](zone_create_matrix)
