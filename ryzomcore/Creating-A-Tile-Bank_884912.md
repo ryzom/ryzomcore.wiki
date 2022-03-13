@@ -2,7 +2,7 @@
 title: Creating-A-Tile-Bank_884912
 description: 
 published: true
-date: 2022-03-13T10:10:01.295Z
+date: 2022-03-13T10:17:17.389Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:41:27.877Z
@@ -114,7 +114,7 @@ Go back the the modifier again and select "NeL Painter".
 21\. Goto the tools menu and click "NeL Tile Bank".  
 Navigate to your TestBank.bank.
 
-![](attachments/884912/1081360.jpg)
+![tut16.jpg](/nel/3d/painter/tut16.jpg)
 
 22\. Go back to the modify menu, Select the plane and press the paint button on the right.  
 The terrain painter screen should pop up.  
