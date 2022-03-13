@@ -2,7 +2,7 @@
 title: How to create a NeL zone
 description: 
 published: true
-date: 2022-03-13T02:11:09.161Z
+date: 2022-03-13T02:25:55.609Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T01:55:40.821Z
@@ -12,6 +12,19 @@ dateCreated: 2022-03-13T01:55:40.821Z
 {.is-warning}
 
 The developers have not yet create a standalone editor, so at the moment there is no easy and fast way like e.g. the Quake editor to build a map and directly import it into client. At the time of initial development, the developer had chosen to take advantage of the powerful 3ds Max usually used for 3D game modeling.
+
+Landscapes in NeL are divided into zones. A zone is an area of 160x160 meters. Each zone is a patch mesh in 3dsmax.
+
+The vertices at the boundary of the zones must be snapped to the bordering zone. They will be welded in the post process.
+
+Zone naming is important. In NeL it's an automatic way for the landscape system to find the file with the zone data but it also determines the in-game location of the patch.
+
+The zone name is formatted like: ''3_aa.zone'' The name is composed of a numeric coordinate (NUM = 3) and a alphabetical one (ALPHA = aa = 0). These translate into the coordinates of the zone in-game. The upper left corner of the zone coordinate is:
+
+X = 160 * ALPHA
+Y = 160 * - NUM
+
+For examples, in snowball there is a zone called ''4_ac.zone'', this means that its upper left coordinates are ''320, -480''
 
 ## How to build, install and configure tools
 
