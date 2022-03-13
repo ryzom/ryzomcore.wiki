@@ -2,7 +2,7 @@
 title: Creating-A-Tile-Bank_884912
 description: 
 published: true
-date: 2022-03-13T10:17:17.389Z
+date: 2022-03-13T10:19:40.719Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:41:27.877Z
@@ -21,12 +21,12 @@ Created by Matt Raykowski, last modified on Oct 11, 2012
 
 ## Creating A Tile Bank (tile\_edit\_r | 3DSMAX)
 
-1\. Launch tile\_edit\_r.exe (C:\\ryzom\\code\\nel\\tools\\3d\\tile\_edit\\)  
+<!-- This step is reused in tile set tutorial --> 1\. Launch tile\_edit\_r.exe (C:\\ryzom\\code\\nel\\tools\\3d\\tile\_edit\\)  
 You should get....
 
-![](attachments/884912/1081345.jpg)
+![tut1.jpg](/nel/3d/tile_bank/tut1.jpg)
 
-2.Click on the button next to "Absolute path".  
+<!-- This step is reused in tile set tutorial --> 2.Click on the button next to "Absolute path".  
 Change the path to C:\\Database\\landscape\\\_texture\_tiles\\.
 
 3\. Click "Add land", type "TestLand" and click "OK".
@@ -111,7 +111,7 @@ Go back the the modifier again and select "NeL Painter".
 
 ![](attachments/884912/1081359.jpg)
 
-21\. Goto the tools menu and click "NeL Tile Bank".  
+<!-- This step is reused in painter tutorial --> 21\. Goto the tools menu and click "NeL Tile Bank".  
 Navigate to your TestBank.bank.
 
 ![tut16.jpg](/nel/3d/painter/tut16.jpg)
