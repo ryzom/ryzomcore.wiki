@@ -2,7 +2,7 @@
 title: How to create textures for the tile bank
 description: 
 published: true
-date: 2022-03-13T03:26:35.352Z
+date: 2022-03-13T03:30:26.243Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T03:26:35.352Z
@@ -25,6 +25,20 @@ The 256x256 tiles MUST have two of each 128x128 border edge side by side as show
 ![tile_uv_128.png](/nel/3d/tile_bank/tile_uv_128.png) 
 
 ![tile_uv_256.png](/nel/3d/tile_bank/tile_uv_256.png)  
+
+A tile is a landscape texture of 128 or 256 pixels. Diffuse tiles must have identical pixels on the left/right columns and top/bottom row, which will be drawn in game as a single pixel column and row respectively; this is necessary for proper texture interpolation.
+
+Here is an image showing the pixels that will be overlapped, the left side is 256x256, the right is 128x128.
+
+![layout.png](/nel/3d/tile_bank/layout.png)
+
+In the engine the red lines will overlap on each other, as well as the blue lines and in game it will look like the below example.
+
+![steps.png](/nel/3d/tile_bank/steps.png)
+
+256x256 diffuse textures are broken down into 128x128 images and overlapped in the same way, as such the internal is also layered on top of each other like so.
+
+![256px.png](/nel/3d/tile_bank/256px.png)
 
 # Tile transition explained 
 
