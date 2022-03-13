@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-13T09:02:57.651Z
+date: 2022-03-13T09:03:21.470Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -37,7 +37,7 @@ Landscapes in NeL are created using Bézier patches, which are more flexible tha
 
 ### Texture painting
 
-A landscape can be painted using one tileset. The painter tool will randomly pick diffuse textures, and use the transition textures to fade between the different materials. A bump displacement can also be selected to add roughness to the far terrain lightmapping, and nearby terrain subdivision. In addition, vertex coloring can be painted on, to increase the terrain's color and texture variety. <!-- Keep this brief. -->
+A landscape can be painted using one tile bank. The painter tool will randomly pick diffuse textures from a tile set, and use the transition textures to fade between the different materials. A bump displacement can also be selected to add roughness to the far terrain lightmapping, and nearby terrain subdivision. In addition, vertex coloring can be painted on, to increase the terrain's color and texture variety. <!-- Keep this brief. -->
 
 * [Painting the landscape texture placement](zone_painter)
 
