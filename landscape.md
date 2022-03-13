@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-13T07:12:24.882Z
+date: 2022-03-13T07:16:50.549Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -38,6 +38,13 @@ Landscapes in NeL are created using Bézier patches, which are more flexible tha
 ### Texture painting
 
 * [Painting a landscape](zone_painter)
+
+### Flora or vegetation
+
+NeL offers several features specific to rendering trees, such as radial normals and wind swaying effects. Additionally, LOD billboarding can be used to efficiently render a large number of trees, plants, and other static items such as signboards at a far distance.
+
+* [Anatomy of a tree](tree_anatomy)
+* [Rendering the billboard LOD for vegetation](lod_vegetations)
 
 # Implementation Guides
 
