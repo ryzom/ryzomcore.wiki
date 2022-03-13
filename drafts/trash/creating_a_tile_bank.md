@@ -2,7 +2,7 @@
 title: Creating-A-Tile-Bank_884912
 description: 
 published: true
-date: 2022-03-13T21:59:57.652Z
+date: 2022-03-13T22:00:39.045Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:41:27.877Z
@@ -129,6 +129,7 @@ Note> Scroll down to "Painting Landscape With NeL Patch Painter" for the NeL Pai
 
 To begin painting your landscape just select the tile (Or tiles) you would like to paint and frame them in the view port, Then open NeL Painter.
 
+<!-- This step is reused in painter tutorial -->
 ![nel_painter_cheatsheet.jpg](/nel/3d/painter/nel_painter_cheatsheet.jpg)
 
 ## Attachments:
