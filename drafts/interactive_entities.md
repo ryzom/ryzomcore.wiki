@@ -2,7 +2,7 @@
 title: Interactive Entities
 description: 
 published: true
-date: 2022-03-11T00:12:32.612Z
+date: 2022-03-11T00:12:35.290Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-11T00:12:32.612Z

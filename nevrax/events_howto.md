@@ -2,7 +2,7 @@
 title: How to deal with events
 description: 
 published: true
-date: 2022-03-07T08:40:23.921Z
+date: 2022-03-07T08:40:26.996Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T08:27:26.607Z

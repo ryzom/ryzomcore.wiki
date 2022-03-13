@@ -2,7 +2,7 @@
 title: NLNET Sample: Chat
 description: 
 published: true
-date: 2022-03-08T01:53:27.547Z
+date: 2022-03-08T01:53:30.386Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T01:53:27.547Z

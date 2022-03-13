@@ -2,7 +2,7 @@
 title: Viewing NeL 3D data
 description: 
 published: true
-date: 2022-03-10T07:39:10.178Z
+date: 2022-03-10T07:39:13.066Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T21:30:06.308Z

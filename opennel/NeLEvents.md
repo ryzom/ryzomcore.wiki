@@ -2,7 +2,7 @@
 title: Event classes
 description: 
 published: true
-date: 2022-03-07T13:47:10.447Z
+date: 2022-03-07T13:47:13.364Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T13:47:10.447Z

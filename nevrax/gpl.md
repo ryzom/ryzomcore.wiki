@@ -2,7 +2,7 @@
 title: License
 description: 
 published: true
-date: 2022-03-07T08:39:41.218Z
+date: 2022-03-07T08:39:44.029Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T03:23:44.721Z

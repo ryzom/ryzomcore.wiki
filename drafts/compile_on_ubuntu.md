@@ -2,7 +2,7 @@
 title: Compile on Ubuntu
 description: 
 published: true
-date: 2022-03-06T08:49:13.652Z
+date: 2022-03-08T00:10:17.435Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T12:04:05.149Z

@@ -2,7 +2,7 @@
 title: How to compute and render strings
 description: 
 published: true
-date: 2022-03-07T08:41:47.375Z
+date: 2022-03-07T08:41:50.108Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T07:42:13.622Z

@@ -2,7 +2,7 @@
 title: NeL Whitepaper
 description: 
 published: false
-date: 2022-03-08T20:35:00.301Z
+date: 2022-03-08T20:35:05.753Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T02:36:03.503Z

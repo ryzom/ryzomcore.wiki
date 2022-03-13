@@ -2,7 +2,7 @@
 title: Writing a GSoC proposal
 description: 
 published: true
-date: 2022-03-12T23:50:28.714Z
+date: 2022-03-12T23:50:31.559Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:42:56.904Z

@@ -2,7 +2,7 @@
 title: Setting up
 description: 
 published: true
-date: 2022-03-06T08:50:35.445Z
+date: 2022-03-08T00:08:17.196Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T12:00:58.075Z

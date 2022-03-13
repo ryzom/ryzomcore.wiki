@@ -2,7 +2,7 @@
 title: Manual for Nevrax Macros
 description: 
 published: false
-date: 2022-03-08T20:35:31.289Z
+date: 2022-03-08T20:35:34.066Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T02:57:38.309Z

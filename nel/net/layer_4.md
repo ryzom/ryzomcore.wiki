@@ -2,7 +2,7 @@
 title: Layer 4
 description: Inter-Service Message Management
 published: true
-date: 2022-03-08T05:04:38.413Z
+date: 2022-03-08T05:04:40.971Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:38:45.503Z

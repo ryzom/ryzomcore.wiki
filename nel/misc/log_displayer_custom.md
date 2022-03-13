@@ -2,7 +2,7 @@
 title: Custom Log Displayer
 description: Create your own log displayer
 published: true
-date: 2022-03-07T13:57:19.674Z
+date: 2022-03-07T13:57:22.753Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T13:55:21.852Z

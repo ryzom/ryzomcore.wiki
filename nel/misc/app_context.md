@@ -2,7 +2,7 @@
 title: Application Contexts
 description: 
 published: true
-date: 2022-03-07T11:02:26.813Z
+date: 2022-03-07T11:02:29.749Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:56:36.315Z

@@ -2,7 +2,7 @@
 title: Using the CEGUI Renderer Plugin
 description: 
 published: true
-date: 2022-03-10T11:20:32.792Z
+date: 2022-03-10T11:20:35.754Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T11:02:00.689Z

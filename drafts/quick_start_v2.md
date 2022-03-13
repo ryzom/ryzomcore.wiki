@@ -2,7 +2,7 @@
 title: Quick Start v2 Notes
 description: 
 published: true
-date: 2022-03-08T00:25:25.741Z
+date: 2022-03-08T00:25:28.346Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-22T00:53:37.946Z

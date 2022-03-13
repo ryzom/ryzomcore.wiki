@@ -2,7 +2,7 @@
 title: Caching time critical data
 description: 
 published: true
-date: 2022-03-08T19:42:10.764Z
+date: 2022-03-08T19:42:13.602Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T19:42:10.764Z

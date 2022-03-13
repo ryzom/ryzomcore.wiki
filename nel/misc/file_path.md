@@ -2,7 +2,7 @@
 title: File and Path Management
 description: 
 published: true
-date: 2022-03-07T10:51:24.911Z
+date: 2022-03-07T10:51:27.679Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:51:24.911Z

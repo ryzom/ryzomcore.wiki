@@ -2,7 +2,7 @@
 title: Werewolf
 description: Ironic Entertainment
 published: true
-date: 2022-03-10T11:07:50.757Z
+date: 2022-03-10T11:07:53.623Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T11:07:50.756Z

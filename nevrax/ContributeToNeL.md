@@ -2,7 +2,7 @@
 title: How to contribute to NeL
 description: 
 published: true
-date: 2022-03-07T08:40:03.887Z
+date: 2022-03-07T08:40:06.855Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T22:14:52.859Z

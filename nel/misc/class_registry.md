@@ -2,7 +2,7 @@
 title: Class Registry
 description: 
 published: true
-date: 2022-03-07T11:15:54.153Z
+date: 2022-03-07T11:15:57.014Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T11:03:19.799Z

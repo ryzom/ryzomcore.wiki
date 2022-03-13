@@ -2,7 +2,7 @@
 title: Introduction For The 3D Studio Max Plugins
 description: 
 published: true
-date: 2022-03-10T11:33:04.889Z
+date: 2022-03-10T11:33:08.042Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T11:33:04.889Z

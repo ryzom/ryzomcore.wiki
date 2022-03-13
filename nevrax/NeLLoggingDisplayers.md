@@ -2,7 +2,7 @@
 title: Creating Custom Logging Displayers
 description: 
 published: true
-date: 2022-03-07T08:40:34.150Z
+date: 2022-03-07T08:40:37.098Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T08:26:31.271Z

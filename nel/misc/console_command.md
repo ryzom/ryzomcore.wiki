@@ -2,7 +2,7 @@
 title: Console Commands
 description: 
 published: true
-date: 2022-03-07T11:04:51.648Z
+date: 2022-03-07T11:04:54.362Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T11:04:51.648Z

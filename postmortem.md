@@ -2,7 +2,7 @@
 title: Nevrax Postmortems
 description: 
 published: true
-date: 2022-03-10T11:30:59.777Z
+date: 2022-03-10T11:31:02.641Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-19T02:03:32.509Z

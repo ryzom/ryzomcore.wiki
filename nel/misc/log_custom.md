@@ -2,7 +2,7 @@
 title: Custom Logging
 description: 
 published: true
-date: 2022-03-07T13:54:31.602Z
+date: 2022-03-07T13:54:34.431Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T11:04:17.869Z

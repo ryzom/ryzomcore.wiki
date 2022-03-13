@@ -2,7 +2,7 @@
 title: Basic Architecture of the Ryzom Services
 description: 
 published: true
-date: 2022-03-08T23:37:50.251Z
+date: 2022-03-08T23:37:53.575Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T23:37:50.251Z

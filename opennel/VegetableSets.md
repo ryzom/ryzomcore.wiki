@@ -2,7 +2,7 @@
 title: Tile Bank Part 3
 description: 
 published: true
-date: 2022-03-10T11:39:37.967Z
+date: 2022-03-10T11:39:40.587Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T11:39:37.967Z

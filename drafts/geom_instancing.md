@@ -2,7 +2,7 @@
 title: Instancing using Geometry programs
 description: 
 published: true
-date: 2022-03-08T22:37:34.666Z
+date: 2022-03-08T22:37:37.258Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T22:37:34.666Z

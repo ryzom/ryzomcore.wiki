@@ -2,7 +2,7 @@
 title: Basic operation of Object Viewer
 description: 
 published: true
-date: 2022-03-12T06:42:41.427Z
+date: 2022-03-12T06:42:44.115Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-12T06:26:23.045Z

@@ -2,7 +2,7 @@
 title: Introduction to the NeL Plugins for 3ds Max
 description: 
 published: true
-date: 2022-03-08T20:23:27.860Z
+date: 2022-03-08T20:23:30.509Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T19:52:00.588Z

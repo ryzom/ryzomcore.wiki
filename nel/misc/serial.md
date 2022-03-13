@@ -2,7 +2,7 @@
 title: Serialization
 description: 
 published: true
-date: 2022-03-07T10:54:51.996Z
+date: 2022-03-07T10:54:54.655Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:54:33.905Z

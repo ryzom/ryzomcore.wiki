@@ -2,7 +2,7 @@
 title: NeL Net
 description: Network Library
 published: true
-date: 2022-03-08T08:27:31.012Z
+date: 2022-03-08T08:27:33.792Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:00:35.028Z

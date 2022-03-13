@@ -2,7 +2,7 @@
 title: GPU Program
 description: 
 published: true
-date: 2022-03-08T22:40:40.118Z
+date: 2022-03-08T22:40:42.852Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T22:40:40.118Z
