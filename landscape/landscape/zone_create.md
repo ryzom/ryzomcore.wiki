@@ -2,7 +2,7 @@
 title: How to create a NeL zone
 description: 
 published: true
-date: 2022-03-13T02:02:43.415Z
+date: 2022-03-13T02:11:09.161Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T01:55:40.821Z
@@ -187,3 +187,6 @@ It appears five step to buid data. Let s go take a look to them.
 10. Save client.cfg
 11. Run snowball.exe and enjoy !!!
 
+# Credits
+
+* Jean Philippe Neuser
