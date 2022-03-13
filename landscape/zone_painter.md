@@ -2,7 +2,7 @@
 title: Painting the landscape texture placement
 description: 
 published: true
-date: 2022-03-13T10:18:26.561Z
+date: 2022-03-13T22:01:17.694Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T03:20:11.647Z
@@ -73,3 +73,7 @@ NeL Object Painter Window
 |Paint With Tiles|F1|
 |Paint With Colour|F2|
 |Large Paintbrush|F5|
+
+## Cheat Sheet
+
+![nel_painter_cheatsheet.jpg](/nel/3d/painter/nel_painter_cheatsheet.jpg)
