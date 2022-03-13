@@ -2,7 +2,7 @@
 title: Graphics
 description: 
 published: true
-date: 2022-03-13T07:15:09.904Z
+date: 2022-03-13T07:22:12.703Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
@@ -22,14 +22,14 @@ The Ryzom world was originally built using 3ds Max 3.1 CS as the 3D modeling sof
 
 Characters, consisting of either one model or multiple models with a common interface, can be animated using a skeleton, as well as using morph targets. A multi-resolution-mesh algorithm takes care of smooth LOD balancing, to allow for battles between a large number of players and creatures.
 
-> TODO
+> Todo.
 {.is-danger}
 
 ### Shader material effects
 
 Using the NeL Material plugin, several special effects such as cube map reflections and a water shader can be configured. A wide selection of material parameters can also be animated to create waterfall effects, for example.
 
-> TODO
+> Todo.
 {.is-danger}
 
 ## Other 3D Software
