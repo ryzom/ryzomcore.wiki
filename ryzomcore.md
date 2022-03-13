@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-13T03:30:44.956Z
+date: 2022-03-13T07:14:01.108Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -69,7 +69,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 
 ## Landscape Creation
 [Landscape-Texture-Constraints_9404471](Landscape-Texture-Constraints_9404471) duplicate of multiple articles, need to check
-[Vegtable-Sets-Information_19365913](Vegtable-Sets-Information_19365913)
+[Vegtable-Sets-Information_19365913](Vegtable-Sets-Information_19365913) ➜ [Adding microvegetation sets](/landscape/veget_set)
 [Creating-A-Tile-Bank_884912](Creating-A-Tile-Bank_884912)
 [Diffuse-tiles_19365942](Diffuse-tiles_19365942) ➜ How to create tiling textures
 
