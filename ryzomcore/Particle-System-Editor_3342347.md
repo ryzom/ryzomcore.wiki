@@ -1,101 +1,77 @@
 ---
-title: Particle-System-Editor_3342347
+title: Object Viewer Qt Particle System Editor
 description: 
 published: true
-date: 2022-03-14T02:18:47.380Z
+date: 2022-03-14T02:25:50.501Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:46:33.008Z
 ---
 
-Ryzom Core : Particle System Editor  
-
-1.  [Ryzom Core](index.html)
-2.  [Ryzom Core Home](Ryzom-Core-Home_360451.html)
-3.  [Tutorials](Tutorials_24248365.html)
-4.  [Reference Guides](Reference-Guides_884854.html)
-
-# Ryzom Core : Particle System Editor
-
-Created by DzmitryK, last modified on Dec 28, 2012
-
-## Describes
-
 Most game projects use special effects such as: smoke, rain, snow, fire, explosions, magic fx, etc. To create these special effects it is convenient to use a [particle system](http://en.wikipedia.org/wiki/Particle_system). Ryzom Core using the NeL engine provides a special editor called Object Viewer to create particle systems.  
 When working with particle systems it is useful to know the following terms:
 
-### Attribute maker
+# Attribute maker
 
 Attrib maker edition widget - attribute maker is the object that can produce an attribute following some rule. This allow, for example, creation of a color gradient, or color flicker, size strectching and so on...
 
 Constant value
 
--   Float
--   Integer
--   Color
--   Basis
+* Float
+* Integer
+* Color
+* Basis
 
 Scheme
 
--   Type
+* Type
+* Float
+  * Value blender  
+  * Values gradient  
+  * Curve  
+  * Value computed from emitter  
+  * Binary operator
+    * Arg 1/2  
+    * Operator  
+    * Arg1  
+    * Arg2  
+    * Modulate  
+    * Add  
+    * Subtract
+* Unsigned integer (link to float param)
+* Color
+  * Color sampled blender  
+  * Color gradient  
+  * Color exact blender (unused?)  
+  * Value computed from emitter  
+  * Binary operator  
+  * Texture grouped
+* PlaneBasis
+  * Basis gradient  
+  * Follow path  
+  * Projection plane  
+  * No projection  
+  * XY plane  
+  * XZ plane  
+  * YZ plane  
+  * Spinner  
+  * Value computed from emitter  
+  * Binary operator
+* Source
+  * Date  
+  * Position  
+  * Inverse mass  
+  * Speed  
+  * Random  
+  * User parameter  
+  * LOD  
+  * Square LOD  
+  * Clamped LOD  
+  * Clamped square LOD
+* Input multiplier
+* Clamp
 
-> Float
-> 
-> > Value blender  
-> > Values gradient  
-> > Curve  
-> > Value computed from emitter  
-> > Binary operator
-> > 
-> > > Arg 1/2  
-> > > Operator  
-> > > Arg1  
-> > > Arg2  
-> > > Modulate  
-> > > Add  
-> > > Subtract
-> 
-> Unsigned integer (link to float param)
-> 
-> Color
-> 
-> > Color sampled blender  
-> > Color gradient  
-> > Color exact blender (unused?)  
-> > Value computed from emitter  
-> > Binary operator  
-> > Texture grouped
-> 
-> PlaneBasis
-> 
-> > Basis gradient  
-> > Follow path  
-> > Projection plane  
-> > No projection  
-> > XY plane  
-> > XZ plane  
-> > YZ plane  
-> > Spinner  
-> > Value computed from emitter  
-> > Binary operator
-
--   Source
-
-> Date  
-> Position  
-> Inverse mass  
-> Speed  
-> Random  
-> User parameter  
-> LOD  
-> Square LOD  
-> Clamped LOD  
-> Clamped square LOD
-
--   Input multiplier
--   Clamp
-
-### Workspace
+# Workspace
 
 Container for the particle systems.Has the following actions available:
 
@@ -108,7 +84,7 @@ Insert
 New  
 Reset
 
-### Animation Dialog
+# Animation Dialog
 
 Play/Stop - ...  
 Loop - ...  
@@ -118,7 +94,7 @@ Display helpers - ...
 *Enable auto count* - In this mode, when a particle is spawned, it is guaranteed to be created. Particle arrays are resized accordingly. This helps to tune the size of arrays that contain particles. This is well adapted for editing, but shouldn't be used at runtime because array reallocation costs much performance. When the system is modified by the user, he should click 'Reset auto count' button, so that the array will match the current number of particles. This is useful if the user modified the system causing a decrease in particle number.  
 Reset auto count - ...
 
-### Particles of system
+# Particles of system
 
 **Integration**  
 Enable load balancing - ...  
@@ -203,7 +179,7 @@ This delay is updated when:
 Link to skeleton - ...  
 Unlink - ...
 
-### Located
+# Located
 
 Represents any kind of object that has a position in the world and belongs to a particle system. A located doesn't do anything by itself. You must bind objects to it, such as a particle, a force and so on. Note that a located holds all instances of a object of one type (force, emitter, particles or both...), not only one. Instance of these types are created by emmiters or manually by the user. Not sharable accross systems.
 
@@ -225,7 +201,7 @@ Set current count particles - ...
 **Particle mass**  
 *Value mass* - Set the mass of locateds.
 
-### Emitter
+# Emitter
 
 Generate particles.
 
@@ -271,7 +247,7 @@ Note: this has no effect if the emission period is 0 (which means emit at each f
 *Emission quantity* - Sets the number of particles to be generated at once.  
 *Strength modulation* - Sets a speed modulation for the emitter.
 
-### Particle
+# Particle
 
 A single particle\\mesh in the system.
 
@@ -443,7 +419,7 @@ Types of mesh:
     Speed  
     Acceleration
 
-### Force
+# Force
 
 Description missing
 
@@ -467,7 +443,7 @@ Types of zones:
 8.  *Magnetic* - A magnetic field that has the given direction.  
     Direction
 
-### Collision zone
+# Collision zone
 
 This is a kind of specialized force, and it has an attached list of the targets. Not sharable accross systems.
 
@@ -488,7 +464,7 @@ Targets
 
 *Bounce factor* - Only valid if the behaviour is set to bounce...
 
-### Light
+# Light
 
 Dynamic light created by a particle system.
 
@@ -496,7 +472,7 @@ Color light - ...
 *Attenuation start* - Radius for attenuation start, must be > 0 (TODO, OVQT Bug: OVQT do not check (> 0))  
 *Attenuation end* - Radius for attenuation end.
 
-### Sound
+# Sound
 
 Description missing
 
@@ -509,7 +485,7 @@ Sound pitch - ...
 *Emission percent* - Percent of sound emission. If set to 1, it tries to emit all sounds.  
 Sound volume - ...
 
-### Instanciate
+# Instanciate
 
 Description missing
 
@@ -519,14 +495,13 @@ Scale - ...
 Direction - ...  
 Scale X/Y/Z - ...
 
-## Examples of creating a particle system
+# Examples of creating a particle system
 
-## Videos
+# Videos
 
-## Videos
+# Videos
 
-**Ryzom Core: NeL - Force field (tempestintheaether.org)  
-**
+**Ryzom Core: NeL - Force field (tempestintheaether.org)**
 
 **Ryzom Core: Object Viewer Qt - Turbulence force**
 
@@ -536,6 +511,6 @@ Scale X/Y/Z - ...
 
 **Ryzom Core: Object Viewer Qt - Particle System Demo**
 
-Document generated by Confluence on Nov 24, 2019 20:19
+# Credits
 
-[Atlassian](http://www.atlassian.com/)
+* DzmitryK
