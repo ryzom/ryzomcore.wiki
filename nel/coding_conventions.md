@@ -2,7 +2,7 @@
 title: Coding Conventions
 description: 
 published: true
-date: 2022-03-14T09:49:42.539Z
+date: 2022-03-14T09:59:10.995Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:40:20.851Z
@@ -98,6 +98,7 @@ All elements will be in their own namespace, which is short, in all uppercase, a
 The following conventions are applied to names within these namespaces:
 
 -   All names must include one or more english words which have relevance to the entity being named. If multiple words are used for a more descriptive naming, all words begin with an uppercase letter, the underscore character is not used to separate words (e.g. `Word`, `FullWord`, `ComplexQualifiedWord`)
+-   Common abbreviations may be fully capitalized. However, abbreviations should not be separated by underscores (e.g. `IOBuffer`, `io_buffer.h`)
 -   **Class methods** start with a lowercase character, e.g. `load()`, `store()`, `giveMoney()`
 -   **Public attributes** of a class start with an uppercase, e.g. `Layer`, `Set`, `ResourceType`
 -   **Private or protected member variables** of a class are prefixed with **m_**, e.g. `m_Driver` (using `_` as a prefix is outdated, and prohibited)
@@ -118,7 +119,17 @@ Note that there is no difference between variables and constants.
 
 A strong suggestion is to set your tabulation marks to 4 characters, rather than the usual 8. Indentation is always done using tabulations, never with spaces. Make sure your text editor does not replace tabulations with spaces.
 
-If possible, function, members and variable lists should align the first character of all their names.
+Avoid aligning variable types and names, as well as any other unnecessary alignments. If it is needed to align code for readability (e.g. structured constant data), use spaces instead of tabs for strict alignment, and surround the code with guards to turn off any auto-formatting.
+
+```c++
+uint8 data[] = {
+// clang-format off
+      0,   1,   2,   4
+     12,  14,  16,  18
+    204, 208, 212, 216
+// clang-format on
+};
+```
 
 ## Braces
 
