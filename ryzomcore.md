@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-14T02:14:15.372Z
+date: 2022-03-14T02:31:34.588Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -51,7 +51,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Converting-Assets-to-COLLADA_19365975](Converting-Assets-to-COLLADA_19365975) ➜ [Convert NeL Material to Standard (Legacy) material](/graphics/convert_stdmtl)
 [Object-Viewer-Qt_884885](Object-Viewer-Qt_884885) ➜ [Features](/graphics/ovqt)
 [Object-Viewer_884883](Object-Viewer_884883) ➜ [Basic operation of Object Viewer](/graphics/object_viewer)
-[Particle-System-Editor_3342347](Particle-System-Editor_3342347)
+[Particle-System-Editor_3342347](Particle-System-Editor_3342347) ➜ [Particle Editor](/graphics/ovqt/particle_editor)
 [Particle-System_15073317](Particle-System_15073317) ➜ [Creating particle systems using Object Viewer](/graphics/particle_system)
 [Using-Max-Assets_9404477](Using-Max-Assets_9404477) Duplicate
 [Using-MAX-Plugins_15073369](Using-MAX-Plugins_15073369) ➜ [Introduction to the NeL Plugins for 3ds Max](/graphics/plugin_max)
