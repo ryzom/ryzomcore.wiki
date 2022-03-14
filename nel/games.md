@@ -2,7 +2,7 @@
 title: Games
 description: Games created using NeL or the Ryzom Core
 published: true
-date: 2022-03-14T13:30:21.301Z
+date: 2022-03-14T13:30:56.823Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:56:41.916Z
@@ -39,7 +39,7 @@ Web: https://web.archive.org/web/20070202030818/http://www.woh.com.cn/
 
 ## Ryzom Ring (R²)
 
-Editor to create player-made scenarios in Ryzom, released in 2006 by Nevrax. Shut down by Winch Gate.
+Editor to create player-made scenarios in The Saga of Ryzom, released in 2006 by Nevrax as a free expansion pack. Shut down by Winch Gate.
 
 Included with the Ryzom Core source code, and live on the public Ryzom Core test servers.
 
