@@ -2,7 +2,7 @@
 title: Documentation
 description: 
 published: true
-date: 2022-03-10T08:39:22.579Z
+date: 2022-03-14T02:44:13.650Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T01:12:37.825Z
@@ -85,7 +85,7 @@ Channel: ~~#nel~~
 * [Net Layer 1](NeLNetLayer1)
 * [Net Layer 6 aka Module Layer](NeLNetLayer6)
 
-# NeL 3d Library
+# NeL 3d Library ✓
 
 * [Features](features_nel_3d) <!-- NeL3D -->
 * [NeL 3D overview](3d_overview) <!-- NeL3D -->
@@ -99,14 +99,14 @@ Channel: ~~#nel~~
 * [Shapes](NelShapes)
 * [Caching Time Critical Data](CachingTimeCriticalData)
 
-## 3DSMax Exporting
+## 3DSMax Exporting ✓
 
 * [Introduction For The 3D Studio Max Plugins](NeL3DSMAXPlugins)
 * [Creating A Landscape Using the Neverborn Create Matrix](CreatingALandscape)
 * [Creating Landscape using 3DSMAX](NeLCreateLandscacpe)
 * [Painting A Landscape](PaintingALandscape)
 
-## Tilebank
+## Tilebank ✓
 
 * [The tile banks used in NeL landscape](tile_bank) ★★★ <!-- TileBank --> <!-- TileSet -->
 * [Tilebank Part 1 ](TileTextures): Creating textures
@@ -127,7 +127,7 @@ Channel: ~~#nel~~
 
 # NeL AI Library
 
-* [Features](features_nel_ai) ★
+* [Features](features_nel_ai) ★ <!-- Move to drafts/trash -->
 
 # NeL PACS Library
 
