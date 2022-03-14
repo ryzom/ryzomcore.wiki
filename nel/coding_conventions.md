@@ -2,7 +2,7 @@
 title: Coding Conventions
 description: 
 published: true
-date: 2022-03-14T12:05:58.254Z
+date: 2022-03-14T12:07:08.312Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:40:20.851Z
@@ -217,7 +217,7 @@ Variable names must not be verbs. Do not include **get** as part of the getter f
 size_t size(); // Okay
 void setSize(size_t size); // Okay
 void size(size_t size); // Not okay. Ambigious usage of size as a verb
-void resize(size_t size); // Not okay as a setter, implies a complex resizing operation
+void resize(size_t size); // Not okay as a simple setter, implies a complex resizing operation
 ```
 
 ## Booleans
