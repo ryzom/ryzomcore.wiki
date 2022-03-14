@@ -2,7 +2,7 @@
 title: How to compute and render text
 description: 
 published: true
-date: 2022-03-14T04:11:28.516Z
+date: 2022-03-14T04:11:48.769Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-14T04:10:16.141Z
@@ -12,7 +12,7 @@ A character is displayed using a CTextureFont. To avoid creating a new CTextureF
 
 It can then render the string through a driver (IDriver).
 
-# Font rendering
+# Documentation
 
 ## CTextureFont
 
@@ -84,7 +84,7 @@ The others are:
 
 ![font.svg](/nel/3d/font.svg)
 
-## Example
+# Example
 
 Here is an example generating and rendering a string:
 
