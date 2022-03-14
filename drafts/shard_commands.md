@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2022-03-14T13:35:33.267Z
+date: 2022-03-14T13:37:42.631Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -291,30 +291,27 @@ Change a variable of a player: `changeVar <var> <val>`
 
 @startuml
 SH -d-> SHF
+SHF -d-> SHFD
+SHFD -d-> SHFDA
+SHFDA -d-> SHFDAE
+SHFDAE -d-> SHFDAEM
+SHF -d-> SHFF
+SHFF -d-> SHFFA
+SHFFA -d-> SHFFAE
+SHFFAE -d-> SHFFAEM
+SHF -d-> SHFJ
+SHFJ -d-> SHFJA
+SHFJA -d-> SHFJAE
+SHFJAE -d-> SHFJAEM
+SHF -d-> SHFL
+SHFL -d-> SHFLA
+SHFLA -d-> SHFLAE
+SHFLAE -d-> SHFLAEM
+SHF -d-> SHFP
+SHFP -d-> SHFPA
+SHFPA -d-> SHFPAE
+SHFPAE -d-> SHFPAEM
 @enduml
-
-- SH
-- SHF
-- SHFD
-- SHFDA
-- SHFDAE
-- SHFDAEM
-- SHFF
-- SHFFA
-- SHFFAE
-- SHFFAEM
-- SHFJ
-- SHFJA
-- SHFJAE
-- SHFJAEM
-- SHFL
-- SHFLA
-- SHFLAE
-- SHFLAEM
-- SHFP
-- SHFPA
-- SHFPAE
-- SHFPAEM
 
 ### Magic
 
