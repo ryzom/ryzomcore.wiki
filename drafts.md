@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2022-03-13T10:21:37.709Z
+date: 2022-03-14T02:35:45.524Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -56,6 +56,9 @@ dateCreated: 2020-11-15T23:25:22.912Z
 * [Feature Wishlist](feature_wishlist)
 * [NeL Material](nel_material)
 * [Deploying NeL+NeLNS+Snowballs on Ubuntu 7.10](deploying_snowballs_ubuntu7)
+* [MP Generator](mp_generator)
+* [Pushing to production](mise_en_prod)
+* [Specs of the stat tool](specs_stat_query)
 
 # Recycle Bin
 
