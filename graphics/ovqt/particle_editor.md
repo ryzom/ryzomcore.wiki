@@ -2,7 +2,7 @@
 title: Object Viewer Qt Particle System Editor
 description: 
 published: true
-date: 2022-03-14T02:25:50.501Z
+date: 2022-03-14T02:28:11.373Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:46:33.008Z
@@ -205,7 +205,7 @@ Set current count particles - ...
 
 Generate particles.
 
-![](http://dev.ryzom.com/attachments/1461/emitters.png)
+![emitters.png](/nel/3d/ovqt/emitters.png)
 
 Types of emitters:
 
@@ -447,7 +447,7 @@ Types of zones:
 
 This is a kind of specialized force, and it has an attached list of the targets. Not sharable accross systems.
 
-![](http://dev.ryzom.com/attachments/1460/zones.png)
+![zones.png](/nel/3d/ovqt/zones.png)
 
 Types of zones:
 
@@ -497,19 +497,19 @@ Scale X/Y/Z - ...
 
 # Examples of creating a particle system
 
-# Videos
-
-# Videos
-
-**Ryzom Core: NeL - Force field (tempestintheaether.org)**
+## Videos
 
 **Ryzom Core: Object Viewer Qt - Turbulence force**
+https://www.youtube.com/watch?v=plpwJ5vzIXY
 
 **Ryzom Core: Object Viewer Qt - Particles editor**
+https://www.youtube.com/watch?v=NEkjPbCR-j8
 
 **Ryzom Core: Object Viewer Qt - Particle System Texture Animation**
+https://www.youtube.com/watch?v=TDG22yRY9lY
 
 **Ryzom Core: Object Viewer Qt - Particle System Demo**
+https://www.youtube.com/watch?v=26ZN2Mki42E
 
 # Credits
 
