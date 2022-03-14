@@ -2,16 +2,11 @@
 title: NeLNS (Nevrax Library Network Services)
 description: 
 published: false
-date: 2022-03-08T20:36:47.330Z
+date: 2022-03-14T02:36:26.595Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T07:14:51.997Z
 ---
-
-> Date: 10/25/2001
-{.is-info}
-
-# Introduction
 
 This documentation describes Nevrax NeL Network Services, a set of services built on the top of NeL. One service is usually one process. A service class must be or inherit from NLNET::IService. Report to NeL documents for further information.
 
