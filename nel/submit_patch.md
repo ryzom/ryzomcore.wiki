@@ -2,11 +2,14 @@
 title: How to submit a patch
 description: 
 published: true
-date: 2022-03-14T10:50:54.740Z
+date: 2022-03-14T10:52:52.160Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-14T10:41:29.429Z
 ---
+
+> Todo.
+{.is-danger}
 
 # Formatting
 
