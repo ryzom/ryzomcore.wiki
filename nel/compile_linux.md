@@ -2,7 +2,7 @@
 title: Compile NeL using GCC on Linux
 description: 
 published: true
-date: 2022-03-13T09:05:38.428Z
+date: 2022-03-13T09:05:40.987Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:08:48.686Z

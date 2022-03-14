@@ -2,7 +2,7 @@
 title: Notes on transition tiles
 description: 
 published: true
-date: 2022-03-13T05:18:48.485Z
+date: 2022-03-13T05:18:51.279Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T05:18:48.485Z
