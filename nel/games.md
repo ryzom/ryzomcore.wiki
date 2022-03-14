@@ -2,7 +2,7 @@
 title: Games
 description: Games created using NeL or the Ryzom Core
 published: true
-date: 2022-03-10T11:07:54.945Z
+date: 2022-03-14T13:30:21.301Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:56:41.916Z
@@ -36,6 +36,12 @@ Technical demo for NeL. Developed in 2003 by Nevrax.
 Tank shooting game. Commercially developed and published by a Chinese company called *Ice Game* around 2004. Did not honor the GPL. No longer available.
 
 Web: https://web.archive.org/web/20070202030818/http://www.woh.com.cn/
+
+## Ryzom Ring (R²)
+
+Editor to create player-made scenarios in Ryzom, released in 2006 by Nevrax. Shut down by Winch Gate.
+
+Included with the Ryzom Core source code, and live on the public Ryzom Core test servers.
 
 # Canceled or on hold
 
