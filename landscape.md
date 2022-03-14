@@ -2,13 +2,13 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-14T02:09:01.773Z
+date: 2022-03-14T02:18:10.383Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
 ---
 
-# NeL Creation Tools
+# Creation Tools
 
 ## NeL Tile Editor
 
@@ -62,6 +62,8 @@ NeL offers several features specific to rendering trees, such as radial normals 
 * [Rendering the billboard LOD for vegetation](lod_vegetations)
 
 For microvegetation, see the Tile Editor above.
+
+# Ligo Brick Tools
 
 ## World Editor
 
