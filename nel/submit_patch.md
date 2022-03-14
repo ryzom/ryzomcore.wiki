@@ -2,16 +2,30 @@
 title: How to submit a patch
 description: 
 published: true
-date: 2022-03-14T10:55:10.211Z
+date: 2022-03-14T11:20:57.801Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-14T10:41:29.429Z
 ---
 
-> Todo.
-{.is-danger}
+# Steps to create a Pull Request
 
-# Formatting
+<!-- Todo. Separate these into titles, add explanation and images with SourceTree and command line git example. -->
+
+* Fork the project on GitHub.
+* Add the forked project to your repository remotes.
+* Create a new branch.
+* Add your changes to a new commit in your new branch.
+* Push your new branch to your forked repository.
+* Create a pull request from the GitHub interface.
+
+# Commit guidelines
+
+## Basic rules
+
+* Commit early and often
+
+## Formatting
 
 Any newly written code should follow the [coding conventions](./coding_conventions). However, as not all existing code follows these strictly yet, small patches may opt to follow the existing style of surrounding code to maintain readability.
 
