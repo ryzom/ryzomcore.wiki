@@ -2,7 +2,7 @@
 title: Coding Conventions
 description: 
 published: true
-date: 2022-03-14T10:13:46.112Z
+date: 2022-03-14T10:21:29.323Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:40:20.851Z
@@ -146,6 +146,46 @@ class CDummy
         }
     }
 };
+```
+
+## Whitespace
+
+* Spaces before opening brackets and after closing brackets, only when preceeded or followed by an operator or keyword.
+* No spaces between multiple opening brackets. No spaces between multiple closing brackets.
+* No spaces after an opening bracket. No spaces before a closing bracket.
+* No spaces between empty brackets, except space between empty curly brackets.
+* Space after a comma, no space before a comma. Space after a semicolon, no space before a semicolon.
+* No space between unary operators and literals or variables.
+* Space between binary operators and literals or variables.
+* No spaces surrounding dot and arrow operators.
+* Space surrounding arrow symbol for lambda.
+* No space before the round starting bracket of a function call.
+* No whitespace after the last character on a line.
+* Indentation for definitions goes after the hash.
+* Pointer and reference marker belong to the variable name, so no space between them either.
+* Scope opening brackets go on a new line.
+* Opening brackets that are part of an expression, such as an array or lambda, do not go on a new line.
+
+```c++
+#ifdef NL_OS_WINDOWS
+#  define NL3D_FIX_BUG
+#endif
+void function(const char *str, const std::string &s, char *const buffer)
+{
+    if (str[0] && s.c_str()[0])
+    {
+        auto lambda = [b = buffer]() -> void {
+            b[0] = (1 + b[0]);
+        });
+    }
+    char *stringArray[] = {
+        "Hello",
+        "World"
+    };
+    int numberArray[] = { 0, 1, 2, 3 };
+    std::vector<int> vec;
+    vec.push_back(std::min<int>(numberArray[0], 50));
+}
 ```
 
 ## Comments
