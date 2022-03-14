@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2022-03-08T00:21:42.571Z
+date: 2022-03-14T13:35:33.267Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -288,6 +288,10 @@ Change a variable of a player: `changeVar <var> <val>`
 - SFR2ARM
 
 ### Harvest
+
+@startuml
+SH -d-> SHF
+@enduml
 
 - SH
 - SHF
