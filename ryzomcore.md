@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-13T22:09:39.479Z
+date: 2022-03-14T02:14:15.372Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -49,7 +49,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 ## Graphics (Graphics Creation (making ,editing, exporting)) (NeL - Basics)
 [3ds-Max-on-Linux_25460750](3ds-Max-on-Linux_25460750) ➜ [3ds Max 9 on Linux using Wine](/graphics/max9_linux_wine)
 [Converting-Assets-to-COLLADA_19365975](Converting-Assets-to-COLLADA_19365975) ➜ [Convert NeL Material to Standard (Legacy) material](/graphics/convert_stdmtl)
-[Object-Viewer-Qt_884885](Object-Viewer-Qt_884885)
+[Object-Viewer-Qt_884885](Object-Viewer-Qt_884885) ➜ [Features](/graphics/ovqt)
 [Object-Viewer_884883](Object-Viewer_884883) ➜ [Basic operation of Object Viewer](/graphics/object_viewer)
 [Particle-System-Editor_3342347](Particle-System-Editor_3342347)
 [Particle-System_15073317](Particle-System_15073317) ➜ [Creating particle systems using Object Viewer](/graphics/particle_system)
