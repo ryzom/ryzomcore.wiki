@@ -1,8 +1,8 @@
 ---
-title: Create and render a custom mesh node
+title: Create and render a custom mesh type
 description: 
 published: true
-date: 2022-03-13T12:05:29.019Z
+date: 2022-03-14T01:42:57.294Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:41:54.258Z
