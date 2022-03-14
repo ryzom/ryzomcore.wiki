@@ -1,8 +1,8 @@
 ---
 title: MP Generator
 description: 
-published: false
-date: 2022-03-14T02:32:59.229Z
+published: true
+date: 2022-03-14T03:26:18.680Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T02:24:38.768Z
