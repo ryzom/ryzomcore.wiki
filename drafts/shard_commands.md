@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2022-03-14T13:37:42.631Z
+date: 2022-03-14T13:41:11.358Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -290,6 +290,28 @@ Change a variable of a player: `changeVar <var> <val>`
 ### Harvest
 
 @startuml
+label SH
+label SHF
+label SHFD
+label SHFDA
+label SHFDAE
+label SHFDAEM
+label SHFF
+label SHFFA
+label SHFFAE
+label SHFFAEM
+label SHFJ
+label SHFJA
+label SHFJAE
+label SHFJAEM
+label SHFL
+label SHFLA
+label SHFLAE
+label SHFLAEM
+label SHFP
+label SHFPA
+label SHFPAE
+label SHFPAEM
 SH -d-> SHF
 SHF -d-> SHFD
 SHFD -d-> SHFDA
