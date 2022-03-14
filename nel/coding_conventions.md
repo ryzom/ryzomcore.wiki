@@ -2,7 +2,7 @@
 title: Coding Conventions
 description: 
 published: true
-date: 2022-03-14T10:24:03.580Z
+date: 2022-03-14T10:28:04.812Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:40:20.851Z
@@ -100,6 +100,7 @@ The following conventions are applied to names within these namespaces:
 -   All names must include one or more english words which have relevance to the entity being named. If multiple words are used for a more descriptive naming, all words begin with an uppercase letter, the underscore character is not used to separate words (e.g. `Word`, `FullWord`, `ComplexQualifiedWord`)
 -   Common abbreviations may be fully capitalized. However, abbreviations should not be separated by underscores (e.g. `IOBuffer`, `io_buffer.h`)
 -   **Class methods** start with a lowercase character, e.g. `load()`, `store()`, `giveMoney()`
+-   **Private methods** are prefixed with **p_**, e.g. `p_refreshPosition()`
 -   **Public attributes** of a class start with an uppercase, e.g. `Layer`, `Set`, `ResourceType`
 -   **Private or protected member variables** of a class are prefixed with **m_**, e.g. `m_Driver` (using `_` as a prefix is outdated, and prohibited)
 -   **Local variables and parameters** start with a lowercase letter, e.g. `size`, `x`, `i`, `meshInstance`
