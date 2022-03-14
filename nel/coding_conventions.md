@@ -2,7 +2,7 @@
 title: Coding Conventions
 description: 
 published: true
-date: 2022-03-14T09:47:15.130Z
+date: 2022-03-14T09:49:42.539Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:40:20.851Z
@@ -107,7 +107,7 @@ The following conventions are applied to names within these namespaces:
 -   **Iterators** start with the prefix **It** (uppercase I, lowercase t), then the name starting with an uppercase letter, e.g. `ItTexture`
 -   Other types, enums and the like are prefixed with an uppercase **T**, then the name.
 -   **Globals function and values** are prefixed by their namespace values, then follow the standard conventions, e.g. `NLMISC::createAttribute()`
--   **Exported C symbols** are prefixed by their namespace with an underscore, then follow conventions, e.g. `NL3D_libraryVersion()`
+-   **Exported C symbols** are prefixed by their namespace with an underscore replacing double colons, then following the same conventions, e.g. `NL3D_libraryVersion()`, `NL3D_UDriver_create()`
 -   **Preprocessor constants** are in full uppercase, and consist of the namespace, an underscore character, then a name, with underscores as separators, e.g. `NLNET_MACRO`, `NL_OS_UNIX`
 
 Note that there is no difference between variables and constants.
