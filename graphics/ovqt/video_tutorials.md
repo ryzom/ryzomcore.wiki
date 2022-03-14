@@ -2,11 +2,13 @@
 title: NeL Object Viewer Qt Graphics Video Tutorials
 description: 
 published: true
-date: 2022-03-14T02:11:07.489Z
+date: 2022-03-14T02:11:25.163Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-14T02:06:30.901Z
 ---
+
+<!-- Todo: Save videos to CDN and embed streaming -->
 
 ## Ryzom Core: Object Viewer Qt - Particles Editor
 https://www.youtube.com/watch?v=NEkjPbCR-j8
