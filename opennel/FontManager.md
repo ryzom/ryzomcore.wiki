@@ -2,7 +2,7 @@
 title: Font Manager
 description: 
 published: true
-date: 2022-03-10T10:53:42.177Z
+date: 2022-03-14T04:05:25.963Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T10:53:39.311Z
@@ -103,6 +103,10 @@ displayDesc.ResY = 600;
 
 // Compute string
 CComputedString cptedString;
-fontManager.computeString("Nevrax",&fontGenerator,CRGBA(255,255,255),100,displayDesc,cptedString);//...here the driver is initialized...// render string
+fontManager.computeString("Nevrax", &fontGenerator, CRGBA(255,255,255), 100, displayDesc, cptedString);
+
+//...here the driver is initialized...
+
+// render string
 cptedString.render2D(driver, 0.5, 0.7);
 ```
