@@ -2,7 +2,7 @@
 title: Nevrax CVS Archive
 description: 
 published: false
-date: 2022-03-11T02:47:08.435Z
+date: 2022-03-14T02:34:42.257Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:11:56.154Z
@@ -56,7 +56,3 @@ dateCreated: 2022-03-05T01:11:56.154Z
 
 > This set of documents is incomplete.
 {.is-info}
-
-* [MP Generator](ryzom/mp_generator)
-* [Pushing to production](ryzom/mise_en_prod)
-* [Specs of the stat tool](ryzom/specs_stat_query)
