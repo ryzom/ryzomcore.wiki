@@ -2,13 +2,13 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-13T11:54:04.049Z
+date: 2022-03-14T02:09:01.773Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
 ---
 
-# Creation Tools
+# NeL Creation Tools
 
 ## NeL Tile Editor
 
@@ -62,6 +62,19 @@ NeL offers several features specific to rendering trees, such as radial normals 
 * [Rendering the billboard LOD for vegetation](lod_vegetations)
 
 For microvegetation, see the Tile Editor above.
+
+## World Editor
+
+<!-- Sorta Ryzom Core but Ligo is NeL, so it should be transfered to NeL as far as landscape creation is concerned. Leveldesign is another topic. -->
+
+> Todo.
+{.is-danger}
+
+## Object Viewer Qt
+
+<!-- OVQT has World Editor stuff. Landscape docs only here! -->
+
+* [Video Tutorials](ovqt/video_tutorials)
 
 # Implementation Guides
 
