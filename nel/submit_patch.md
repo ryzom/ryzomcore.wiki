@@ -2,7 +2,7 @@
 title: How to submit a patch
 description: 
 published: true
-date: 2022-03-14T11:27:42.798Z
+date: 2022-03-14T11:29:24.332Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-14T10:41:29.429Z
@@ -23,8 +23,8 @@ dateCreated: 2022-03-14T10:41:29.429Z
 
 ## Basic rules
 
-* Commit early and often
-* Write useful commit messages
+* Commit early and often, prefer a real history of smaller commits over one giant commit
+* Write useful commit messages, be clear but brief
 
 ## Formatting
 
