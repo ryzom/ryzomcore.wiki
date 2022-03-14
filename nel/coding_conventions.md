@@ -2,7 +2,7 @@
 title: Coding Conventions
 description: 
 published: true
-date: 2022-03-14T10:12:35.116Z
+date: 2022-03-14T10:13:46.112Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:40:20.851Z
@@ -155,11 +155,12 @@ Comments may use either the C++ style comments //, or the more classic C comment
 Comment "separators" will be made with a line of repeated star '\*' characters. You should not use more than 50 stars to separate.
 
 The practice of comment blocks, comments where each line begins and end with a star character, to create a "text block" is proscribed.  
-Final Coding Recommendations
+
+## Final Coding Recommendations
 
 Even if most of these are obvious recommendations, it is useful to restate these basic principles:
 
--   The use of #define must be restricted. Constants values and macro functions can be expressed directly in C++ using constants and inline functions, and do not require pre-processor definitions.
+-   The use of `#define` must be limited. Constants values and macro functions can be expressed directly in C++ using constants and inline functions, and do not require pre-processor definitions.
 -   The `using namespace` declaration is proscribed in include files.
 -   Include files paths, and all other file names should use the '/' character as the directory separator, for portability purposes.
 -   Use C++ classes, like `std::string` instead of old school `char *` C when storing strings.
