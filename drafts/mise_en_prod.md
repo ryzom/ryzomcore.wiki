@@ -1,8 +1,8 @@
 ---
 title: Pushing to production
 description: 
-published: false
-date: 2022-03-14T02:33:26.431Z
+published: true
+date: 2022-03-14T03:26:23.397Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T02:40:01.987Z
