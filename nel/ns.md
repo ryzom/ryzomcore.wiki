@@ -2,11 +2,14 @@
 title: NeL NS (Nevrax Library Network Services)
 description: 
 published: true
-date: 2022-03-14T02:36:55.551Z
+date: 2022-03-14T10:54:14.556Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T07:14:51.997Z
 ---
+
+> This piece of documentation is quite old. Please help review it!
+{.is-warning}
 
 This documentation describes Nevrax NeL Network Services, a set of services built on the top of NeL. One service is usually one process. A service class must be or inherit from NLNET::IService. Report to NeL documents for further information.
 
