@@ -2,7 +2,7 @@
 title: How to compute and render text
 description: 
 published: true
-date: 2022-03-14T04:11:48.769Z
+date: 2022-03-14T04:12:03.705Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-14T04:10:16.141Z
@@ -111,7 +111,7 @@ fontManager.computeString("Nevrax", &fontGenerator, CRGBA(255,255,255), 100, dis
 cptedString.render2D(driver, 0.5, 0.7);
 ```
 
-# Documentation Credits
+# Credits
 
 ## Authors
 * Stephane Coutelas
