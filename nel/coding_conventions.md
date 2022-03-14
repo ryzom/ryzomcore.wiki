@@ -2,7 +2,7 @@
 title: Coding Conventions
 description: 
 published: true
-date: 2022-03-14T09:59:10.995Z
+date: 2022-03-14T10:12:35.116Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:40:20.851Z
@@ -164,3 +164,90 @@ Even if most of these are obvious recommendations, it is useful to restate these
 -   Include files paths, and all other file names should use the '/' character as the directory separator, for portability purposes.
 -   Use C++ classes, like `std::string` instead of old school `char *` C when storing strings.
 -   Use the `const` keyword as much as possible.
+
+# Naming Guidelines
+
+## Getters and setters
+
+Variable names must not be verbs. Do not include get as part of the getter function name. Note that while "size" can technically be used as a verb, it is not commonly used as such in programming, as the verb "resize" is more commonly used for such operation. Depending on the context this may vary. Getters and setters must return immediately, otherwise use a different pattern.
+
+```c++
+size_t size(); // Okay
+void setSize(size_t size); // Okay
+void size(size_t size); // Not okay. Ambigious usage of size as a verb
+void resize(size_t size); // Not okay as a setter, but okay for a complex resizing operation
+```
+
+## Booleans
+
+Boolean variable names and functions that calculate a boolean must not be verbs, but may be past tense verbes. This in order to avoid getters that sound like functions. Names must also not imply another variable type. Functions which merely return a boolean as success result do not apply to this rule.
+
+```c++
+bool m_CallParent; // Not okay. Getter will conflict with function bool callParent()
+bool m_ParentCalled; // Okay, but ambigious whether a return status or an expectation
+bool m_PlayVideo; // Not okay. Getter will conflict with function bool playVideo()
+bool m_VideoPlayed; // Okay, but ambigious whether a return status or an expectation
+bool m_PlayedVideo; // Okay, but ambigious whether a return status or an expectation
+bool m_Rectangular; // Okay
+bool m_Rectangle; // Not okay, implies a Rectangle value type rather than a bool
+```
+
+The following verbs: is, must, can, will, has, and should, however, are allowed and recommended only for booleans, and functions that return boolean variables. These should therefore, also not be used for non-boolean returning functions or variables. Verbs should be omitted if there is no chance for ambiguity.
+
+```c++
+bool m_HasCalledParent; // Okay
+bool m_ShouldCallParent; // Okay
+bool m_MustCallParent; // Okay
+bool m_IsRectangular; // Not so okay, prefer m_Rectangular
+bool m_IsRectangle; // Okay, may be used to imply that a variant is of type Rectangle, prefer m_Rectangular when referring to the shape
+```
+
+Choosing between whether a noun or verb is first, depends on the context.
+
+```c++
+bool m_ShouldPlayVideo;
+bool m_ShouldPlayAudio;
+bool m_ShouldPlayGame;
+
+bool m_HasVideoPlayed;
+bool m_HasVideoPaused;
+bool m_HasVideoStopped;
+```
+
+Words ending with -able are prefered names for booleans over using verbs.
+
+```c++
+bool m_SongPlayable; // Okay
+bool m_CanPlaySong; // Not prefered, prefer to use m_SongPlayable instead
+bool m_PlayableSong; // Not okay, would refer to the playable song rather than the state of being playable
+```
+
+Boolean names may be states of being. These are generally words that can be placed in "I am ..." and "It is ...". In most cases these can possibly start with Is, and it is preferred to omit the Is as stated previously if there is no ambiguity.
+
+```c++
+bool m_Active;
+bool m_Rectangular
+bool m_Happy;
+bool m_Large, m_Small, m_Effortless;
+bool m_Amazing, m_Perfect, m_Whole;
+bool m_InLove;
+```
+
+Some of these may be verbs, this is okay too.
+
+```c++
+bool m_Enabled; // Past tense of 'to enable'
+```
+
+## Function performance cost
+
+Function names should clearly identify when they take a long time to process. Recommend using verbs such as calculate, process, generate, build, and so on.
+
+```c++
+int size(); // Return size immediately
+int count(); // Counts number of elements, may take a short while
+int calculateSize(); // Takes some time to calculate the size
+int identifier(); // Immediate result
+int lookupIdentifier(); // Relatively fast lookup in a lookup structure
+int findIdentifier(); // Slow search that isn't optimized
+```
