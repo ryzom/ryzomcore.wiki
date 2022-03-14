@@ -2,7 +2,7 @@
 title: Coding Conventions
 description: 
 published: true
-date: 2022-03-14T10:21:29.323Z
+date: 2022-03-14T10:24:03.580Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:40:20.851Z
@@ -210,7 +210,7 @@ Even if most of these are obvious recommendations, it is useful to restate these
 
 ## Getters and setters
 
-Variable names must not be verbs. Do not include get as part of the getter function name. Note that while "size" can technically be used as a verb, it is not commonly used as such in programming, as the verb "resize" is more commonly used for such operation. Depending on the context this may vary. Getters and setters must return immediately, otherwise use a different pattern.
+Variable names must not be verbs. Do not include **get** as part of the getter function name. Note that while "size" can technically be used as a verb, it is not commonly used as such in programming, as the verb "resize" is more commonly used for such operation. Depending on the context this may vary. Getters and setters must return immediately, otherwise use a different pattern.
 
 ```c++
 size_t size(); // Okay
@@ -233,7 +233,7 @@ bool m_Rectangular; // Okay
 bool m_Rectangle; // Not okay, implies a Rectangle value type rather than a bool
 ```
 
-The following verbs: is, must, can, will, has, and should, however, are allowed and recommended only for booleans, and functions that return boolean variables. These should therefore, also not be used for non-boolean returning functions or variables. Verbs should be omitted if there is no chance for ambiguity.
+The following verbs: **is**, **must**, **can**, **will**, **has**, and should, however, are allowed and recommended only for booleans, and functions that return boolean variables. These should therefore, also not be used for non-boolean returning functions or variables. Verbs should be omitted if there is no chance for ambiguity.
 
 ```c++
 bool m_HasCalledParent; // Okay
@@ -255,7 +255,7 @@ bool m_HasVideoPaused;
 bool m_HasVideoStopped;
 ```
 
-Words ending with -able are prefered names for booleans over using verbs.
+Words ending with **-able** are prefered names for booleans over using verbs.
 
 ```c++
 bool m_SongPlayable; // Okay
@@ -263,7 +263,7 @@ bool m_CanPlaySong; // Not prefered, prefer to use m_SongPlayable instead
 bool m_PlayableSong; // Not okay, would refer to the playable song rather than the state of being playable
 ```
 
-Boolean names may be states of being. These are generally words that can be placed in "I am ..." and "It is ...". In most cases these can possibly start with Is, and it is preferred to omit the Is as stated previously if there is no ambiguity.
+Boolean names may be states of being. These are generally words that can be placed in "I am ..." and "It is ...". In most cases these can possibly start with *Is*, and it is preferred to **omit** the *Is* as stated previously if there is no ambiguity.
 
 ```c++
 bool m_Active;
@@ -280,9 +280,9 @@ Some of these may be verbs, this is okay too.
 bool m_Enabled; // Past tense of 'to enable'
 ```
 
-## Function performance cost
+## Implied function performance cost
 
-Function names should clearly identify when they take a long time to process. Recommend using verbs such as calculate, process, generate, build, and so on.
+Function names should clearly identify when they take a long time to process. Recommend using verbs such as **calculate**, **process**, **generate**, **build**, and so on.
 
 ```c++
 int size(); // Return size immediately
