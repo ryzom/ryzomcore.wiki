@@ -2,7 +2,7 @@
 title: How to compute and render text
 description: 
 published: true
-date: 2022-03-14T04:10:16.141Z
+date: 2022-03-14T04:11:28.516Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-14T04:10:16.141Z
@@ -11,6 +11,8 @@ dateCreated: 2022-03-14T04:10:16.141Z
 A character is displayed using a CTextureFont. To avoid creating a new CTextureFont for each character we use a CFontManager which provides the textures and manages CTextureFont instances in memory. A font manager is able to compute an entire string, to do that it fills a CComputedString. A CComputedString contains **a list of primitive blocks (CPrimitiveBlock)** **\[FIXME: CPrimitiveBlock no longer exists since the direct3d driver was implemented...\]** and materials (CMaterial).
 
 It can then render the string through a driver (IDriver).
+
+# Font rendering
 
 ## CTextureFont
 
