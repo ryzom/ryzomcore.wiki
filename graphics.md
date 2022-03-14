@@ -2,7 +2,7 @@
 title: Graphics
 description: 
 published: true
-date: 2022-03-14T01:44:23.514Z
+date: 2022-03-14T01:45:20.996Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
@@ -34,9 +34,12 @@ Using the NeL Material plugin, several special effects such as cube map reflecti
 
 ## Other 3D Software
 
-To use other 3D modeling software, such as Blender, you do **not** need any additional plugins. Files from Blender can be directly exported by the Assimp-based mesh export tool included in the build pipeline, as part of the automated export processes.
+To use other 3D modeling software, such as Blender, you do **not** need any additional plugins. Files from Blender can be *directly exported* by the Assimp-based mesh export tool included in the build pipeline, as part of the automated export processes.
 
 At the moment this does not allow you to take advantage of any NeL specific features. Animation exporting is currently not supported yet. Stand-alone utilities to take advantage of NeL features, without relying on any particular 3D modeling software, are pending.
+
+<!-- Todo: Document how to enable assimp tooling in the pipeline -->
+<!-- Todo: Link to NeL 3D tool documentation -->
 
 ## NeL Object Viewer
 * [Basic operation of Object Viewer](object_viewer)
