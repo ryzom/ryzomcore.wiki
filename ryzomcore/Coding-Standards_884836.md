@@ -1,38 +1,12 @@
 ---
-title: Coding-Standards_884836
+title: Coding Conventions
 description: 
 published: true
-date: 2022-03-14T09:31:07.132Z
+date: 2022-03-14T09:42:57.713Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:40:20.851Z
 ---
-
-Ryzom Core : Coding Standards  
-
-1.  [Ryzom Core](index.html)
-2.  [Ryzom Core Home](Ryzom-Core-Home_360451.html)
-3.  [Developer Guide](Developer-Guide_24248353.html)
-
-# Ryzom Core : Coding Standards
-
-Created by Matt Raykowski, last modified on Oct 09, 2012
-
-/\*<!\[CDATA\[\*/ div.rbtoc1574648413106 {padding: 0px;} div.rbtoc1574648413106 ul {list-style: disc;margin-left: 0px;} div.rbtoc1574648413106 li {margin-left: 0px;padding-left: 0px;} /\*\]\]>\*/
-
--   [Introduction](#CodingStandards-Introduction)
--   [File Naming](#CodingStandards-FileNaming)
--   [File Locations](#CodingStandards-FileLocations)
--   [File Header](#CodingStandards-FileHeader)
--   [Basic Types](#CodingStandards-BasicTypes)
--   [Classic Types](#CodingStandards-ClassicTypes)
--   [Naming Convention](#CodingStandards-NamingConvention)
--   [Coding Style](#CodingStandards-CodingStyle)
-    -   [Indentation](#CodingStandards-Indentation)
-    -   [Braces](#CodingStandards-Braces)
-    -   [Comments](#CodingStandards-Comments)
-
-# Introduction
 
 This document defines and formalizes the presentation and redaction of all source files. A strict adherence to these conventions is required to ensure a readable and understandable code.
 
@@ -41,8 +15,8 @@ This document defines and formalizes the presentation and redaction of all sourc
 There are very few restrictions on file names and locations. The following rules are expected:
 
 -   Files must end with the appropriate suffix:  
-    -   **cpp** for ANSI C++ code
-    -   **c** for ANSI C code
+    -   **cpp** for C++ code
+    -   **c** for C code
     -   **h** for included declarations
 -   Significant, **English**, file names. Length is not capped but should be kept within reasonable bounds.
 -   **No spaces or uppercase letters**. If the name is composed of separate, discrete, words the **underline** character is used instead of a space as the separator.
@@ -71,7 +45,8 @@ or
 -   tools
 -   server
 
-NOTE: The directory include only contains public headers, if you have private headers put them in src.
+> The directory *include* **only** contains public headers, if you have private headers put them in *src*.
+{.is-warning}
 
 The third level specifies which logical part the file belongs to:
 
@@ -81,7 +56,9 @@ The third level specifies which logical part the file belongs to:
 
 This applies to basic source as well as include files, who are in a separate include tree and never along their source code files. Thus, an include declaration would be:
 
+```c++
 #include "nel/misc/steam.h" 
+```
 
 # File Header
 
@@ -95,7 +72,9 @@ Integral Types
 -   The next three letters are **int**.
 -   The type ends with the number of bits used to represent the integral type, or nothing to specify an integer that is at least 32 bits wide.
 
-Examples: uint8 (unsigned 8 bit integer), sint64 (signed 64 bit integer), sint (signed integer of at least 32 bits)
+> Examples: `uint8` (unsigned 8 bit integer), `sint64` (signed 64 bit integer), `sint` (signed integer of at least 32 bits)
+{.is-info}
+
 
 # Classic Types
 
@@ -103,29 +82,31 @@ Examples: uint8 (unsigned 8 bit integer), sint64 (signed 64 bit integer), sint (
 -   **double** (64 bits floating point number)
 -   **bool** (an equivalent to the hypothetical uint1 type)
 -   **void** (empty type)
--   **char** (ASCII character, not to be confused with uint8/sint8)
--   **ucchar** (Unicode character, on 16 bits)
--   **string** (ASCII string)
--   **ucstring** (Unicode character string, inherited from std::string)
+-   **char** (UTF-8 byte, not always a whole code point, not to be confused with uint8/sint8)
+-   **ucchar** (UTF-16 byte, not always a whole code point, ***deprecated***)
+-   **u32char** (UTF-32 code point, not always equivalent to a whole character glyph)
+-   **string** (UTF-8 encoded string)
+-   **ucstring** (UTF-16 encoded string, ***deprecated***, inherited from std::basic_string)
+-   **u32string** (UTF-32 code point string,  inherited from std::basic_string)
 
-As a general rule, the classic and sloppy use of short / int / long is **proscribed**, as is using a **char** to represent a 8-bit number, unless this is required to call an external API. a **char** should use only when you want to represent a ASCII character.
+As a general rule, the classic and sloppy use of short / int / long is **proscribed**, as is using a **char** to represent a 8-bit number, unless this is required to call an external API. a **char** should use only when you want to represent a UTF-8 character.
 
 # Naming Convention
 
-All elements will be in their own namespace, which is short, in all uppercase, and consist of a two letter code (NL for NeL), followed by the directory name. Thus an element of the NeL 3D library will be declared in the NL3D namespace.
+All elements will be in their own namespace, which is short, in all uppercase, and consist of a two letter code (*NL* for NeL), followed by the directory name. Thus an element of the NeL 3D library will be declared in the *NL3D* namespace.
 
 The following conventions are applied to names within these namespaces:
 
--   All names must include one or more english words which have relevance to the entity being named. If multiple words are used for a more descriptive naming, all words begin with an uppercase letter, the underscore character is not used to separate words (e.g. Word, FullWord, ComplexQualifiedWord)
--   **Class methods** start with a lowercase character, e.g. load(), store(), giveMoney()
--   **Public attributes** of a class start with an uppercase, e.g. Layer, Set, ResourceType
--   **Local variables and parameters** start with a lowercase letter, e.g. size, x, i
--   **Structures and Classes** start with the uppercase C letter, then the name starting with an uppercase letter as well, e.g. CTexture, CMyClass
--   **Interfaces** start with the uppercase I letter, then the name starting with an uppercase letter as well
--   **Iterators** start with the prefix 'It' (uppercase I, lowercase t), then the name starting with an uppercase letter, e.g. ItTexture
--   Other types, enums and the like are prefixed with an uppercase T, then the name.
--   **Globals function and values** are prefixed by their namespace values, then follow the standard conventions, e.g. NLMISC::createAttribut()
--   **Preprocessor constants** are in full uppercase, and consist of the namespace, an underscore character, then a name, with underscores as separators, e.g. NLNET\_MACRO, NL\_OS\_UNIX
+-   All names must include one or more english words which have relevance to the entity being named. If multiple words are used for a more descriptive naming, all words begin with an uppercase letter, the underscore character is not used to separate words (e.g. `Word`, `FullWord`, `ComplexQualifiedWord`)
+-   **Class methods** start with a lowercase character, e.g. `load()`, `store()`, `giveMoney()`
+-   **Public attributes** of a class start with an uppercase, e.g. `Layer`, `Set`, `ResourceType`
+-   **Local variables and parameters** start with a lowercase letter, e.g. `size`, `x`, `i`
+-   **Structures and Classes** start with the uppercase **C** letter, then the name starting with an uppercase letter as well, e.g. `CTexture`, `CMyClass`
+-   **Interfaces** start with the uppercase **I** letter, then the name starting with an uppercase letter as well
+-   **Iterators** start with the prefix **It** (uppercase I, lowercase t), then the name starting with an uppercase letter, e.g. `ItTexture`
+-   Other types, enums and the like are prefixed with an uppercase **T**, then the name.
+-   **Globals function and values** are prefixed by their namespace values, then follow the standard conventions, e.g. `NLMISC::createAttribute()`
+-   **Preprocessor constants** are in full uppercase, and consist of the namespace, an underscore character, then a name, with underscores as separators, e.g. `NLNET_MACRO`, `NL_OS_UNIX`
 
 Note that there is no difference between variables and constants.
 
@@ -141,16 +122,18 @@ If possible, function, members and variable lists should align the first charact
 
 Source code is written using a flat style. In this style, the opening and closing curly braces are placed on separate lines (never with code), and at the same indentation as the preceding defining element, while the content of the block enclosed between the braces is indented once from the source. Your code source should look like this:
 
+```c++
 class CDummy
 {
-    void dummy (uint32 b)
+    void dummy(uint32 b)
     {
         if (b == 0xDEADBEEF)
         {
             // ...
         }
     }
-}; 
+};
+```
 
 ## Comments
 
@@ -164,11 +147,7 @@ Final Coding Recommendations
 Even if most of these are obvious recommendations, it is useful to restate these basic principles:
 
 -   The use of #define must be restricted. Constants values and macro functions can be expressed directly in C++ using constants and inline functions, and do not require pre-processor definitions.
--   The 'using namespace' declaration is proscribed in include files.
+-   The `using namespace` declaration is proscribed in include files.
 -   Include files paths, and all other file names should use the '/' character as the directory separator, for portability purposes.
--   Use C++ classes, like **string** instead of old school 'char \*' C.
--   Use the **const** keyword as much as possible.
-
-Document generated by Confluence on Nov 24, 2019 20:20
-
-[Atlassian](http://www.atlassian.com/)
+-   Use C++ classes, like `std::string` instead of old school `char *` C when storing strings.
+-   Use the `const` keyword as much as possible.
