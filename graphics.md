@@ -2,7 +2,7 @@
 title: Graphics
 description: 
 published: true
-date: 2022-03-14T02:04:28.863Z
+date: 2022-03-14T02:30:50.545Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
@@ -48,6 +48,7 @@ At the moment this does not allow you to take advantage of any NeL specific feat
 ## NeL Object Viewer Qt
 * [Features](ovqt)
 * [Video Tutorials](ovqt/video_tutorials)
+* [Particle Editor](ovqt/particle_editor)
 
 # Implementation Guides
 
