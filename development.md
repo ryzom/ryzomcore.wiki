@@ -2,7 +2,7 @@
 title: Development Setup
 description: 
 published: true
-date: 2022-03-15T01:36:01.228Z
+date: 2022-03-15T01:36:17.701Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T08:35:39.392Z
@@ -26,7 +26,6 @@ This page documents the setup of localhost shards for C++ debugging as well as f
 
 # Debugging
 
-* [Shard Commands](shard_commands)
 * [Debugging LUA Scripts](lua_debug) *(Client UI and Ring scripts)*
 * [Client Debugging in Production](production_debug)
 
