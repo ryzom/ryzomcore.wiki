@@ -2,7 +2,7 @@
 title: NeL Landscape Generator
 description: 
 published: true
-date: 2022-03-15T02:46:57.143Z
+date: 2022-03-15T02:49:20.325Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-15T01:51:27.742Z
@@ -85,3 +85,5 @@ Optionally, Generate a splat map for the most appropriate displacement tiles, ba
 Auto-paint from a corner in a scanline motion diagonally, using the existing painting algorithm. Then auto-paint everything in a pseudorandom order, to evenly spread out the bias of the transition pieces. For any unpaintable tiles, randomly pick any of the neighbouring materials until it works. If still nothing, pick any other material.
 
 To make this sellable, we can make an alternate SubD output mode, that generates displacement textures based on the heightmap or reference mesh.
+
+Smoothing might be possible to do in all directions by just tagging all the short faces for all three directions, instead of doing the mesh modification straight away...
