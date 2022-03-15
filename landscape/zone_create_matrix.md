@@ -2,15 +2,17 @@
 title: Creating a landscape using the Neverborn Create Matrix script
 description: 
 published: true
-date: 2022-03-13T02:10:09.276Z
+date: 2022-03-15T01:54:20.664Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T02:09:16.915Z
 ---
 
 This tutorial will help you create a NeL landscape from a heightmap, and assumes you have already installed the NeL plugins for 3ds Max.
+> 
+> Landscapes created using this tool do not take advantage of any patch mesh modeling features, and may become stretched on steep walls. Output from this script is intended only for testing purposes, or as a helper tool to block out and model a landscape.
+{.is-warning}
 
-Landscapes created using this tool do not take advantage of any patch mesh modeling features, and may become stretched on steep walls. Output from this script is intended only for testing purposes, or as a helper tool to block out and model a landscape.
 
 ## Run the 3ds Max script
 
