@@ -2,7 +2,7 @@
 title: NeL Georges
 description: 
 published: true
-date: 2022-03-15T04:12:50.792Z
+date: 2022-03-15T04:13:16.574Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-15T04:08:44.040Z
@@ -21,3 +21,7 @@ The Georges Editor tool is used to edit these sheets.
 # Documentation
 
 * [Introduction to Georges Types, Definitions, and Forms](dfn_typ_form)
+
+# See also
+
+* [Leveldesign](/leveldesign)
