@@ -2,7 +2,7 @@
 title: NeL Landscape Generator
 description: 
 published: true
-date: 2022-03-15T01:51:27.742Z
+date: 2022-03-15T01:52:04.309Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-15T01:51:27.742Z
@@ -12,7 +12,7 @@ dateCreated: 2022-03-15T01:51:27.742Z
 
 The user may provide a heightmap, either generated or hand drawn.
 
-Alternatively, the user may provide a mesh, which can be used to generate a heightmap from the top and bottom views. This is useful for generating caves and canopies.
+Alternatively, the user may provide a mesh, which will be used to generate a heightmap from the top and bottom views. This is useful for generating caves and canopies with reliable dimensions.
 
 Adjustment of gamma and offset to fine-tune the result of hand drawn heightmaps.
 
