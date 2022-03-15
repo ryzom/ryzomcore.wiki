@@ -2,14 +2,14 @@
 title: Reading sheets using the form loader
 description: 
 published: true
-date: 2022-03-15T04:24:53.591Z
+date: 2022-03-15T04:25:10.407Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-15T04:18:22.637Z
 ---
 
 ## Loading
-For *simple'* loading of sheets, you need to do the following.
+For *simple* loading of sheets, you need to do the following.
 1.   You've have added the search path for the sheets you want to load.
 2.   You also need to have the required DFN and TYP files in you serach path.
 3.   Create a georges form loader.
