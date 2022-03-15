@@ -2,7 +2,7 @@
 title: NeL Landscape Generator
 description: 
 published: true
-date: 2022-03-15T01:52:04.309Z
+date: 2022-03-15T02:12:23.376Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-15T01:51:27.742Z
@@ -23,3 +23,43 @@ A top surface, and optionally a bottom surface, with consistent density, and onl
 The surfaces shall be automatically refined with bezier splines.
 
 The artist may still need to merge multiple surfaces for more complex terrain designs, this should be straightforward.
+
+# Steps
+
+## Generate blocky mesh
+
+Generate a mesh with blocks of all the same sizes that entirely covers the heightmap.
+
+## Lower blocks to terrain
+
+Lower all block top surfaces to fit the terrain.
+
+![blocky_map.png](/drafts/blocky_map.png)
+
+## Mark walls
+
+Mark all walls, and top and bottom edges, that are less than 50% the needed height to require a full block raise. These are the walls that will be removed.
+
+![select_wall.png](/drafts/select_wall.png)
+
+## Remove walls
+
+Use the edge flipping technique to eliminate all smooth walls. Alternate between clockwise and counter-clockwise on odd and even layers. Eliminate all vertices that remain with only 2 edges after every flip. This technique removes walls while keeping all surfaces quad.
+
+![flip_edge.png](/drafts/flip_edge.png)
+
+![flip_edges.png](/drafts/flip_edges.png)
+
+![smooth_wall.png](/drafts/smooth_wall.png)
+
+## Smoothen loops
+
+Smoothen loops to avoid sharp zigzag patterns.
+
+## Fit to heightmap
+
+Fit controls of walls and floors closer to the heightmap.
+
+## Add bezier controllers
+
+Smoothen loops. Control sharpness of edges based on the heightmap.
