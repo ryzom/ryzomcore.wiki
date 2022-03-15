@@ -2,7 +2,7 @@
 title: NeL Landscape Generator
 description: 
 published: true
-date: 2022-03-15T02:12:23.376Z
+date: 2022-03-15T02:13:07.238Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-15T01:51:27.742Z
@@ -28,7 +28,7 @@ The artist may still need to merge multiple surfaces for more complex terrain de
 
 ## Generate blocky mesh
 
-Generate a mesh with blocks of all the same sizes that entirely covers the heightmap.
+Generate a mesh with blocks of all the same sizes that entirely covers the heightmap. The mesh will be the most coarse subdivision level of NeL zones.
 
 ## Lower blocks to terrain
 
