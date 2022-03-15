@@ -2,13 +2,13 @@
 title: NeL Georges
 description: 
 published: true
-date: 2022-03-15T04:13:16.574Z
+date: 2022-03-15T04:13:39.213Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-15T04:08:44.040Z
 ---
 
-Georges is the main tools used to create data sheets. It is used to:
+Georges is the main library and tool used to create data sheets. It is used to:
 
 * Create objects sheets
 * Create AI definition sheets
