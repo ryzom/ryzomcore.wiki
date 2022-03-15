@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2022-03-11T02:32:26.411Z
+date: 2022-03-15T13:34:20.376Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -16,7 +16,7 @@ The next major version is developed on the **develop** branch. The current major
 
 Each major version has a separate set of testing shards running. The **nightly** branch tracks behind the develop branch for the development testing server.
 
-A major version will be frozen and released approximately every year, if breaking changes were made, starting with version 4.0 in April 2022. Version 5.0 will be released around April 2022. Every three months for the latest major version, a minor version will be released. Along with each major version, a minor version for the previous major versions will be released too. In case there are no breaking changes, only a minor version will be tagged. Fixes may be applied to the last three major versions at most.
+A major version will be frozen and released approximately every year, if breaking changes were made, starting with version 4.0 in May 2022. Version 5.0 will be released around May 2022. Every three months for the latest major version, a minor version will be released. Along with each major version, a minor version for the previous major versions will be released too. In case there are no breaking changes, only a minor version will be tagged. Fixes may be applied to the last three major versions at most.
 
 # Release Notes
 
@@ -32,7 +32,7 @@ A major version will be frozen and released approximately every year, if breakin
 
 ## Releases
 
-### Ryzom Core & NeL 4.0 (April 2022)
+### Ryzom Core & NeL 4.0 (May 2022)
 
 Branch: **core4**
 Tag: **ryzomcore/v4.0**
