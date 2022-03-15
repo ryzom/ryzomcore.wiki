@@ -2,7 +2,7 @@
 title: Introduction to Georges Types, Definitions, and Forms
 description: 
 published: true
-date: 2022-03-15T04:11:16.774Z
+date: 2022-03-15T04:12:15.587Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-15T04:11:03.634Z
@@ -22,7 +22,7 @@ Types are the smallest block of information in creating a Georges form. Before d
 
 ### int.typ - A basic integer.
 
-```plaintext
+```xml
 <?xml version="1.0"?>
 <TYPE Type="SignedInt" UI="EditSpin" Default="0" Min="-9223372036854775808" Max="9223372036854775807">
 </TYPE>
@@ -30,11 +30,11 @@ Types are the smallest block of information in creating a Georges form. Before d
 
 ### boolean.typ - A basic boolean.
 
-```plaintext
+```xml
 <?xml version="1.0"?>
 <TYPE Type="String" UI="NonEditableCombo" Default="false">
   <DEFINITION Label="true" Value="true"/>
-  <DEFINITION Label="false" Value="false"/
+  <DEFINITION Label="false" Value="false"/>
 </TYPE>
 ```
 
@@ -76,7 +76,7 @@ Definitions define the types of arrays, structures and atoms available in the fo
 Lets see an example definition file:  
 sample\_config.dfn
 
-```plaintext
+```xml
 <?xml version="1.0"?>
 <DFN>
         <ELEMENT Name="TestVal1" Type="Type" Filename="int.typ" Default="0"/>
@@ -95,7 +95,7 @@ Elements are the most complicated piece of a definition as they have a number of
 
 When setting up an element for an atom you need to name it  (this is the name will be the one that the atom will use in the form,) you need to define it's type as "Type," and you need to define a filename. The filename defines the type of data (see types, above) any atoms using this element will use. Elements for atoms are the most simple types of element definitions. Note that you can also set the default value for an atom here, overriding the default value defined by the type.
 
-```plaintext
+```xml
 <ELEMENT Name="TestVal1" Type="Type" Filename="int.typ" Default="0"/>
 ```
 
@@ -103,7 +103,7 @@ When setting up an element for an atom you need to name it  (this is the name w
 
 In our example we also define a named struct. In the form when you do \_<STRUCT Name="\_\_PositionData">\_ you need to create an element to describe this struct. Here is the example from above:
 
-```plaintext
+```xml
 <ELEMENT Name="PositionData" Type="Dfn" Filename="positiondata.dfn" Array="false" />
 ```
 
@@ -117,7 +117,7 @@ There are two types of arrays to consider when creating an element entry for an 
 
 Arrays of atoms are the easiest types of array to define. Take the following snippet from the definition example above:
 
-```plaintext
+```xml
 <ELEMENT Name="TestArray" Type="Type" Filename="string.typ" Array="true"/>
 ```
 
@@ -127,7 +127,7 @@ In essence what we've done was created an element definition for an atom and use
 
 An array of structs is slightly more complicated, but still fairly simple in syntax. Instead of defining the type as "Type" you would define it as "Dfn." This tells Georges that it should expect a list of structures containing the elements listed in the Filename. Look at the following snippet from the XML above:
 
-```plaintext
+```xml
 <ELEMENT Name="CoolFilesInfo" Type="Dfn" Filename="coolfilesinfo.dfn" Array="true"/>
 ```
 
@@ -156,7 +156,7 @@ Using the information from above about types and definitions you can finally get
 
 ### *default.sample\_config*
 
-```plaintext
+```xml
 <?xml version="1.0"?>
 <FORM Version="0.0" State="modified">
         <STRUCT>
