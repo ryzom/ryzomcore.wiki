@@ -2,7 +2,7 @@
 title: NeL Landscape Generator
 description: 
 published: true
-date: 2022-03-15T02:49:20.325Z
+date: 2022-03-15T02:51:14.992Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-15T01:51:27.742Z
@@ -25,6 +25,8 @@ The surfaces shall be automatically refined with bezier splines.
 The artist may still need to merge multiple surfaces for more complex terrain designs, this should be straightforward.
 
 The tool does not need to depend on NeL or 3ds Max. It can just output an obj for the non-patch mesh, and a maxscript procedure to build the patch mesh in 3ds Max.
+
+Goal is for the artist to only need to focus on the refinement and decoration.
 
 # Steps
 
