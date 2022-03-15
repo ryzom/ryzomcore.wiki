@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2022-03-15T02:13:54.253Z
+date: 2022-03-15T02:14:12.425Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -19,7 +19,6 @@ dateCreated: 2020-11-15T23:25:22.912Z
 # Working Drafts
 
 * [Procedural Tribe Camp Layout](/extended/procedural_tribe_camp_layout): Tribe camp layouting mechanism for implementing dynamic tribe behaviour.
-* [Switchboard](/server/switchboard): Replace the duplication and variety of NLNET services protocols with a more cohesive design.
 * [Landscape Generator](landscape_generator): NeL landscape surface generator with interesting terrain features
 
 # Developer Notes
@@ -65,3 +64,4 @@ dateCreated: 2020-11-15T23:25:22.912Z
 
 * [NeL Descriptions](trash/nel_descriptions)
 * [Create a tile bank](trash/creating_a_tile_bank)
+* [Switchboard](trash/switchboard): Replace the duplication and variety of NLNET services protocols with a more cohesive design.
