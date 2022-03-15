@@ -2,7 +2,7 @@
 title: NeL Landscape Generator
 description: 
 published: true
-date: 2022-03-15T02:40:38.518Z
+date: 2022-03-15T02:41:22.569Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-15T01:51:27.742Z
@@ -81,3 +81,5 @@ Generate another splat map for steep walls, these definitely don't have sand, so
 Another splat map for very steep walls, based on the actual mesh.
 
 Optionally, Generate a splat map for the most appropriate displacement tiles, based on the texturing of the heightmap, and the other splat maps. May also generate a splat map for textures based on the heightmap texturing.
+
+Auto-paint from a corner in a scanline motion diagonally, using the existing painting algorithm.
