@@ -2,7 +2,7 @@
 title: NeL Landscape Generator
 description: 
 published: true
-date: 2022-03-15T02:39:08.046Z
+date: 2022-03-15T02:40:13.504Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-15T01:51:27.742Z
@@ -77,3 +77,7 @@ The tool can pre-flag overlapping walls for stitching at the first step. Give th
 Generate material splat map using the height map. For sand just randomly scatter sand, let it drip down, stop at any existing sand, don't drip sand where there already is sand. Repeat until largely full. Track from which step each sand grain is. Use that to create a gradient. Let the user choose the range for the gradient, and dither the splat map for the sand.
 
 Generate another splat map for steep walls, these definitely don't have sand, so this overrides the sand map. This may be bark on a Fyros map, whereas the non-sand base may be coarse wood rubble.
+
+Another splat map for very steep walls, based on the actual mesh.
+
+Generate a splat map for the most appropriate displacement tiles, based on the texturing of the heightmap, and the other splat maps.
