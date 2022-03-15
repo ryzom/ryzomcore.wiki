@@ -1,0 +1,35 @@
+<!--
+title: Reading sheets using the form loader
+description: 
+published: true
+date: 2022-03-15T04:18:22.637Z
+tags: 
+editor: ckeditor
+dateCreated: 2022-03-15T04:18:22.637Z
+-->
+
+<p>For 'simple' loading of sheets, you need to do the following</p>
+<p>Steps</p>
+<ul>
+  <li>1 - have added the search path for the sheets you want to load.</li>
+  <li>2 - you alse need to have the required DFN and TYP files in you serach path.</li>
+  <li>3 - create a georges form loader.</li>
+</ul>
+<pre><code class="language-plaintext">NLGEORGES::UFormLoader *formLoader = NLGEORGES::UFormLoader::createLoader();</code></pre>
+<p>( NB : this loader can be used to load many sheets, so keep it )</p>
+<ul>
+  <li>4 - load a form</li>
+</ul>
+<pre><code class="language-plaintext">NLMISC::CSmartPtr&lt;NLGEORGES::UForm&gt; form = formLoader-&gt;loadForm ("the_sheet_file.sheet_type");</code></pre>
+<p>sheet_type is the extension of the sheet file. It must match with the dfn name for example 'foo.dfn' will allow loading of '*.foo' sheets.</p>
+<p>In other words, when loadForm is passed 'bar.foo' as sn input file, it will try to find the 'foo.dfn' format file. If it doesn't find it, the loading fail.</p>
+<p>Now you have the 'form' you can acces data using the form interface by gaining acces to the root element of the form using.</p>
+<pre><code class="language-plaintext">const NLGEORGES::UFormElm &amp;formElm = form-&gt;getRootNode()</code></pre>
+<p>then you can access data like this</p>
+<pre><code class="language-plaintext">bool myBool;
+formElm.getValueByName( myBool,&nbsp; "a_name.a_sub_part.a_data_as_boolean" );</code></pre>
+<p>( NB : you have the equivalent setValueByName to set the value in an element )</p>
+<p>look at UFormElem for a list of accessors</p>
+<p>( NB : the interface is not complete to do all editing (I don't know how to set an array size for example ) )</p>
+<h1>Source</h1>
+<p><a href="https://web.archive.org/web/20060510190355/http://www.nevrax.org/tikiwiki/tiki-index.php?page=SimpleSheet">Nevrax.org : SimpleSheet (archive.org)</a></p>
