@@ -2,7 +2,7 @@
 title: NeL Landscape Generator
 description: 
 published: true
-date: 2022-03-15T02:43:17.765Z
+date: 2022-03-15T02:46:57.143Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-15T01:51:27.742Z
@@ -83,3 +83,5 @@ Another splat map for very steep walls, based on the actual mesh.
 Optionally, Generate a splat map for the most appropriate displacement tiles, based on the texturing of the heightmap, and the other splat maps. May also generate a splat map for textures based on the heightmap texturing.
 
 Auto-paint from a corner in a scanline motion diagonally, using the existing painting algorithm. Then auto-paint everything in a pseudorandom order, to evenly spread out the bias of the transition pieces. For any unpaintable tiles, randomly pick any of the neighbouring materials until it works. If still nothing, pick any other material.
+
+To make this sellable, we can make an alternate SubD output mode, that generates displacement textures based on the heightmap or reference mesh.
