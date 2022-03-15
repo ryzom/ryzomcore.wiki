@@ -2,7 +2,7 @@
 title: NeL Landscape Generator
 description: 
 published: true
-date: 2022-03-15T02:13:07.238Z
+date: 2022-03-15T02:19:30.982Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-15T01:51:27.742Z
@@ -58,7 +58,9 @@ Smoothen loops to avoid sharp zigzag patterns.
 
 ## Fit to heightmap
 
-Fit controls of walls and floors closer to the heightmap.
+Fit controls of walls and floors closer to the heightmap. Especially make sure the sharp edges are nearest to the sharp edges in the heightmap.
+
+Might need multiple rounds of smoothing and fitting steps?
 
 ## Add bezier controllers
 
