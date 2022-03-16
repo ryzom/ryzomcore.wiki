@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-16T08:41:28.722Z
+date: 2022-03-16T10:18:36.862Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -47,12 +47,10 @@ A landscape can be painted using one tile bank. The painter tool will randomly p
 
 ### Static scene construction
 
-> Todo.
-{.is-danger}
+* [How to create collisions in a landscape](collisions_create)
 
 <!-- Instance groups -->
 <!-- Light mapping -->
-<!-- Building collisions -->
 
 ### Flora or vegetation
 
