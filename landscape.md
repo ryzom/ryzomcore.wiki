@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-16T10:23:06.828Z
+date: 2022-03-16T10:23:22.565Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -47,7 +47,7 @@ A landscape can be painted using one tile bank. The painter tool will randomly p
 
 ### Static scene construction
 
-Static scenery can be added into a 3ds Max zone. Usually, the meshes are prepared in a separate file, and XRef'd into the zone scene. Large unique constructions may opt to be lightmapped. This implies that each instance will end up having it's own mesh copy with the lightmap's UVs applied. Small repetitive meshes, such as street lights and other small clutter may opt to use real-time lighting instead, be included as vegetation, or alternatively be added at runtime as a dynamic entity by the game implementation. At the moment, only static scenery can have fully walkable collision areas.
+Static scenery can be added into a 3ds Max zone. Usually, the meshes are prepared in a separate file, and XRef'd into the zone scene. Large unique constructions may opt to be lightmapped. This implies that each instance will end up having it's own mesh copy with the lightmap's UVs applied. Small repetitive meshes, such as street lights and other small clutter may opt to use real-time lighting instead, be included as vegetation, or alternatively be added at runtime as a dynamic entity by the game implementation. At the moment, only non-moving scenery can have fully walkable collision areas.
 
 * [How to create collisions in a landscape](collisions_create)
 
