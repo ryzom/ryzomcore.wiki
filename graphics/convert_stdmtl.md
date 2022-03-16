@@ -2,7 +2,7 @@
 title: Convert NeL Material to Standard (Legacy) material
 description: 
 published: true
-date: 2022-03-12T08:04:25.746Z
+date: 2022-03-13T08:04:25.746Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:41:19.953Z
