@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-16T08:42:50.799Z
+date: 2022-03-16T09:49:15.262Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -84,7 +84,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 ---
 
 ## PACS
-[NeL-Pacs_884869](NeL-Pacs_884869)
+[NeL-Pacs_884869](NeL-Pacs_884869) ➜ [NeL PACS](/nevrax/features_nel_pacs)
 
 ## Sound
 [NeL-Sound_884867](NeL-Sound_884867) ➜ [NeL Sound](/nel/sound)
