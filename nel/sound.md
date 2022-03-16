@@ -2,7 +2,7 @@
 title: NeL Sound
 description: 
 published: true
-date: 2022-03-06T08:52:15.096Z
+date: 2022-03-16T08:32:36.438Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T08:30:48.445Z
@@ -80,6 +80,9 @@ The sounds used for sources have parameters as well, for example their cone angl
 In the future, the sound will not be loaded staticly anymore. A streaming feature is technically feasable.
 
 EAX provides functionalities for sound occlusion/obstruction between a source and the listener. These are not used at present.
+
+# Samples
+* [sound_sources](samples/sound_sources): This sample demonstrates initializing the sound system and loading sound backs, creating listeners and sources and moving them around.
 
 # Miscellaneous Developer Notes
 
