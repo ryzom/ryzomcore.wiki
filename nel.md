@@ -2,7 +2,7 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2022-03-16T09:54:32.875Z
+date: 2022-03-16T09:54:59.876Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:54:30.698Z
@@ -62,7 +62,7 @@ The NeL developers work closely with product development teams to ensure that th
 * Tools
 * Documentation *(this Wiki)*
 
-## What does a game developer need to implement
+## What might a game developer need to implement
 
 * AI systems
 * Game rules services
