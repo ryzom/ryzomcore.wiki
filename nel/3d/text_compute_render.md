@@ -2,7 +2,7 @@
 title: How to compute and render text
 description: 
 published: true
-date: 2022-03-14T04:12:03.705Z
+date: 2022-03-14T04:12:07.061Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-14T04:10:16.141Z

@@ -2,7 +2,7 @@
 title: NeL Georges
 description: 
 published: true
-date: 2022-03-16T08:31:59.892Z
+date: 2022-03-16T08:32:02.561Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-15T04:08:44.040Z

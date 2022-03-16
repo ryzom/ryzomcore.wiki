@@ -2,7 +2,7 @@
 title: How to submit a patch
 description: 
 published: true
-date: 2022-03-14T12:27:59.366Z
+date: 2022-03-14T12:28:02.106Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-14T10:41:29.429Z

@@ -2,7 +2,7 @@
 title: NeL Ligo
 description: 
 published: true
-date: 2022-03-16T08:41:13.627Z
+date: 2022-03-16T08:41:16.292Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-16T08:41:13.627Z
