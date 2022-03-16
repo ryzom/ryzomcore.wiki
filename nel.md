@@ -2,7 +2,7 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2022-03-16T09:54:06.483Z
+date: 2022-03-16T09:54:32.875Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:54:30.698Z
@@ -56,6 +56,7 @@ The NeL developers work closely with product development teams to ensure that th
 ## What's included with the NeL engine
 
 * 3D engine
+* Sound engine
 * Network engine
 * Collision engine
 * Tools
