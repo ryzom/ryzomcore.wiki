@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2022-03-16T09:52:22.367Z
+date: 2022-03-16T09:57:46.105Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -66,3 +66,4 @@ dateCreated: 2020-11-15T23:25:22.912Z
 * [NeL Descriptions](trash/nel_descriptions)
 * [Create a tile bank](trash/creating_a_tile_bank)
 * [Switchboard](trash/switchboard): Replace the duplication and variety of NLNET services protocols with a more cohesive design.
+* [NeL AI Features](trash/features_nel_ai): Deprecated
