@@ -2,7 +2,7 @@
 title: Generating and loading packed sheets
 description: 
 published: true
-date: 2022-03-16T08:30:15.824Z
+date: 2022-03-16T08:30:56.315Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-16T08:29:21.444Z
@@ -49,7 +49,7 @@ struct TMyLoader
 ## Loader Structure/Class Notes
 
 -   A good example of a packed sheet loader is CSoundSerializer in sound\_bank.cpp
--   readGeorges would do something like load variables in from the sheet using UFormElm's and the like and then use that data to create a new object. It essentially is [form loading\\](https://web.archive.org/web/20080905203231/http://www.opennel.org/confluence/display/NEL/SimpleSheet).
+-   readGeorges would do something like load variables in from the sheet using UFormElm's and the like and then use that data to create a new object. It essentially is [form loading](./form_loader).
 -   serial is basic NeL serialization. This is for when loadForm wants to save or load the loader structure from a stream. It's the same thing as readGeorges except you're doing f.serial(myVar); instead of myVar=root.getValueByName(".MyVar"); Examples of serialization are everywhere in NeL.
 -   removed() is called when the loadForm update cycle determines that the file that created this particular object is no longer in the file system. Essentially it just clears the members of the class as a destructor would.
 -   getVersion() just tells the version number of the sheets. Any time you change the loader structure/class or the sheet forms for this loader you will want to increment the version number so that old versions of sheets get dropped from the packed sheet. **This is very important.**
@@ -105,4 +105,4 @@ CSheetId::init(false);
 
 ## Source
 
-[Nevrax.org : PackedSheet (archive.org)](https://web.archive.org/web/20060510190642/http://www.nevrax.org/tikiwiki/tiki-index.php?page=PackedSheet)
+* [Nevrax.org : PackedSheet (archive.org)](https://web.archive.org/web/20060510190642/http://www.nevrax.org/tikiwiki/tiki-index.php?page=PackedSheet)
