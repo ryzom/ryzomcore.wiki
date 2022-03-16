@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-14T10:26:00.034Z
+date: 2022-03-16T08:42:02.862Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -92,7 +92,7 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Sound-Driver-QA_19366053](Sound-Driver-QA_19366053)
 
 ## Ligo
-[NeL-Ligo_884871](NeL-Ligo_884871)
+[NeL-Ligo_884871](NeL-Ligo_884871) ➜ [Introduction to Ligo bricks](/landscape/ligo_bricks)
 
 ## Net
 [NeL-Net_19365924](NeL-Net_19365924) ➜ [NeL Net](/nel/net)
