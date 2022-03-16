@@ -2,7 +2,7 @@
 title: Landscape
 description: 
 published: true
-date: 2022-03-14T02:18:13.280Z
+date: 2022-03-16T08:38:33.537Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:43:08.313Z
@@ -69,8 +69,7 @@ For microvegetation, see the Tile Editor above.
 
 <!-- Sorta Ryzom Core but Ligo is NeL, so it should be transfered to NeL as far as landscape creation is concerned. Leveldesign is another topic. -->
 
-> Todo.
-{.is-danger}
+* [Introduction to Ligo bricks](ligo_bricks)
 
 ## Object Viewer Qt
 
