@@ -2,7 +2,7 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2022-03-16T09:49:24.429Z
+date: 2022-03-16T09:54:06.483Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:54:30.698Z
@@ -52,6 +52,30 @@ It is not a complete out-of-the-box solution for absolutely any game that can be
 Any technology developed for new NeL-based products should be fed back into NeL to allow the library to evolve and to stay at the leading edge.
 
 The NeL developers work closely with product development teams to ensure that the solutions provided by NeL are perfectly adapted to the requirements of their product. In the case of Ryzom, for example, the product contains animated characters walking around and interacting with each other in indoor and outdoor environments.
+
+## What's included with the NeL engine
+
+* 3D engine
+* Network engine
+* Collision engine
+* Tools
+* Documentation *(this Wiki)*
+
+## What does a game developer need to implement
+
+* AI systems
+* Game rules services
+* Player management services
+* Billing systems
+* Game master and customer support tools
+* Client application
+* Audio-visual assets, level design, AI and other such game data
+* Client/Server communication solution
+* Localization systems (as required)
+* Patching system to update the client
+* Systems for determining which player should receive what information
+* Backup system to store persistent information
+* Systems for distributing data across the shard services (as required)
 
 # Developer Notes
 
