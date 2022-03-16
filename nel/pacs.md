@@ -2,7 +2,7 @@
 title: NeL PACS
 description: 
 published: true
-date: 2022-03-16T09:48:47.188Z
+date: 2022-03-16T09:56:09.947Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-16T09:48:47.188Z
@@ -34,6 +34,10 @@ The NeL PACS library comprises world surface representations for content movemen
 ## Tools
 * Landscape scenery is converted directly to a surface representation by exported data re-processing utilities.
 * Streets and interiors must have explicit collision models (surface models) which are exported from 3ds Max and processed to generate the same surface representation.
+
+# Samples
+
+* [shapes](samples/shapes): This sample demonstrates creating and moving move primitives, colliding them with other primitives, collecting the triggers and managing world images.
 
 # See also
 
