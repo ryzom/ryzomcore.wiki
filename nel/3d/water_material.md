@@ -2,10 +2,10 @@
 title: Water Shader Effects
 description: Simple Lightweight Water Shader Effects  for use in Realtime Interactive 3D Environments
 published: true
-date: 2022-03-14T10:26:41.592Z
+date: 2022-03-16T10:34:54.528Z
 tags: 
 editor: markdown
-dateCreated: 2022-03-11T11:20:21.385Z
+dateCreated: 2022-03-16T10:34:51.728Z
 ---
 
 This document demonstrates the disassembly of the water shader effect that makes use of a technique known as Environment Mapped Bump Mapping.

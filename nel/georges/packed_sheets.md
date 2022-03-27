@@ -2,10 +2,10 @@
 title: Generating and loading packed sheets
 description: 
 published: true
-date: 2022-03-16T08:32:00.121Z
+date: 2022-03-16T10:35:07.125Z
 tags: 
 editor: markdown
-dateCreated: 2022-03-16T08:29:21.444Z
+dateCreated: 2022-03-16T10:35:04.231Z
 ---
 
 A packed sheet is a way of storing multiple Georges sheets in a binary format. What a packed sheet does is load all of the sheets/forms into a single binary file that can be serialized by a loader that can automatically populate the proper data. It also will update the packed sheet (if informed to) to either create a new packed sheet (if one does not already exist) or add new entries to a packed sheet.

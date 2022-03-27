@@ -2,10 +2,10 @@
 title: Deploying NeL+NeLNS+Snowballs on Ubuntu 7.10
 description: 
 published: true
-date: 2022-03-12T08:43:36.717Z
+date: 2022-03-16T10:34:33.802Z
 tags: 
 editor: markdown
-dateCreated: 2022-03-11T08:41:12.235Z
+dateCreated: 2022-03-16T10:34:30.427Z
 ---
 
 Roughly based on the guide from here: [http://www.opennel.org/confluence/display/~tao/Debian+4.0r1+Quick+Guide](http://www.opennel.org/confluence/display/%7Etao/Debian+4.0r1+Quick+Guide)
