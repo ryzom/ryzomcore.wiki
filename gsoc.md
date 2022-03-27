@@ -2,7 +2,7 @@
 title: Google Summer of Code
 description: 
 published: true
-date: 2022-03-13T01:32:33.544Z
+date: 2022-03-27T11:55:00.490Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-12T22:49:22.722Z
@@ -11,7 +11,7 @@ dateCreated: 2022-03-12T22:49:22.722Z
 > We're currently not participating in the Google Summer of Code program. Check back next year!
 {.is-warning}
 
-The Google Summer of Code is a program to encourage involvement in open source project. Originally intended for students, since 2019 it has expanded to allow any interested participants to sign up.
+The Google Summer of Code is a program to encourage involvement in open source project. Originally intended for students, since 2022 it has expanded to allow any interested participants to sign up.
 
 ## Information for students
 
