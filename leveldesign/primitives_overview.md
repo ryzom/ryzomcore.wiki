@@ -1,8 +1,8 @@
 ---
 title: Overview of Primitives
-description: Basic overview of primitives.
+description: 
 published: false
-date: 2022-04-10T06:30:32.448Z
+date: 2022-04-10T06:31:22.850Z
 tags: 
 editor: markdown
 dateCreated: 2022-04-10T06:30:32.448Z
