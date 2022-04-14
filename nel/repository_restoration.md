@@ -1,0 +1,426 @@
+---
+title: Repository Restoration
+description: 
+published: true
+date: 2022-04-14T12:05:07.308Z
+tags: 
+editor: markdown
+dateCreated: 2022-04-14T12:05:07.308Z
+---
+
+This documents the steps used to restore the commit history from the NeL CVS and OpenNeL SVN into the Ryzom Core Git repository.
+
+# Convert CVS
+
+```
+cd cvs
+find . -type f -name '*.h,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.cpp,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.c,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.txt,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.bat,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.sh,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.dxt,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.dxx,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.dox,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.cfg,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.php,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.py,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.md,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.lua,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.htm,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.html,v' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find ./code -name '*,v' | cvs-fast-export --authormap=../nel_authors.txt > ../converted.fe
+cd ..
+git init result
+cd result
+git fast-import < ../converted.fe
+git log --format='%aN' | sort -u
+```
+
+# nel_authors.txt
+
+```
+antoviaque = Xavier Antoviaque <xavier@nevrax.com> Europe/Paris
+archer = Vincent Archer <archer@nevrax.com> Europe/Paris
+barbier = Laurent Barbier <barbier@nevrax.com> Europe/Paris
+benslama = benslama <benslama@nevrax.com> Europe/Paris
+berenguier = Lionel Berenguier <berenguier@nevrax.com> Europe/Paris
+bernard = Patrick Bernard <bernard@nevrax.com> Europe/Paris
+besson = Matthieu Besson <besson@nevrax.com> Europe/Paris
+blanchard = David Blanchard <arnheim@nevrax.com> Europe/Paris
+boucher = Boris Boucher <boucher@nevrax.com> Europe/Paris
+brigand = Nicolas Brigand <brigand@nevrax.com> Europe/Paris
+cado = Olivier Cado <cado@nevrax.com> Europe/Paris
+cardouat = Jean Baptiste Cardouat <cardouat@nevrax.com> Europe/Paris
+chafik = Sameh Chafik <chafik@nevrax.com> Europe/Paris
+chaouche = Yassine Chaouche <chaouche@nevrax.com> Europe/Paris
+corvazier = Cyril Corvazier <corvazier@nevrax.com> Europe/Paris
+coutelas = Stéphane Coutelas <coutelas@nevrax.com> Europe/Paris
+dayta_at_ucc.gu.uwa.edu.au = Leighton Haynes <dayta@ucc.gu.uwa.edu.au>
+derikson_at_montana.com = Dan Erikson <derikson@montana.com>
+distrib = distrib <distrib@nevrax.com> Europe/Paris
+fleury = David Fleury <fleury@nevrax.com> Europe/Paris
+guignot = Sébastien Guignot <guignot@nevrax.com> Europe/Paris
+hanappe = hanappe <hanappe@nevrax.com> Europe/Paris
+houlmann = Fabien Houlmann <houlmann@nevrax.com> Europe/Paris
+lancon = Vianney Lançon <lancon@nevrax.com> Europe/Paris
+lecroart = Vianney Lecroart <lecroart@nevrax.com> Europe/Paris
+ledorze = Stephane Le Dorze <ledorze@nevrax.com> Europe/Paris
+legallo = Typhaine Le Gallo <legallo@nevrax.com> Europe/Paris
+legros = Benjamin Legros <legros@nevrax.com> Europe/Paris
+loic_at_senga.org = Loic Dachary <loic@senga.org>
+meyrignac = Jean-Charles Meyrignac <meyrignac@nevrax.com> Europe/Paris
+miller = Daniel Miller <sadge@nevrax.com> Europe/Paris
+nevrax = nevrax <nevrax@nevrax.com> Europe/Paris
+portier = Pierre Portier <portier@nevrax.com> Europe/Paris
+puzin = Guillaume Puzin <puzin@nevrax.com> Europe/Paris
+robert = Gabriel Robert <gabriel.robert@lip6.fr>
+saffray = Alain Saffray <saffray@nevrax.com> Europe/Paris
+stanislawski = Alexandre Stanislawski <stanislawski@nevrax.com> Europe/Paris
+stefan.nilsen_at_telia.com = Stefan Nilsen <stefan.nilsen@telia.com>
+tonna = Marjolaine Tonna <marjo@nevrax.com> Europe/Paris
+toutoungis = toutoungis <toutoungis@nevrax.com> Europe/Paris
+urro = toutoungis <urro@nevrax.com> Europe/Paris
+valignat = Cedric Valignat <valignat@nevrax.com> Europe/Paris
+viau = Antoine Viau <viau@nevrax.com> Europe/Paris
+vizerie = Nicolas Vizerie <vizerie@nevrax.com> Europe/Paris
+vuarand = Jérôme Vuarand <vuarand@nevrax.com> Europe/Paris
+weeklyserver = weeklyserver <weeklyserver@nevrax.com> Europe/Paris
+cvs-fast-export = cvs-fast-export <cvs-fast-export@ryzom.dev> Europe/Paris
+```
+
+# Manually cleanup useless branches and bad tags
+
+# Swap commit parents and change date
+
+```
+git reset --hard after_ring_merge
+git merge -s ours 883f22f357c13940972403e2e2f0ef18fffe8084 -m "Old message" --no-signoff
+git reset --hard $(git commit-tree -p HEAD^2 -p HEAD^1 -m "New commit message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Tuesday, 10 January 2006 6:39:05 PM" git commit --amend --no-signoff --date="Tuesday, 10 January 2006 6:39:05 PM" -m "Merge NeL CVS (HEAD to RING)" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+git merge 8d685ce9a6924bbde6e64f153bda131774740edd -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Wednesday, 11 January 2006 2:32:45 PM" git commit --amend --no-signoff --date="Wednesday, 11 January 2006 2:32:45 PM" -m "Merge NeL CVS (HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+git branch temp/merge-cvs-1
+git checkout temp/merge-cvs-1
+git reset --hard after_ring_head_merging_1
+git merge -s ours feature/merge-cvs -m "Old message" --no-signoff
+git reset --hard $(git commit-tree -p HEAD^2 -p HEAD^1 -m "New commit message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Wednesday, 11 January 2006 4:05:13 PM" git commit --amend --no-signoff --date="Wednesday, 11 January 2006 4:05:13 PM" -m "Merge NeL CVS (RING to HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+git checkout feature/merge-cvs
+git reset --hard temp/merge-cvs-1
+```
+```
+# git merge 3c5c4840be8359c0308b1f2a2748f91d3d7c6b40 -m "Temp message" --no-signoff
+# GIT_COMMITTER_DATE="Monday, 13 February 2006 10:18:23 AM" git commit --amend --no-signoff --date="Monday, 13 February 2006 10:18:23 AM" -m "Merge NeL CVS (RING)" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+git branch temp/merge-cvs-2
+git checkout temp/merge-cvs-2
+git reset --hard 5bdba5b353ed7b47e312ea9a6d3fd6e32fcf32e9
+git merge -s ours last_head_to_ring_merge -m "Old message" --no-signoff
+git reset --hard $(git commit-tree -p HEAD^2 -p HEAD^1 -m "New commit message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Monday, 13 February 2006 7:41:09 PM" git commit --amend --no-signoff --date="Monday, 13 February 2006 7:41:09 PM" -m "Merge NeL CVS (RING to HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+git checkout feature/merge-cvs
+```
+```
+# git merge temp/merge-cvs-2 -m "Old message" --no-signoff
+# GIT_COMMITTER_DATE="Monday, 13 February 2006 7:41:09 PM" git commit --amend --no-signoff --date="Monday, 13 February 2006 7:41:09 PM" -m "Merge NeL CVS (RING)" --author="Ryzom Core <support@ryzom.dev>"
+# git reset --hard feature/merge-cvs
+```
+```
+git checkout temp/merge-cvs-2
+git merge -s ours feature/merge-cvs -m "Old message" --no-signoff
+git reset --hard $(git commit-tree -p HEAD^2 -p HEAD^1 -m "New commit message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Monday, 13 February 2006 7:41:09 PM" git commit --amend --no-signoff --date="Monday, 13 February 2006 7:41:09 PM" -m "Merge NeL CVS (RING)" --author="Ryzom Core <support@ryzom.dev>"
+git checkout feature/merge-cvs
+git merge temp/merge-cvs-2
+```
+```
+git merge a26540750485aacc51dc79a0a0afdce01aaf7dde  -m "Old message" --no-signoff
+GIT_COMMITTER_DATE="Wednesday, 31 May 2006 11:46:59 AM" git commit --amend --no-signoff --date="Wednesday, 31 May 2006 11:46:59 AM" -m "Merge NeL CVS (RING)" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+git branch temp/merge-cvs-3
+git checkout temp/merge-cvs-3
+git reset --hard effcaa517935ad0fddaf73a79688af2feba38aed
+git merge -s ours feature/merge-cvs -m "Old message" --no-signoff
+git reset --hard $(git commit-tree -p HEAD^2 -p HEAD^1 -m "New commit message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Wednesday, 31 May 2006 2:19:03 PM" git commit --amend --no-signoff --date="Wednesday, 31 May 2006 2:19:03 PM" -m "Merge NeL CVS (HEAD to RING)" --author="Ryzom Core <support@ryzom.dev>"
+git checkout feature/merge-cvs
+git merge temp/merge-cvs-3
+```
+```
+git branch temp/merge-cvs-4
+git checkout temp/merge-cvs-4
+git reset --hard 3476facf3b7e70de42638a82f66a71bb673ef58c
+git merge -s ours before_merge_ring_aplha_to_head_3 -m "Old message" --no-signoff
+git reset --hard $(git commit-tree -p HEAD^2 -p HEAD^1 -m "New commit message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Wednesday, 12 July 2006 4:37:22 PM" git commit --amend --no-signoff --date="Wednesday, 12 July 2006 4:37:22 PM" -m "Merge NeL CVS (HEAD to RING)" --author="Ryzom Core <support@ryzom.dev>"
+# git checkout feature/merge-cvs
+```
+```
+# git checkout temp/merge-cvs-4
+git merge -s ours feature/merge-cvs -m "Old message" --no-signoff
+git reset --hard $(git commit-tree -p HEAD^2 -p HEAD^1 -m "New commit message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Wednesday, 12 July 2006 4:37:22 PM" git commit --amend --no-signoff --date="Wednesday, 12 July 2006 4:37:22 PM" -m "Merge NeL CVS (HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+git checkout feature/merge-cvs
+git merge temp/merge-cvs-4
+```
+
+# Alternative better merge route
+
+```
+git branch feature/merge-cvs-head
+git checkout feature/merge-cvs-head
+git reset --hard 0f0eb3fc0c2667d4063d8479271222878f4e1303
+git reset --hard $(git commit-tree -p 33d3e73ead1bd2bab719a474be477c1e3ef5288d -p 883f22f357c13940972403e2e2f0ef18fffe8084 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Tuesday, 10 January 2006 6:39:05 PM +0100" git commit --amend --no-signoff --date="Tuesday, 10 January 2006 6:39:05 PM +0100" -m "Merge of ring branch into HEAD" --author="Boris Boucher <boucher@nevrax.com>"
+git merge -s ours 0f0eb3fc0c2667d4063d8479271222878f4e1303 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Tuesday, 10 January 2006 6:39:05 PM +0100" git commit --amend --no-signoff --date="Tuesday, 10 January 2006 6:39:05 PM +0100" -m "Merge of ring branch into HEAD" --author="Boris Boucher <boucher@nevrax.com>"
+```
+```
+git merge 8d685ce9a6924bbde6e64f153bda131774740edd -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Wednesday, 11 January 2006 2:32:45 PM +0100" git commit --amend --no-signoff --date="Wednesday, 11 January 2006 2:32:45 PM +0100" -m "Merge NeL CVS (HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+git branch feature/merge-cvs-ring
+git checkout feature/merge-cvs-ring
+git reset --hard cc52aa6d946bc9cee4b025931396bac8820c0838
+git reset --hard $(git commit-tree -p 883f22f357c13940972403e2e2f0ef18fffe8084 -p feature/merge-cvs-head -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Wednesday, 11 January 2006 4:05:13 PM +0100" git commit --amend --no-signoff --date="Wednesday, 11 January 2006 4:05:13 PM +0100" -m "Result of merge of HEAD into Ring branch" --author="Boris Boucher <boucher@nevrax.com>"
+git merge -s ours cc52aa6d946bc9cee4b025931396bac8820c0838 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Wednesday, 11 January 2006 4:05:13 PM +0100" git commit --amend --no-signoff --date="Wednesday, 11 January 2006 4:05:13 PM +0100" -m "Result of merge of HEAD into Ring branch" --author="Boris Boucher <boucher@nevrax.com>"
+```
+```
+git checkout feature/merge-cvs-head
+git merge last_head_to_ring_merge -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Thursday, 9 February 2006 6:13:41 PM +0100" git commit --amend --no-signoff --date="Thursday, 9 February 2006 6:13:41 PM +0100" -m "Merge NeL CVS (HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+git checkout feature/merge-cvs-ring
+git merge 3c5c4840be8359c0308b1f2a2748f91d3d7c6b40 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Monday, 13 February 2006 10:18:23 AM +0100" git commit --amend --no-signoff --date="Monday, 13 February 2006 10:18:23 AM +0100" -m "Merge NeL CVS (RING)" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+git branch temp/merge-cvs-1
+git checkout temp/merge-cvs-1
+git reset --hard 5bdba5b353ed7b47e312ea9a6d3fd6e32fcf32e9
+git reset --hard $(git commit-tree -p feature/merge-cvs-ring -p feature/merge-cvs-head -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Monday, 13 February 2006 7:41:09 PM +0100" git commit --amend --no-signoff --date="Monday, 13 February 2006 7:41:09 PM +0100" -m "result of merge HEAD => RING" --author="Boris Boucher <boucher@nevrax.com>"
+git merge -s ours 5bdba5b353ed7b47e312ea9a6d3fd6e32fcf32e9 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Monday, 13 February 2006 7:41:09 PM +0100" git commit --amend --no-signoff --date="Monday, 13 February 2006 7:41:09 PM +0100" -m "result of merge HEAD => RING" --author="Boris Boucher <boucher@nevrax.com>"
+git checkout feature/merge-cvs-ring
+git merge temp/merge-cvs-1
+```
+```
+git checkout feature/merge-cvs-head
+git merge 64cf16bc819c4cd0321f799c90db5b7cf8975832 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Monday, 29 May 2006 3:16:11 PM +0100" git commit --amend --no-signoff --date="Monday, 29 May 2006 3:16:11 PM +0100" -m "Merge NeL CVS (HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+git checkout feature/merge-cvs-ring
+git merge e5c2e4b906cd2da7fe8763e4f00ac3600474a275 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Tuesday, 30 May 2006 2:10:42 PM +0100" git commit --amend --no-signoff --date="Tuesday, 30 May 2006 2:10:42 PM +0100" -m "Merge NeL CVS (RING)" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+git checkout temp/merge-cvs-1
+git reset --hard effcaa517935ad0fddaf73a79688af2feba38aed
+git reset --hard $(git commit-tree -p feature/merge-cvs-head -p feature/merge-cvs-ring -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Wednesday, 31 May 2006 2:19:03 PM +0100" git commit --amend --no-signoff --date="Wednesday, 31 May 2006 2:19:03 PM +0100" -m "Merge of all changed made in the RING_ALPHA branch into HEAD" --author="Boris Boucher <boucher@nevrax.com>"
+git merge -s ours effcaa517935ad0fddaf73a79688af2feba38aed -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Wednesday, 31 May 2006 2:19:03 PM +0100" git commit --amend --no-signoff --date="Wednesday, 31 May 2006 2:19:03 PM +0100" -m "Merge of all changed made in the RING_ALPHA branch into HEAD" --author="Boris Boucher <boucher@nevrax.com>"
+git checkout feature/merge-cvs-head
+git merge temp/merge-cvs-1
+```
+```
+git checkout feature/merge-cvs-head
+git merge 9a2d324008ce8f6b3a2faef94c6e536438c3de36 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Wednesday, 12 July 2006 11:27:22 AM +0100" git commit --amend --no-signoff --date="Wednesday, 12 July 2006 11:27:22 AM +0100" -m "Merge NeL CVS (HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+git checkout feature/merge-cvs-ring
+git merge 7b6b52bc1cf451d43585623b6d191e2ff44696d7 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Monday, 10 July 2006 6:23:56 PM +0100" git commit --amend --no-signoff --date="Monday, 10 July 2006 6:23:56 PM +0100" -m "Merge NeL CVS (RING)" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+git checkout temp/merge-cvs-1
+git reset --hard 3476facf3b7e70de42638a82f66a71bb673ef58c
+git reset --hard $(git commit-tree -p feature/merge-cvs-head -p feature/merge-cvs-ring -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Wednesday, 12 July 2006 4:37:22 PM" git commit --amend --no-signoff --date="Wednesday, 12 July 2006 4:37:22 PM" -m "Result of merge 3 from RING_ALPHA into HEAD" --author="Boris Boucher <boucher@nevrax.com>"
+git merge -s ours 3476facf3b7e70de42638a82f66a71bb673ef58c -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Wednesday, 12 July 2006 4:37:22 PM" git commit --amend --no-signoff --date="Wednesday, 12 July 2006 4:37:22 PM" -m "Result of merge 3 from RING_ALPHA into HEAD" --author="Boris Boucher <boucher@nevrax.com>"
+git checkout feature/merge-cvs-head
+git merge temp/merge-cvs-1
+```
+```
+git checkout feature/merge-cvs-head
+git merge 66b11fc917588a87470fbbc2899a1eb7261de85d -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Wednesday, 13 September 2006 5:04:55 PM +0100" git commit --amend --no-signoff --date="Wednesday, 13 September 2006 5:04:55 PM +0100" -m "Merge NeL CVS (HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+git checkout feature/merge-cvs-ring
+git merge 28b98bf557c82284f36ee98c464c2cbcce82d702 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Thursday, 7 September 2006 6:34:55 PM +0100" git commit --amend --no-signoff --date="Thursday, 7 September 2006 6:34:55 PM +0100" -m "Merge NeL CVS (RING)" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+git checkout temp/merge-cvs-1
+git reset --hard c8c289010a1474bfa35cd01d13f66a2b93bc9dbe
+git reset --hard $(git commit-tree -p feature/merge-cvs-head -p feature/merge-cvs-ring -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Thursday, 14 September 2006 6:56:54 PM +0100" git commit --amend --no-signoff --date="Thursday, 14 September 2006 6:56:54 PM +0100" -m "Result of merge 4 from RING_ALPHA into HEAD" --author="Olivier Cado <cado@nevrax.com>"
+git merge -s ours c8c289010a1474bfa35cd01d13f66a2b93bc9dbe -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Thursday, 14 September 2006 6:56:54 PM +0100" git commit --amend --no-signoff --date="Thursday, 14 September 2006 6:56:54 PM +0100" -m "Result of merge 4 from RING_ALPHA into HEAD" --author="Olivier Cado <cado@nevrax.com>"
+git checkout feature/merge-cvs-head
+git merge temp/merge-cvs-1
+```
+```
+git checkout feature/merge-cvs-head
+git merge eeb3ab1457fd3fc8854cab9bbef5a1f1141f6e6b -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Friday, 27 October 2006 3:23:06 PM +0100" git commit --amend --no-signoff --date="Friday, 27 October 2006 3:23:06 PM +0100" -m "Merge NeL CVS (HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+git checkout feature/merge-cvs-ring
+git merge d12e6a097e9b1e663117890f212df8e3d13d55ab -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Friday, 27 October 2006 2:57:06 PM +0100" git commit --amend --no-signoff --date="Friday, 27 October 2006 2:57:06 PM +0100" -m "Merge NeL CVS (RING)" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+git checkout temp/merge-cvs-1
+git reset --hard 41a72d8325f1fbfe682a5786cd07e5c849617a10
+git reset --hard $(git commit-tree -p feature/merge-cvs-head -p feature/merge-cvs-ring -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Tuesday, 31 October 2006 5:10:51 PM +0100" git commit --amend --no-signoff --date="Tuesday, 31 October 2006 5:10:51 PM +0100" -m "Little additions and modifications merged from BRANCH_RING_ALPHA into head branch" --author="David Blanchard <arnheim@nevrax.com>"
+git merge -s ours 41a72d8325f1fbfe682a5786cd07e5c849617a10 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Tuesday, 31 October 2006 5:10:51 PM +0100" git commit --amend --no-signoff --date="Tuesday, 31 October 2006 5:10:51 PM +0100" -m "Little additions and modifications merged from BRANCH_RING_ALPHA into head branch" --author="David Blanchard <arnheim@nevrax.com>"
+git checkout feature/merge-cvs-head
+git merge temp/merge-cvs-1
+```
+```
+git checkout temp/merge-cvs-1
+git reset --hard ef1a88666e031cf011947832d4421d717906eedd
+git reset --hard $(git commit-tree -p feature/merge-cvs-ring -p feature/merge-cvs-head -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Tuesday, 31 October 2006 6:22:17 PM +0100" git commit --amend --no-signoff --date="Tuesday, 31 October 2006 6:22:17 PM +0100" -m "Merge from HEAD" --author="David Blanchard <arnheim@nevrax.com>"
+git merge -s ours ef1a88666e031cf011947832d4421d717906eedd -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Tuesday, 31 October 2006 6:22:17 PM +0100" git commit --amend --no-signoff --date="Tuesday, 31 October 2006 6:22:17 PM +0100" -m "Merge from HEAD" --author="David Blanchard <arnheim@nevrax.com>"
+git checkout feature/merge-cvs-ring
+git merge temp/merge-cvs-1
+```
+```
+git checkout feature/merge-cvs-head
+git merge 7dfea36c37096313f5cf5bd20c588eb85f224a37 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Tuesday, 14 November 2006 5:24:19 PM +0100" git commit --amend --no-signoff --date="Tuesday, 14 November 2006 5:24:19 PM +0100" -m "Merge NeL CVS (HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+git checkout feature/merge-cvs-ring
+git merge 388d5394e5c50391a05d8418af8363edb3ff3168 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Tuesday, 14 November 2006 2:02:36 PM +0100" git commit --amend --no-signoff --date="Tuesday, 14 November 2006 2:02:36 PM +0100" -m "Merge NeL CVS (RING)" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+git checkout temp/merge-cvs-1
+git reset --hard e86db87a56d233e97ea04391e6942c575bf02f12
+git reset --hard $(git commit-tree -p feature/merge-cvs-head -p feature/merge-cvs-ring -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Wednesday, 6 December 2006 6:22:52 PM +0100" git commit --amend --no-signoff --date="Wednesday, 6 December 2006 6:22:52 PM +0100" -m "Result of merge 6 from RING_ALPHA" --author="Boris Boucher <boucher@nevrax.com>"
+git merge -s ours e86db87a56d233e97ea04391e6942c575bf02f12 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Wednesday, 6 December 2006 6:22:52 PM +0100" git commit --amend --no-signoff --date="Wednesday, 6 December 2006 6:22:52 PM +0100" -m "Result of merge 6 from RING_ALPHA" --author="Boris Boucher <boucher@nevrax.com>"
+git checkout feature/merge-cvs-head
+git merge temp/merge-cvs-1
+```
+```
+git checkout feature/merge-cvs-head
+git merge f42b58bd3708cdac135b7072afa0939be2f11e63 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Friday, 5 January 2007 11:30:39 AM +0100" git commit --amend --no-signoff --date="Friday, 5 January 2007 11:30:39 AM +0100" -m "Merge NeL CVS (HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+git checkout feature/merge-cvs-ring
+git merge efa720cb59dcb8c4da974c820114981df1c64b2a -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Thursday, 25 January 2007 2:22:46 PM +0100" git commit --amend --no-signoff --date="Thursday, 25 January 2007 2:22:46 PM +0100" -m "Merge NeL CVS (RING)" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+git checkout temp/merge-cvs-1
+git reset --hard aaad630868c8d7ab3a1e3535aaf0c5f55584cbcd
+git reset --hard $(git commit-tree -p feature/merge-cvs-head -p feature/merge-cvs-ring -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Thursday, 1 February 2007 5:24:41 PM +0100" git commit --amend --no-signoff --date="Thursday, 1 February 2007 5:24:41 PM +0100" -m "Result of merge 7 from RING_ALPHA into HEAD" --author="Boris Boucher <boucher@nevrax.com>"
+git merge -s ours aaad630868c8d7ab3a1e3535aaf0c5f55584cbcd -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Thursday, 1 February 2007 5:24:41 PM +0100" git commit --amend --no-signoff --date="Thursday, 1 February 2007 5:24:41 PM +0100" -m "Result of merge 7 from RING_ALPHA into HEAD" --author="Boris Boucher <boucher@nevrax.com>"
+git checkout feature/merge-cvs-head
+git merge temp/merge-cvs-1
+```
+```
+git checkout feature/merge-cvs-head
+git merge dfdad6416d837164d48450bc2e363c5cc50ee11b -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Tuesday, 27 March 2007 4:01:47 PM +0100" git commit --amend --no-signoff --date="Tuesday, 27 March 2007 4:01:47 PM +0100" -m "Merge NeL CVS (HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+git checkout feature/merge-cvs-ring
+git merge e9939d0e59d8959bdf80a532a070b6f0c9b5ff50 -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Thursday, 22 March 2007 4:51:04 PM +0100" git commit --amend --no-signoff --date="Thursday, 22 March 2007 4:51:04 PM +0100" -m "Merge NeL CVS (RING)" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+git checkout feature/merge-cvs-head
+git branch feature/merge-cvs
+git checkout feature/merge-cvs
+git merge feature/merge-cvs-ring
+```
+
+Resolve conflicts. Id with latest date. Pick everything from the RING branch.
+
+```
+git commit -m "Temp message"
+GIT_COMMITTER_DATE="Tuesday, 27 March 2007 4:01:47 PM +0100" git commit --amend --no-signoff --date="Tuesday, 27 March 2007 4:01:47 PM +0100" -m "Merge NeL CVS (RING into HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+```
+
+Make a copy of the repo
+
+# Normalize line endings
+
+Add .gitattributes
+
+```
+git add .gitattributes
+git add --renormalize .
+git commit -m "Renormalize"
+GIT_COMMITTER_DATE="Tuesday, 27 March 2007 4:01:47 PM +0100" git commit --amend --no-signoff --date="Tuesday, 27 March 2007 4:01:47 PM +0100" -m "Renormalize" --author="Ryzom Core <support@ryzom.dev>"
+```
+
+# Add OpenNeL
+
+```
+git rm -r *
+git rm .gitignore
+```
+
+Add .gitattributes again
+Extract the OpenNeL repo
+Remove media
+Remove snowballs2/client/data
+Remove .cvsignore
+
+```
+find . -type f -exec stat \{} --printf="%y\n" \; | grep 2007 | sort -n -r | head -n 1
+```
+```
+git add --all
+git add --renormalize .
+git commit -m "OpenNeL"
+GIT_COMMITTER_DATE="2007-11-25 19:16:19 +0800" git commit --amend --no-signoff --date="2007-11-25 19:16:19 +0800" -m "OpenNeL SVN 0.5.0" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+find . -type f -exec stat \{} --printf="%y\n" \; | grep 2008 | sort -n -r | head -n 1
+```
+```
+git add --all
+git add --renormalize .
+git commit -m "OpenNeL"
+GIT_COMMITTER_DATE="2008-03-29 18:05:01 +0800" git commit --amend --no-signoff --date="2008-03-29 18:05:01 +0800" -m "OpenNeL SVN 0.6.1" --author="Ryzom Core <support@ryzom.dev>"
+```
+```
+git add --all
+git add --renormalize .
+git commit -m "OpenNeL"
+GIT_COMMITTER_DATE="2008-08-17 02:51:22 +0800" git commit --amend --no-signoff --date="2008-08-17 02:51:22 +0800" -m "OpenNeL SVN r712" --author="Ryzom Core <support@ryzom.dev>"
+```
+Before each amend, try and check if anything needs to be changed to the proper encoding
+```
+find . -type f -name '*.h' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.cpp' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.c' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.txt' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.bat' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.sh' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.dxt' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.dxx' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.dox' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.cfg' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.php' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.py' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.md' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.lua' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.htm' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.html' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+```
