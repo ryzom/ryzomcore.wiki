@@ -2,7 +2,7 @@
 title: Repository Restoration
 description: 
 published: true
-date: 2022-04-14T12:05:07.308Z
+date: 2022-04-14T13:24:59.750Z
 tags: 
 editor: markdown
 dateCreated: 2022-04-14T12:05:07.308Z
@@ -388,7 +388,7 @@ find . -type f -exec stat \{} --printf="%y\n" \; | grep 2007 | sort -n -r | head
 git add --all
 git add --renormalize .
 git commit -m "OpenNeL"
-GIT_COMMITTER_DATE="2007-11-25 19:16:19 +0800" git commit --amend --no-signoff --date="2007-11-25 19:16:19 +0800" -m "OpenNeL SVN 0.5.0" --author="Ryzom Core <support@ryzom.dev>"
+GIT_COMMITTER_DATE="2007-11-25 19:16:19 +0800" git commit --amend --no-signoff --date="2007-11-25 19:16:19 +0800" -m "OpenNeL SVN 0.5.0" --author="OpenNeL <support@ryzom.dev>"
 ```
 ```
 find . -type f -exec stat \{} --printf="%y\n" \; | grep 2008 | sort -n -r | head -n 1
@@ -397,15 +397,15 @@ find . -type f -exec stat \{} --printf="%y\n" \; | grep 2008 | sort -n -r | head
 git add --all
 git add --renormalize .
 git commit -m "OpenNeL"
-GIT_COMMITTER_DATE="2008-03-29 18:05:01 +0800" git commit --amend --no-signoff --date="2008-03-29 18:05:01 +0800" -m "OpenNeL SVN 0.6.1" --author="Ryzom Core <support@ryzom.dev>"
+GIT_COMMITTER_DATE="2008-03-29 18:05:01 +0800" git commit --amend --no-signoff --date="2008-03-29 18:05:01 +0800" -m "OpenNeL SVN 0.6.1" --author="OpenNeL <support@ryzom.dev>"
 ```
 ```
 git add --all
 git add --renormalize .
 git commit -m "OpenNeL"
-GIT_COMMITTER_DATE="2008-08-17 02:51:22 +0800" git commit --amend --no-signoff --date="2008-08-17 02:51:22 +0800" -m "OpenNeL SVN r712" --author="Ryzom Core <support@ryzom.dev>"
+GIT_COMMITTER_DATE="2008-08-17 02:51:22 +0800" git commit --amend --no-signoff --date="2008-08-17 02:51:22 +0800" -m "OpenNeL SVN r712" --author="OpenNeL <support@ryzom.dev>"
 ```
-Before each amend, try and check if anything needs to be changed to the proper encoding
+Before the amend, try and check if anything needs to be changed to the proper encoding
 ```
 find . -type f -name '*.h' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
 find . -type f -name '*.cpp' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
@@ -424,3 +424,18 @@ find . -type f -name '*.lua' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}
 find . -type f -name '*.htm' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
 find . -type f -name '*.html' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
 ```
+
+# Next
+
+Move all tags under nevrax/
+
+```
+git tag -l | while read t; do git tag nevrax/$t $t; git tag -d $t; done
+```
+
+Add nice new tags for old OpenNeL and NeL versions.
+
+Next we'll rebase the early commits from the Ryzom Server SVN repository on top of the current commit.
+Ensure everything is normalized, and in the correct folder from root.
+
+Then rebase everything on core up to the EOL commit.
