@@ -2,7 +2,7 @@
 title: Repository History
 description: 
 published: true
-date: 2022-03-11T09:58:51.763Z
+date: 2022-04-14T12:03:50.175Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T04:11:09.200Z
@@ -47,3 +47,7 @@ Ryzom Core is upstream from the commercial Ryzom game in the repository commit h
 * **NeL SVN**: Deleted by Ulukyn from the old web server, view the [web index at IA](https://web.archive.org/web/20080922005034/http://dev.ryzom.com/repositories/show/nel). No known backup exists. No revision history retained. Complete copy may exist at any SVN monitoring websites, if they happen to keep backups. [NeL SVN Revision Logs](nel_svn_log).
   > i have no any backups, before i update the configuration, servers are backuped locally and when moved from old web server to new one, we swicth to mercurial, so it's probably the same than the current ones
 * ***Ryzom Private SVN***: A private complete backup of revision 1 and 5143 (the last revision) exists. No known backup of the complete revision history exists. Some revision history is retained in the Ryzom Server Hg and Git repository.
+
+# See Also
+
+* [Repository Restoration](./repository_restoration)
