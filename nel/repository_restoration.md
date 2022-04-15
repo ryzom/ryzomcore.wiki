@@ -2,7 +2,7 @@
 title: Repository Restoration
 description: 
 published: true
-date: 2022-04-15T01:36:12.025Z
+date: 2022-04-15T04:47:37.668Z
 tags: 
 editor: markdown
 dateCreated: 2022-04-14T12:05:07.308Z
@@ -474,6 +474,7 @@ New native command line.
 
 ```
 git svn clone svn://localhost --tags=tags --trunk=trunk --branches=branches --branches=personal -s git_opennel2
+git log --format='%aN' | sort -u
 ```
 
 # opennel_authors.txt
@@ -493,3 +494,30 @@ spex_sf = spex_sf <spexius@gmx.de>
 ```
 git svn clone -A ..\opennel_authors.txt svn://svn.code.sf.net/p/nel/code --tags=tags --trunk=trunk --branches=branches --branches=personal -s git_opennel3
 ```
+
+Back in WSL. Delete the web folder because it needs to be reset.
+
+```
+cd git_opennel3
+git reset --hard
+```
+
+Add our .gitattributes file. Don't commit it.
+
+```bash
+# git filter-branch --tree-filter 'git add --renormalize .' -- --all
+```
+
+```bash
+# cd /dev/shm
+# git clone /mnt/x/wsl/cvsexp3/sfnel/git_opennel3
+# cd git_opennel3
+# git filter-branch --tree-filter 'cp /mnt/x/wsl/cvsexp3/sfnel/.gitattributes .gitattributes; git add --renormalize .; rm .gitattributes' -- --all
+```
+
+Renormalize the whole git history.
+
+```bash
+git filter-branch --tree-filter 'cp /mnt/x/wsl/cvsexp3/sfnel/.gitattributes .gitattributes; git add --renormalize .; rm .gitattributes' -- --all
+```
+
