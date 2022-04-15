@@ -2,7 +2,7 @@
 title: Repository Restoration
 description: 
 published: true
-date: 2022-04-15T01:36:00.927Z
+date: 2022-04-15T01:36:12.025Z
 tags: 
 editor: markdown
 dateCreated: 2022-04-14T12:05:07.308Z
@@ -479,15 +479,15 @@ git svn clone svn://localhost --tags=tags --trunk=trunk --branches=branches --br
 # opennel_authors.txt
 
 ```
-Kaetemi = Kaetemi <jan.boon@kaetemi.be> Europe/Brussels
-acemtp = acemtp <acemtp@gmail.com> Europe/Paris
-kaetemi = kaetemi <jan.boon@kaetemi.be> Europe/Brussels
-kervala = kervala <kervala@gmail.com> Europe/Paris
-mattr = mattr <matt.raykowski@gmail.com> America/Los_Angeles
-mattraykowski = mattraykowski <matt.raykowski@gmail.com> America/Los_Angeles
-rtsan = rtsan <al-rtsan@totl.net> Europe/London
-spex = spex <spexius@gmx.de> America/Berlin
-spex_sf = spex_sf <spexius@gmx.de> America/Berlin
+Kaetemi = Kaetemi <jan.boon@kaetemi.be>
+acemtp = acemtp <acemtp@gmail.com>
+kaetemi = kaetemi <jan.boon@kaetemi.be>
+kervala = kervala <kervala@gmail.com>
+mattr = mattr <matt.raykowski@gmail.com>
+mattraykowski = mattraykowski <matt.raykowski@gmail.com>
+rtsan = rtsan <al-rtsan@totl.net>
+spex = spex <spexius@gmx.de>
+spex_sf = spex_sf <spexius@gmx.de>
 ```
 
 ```
