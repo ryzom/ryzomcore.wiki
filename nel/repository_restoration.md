@@ -2,7 +2,7 @@
 title: Repository Restoration
 description: 
 published: true
-date: 2022-04-14T13:24:59.750Z
+date: 2022-04-15T01:36:00.927Z
 tags: 
 editor: markdown
 dateCreated: 2022-04-14T12:05:07.308Z
@@ -435,7 +435,61 @@ git tag -l | while read t; do git tag nevrax/$t $t; git tag -d $t; done
 
 Add nice new tags for old OpenNeL and NeL versions.
 
+Insert the possible copy of NeL 0.7.0...
+
 Next we'll rebase the early commits from the Ryzom Server SVN repository on top of the current commit.
 Ensure everything is normalized, and in the correct folder from root.
 
 Then rebase everything on core up to the EOL commit.
+
+# Add OpenNeL SVN
+
+Disregard the previous.
+
+Thanks to the SourceForge Support and Engineering teams for recovering the OpenNeL SVN repository!
+
+```
+svnrdump dump svn://svn.code.sf.net/p/nel/code > opennel_r722_sf_svnrdump.bak
+```
+
+WSL doesn't work when loading the dump with svnadmin.
+
+```
+svnadmin: E000013: Can't move 'svn_opennel/db/revprops/0/svn-EbLqpC' to 'svn_opennel/db/revprops/0/0': Permission denied
+```
+
+From native command line.
+
+```
+choco install svn
+```
+
+```
+svnadmin create svn_opennel
+svnadmin load svn_opennel < opennel_r722_sf_svnrdump.bak
+svnserve -d -r svn_opennel
+```
+
+New native command line.
+
+```
+git svn clone svn://localhost --tags=tags --trunk=trunk --branches=branches --branches=personal -s git_opennel2
+```
+
+# opennel_authors.txt
+
+```
+Kaetemi = Kaetemi <jan.boon@kaetemi.be> Europe/Brussels
+acemtp = acemtp <acemtp@gmail.com> Europe/Paris
+kaetemi = kaetemi <jan.boon@kaetemi.be> Europe/Brussels
+kervala = kervala <kervala@gmail.com> Europe/Paris
+mattr = mattr <matt.raykowski@gmail.com> America/Los_Angeles
+mattraykowski = mattraykowski <matt.raykowski@gmail.com> America/Los_Angeles
+rtsan = rtsan <al-rtsan@totl.net> Europe/London
+spex = spex <spexius@gmx.de> America/Berlin
+spex_sf = spex_sf <spexius@gmx.de> America/Berlin
+```
+
+```
+git svn clone -A ..\opennel_authors.txt svn://svn.code.sf.net/p/nel/code --tags=tags --trunk=trunk --branches=branches --branches=personal -s git_opennel3
+```
