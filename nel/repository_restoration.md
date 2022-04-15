@@ -2,7 +2,7 @@
 title: Repository Restoration
 description: 
 published: true
-date: 2022-04-15T04:47:37.668Z
+date: 2022-04-15T08:38:15.342Z
 tags: 
 editor: markdown
 dateCreated: 2022-04-14T12:05:07.308Z
@@ -497,7 +497,7 @@ git svn clone -A ..\opennel_authors.txt svn://svn.code.sf.net/p/nel/code --tags=
 
 Back in WSL. Delete the web folder because it needs to be reset.
 
-```
+```bash
 cd git_opennel3
 git reset --hard
 ```
@@ -515,9 +515,28 @@ Add our .gitattributes file. Don't commit it.
 # git filter-branch --tree-filter 'cp /mnt/x/wsl/cvsexp3/sfnel/.gitattributes .gitattributes; git add --renormalize .; rm .gitattributes' -- --all
 ```
 
-Renormalize the whole git history.
+Renormalize the whole git history. Remove media.
 
 ```bash
 git filter-branch --tree-filter 'cp /mnt/x/wsl/cvsexp3/sfnel/.gitattributes .gitattributes; git add --renormalize .; rm .gitattributes' -- --all
+git filter-branch -f --tree-filter 'rm -rf media; rm -rf snowballs2/client/data; rm -rf client/data' -- --all
+# git filter-branch -f --tree-filter 'cp /mnt/x/wsl/cvsexp3/sfnel/.gitattributes .gitattributes; git reset' -- --all
+# git filter-branch -f --tree-filter 'git add --renormalize .; rm .gitattributes' -- --all
+git filter-branch -f --tree-filter 'cp /mnt/x/wsl/cvsexp3/sfnel/.gitattributes .gitattributes' -- --all
 ```
 
+From Windows.
+
+```
+git reset --hard
+git add --renormalize .
+git commit -m temp
+git filter-branch -f --tree-filter "git add --renormalize ." -- --all
+```
+
+Back in WSL.
+
+```bash
+git reset --hard origin/trunk
+git filter-branch -f --tree-filter 'git add --renormalize .; rm .gitattributes' -- --all
+```
