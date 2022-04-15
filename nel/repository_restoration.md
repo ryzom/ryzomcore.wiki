@@ -2,7 +2,7 @@
 title: Repository Restoration
 description: 
 published: true
-date: 2022-04-15T08:38:15.342Z
+date: 2022-04-15T11:26:16.500Z
 tags: 
 editor: markdown
 dateCreated: 2022-04-14T12:05:07.308Z
@@ -540,3 +540,85 @@ Back in WSL.
 git reset --hard origin/trunk
 git filter-branch -f --tree-filter 'git add --renormalize .; rm .gitattributes' -- --all
 ```
+
+Fix Snowballs classes branch.
+
+```bash
+git reset --hard origin/branch_snowballs_classes
+git filter-branch --tree-filter 'mkdir -p /mnt/x/wsl/cvsexp3/sfnel/tempdir; mv * /mnt/x/wsl/cvsexp3/sfnel/tempdir; mkdir snowballs2; mv /mnt/x/wsl/cvsexp3/sfnel/tempdir/* snowballs2/'
+```
+
+Add tag "snb_root" on where we fork.
+Delete all files to force a good reset.
+
+```bash
+git branch temp/snowballs2
+git reset --hard snb_root
+```
+
+/mnt/x/wsl/cvsexp3/sfnel/tempdir
+
+```bash
+cp -r nel /mnt/x/wsl/cvsexp3/sfnel/tempdir/nel
+cp -r nelns /mnt/x/wsl/cvsexp3/sfnel/tempdir/nelns
+cp -r tool /mnt/x/wsl/cvsexp3/sfnel/tempdir/tool
+cp -r web /mnt/x/wsl/cvsexp3/sfnel/tempdir/web
+cp .cvsignore /mnt/x/wsl/cvsexp3/sfnel/tempdir/.cvsignore
+cp acinclude.m4 /mnt/x/wsl/cvsexp3/sfnel/tempdir/acinclude.m4
+git reset --hard temp/snowballs2
+git filter-branch -f --tree-filter 'cp -r /mnt/x/wsl/cvsexp3/sfnel/tempdir/nel nel; cp -r /mnt/x/wsl/cvsexp3/sfnel/tempdir/nelns nelns; cp -r /mnt/x/wsl/cvsexp3/sfnel/tempdir/tool tool; cp -r /mnt/x/wsl/cvsexp3/sfnel/tempdir/web web; cp /mnt/x/wsl/cvsexp3/sfnel/tempdir/.cvsignore .cvsignore; cp /mnt/x/wsl/cvsexp3/sfnel/tempdir/acinclude.m4 acinclude.m4'
+git branch temp/newsnowballs
+```
+
+Reset to the BRANCHED: commit.
+
+```
+git reset --hard 696548ee8f63a17fdc0d634e77c20b8e854e9585
+```
+
+Parent this to snb_root.
+
+```
+git reset --hard $(git commit-tree -p 2bc7a34cf4b8a702750bfc48dacbad0ebc59bab3 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Tuesday, 1 January 2008 1:09:15 AM +0000" git commit --amend --no-signoff --date="Tuesday, 1 January 2008 1:09:15 AM +0000" -m "BRANCHED: SNB-34: Convert snowballs code into classes" --author="Kaetemi <jan.boon@kaetemi.be>"
+```
+
+Cherry pick the changes. Rewrite from branch to last.
+
+```
+git cherry-pick --allow-empty 696548ee8f63a17fdc0d634e77c20b8e854e9585..temp/newsnowballs
+```
+
+```
+sudo add-apt-repository ppa:git-core/ppa -y
+sudo apt update
+sudo apt upgrade git -y
+git --version
+```
+
+```
+git branch temp/snb_root
+git checkout temp/snb_root
+git reset --hard snb_root
+git checkout master
+git branch tmp/baddate
+GIT_COMMITTER_NAME="Kaetemi" GIT_COMMITTER_EMAIL="jan.boon@kaetemi.be" git rebase --committer-date-is-author-date --reapply-cherry-picks --empty=keep --force-rebase temp/snb_root tmp/baddate
+```
+
+```
+git branch branch_snowballs_classes
+git branch trunk
+git checkout trunk
+git reset --hard origin/trunk
+git branch temp/temp
+git checkout temp/temp
+git reset --hard origin/branch_mtr_nostlport
+git branch branch_mtr_nostlport
+git reset --hard origin/sfb
+git branch sfb
+git reset --hard origin/spex
+git branch spex
+git checkout trunk
+```
+
+Tag the two tags. Then remove all remotes and all junk branches.
