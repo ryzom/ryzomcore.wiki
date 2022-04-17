@@ -2,7 +2,7 @@
 title: Repository Restoration
 description: 
 published: true
-date: 2022-04-15T11:26:16.500Z
+date: 2022-04-17T05:35:27.235Z
 tags: 
 editor: markdown
 dateCreated: 2022-04-14T12:05:07.308Z
@@ -622,3 +622,255 @@ git checkout trunk
 ```
 
 Tag the two tags. Then remove all remotes and all junk branches.
+
+Working in "X:\wsl\cvsexp3\result".
+Also keep "X:\wsl\cvsexp3\sfnel\.gitattributes"
+
+# Next
+
+Attach OpenNeL onto CVS. Renormalize CVS first with new .gitattributes. Copy initial commit with author Nevrax <support@ryzom dev>, to remove attribution of any in-between changes from any author. Same as follows.
+
+Then attach the Private Server history up to the Core split. Copy the initial commit with author Nevrax <support@ryzom.dev>. Then ours-merge the initial commit. Then merge the top commit.
+
+Do the same with the Ryzom Core splice from initial to hgeol, but use author Ryzom Core <support@ryzom.dev>, since it is mixed with commits from the NeL Community and the Private Ryzom SVN.
+
+# Fix bad author mapping
+
+First need to force rewrite author "toutoungis <urro@nevrax.com>" to "urro <urro@nevrax.com>", since it was not correct in the initial author table.
+
+https://stackoverflow.com/questions/58263216/how-to-change-commit-author-for-multiple-commits-using-filter-branch
+
+https://git-scm.com/docs/gitmailmap#_examples
+
+# mailmap.txt
+
+Fix up some missing accents too.
+
+```
+urro <urro@nevrax.com> <urro@nevrax.com>
+Stéphane Le Dorze <ledorze@nevrax.com> <ledorze@nevrax.com>
+Lionel Bérenguier <berenguier@nevrax.com> <berenguier@nevrax.com>
+Loïc Dachary <loic@senga.org> <loic@senga.org>
+```
+
+```
+git filter-repo --mailmap ../mailmap.txt --force
+```
+
+On both the CVS archive and the work in progress merging.
+
+Archival conversion of the NeL CVS up to March 2007.
+
+# Continue
+
+```
+git checkout feature/merge-cvs
+```
+
+Update .gitattributes.
+
+```
+git add --renormalize .
+GIT_COMMITTER_DATE="Tuesday, 27 March 2007 4:01:47 PM +0100" git commit --amend --no-signoff --date="Tuesday, 27 March 2007 4:01:47 PM +0100" -m "Renormalize" --author="Ryzom Core <support@ryzom.dev>"
+```
+
+Delete old tags and branches.
+
+Add opennel_svn as remote.
+
+```
+git branch feature/merge-opennel-svn
+git checkout feature/merge-opennel-svn
+```
+
+Copy initial commit with author Nevrax <support@ryzom dev>, to remove attribution of any in-between changes from any author. Then ours-merge the initial commit. Then merge the top commit.
+
+```
+git reset --hard 6c99f5f9fc68a6a6c3173b5607cb1445538c6d19
+git reset --hard $(git commit-tree -p e50a66b4ac934180932bedd286c05979fa98a7e8 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Thursday, 28 June 2007 8:15:43 AM +0100" git commit --amend --no-signoff --date="Thursday, 28 June 2007 8:15:43 AM +0100" -m "OpenNeL SVN r1" --author="Nevrax <support@ryzom.dev>"
+```
+
+Add .gitattributes back in.
+
+```
+cp ../sfnel/.gitattributes .gitattributes
+git add --renormalize .
+git add .gitattributes
+GIT_COMMITTER_DATE="Thursday, 28 June 2007 8:15:43 AM +0100" git commit --amend --no-signoff --date="Thursday, 28 June 2007 8:15:43 AM +0100" -m "OpenNeL SVN r1" --author="Nevrax <support@ryzom.dev>"
+```
+
+Try and check if anything needs to be changed to the proper encoding, then amend again. (Fix them first!)
+
+```
+find . -type f -name '*.h' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.cpp' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.c' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.txt' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.bat' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.sh' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.dxt' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.dxx' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.dox' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.cfg' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.php' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.py' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.md' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.lua' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.htm' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+find . -type f -name '*.html' -execdir iconv -f WINDOWS-1252 -t UTF-8 '{}' -o '{}'.tmp \; -execdir mv '{}'.tmp '{}' \;
+```
+
+Merge in the initial commit.
+
+```
+git merge -s ours 6c99f5f9fc68a6a6c3173b5607cb1445538c6d19 -m "Temp message" --no-signoff --allow-unrelated-histories
+GIT_COMMITTER_DATE="Thursday, 28 June 2007 8:15:43 AM +0100" git commit --amend --no-signoff --date="Thursday, 28 June 2007 8:15:43 AM +0100" -m "OpenNeL SVN r1" --author="Nevrax <support@ryzom.dev>"
+```
+
+Do the nostlport merge
+
+```
+git merge d035ff0f3ab827c3bab8e911fbe0d635bd041d90
+GIT_COMMITTER_DATE="Tuesday, 20 November 2007 1:19:11 PM +0100" git commit --amend --no-signoff --date="Tuesday, 20 November 2007 1:19:11 PM +0100" -m "Merge OpenNeL SVN" --author="OpenNeL <support@ryzom.dev>"
+```
+
+May need to fix some conflicts with the encoding fixup first.
+
+```
+git branch temp/temp
+git checkout temp/temp
+git reset --hard 5e9fb6e5f0370800bf94ee1f555599e9680d14ba
+git reset --hard $(git commit-tree -p 6e1d94564cadbef59a879fddd89688dc4f39a72d -p 4911409f5e2d34073c87d715e17b35d53fc1f5e3 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Tuesday, 20 November 2007 7:47:50 PM +0100" git commit --amend --no-signoff --date="Tuesday, 20 November 2007 7:47:50 PM +0100" -m "MERGE: this is the result of merging branch_mtr_nostlport with trunk (NEL-16)" --author="mattraykowski <matt.raykowski@gmail.com>"
+cp ../sfnel/.gitattributes .gitattributes
+git add --renormalize .
+git add .gitattributes
+GIT_COMMITTER_DATE="Tuesday, 20 November 2007 7:47:50 PM +0100" git commit --amend --no-signoff --date="Tuesday, 20 November 2007 7:47:50 PM +0100" -m "MERGE: this is the result of merging branch_mtr_nostlport with trunk (NEL-16)" --author="mattraykowski <matt.raykowski@gmail.com>"
+```
+
+Check encodings again, and amend. Then merge with ours strategy.
+
+```
+git merge -s ours 5e9fb6e5f0370800bf94ee1f555599e9680d14ba -m "Temp message" --no-signoff
+GIT_COMMITTER_DATE="Tuesday, 20 November 2007 7:47:50 PM +0100" git commit --amend --no-signoff --date="Tuesday, 20 November 2007 7:47:50 PM +0100" -m "MERGE: this is the result of merging branch_mtr_nostlport with trunk (NEL-16)" --author="mattraykowski <matt.raykowski@gmail.com>"
+git checkout feature/merge-opennel-svn
+git merge temp/temp
+```
+
+Merge the final commit.
+
+```
+git merge 98f7b832561ed0f18808580abe56b523b7f02ec7
+GIT_COMMITTER_DATE="Monday, 1 September 2008 4:53:57 PM +0100" git commit --amend --no-signoff --date="Monday, 1 September 2008 4:53:57 PM +0100" -m "Merge OpenNeL SVN" --author="OpenNeL <support@ryzom.dev>"
+```
+
+Check encodings again too, but careful since only needs to fix newly added files.
+
+Tag the snowballs classes branch as feature/snowballs_classes
+
+Remove the remote.
+
+# Blame doesn't work reliably
+
+Does it need another jump merging in the older commit to entirely bypass the initial commit?
+
+```
+git branch temp/test-remerge
+git reset --hard 52f969da4e83343f370d520f7378815caa0b8809
+git reset --hard $(git commit-tree -p 52f969da4e83343f370d520f7378815caa0b8809 -p 4f8813dd00b59242a8d956a4baef52e03b2344ae -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Thursday, 28 June 2007 8:15:43 AM +0100" git commit --amend --no-signoff --date="Thursday, 28 June 2007 8:15:43 AM +0100" -m "OpenNeL SVN r1" --author="Nevrax <support@ryzom.dev>"
+```
+
+Or just need to push the timestamps a little.
+
+Works for welcome_service, but not for u_driver. Both list the import commit, though.
+
+So if the file got changed in the branch... It follows the history of that branch entirely, and ends up with the wrong initial commit.
+
+```
+# Initial commits with no parent
+6c99f5f9fc68a6a6c3173b5607cb1445538c6d19
+# Unmerged merge commits
+```
+
+.git-blame-ignore-revs doesn't seem to work either.
+
+## Cause.
+
+If the primary parent doesn't have any changes, git blame entirely uses the secondary parent. Is this a bug or a feature?
+
+Git blame prefers changes in the secondary parent if there were no changes in the primary parent before a merge.
+
+## Solution.
+
+Create another ancestry. Merge in each merge commit (the new ones made before). Detect all git blame that reference the wrong commit (the legacy manual merge or parentless initial commit, not the remerged ones made before). Rollback the merge commit. Tack a comment onto each modified file, depending on file type. Then merge again.
+
+So. Write a script to do this.
+
+Alternatively.
+
+Make another ancestry. Merge the pre-merge. Then do a reverse merge on the final blank merge. Then the final merge becomes the primary, adn the real pre-merge becomes the secondary parent...
+
+Test sequence
+
+```
+git branch temp/test-another
+git checkout temp/test-another
+git reset --hard 4f8813dd00b59242a8d956a4baef52e03b2344ae
+git merge 52f969da4e83343f370d520f7378815caa0b8809 --no-ff --m temp
+GIT_COMMITTER_DATE="Thursday, 28 June 2007 8:15:43 AM +0100" git commit --amend --no-signoff --date="Thursday, 28 June 2007 8:15:43 AM +0100" -m "OpenNeL SVN r1" --author="Nevrax <support@ryzom.dev>"
+git reset --hard $(git commit-tree -p HEAD^2 -p HEAD^1 -m temp "HEAD^{tree}")
+GIT_COMMITTER_DATE="Thursday, 28 June 2007 8:15:43 AM +0100" git commit --amend --no-signoff --date="Thursday, 28 June 2007 8:15:43 AM +0100" -m "OpenNeL SVN r1" --author="Nevrax <support@ryzom.dev>"
+```
+```
+git merge 48c73f1824467858eaa11a79acaaeaf6f58cefea --no-ff --m temp
+git reset --hard $(git commit-tree -p HEAD^2 -p HEAD^1 -m temp "HEAD^{tree}")
+```
+
+Nah. Alternative doesn't work.
+
+Amending the commit also works to make it follow through the primary parent. No need to rollback. So just one script that adds all the markers. Then roll the markers back after the merge.
+
+Rather, if the secondary parent is identical to the merge commit, git blame will only follow the secondary parent... Order of parents doesn't seem to matter to git blame!
+
+So. Write the script.
+
+```
+git branch temp/test-blame
+git checkout temp/test-blame
+git reset --hard blame/merge-11
+python ../blametag.py
+```
+
+Shouldn't give any bad blame.
+
+```
+git merge feature/merge-opennel-svn -m temp --no-ff --no-signoff
+python ../blametag.py
+```
+
+Should list now.
+
+```
+git commit -a -m temp --amend --no-signoff
+```
+
+Works.
+
+# Steps
+
+```
+git reset --hard
+git branch feature/blame-nevrax
+git checkout feature/blame-nevrax
+git reset --hard blame/base
+```
+
+```
+git reset --hard blame/merge-1
+git reset --hard $(git commit-tree -p c2c8979c20c1ca93dd606a5083c3281078d6fdb2 -p f67c70dec264de63bcadf57cfc4a7f002ea716e9 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Tuesday, 10 January 2006 6:39:05 PM +0100" git commit --amend --no-signoff --date="Tuesday, 10 January 2006 6:39:05 PM +0100" -m "Merge of ring branch into HEAD" --author="Boris Boucher <boucher@nevrax.com>"
+python ../blametag.py
+```
+ 
