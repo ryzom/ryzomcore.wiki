@@ -2,7 +2,7 @@
 title: Repository Restoration
 description: 
 published: true
-date: 2022-04-17T05:35:27.235Z
+date: 2022-04-18T09:27:50.514Z
 tags: 
 editor: markdown
 dateCreated: 2022-04-14T12:05:07.308Z
@@ -873,4 +873,169 @@ git reset --hard $(git commit-tree -p c2c8979c20c1ca93dd606a5083c3281078d6fdb2 -
 GIT_COMMITTER_DATE="Tuesday, 10 January 2006 6:39:05 PM +0100" git commit --amend --no-signoff --date="Tuesday, 10 January 2006 6:39:05 PM +0100" -m "Merge of ring branch into HEAD" --author="Boris Boucher <boucher@nevrax.com>"
 python ../blametag.py
 ```
- 
+
+```
+git reset --hard blame/merge-2
+git reset --hard $(git commit-tree -p c5c0e0c2fd340db4814a9bd67c3505913cb37c63 -p 4427fac718988645b4c4ef4a5bb5073bba6465d1 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Wednesday, 11 January 2006 4:05:13 PM +0100" git commit --amend --no-signoff --date="Wednesday, 11 January 2006 4:05:13 PM +0100" -m "Result of merge of HEAD into Ring branch" --author="Boris Boucher <boucher@nevrax.com>"
+python ../blametag.py
+```
+
+```
+git reset --hard blame/merge-4
+git reset --hard $(git commit-tree -p d925ffa97826598c46243e38c4c185a452e0df37 -p 833076c8f0a73d9c6a36e0f04cbad5db6d41ae8f -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Wednesday, 31 May 2006 2:19:03 PM +0100" git commit --amend --no-signoff --date="Wednesday, 31 May 2006 2:19:03 PM +0100" -m "Merge of all changed made in the RING_ALPHA branch into HEAD" --author="Boris Boucher <boucher@nevrax.com>"
+python ../blametag.py
+git commit -a -m temp --amend --no-signoff
+GIT_COMMITTER_DATE="Wednesday, 31 May 2006 2:19:03 PM +0100" git commit --amend --no-signoff --date="Wednesday, 31 May 2006 2:19:03 PM +0100" -m "Merge of all changed made in the RING_ALPHA branch into HEAD" --author="Boris Boucher <boucher@nevrax.com>"
+```
+
+Might need to replicate the old sequence, and run ../blametag.py and amend on every step... Just clone each existing merge. Check if merge-4 works...
+
+File module_common.cpp attributes changes to merge-4-orig in the current checkout, let's see if it's fixed after merge 5.
+
+
+```
+git reset --hard blame/merge-5
+git reset --hard $(git commit-tree -p 4302fe8e11da1ad50d4a26fce2de2e4b393e3878 -p f8ea04159df6cfe9720240a0e962cf96f13b05e8 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Wednesday, 12 July 2006 4:37:22 PM" git commit --amend --no-signoff --date="Wednesday, 12 July 2006 4:37:22 PM" -m "Result of merge 3 from RING_ALPHA into HEAD" --author="Boris Boucher <boucher@nevrax.com>"
+python ../blametag.py
+git commit -a -m temp --amend --no-signoff
+(repeat amend)
+```
+
+```
+git reset --hard blame/merge-6
+git reset --hard $(git commit-tree -p f9fbf8e2511bc4064c173aa8151fbf3b627a0799 -p a01909d71084215e3e349e3bc3744bd0ddc07708 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Thursday, 14 September 2006 6:56:54 PM +0100" git commit --amend --no-signoff --date="Thursday, 14 September 2006 6:56:54 PM +0100" -m "Result of merge 4 from RING_ALPHA into HEAD" --author="Olivier Cado <cado@nevrax.com>"
+python ../blametag.py
+git commit -a -m temp --amend --no-signoff
+(repeat amend)
+```
+
+```
+git reset --hard blame/merge-7
+git reset --hard $(git commit-tree -p b942d79ed91d7c681ee158e9a85dee274be1f7ef -p b1730bcc6777ffae96b6f625f9138eb73f0e8fd8 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Tuesday, 31 October 2006 5:10:51 PM +0100" git commit --amend --no-signoff --date="Tuesday, 31 October 2006 5:10:51 PM +0100" -m "Little additions and modifications merged from BRANCH_RING_ALPHA into head branch" --author="David Blanchard <arnheim@nevrax.com>"
+python ../blametag.py
+git commit -a -m temp --amend --no-signoff
+(repeat amend)
+```
+
+```
+git reset --hard blame/merge-8
+git reset --hard $(git commit-tree -p f0ef5b5a2588987bfaf2d3da3f9e16f1031bd9c0 -p 56949c7d4d9950ba04ba22fc7cf0f6d2018a27fc -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Tuesday, 31 October 2006 6:22:17 PM +0100" git commit --amend --no-signoff --date="Tuesday, 31 October 2006 6:22:17 PM +0100" -m "Merge from HEAD" --author="David Blanchard <arnheim@nevrax.com>"
+python ../blametag.py
+git commit -a -m temp --amend --no-signoff
+(repeat amend)
+```
+
+```
+git reset --hard blame/merge-9
+git reset --hard $(git commit-tree -p 2e645a26d1346b948dc5097ab5cdd63bb437fa30 -p 88570a747f3b292f5231877f611f6ee5b9d80865 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Wednesday, 6 December 2006 6:22:52 PM +0100" git commit --amend --no-signoff --date="Wednesday, 6 December 2006 6:22:52 PM +0100" -m "Result of merge 6 from RING_ALPHA" --author="Boris Boucher <boucher@nevrax.com>"
+python ../blametag.py
+git commit -a -m temp --amend --no-signoff
+(repeat amend)
+```
+
+```
+git reset --hard blame/merge-10
+git reset --hard $(git commit-tree -p 8a32e5cf1fdcbd2ca16c70f8cd0e5a3f1be0cbbe -p aea325e5ca07f90556691eb77cc52267f308dffe -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Thursday, 1 February 2007 5:24:41 PM +0100" git commit --amend --no-signoff --date="Thursday, 1 February 2007 5:24:41 PM +0100" -m "Result of merge 7 from RING_ALPHA into HEAD" --author="Boris Boucher <boucher@nevrax.com>"
+python ../blametag.py
+git commit -a -m temp --amend --no-signoff
+(repeat amend)
+```
+
+```
+git reset --hard e50a66b4ac934180932bedd286c05979fa98a7e8
+git reset --hard $(git commit-tree -p e2144c5efce15a6e0b2448c1b6e795709a01d6db -p e50a66b4ac934180932bedd286c05979fa98a7e8 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Tuesday, 27 March 2007 4:01:47 PM +0100" git commit --amend --no-signoff --date="Tuesday, 27 March 2007 4:01:47 PM +0100" -m "Merge NeL CVS (RING into HEAD)" --author="Ryzom Core <support@ryzom.dev>"
+python ../blametag.py
+git commit -a -m temp --amend --no-signoff
+(repeat amend)
+```
+
+```
+git reset --hard 4f8813dd00b59242a8d956a4baef52e03b2344ae
+git reset --hard $(git commit-tree -p def4e6761e34f2b394b6cb612dc2f364952bc018 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Thursday, 28 June 2007 8:15:43 AM +0100" git commit --amend --no-signoff --date="Thursday, 28 June 2007 8:15:43 AM +0100" -m "OpenNeL SVN r1" --author="Nevrax <support@ryzom.dev>"
+python ../blametag.py
+git commit -a -m temp --amend --no-signoff
+(repeat amend)
+```
+
+```
+git reset --hard blame/merge-11
+git reset --hard $(git commit-tree -p e023aedb5643fa035e63cbb97c9aa97ad860d5ef -p 52f969da4e83343f370d520f7378815caa0b8809 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Thursday, 28 June 2007 8:15:43 AM +0100" git commit --amend --no-signoff --date="Thursday, 28 June 2007 8:15:43 AM +0100" -m "OpenNeL SVN r1" --author="Nevrax <support@ryzom.dev>"
+python ../blametag.py
+git commit -a -m temp --amend --no-signoff
+(repeat amend)
+```
+
+```
+git reset --hard blame/merge-12
+git reset --hard $(git commit-tree -p 5b86ff878468e363ef87922be2a33766ce4ab3a4 -p 09876d7cafd2d7802289279f5010a79c1efe4de5 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Tuesday, 20 November 2007 7:47:50 PM +0100" git commit --amend --no-signoff --date="Tuesday, 20 November 2007 7:47:50 PM +0100" -m "MERGE: this is the result of merging branch_mtr_nostlport with trunk (NEL-16)" --author="mattraykowski <matt.raykowski@gmail.com>"
+python ../blametag.py
+git commit -a -m temp --amend --no-signoff
+(repeat amend)
+```
+
+```
+git reset --hard feature/merge-opennel-svn
+git reset --hard $(git commit-tree -p a7c0314200b9d7872a24e44131aa33c467c6ac04 -p 48c73f1824467858eaa11a79acaaeaf6f58cefea -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Monday, 1 September 2008 4:53:57 PM +0100" git commit --amend --no-signoff --date="Monday, 1 September 2008 4:53:57 PM +0100" -m "Merge OpenNeL SVN" --author="OpenNeL <support@ryzom.dev>"
+python ../blametag.py
+git commit -a -m temp --amend --no-signoff
+(repeat amend)
+```
+
+```
+git reset --hard feature/merge-opennel-svn
+git reset --hard $(git commit-tree -p efa247e950f50ade9ed143f6179a47af042dfa68 -m "Temp message" "HEAD^{tree}")
+GIT_COMMITTER_DATE="Monday, 1 September 2008 4:53:57 PM +0100" git commit --amend --no-signoff --date="Monday, 1 September 2008 4:53:57 PM +0100" -m "Merge OpenNeL SVN" --author="OpenNeL <support@ryzom.dev>"
+# python ../blametag.py
+```
+
+# Try ignore revs 
+
+.git-blame-ignore-revs
+
+```
+# Bulk file move
+e99f875c62be43aa53b2c84fab0c4f630c9bf636
+
+# Maintenance commits
+5a7b94fa02badafb7867bd09ff5585257051b3e2
+efa247e950f50ade9ed143f6179a47af042dfa68
+a7c0314200b9d7872a24e44131aa33c467c6ac04
+5b86ff878468e363ef87922be2a33766ce4ab3a4
+def4e6761e34f2b394b6cb612dc2f364952bc018
+e2144c5efce15a6e0b2448c1b6e795709a01d6db
+8a32e5cf1fdcbd2ca16c70f8cd0e5a3f1be0cbbe
+2e645a26d1346b948dc5097ab5cdd63bb437fa30
+f0ef5b5a2588987bfaf2d3da3f9e16f1031bd9c0
+b942d79ed91d7c681ee158e9a85dee274be1f7ef
+f9fbf8e2511bc4064c173aa8151fbf3b627a0799
+4302fe8e11da1ad50d4a26fce2de2e4b393e3878
+d925ffa97826598c46243e38c4c185a452e0df37
+c5c0e0c2fd340db4814a9bd67c3505913cb37c63
+```
+
+Not very useful for now.
+
+# Output
+
+The output of this process is here.
+
+https://github.com/kaetemi/opennel
+
+https://github.com/kaetemi/opennel/blame/feature/blame-opennel-svn/nel/src/sound/driver/sound_driver.h
+
+# Part 2
+
+* [Repository Restoration 2](./repository_restoration_2)
