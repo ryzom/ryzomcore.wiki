@@ -2,7 +2,7 @@
 title: Repository History
 description: 
 published: true
-date: 2022-04-19T09:05:48.978Z
+date: 2022-04-19T09:08:49.379Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T04:11:09.200Z
@@ -12,9 +12,9 @@ The original NeL CVS was a subset of the Ryzom CVS used at Nevrax. This subset f
 
 @startuml
 node "NeL CVS (2001 to March 2007)" as NeLCVS
-node "Ryzom CVS (2001 to July 2007 or August 2008)" as RyzomCVS
+node "Ryzom CVS (2001 to 2007 or 2008)" as RyzomCVS
 RyzomCVS -l-> NeLCVS
-node "OpenNeL SVN (March 2007 to August 2008)" as OpenNeLSVN
+node "OpenNeL SVN (July 2007 to August 2008)" as OpenNeLSVN
 NeLCVS -d-> OpenNeLSVN
 node "NeL Community and Ryzom Private SVN (August 2008 to May 2010)" as NeLSVN
 OpenNeLSVN -r-> NeLSVN
