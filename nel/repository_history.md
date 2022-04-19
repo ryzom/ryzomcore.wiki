@@ -2,7 +2,7 @@
 title: Repository History
 description: 
 published: true
-date: 2022-04-19T09:57:42.213Z
+date: 2022-04-19T09:57:52.868Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T04:11:09.200Z
@@ -47,7 +47,7 @@ Ryzom Core is upstream from the commercial Ryzom game in the repository commit h
 * **NeL SVN**: Deleted by Ulukyn from the old web server, view the [web index at IA](https://web.archive.org/web/20080922005034/http://dev.ryzom.com/repositories/show/nel), and [other revision logs at IA](https://web.archive.org/web/*/http://dev.ryzom.com/repositories/revision/*). A backup exists of revision 1, 170 (initial publishing), and 2459 (before Ryzom Core transition). No revision history retained. Complete copy may exist at any SVN monitoring websites, if they happen to keep backups. A partial copy up to revision 1651 exists on [Gitorious](https://gitorious.org/nel/nel). [NeL SVN Revision Logs](nel_svn_log).
   > i have no any backups, before i update the configuration, servers are backuped locally and when moved from old web server to new one, we swicth to mercurial, so it's probably the same than the current ones
 
-  The NeL SVN inherits from the Ryzom CVS, and merges in the changes from OpenNeL at some point.
+  The NeL SVN inherits from the Ryzom CVS, and merges in the changes from OpenNeL at several points.
 * ***Ryzom Private SVN***: A private complete backup of revision 1 and 5143 (the last revision) exists. No known backup of the complete revision history exists. Some revision history is retained in the Ryzom Server Hg and Git repository. Whoever converted this to the private / server Mercurial might have had an SVN dump at some point. *This is the same repository as the **NeL SVN** with additional access to a private **ryzom** folder.*
 
 All NeL code pre-dating the Ryzom Core repository (i.e., the NeL CVS, OpenNeL SVN, and NeL SVN) is under the GPLv2 license. The AGPLv3 applies only to code developed since the Ryzom Core transition.
