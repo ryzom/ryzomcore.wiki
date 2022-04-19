@@ -2,7 +2,7 @@
 title: Repository History
 description: 
 published: true
-date: 2022-04-19T09:57:52.868Z
+date: 2022-04-19T09:58:58.993Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T04:11:09.200Z
@@ -44,7 +44,7 @@ Ryzom Core is upstream from the commercial Ryzom game in the repository commit h
 * **NeL CVS**: A [complete Nevrax NeL CVS archive dated March 2007](https://cdn.ryzom.dev/core/nel-cvs2.tar.gz) is available. A [full checkout of the shader branch](https://cdn.ryzom.dev/core/NEL_BRANCH_SHADER.zip) is available as well, and may be more recent.
 * ***Ryzom CVS***: Not available. A private copy should still exist with someone at Winch Gate, unless they didn't keep it.
 * **OpenNeL SVN**: A complete backup has been recovered by the SourceForge Support and Engineering teams. It is available at the [SourceForge NeL Project](https://sourceforge.net/p/nel/code/HEAD/tree/) page. An archival [Git conversion of the OpenNeL repository](https://github.com/ryzom/opennel_svn) is available too.
-* **NeL SVN**: Deleted by Ulukyn from the old web server, view the [web index at IA](https://web.archive.org/web/20080922005034/http://dev.ryzom.com/repositories/show/nel), and [other revision logs at IA](https://web.archive.org/web/*/http://dev.ryzom.com/repositories/revision/*). A backup exists of revision 1, 170 (initial publishing), and 2459 (before Ryzom Core transition). No revision history retained. Complete copy may exist at any SVN monitoring websites, if they happen to keep backups. A partial copy up to revision 1651 exists on [Gitorious](https://gitorious.org/nel/nel). [NeL SVN Revision Logs](nel_svn_log).
+* **NeL SVN**: Deleted by Ulukyn from the old web server, view the [web index at IA](https://web.archive.org/web/20080922005034/http://dev.ryzom.com/repositories/show/nel), and [other revision logs at IA](https://web.archive.org/web/*/http://dev.ryzom.com/repositories/revision/*). A backup exists of revision 1, 170 (initial publishing), and 2459 (before the Ryzom Core transition). No revision history retained. Complete copy may exist at any SVN monitoring websites, if they happen to keep backups. A partial copy up to revision 1651 exists on [Gitorious](https://gitorious.org/nel/nel). [NeL SVN Revision Logs](nel_svn_log).
   > i have no any backups, before i update the configuration, servers are backuped locally and when moved from old web server to new one, we swicth to mercurial, so it's probably the same than the current ones
 
   The NeL SVN inherits from the Ryzom CVS, and merges in the changes from OpenNeL at several points.
