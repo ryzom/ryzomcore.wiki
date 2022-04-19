@@ -2,7 +2,7 @@
 title: Repository History
 description: 
 published: true
-date: 2022-04-19T09:09:17.602Z
+date: 2022-04-19T09:11:34.127Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T04:11:09.200Z
@@ -19,11 +19,11 @@ NeLCVS -d-> OpenNeLSVN
 node "NeL Community (GPLv2) and Ryzom Private SVN (August 2008 to May 2010)" as NeLSVN
 OpenNeLSVN -r-> NeLSVN
 RyzomCVS --d-> NeLSVN
-node "Ryzom Core Hg (May 2010 and on)" as RyzomCoreHg
-node "Ryzom Private SVN (up to October 2012)" as RyzomSVN
+node "Ryzom Core Hg (AGPLv3) (May 2010 and on)" as RyzomCoreHg
+node "Ryzom Private SVN (with GPLv2 NeL) (up to October 2012)" as RyzomSVN
 NeLSVN -d-> RyzomCoreHg
 NeLSVN -d-> RyzomSVN
-node "Ryzom Private Server Hg" as RyzomServerHg
+node "Ryzom Private Server Hg (AGPLv3)" as RyzomServerHg
 RyzomSVN -d-> RyzomServerHg
 RyzomCoreHg ...-r-> RyzomServerHg
 node "Ryzom Core Git" as RyzomCoreGit
