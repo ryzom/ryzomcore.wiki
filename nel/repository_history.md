@@ -2,7 +2,7 @@
 title: Repository History
 description: 
 published: true
-date: 2022-04-19T09:12:09.283Z
+date: 2022-04-19T09:13:26.047Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T04:11:09.200Z
@@ -23,7 +23,7 @@ node "Ryzom Core Hg (AGPLv3) (May 2010 and on)" as RyzomCoreHg
 node "Ryzom Private SVN (up to October 2012)" as RyzomSVN
 NeLSVN -d-> RyzomCoreHg
 NeLSVN -d-> RyzomSVN
-node "Ryzom Private Server Hg (AGPLv3)" as RyzomServerHg
+node "Ryzom Private Server Hg (in AGPLv3 violation until public)" as RyzomServerHg
 RyzomSVN -d-> RyzomServerHg
 RyzomCoreHg ...-r-> RyzomServerHg
 node "Ryzom Core Git" as RyzomCoreGit
