@@ -2,7 +2,7 @@
 title: Quick Start for Windows - Build from Source
 description: 
 published: true
-date: 2022-04-23T13:02:27.435Z
+date: 2022-04-23T13:05:37.416Z
 tags: 
 editor: markdown
 dateCreated: 2022-04-23T11:26:12.885Z
@@ -11,11 +11,17 @@ dateCreated: 2022-04-23T11:26:12.885Z
 > TODO
 {.is-danger}
 
+### Dependencies Package
+
 ### Visual Studio Installation
 
 Install the latest tools, as well as v141 xp tools. Also MFC. TODO: Get the proper names for the stuff to install.
 
-### Default Behaviour
+### WSL
+
+### Docker Desktop for Windows
+
+### Default Build Behaviour
 
 #### Release Client
 
