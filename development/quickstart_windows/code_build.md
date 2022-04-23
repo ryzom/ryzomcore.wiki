@@ -2,7 +2,7 @@
 title: Quick Start for Windows - Build from Source
 description: 
 published: true
-date: 2022-04-23T13:05:37.416Z
+date: 2022-04-23T13:08:06.099Z
 tags: 
 editor: markdown
 dateCreated: 2022-04-23T11:26:12.885Z
@@ -15,7 +15,7 @@ dateCreated: 2022-04-23T11:26:12.885Z
 
 ### Visual Studio Installation
 
-Install the latest tools, as well as v141 xp tools. Also MFC. TODO: Get the proper names for the stuff to install.
+Install the latest tools, as well as v141 xp tools. Also MFC. TODO: Get the proper names for the stuff to install. For max plugins see max table on which toolchain you need.
 
 ### WSL
 
