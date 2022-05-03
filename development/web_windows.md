@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2022-03-06T08:51:13.799Z
+date: 2022-05-03T17:49:09.665Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -11,7 +11,7 @@ dateCreated: 2021-06-03T23:52:46.381Z
 # Download
 * Latest MariaDB *(https://downloads.mariadb.org/mariadb/+releases/ — mariadb-10.5.10-winx64.zip)*
 * Latest PHP 7 *(https://windows.php.net/downloads/releases/ — php-7.4.20-Win32-vc15-x64.zip)*
-* Latest nginx *(nginx-1.21.0.zip)*
+* Latest nginx *(http://nginx.org/en/download.html — nginx-1.21.6.zip)*
 * Latest phpMyAdmin *(phpMyAdmin-5.1.0-all-languages.zip)*
 
 # Folder Structure
