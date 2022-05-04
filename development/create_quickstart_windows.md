@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2022-05-04T15:11:22.507Z
+date: 2022-05-04T15:14:57.374Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -35,7 +35,11 @@ Copy /**pipeline/export** from the previous package to save A LOT OF TIME. ~~If 
 
 While this is still copying, you may proceed with building (up to, but excluding, the \_\_prepare_wipe.bat step in this guide).
 
-Run **\_configure.bat**, but **close it when it asks for build quality** and so on.
+-->
+
+Run **\_configure.bat**, but **abort it <kbd>CTRL+C</kbd> once it starts creating directories**.
+
+<!--
 
 Enter the build directory, and run **gcc_create.bat** and **vs_create.bat**.
 
