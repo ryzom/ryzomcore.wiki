@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: false
-date: 2022-05-04T22:26:00.579Z
+date: 2022-05-04T22:27:25.656Z
 tags: 
 editor: markdown
 dateCreated: 2022-05-04T20:59:25.215Z
@@ -77,7 +77,7 @@ This script will detect the project installation path, create some convenience s
 > If you need to unmap the **R:\\** drive for other uses, run the **_r_uninit.bat** script. Run **_r_init.bat** anytime you want to work on the Ryzom Core project again. The **R:\\** drive is also unmapped upon reboot.
 {.is-info}
 
-The configuration may take a while. When it is done, press any key to close the configuration script.
+The first-time configuration may take a while. When it is done, press any key to close the configuration script.
 
 ## Configure Web
 
