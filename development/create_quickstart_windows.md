@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2022-05-04T15:16:23.066Z
+date: 2022-05-04T15:19:15.236Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -35,17 +35,19 @@ While this is still copying, you may proceed with building (up to, but excluding
 
 Copy **\_configure.bat** into the project folder.
 
-Run ./**\_configure.bat**, but **abort it <kbd>CTRL+C</kbd> once it starts creating directories**.
+Run ./**\_configure.bat**, but **abort it <kbd>CTRL+C</kbd> once it starts creating directories** (it should not do this normally, it should exit with an error that the tools cannot be found).
 
 <!--
 
 Enter the build directory, and run **gcc_create.bat** and **vs_create.bat**.
 
-Then from the root directory, run **gcc_vs_build.bat**, this will build all the executables. (This takes a long time, wait for this to complete.)
+-->
 
-Copy /**distribution/utils** from a previous package, these are 3rd party tools, look for updated exe if you want.
+Then from the root directory, run **code_configure_rebuild_all.bat**, this will build all the executables. (This takes a long time, wait for this to complete.)
 
-Enter the distribution directory, run **all.bat**, this will arrange the tools and plugins for artist convenience, and also for the build pipeline.
+Enter the ./**redist** directory, run **all.bat**, this will arrange the tools and plugins for artist convenience.
+
+<!--
 
 Run the **\_\_prepare_wipe.bat** script, this removes leveldesign, shard, and sound data from the pipeline/export folder.
 
