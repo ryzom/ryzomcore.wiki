@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2022-05-04T15:08:40.452Z
+date: 2022-05-04T15:11:22.507Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -12,23 +12,12 @@ These are the steps to create the Quick Start package from scratch. Only provide
 
 Create a project folder. (We use **Y:\ryzomcore**)
 
-```
-cd Y:
-mkdir ryzomcore
-cd ryzomcore
-```
-
 Checkout repositories. Just copy **__prepare_checkout.bat** into the project folder, and run it from the terminal. If graphics takes too long, copy it from the previous package, and `git pull` to upgrade it.
 ryzomcore -> ./**code**
 ryzomcore_leveldesign -> ./**leveldesign**
 ryzomcore_sound -> ./**sound**
 ryzomcore_patchman -> ./**patchman**
 ryzomcore_graphics -> ./**graphics**
-
-```
-__prepare_checkout.bat
-del __prepare_checkout.bat
-```
 
 <!--
 
