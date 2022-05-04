@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: false
-date: 2022-05-04T22:20:17.295Z
+date: 2022-05-04T22:24:14.257Z
 tags: 
 editor: markdown
 dateCreated: 2022-05-04T20:59:25.215Z
@@ -158,6 +158,8 @@ Run **\_configure_docker.bat**. This will prepare the necessary Docker build ima
 To configure and build all projects, run **code_configure_rebuild_all.bat**. This may take a while.
 
 The Visual Studio project for client development can be found under Y:\\ryzomcore4\\**build_win32\\client_dev\\RyzomCore.sln**. By default it uses .\\**pipeline\\client_dev** as working directory to connect to your local development shard.
+
+When rebuilding for production, run the **executable_dev.bat** gamedata build script to update the client and server installation layouts with the newly built binaries.
 
 ## Reset the development shard
 
