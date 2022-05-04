@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: false
-date: 2022-05-04T22:27:25.656Z
+date: 2022-05-04T22:29:56.745Z
 tags: 
 editor: markdown
 dateCreated: 2022-05-04T20:59:25.215Z
@@ -169,7 +169,9 @@ From the .\\**external** folder, run the **web_wipe.bat** script.
 
 Remove the **shard_dev** directory, located under .\\**pipeline**.
 
-Open the build pipeline console, and run **python b3_shard_dev.py** to reinitialize the shard. Then follow the steps above again for reconfiguring the Web.
+Open the build pipeline console, and run **python b3_shard_dev.py** to reinitialize the shard.
+
+**Then follow the initial configuration steps again for reconfiguring the Web.**
 
 # Next
 
