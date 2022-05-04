@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2022-05-04T15:15:56.955Z
+date: 2022-05-04T15:16:23.066Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -31,11 +31,7 @@ In the ./**external** folder, extract the latest **mariadb**, **nginx**, **php**
 
 Copy ./**pipeline/export** from the previous package to save A LOT OF TIME. ~~If not, edit \_configure.bat to run the entire 1_export.py and 2_build.py processes, and restore the bat file at the end.~~
 
-<!--
-
 While this is still copying, you may proceed with building (up to, but excluding, the \_\_prepare_wipe.bat step in this guide).
-
--->
 
 Copy **\_configure.bat** into the project folder.
 
