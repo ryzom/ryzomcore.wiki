@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: false
-date: 2022-05-04T22:17:28.622Z
+date: 2022-05-04T22:18:33.263Z
 tags: 
 editor: markdown
 dateCreated: 2022-05-04T20:59:25.215Z
@@ -37,7 +37,7 @@ Download the following four archives, and extract as specified.
 * **Visual C++ 2022 Redistributable**: https://aka.ms/vs/17/release/vc_redist.x64.exe
 * **Microsoft .NET Framework 2.0**: https://www.microsoft.com/en-ph/download/details.aspx?id=25150
 
-# Optional
+## Optional
 
 * For updating and contributing to the code and asset repositories:
   * **Git**: https://www.sourcetreeapp.com/ or https://community.chocolatey.org/packages/git
