@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: false
-date: 2022-05-04T22:24:14.257Z
+date: 2022-05-04T22:24:43.088Z
 tags: 
 editor: markdown
 dateCreated: 2022-05-04T20:59:25.215Z
@@ -159,7 +159,7 @@ To configure and build all projects, run **code_configure_rebuild_all.bat**. Thi
 
 The Visual Studio project for client development can be found under Y:\\ryzomcore4\\**build_win32\\client_dev\\RyzomCore.sln**. By default it uses .\\**pipeline\\client_dev** as working directory to connect to your local development shard.
 
-When rebuilding for production, run the **executable_dev.bat** gamedata build script to update the client and server installation layouts with the newly built binaries.
+When rebuilding for production, run the **executable_dev.bat** script from the gamedata build terminal to update the client and server installation layouts with the newly built binaries.
 
 ## Reset the development shard
 
