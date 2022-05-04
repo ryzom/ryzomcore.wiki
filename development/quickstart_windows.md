@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2022-03-06T08:51:10.062Z
+date: 2022-05-04T23:06:54.439Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -14,11 +14,11 @@ This release integrates the complete game development workflow in one package. B
 
 # Downloads
 
-Download the following four archives, and extract as specified.
+Download the following three archives, and extract as specified.
   
 ## Ryzom Core
 
-* **Quick Start Package**: https://cdn.ryzom.dev/core/ryzomcore-quickstart-4.0-pre2.7z *(8.4 GiB)*
+* **Quick Start Package**: https://cdn.ryzom.dev/core/ryzomcore-quickstart-4.0-pre3.7z *(8.49 GiB)*
   * Extract to any directory. Make sure your folder path is very short, or you'll get path length errors. Don't put any spaces in the path. You will need about **250 GB** of free space. In this guide we'll use **Y:\ryzomcore**. Extract directly under your root folder, so your paths will be short like Y:\ryzomcore\code, for example.
   
 > Replace any occurence of **Y:\\ryzomcore** in this guide with your installation folder.
@@ -26,64 +26,58 @@ Download the following four archives, and extract as specified.
 
 ## 3rd Party Libraries (Required)
 
-### Precompiled using Visual Studio 2019
-* **Source**: https://cdn.ryzom.dev/core/2019q4_external_v142_x64_src.7z *(151 MiB)*
-  * Extract to **C:\\2019q4_external_v142_x64_src**
-* **Qt Source**: https://cdn.ryzom.dev/core/qt-everywhere-src-5.13.1.tar.xz *(480 MiB)*
-  * Extract to **C:\\2019q4_external_v142_x64_src\\qt-5.13.1**
-* **Binaries and Debug Symbols**: https://cdn.ryzom.dev/core/2019q4_external_v142_x64.7z *(920 MiB)*
-  * Extract to **C:\\2019q4_external_v142_x64**
+### Precompiled using Visual Studio 2022
+* **Source**: https://cdn.ryzom.dev/core/2022q2_external_v143_x64_src.7z *(1.29 GiB)*
+  * Extract to **C:\\2022q2_external_v143_x64_src**
+* **Binaries and Debug Symbols**: https://cdn.ryzom.dev/core/2022q2_external_v143_x64.7z *(1.31 GiB)*
+  * Extract to **C:\\2022q2_external_v143_x64**
 
 # Requirements
 
-* **Visual C++ Redistributable**: https://aka.ms/vs/16/release/vc_redist.x64.exe
+* **Visual C++ 2022 Redistributable**: https://aka.ms/vs/17/release/vc_redist.x64.exe
 * **Microsoft .NET Framework 2.0**: https://www.microsoft.com/en-ph/download/details.aspx?id=25150
 
-# Optional
+## Optional
 
 * For updating and contributing to the code and asset repositories:
   * **Git**: https://www.sourcetreeapp.com/ or https://community.chocolatey.org/packages/git
 * For developing and debugging Windows executables (client and development shard):
-  * **Visual Studio 2019**: https://visualstudio.microsoft.com/vs/
+  * **Visual Studio 2022**: https://visualstudio.microsoft.com/vs/
     * Workloads: **Desktop development with C++**
-    * Individual components: **C++ MFC for latest v142 build tools (x86 & x64)**, **C++ ATL for latest v142 build tools (x86 & x64)**
+    * Individual components: **C++ MFC for latest v143 build tools (x86 & x64)**, **C++ ATL for latest v143 build tools (x86 & x64)**
   * **Microsoft DirectX SDK (June 2010)**: https://www.microsoft.com/en-us/download/details.aspx?id=6812
   * **CMake**: https://cmake.org/ or https://community.chocolatey.org/packages/cmake
 * For building Linux executables and building the production shard:
-  * **WSL 1** (not WSL 2): https://docs.microsoft.com/en-us/windows/wsl/install-win10
-  * **Ubuntu 18.04 LTS for WSL 1**: https://www.microsoft.com/en-us/p/ubuntu-1804-lts/9n9tngvndl3q
+  * **WSL**: https://docs.microsoft.com/en-us/windows/wsl/install-win10
+  * **Docker for Windows**: https://docs.docker.com/desktop/windows/install/
 * For editing and rebuilding existing Ryzom graphics assets:
   * **3ds Max**: Version 9 or higher
 
 # Configuration
 
+## Install 3ds Max Plugins
+
+If you have 3ds Max available, copy the appropriate build of 3ds Max plugins from Y:\\ryzomcore\\**redist** directly into your 3ds Max installation folder.
+
 ## Initial Configuration
 
-Ensure that you do not have any drive called **R:\\** in your system. This procedure will map the project drive to *R:\\*, due to certain tools which only support absolute paths, or which have hardcoded paths. 3ds Max project files should be opened through this mapped drive.
+Ensure that you do not have any drive called **R:\\** in your system. This procedure will map the project drive to *R:\\*, due to certain tools which only support absolute paths, or which have hardcoded paths. 3ds Max project files should always be opened through this mapped drive.
+
+Optionally, edit Y:\\ryzomcore\\**.nel\\config.json** before proceeding. Configure the paths to your 3ds Max installation, as well as the fingerprint for your code signing certificate. Leave as-is if not applicable.
 
 Run **\_configure.bat** from the **Y:\\ryzomcore** folder.
 
 This script will detect the project installation path, create some convenience shortcuts inside the installation folder, and run the build pipeline setup script. If you ever move your installation to a different folder, or want to change options, just run this script again. Aside from using the 3rd party libraries and tools listed above, as well as the *R:\\* drive, the quick start package is fully self-contained, and does not affect any system-wide settings.
 
-![core4_configure.png](/development/core4_configure.png)
+![core4_configure_pre3.png](/development/core4_configure_pre3.png)
 
-The pipeline setup script will ask for your 3ds Max installation and binary signing tool settings. These are optional.
-
-Set 3ds Max availability to 0 to disable 3ds Max in the pipeline. This is okay if you do not plan on modifying any existing assets, since prebuilt data is already included in the Quick Start package.
-
-Blank out the signing tool hash if you do not have a code signing certificate.
-
-> You can get a code signing certificate from any reputable certificate shop. It is not necessary for development, but it is recommended when targeting production. The cheapest Sectigo certificate from [Xolphin](https://www.xolphin.com/signatures/code#1) is sufficient.
+> You can get a code signing certificate from any reputable certificate shop. It is not necessary for development, but it is highly recommended when targeting production. The cheapest Sectigo certificate from [Xolphin](https://www.xolphin.com/signatures/code#1) is sufficient.
 {.is-info}
 
 > If you need to unmap the **R:\\** drive for other uses, run the **_r_uninit.bat** script. Run **_r_init.bat** anytime you want to work on the Ryzom Core project again. The **R:\\** drive is also unmapped upon reboot.
 {.is-info}
 
-The configuration may take a while. When it is done, press any key to close the configuration script.
-
-## Install 3ds Max Plugins
-
-If you have 3ds Max available, copy the appropriate build of 3ds Max plugins from **Y:\\ryzomcore\\distribution** directly into your 3ds Max installation folder.
+The first-time configuration may take a while. When it is done, press any key to close the configuration script.
 
 ## Configure Web
 
@@ -157,29 +151,27 @@ The convenience scripts are self descriptive. Use the *build_gamedata* shortcut,
 
 ## Recompile the client and server
 
-The scripts to set up the build projects are located under /**build**.
+If you want to update all repositories before proceeding, first run Y:\\ryzomcore\\**\_upgrade.bat**
 
-To create all of the *Visual Studio 2019* projects for Windows builds, run the **vs_clean.bat** script to erase the existing folders, and then the **vs_create.bat** script. This will run CMake with the appropriate options.
+Run **\_configure_docker.bat**. This will prepare the necessary Docker build images. This step is only required to build production server and client binaries for Linux.
 
-For client development, open the *RyzomCore.sln* project under the *dev_x64* folder. The server development is under the *server_x64* folder.
+To configure and build all projects, run **code_configure_rebuild_all.bat**. This may take a while.
 
-In order to build Linux binaries, you'll need Ubuntu 18.04 LTS installed using WSL 1. Run the **gcc_apt_install.bat** script to install all requirements. Then run the **gcc_clean.bat** and **gcc_create.bat** script to prepare the build project folders.
+The Visual Studio project for client development can be found under Y:\\ryzomcore4\\**build_win32\\client_dev\\RyzomCore.sln**. By default it uses .\\**pipeline\\client_dev** as working directory to connect to your local development shard.
 
-From the main project directory, run /**gcc_vs_build.bat** to build all projects.
-
-When targeting production, run **executables_dev.bat** from the build pipeline console to update executables in the installation files.
-
-To update the artist tool folders, which are also used by the build pipeline, run **all.bat** from the /**distribution** directory.
+When rebuilding for production, run the **executable_dev.bat** script from the gamedata build terminal to update the client and server installation layouts with the newly built binaries.
 
 ## Reset the development shard
 
 Make sure the shard, including the Web, is shut down.
 
-From the /**external** folder, run the **web_wipe.bat** script.
+From the .\\**external** folder, run the **web_wipe.bat** script.
 
-Remove the **shard_dev** directory, located under /**pipeline**.
+Remove the **shard_dev** directory, located under .\\**pipeline**.
 
-Open the build pipeline console, and run **python b3_shard_dev.py** to reinitialize the shard. Then follow the steps above again for reconfiguring the Web.
+Open the build pipeline console, and run **python b3_shard_dev.py** to reinitialize the shard.
+
+**Then follow the initial configuration steps again for reconfiguring the Web.**
 
 # Next
 
