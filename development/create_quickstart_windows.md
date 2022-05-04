@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2022-03-06T08:51:01.193Z
+date: 2022-05-04T15:00:40.213Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -10,14 +10,16 @@ dateCreated: 2021-06-15T16:07:30.581Z
 
 These are the steps to create the Quick Start package from scratch. Only provided for reference.
 
-Create a project folder
+Create a project folder. (We use **Y:\ryzomcore**)
 
-Checkout repositories
+Checkout repositories. Just copy **__prepare_checkout.bat** into the project folder, and run it from the terminal.
 ryzomcore -> /code
 ryzomcore_leveldesign -> /leveldesign
 ryzomcore_sound -> /sound
 ryzomcore_patchman -> /patchman
 ryzomcore_graphics -> /graphics
+
+<!--
 
 Copy scripts from /**code/tool/quick_start_win10** to the project folder, excluding LICENSE.
 
@@ -44,3 +46,5 @@ Run the **\_\_prepare_wipe.bat** script, this removes leveldesign, shard, and so
 ~~Now you have all the tools ready, go back to the project folder, and run the edited **\_configure.bat** again, and go through the entire process. Then run the **\_\_prepare_wipe.bat** script again, and restore the *\_configure.bat* script.~~
 
 Create a zip file, excluding the **\_\_prepare_*.bat** scripts.
+
+-->
