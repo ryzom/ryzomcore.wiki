@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: false
-date: 2022-05-04T21:05:04.508Z
+date: 2022-05-04T21:11:03.895Z
 tags: 
 editor: markdown
 dateCreated: 2022-05-04T20:59:25.215Z
@@ -55,21 +55,23 @@ Download the following four archives, and extract as specified.
 
 # Configuration
 
+## Install 3ds Max Plugins
+
+If you have 3ds Max available, copy the appropriate build of 3ds Max plugins from **Y:\\ryzomcore\\redist** directly into your 3ds Max installation folder.
+
 ## Initial Configuration
 
 Ensure that you do not have any drive called **R:\\** in your system. This procedure will map the project drive to *R:\\*, due to certain tools which only support absolute paths, or which have hardcoded paths. 3ds Max project files should alsways be opened through this mapped drive.
+
+Optionally, edit .\\**.nel\\config.json** before proceeding. Configure the paths to your 3ds Max installation, as well as the fingerprint for your code signing certificate. Leave as-is if not applicable.
 
 Run **\_configure.bat** from the **Y:\\ryzomcore** folder. You will need about 150 GB of free space. This may take a while.
 
 This script will detect the project installation path, create some convenience shortcuts inside the installation folder, and run the build pipeline setup script. If you ever move your installation to a different folder, or want to change options, just run this script again. Aside from using the 3rd party libraries and tools listed above, as well as the *R:\\* drive, the quick start package is fully self-contained, and does not affect any system-wide settings.
 
+<!-- REPLACE THIS IMAGE WITH FINAL SUMMARY -->
+
 ![core4_configure.png](/development/core4_configure.png)
-
-The pipeline setup script will ask for your 3ds Max installation and binary signing tool settings. These are optional.
-
-Set 3ds Max availability to 0 to disable 3ds Max in the pipeline. This is okay if you do not plan on modifying any existing assets, since prebuilt data is already included in the Quick Start package.
-
-Blank out the signing tool hash if you do not have a code signing certificate.
 
 > You can get a code signing certificate from any reputable certificate shop. It is not necessary for development, but it is recommended when targeting production. The cheapest Sectigo certificate from [Xolphin](https://www.xolphin.com/signatures/code#1) is sufficient.
 {.is-info}
@@ -78,10 +80,6 @@ Blank out the signing tool hash if you do not have a code signing certificate.
 {.is-info}
 
 The configuration may take a while. When it is done, press any key to close the configuration script.
-
-## Install 3ds Max Plugins
-
-If you have 3ds Max available, copy the appropriate build of 3ds Max plugins from **Y:\\ryzomcore\\distribution** directly into your 3ds Max installation folder.
 
 ## Configure Web
 
@@ -155,6 +153,8 @@ The convenience scripts are self descriptive. Use the *build_gamedata* shortcut,
 
 ## Recompile the client and server
 
+<!--
+
 The scripts to set up the build projects are located under /**build**.
 
 To create all of the *Visual Studio 2019* projects for Windows builds, run the **vs_clean.bat** script to erase the existing folders, and then the **vs_create.bat** script. This will run CMake with the appropriate options.
@@ -169,13 +169,15 @@ When targeting production, run **executables_dev.bat** from the build pipeline c
 
 To update the artist tool folders, which are also used by the build pipeline, run **all.bat** from the /**distribution** directory.
 
+-->
+
 ## Reset the development shard
 
 Make sure the shard, including the Web, is shut down.
 
-From the /**external** folder, run the **web_wipe.bat** script.
+From the .\\**external** folder, run the **web_wipe.bat** script.
 
-Remove the **shard_dev** directory, located under /**pipeline**.
+Remove the **shard_dev** directory, located under .\\**pipeline**.
 
 Open the build pipeline console, and run **python b3_shard_dev.py** to reinitialize the shard. Then follow the steps above again for reconfiguring the Web.
 
