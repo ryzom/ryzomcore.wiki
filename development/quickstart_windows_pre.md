@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: false
-date: 2022-05-04T21:24:21.074Z
+date: 2022-05-04T21:32:08.528Z
 tags: 
 editor: markdown
 dateCreated: 2022-05-04T20:59:25.215Z
@@ -153,23 +153,13 @@ The convenience scripts are self descriptive. Use the *build_gamedata* shortcut,
 
 ## Recompile the client and server
 
-<!--
+If you want to update all repositories before proceeding, first run Y:\\ryzomcore\\**\_upgrade.bat**
 
-The scripts to set up the build projects are located under /**build**.
+Run **\_configure_docker.bat**. This will prepare the necessary Docker build images. This step is only required to build production server and client binaries for Linux.
 
-To create all of the *Visual Studio 2019* projects for Windows builds, run the **vs_clean.bat** script to erase the existing folders, and then the **vs_create.bat** script. This will run CMake with the appropriate options.
+To configure and build all projects, run **code_configure_rebuild_all.bat**. This may take a while.
 
-For client development, open the *RyzomCore.sln* project under the *dev_x64* folder. The server development is under the *server_x64* folder.
-
-In order to build Linux binaries, you'll need Ubuntu 18.04 LTS installed using WSL 1. Run the **gcc_apt_install.bat** script to install all requirements. Then run the **gcc_clean.bat** and **gcc_create.bat** script to prepare the build project folders.
-
-From the main project directory, run /**gcc_vs_build.bat** to build all projects.
-
-When targeting production, run **executables_dev.bat** from the build pipeline console to update executables in the installation files.
-
-To update the artist tool folders, which are also used by the build pipeline, run **all.bat** from the /**distribution** directory.
-
--->
+The Visual Studio project for client development can be found under Y:\\ryzomcore4\\**build_win32\\client_dev\\RyzomCore.sln**. By default it uses .\\**pipeline\\client_dev** as working directory to connect to your local development shard.
 
 ## Reset the development shard
 
