@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: false
-date: 2022-05-04T21:12:42.057Z
+date: 2022-05-04T21:13:35.602Z
 tags: 
 editor: markdown
 dateCreated: 2022-05-04T20:59:25.215Z
@@ -57,13 +57,13 @@ Download the following four archives, and extract as specified.
 
 ## Install 3ds Max Plugins
 
-If you have 3ds Max available, copy the appropriate build of 3ds Max plugins from **Y:\\ryzomcore\\redist** directly into your 3ds Max installation folder.
+If you have 3ds Max available, copy the appropriate build of 3ds Max plugins from Y:\\ryzomcore\\**redist** directly into your 3ds Max installation folder.
 
 ## Initial Configuration
 
 Ensure that you do not have any drive called **R:\\** in your system. This procedure will map the project drive to *R:\\*, due to certain tools which only support absolute paths, or which have hardcoded paths. 3ds Max project files should alsways be opened through this mapped drive.
 
-Optionally, edit .\\**.nel\\config.json** before proceeding. Configure the paths to your 3ds Max installation, as well as the fingerprint for your code signing certificate. Leave as-is if not applicable.
+Optionally, edit Y:\\ryzomcore\\**.nel\\config.json** before proceeding. Configure the paths to your 3ds Max installation, as well as the fingerprint for your code signing certificate. Leave as-is if not applicable.
 
 Run **\_configure.bat** from the **Y:\\ryzomcore** folder.
 
