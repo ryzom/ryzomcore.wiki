@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: false
-date: 2022-05-04T22:24:43.088Z
+date: 2022-05-04T22:26:00.579Z
 tags: 
 editor: markdown
 dateCreated: 2022-05-04T20:59:25.215Z
@@ -14,7 +14,7 @@ This release integrates the complete game development workflow in one package. B
 
 # Downloads
 
-Download the following four archives, and extract as specified.
+Download the following three archives, and extract as specified.
   
 ## Ryzom Core
 
