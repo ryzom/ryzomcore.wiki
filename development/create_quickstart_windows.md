@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2022-05-04T15:01:42.099Z
+date: 2022-05-04T15:04:44.966Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -18,23 +18,27 @@ mkdir ryzomcore
 cd ryzomcore
 ```
 
-Checkout repositories. Just copy **__prepare_checkout.bat** into the project folder, and run it from the terminal.
-ryzomcore -> /code
-ryzomcore_leveldesign -> /leveldesign
-ryzomcore_sound -> /sound
-ryzomcore_patchman -> /patchman
-ryzomcore_graphics -> /graphics
+Checkout repositories. Just copy **__prepare_checkout.bat** into the project folder, and run it from the terminal. If graphics takes too long, copy it from the previous package, and `git pull` to upgrade it.
+ryzomcore -> ./**code**
+ryzomcore_leveldesign -> ./**leveldesign**
+ryzomcore_sound -> ./**sound**
+ryzomcore_patchman -> ./**patchman**
+ryzomcore_graphics -> ./**graphics**
 
 ```
 __prepare_checkout.bat
+del __prepare_checkout.bat
 ```
 
 <!--
 
-Copy scripts from /**code/tool/quick_start_win10** to the project folder, excluding LICENSE.
+Copy scripts from ./**code/tool/quick_start_win10** to the project folder, excluding LICENSE.
 
-Copy /**pub/assets/interfaces** from previous package, the source bitmaps for these files are lost.
+-->
 
+Copy ./**pub/assets/interfaces** from previous package, the source bitmaps for these files are lost.
+
+<!--
 In the /**external** folder, extract the latest **mariadb**, **nginx**, **php**, **phpmyadmin**, **rrdtool**, and **python27**. (See [./web_windows](./web_windows).)
 
 Copy /**pipeline/export** from the previous package to save A LOT OF TIME. ~~If not, edit \_configure.bat to run the entire 1_export.py and 2_build.py processes, and restore the bat file at the end.~~
