@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2022-05-04T15:19:15.236Z
+date: 2022-05-04T15:19:50.831Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
