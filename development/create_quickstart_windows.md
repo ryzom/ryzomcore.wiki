@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2022-05-04T15:14:57.374Z
+date: 2022-05-04T15:15:56.955Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -12,7 +12,7 @@ These are the steps to create the Quick Start package from scratch. Only provide
 
 Create a project folder. (We use **Y:\ryzomcore**)
 
-Checkout repositories. Just copy **__prepare_checkout.bat** into the project folder, and run it from the terminal. If graphics takes too long, copy it from the previous package, and `git pull` to upgrade it.
+Checkout repositories. Just copy **__prepare_checkout.bat** into the project folder, and run it from the terminal. If **graphics** takes too long, copy it from the previous package, and `git pull` to upgrade it.
 ryzomcore -> ./**code**
 ryzomcore_leveldesign -> ./**leveldesign**
 ryzomcore_sound -> ./**sound**
@@ -27,9 +27,9 @@ Copy scripts from ./**code/tool/quick_start_win10** to the project folder, exclu
 
 Copy ./**pub/assets/interfaces** from previous package, the source bitmaps for these files are lost.
 
-In the /**external** folder, extract the latest **mariadb**, **nginx**, **php**, **phpmyadmin**, **rrdtool**, and **python27**. (See [./web_windows](./web_windows).) (Or copy them from the previous package.)
+In the ./**external** folder, extract the latest **mariadb**, **nginx**, **php**, **phpmyadmin**, **rrdtool**, and **python27**. (See [./web_windows](./web_windows).) (Or copy them from the previous package.)
 
-Copy /**pipeline/export** from the previous package to save A LOT OF TIME. ~~If not, edit \_configure.bat to run the entire 1_export.py and 2_build.py processes, and restore the bat file at the end.~~
+Copy ./**pipeline/export** from the previous package to save A LOT OF TIME. ~~If not, edit \_configure.bat to run the entire 1_export.py and 2_build.py processes, and restore the bat file at the end.~~
 
 <!--
 
@@ -37,7 +37,9 @@ While this is still copying, you may proceed with building (up to, but excluding
 
 -->
 
-Run **\_configure.bat**, but **abort it <kbd>CTRL+C</kbd> once it starts creating directories**.
+Copy **\_configure.bat** into the project folder.
+
+Run ./**\_configure.bat**, but **abort it <kbd>CTRL+C</kbd> once it starts creating directories**.
 
 <!--
 
