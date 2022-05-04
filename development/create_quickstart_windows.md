@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2022-05-04T15:22:02.944Z
+date: 2022-05-04T16:12:46.777Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -52,6 +52,8 @@ Enter the ./**redist** directory, run **all.bat**, this will arrange the tools a
 <!--
 
 Run the **\_\_prepare_wipe.bat** script, this removes leveldesign, shard, and sound data from the pipeline/export folder.
+
+Copy config.json and _configure.bat back into the project folder, remove __prepare_wipe.bat.
 
 ~~Now you have all the tools ready, go back to the project folder, and run the edited **\_configure.bat** again, and go through the entire process. Then run the **\_\_prepare_wipe.bat** script again, and restore the *\_configure.bat* script.~~
 
