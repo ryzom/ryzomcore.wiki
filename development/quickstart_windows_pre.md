@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: false
-date: 2022-05-04T22:19:16.445Z
+date: 2022-05-04T22:20:17.295Z
 tags: 
 editor: markdown
 dateCreated: 2022-05-04T20:59:25.215Z
@@ -69,9 +69,7 @@ Run **\_configure.bat** from the **Y:\\ryzomcore** folder.
 
 This script will detect the project installation path, create some convenience shortcuts inside the installation folder, and run the build pipeline setup script. If you ever move your installation to a different folder, or want to change options, just run this script again. Aside from using the 3rd party libraries and tools listed above, as well as the *R:\\* drive, the quick start package is fully self-contained, and does not affect any system-wide settings.
 
-<!-- REPLACE THIS IMAGE WITH FINAL SUMMARY -->
-
-![core4_configure.png](/development/core4_configure.png)
+![core4_configure_pre3.png](/development/core4_configure_pre3.png)
 
 > You can get a code signing certificate from any reputable certificate shop. It is not necessary for development, but it is highly recommended when targeting production. The cheapest Sectigo certificate from [Xolphin](https://www.xolphin.com/signatures/code#1) is sufficient.
 {.is-info}
