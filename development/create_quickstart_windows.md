@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2022-05-04T15:19:50.831Z
+date: 2022-05-04T15:22:02.944Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -34,6 +34,8 @@ Copy ./**pipeline/export** from the previous package to save A LOT OF TIME. ~~If
 While this is still copying, you may proceed with building (up to, but excluding, the \_\_prepare_wipe.bat step in this guide).
 
 Copy **\_configure.bat** into the project folder.
+
+Copy **config.json** into the ./**.nel** folder.
 
 Run ./**\_configure.bat**, but **abort it <kbd>CTRL+C</kbd> once it starts creating directories** (it should not do this normally, it should exit with an error that the tools cannot be found).
 
