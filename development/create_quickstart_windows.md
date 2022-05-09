@@ -2,7 +2,7 @@
 title: Creating the Quick Start package for Windows
 description: Steps for putting together the Quick Start package
 published: true
-date: 2022-05-08T01:02:15.422Z
+date: 2022-05-09T20:58:43.981Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:07:30.581Z
@@ -27,7 +27,7 @@ Copy scripts from ./**code/tool/quick_start_win10** to the project folder, exclu
 
 Copy ./**pub/assets/interfaces** from previous package, the source bitmaps for these files are lost.
 
-In the ./**external** folder, extract the latest **mariadb**, **nginx**, **php**, **phpmyadmin**, **rrdtool**, **perl**, **python3** and **python27**. (See [./web_windows](./web_windows).) (Or copy them from the previous package.) Additionally, extract the contents of the **utils** and **dependencies** folders in https://cdn.ryzom.dev/core/2022q2_external_utils.7z to **./external/utils** and **./external/dependencies**, respectively. 
+In the ./**external** folder, extract the latest **mariadb**, **nginx**, **php**, **phpmyadmin**, **rrdtool**, **perl**, **python3** and **python27**. (See [./web_windows](./web_windows).) (Or copy them from the previous package.) Additionally, extract the contents of the **utils** and **dependencies** folders in https://cdn.ryzom.dev/core/2022q2_external_utils.7z to ./**external/utils** and ./**external/dependencies**, respectively. 
 
 Copy ./**pipeline/export** from the previous package to save A LOT OF TIME. ~~If not, edit \_configure.bat to run the entire 1_export.py and 2_build.py processes, and restore the bat file at the end.~~
 
