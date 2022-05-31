@@ -2,7 +2,7 @@
 title: Overview of Primitives
 description: 
 published: false
-date: 2022-04-10T06:32:38.659Z
+date: 2022-05-31T19:05:33.157Z
 tags: 
 editor: markdown
 dateCreated: 2022-04-10T06:30:32.448Z
