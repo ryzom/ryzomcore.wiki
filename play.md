@@ -2,7 +2,7 @@
 title: Try Ryzom Core
 description: 
 published: true
-date: 2023-02-12T21:59:57.652Z
+date: 2023-02-13T01:19:48.758Z
 tags: 
 editor: markdown
 dateCreated: 2021-09-28T09:28:50.906Z
@@ -25,12 +25,12 @@ An account on the game server is required to play.
 
 ### Ubuntu 14.04 LTS or equivalent and higher (64-bit)
 
-* **64-bit Client**: 
-* or **32-bit Client**: 
+* **64-bit Client**: *(uploading...)*
+* or **32-bit Client**: *(uploading...)*
 
 ### Windows XP and higher (32-bit)
 
-* **Client**: 
+* **Client**: *(uploading...)*
 * and **Visual C++ 2008 Runtime**: https://www.microsoft.com/en-us/download/details.aspx?id=26368 (vcredist_x86.exe)
 
 ### Other OS
