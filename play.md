@@ -2,7 +2,7 @@
 title: Try Ryzom Core
 description: 
 published: true
-date: 2023-02-13T02:10:52.950Z
+date: 2023-02-13T02:24:22.757Z
 tags: 
 editor: markdown
 dateCreated: 2021-09-28T09:28:50.906Z
@@ -32,7 +32,7 @@ An account on the game server is required to play.
 
 * **Client**: https://cdn.ryzom.dev/core4/install/ryzomcore4_install_7_win32.7z *(1.25 GiB)*
 * and **Visual C++ 2008 Runtime**: https://www.microsoft.com/en-us/download/details.aspx?id=26368 *(vcredist_x86.exe)*
-  * or from mirror, for Windows XP (April 2011):  *(uploading...)*
+  * or from mirror, for Windows XP (July 2009):  *(uploading...)*
   * or from mirror, for Windows 7 (May 2021):  *(uploading...)*
 * and **DirectX 9 (June 2010) Redistributable**: *(uploading...)*
 
