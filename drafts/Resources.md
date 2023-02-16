@@ -2,7 +2,7 @@
 title: Links and Resources
 description: Links to informative and historical resources for Ryzom
 published: true
-date: 2023-02-16T07:48:03.843Z
+date: 2023-02-16T18:00:53.178Z
 tags: video, archive, links, resources, history
 editor: markdown
 dateCreated: 2023-02-16T06:24:07.305Z
@@ -13,3 +13,32 @@ dateCreated: 2023-02-16T06:24:07.305Z
 [Critical review by Josh Strife Hayes](https://youtu.be/-B1CyzwOtDU)
 # Historical Archives
 [Nevrax Internet Archive](https://archive.org/search?query=creator%3A%22Nevrax%22) (game discs and trailers etc)
+# Possible Inspirations
+This section is purely conjecture but when designing it is good to know where potential inspirations came from.
+
+## Everquest
+* Encyclopedia idea like pages in everquest
+* Death xp penalty, in EQ it was a deduction, here it is debt.  EQ death returns to bind point, here returns you to special NPC.
+
+## Asheron's call
+
+* crafting
+* world events
+
+## Anarchy online
+* Saga - long form narrative
+* Planet focus
+
+## Dark age of camelot
+* Realm vs Realm (karavan and Kami, see [comments](https://www.youtube.com/watch?v=-B1CyzwOtDU))
+
+## Space games
+
+* Homeworld
+* Eve online
+* Entropia universe
+
+## Starcraft
+
+In some ways it feels like this game could be something like a starcraft mmo with the huge kiten raid events reminicent of 
+the Zerg.
