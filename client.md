@@ -2,13 +2,14 @@
 title: Ryzom Core Client Reference
 description: 
 published: true
-date: 2023-02-16T21:28:31.057Z
+date: 2023-02-16T21:31:55.979Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T03:04:33.835Z
 ---
 
-[![core4_try_ring.png](/marketing/core4_try_ring.png)](play)
+# Setup
+[Ryzom Core client](play)
 
 Programming reference for the Ryzom Core game client.
 
