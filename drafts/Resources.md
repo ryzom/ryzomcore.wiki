@@ -2,7 +2,7 @@
 title: Links and Resources
 description: Links to informative and historical resources for Ryzom
 published: true
-date: 2023-02-16T18:03:32.131Z
+date: 2023-02-16T18:09:11.671Z
 tags: video, archive, links, resources, history
 editor: markdown
 dateCreated: 2023-02-16T06:24:07.305Z
@@ -31,6 +31,12 @@ This section is purely conjecture but when designing it is good to know where po
 
 ## Dark age of camelot
 * Realm vs Realm (karavan and Kami, see [comments](https://www.youtube.com/watch?v=-B1CyzwOtDU))
+
+## Star wars galaxies
+
+* Division of labor
+* Dynamic resource spawns
+* Player driven economy
 
 ## Space games
 
