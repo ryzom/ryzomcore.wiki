@@ -2,13 +2,13 @@
 title: NeL GUI Feature Flags
 description: 
 published: true
-date: 2023-02-16T05:44:14.366Z
+date: 2023-02-16T08:20:11.691Z
 tags: 
 editor: markdown
 dateCreated: 2023-02-16T05:36:35.294Z
 ---
 
-Feature flags allow developers to include alternative UI descriptions in a single XML file.
+Feature flags allow developers to include alternative UI descriptions in a single XML file. This is useful for having different branding between releases, as well as for hiding optional game features.
 
 # Usage
 
