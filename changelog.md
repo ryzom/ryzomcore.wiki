@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2022-03-15T13:34:27.021Z
+date: 2023-02-16T07:06:42.077Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -12,23 +12,29 @@ dateCreated: 2020-03-27T06:00:37.793Z
 
 Major versions include all changes that break file format compatibility or network compatibility. Minor versions include all fixes and features that do not require any data or network breaking changes.
 
-The next major version is developed on the **develop** branch. The current major version is the **core4** branch.
+The next major version is developed on its respective branch. The current major version is the **core4** branch.
 
 Each major version has a separate set of testing shards running. The **nightly** branch tracks behind the develop branch for the development testing server.
 
-A major version will be frozen and released approximately every year, if breaking changes were made, starting with version 4.0 in May 2022. Version 5.0 will be released around May 2022. Every three months for the latest major version, a minor version will be released. Along with each major version, a minor version for the previous major versions will be released too. In case there are no breaking changes, only a minor version will be tagged. Fixes may be applied to the last three major versions at most.
+A major version will be frozen and released approximately every few years, if breaking changes were made, starting with version 4.0 in May 2022. Version 5.0 may be released in a year or two. Every few months for the latest major version, a minor version will be released if necessary. Along with each major version, a minor version for the previous major versions will be released too. In case there are no breaking changes, only a minor version will be tagged. Fixes may be applied to the last three major versions at most.
 
 # Release Notes
 
 ## Development Branch
 
-### 5.x
+### 5.0
 
-* ...
+Branch: *TBD*
 
-### 4.x
+* *(Not yet under development)*
 
-* ...
+### 4.1
+
+Branch: **core4**
+
+* Fixed MAD texture operand usage in OpenGL with AMD drivers, fixes black textures on characters
+* CMutex defaults to std::mutex starting with C++14 build targets
+* *(TODO: IPv6 related fixes)*
 
 ## Releases
 
