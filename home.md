@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2023-02-16T16:34:23.217Z
+date: 2023-02-16T16:35:33.011Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:11:24.357Z
@@ -10,7 +10,7 @@ dateCreated: 2019-11-24T11:11:24.357Z
 
 **Ryzom Core** is the open source framework for developing MMORPGs, built upon **NeL**, the Nevrax Library game engine, and published under the [AGPLv3](https://www.gnu.org/licenses/agpl-3.0.en.html) license. Graphics, translations, and select leveldesign assets from the Ryzom game are available under both the [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) and [Free Art License 1.3](https://artlibre.org/licence/lal/en/).
 
-The **Ryzom Core wiki** you are viewing is currently hosted at [wiki.ryzom.dev](https://wiki.ryzom.dev) and is backed up on the [Ryzom Core repository](https://github.com/ryzom/ryzomcore/wiki). Please see [Notice](#notice) for contribution licence, and [Contribute](#contribute) to edit. The old and outdated core wiki was found [here](https://ryzomcore.atlassian.net/wiki/spaces/RC/overview). Gameplay wiki can be found at [wiki.ryzom.com](https://wiki.ryzom.com).
+The **Ryzom Core wiki** you are viewing is currently hosted at [wiki.ryzom.dev](https://wiki.ryzom.dev) and is backed up on the [Ryzom Core repository](https://github.com/ryzom/ryzomcore/wiki). Please see [Notice](#notice) for contribution license, and [Contribute](#contribute) to edit. The old and outdated core wiki was found [here](https://ryzomcore.atlassian.net/wiki/spaces/RC/overview). Gameplay wiki can be found at [wiki.ryzom.com](https://wiki.ryzom.com).
 # Community
 
 The **Ryzom Core open-source community** can be reached via IRC at **[#ryzom on FreeGameDev.net](https://freegamedev.net/irc/#ryzom)**, or through the **[Ryzom Core Discord](https://discord.gg/xjSBVkSmCy)**.
