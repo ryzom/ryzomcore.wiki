@@ -2,7 +2,7 @@
 title: Links and Resources
 description: Links to informative and historical resources for Ryzom
 published: true
-date: 2023-02-16T18:10:53.827Z
+date: 2023-02-16T18:13:20.871Z
 tags: video, archive, links, resources, history
 editor: markdown
 dateCreated: 2023-02-16T06:24:07.305Z
@@ -14,7 +14,7 @@ dateCreated: 2023-02-16T06:24:07.305Z
 # Historical Archives
 [Nevrax Internet Archive](https://archive.org/search?query=creator%3A%22Nevrax%22) (game discs and trailers etc)
 # Possible Inspirations
-This section is purely conjecture but when designing it is good to know where potential inspirations/similarities came from.
+This section is purely conjecture but when designing it is good to know where potential inspirations/similarities came from. To me Ryzom seems like a seamless synthesis of many popular ideas at the time and there certainly is the potential for synergy.
 
 ## Everquest
 * Encyclopedia idea like pages in everquest
