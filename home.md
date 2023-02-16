@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2022-03-08T01:22:26.971Z
+date: 2023-02-16T06:41:40.505Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:11:24.357Z
@@ -64,7 +64,7 @@ To contribute to the commercial Ryzom game published by Winch Gate.
 
 # Contribute
 
-To contribute to this Wiki, and to Ryzom Core, just sign up through [GitHub](https://github.com/ryzom). Contact [Kaetemi](mailto:kaetemi@gmail.com) in case of questions.
+To contribute to this Wiki, and to Ryzom Core, just sign up through [GitHub](https://github.com/ryzom) by clicking [Login](https://wiki.ryzom.dev/login) in the upper right hand corner of the screen. Contact [Kaetemi](mailto:kaetemi@gmail.com) in case of questions.
 
 # Notice
 
