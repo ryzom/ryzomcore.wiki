@@ -2,7 +2,7 @@
 title: NeL GUI Feature Flags
 description: 
 published: true
-date: 2023-02-16T05:36:35.294Z
+date: 2023-02-16T05:38:51.076Z
 tags: 
 editor: markdown
 dateCreated: 2023-02-16T05:36:35.294Z
@@ -14,7 +14,7 @@ Feature flags allow developers to include alternative UI descriptions in a singl
 
 ## Main Feature Flag
 
-The precompiler variable `RYZOM_CLIENT_UI_FEATURE_FLAGS` sets the main feature flag. Examples values for this flag are `ryzomcore`, `ryzomclassic` and `ryzomforge`.
+The precompiler variable `RYZOM_CLIENT_UI_FEATURE_FLAG` sets the main feature flag. Examples values for this flag are `ryzomcore`, `ryzomclassic` and `ryzomforge`.
 
 *(TODO)* You may configure this option under **.nel/config.json** for the quick start package or under your manual CMake build options.
 
