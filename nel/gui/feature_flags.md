@@ -2,7 +2,7 @@
 title: NeL GUI Feature Flags
 description: 
 published: true
-date: 2023-02-16T05:38:51.076Z
+date: 2023-02-16T05:44:14.366Z
 tags: 
 editor: markdown
 dateCreated: 2023-02-16T05:36:35.294Z
@@ -34,7 +34,7 @@ In **login_config.xml**, **outgame_config.xml**, or **config.xml**, add subfeatu
 
 ## Condition Expressions
 
-The `<if />`, `<elseif />`, `<else />`, and `<endif />` XML tags are defined for use with feature flags. Flag expressions must follow the same format as the following sample expression.
+The `<if />`, `<elseif />`, `<else />`, and `<endif />` XML tags are defined for use with feature flags. Flag expressions must follow the same format as the following sample expression. It is recommended to use subfeature flags where possible, and the main feature flag only for branding adjustments.
 
 ```c
 contexticons | (!ryzomcore & ryzomclassic)
