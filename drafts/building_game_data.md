@@ -2,11 +2,14 @@
 title: Building Game Data
 description: 
 published: true
-date: 2022-03-08T00:10:38.671Z
+date: 2023-02-16T07:20:56.852Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T12:08:54.302Z
 ---
+
+> This document is outdated. The gamedata build scripts configuration is now automatically handled by the quick start scripts.
+{.is-danger}
 
 # Introduction
 
