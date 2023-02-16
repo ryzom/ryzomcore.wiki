@@ -2,7 +2,7 @@
 title: Links and Resources
 description: Links to informative and historical resources for Ryzom
 published: true
-date: 2023-02-16T18:09:11.671Z
+date: 2023-02-16T18:10:53.827Z
 tags: video, archive, links, resources, history
 editor: markdown
 dateCreated: 2023-02-16T06:24:07.305Z
@@ -19,6 +19,7 @@ This section is purely conjecture but when designing it is good to know where po
 ## Everquest
 * Encyclopedia idea like pages in everquest
 * Death xp penalty, in EQ it was a deduction, here it is debt.  EQ death returns to bind point, here returns you to special NPC.
+* Nighttime darkness, dangerous world
 
 ## Asheron's call
 
