@@ -2,7 +2,7 @@
 title: Links and Resources
 description: Links to informative and historical resources for Ryzom
 published: true
-date: 2023-02-16T22:29:19.416Z
+date: 2023-02-17T11:33:37.096Z
 tags: video, archive, links, resources, history
 editor: markdown
 dateCreated: 2023-02-16T06:24:07.305Z
@@ -51,3 +51,8 @@ This section is purely conjecture but when designing it is good to know where po
 
 In some ways it feels like this game could be something like a starcraft mmo with the huge kiten raid events reminicent of 
 the Zerg.
+
+# Development notes
+[Redistributable clients](https://discord.com/channels/909874519785762906/909874519785762909/980580141090623548) and [more troubleshooting](https://discord.com/channels/909874519785762906/909874519785762909/980724181207498772) below in discord
+
+[Sounds](https://discord.com/channels/909874519785762906/909874519785762909/980883851591180311) and [here](https://discord.com/channels/909874519785762906/909874519785762909/1076101641750720574)
