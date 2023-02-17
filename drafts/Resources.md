@@ -2,7 +2,7 @@
 title: Links and Resources
 description: Links to informative and historical resources for Ryzom
 published: true
-date: 2023-02-17T11:35:34.822Z
+date: 2023-02-17T11:50:41.532Z
 tags: video, archive, links, resources, history
 editor: markdown
 dateCreated: 2023-02-16T06:24:07.305Z
@@ -55,4 +55,4 @@ the Zerg.
 # Development notes
 [Redistributable clients](https://discord.com/channels/909874519785762906/909874519785762909/980580141090623548) and [more troubleshooting](https://discord.com/channels/909874519785762906/909874519785762909/980724181207498772) below in discord
 
-[Sounds](https://discord.com/channels/909874519785762906/909874519785762909/980883851591180311) and [here](https://discord.com/channels/909874519785762906/909874519785762909/1076101641750720574) can use ogg files then [compile and will be there](https://discord.com/channels/909874519785762906/909874519785762909/980885231982772344)
+[Sounds](https://discord.com/channels/909874519785762906/909874519785762909/980883851591180311) and [here](https://discord.com/channels/909874519785762906/909874519785762909/1076101641750720574) really starts [here](https://discord.com/channels/909874519785762906/909874519785762909/980995404671901726) can use ogg files then [compile and will be there](https://discord.com/channels/909874519785762906/909874519785762909/980885231982772344)
