@@ -2,7 +2,7 @@
 title: Links and Resources
 description: Links to informative and historical resources for Ryzom
 published: true
-date: 2023-02-17T11:50:41.532Z
+date: 2023-02-17T19:24:07.515Z
 tags: video, archive, links, resources, history
 editor: markdown
 dateCreated: 2023-02-16T06:24:07.305Z
@@ -13,6 +13,7 @@ dateCreated: 2023-02-16T06:24:07.305Z
 [Critical review by Josh Strife Hayes](https://youtu.be/-B1CyzwOtDU)
 # Informative Posts
 [Ryzom is not libre???](https://forum.freegamedev.net/viewtopic.php?f=20&t=18070)
+[IGN review 2004](https://web.archive.org/web/20190511160014/https://www.ign.com/articles/2004/10/19/saga-of-ryzom-review)
 # Historical Archives
 [Nevrax Internet Archive](https://archive.org/search?query=creator%3A%22Nevrax%22) (game discs and trailers etc)
 # Possible Inspirations
