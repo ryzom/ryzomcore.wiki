@@ -2,7 +2,7 @@
 title: Quick Start v2 Notes
 description: 
 published: true
-date: 2023-02-21T00:17:26.107Z
+date: 2023-02-21T00:17:51.075Z
 tags: 
 editor: markdown
 dateCreated: 2022-02-22T00:53:37.946Z
@@ -34,7 +34,7 @@ Additionally:
 - [x] Generate bat or sh scripts to setup all CMake projects, and scripts to build all CMake projects
 - [ ] Rewrite setup scripts for web
 - [ ] Generate bat or sh scripts to setup web
-- [ ] Docker-based alternative for development web server
+- [ ] Docker-based alternative for development web server (for Linux target)
 
 # TODO
 
