@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T09:57:02.022Z
+date: 2023-02-23T09:59:22.825Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -26,7 +26,7 @@ class IRunnable
 public:
 	// Called when a thread is run.
 	virtual void run()=0;
- 	virtual ~IRunnable() { }
+	virtual ~IRunnable() { }
 	virtual void getName(std::string &result) const { result = "NoName"; }
 };
 ```
@@ -39,7 +39,7 @@ class HelloLoopThread : public IRunnable
 	void run()
 	{
 		while(true)
-				printf("Hello World!\n");
+			printf("Hello World!\n");
 	}
 
 	void getName(std::string &result) const
@@ -70,7 +70,7 @@ Assuming that you have created the runnable from the previous example, here is a
 ```c++
 void threadManager()
 {
-	 IThread *helloThread = IThread::create(new HelloLoopThread());
+	IThread *helloThread = IThread::create(new HelloLoopThread());
 	helloThread->start();
 
 	nlSleep(100);
@@ -87,29 +87,28 @@ Not all instances of `IRunnable` must be convverted into thread objects. Another
 
 When you create a mutex you will typically use the generic CMutex which is actually a CFairMutex. You do have a variety of mutex types available but in almost all instances you should be fine using the CMutex class. There are a couple important things to note about the use of any of the NeL mutex implementations. You must never attempt to share a mutex across processes. You also must not call enter in succession - each enter must be followed by a leave before calling enter again.and always enter and leave in the same order.
 
-* CFairMutex (or CMutex) - this is a fair mutex.
-* CUnfairMutex - this is a classic mutex and can be assumed to not be fair.
-* CFastMutex - this is an unfair mutex with low-level optimizations for speed.
-* CSharedMutex - this is a method of sharing a mutex between processes without explicitly sharing the handle. This is very advanced.
+* `CFairMutex` (or `CMutex`) - this is a fair mutex.
+* `CUnfairMutex` - this is a classic mutex and can be assumed to not be fair.
+* `CFastMutex` - this is an unfair mutex with low-level optimizations for speed.
+* `CSharedMutex` - this is a method of sharing a mutex between processes without explicitly sharing the handle. This is very advanced.
 
 Using a mutex with NeL is very simple, to illustrate here's a brief example:
 
 ```c++
 class CMyClass
 {
- 	// Create a mutex.
+ 	// Create a mutex
 	CMutex m_Mutex;
 public:
 	void setValue(uint32 val)
 	{
-
-		// enter the mutex.
+		// Enter the mutex
 		m_Mutex.enter();
 
-		// work with the values you want to be threadsafe.
+		// Work with the values you want to be threadsafe
 		m_MyVal = val;
 
-		// exit the mutex.
+		// Exit the mutex
 		m_Mutex.leave();
 	}
 };
@@ -120,7 +119,7 @@ When using `enter()` and `leave()` manually, you risk the mutex never unlocking 
 ```c++
 class CMyClass
 {
- 	// Create a mutex.
+ 	// Create a mutex
 	CMutex m_Mutex;
 public:
 	void setValue(uint32 val)
@@ -165,3 +164,5 @@ public:
 ```
 
 [Source](https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes)
+
+<!-- This document has been updated with assistance of ChatGPT -->
