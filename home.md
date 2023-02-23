@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2023-02-23T12:37:07.561Z
+date: 2023-02-23T13:42:04.737Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:11:24.357Z
@@ -40,7 +40,7 @@ Get a taste of what Ryzom Core has to offer with our quickstart guide and discov
 
 <!-- Don't know where to start? No problem. We've got you covered with helpful routes for NeL and Ryzom Core, as well as a channel to join existing teams. -->
 
-Are you a game developer looking to bring your wildest dreams to life?
+<!-- Are you a game developer looking to bring your wildest dreams to life? --> <!-- Already saying "bring to life" in the next sentence... -->
 
 * [I'm going to make my own game.](nel) Using NeL, the Nevrax Library, as your game engine, will help you bring your imagination to life in no time! Except that last 1%, that's like 99% of the time. <!-- Make a separate intro route page start_nel? -->
 * [My next game will be an MMORPG!](development/quickstart_windows) Enter the brave new world of Ryzom Core, and be overwhelmed by the possibilities and complexities of creating a massively populated world... <!-- Make a separate start_core? -->
