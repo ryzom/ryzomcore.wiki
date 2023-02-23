@@ -2,13 +2,19 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T09:36:30.942Z
+date: 2023-02-23T09:45:52.133Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
 ---
 
-The NLMISC module of NeL has a mixture of tools for programmers to make their applications threaded and to ensure thread-safety. This ranges from interfaces and classes to enable simple thread execution and monitor to controls to ensure thread-safety.
+The **NLMISC** module of **NeL** provides a variety of tools for programmers to make their applications threaded and to ensure thread-safety. One of the key interface classes is `IRunnable`, which serves as the basis for most threaded logic. Any logic that needs to be executed in a thread should be created as a sub-class of `IRunnable`.
+
+A new thread can be launched through `IThread`. The create method is used to convert a `IRunnable` object into a thread. Once a thread object is created, it can be manipulated using various methods such as `start`, `terminate`, `wait`, and `isRunning`.
+
+The most commonly used mutex class in NeL is `CMutex`. Using the `CAutoMutex` template for locking the mutex ensures that it is always correctly unlocked, even in the case of exceptions being thrown within the lock. The `CUnlockableAutoMutex` template provides the option to leave the mutex early.
+
+Synchronized object templates are the easiest and most reliable way to make a specific variable thread-safe. By wrapping a variable in a synchronized object template, any access to the variable is forced to be thread-safe. The `CSynchronized` template is the most frequently used synchronized object template in NeL.
 
 ### IRunnable Objects
 
