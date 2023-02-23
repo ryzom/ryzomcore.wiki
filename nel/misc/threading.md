@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T11:49:33.128Z
+date: 2023-02-23T11:53:07.521Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -253,7 +253,7 @@ int g_Counter = 0;
 class MyRunnable : public IRunnable
 {
 public:
-    virtual void run() override
+    virtual void run() NL_OVERRIDE
     {
         for (int i = 0; i < 1000000; ++i)
         {
