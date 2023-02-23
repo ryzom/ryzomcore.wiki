@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T09:11:31.879Z
+date: 2023-02-23T09:36:30.942Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -134,16 +134,16 @@ Of the two templates the most frequently used one is CSynchronized. CUnfairSynch
 ```c++
 class CMyClass
 {
-	CSynchronized<uint32> m_Foo;
+	CSynchronized<std::vector<uint32>> m_Foo;
 public:
 	// the member m_Foo will be thread-safe for the duration of the scope of this method.
 
-	void setFooValue(uint32 val)
+	void pushFooValue(uint32 val)
 	{
 		// Get an accessor to the member.
-		CSynchronized<CFoo>::CAccessor access(m_Foo);
+		CSynchronized<std::vector<uint32>>::CAccessor access(m_Foo);
 		// Set the value.
-		access.value() = val;
+		access.value().push_value(val);
 	}
 };
 ```
