@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T09:09:19.115Z
+date: 2023-02-23T09:11:31.879Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -99,7 +99,7 @@ public:
 };
 ```
 
-When using `enter()` and `leave()` manually, you risk the mutex never unlocking in case exceptions are thrown within the lock. Use `CAutoMutex` to ensure the mutex is always correctly unlocked. This has zero effect on performance, and is the preferred way. In case you want the option to leave the mutex early, use `CUnlockableAutoMutex`.
+When using `enter()` and `leave()` manually, you risk the mutex never unlocking in case exceptions are thrown within the lock. Use `CAutoMutex` to ensure the mutex is always correctly unlocked. It is equivalent to `std::unique_lock` This has zero effect on performance, and is the preferred way. In case you want the option to leave the mutex early, use `CUnlockableAutoMutex`.
 
 ```c++
 class CMyClass
