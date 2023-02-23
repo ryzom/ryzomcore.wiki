@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T10:38:53.684Z
+date: 2023-02-23T10:41:11.852Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -158,10 +158,11 @@ In almost all scenarios, `CMutex` is sufficient, but you can use CFastMutex in s
 
 So you can see above how you quickly used the low level mutex classes to make a block of code thread-safe. But there's a much easier and more reliable way of making a specific variable thread-safe. The synchronized objects templates are the most common way of implementing thread safety in NeL. By wrapping your variable in the provided templates you effectively force any access to the variable to be thread-safe. There are two main synchronized object templates:
 
-* CFairSynchronized (CSynchronized) - this is uses a fair mutex to ensure thread-safety.
-* CUnfairSynchronized - this uses an unfair mutex to ensure thread-safety.
+* `CSynchronized`: This uses the default mutex.
+* `CFairSynchronized`: This is uses a fair mutex.
+* `CUnfairSynchronized`: This uses an unfair mutex.
 
-Of the two templates the most frequently used one is CSynchronized. CUnfairSynchronized is only used in cases where performance is of a concern and thread-lock is not considered to be an issue. The following example shows how to use the CSynchronized template to protect a member:
+Of the two templates the most frequently used one is `CSynchronized`. `CUnfairSynchronized` is only used in cases where performance is of a concern and thread starvation is not considered to be an issue. The following example shows how to use the `CSynchronized` template to protect a member:
 
 ```c++
 class CMyClass
