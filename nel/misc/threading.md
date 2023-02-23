@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T11:06:36.654Z
+date: 2023-02-23T11:07:36.311Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -262,7 +262,7 @@ public:
 
 int main()
 {
-		MyRunnable runnable;
+    MyRunnable runnable;
     IThread *t1 = IThread::create(&runnable);
     IThread *t2 = IThread::create(&runnable);
 
