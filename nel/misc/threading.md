@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T11:09:52.993Z
+date: 2023-02-23T11:13:46.191Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -18,7 +18,7 @@ Synchronized object templates are the easiest and most reliable way to make a sp
 
 ## Threads
 
-### IRunnable Objects
+### IRunnable
 
 The interface IRunnable is a basic interface that serves as the basis for most threaded logic. If you have any logic that you want executed you will create a sub-class of IRunnable. Here is the IRunnable interface:
 
@@ -158,7 +158,7 @@ public:
 
 In almost all scenarios, `CMutex` is sufficient, but you can use CFastMutex in some special cases where speed is crucial and thread starvation is not a concern.
 
-### Synchronized Objects
+### Synchronized Variables
 
 So you can see above how you quickly used the low level mutex classes to make a block of code thread-safe. But there's a much easier and more reliable way of making a specific variable thread-safe. The synchronized objects templates are the most common way of implementing thread safety in NeL. By wrapping your variable in the provided templates you effectively force any access to the variable to be thread-safe. There are two main synchronized object templates:
 
