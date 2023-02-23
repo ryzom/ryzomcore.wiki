@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T10:41:11.852Z
+date: 2023-02-23T10:56:32.054Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -180,6 +180,48 @@ public:
 	}
 };
 ```
+
+## Atomics
+
+### Atomic Flag
+
+The `nel/misc/atomic.h` header file defines the `CAtomicFlag` class, which provides an atomic flag. The flag is initialized as clear and the only supported memory orders are `TMemoryOrderAcquire` for testAndSet() and `TMemoryOrderRelease` for clear(). Higher memory orders may be used depending on the implementation.
+
+This flag is particularly useful for spinlocks, and the class provides the following member functions:
+
+- `testAndSet()`: Atomically sets the flag to true and returns the previous value.
+- `clear()`: Atomically sets the flag to false.
+- `test()`: Retrieves the current value of the flag without changing it.
+
+The class implementation varies depending on the compiler and language version being used. In general, the implementation uses either STL primitives, GCC built-ins, or the Win32 API to implement the atomic operations.
+
+It is important to note that CAtomicFlag instances cannot be copied.
+
+### Atomic Integer
+
+The `CAtomicInt` class is an atomic integer implementation that provides atomic operations for shared integer variables. It supports multiple memory orderings, with the highest supported memory orders being acquire and release.
+
+This class provides the following atomic operations:
+
+- `load()`: Loads the current value of the atomic integer with the given memory order.
+- `store()`: Stores a new value in the atomic integer with the given memory order.
+- `fetchAdd()`: Adds a given value to the atomic integer and returns the previous value with the given memory order.
+- `exchange()`: atomically swaps the current value of the atomic integer with a new value and returns the previous value with the given memory order.
+
+The class also supports the following operators:
+
+- `+=`, `-=`, `++`, `--`: Perform arithmetic operations on the atomic integer in an atomic manner.
+- `==`, `!=`, `<`, `<=`, `>`, `>=`: Compare the atomic integer with a given value in a thread-safe manner, the comparison is not guaranteed to be atomic.
+
+This class has native implementations for different platforms, and it selects the appropriate implementation based on the platform and available features. The native implementation uses platform-specific atomic operations for the best performance.
+
+### Atomic Enum
+
+The `CAtomicEnum` class is a template class that provides an atomic version of an enumeration type. The implementation uses the `std::atomic` class under C++14 to support enums with specific types, otherwise, it uses the `CAtomicInt` class to provide atomic operations in a cross-platform manner.
+
+This class has the same atomic load and store operators as `CAtomicInt`, and comparison operators. However, it does not provide arithmetic operators.
+
+`CAtomicEnum` is intended to be used in multithreaded code where multiple threads may access the same enumeration value concurrently, to ensure thread visibility.
 
 [Source](https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes)
 
