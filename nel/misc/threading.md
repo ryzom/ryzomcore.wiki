@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T11:04:49.343Z
+date: 2023-02-23T11:06:36.654Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -225,9 +225,21 @@ This class has the same atomic load and store operators as `CAtomicInt`, and com
 
 ### Atomic Spinlock
 
+The `CAtomicLockSpin` and `CAtomicLockYield` classes are both spin locks that allow threads to synchronize access to shared data in a multithreaded program. A spin lock is a lock that causes a thread trying to acquire it to spin in a loop while waiting for the lock to become available, rather than blocking and relinquishing the CPU to another thread.
+
+`CAtomicLockSpin` uses a simple spin lock mechanism to acquire the lock, repeatedly trying to set an `CAtomicFlag` until it is successful. `CAtomicLockYield` works in a similar way, but yields the thread if the lock is not available, rather than spinning in a loop.
+
+Using spin locks can be more efficient than using other types of locks, such as mutexes, in certain situations, particularly when the critical section of code is very short and contention for the lock is expected to be low.
+
+However, spin locks can also be less efficient than other types of locks when contention is high, as they can waste CPU cycles while spinning in a loop waiting for the lock to become available. Therefore, it is important to choose the right type of lock for your specific use case, and to consider the potential trade-offs between efficiency and simplicity of code.
+
+Here's a basic usage example.
+
 ```c++
 #include <nel/misc/thread.h>
 #include <nel/misc/atomic.h>
+
+using namespace NLMISC;
 
 CAtomicFlag g_Flag;
 int g_Counter = 0;
