@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T10:18:41.005Z
+date: 2023-02-23T10:38:53.684Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -95,14 +95,19 @@ Finally, the `CTaskManager` class also provides a callback mechanism for changin
 
 ### Mutexes
 
-When you create a mutex you will typically use the generic `CMutex` which is actually a `std::mutex` under the hood on modern compilers, and a `CFairMutex` on legacy build targets. You do have a variety of mutex types available but in almost all instances you should be fine using the `CMutex` class. There are a couple important things to note about the use of any of the NeL mutex implementations. You must never attempt to share a mutex across processes. You also must not recursively enter the same mutex in succession within the same thread. Each enter must be followed by a leave before calling enter again.
+A mutex is a synchronization object used to protect a shared resource from simultaneous access by multiple threads. NeL provides several mutex types, but in most cases, `CMutex` will suffice.
 
-* `CFairMutex` (or `CMutex`) - this is a fair mutex.
-* `CUnfairMutex` - this is a classic mutex and can be assumed to not be fair.
-* `CFastMutex` - this is an unfair mutex with low-level optimizations for speed.
-* `CSharedMutex` - this is a method of sharing a mutex between processes without explicitly sharing the handle. This is very advanced.
+There are a couple of things to keep in mind when using NeL's mutex implementations. Never attempt to share a mutex across processes, and do not recursively enter the same mutex in succession within the same thread. Each `enter()` must be followed by a `leave()` before calling `enter()` again.
 
-Using a mutex with NeL is very simple, to illustrate here's a brief example:
+The mutex classes available in NeL are:
+
+* `CMutex`: Wraps a `std::mutex` under C++14, and either a `CFairMutex` or `CUnfairMutex` on legacy build targets.
+* `CFairMutex`: A fair mutex that ensures threads are served in the order they requested the lock.
+* `CUnfairMutex`: A classic mutex that is not fair and may exhibit thread starvation.
+* `CFastMutex`: An unfair mutex that with low-level optimizations for speed.
+* `CSharedMutex`: A mutex that can be shared between processes without explicitly sharing the handle. This is an advanced feature.
+
+Using a mutex is simple. You first create an instance of the mutex, and then use the `enter()` and `leave()` methods to lock and unlock it, respectively. Here's a brief example to illustrate:
 
 ```c++
 class CMyClass
@@ -125,7 +130,7 @@ public:
 };
 ```
 
-When using `enter()` and `leave()` manually, you risk the mutex never unlocking in case exceptions are thrown within the lock. Use `CAutoMutex` to ensure the mutex is always correctly unlocked. It is equivalent to `std::unique_lock` This has zero effect on performance, and is the preferred way. In case you want the option to leave the mutex early, use `CUnlockableAutoMutex`.
+However, manually using `enter()` and `leave()` can lead to deadlocks if exceptions are thrown while holding the lock. A better practice is to use `CAutoMutex`, which automatically unlocks the mutex when the lock goes out of scope. This has zero effect on performance and is the preferred way of using mutexes. In case you want the option to leave the mutex early, use `CUnlockableAutoMutex`.
 
 ```c++
 class CMyClass
@@ -137,7 +142,7 @@ public:
 	void setValue(uint32 val)
 	{
   	// Lock the mutex, it will be unlocked by the CAutoMutex destructor
-		NLMISC::CAutoMutex<NLMISC::CMutex> lock(_Mutex);
+		CAutoMutex<CMutex> lock(_Mutex);
 
 		// Work with the values you want to be threadsafe
 		m_MyVal = val;
@@ -147,7 +152,7 @@ public:
 };
 ```
 
-In almost all scenarios you will use CMutex but in some special, specific cases you may use CFastMutex where speed is of the essence and you are not worried about thread-lock.
+In almost all scenarios, `CMutex` is sufficient, but you can use CFastMutex in some special cases where speed is crucial and thread starvation is not a concern.
 
 ### Synchronized Objects
 
@@ -161,14 +166,14 @@ Of the two templates the most frequently used one is CSynchronized. CUnfairSynch
 ```c++
 class CMyClass
 {
-	CSynchronized<std::vector<uint32>> m_Foo;
+	CSynchronized<vector<uint32>> m_Foo;
   
 public:
 	// The member m_Foo will be thread-safe for the duration of the scope of this method
 	void pushFooValue(uint32 val)
 	{
 		// Get an accessor to the member
-		CSynchronized<std::vector<uint32>>::CAccessor access(m_Foo);
+		CSynchronized<vector<uint32>>::CAccessor access(m_Foo);
 		// Set the value
 		access.value().push_value(val);
 	}
