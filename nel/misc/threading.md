@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T10:16:17.027Z
+date: 2023-02-23T10:18:41.005Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -95,7 +95,7 @@ Finally, the `CTaskManager` class also provides a callback mechanism for changin
 
 ### Mutexes
 
-When you create a mutex you will typically use the generic CMutex which is actually a CFairMutex. You do have a variety of mutex types available but in almost all instances you should be fine using the CMutex class. There are a couple important things to note about the use of any of the NeL mutex implementations. You must never attempt to share a mutex across processes. You also must not call enter in succession - each enter must be followed by a leave before calling enter again.and always enter and leave in the same order.
+When you create a mutex you will typically use the generic `CMutex` which is actually a `std::mutex` under the hood on modern compilers, and a `CFairMutex` on legacy build targets. You do have a variety of mutex types available but in almost all instances you should be fine using the `CMutex` class. There are a couple important things to note about the use of any of the NeL mutex implementations. You must never attempt to share a mutex across processes. You also must not recursively enter the same mutex in succession within the same thread. Each enter must be followed by a leave before calling enter again.
 
 * `CFairMutex` (or `CMutex`) - this is a fair mutex.
 * `CUnfairMutex` - this is a classic mutex and can be assumed to not be fair.
