@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T09:59:22.825Z
+date: 2023-02-23T09:59:56.629Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -99,6 +99,7 @@ class CMyClass
 {
  	// Create a mutex
 	CMutex m_Mutex;
+  
 public:
 	void setValue(uint32 val)
 	{
@@ -121,6 +122,7 @@ class CMyClass
 {
  	// Create a mutex
 	CMutex m_Mutex;
+  
 public:
 	void setValue(uint32 val)
 	{
@@ -150,14 +152,14 @@ Of the two templates the most frequently used one is CSynchronized. CUnfairSynch
 class CMyClass
 {
 	CSynchronized<std::vector<uint32>> m_Foo;
+  
 public:
-	// the member m_Foo will be thread-safe for the duration of the scope of this method.
-
+	// The member m_Foo will be thread-safe for the duration of the scope of this method
 	void pushFooValue(uint32 val)
 	{
-		// Get an accessor to the member.
+		// Get an accessor to the member
 		CSynchronized<std::vector<uint32>>::CAccessor access(m_Foo);
-		// Set the value.
+		// Set the value
 		access.value().push_value(val);
 	}
 };
