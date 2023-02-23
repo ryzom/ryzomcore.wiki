@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T10:56:32.054Z
+date: 2023-02-23T11:04:49.343Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -222,6 +222,51 @@ The `CAtomicEnum` class is a template class that provides an atomic version of a
 This class has the same atomic load and store operators as `CAtomicInt`, and comparison operators. However, it does not provide arithmetic operators.
 
 `CAtomicEnum` is intended to be used in multithreaded code where multiple threads may access the same enumeration value concurrently, to ensure thread visibility.
+
+### Atomic Spinlock
+
+```c++
+#include <nel/misc/thread.h>
+#include <nel/misc/atomic.h>
+
+CAtomicFlag g_Flag;
+int g_Counter = 0;
+
+class MyRunnable : public IRunnable
+{
+public:
+    virtual void run() override
+    {
+        for (int i = 0; i < 1000000; ++i)
+        {
+            // Acquire a lock with CAtomicLockSpin
+            CAtomicLockSpin lock(g_Flag);
+
+            // Access the shared data
+            ++g_Counter;
+        }
+    }
+};
+
+int main()
+{
+		MyRunnable runnable;
+    IThread *t1 = IThread::create(&runnable);
+    IThread *t2 = IThread::create(&runnable);
+
+    t1->start();
+    t2->start();
+
+    t1->wait();
+    t2->wait();
+
+    delete t1;
+    delete t2;
+
+    // The value of g_Counter is expected to be 2000000
+    return g_Counter;
+}
+```
 
 [Source](https://web.archive.org/web/20100511090441/http://www.opennel.org/confluence/display/~mattr/MtrNelManualNotes)
 
