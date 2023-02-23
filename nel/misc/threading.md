@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T09:59:56.629Z
+date: 2023-02-23T10:16:17.027Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -81,7 +81,17 @@ void threadManager()
 
 ### Task Manager
 
-Not all instances of `IRunnable` must be convverted into thread objects. Another alternative is the task manager system. You can see an example of this at work in the `CAsyncFileManager` class. This class is a perfect example of implementing performance critical components of a game in a thread-safe way.
+The `CTaskManager` class is a useful tool for managing tasks in a multithreaded environment. It allows you to create a list of tasks that need to be executed, and it will execute them in priority order. You can see an example of this at work in the `CAsyncFileManager` class. This class is a perfect example of implementing performance critical components of a game in a thread-safe way. The task manager is implemented as a single thread that continuously checks the task queue and executes any available tasks.
+
+To use the task manager, you first create an instance of the `CTaskManager` class. You can then add tasks to the manager using the `addTask()` method. The method takes an `IRunnable` object, which defines the task to be executed, and a priority level, which can be used to prioritize the tasks.
+
+Once you have added tasks to the manager, you can start the manager by calling the `run()` method. This method starts the manager's internal thread, which begins executing tasks from the task queue. The manager's internal thread will continue to execute tasks until there are no more tasks left in the queue or until the thread is stopped. You can add more tasks to the task manager after calling the `run()` function.
+
+To stop the manager, you can call the `deleteTask()` method to remove any remaining tasks from the queue. Once the task queue is empty, the manager will automatically stop its internal thread.
+
+The `CTaskManager` class also provides a number of utility methods that can be used to manage tasks. You can use the `getNumWaitingTasks()` method to determine the number of tasks waiting in the queue. The `dump()` method of the CTaskManager class is a useful debugging tool that allows you to inspect the list of tasks waiting to be executed.
+
+Finally, the `CTaskManager` class also provides a callback mechanism for changing the priority of a task. This can be useful if you need to dynamically adjust the priority of tasks based on external factors. To use the callback mechanism, you first register an instance of the `IChangeTaskPriority` class with the task manager using the `registerTaskPriorityCallback()` method. The task manager will then call the `getTaskPriority()` method of the registered callback object to determine the priority of each task before executing it.
 
 ### Mutexes
 
