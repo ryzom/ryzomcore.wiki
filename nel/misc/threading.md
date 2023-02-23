@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2022-03-07T10:56:02.836Z
+date: 2023-02-23T09:09:19.115Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -95,6 +95,27 @@ public:
 
 		// exit the mutex.
 		m_Mutex.leave();
+	}
+};
+```
+
+When using `enter()` and `leave()` manually, you risk the mutex never unlocking in case exceptions are thrown within the lock. Use `CAutoMutex` to ensure the mutex is always correctly unlocked. This has zero effect on performance, and is the preferred way. In case you want the option to leave the mutex early, use `CUnlockableAutoMutex`.
+
+```c++
+class CMyClass
+{
+ 	// Create a mutex.
+	CMutex m_Mutex;
+public:
+	void setValue(uint32 val)
+	{
+  	// Lock the mutex, it will be unlocked by the CAutoMutex destructor
+		NLMISC::CAutoMutex<NLMISC::CMutex> lock(_Mutex);
+
+		// Work with the values you want to be threadsafe
+		m_MyVal = val;
+    
+    // Nothing here, the mutex is unlocked when it leaves scope!
 	}
 };
 ```
