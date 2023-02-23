@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T11:09:24.043Z
+date: 2023-02-23T11:09:52.993Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -15,6 +15,8 @@ A new thread can be launched through `IThread`. The create method is used to con
 The most commonly used mutex class in NeL is `CMutex`. Using the `CAutoMutex` template for locking the mutex ensures that it is always correctly unlocked, even in the case of exceptions being thrown within the lock. The `CUnlockableAutoMutex` template provides the option to leave the mutex early.
 
 Synchronized object templates are the easiest and most reliable way to make a specific variable thread-safe. By wrapping a variable in a synchronized object template, any access to the variable is forced to be thread-safe. The `CSynchronized` template is the most frequently used synchronized object template in NeL.
+
+## Threads
 
 ### IRunnable Objects
 
@@ -92,6 +94,8 @@ To stop the manager, you can call the `deleteTask()` method to remove any remain
 The `CTaskManager` class also provides a number of utility methods that can be used to manage tasks. You can use the `getNumWaitingTasks()` method to determine the number of tasks waiting in the queue. The `dump()` method of the CTaskManager class is a useful debugging tool that allows you to inspect the list of tasks waiting to be executed.
 
 Finally, the `CTaskManager` class also provides a callback mechanism for changing the priority of a task. This can be useful if you need to dynamically adjust the priority of tasks based on external factors. To use the callback mechanism, you first register an instance of the `IChangeTaskPriority` class with the task manager using the `registerTaskPriorityCallback()` method. The task manager will then call the `getTaskPriority()` method of the registered callback object to determine the priority of each task before executing it.
+
+## Synchronization
 
 ### Mutexes
 
