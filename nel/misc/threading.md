@@ -2,7 +2,7 @@
 title: Threading
 description: 
 published: true
-date: 2023-02-23T09:45:52.133Z
+date: 2023-02-23T09:57:02.022Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:55:17.419Z
@@ -51,11 +51,21 @@ class HelloLoopThread : public IRunnable
 
 ### Thread Management
 
-Simply having an instance of an IRunnable object does you no good - you must have some way to create a thread and manage that thread. This is where the IThread class comes into play. The IThread class provides an interface to store an instance of a thread that you will manage but also provides a couple useful static methods. We'll start with the static methods: create and getCurrentThread. Both of these static methods return an instance of an IThread object. The method getCurrentThread will provide you with the instance of the thread your code is currently executing in but the most important method is the static create method.
+Simply having an instance of an `IRunnable` object does you no good - you must have some way to create a thread and manage that thread. This is where the `IThread` class comes into play. The `IThread` class provides an interface to store an instance of a thread that you will manage but also provides a couple useful static methods. We'll start with the static methods: `create` and `getCurrentThread`. Both of these static methods return an instance of an `IThread` object. The method `getCurrentThread` will provide you with the instance of the thread your code is currently executing in, but the most important method is the static `create` method.
 
-The create method is the method you use to convert IRunnable objects into threads. It takes an IRunnable object and a the stack size. If the stack size you provide is 0 - then it will use the default stack size as determined by the OS. Only provide a stack size if you have a specific reason for doing so - in nearly all scenarios providing only the runnable instance is sufficient.
+The `create` method is the method you use to convert `IRunnable` objects into threads. It takes an `IRunnable` object and the stack size. If the stack size you provide is 0, then it will use the default stack size as determined by the OS. Only provide a stack size if you have a specific reason for doing so, in nearly all scenarios providing only the runnable instance is sufficient.
 
-Once you have created a thread object it isn't automatically running - you will have to manipulate it as you see fit which includes starting it. In addition to a method to start it the IThread class provides you with a few more essential methods for controlling the thread: start, terminate, wait and isRunning. The start method starts the thread, terminate will kill the thread before it reaches it's natural exit point, wait will force your current logic to block (wait) for the thread to complete and finally isRunning provides a bool return value to tell you if the object is currently running. Assuming that you have created the runnable from the previous example, here is an example of how you would manipulate the HelloLoopThread:
+<!--
+
+Once you have created a thread object it isn't automatically running - you will have to manipulate it as you see fit which includes starting it. In addition to a method to start it the IThread class provides you with a few more essential methods for controlling the thread: start, terminate, wait and isRunning. The start method starts the thread, terminate will kill the thread before it reaches it's natural exit point, wait will force your current logic to block (wait) for the thread to complete and finally isRunning provides a bool return value to tell you if the object is currently running.
+
+-->
+
+Once a thread object is created it isn't automatically running. The `start` method is used to start the thread, after which the `isRunning` method can be used to check whether the thread is still running.
+
+In some cases, it may be necessary to stop a thread before it reaches its natural exit point. The `terminate` method can be used to kill the thread, but this is a risky method that should only be used in extreme cases. The `wait` method is used to block the current thread and wait for the specified thread to exit, before you can delete the thread object.
+
+Assuming that you have created the runnable from the previous example, here is an example of how you would manipulate the HelloLoopThread:
 
 ```c++
 void threadManager()
@@ -71,7 +81,7 @@ void threadManager()
 
 ### Task Manager
 
-Not all instances of IRunnable must be convverted into thread objects. Another alternative is the task manager system. You can see an example of this at work in the CAsyncFileManager class. This class is a perfect example of implementing performance critical components of a game in a thread-safe way.
+Not all instances of `IRunnable` must be convverted into thread objects. Another alternative is the task manager system. You can see an example of this at work in the `CAsyncFileManager` class. This class is a perfect example of implementing performance critical components of a game in a thread-safe way.
 
 ### Mutexes
 
