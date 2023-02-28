@@ -2,7 +2,7 @@
 title: Frontend Service
 description: 
 published: true
-date: 2023-02-28T05:41:53.947Z
+date: 2023-02-28T05:42:48.770Z
 tags: 
 editor: markdown
 dateCreated: 2023-02-16T20:13:05.027Z
@@ -15,6 +15,6 @@ The FES (Frontend Service) is a vital component of the Ryzom game server that ma
 
 In addition to data transmission, the FES manages client connections, detects and handles client disconnections, stalled clients, and synchronizes clients. It provides statistics on the send and receive rates of impulse messages to monitor system performance.
 
-The FES includes a mechanism for detecting and rejecting invalid messages using a `THackingDesc` structure, which records the number of invalid messages received, the user ID (if known), and the reasons for the invalidity. It manages the allocation and freeing of client IDs through the `CClientEntityIdTranslator` class.
+It also includes a mechanism for detecting and rejecting invalid messages using a `THackingDesc` structure, which records the number of invalid messages received, the user ID (if known), and the reasons for the invalidity. It manages the allocation and freeing of client IDs through the `CClientEntityIdTranslator` class.
 
-The FES receives data from clients through a datagram socket and places the received data into a write queue that can be accessed by other threads in a thread-safe manner. A receive task runs in a separate thread to continuously read data from the datagram socket into a FIFO queue. On each server tick this queue is swapped with the read queue, after which the messages are actually processed.
+Data is received from clients through a datagram socket and places the received data into a write queue that can be accessed by other threads in a thread-safe manner. A receive task runs in a separate thread to continuously read data from the datagram socket into a FIFO queue. On each server tick this queue is swapped with the read queue, after which the messages are actually processed.
