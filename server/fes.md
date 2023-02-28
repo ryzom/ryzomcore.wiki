@@ -2,7 +2,7 @@
 title: Frontend Service
 description: 
 published: true
-date: 2023-02-28T05:41:45.425Z
+date: 2023-02-28T05:41:53.947Z
 tags: 
 editor: markdown
 dateCreated: 2023-02-16T20:13:05.027Z
@@ -11,7 +11,7 @@ dateCreated: 2023-02-16T20:13:05.027Z
 > TODO
 {.is-danger}
 
-The FES (Frontend Service) is a vital component of the Ryzom game server that manages the transmission of game data between the server and clients using the User Datagram Protocol (UDP) or QUIC (Quick UDP Internet Connections). The FES protocol optimizes data transmission through compressed updates of nearby entity positions and impulse messages constructed using the `CActionImpulsion` class, providing reliable and efficient data transmission for real-time gameplay.
+The FES (Frontend Service) is a vital component of the Ryzom game server that manages the transmission of game data between the server and clients using the User Datagram Protocol (UDP) or QUIC (Quick UDP Internet Connections). The FES protocol optimizes data transmission through compressed updates of nearby entity positions and impulse messages constructed using the `CActionImpulsion` class, providing reliable and efficient data transmission.
 
 In addition to data transmission, the FES manages client connections, detects and handles client disconnections, stalled clients, and synchronizes clients. It provides statistics on the send and receive rates of impulse messages to monitor system performance.
 
