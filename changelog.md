@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2023-03-01T04:45:06.668Z
+date: 2023-03-01T08:00:23.618Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -28,7 +28,7 @@ Branch: *TBD*
 
 * *(Not yet under development)*
 
-### Ryzom Core & NeL v4.1
+### Ryzom Core & NeL v4.1 *(Under Development)*
 
 Branch: **core4**
 Tag: *TBD*
@@ -37,7 +37,7 @@ Tag: *TBD*
 * Build scripts target C++14 and C++17 on compilers where complete support is available.
 * CMutex, CFairMutex and CUnfairMutex all default to std::mutex starting with C++14 build targets.
 * Fixed various bugs involving recursively entered mutexes, this behaviour was never supported.
-* Added CAtomicFlag, CAtomicBool, CAtomicInt, and CAtomicEnum, to replace legacy usage of volatile.
+* Added [CAtomicFlag, CAtomicBool, CAtomicInt, and CAtomicEnum](/nel/misc/threading), to replace legacy usage of volatile.
 * Random component of CLoginCookie is now actually random, this fixes a major security issue.
 * Support for IPv6 in backend as well as client to server connection.
 * Client UDP connection will attempt all FES IP addresses when the hostname resolves to more than one.
