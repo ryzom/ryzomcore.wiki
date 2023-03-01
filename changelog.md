@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2023-02-16T07:06:42.077Z
+date: 2023-03-01T03:00:22.932Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -20,25 +20,31 @@ A major version will be frozen and released approximately every few years, if br
 
 # Release Notes
 
-## Development Branch
+## Development Branches
 
-### 5.0
+### v5.0
 
 Branch: *TBD*
 
 * *(Not yet under development)*
 
-### 4.1
+### Ryzom Core & NeL v4.1
 
 Branch: **core4**
+Tag: *TBD*
 
-* Fixed MAD texture operand usage in OpenGL with AMD drivers, fixes black textures on characters
-* CMutex defaults to std::mutex starting with C++14 build targets
-* *(TODO: IPv6 related fixes)*
+* Fixed MAD texture operand usage in OpenGL with AMD drivers, fixes black textures on characters.
+* Build scripts target C++14 and C++17 on compilers where complete support is available.
+* CMutex defaults to std::mutex starting with C++14 build targets.
+* Fixed various bugs involving recursively entered mutexes, this behaviour was never supported.
+* Random component of CLoginCookie is now actually random, this fixes a major security issue.
+* Support for IPv6 in backend as well as client to server connection.
+* Client UDP connection will attempt all FES IP addresses when the hostname resolves to more than one.
+* Add support for QUIC for the client to server connection using MsQuic.
 
 ## Releases
 
-### Ryzom Core & NeL 4.0 (May 2022)
+### Ryzom Core & NeL v4.0 *(May 2022)*
 
 Branch: **core4**
 Tag: **ryzomcore/v4.0**
@@ -49,6 +55,7 @@ Tag: **ryzomcore/v4.0**
 * Ryzom Ring is functional again, several bugs fixed on client and server side. *(\*)*
 * Support HTTPS for the login webserver.
 * User interface windows snap while being dragged.
+* Automatic user interface scaling.
 * Right click to copy from ingame chat.
 * Significant client performance improvements.
 * Many bugfixes in asset build tools.
@@ -66,7 +73,7 @@ Tag: **ryzomcore/v4.0**
 
  *(\*)* Not fully merged into the **core4-atys** branch.
  
- ### NeL 0.7.0 (December 2009)
+ ### NeL v0.7.0 *(December 2009)*
 
 * New 3ds Max Plugin: Tree Painter.
 * New 3ds Max Plugin: Advanced Patch Editing.
