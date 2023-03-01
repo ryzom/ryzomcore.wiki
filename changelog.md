@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2023-03-01T03:00:22.932Z
+date: 2023-03-01T03:03:24.965Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -35,7 +35,7 @@ Tag: *TBD*
 
 * Fixed MAD texture operand usage in OpenGL with AMD drivers, fixes black textures on characters.
 * Build scripts target C++14 and C++17 on compilers where complete support is available.
-* CMutex defaults to std::mutex starting with C++14 build targets.
+* CMutex, CFairMutex and CUnfairMutex defaults to std::mutex starting with C++14 build targets.
 * Fixed various bugs involving recursively entered mutexes, this behaviour was never supported.
 * Random component of CLoginCookie is now actually random, this fixes a major security issue.
 * Support for IPv6 in backend as well as client to server connection.
