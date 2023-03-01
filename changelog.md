@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2023-03-01T03:16:28.948Z
+date: 2023-03-01T04:45:06.668Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -50,10 +50,10 @@ Tag: *TBD*
 Branch: **core4**
 Tag: **ryzomcore/v4.0**
 
-* Multiple shards can now run on a single server.
-  * Fixed shared memory conflict of Mirror Service.
-  * Fixed filename conflict of client IOS string cache. *(\*)*
-* Ryzom Ring is functional again, several bugs fixed on client and server side. *(\*)*
+* Multiple shards can now run on a single server. *(\*\*)*
+  * Fixed shared memory conflict of Mirror Service. *(\*\*)*
+  * Fixed filename conflict of client IOS string cache. *(\*)* *(\*\*)*
+* Ryzom Ring is functional again, several bugs fixed on client and server side. *(\*)* *(\*\*)*
 * Support HTTPS for the login webserver.
 * User interface windows snap while being dragged.
 * Automatic user interface scaling.
@@ -61,18 +61,19 @@ Tag: **ryzomcore/v4.0**
 * Significant client performance improvements.
 * Many bugfixes in asset build tools.
 * Fixed several glitches in the D3D backend.
-* Usage of ucstring is deprecated in favour of UTF-8 strings everywhere. *(\*)*
+* Usage of ucstring is deprecated in favour of UTF-8 strings everywhere. *(\*)*  *(\*\*)*
 * Streaming NeL Packages for on-the-fly downloading of client assets.
-* Hierarchical sound volume controllers are now enabled. *(\*)*
-* Aligned CGameItem variables to cut server item inventory memory in half. *(\*)*
+* Hierarchical sound volume controllers are now enabled. *(\*)*  *(\*\*)*
+* Aligned CGameItem variables to cut server item inventory memory in half. *(\*)*  *(\*\*)*
 * Multiple font files can be used for one style, and specified per language.
 * Many bugs fixed in the server code.
   * Fixed a bug in WS that caused occasional shard crashes.
-  * Fixed missing log contexts for game items in EGS.
+  * Fixed missing log contexts for game items in EGS.  *(\*\*)*
   * Fixed 64-bit support in AIS script.
-* Quick Start package for Windows now available.
+* Quick Start package for Windows now available. *(\*\*)*
 
  *(\*)* Not fully merged into the **core4-atys** branch.
+ *(\*\*)* Not fully merged into the **develop-atys** branch.
  
  ### NeL v0.7.0 *(December 2009)*
 
