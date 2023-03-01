@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2023-03-01T08:00:23.618Z
+date: 2023-03-01T08:05:55.213Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -41,7 +41,7 @@ Tag: *TBD*
 * Random component of CLoginCookie is now actually random, this fixes a major security issue.
 * Support for IPv6 in backend as well as client to server connection.
 * Client UDP connection will attempt all FES IP addresses when the hostname resolves to more than one.
-* Optional support for QUIC for the client to server connection using MsQuic.
+* Optional support for QUIC for the client to server connection using MsQuic. ***(Under Development)***
 
 ## Releases
 
