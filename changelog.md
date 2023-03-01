@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2023-03-01T08:05:55.213Z
+date: 2023-03-01T08:35:47.720Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -38,7 +38,7 @@ Tag: *TBD*
 * CMutex, CFairMutex and CUnfairMutex all default to std::mutex starting with C++14 build targets.
 * Fixed various bugs involving recursively entered mutexes, this behaviour was never supported.
 * Added [CAtomicFlag, CAtomicBool, CAtomicInt, and CAtomicEnum](/nel/misc/threading), to replace legacy usage of volatile.
-* Random component of CLoginCookie is now actually random, this fixes a major security issue.
+* Random component of CLoginCookie is now actually random, this fixes [a major security issue](/drafts/login_cookie_rand_seed).
 * Support for IPv6 in backend as well as client to server connection.
 * Client UDP connection will attempt all FES IP addresses when the hostname resolves to more than one.
 * Optional support for QUIC for the client to server connection using MsQuic. ***(Under Development)***
