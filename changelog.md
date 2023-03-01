@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2023-03-01T03:03:24.965Z
+date: 2023-03-01T03:05:53.931Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -35,8 +35,9 @@ Tag: *TBD*
 
 * Fixed MAD texture operand usage in OpenGL with AMD drivers, fixes black textures on characters.
 * Build scripts target C++14 and C++17 on compilers where complete support is available.
-* CMutex, CFairMutex and CUnfairMutex defaults to std::mutex starting with C++14 build targets.
+* CMutex, CFairMutex and CUnfairMutex all default to std::mutex starting with C++14 build targets.
 * Fixed various bugs involving recursively entered mutexes, this behaviour was never supported.
+* Added CAtomicFlag, CAtomicBool, CAtomicInt, and CAtomicEnum, to replace legacy usage of volatile.
 * Random component of CLoginCookie is now actually random, this fixes a major security issue.
 * Support for IPv6 in backend as well as client to server connection.
 * Client UDP connection will attempt all FES IP addresses when the hostname resolves to more than one.
