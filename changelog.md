@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2023-03-01T08:35:47.720Z
+date: 2023-03-02T00:14:05.225Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -34,6 +34,7 @@ Branch: **core4**
 Tag: *TBD*
 
 * Fixed MAD texture operand usage in OpenGL with AMD drivers, fixes black textures on characters.
+* Add a [pre-pass with feature flag conditionals](/nel/gui/feature_flags) to the UI XML parsing.
 * Build scripts target C++14 and C++17 on compilers where complete support is available.
 * CMutex, CFairMutex and CUnfairMutex all default to std::mutex starting with C++14 build targets.
 * Fixed various bugs involving recursively entered mutexes, this behaviour was never supported.
