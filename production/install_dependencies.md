@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2023-03-04T04:50:39.888Z
+date: 2023-03-04T04:51:06.183Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -128,7 +128,7 @@ Then from the maintenance user (any sudo'er), mount everything.
 sudo mount -a
 ```
 
-If this errors about the `nofail`, temporarily remove the option, re-run, and add it back in. This option is only applicable to system bootup.
+If this errors about the `nofail`, temporarily remove the option, re-run, and add it back in. This option is only applicable to system bootup. Alternatively, just `sudo reboot now`.
 
 The FES will automatically use certificates from the "/home/nevrax/letsencrypt" directory for QUIC connections if they are found and the server configuration values are not set.
 
