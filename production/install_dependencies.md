@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2023-03-04T04:47:20.657Z
+date: 2023-03-04T04:50:39.888Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -111,7 +111,7 @@ sudo nano /etc/fstab
 Map `/home/nevrax/letsencrypt` to `/etc/letsencrypt` as read-only in `/etc/fstab`.
 
 ```
-bindfs#/etc/letsencrypt /home/nevrax/letsencrypt fuse force-user=nevrax,force-group=nevrax,create-for-user=root,create-for-group=root,chgrp-ignore,chown-ignore,ro,x-systemd.requires=/,nofail 0 0
+bindfs#/etc/letsencrypt/live /home/nevrax/letsencrypt fuse force-user=nevrax,force-group=nevrax,create-for-user=root,create-for-group=root,chgrp-ignore,chown-ignore,ro,x-systemd.requires=/,nofail 0 0
 ```
 
 Adjust `x-systemd.requires` to whichever mount point houses `/home`.
@@ -129,6 +129,8 @@ sudo mount -a
 ```
 
 If this errors about the `nofail`, temporarily remove the option, re-run, and add it back in. This option is only applicable to system bootup.
+
+The FES will automatically use certificates from the "/home/nevrax/letsencrypt" directory for QUIC connections if they are found and the server configuration values are not set.
 
 # Next
 
