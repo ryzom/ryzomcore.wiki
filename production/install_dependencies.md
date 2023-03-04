@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2023-03-04T04:41:07.980Z
+date: 2023-03-04T04:47:20.657Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -111,10 +111,12 @@ sudo nano /etc/fstab
 Map `/home/nevrax/letsencrypt` to `/etc/letsencrypt` as read-only in `/etc/fstab`.
 
 ```
-bindfs#/etc/letsencrypt /home/nevrax/letsencrypt fuse force-user=nevrax,force-group=nevrax,create-for-user=root,create-for-group=root,chgrp-ignore,chown-ignore,ro,x-systemd.requires=/home,nofail 0 0
+bindfs#/etc/letsencrypt /home/nevrax/letsencrypt fuse force-user=nevrax,force-group=nevrax,create-for-user=root,create-for-group=root,chgrp-ignore,chown-ignore,ro,x-systemd.requires=/,nofail 0 0
 ```
 
-From the `nevrax` user in the home directory.
+Adjust `x-systemd.requires` to whichever mount point houses `/home`.
+
+From the `nevrax` user in the home directory make the mount directory.
 
 ```
 mkdir letsencrypt
@@ -125,6 +127,8 @@ Then from the maintenance user (any sudo'er), mount everything.
 ```
 sudo mount -a
 ```
+
+If this errors about the `nofail`, temporarily remove the option, re-run, and add it back in. This option is only applicable to system bootup.
 
 # Next
 
