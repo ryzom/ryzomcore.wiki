@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2023-03-04T03:04:33.672Z
+date: 2023-03-04T03:09:19.856Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -92,7 +92,9 @@ Development libraries and debugging tools should be included for developer conve
 
 # Install web server
 
-On the web server you'll probably want to setup a LEMP stack, as follows. On the servers that will have FES services running, if you want to offer QUIC support, you will need to follow only the steps for installing Nginx and Let's Encrypt to get the SSL certificate bot up and running.
+On the web server you'll probably want to setup a LEMP stack, as follows.
+
+For the servers that will have FES services running, if you want to offer QUIC support, you will need to follow only the steps for installing Nginx and Let's Encrypt to get the SSL certificate bot up and running. The steps for MariaDB and PHP can be skipped for these hosts.
 
 * [LEMP for Ubuntu 18.04 LTS](lemp_ubuntu18)
 * [LEMP for Ubuntu 20.04 LTS](lemp_ubuntu20)
