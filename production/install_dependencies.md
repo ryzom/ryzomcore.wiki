@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2023-03-04T03:09:19.856Z
+date: 2023-03-04T04:41:07.980Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -92,12 +92,39 @@ Development libraries and debugging tools should be included for developer conve
 
 # Install web server
 
-On the web server you'll probably want to setup a LEMP stack, as follows.
-
-For the servers that will have FES services running, if you want to offer QUIC support, you will need to follow only the steps for installing Nginx and Let's Encrypt to get the SSL certificate bot up and running. The steps for MariaDB and PHP can be skipped for these hosts.
+On the web server you'll probably just want to setup a LEMP stack, as follows.
 
 * [LEMP for Ubuntu 18.04 LTS](lemp_ubuntu18)
 * [LEMP for Ubuntu 20.04 LTS](lemp_ubuntu20)
+
+# Certificates for QUIC connection on FES
+
+For the servers that will have FES services running, if you want to offer QUIC support, you will need to follow only the steps for installing Nginx and Let's Encrypt from the web server configuration to get the SSL certificate bot up and running. The steps for MariaDB and PHP can be skipped for these hosts.
+
+Give the `nevrax` user full access to the certificates. Logged in as your maintenance user (any sudo'er), install bindfs, and edit /etc/fstab.
+
+```bash
+sudo apt install bindfs
+sudo nano /etc/fstab
+```
+
+Map `/home/nevrax/letsencrypt` to `/etc/letsencrypt` as read-only in `/etc/fstab`.
+
+```
+bindfs#/etc/letsencrypt /home/nevrax/letsencrypt fuse force-user=nevrax,force-group=nevrax,create-for-user=root,create-for-group=root,chgrp-ignore,chown-ignore,ro,x-systemd.requires=/home,nofail 0 0
+```
+
+From the `nevrax` user in the home directory.
+
+```
+mkdir letsencrypt
+```
+
+Then from the maintenance user (any sudo'er), mount everything.
+
+```
+sudo mount -a
+```
 
 # Next
 
