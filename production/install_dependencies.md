@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2023-03-01T07:57:03.747Z
+date: 2023-03-04T03:04:33.672Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -89,6 +89,13 @@ The following additional packages will be installed:
 ```
 
 Development libraries and debugging tools should be included for developer convenience in case of release problems.
+
+# Install web server
+
+On the web server you'll probably want to setup a LEMP stack, as follows. On the servers that will have FES services running, if you want to offer QUIC support, you will need to follow only the steps for installing Nginx and Let's Encrypt to get the SSL certificate bot up and running.
+
+* [LEMP for Ubuntu 18.04 LTS](lemp_ubuntu18)
+* [LEMP for Ubuntu 20.04 LTS](lemp_ubuntu20)
 
 # Next
 
