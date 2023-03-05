@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2023-03-05T13:14:36.385Z
+date: 2023-03-05T13:15:47.568Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -122,13 +122,7 @@ From the `nevrax` user in the home directory make the mount directory.
 mkdir letsencrypt
 ```
 
-Then from the maintenance user (any sudo'er), mount everything.
-
-```
-sudo mount -a
-```
-
-If this errors about the `nofail` in the fstab configuration, temporarily remove the option, re-run, and add it back in. This option is only applicable to system bootup. Alternatively, just `sudo reboot now`.
+Then from the maintenance user (any sudo'er), just `sudo reboot now` to reboot and verify that the folder gets mounted automatically.
 
 The FES will automatically use certificates from the **/home/nevrax/letsencrypt/live** directory for QUIC connections if they are found and the server configuration values are not set.
 
