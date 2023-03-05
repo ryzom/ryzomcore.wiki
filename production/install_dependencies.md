@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2023-03-04T06:24:30.718Z
+date: 2023-03-05T13:11:12.497Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -101,7 +101,7 @@ On the web server you'll probably just want to setup a LEMP stack, as follows.
 
 For the servers that will have FES services running, if you want to offer QUIC support, you will need to follow only the steps for installing Nginx and Let's Encrypt from the web server configuration to get the SSL certificate bot up and running. The steps for MariaDB and PHP can be skipped for these hosts.
 
-Give the `nevrax` user full access to the certificates. Logged in as your maintenance user (any sudo'er), install bindfs, and edit /etc/fstab.
+Give the `nevrax` user (shard service user) full read-only access to the certificates. Logged in as your maintenance user (any sudo'er), install bindfs, and edit /etc/fstab.
 
 ```bash
 sudo apt install bindfs
@@ -130,7 +130,7 @@ sudo mount -a
 
 If this errors about the `nofail` in the fstab configuration, temporarily remove the option, re-run, and add it back in. This option is only applicable to system bootup. Alternatively, just `sudo reboot now`.
 
-The FES will automatically use certificates from the "/home/nevrax/letsencrypt" directory for QUIC connections if they are found and the server configuration values are not set.
+The FES will automatically use certificates from the **/home/nevrax/letsencrypt/live** directory for QUIC connections if they are found and the server configuration values are not set.
 
 # Next
 
