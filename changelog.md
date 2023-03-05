@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2023-03-05T13:08:49.539Z
+date: 2023-03-05T13:12:40.457Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -31,7 +31,7 @@ Branch: *TBD*
 ### Ryzom Core & NeL v4.1 *(Under Development)*
 
 Branch: **core4**
-Tag: *TBD*
+Tag: **ryzomcore/v4.1-rc4**
 
 * Fixed MAD texture operand usage in OpenGL with AMD drivers, fixes black textures on characters.
 * Add a [pre-pass with feature flag conditionals](/nel/gui/feature_flags) to the UI XML parsing.
