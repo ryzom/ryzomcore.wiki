@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2023-03-05T01:16:49.641Z
+date: 2023-03-05T13:08:49.539Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -43,7 +43,7 @@ Tag: *TBD*
 * Support for IPv6 in backend as well as client to server connection.
 * Unified network will only establish one connection to each service on whichever address works first.
 * Client UDP connection will attempt all FES IP addresses when the hostname resolves to more than one.
-* Optional support for QUIC for the client to server connection using MsQuic.
+* [Optional support](/production/install_dependencies) for QUIC for the client to server connection using MsQuic.
 
 ## Releases
 
