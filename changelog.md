@@ -2,7 +2,7 @@
 title: Changelog
 description: 
 published: true
-date: 2023-03-05T01:15:52.409Z
+date: 2023-03-05T01:16:49.641Z
 tags: 
 editor: markdown
 dateCreated: 2020-03-27T06:00:37.793Z
@@ -41,6 +41,7 @@ Tag: *TBD*
 * Added [CAtomicFlag, CAtomicBool, CAtomicInt, and CAtomicEnum](/nel/misc/threading), to replace legacy usage of volatile.
 * Random component of CLoginCookie is now actually random, this fixes [a major security issue](/drafts/login_cookie_rand_seed).
 * Support for IPv6 in backend as well as client to server connection.
+* Unified network will only establish one connection to each service on whichever address works first.
 * Client UDP connection will attempt all FES IP addresses when the hostname resolves to more than one.
 * Optional support for QUIC for the client to server connection using MsQuic.
 
