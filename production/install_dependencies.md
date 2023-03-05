@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2023-03-05T13:19:56.319Z
+date: 2023-03-05T13:20:22.400Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -95,6 +95,8 @@ The following additional packages will be installed:
 Development libraries and debugging tools are included in the server dependencies for developer convenience in case of release problems.
 
 # Certificates for QUIC connection on FES
+
+<!-- Maybe move this to a separate page -->
 
 For the servers that will have FES services running, if you want to offer QUIC support, you will need to follow the LEMP installation steps only for Nginx and Let's Encrypt to get the SSL certificate bot up and running. The steps for MariaDB and PHP can be skipped for these hosts.
 
