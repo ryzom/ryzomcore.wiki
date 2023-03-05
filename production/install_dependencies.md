@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2023-03-05T13:16:18.111Z
+date: 2023-03-05T13:16:53.763Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -52,7 +52,9 @@ libmsquic \
 -y
 ```
 
-# Ubuntu 18.04 LTS
+<!--
+
+# Ubuntu 18.04 LTS *(EOL)*
 ```
 sudo apt update
 sudo apt install aria2
@@ -74,6 +76,8 @@ libmsquic \
 sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-8 60
 sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-8 60
 ```
+
+-->
 
 # Notes
 
