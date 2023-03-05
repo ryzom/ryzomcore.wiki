@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2023-03-05T13:15:47.568Z
+date: 2023-03-05T13:16:18.111Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -125,6 +125,8 @@ mkdir letsencrypt
 Then from the maintenance user (any sudo'er), just `sudo reboot now` to reboot and verify that the folder gets mounted automatically.
 
 The FES will automatically use certificates from the **/home/nevrax/letsencrypt/live** directory for QUIC connections if they are found and the server configuration values are not set.
+
+<!-- TODO: Could be nice to auto-configure it to use whatever user the services are running under! -->
 
 # Next
 
