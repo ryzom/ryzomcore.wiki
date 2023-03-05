@@ -2,7 +2,7 @@
 title: Service Layout
 description: An overview of services used in a production system
 published: true
-date: 2022-03-06T08:53:38.775Z
+date: 2023-03-05T13:23:23.976Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:58:15.582Z
@@ -25,7 +25,7 @@ dateCreated: 2019-11-25T02:58:15.582Z
 
 ## Global Level
 
-For anything on the global level, you only need to run one service. Services at this level are shared between multiple domains and multiple shards. In general, you may want a separate global level for production and internal use.
+For anything on the global level, you only need to run one instance of each service. Services at this level are shared between multiple domains and multiple shards. In general, you may want a separate global level for production and internal use.
 
 * **MariaDB**: One MariaDB server.
 * **Web Admin**: One PHP server, this connects to the Admin Service of each domain.
