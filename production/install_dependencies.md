@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2023-03-05T13:16:53.763Z
+date: 2023-03-05T13:17:10.809Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -98,8 +98,8 @@ Development libraries and debugging tools should be included for developer conve
 
 On the web server you'll probably just want to setup a LEMP stack, as follows.
 
-* [LEMP for Ubuntu 18.04 LTS](./lemp_ubuntu18)
 * [LEMP for Ubuntu 20.04 LTS](./lemp_ubuntu20)
+* [LEMP for Ubuntu 18.04 LTS](./lemp_ubuntu18)
 
 # Certificates for QUIC connection on FES
 
