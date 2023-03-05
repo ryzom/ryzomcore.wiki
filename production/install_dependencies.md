@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2023-03-05T13:17:10.809Z
+date: 2023-03-05T13:19:56.319Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -81,7 +81,7 @@ sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-8 60
 
 # Notes
 
-Lua library version must match with libluabind-dev version. You can check which version is required by attempting to install it.
+Your selected Lua library version must match whichever version libluabind-dev depends on. Check which version is required by attempting to install it.
 
 ```
 user@core:~# sudo apt install libluabind-dev
@@ -92,18 +92,14 @@ The following additional packages will be installed:
   libboost-dev libboost1.71-dev liblua5.2-0 liblua5.2-dev libluabind0.9.1d1 libncurses-dev libreadline-dev
 ```
 
-Development libraries and debugging tools should be included for developer convenience in case of release problems.
-
-# Install web server
-
-On the web server you'll probably just want to setup a LEMP stack, as follows.
-
-* [LEMP for Ubuntu 20.04 LTS](./lemp_ubuntu20)
-* [LEMP for Ubuntu 18.04 LTS](./lemp_ubuntu18)
+Development libraries and debugging tools are included in the server dependencies for developer convenience in case of release problems.
 
 # Certificates for QUIC connection on FES
 
 For the servers that will have FES services running, if you want to offer QUIC support, you will need to follow the LEMP installation steps only for Nginx and Let's Encrypt to get the SSL certificate bot up and running. The steps for MariaDB and PHP can be skipped for these hosts.
+
+* [LEMP for Ubuntu 20.04 LTS](./lemp_ubuntu20)
+* [LEMP for Ubuntu 18.04 LTS](./lemp_ubuntu18)
 
 Give the `nevrax` user (shard service user) full read-only access to the certificates. Logged in as your maintenance user (any sudo'er), install bindfs, and edit /etc/fstab.
 
