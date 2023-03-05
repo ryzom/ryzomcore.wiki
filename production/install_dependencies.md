@@ -2,7 +2,7 @@
 title: Install Dependencies
 description: 
 published: true
-date: 2023-03-05T13:13:29.167Z
+date: 2023-03-05T13:14:36.385Z
 tags: 
 editor: markdown
 dateCreated: 2020-02-15T06:20:09.830Z
@@ -99,7 +99,7 @@ On the web server you'll probably just want to setup a LEMP stack, as follows.
 
 # Certificates for QUIC connection on FES
 
-For the servers that will have FES services running, if you want to offer QUIC support, you will need to follow only the steps for installing Nginx and Let's Encrypt from the web server configuration to get the SSL certificate bot up and running. The steps for MariaDB and PHP can be skipped for these hosts.
+For the servers that will have FES services running, if you want to offer QUIC support, you will need to follow the LEMP installation steps only for Nginx and Let's Encrypt to get the SSL certificate bot up and running. The steps for MariaDB and PHP can be skipped for these hosts.
 
 Give the `nevrax` user (shard service user) full read-only access to the certificates. Logged in as your maintenance user (any sudo'er), install bindfs, and edit /etc/fstab.
 
