@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2022-05-04T23:06:54.439Z
+date: 2023-03-08T10:52:23.950Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -44,7 +44,10 @@ Download the following three archives, and extract as specified.
 * For developing and debugging Windows executables (client and development shard):
   * **Visual Studio 2022**: https://visualstudio.microsoft.com/vs/
     * Workloads: **Desktop development with C++**
-    * Individual components: **C++ MFC for latest v143 build tools (x86 & x64)**, **C++ ATL for latest v143 build tools (x86 & x64)**
+    * Individual components:
+      * **Windows 11 SDK (latest)**
+      * **C++ MFC for latest v143 build tools (x86 & x64)**
+      * **C++ ATL for latest v143 build tools (x86 & x64)**
   * **Microsoft DirectX SDK (June 2010)**: https://www.microsoft.com/en-us/download/details.aspx?id=6812
   * **CMake**: https://cmake.org/ or https://community.chocolatey.org/packages/cmake
 * For building Linux executables and building the production shard:
