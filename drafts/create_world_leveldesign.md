@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T20:18:17.961Z
+date: 2023-03-10T20:22:35.601Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -137,3 +137,13 @@ give_item : icfm1pd 1 18 : giver
 recv_money : icfm1pd 18 1,2
 recv_fame : fyros 420
 ```
+
+# Ring portal
+
+Same process as mission npc group or bot object
+Then add a npc_bot with chat parameters
+```
+web: MENU_RING_ENTRY ring_access_point=1
+```
+and sheet_client `object_karavan_device_neutrl_sel` to get the standard ring portal model
+For decoration, can add three `object_street_lamp` npc_bot around it
