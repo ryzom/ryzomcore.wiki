@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T20:14:45.507Z
+date: 2023-03-10T20:18:17.961Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -23,7 +23,7 @@ For nland there's
 - **botobject_fyros_nland.primitive**: Bot objects are just static decorations that are placed by the leveldesigner. These are things like crates, towers, and decorative Mektoub Packers. Generally these don't move, but the idea is that these could be made to appear as needed at runtime, based on leveldesign needs.
 - **deposit_fyros_nland.primitive**: All the places where players can forage.
 - **staticfauna_fyros_nland.primitive**: Mobs groups that are placed by the levedesigner. This specifies for each spawn their spawn area, the area where they feed, and the area where they sleep. You can use this to make carnivores eat where the herbivores sleep.
-- **task_fyros_nland.primitive**
+- **task_fyros_nland.primitive**: All the generic mission giver NPCs, and foraging zones for mission items.
 - **urban_fyros_nland.primitive**: All the common NPCs, like guards, merchants, and so on, go here.
 
 # Placing bot objects
@@ -97,4 +97,43 @@ On chat paremeters, like following format:
 ```
 shop:FYROS_NEWBIELAND_WEAPON_FYROS
 menu: MENU_WHOAMI WHOAMI_NEWB_FYROS_MERCHANT_WEAPON
+```
+
+# Mission
+
+## Create mission giver
+
+Same initial as merchant, but without the bot chat parameters.
+On the npc_bot, just add a **mission**
+
+A very simple generic mission looks like this
+
+```
+#C001V001_50000
+
+#mission craft
+#mission tags, intro and journal texts
+
+replayable
+solo
+
+#pre requisites
+mission_icon :  generic_craft
+player_replay_timer : 43000
+req_fame : fyros 0
+
+#money reward declaration
+decl_price : var_reward_money : icfm1pd 18 1,2
+
+decl : faction : fyros
+mission_title : TEMPLATE_TASK_CRAFT_6_TITLE; 9; fyros
+mission_desc : TEMPLATE_TASK_CRAFT_INTRO_1; icfm1pd; 1; 18; var_reward_money; 0; 9; fyros
+
+#steps
+craft : icfm1pd 1 18
+give_item : icfm1pd 1 18 : giver
+
+#rewards
+recv_money : icfm1pd 18 1,2
+recv_fame : fyros 420
 ```
