@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T19:49:45.369Z
+date: 2023-03-10T19:51:04.063Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -60,4 +60,4 @@ Open up or make a new static fauna primitive for your continent.
 Add a **fauna** node, this is just a nice folder to organize your mobs by area or whatever, you can name it like `fauna_near_village` or something
 Under this folder, add a **group_fauna**. This'll make three points, a spawn, food, and resting point. You can move the points around, and change the radius from the node's properties panel.
 In the group, then add a **population** node, just leave the properties default, and add a **people** node under that. There you pick the number of mobs to spawn, and the name of the creature sheet (Todo. Would be neat to see the actual names from the translation sheets instead of only the code names.)
-
+You can adjust some setting in the population node properties to specify whether the mob only respawns during the day or at night to make things more scary.
