@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T16:06:15.483Z
+date: 2023-03-10T16:08:27.022Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -34,3 +34,5 @@ Within the npc_manager, add an **npc_zone**, name it for example `bot_object_cra
 Inside that, add an **npc_group**, again leave all settings default.
 Then in the npc_group, add an **npc_bot**, enable **is_stuck** and set the **sheet_client** `to object_3_crate` for example.
 Click it in the tree, it'll be highlighted somewhere in the map. Drag it to where you like.
+
+Use shortkeys "O" to see collisions in the landscape, and "D" to see more detail of the bot objects like direction. You can use the **Turn** *(F7)* (not Rotate) tool to turn around the bot object in another direction.
