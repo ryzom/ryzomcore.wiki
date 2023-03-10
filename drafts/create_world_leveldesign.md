@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T20:22:35.601Z
+date: 2023-03-10T20:23:23.196Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -86,6 +86,8 @@ To add some custom behaviour when the guards start fighting or kill something
 Add an **npc_group_event_handler**, pick an event like **bot_begin_fight**
 Then under that add an **npc_event_handler_action**, for example **say**
 Under parameters for say, you can pick a phrase from translations data like `say:GUARD_NEWB_FYROS_KILL_2`
+
+You can also use these events to run custom written AI scripts.
 
 ## Merchants
 
