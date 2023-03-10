@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T16:22:28.082Z
+date: 2023-03-10T16:23:08.496Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -50,6 +50,6 @@ Enable "Edit points" mode
 Then enable "Add points" mode in the toolbar
 Click to draw the zone, it's counter clockwise
 Then hit Space to finish the zone
-
+Right click deposit zone and hit help to get all the help html for deposit zones, (maybe better to transfer those to the wiki!)
 
 
