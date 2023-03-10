@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T17:07:37.429Z
+date: 2023-03-10T17:08:04.678Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -10,8 +10,8 @@ dateCreated: 2023-03-10T15:51:38.956Z
 
 # Tool
 
-Run \_r_check.bat
-Run cmd_tools.bat
+Run \_r_check.bat to enable the R: drive
+Run cmd_tools.bat to get the tools terminal
 From there type `world_editor.exe` and hit enter to launch
 
 # Project Organization
