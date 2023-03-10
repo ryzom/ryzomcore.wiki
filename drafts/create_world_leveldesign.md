@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T16:08:27.022Z
+date: 2023-03-10T16:10:02.366Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -36,3 +36,5 @@ Then in the npc_group, add an **npc_bot**, enable **is_stuck** and set the **she
 Click it in the tree, it'll be highlighted somewhere in the map. Drag it to where you like.
 
 Use shortkeys "O" to see collisions in the landscape, and "D" to see more detail of the bot objects like direction. You can use the **Turn** *(F7)* (not Rotate) tool to turn around the bot object in another direction.
+
+If the **primitive** is new, you'll need to register and identifier under **leveldesign/primitives/file_index.cfg**, and add it to load on the map in **leveldesign/primitives/primitives.cfg**.
