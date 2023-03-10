@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T15:57:48.462Z
+date: 2023-03-10T16:01:21.771Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -25,3 +25,9 @@ For nland there's
 - **staticfauna_fyros_nland.primitive**
 - **task_fyros_nland.primitive**
 - **urban_fyros_nland.primitive**
+
+# Placing bot objects
+
+Add the botobject primitive to the worldedit continent.
+Inside you add an **npc_manager** object, you can name it like bot_object_placename.
+Within the npc_manager, add an **npc_zone**, name it for example `bot_object_crates`, set ai_activity to `no change`.
