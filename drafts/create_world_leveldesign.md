@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T20:26:01.315Z
+date: 2023-03-10T21:20:32.891Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -104,6 +104,8 @@ menu: MENU_WHOAMI WHOAMI_NEWB_FYROS_MERCHANT_WEAPON
 ```
 
 # Mission
+
+Mission script is different from AI script. AI script are executed by AI service and are global state of the NPC. Missions are executed by the EGS, and their state is tied to the player.
 
 ## Create mission giver
 
