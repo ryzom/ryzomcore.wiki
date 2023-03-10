@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T16:23:08.496Z
+date: 2023-03-10T17:07:37.429Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -22,7 +22,7 @@ Primitives are like different layers of AI and missions and so on
 For nland there's
 - **botobject_fyros_nland.primitive**: Bot objects are just static decorations that are placed by the leveldesigner. These are things like crates, towers, and decorative Mektoub Packers. Generally these don't move, but the idea is that these could be made to appear as needed at runtime, based on leveldesign needs.
 - **deposit_fyros_nland.primitive**: All the places where players can forage.
-- **staticfauna_fyros_nland.primitive**
+- **staticfauna_fyros_nland.primitive**: Mobs groups that are placed by the levedesigner. This specifies for each spawn their spawn area, the area where they feed, and the area where they sleep. You can use this to make carnivores eat where the herbivores sleep.
 - **task_fyros_nland.primitive**
 - **urban_fyros_nland.primitive**
 
@@ -52,4 +52,7 @@ Click to draw the zone, it's counter clockwise
 Then hit Space to finish the zone
 Right click deposit zone and hit help to get all the help html for deposit zones, (maybe better to transfer those to the wiki!)
 
+# Adding static fauna spawns
+
+If you don't have a headache yet, congrats on getting this far.
 
