@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2022-05-03T15:42:40.349Z
+date: 2023-03-10T15:50:04.890Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -20,6 +20,10 @@ dateCreated: 2020-11-15T23:25:22.912Z
 
 * [Procedural Tribe Camp Layout](/extended/procedural_tribe_camp_layout): Tribe camp layouting mechanism for implementing dynamic tribe behaviour.
 * [Landscape Generator](landscape_generator): NeL landscape surface generator with interesting terrain features
+
+# Usage Notes
+
+* [Adding NPCs and mobs](create_world_leveldesign)
 
 # Developer Notes
 
