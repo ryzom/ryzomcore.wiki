@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T15:51:38.957Z
+date: 2023-03-10T15:57:48.462Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -13,3 +13,15 @@ dateCreated: 2023-03-10T15:51:38.956Z
 Run \_r_check.bat
 Run cmd_tools.bat
 From there type `world_editor.exe` and hit enter to launch
+
+# Project Organization
+
+Open for example leveldesign/continents/fyros_newbie.worldedit
+This has primitives under leveldesign/primitives/fyros/nland/\*.primitive
+Primitives are like different layers of AI and missions and so on
+For nland there's
+- **botobject_fyros_nland.primitive**: Bot objects are just static decorations that are placed by the leveldesigner. These are things like crates, towers, and decorative Mektoub Packers. Generally these don't move, but the idea is that these could be made to appear as needed at runtime, based on leveldesign needs.
+- **deposit_fyros_nland.primitive**
+- **staticfauna_fyros_nland.primitive**
+- **task_fyros_nland.primitive**
+- **urban_fyros_nland.primitive**
