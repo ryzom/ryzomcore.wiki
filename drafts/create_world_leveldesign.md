@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T20:11:50.641Z
+date: 2023-03-10T20:14:45.507Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -88,3 +88,13 @@ Then under that add an **npc_event_handler_action**, for example **say**
 Under parameters for say, you can pick a phrase from translations data like `say:GUARD_NEWB_FYROS_KILL_2`
 
 ## Merchants
+
+Same initial setup as guards, but ai_activity on no_change, and ai_movement to stand_on_start_point.
+On the npc group, set **bot_chat_parameters** to `shop : fyros` or whichever is appropriate. You can also already set a bot_sheet_client base here for the whole group.
+
+On chat paremeters, like following format:
+
+```
+shop:FYROS_NEWBIELAND_WEAPON_FYROS
+menu: MENU_WHOAMI WHOAMI_NEWB_FYROS_MERCHANT_WEAPON
+```
