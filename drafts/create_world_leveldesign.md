@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T19:51:04.063Z
+date: 2023-03-10T20:11:50.641Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -24,7 +24,7 @@ For nland there's
 - **deposit_fyros_nland.primitive**: All the places where players can forage.
 - **staticfauna_fyros_nland.primitive**: Mobs groups that are placed by the levedesigner. This specifies for each spawn their spawn area, the area where they feed, and the area where they sleep. You can use this to make carnivores eat where the herbivores sleep.
 - **task_fyros_nland.primitive**
-- **urban_fyros_nland.primitive**
+- **urban_fyros_nland.primitive**: All the common NPCs, like guards, merchants, and so on, go here.
 
 # Placing bot objects
 
@@ -61,3 +61,30 @@ Add a **fauna** node, this is just a nice folder to organize your mobs by area o
 Under this folder, add a **group_fauna**. This'll make three points, a spawn, food, and resting point. You can move the points around, and change the radius from the node's properties panel.
 In the group, then add a **population** node, just leave the properties default, and add a **people** node under that. There you pick the number of mobs to spawn, and the name of the creature sheet (Todo. Would be neat to see the actual names from the translation sheets instead of only the code names.)
 You can adjust some setting in the population node properties to specify whether the mob only respawns during the day or at night to make things more scary.
+
+# Adding NPCs
+
+## Guards
+
+Like with bot objects, first make an **npc_manager** for your area
+Make an **npc_folder** under that for the guards if you like
+Then make an **npc_zone**, set ai_activity to guard, and ai_movement to wander
+In there, make an **npc_group**, default settings
+Add an **npc_bot**, and set a good **sheet_client** and visual options
+
+For chat parameters, you can hook up some text from phrases to the menu like `menu: MENU_WHOAMI WHOAMI_NEWB_FYROS_GUARD`
+
+Under equipment, it follows some format that looks like this
+```
+CU: 0
+CH: 0 1 2 3
+CL: 0
+HAT
+```
+
+To add some custom behaviour when the guards start fighting or kill something
+Add an **npc_group_event_handler**, pick an event like **bot_begin_fight**
+Then under that add an **npc_event_handler_action**, for example **say**
+Under parameters for say, you can pick a phrase from translations data like `say:GUARD_NEWB_FYROS_KILL_2`
+
+## Merchants
