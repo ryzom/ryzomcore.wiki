@@ -2,7 +2,7 @@
 title: Outpost Giver Ready
 description: 
 published: true
-date: 2023-03-11T15:50:58.540Z
+date: 2023-03-11T15:58:26.494Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T15:50:58.540Z
@@ -15,3 +15,7 @@ This action is used to inform the outpost that one of the outpost mission giver 
 ## Parameters
 
 - *NONE*
+
+## Notes
+
+It relates to the original outpost design as outlined in the retail manual of Ryzom. It is not used by the outpost gameplay that was eventually implemented later on.
