@@ -2,7 +2,7 @@
 title: NPC Event Handler Action
 description: 
 published: true
-date: 2023-03-11T15:48:54.383Z
+date: 2023-03-11T15:51:54.768Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:59:37.577Z
@@ -23,7 +23,7 @@ dateCreated: 2023-03-11T13:59:37.577Z
   * [Modify Variable](/world_editor/npc/action_type/modify_variable) (**modify\_variable**): Modify a variable in a group by performing arithmetic operations with other variables or constants
   * [Multi Actions](/world_editor/npc/action_type/multi_actions) (**multi\_actions**): Execute all child actions in sequence
   * [Null Action](/world_editor/npc/action_type/null_action) (**null\_action**): Does nothing, useful in combination with **random\_select** to create actions that are not always executed
-  * [Outpost Giver Ready](/world_editor/npc/action_type/outpost_giver_ready) (**outpost\_giver\_ready**): Set the NPC as ready to give an outpost
+  * [Outpost Giver Ready](/world_editor/npc/action_type/outpost_giver_ready) (**outpost\_giver\_ready**): Inform the outpost that one of the outpost mission giver groups is ready to spawn
   * [Punctual State](/world_editor/npc/action_type/punctual_state) (**punctual\_state**): Execute a punctual state action
   * [Punctual State End](/world_editor/npc/action_type/punctual_state_end) (**punctual\_state\_end**): End a punctual state
   * [Random Select](/world_editor/npc/action_type/random_select) (**random\_select**): Execute one of several actions at random
