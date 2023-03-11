@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T22:20:07.497Z
+date: 2023-03-11T22:21:21.267Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -55,7 +55,7 @@ Actions of more technical nature.
 
 | Type | Name | Description |
 | --- | --- | --- |
-| send\_message | [Send Message](send_message) | Send a message with free-form string content to an external service like EGS |
+| send\_message | [Send Message](send_message) | Sends a free-form string message to an external service like EGS |
 
 ## Ryzom Gameplay
 
