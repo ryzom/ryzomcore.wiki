@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T23:07:45.831Z
+date: 2023-03-11T23:30:56.551Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -25,7 +25,15 @@ Basic actions that control the flow of the action logic.
 | multi\_actions | [Multi Actions](multi_actions) | Execute all child actions in sequence |
 | null\_action | [Null Action](null_action) | Does nothing, useful in combination with **random\_select** to create actions that are not always executed |
 | random\_select | [Random Select](random_select) | Executes one of its child actions at random |
-  
+
+## Timers and Event Triggers
+
+Timers and actions that the control the flow of the action logic by triggering events on the NPC group.
+
+| Action Type | Documentation | Description |
+| --- | --- | --- |
+| set\_state\_timeout | [Set State Timeout](set_state_timeout) | Sets up a timer that triggers the **state_timeout** event unless the state is changed before the timer elapses |
+
 ## Behavioural Actions
 
 These are actions that directly instruct the bots in NPC groups to do specific simple things. For more advanced actions, use the [built-in AI script functions](code) in the [Code](code) (**code**) action instead.
@@ -79,7 +87,6 @@ Some actions are specific to Ryzom gameplay implementation.
 
 # Organizing
   
-  * [Set State Timeout](set_state_timeout) (**set\_state\_timeout**): Set a timeout for the current state
   * [Set Timer T0-3](set_timer_t0_3) (**set\_timer\_t0**, **set\_timer\_t1**, **set\_timer\_t2**, **set\_timer\_t3**): Set timer T0-3
   * [Sit Down](sit_down) (**sit\_down**): Make the NPC sit down
   * [Spawn](spawn) (**spawn**): Spawns a new NPC.
