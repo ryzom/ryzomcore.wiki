@@ -2,7 +2,7 @@
 title: Modify Variable
 description: 
 published: true
-date: 2023-03-11T15:39:30.481Z
+date: 2023-03-11T15:57:13.615Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T15:39:30.481Z
@@ -27,7 +27,13 @@ Constant values are floating-point numerical expressions in base 10.
 ## Parameters
 
 * <**local\_variable** | **foreign\_variable**>: Name of the local or foreign variable to modify.
-* <**=** | **+** | **-** | **\*** | **/**>: Operator to apply to the variable.
+* <**=** | **+** | **-** | **\*** | **/**>: Operator to apply to the variable. The `+` operator acts like `+=` in C.
 * <**local\_variable** | **foreign\_variable** | **constant\_value**>: Name of the local or foreign variable, or constant value to use in the operation.
 
-FIXME: Not sure how X + Y modifies a variable???
+## Example
+
+This example modifies variable 3 of my_npc_group, incrementing it by 1.
+
+```c
+my_npc_group:v3 + 1
+```
