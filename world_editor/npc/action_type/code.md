@@ -2,7 +2,7 @@
 title: AI Script
 description: 
 published: true
-date: 2023-03-11T10:54:59.215Z
+date: 2023-03-11T11:02:57.325Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T10:46:13.681Z
@@ -93,3 +93,42 @@ if(mavar < 10)
 
 In the above code, we could replace `caller` with `parent`, which is another keyword that indicates the parent of a machine state. The parent/children relation is defined for dynamically spawned groups (see below native functions).
 
+## Code Flow Structure
+
+### Classical Code Flow Constructs
+
+`while`, `if`, `else` can be used as in C.
+
+#### `onchildren` Construct
+
+The `onchildren` special construct allows you to execute a script block on all the children of the current group.
+    
+```c
+onchildren()
+{
+  ...
+}
+```
+
+#### `random` Construct
+
+The `random` special construct allows you to execute a block of code randomly among several blocks. One instruction in the block following the `rand` keyword is chosen and executed. This instruction can be a block, in which case the whole block is executed.
+    
+```c
+random()
+{
+  block1();
+  { // Block2 begin
+    print("foo");
+  } // Block2 end
+  (bar)block3(baf);
+}
+```
+
+## Native Function Calls
+
+Native calls offer hard coded services to the scripter, and have input and output parameters (AKA parameters and return values). The following syntax calls the `nativeMethod` function for the current group. The left parenthesis are used to define output arguments, the right for input arguments.
+    
+```c
+(destVar1,destVar2)nativeMethod(ParamVar1);
+```
