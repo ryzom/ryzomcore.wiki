@@ -2,14 +2,14 @@
 title: Set Timer T0-3
 description: 
 published: true
-date: 2023-03-11T23:54:14.348Z
+date: 2023-03-11T23:54:52.155Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T23:54:14.348Z
 ---
 
-# set_timer_t0-3
-The `set_timer_t0` to `set_timer_t3 actions sets up a timer for the NPC group that can be configured with various options, including duration, Ryzom daytime, day of the week, month, year, and season.
+# set_timer_t0
+The `set_timer_t0` to `set_timer_t3` actions sets up a timer for the NPC group that can be configured with various options, including duration, Ryzom daytime, day of the week, month, year, and season.
 
 Note that the timer duration is specified in game ticks, which occur 10 times per second.
 
