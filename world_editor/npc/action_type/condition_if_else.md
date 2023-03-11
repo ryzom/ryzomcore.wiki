@@ -2,7 +2,7 @@
 title: Condition If Else
 description: 
 published: true
-date: 2023-03-11T14:16:24.983Z
+date: 2023-03-11T14:17:43.170Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T14:16:24.983Z
@@ -35,3 +35,7 @@ Each group has a set of 4 variables with IDs ranging from 0 to 3\. Local variabl
 Foreign variables are variables that come from another group and are expressed with the group name followed by a colon (`:`) and then followed by a local variable identifier (`v`). For example: `group_1:v2`. Note that foreign variables are accessible only if the group name is unique in the world.
 
 Constant values are floating point numerical expressions in base 10\.
+
+# See also
+
+* [Condition If](./condition_if) (**condition_if**): Perform a conditional test on group variables with only one sub action.
