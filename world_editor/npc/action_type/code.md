@@ -2,7 +2,7 @@
 title: AI Script
 description: 
 published: true
-date: 2023-03-11T11:23:46.790Z
+date: 2023-03-11T11:24:31.163Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T10:46:13.681Z
@@ -12,7 +12,7 @@ dateCreated: 2023-03-11T10:46:13.681Z
 
 ## General Information
 
-AI scripts are written in C-like language. Comments are specified using two slashes (`//`). The purpose of the code is to specify decisions for a state machine on a group. Each group can have different variables and functions, which can only be affected via code.
+AI scripts are written in C-like language. Comments are specified using two slashes (`//`). The purpose of a script is to specify decisions for a state machine on a group. Each group can have different variables and functions, which can only be affected via code.
 
 Variables do not need to be defined before they are used, as they are automatically created with a value of 0 or "". Variables can be floating point numbers (no prefix), character strings (`$` prefix), or script contexts (`@` prefix).
 
@@ -158,6 +158,8 @@ if (aggoroSize > 10)
 ## World Editor
 
 ### NPC Action
+
+When adding an event action handler, choose the `code` type, then write the code to be run.
 
 ### Script Templates
 
