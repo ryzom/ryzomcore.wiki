@@ -2,7 +2,7 @@
 title: NPC Say
 description: 
 published: true
-date: 2023-03-11T21:32:44.674Z
+date: 2023-03-11T22:23:15.740Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T21:32:44.674Z
@@ -12,7 +12,10 @@ dateCreated: 2023-03-11T21:32:44.674Z
 The npc_say action is similar to the [Say](./say) (**say**) action, but allows specifying which NPC is talking and using literal sentences.
 
 ## Parameter Syntax
-`<npc_name> <sentence|dss_id>`
+```
+<npc_name>
+<sentence|dss_id>
+```
 
 ## Parameters
 * <**npc_name**>: The name of the NPC to speak.
