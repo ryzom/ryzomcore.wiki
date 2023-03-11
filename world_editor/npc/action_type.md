@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T22:34:05.285Z
+date: 2023-03-11T23:00:36.436Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -28,7 +28,7 @@ Basic actions that control the flow of the action logic.
   
 ## Behavioural Actions
 
-These are actions that directly instruct the bots to do specific simple things. For more advanced actions, use the [built-in AI script functions](code) in the [Code](code) (**code**) action instead.
+These are actions that directly instruct the bots in NPC groups to do specific simple things. For more advanced actions, use the [built-in AI script functions](code) in the [Code](code) (**code**) action instead.
 
 | Action Type | Documentation | Description |
 | --- | --- | --- |
@@ -37,6 +37,7 @@ These are actions that directly instruct the bots to do specific simple things. 
 | facing | [Facing](facing) |  Makes the first specified NPC face the second specified NPC |
 | npc\_say | [NPC Say](npc_say) | A specified NPC says a literal sentence or DSS ID (*Ryzom Ring* specific) in regular say mode only |
 | say | [Say](say) | The first bot in the group says something, with the option to specify the mode of speech |
+| set\_fauna\_activity | [Set Fauna Activity](set_fauna_activity) | Toggle the fauna activity between rest and food |
     
 ## Behavioural State
 
@@ -69,7 +70,6 @@ Some actions are specific to Ryzom gameplay implementation.
 | outpost_report_squad_death | [Outpost Report Squad Death](outpost_report_squad_death) | --- |
 
 # Organizing
-  * [Set Fauna Activity](set_fauna_activity) (**set\_fauna\_activity**): Set the NPC's fauna activity
   * [Set Flags on Dyn Zones](set_flags_on_dyn_zones) (**set\_flags\_on\_dyn\_zones**): Set flags on dynamic zones
   * [Set State Timeout](set_state_timeout) (**set\_state\_timeout**): Set a timeout for the current state
   * [Set Timer T0-3](set_timer_t0_3) (**set\_timer\_t0**, **set\_timer\_t1**, **set\_timer\_t2**, **set\_timer\_t3**): Set timer T0-3
