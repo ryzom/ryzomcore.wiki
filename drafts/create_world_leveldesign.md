@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-11T09:42:42.387Z
+date: 2023-03-11T09:56:31.700Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -104,6 +104,8 @@ menu: MENU_WHOAMI WHOAMI_NEWB_FYROS_MERCHANT_WEAPON
 ```
 
 The shop types are defined in **code/ryzom/server/data_shard/egs/shop_category.cfg**.
+
+Menu phrases are in leveldesign/translations
 
 # Mission
 
