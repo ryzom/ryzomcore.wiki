@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T21:44:21.591Z
+date: 2023-03-11T21:44:59.145Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -28,7 +28,7 @@ Basic actions that control the flow of the action logic.
   
 ## Behavioural Actions
 
-These are actions that directly instruct the bots to do specific things. For more advanced actions, use the [built-in AI script functions](/draft) in the [Code](code) (**code**) action.
+These are actions that directly instruct the bots to do specific things. For more advanced actions, use the [built-in AI script functions](code) in the [Code](code) (**code**) action.
 
 | Type | Name | Description |
 | --- | --- | --- |
