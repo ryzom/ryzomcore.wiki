@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T18:13:39.549Z
+date: 2023-03-11T20:59:32.322Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -22,7 +22,8 @@ Basic actions that control the flow of the action logic.
 | modify\_variable | [Modify Variable](modify_variable) | Modify a variable in a group by performing arithmetic operations with other variables or constants |
 | multi\_actions | [Multi Actions](multi_actions) | Execute all child actions in sequence |
 | null\_action | [Null Action](null_action) | Does nothing, useful in combination with **random\_select** to create actions that are not always executed |
-    
+| random\_select | [Random Select](random_select) | Executes one of its child actions at random |
+  
 ## Behavioural Actions
 
 These are actions that directly instruct the bots to do specific things.
@@ -58,7 +59,6 @@ Some actions are specific to Ryzom gameplay implementation.
 | outpost_report_squad_death | [Outpost Report Squad Death](outpost_report_squad_death) | --- |
 
 # Organizing
-  * [Random Select](random_select) (**random\_select**): Execute one of several actions at random
   * [Random Select State](random_select_state) (**random\_select\_state**): Switch to a random state
   * [NPC Say](npc_say): A say action where it is possible to specify which npc is talking (check ring doc)
   * [Say](say) (**say**): Make the NPC say something
