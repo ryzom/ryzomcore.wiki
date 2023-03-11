@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T23:07:05.446Z
+date: 2023-03-11T23:07:45.831Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -39,6 +39,8 @@ These are actions that directly instruct the bots in NPC groups to do specific s
 | say | [Say](say) | The first bot in the group says something, with the option to specify the mode of speech |
 
 ## Behavioural Activity State
+
+Activity and state changes that affect bot behaviour.
 
 | Action Type | Documentation | Description |
 | --- | --- | --- |
