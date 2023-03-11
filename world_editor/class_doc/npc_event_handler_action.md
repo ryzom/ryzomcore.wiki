@@ -2,7 +2,7 @@
 title: NPC Event Handler Action
 description: 
 published: true
-date: 2023-03-11T16:04:33.404Z
+date: 2023-03-11T16:04:46.718Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:59:37.577Z
@@ -22,7 +22,7 @@ dateCreated: 2023-03-11T13:59:37.577Z
     * [Modify Variable](/world_editor/npc/action_type/modify_variable) (**modify\_variable**): Modify a variable in a group by performing arithmetic operations with other variables or constants
     * [Multi Actions](/world_editor/npc/action_type/multi_actions) (**multi\_actions**): Execute all child actions in sequence
     * [Null Action](/world_editor/npc/action_type/null_action) (**null\_action**): Does nothing, useful in combination with **random\_select** to create actions that are not always executed
-  * *Behavioural Action*:
+  * *Behavioural Actions*:
     * [Despawn](/world_editor/npc/action_type/despawn) (**despawn**): Despawn the bots of a specified group, either as soon as they are within visibility of a player, or immediately
     * [Emote](/world_editor/npc/action_type/emot) (**emot**): Plays an emote on either all bots or specified bots within a group
   * *General Purpose*:
