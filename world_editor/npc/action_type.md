@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T23:30:56.551Z
+date: 2023-03-11T23:31:52.658Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -25,6 +25,17 @@ Basic actions that control the flow of the action logic.
 | multi\_actions | [Multi Actions](multi_actions) | Execute all child actions in sequence |
 | null\_action | [Null Action](null_action) | Does nothing, useful in combination with **random\_select** to create actions that are not always executed |
 | random\_select | [Random Select](random_select) | Executes one of its child actions at random |
+
+## Behavioural State Flow
+
+An AI state can either be an **npc_zone**, which specifies the movement and activity of the bots, or an **npc_punctual_state**. It can also contains its own event handlers, so bots can have different behaviours depending on their current state.
+
+| Action Type | Documentation | Description |
+| --- | --- | --- |
+| begin\_state | [Begin State](begin_state) |  Switch to another state |
+| punctual\_state | [Punctual State](punctual_state) | Suspend the current active state and begin a punctual state, which has no positional behavior |
+| punctual\_state\_end | [Punctual State End](punctual_state_end) | Deactivate the current punctual state and return to the previously suspended positional state |
+| random\_select\_state | [Random Select State](random_select_state) | Changes the state of the NPC group to one of the listed states at random based on their assigned weights |
 
 ## Timers and Event Triggers
 
@@ -54,17 +65,6 @@ Activity and state changes that affect bot behaviour.
 | --- | --- | --- |
 | set\_fauna\_activity | [Set Fauna Activity](set_fauna_activity) | Toggle the fauna activity between rest and food |
 | set\_flags\_on\_dyn\_zones | [Set Flags on Dyn Zones](set_flags_on_dyn_zones) | Set specified flags on a cell under the current state node |
-    
-## Behavioural State Flow
-
-An AI state can either be an **npc_zone**, which specifies the movement and activity of the bots, or an **npc_punctual_state**. It can also contains its own event handlers, so bots can have different behaviours depending on their current state.
-
-| Action Type | Documentation | Description |
-| --- | --- | --- |
-| begin\_state | [Begin State](begin_state) |  Switch to another state |
-| punctual\_state | [Punctual State](punctual_state) | Suspend the current active state and begin a punctual state, which has no positional behavior |
-| punctual\_state\_end | [Punctual State End](punctual_state_end) | Deactivate the current punctual state and return to the previously suspended positional state |
-| random\_select\_state | [Random Select State](random_select_state) | Changes the state of the NPC group to one of the listed states at random based on their assigned weights |
 
 ## General Purpose
 
