@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T21:10:01.189Z
+date: 2023-03-11T21:38:32.719Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -32,6 +32,8 @@ These are actions that directly instruct the bots to do specific things.
 | --- | --- | --- |
 | despawn | [Despawn](despawn) | Despawn the bots of a specified group, either as soon as they are within visibility of a player, or immediately |
 | emot | [Emote](emot) | Plays an emote on either all bots or specified bots within a group *(NOTE: It really is "emot", not "emote")* |
+| say | [Say](say) | The first bot in the group says something, with the option to specify the mode of speech |
+| npc\_say | [NPC Say](npc_say) | A specified NPC says a literal sentence or DSS ID in regular say mode only |
     
 ## Behavioural State
 
@@ -60,8 +62,6 @@ Some actions are specific to Ryzom gameplay implementation.
 | outpost_report_squad_death | [Outpost Report Squad Death](outpost_report_squad_death) | --- |
 
 # Organizing
-  * [NPC Say](npc_say): A say action where it is possible to specify which npc is talking (check ring doc)
-  * [Say](say) (**say**): Make the NPC say something
   * [Facing](facing) (**facing**): One NPC faces another (check ring doc)
   * [Send Message](send_message) (**send\_message**): Send a message to the AI
   * [Set Fauna Activity](set_fauna_activity) (**set\_fauna\_activity**): Set the NPC's fauna activity
