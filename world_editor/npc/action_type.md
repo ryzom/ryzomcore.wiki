@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T22:08:33.240Z
+date: 2023-03-11T22:18:37.944Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -53,6 +53,10 @@ An AI state can either be an **npc_zone**, which specifies the movement and acti
 
 Actions of more technical nature.
 
+| Type | Name | Description |
+| --- | --- | --- |
+| send\_message | [Send Message](send_message) | Send a message with free-form string content to another service |
+
 ## Ryzom Gameplay
 
 Some actions are specific to Ryzom gameplay implementation.
@@ -65,7 +69,6 @@ Some actions are specific to Ryzom gameplay implementation.
 | outpost_report_squad_death | [Outpost Report Squad Death](outpost_report_squad_death) | --- |
 
 # Organizing
-  * [Send Message](send_message) (**send\_message**): Send a message to the AI
   * [Set Fauna Activity](set_fauna_activity) (**set\_fauna\_activity**): Set the NPC's fauna activity
   * [Set Flags on Dyn Zones](set_flags_on_dyn_zones) (**set\_flags\_on\_dyn\_zones**): Set flags on dynamic zones
   * [Set State Timeout](set_state_timeout) (**set\_state\_timeout**): Set a timeout for the current state
