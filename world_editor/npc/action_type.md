@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T21:00:11.382Z
+date: 2023-03-11T21:09:10.787Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -42,7 +42,9 @@ An AI state can either be an **npc_zone**, which specifies the movement and acti
 | begin\_state | [Begin State](begin_state) |  Switch to another state |
 | punctual\_state | [Punctual State](punctual_state) | Suspend the current active state and begin a punctual state, which has no positional behavior |
 | punctual\_state\_end | [Punctual State End](punctual_state_end) | Deactivate the current punctual state and return to the previously suspended positional state |
+| random\_select\_state | [Random Select State](random_select_state) | Changes the state of the NPC group to one of the listed states at random based on their assigned weights |
 
+  *  (****): Switch to a random state
 ## General Purpose
 
 Actions of more technical nature.
@@ -59,7 +61,6 @@ Some actions are specific to Ryzom gameplay implementation.
 | outpost_report_squad_death | [Outpost Report Squad Death](outpost_report_squad_death) | --- |
 
 # Organizing
-  * [Random Select State](random_select_state) (**random\_select\_state**): Switch to a random state
   * [NPC Say](npc_say): A say action where it is possible to specify which npc is talking (check ring doc)
   * [Say](say) (**say**): Make the NPC say something
   * [Facing](facing) (**facing**): One NPC faces another (check ring doc)
