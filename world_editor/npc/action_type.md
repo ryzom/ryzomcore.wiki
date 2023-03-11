@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T23:06:46.337Z
+date: 2023-03-11T23:07:05.446Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -38,14 +38,14 @@ These are actions that directly instruct the bots in NPC groups to do specific s
 | npc\_say | [NPC Say](npc_say) | A specified NPC says a literal sentence or DSS ID (*Ryzom Ring* specific) in regular say mode only |
 | say | [Say](say) | The first bot in the group says something, with the option to specify the mode of speech |
 
-## Behavioural Activities
+## Behavioural Activity State
 
 | Action Type | Documentation | Description |
 | --- | --- | --- |
 | set\_fauna\_activity | [Set Fauna Activity](set_fauna_activity) | Toggle the fauna activity between rest and food |
 | set\_flags\_on\_dyn\_zones | [Set Flags on Dyn Zones](set_flags_on_dyn_zones) | Set specified flags on a cell under the current state node |
     
-## Behavioural State
+## Behavioural State Flow
 
 An AI state can either be an **npc_zone**, which specifies the movement and activity of the bots, or an **npc_punctual_state**. It can also contains its own event handlers, so bots can have different behaviours depending on their current state.
 
