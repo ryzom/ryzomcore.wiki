@@ -2,7 +2,7 @@
 title: Condition If
 description: 
 published: true
-date: 2023-03-11T15:33:12.717Z
+date: 2023-03-11T15:33:58.621Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T14:06:35.351Z
@@ -24,9 +24,9 @@ The condition expression must follow the pattern:
 
 where `operator` can be one of `<`, `>`, `=`, `!=`, `<=`, `>=`.
 
-Each group has a set of four variables with IDs 0 to 3\. Local variables are the variables of the current group and are expressed with a 'v' followed by the variable ID (0-3), for example, v0\.
+Each group has a set of four variables with IDs 0 to 3\. Local variables are the variables of the current group and are expressed with a `v` followed by the variable ID (0-3), for example, `v0`.
 
-Foreign variables are variables that come from another group. They are expressed with the group name followed by a colon ':' and then followed by a local variable identifier (v), for example, group\_1:v2\. Note that foreign variables are accessible only if the group name is unique in the manager or the world.
+Foreign variables are variables that come from another group. They are expressed with the group name followed by a colon `:` and then followed by a local variable identifier (`v`), for example, `group_1:v2`. Note that foreign variables are accessible only if the group name is unique in the manager or the world.
 
 Constant values are floating-point numerical expressions in base 10\.
 
