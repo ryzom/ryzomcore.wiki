@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T23:31:52.658Z
+date: 2023-03-11T23:48:18.187Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -44,6 +44,7 @@ Timers and actions that the control the flow of the action logic by triggering e
 | Action Type | Documentation | Description |
 | --- | --- | --- |
 | set\_state\_timeout | [Set State Timeout](set_state_timeout) | Sets up a timer that triggers the **state_timeout** event unless the state is changed before the timer elapses |
+| set\_timer\_t0<br>set\_timer\_t1<br>set\_timer\_t2<br>set\_timer\_t3 | [Set Timer T0-3](set_timer_t0_3) | Set a timer for a game cycle duration or at a specific Ryzom time that triggers **timer_t0_triggered** events |
 
 ## Behavioural Actions
 
@@ -87,7 +88,6 @@ Some actions are specific to Ryzom gameplay implementation.
 
 # Organizing
   
-  * [Set Timer T0-3](set_timer_t0_3) (**set\_timer\_t0**, **set\_timer\_t1**, **set\_timer\_t2**, **set\_timer\_t3**): Set timer T0-3
   * [Sit Down](sit_down) (**sit\_down**): Make the NPC sit down
   * [Spawn](spawn) (**spawn**): Spawns a new NPC.
   * [Spawn Dyn Group](spawn_dyn_group) (**spawn_dyn_group**): Spawn dyn group (check ring doc or outpost)
