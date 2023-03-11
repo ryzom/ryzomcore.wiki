@@ -2,7 +2,7 @@
 title: NPC Event Handler Action
 description: 
 published: true
-date: 2023-03-11T14:02:31.874Z
+date: 2023-03-11T14:09:37.540Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:59:37.577Z
@@ -16,7 +16,7 @@ dateCreated: 2023-03-11T13:59:37.577Z
 * **action**: One of the following actions:
   * [Begin State](/world_editor/npc/action_type/begin_state) (**begin\_state**): Switch to another state
   * [Code](/world_editor/npc/action_type/code) (**code**): Execute a block of AI script code
-  * [Condition If](/world_editor/npc/action_type/condition_if) (**condition\_if**): Evaluate a condition and execute an action if true
+  * [Condition If](/world_editor/npc/action_type/condition_if) (**condition\_if**): Performs a conditional test on group variables and executes a sub-action if the condition is met
   * [Condition If Else](/world_editor/npc/action_type/condition_if_else) (**condition\_if\_else**): Evaluate a condition and execute an action if true, another action if false
   * [Despawn](/world_editor/npc/action_type/despawn) (**despawn**): Despawn the NPC
   * [Emot](/world_editor/npc/action_type/emot) (**emot**): Play an emot to the NPC
