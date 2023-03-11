@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T16:25:52.248Z
+date: 2023-03-11T16:26:19.908Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -12,6 +12,7 @@ dateCreated: 2023-03-11T13:46:55.145Z
 
 ## Action Flow
 
+| Type | Name | Description |
 | --- | --- | --- |
 | begin\_state | [Begin State](/world_editor/npc/action_type/begin_state) |  Switch to another state |
 | code | [Code](/world_editor/npc/action_type/code) | Execute a block of AI script code |
@@ -23,7 +24,7 @@ dateCreated: 2023-03-11T13:46:55.145Z
     
 ## Behavioural Actions
 
-|   |   |
+| Type | Name | Description |
 | --- | --- | --- |
 | despawn | [Despawn](/world_editor/npc/action_type/despawn) | Despawn the bots of a specified group, either as soon as they are within visibility of a player, or immediately |
 | emot | [Emote](/world_editor/npc/action_type/emot) | Plays an emote on either all bots or specified bots within a group *(NOTE: "emot", not "emote")* |
