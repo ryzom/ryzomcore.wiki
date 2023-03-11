@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T16:26:19.908Z
+date: 2023-03-11T16:28:02.412Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -32,6 +32,7 @@ dateCreated: 2023-03-11T13:46:55.145Z
 ## General Purpose
 ## Ryzom Gameplay
 
+| Type | Name | Description |
 | --- | --- | --- |
 | outpost\_giver\_ready | [Outpost Giver Ready](/world_editor/npc/action_type/outpost_giver_ready) | Inform the outpost that one of the outpost mission giver groups is ready to spawn *(Deprecated)* |
 | outpost_send_squad_status | [Outpost Send Squad Status](/world_editor/npc/action_type/outpost_send_squad_status) | Manager must be COutpost, otherwise idk |
