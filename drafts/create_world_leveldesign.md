@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-10T21:20:32.891Z
+date: 2023-03-11T09:42:42.387Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -102,6 +102,8 @@ On chat paremeters, like following format:
 shop:FYROS_NEWBIELAND_WEAPON_FYROS
 menu: MENU_WHOAMI WHOAMI_NEWB_FYROS_MERCHANT_WEAPON
 ```
+
+The shop types are defined in **code/ryzom/server/data_shard/egs/shop_category.cfg**.
 
 # Mission
 
