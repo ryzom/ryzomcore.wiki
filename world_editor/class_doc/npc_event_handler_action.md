@@ -2,7 +2,7 @@
 title: NPC Event Handler Action
 description: 
 published: true
-date: 2023-03-11T16:04:46.718Z
+date: 2023-03-11T16:09:04.700Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:59:37.577Z
@@ -27,7 +27,7 @@ dateCreated: 2023-03-11T13:59:37.577Z
     * [Emote](/world_editor/npc/action_type/emot) (**emot**): Plays an emote on either all bots or specified bots within a group
   * *General Purpose*:
   * *Ryzom Gameplay*:
-    * [Outpost Giver Ready](/world_editor/npc/action_type/outpost_giver_ready) (**outpost\_giver\_ready**): Inform the outpost that one of the outpost mission giver groups is ready to spawn
+    * ~~[Outpost Giver Ready](/world_editor/npc/action_type/outpost_giver_ready) (**outpost\_giver\_ready**): Inform the outpost that one of the outpost mission giver groups is ready to spawn~~ *(Deprecated)*
   * [Punctual State](/world_editor/npc/action_type/punctual_state) (**punctual\_state**): Execute a punctual state action
   * [Punctual State End](/world_editor/npc/action_type/punctual_state_end) (**punctual\_state\_end**): End a punctual state
   * [Random Select](/world_editor/npc/action_type/random_select) (**random\_select**): Execute one of several actions at random
