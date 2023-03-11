@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T18:13:06.256Z
+date: 2023-03-11T18:13:39.549Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -30,7 +30,7 @@ These are actions that directly instruct the bots to do specific things.
 | Type | Name | Description |
 | --- | --- | --- |
 | despawn | [Despawn](despawn) | Despawn the bots of a specified group, either as soon as they are within visibility of a player, or immediately |
-| emot | [Emote](emot) | Plays an emote on either all bots or specified bots within a group *(NOTE: "emot", not "emote")* |
+| emot | [Emote](emot) | Plays an emote on either all bots or specified bots within a group *(NOTE: It really is "emot", not "emote")* |
     
 ## Behavioural State
 
