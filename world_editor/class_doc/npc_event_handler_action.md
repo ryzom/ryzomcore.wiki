@@ -2,7 +2,7 @@
 title: NPC Event Handler Action
 description: 
 published: true
-date: 2023-03-11T14:23:18.828Z
+date: 2023-03-11T14:25:42.377Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:59:37.577Z
@@ -51,4 +51,4 @@ dateCreated: 2023-03-11T13:59:37.577Z
   * [Trigger Event 8](/world_editor/npc/action_type/trigger_event_8) (**trigger\_event\_8**): Triggers a custom event.
   * [Trigger Event 9](/world_editor/npc/action_type/trigger_event_9) (**trigger\_event\_9**): Triggers a custom event.
 * **parameters**: Depends on the action. Click on "View" in the World Editor context menu to learn more.
-* **weight**: Does not work for **random_select**. (FIXME: But what is it???)
+* **weight**: Affects the order in which actions within the same event are executed. (Does not work for **random_select**.)
