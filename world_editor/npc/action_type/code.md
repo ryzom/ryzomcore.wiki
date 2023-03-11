@@ -2,7 +2,7 @@
 title: AI Script
 description: 
 published: true
-date: 2023-03-11T10:46:13.681Z
+date: 2023-03-11T10:51:49.792Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T10:46:13.681Z
@@ -42,3 +42,28 @@ For example:
 ```c
 print("My position is ", x, ":", y);
 ```
+
+## Functions
+
+You can dynamically define functions on the group. These functions are called script functions or user functions (as opposed to the hard-coded "native functions").
+
+User functions do not have parameters.
+
+Functions can be defined like this:
+    
+```c
+my_function()
+{
+  print("message"); // print a message
+  mavar = 5 * mavar; // the variable mavar is now equal to mavar * 5
+  caller.mavar = mavar; // the variable mavar of the caller is now equal to mavar (see below for more explanation)
+}
+```
+
+You can call a function like this (note that if a function is not defined for a group, nothing is called):
+    
+```c
+my_function(); // call my_function from this group
+group1_tryker.my_function(); // call my_function for group1_tryker (inside this function the current group is accessible via the `caller` keyword) 
+```
+
