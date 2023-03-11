@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T18:03:45.188Z
+date: 2023-03-11T18:13:06.256Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -12,27 +12,43 @@ dateCreated: 2023-03-11T13:46:55.145Z
 
 ## Action Flow
 
+Basic actions that control the flow of the action logic.
+
 | Type | Name | Description |
 | --- | --- | --- |
-| begin\_state | [Begin State](begin_state) |  Switch to another state |
 | code | [Code](code) | Execute a block of AI script code |
 | condition\_if | [Condition If](condition_if) | Performs a conditional test on group variables and executes a sub-action if the condition is met |
 | condition\_if\_else | [Condition If Else](condition_if_else) | Performs a conditional test on a group variable and executes one of two sub-actions |
 | modify\_variable | [Modify Variable](modify_variable) | Modify a variable in a group by performing arithmetic operations with other variables or constants |
 | multi\_actions | [Multi Actions](multi_actions) | Execute all child actions in sequence |
 | null\_action | [Null Action](null_action) | Does nothing, useful in combination with **random\_select** to create actions that are not always executed |
-| punctual\_state | [Punctual State](punctual_state) | Suspend the current active state and begin a punctual state, which has no positional behavior |
-| punctual\_state\_end | [Punctual State End](punctual_state_end) | Deactivate the current punctual state and return to the previously suspended positional state |
     
 ## Behavioural Actions
+
+These are actions that directly instruct the bots to do specific things.
 
 | Type | Name | Description |
 | --- | --- | --- |
 | despawn | [Despawn](despawn) | Despawn the bots of a specified group, either as soon as they are within visibility of a player, or immediately |
 | emot | [Emote](emot) | Plays an emote on either all bots or specified bots within a group *(NOTE: "emot", not "emote")* |
+    
+## Behavioural State
+
+An AI state can either be an **npc_zone**, which specifies the movement and activity of the bots, or an **npc_punctual_state**. It can also contains its own event handlers, so bots can have different behaviours depending on their current state.
+
+| Type | Name | Description |
+| --- | --- | --- |
+| begin\_state | [Begin State](begin_state) |  Switch to another state |
+| punctual\_state | [Punctual State](punctual_state) | Suspend the current active state and begin a punctual state, which has no positional behavior |
+| punctual\_state\_end | [Punctual State End](punctual_state_end) | Deactivate the current punctual state and return to the previously suspended positional state |
 
 ## General Purpose
+
+Actions of more technical nature.
+
 ## Ryzom Gameplay
+
+Some actions are specific to Ryzom gameplay implementation.
 
 | Type | Name | Description |
 | --- | --- | --- |
