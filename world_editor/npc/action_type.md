@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T21:39:36.809Z
+date: 2023-03-11T21:41:27.537Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -35,7 +35,7 @@ These are actions that directly instruct the bots to do specific things.
 | despawn | [Despawn](despawn) | Despawn the bots of a specified group, either as soon as they are within visibility of a player, or immediately |
 | emot | [Emote](emot) | Plays an emote on either all bots or specified bots within a group *(NOTE: It really is "emot", not "emote")* |
 | say | [Say](say) | The first bot in the group says something, with the option to specify the mode of speech |
-| npc\_say | [NPC Say](npc_say) | A specified NPC says a literal sentence or DSS ID in regular say mode only |
+| npc\_say | [NPC Say](npc_say) | A specified NPC says a literal sentence or DSS ID (*Ryzom Ring* specific) in regular say mode only |
     
 ## Behavioural State
 
