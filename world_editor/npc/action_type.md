@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T22:21:21.267Z
+date: 2023-03-11T22:34:05.285Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -16,7 +16,7 @@ Below are all the available action types in the NPC system.
 
 Basic actions that control the flow of the action logic.
 
-| Type | Name | Description |
+| Action Type | Documentation | Description |
 | --- | --- | --- |
 | code | [Code](code) | Execute a block of AI script code |
 | condition\_if | [Condition If](condition_if) | Performs a conditional test on group variables and executes a sub-action if the condition is met |
@@ -30,7 +30,7 @@ Basic actions that control the flow of the action logic.
 
 These are actions that directly instruct the bots to do specific simple things. For more advanced actions, use the [built-in AI script functions](code) in the [Code](code) (**code**) action instead.
 
-| Type | Name | Description |
+| Action Type | Documentation | Description |
 | --- | --- | --- |
 | despawn | [Despawn](despawn) | Despawn the bots of a specified group, either as soon as they are within visibility of a player, or immediately |
 | emot | [Emote](emot) | Plays an emote on either all bots or specified bots within a group *(NOTE: It really is "emot", not "emote")* |
@@ -42,7 +42,7 @@ These are actions that directly instruct the bots to do specific simple things. 
 
 An AI state can either be an **npc_zone**, which specifies the movement and activity of the bots, or an **npc_punctual_state**. It can also contains its own event handlers, so bots can have different behaviours depending on their current state.
 
-| Type | Name | Description |
+| Action Type | Documentation | Description |
 | --- | --- | --- |
 | begin\_state | [Begin State](begin_state) |  Switch to another state |
 | punctual\_state | [Punctual State](punctual_state) | Suspend the current active state and begin a punctual state, which has no positional behavior |
@@ -53,7 +53,7 @@ An AI state can either be an **npc_zone**, which specifies the movement and acti
 
 Actions of more technical nature.
 
-| Type | Name | Description |
+| Action Type | Documentation | Description |
 | --- | --- | --- |
 | send\_message | [Send Message](send_message) | Sends a free-form string message to an external service like EGS |
 
@@ -61,7 +61,7 @@ Actions of more technical nature.
 
 Some actions are specific to Ryzom gameplay implementation.
 
-| Type | Name | Description |
+| Action Type | Documentation | Description |
 | --- | --- | --- |
 | outpost\_giver\_ready | [Outpost Giver Ready](outpost_giver_ready) | Inform the outpost that one of the outpost mission giver groups is ready to spawn *(Deprecated)* |
 | outpost_send_squad_status | [Outpost Send Squad Status](outpost_send_squad_status) | --- |
