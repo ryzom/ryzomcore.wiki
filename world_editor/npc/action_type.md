@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T21:39:13.462Z
+date: 2023-03-11T21:39:19.203Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-11T13:46:55.145Z
 
 # Available Action Types
 
-This is an organized summary of all he available action types in the NPC system.
+This is an organized summary of all the available action types in the NPC system.
 
 ## Action Flow
 
