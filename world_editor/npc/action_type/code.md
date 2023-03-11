@@ -2,7 +2,7 @@
 title: AI Script
 description: 
 published: true
-date: 2023-03-11T10:51:49.792Z
+date: 2023-03-11T10:54:59.215Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T10:46:13.681Z
@@ -66,4 +66,30 @@ You can call a function like this (note that if a function is not defined for a 
 my_function(); // call my_function from this group
 group1_tryker.my_function(); // call my_function for group1_tryker (inside this function the current group is accessible via the `caller` keyword) 
 ```
+
+## Variable Manipulation
+
+Some simple mathematical operators can be used: +, -, /, \* with or without parenthesis.
+
+For example:
+    
+```c
+mavar = (5 * mavar + 1) / 3;
+```
+
+Note that the negative operator should be used with caution. You MUST add a space after the "-" symbol.
+
+You can do comparisons with variables and/or numbers (can be used for if and while statements). Note that you cannot do mathematical computation inside the if parameter (you cannot write `if (x+10 < 20)`).
+
+For example:
+    
+```c
+mavar = 10;
+if(mavar < 10)
+{
+  ...
+}
+```
+
+In the above code, we could replace `caller` with `parent`, which is another keyword that indicates the parent of a machine state. The parent/children relation is defined for dynamically spawned groups (see below native functions).
 
