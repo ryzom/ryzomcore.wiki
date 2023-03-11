@@ -2,7 +2,7 @@
 title: Say
 description: 
 published: true
-date: 2023-03-11T21:15:27.518Z
+date: 2023-03-11T22:23:58.099Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T21:15:27.518Z
@@ -13,7 +13,9 @@ dateCreated: 2023-03-11T21:15:27.518Z
 The `say` action causes the first bot of the group to say something.
 
 # Parameter Syntax
-`[tell|say|shout|universe|escort]: <phrase_id>`
+```
+[tell|say|shout|universe|escort]: <phrase_id>
+```
 
 # Parameters
 * \[**tell**|**say**|**shout**|**universe**|**escort**\]: The mode in which the message is sent.
