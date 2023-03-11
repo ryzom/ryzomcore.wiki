@@ -2,7 +2,7 @@
 title: AI Script
 description: 
 published: true
-date: 2023-03-11T11:09:35.352Z
+date: 2023-03-11T11:12:56.886Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T10:46:13.681Z
@@ -137,21 +137,21 @@ Native calls offer hard coded services to the scripter, and have input and outpu
 
 # Example
 
-Here's an example of a simple code block:
+Here's an example of a simple code block written in AI script:
 
 ```c
-(aggroSize)getAggorListSize(0);
-// to much player are attacking the boss
+(aggroSize)getAggroListSize(0);
+// If too many players are attacking the boss
 if (aggoroSize > 10)
 {
-($player1)getAggroListElement(0);
-($player2)getAggroListElement(1);
-($player3)getAggroListElement(2);
-// so the boss teleport 3 person from its aggro list at the end of the world
-teleportPlayer($player1, 14233, 123123, 0, 0);
-teleportPlayer($player2, 14233, 123123, 0, 0);
-teleportPlayer($player2, 14233, 123123, 0, 0);
-clearAggroList();
+  ($player1)getAggroListElement(0);
+  ($player2)getAggroListElement(1);
+  ($player3)getAggroListElement(2);
+  // The boss teleports 3 players from its aggro list to the end of the world
+  teleportPlayer($player1, 14233, 123123, 0, 0);
+  teleportPlayer($player2, 14233, 123123, 0, 0);
+  teleportPlayer($player2, 14233, 123123, 0, 0);
+  clearAggroList();
 }
 ```
 
@@ -161,7 +161,7 @@ clearAggroList();
 
 ### Script Templates
 
-In addition to code segments within AI actions you can also create AI script templates in World Editor using the script_rep and script nodes. It looks a little like this:
+In the World Editor, you can create AI script templates using the script_rep and script nodes. This allows you to define reusable code segments that can be used in AI actions. Here's an example of the script node and properties:
 
 ![ai_script_rep.png](/world_editor/ai_script_rep.png)
 ![ai_script_window.png](/world_editor/ai_script_window.png)
