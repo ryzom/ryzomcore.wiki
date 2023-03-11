@@ -2,7 +2,7 @@
 title: Punctual State End
 description: 
 published: true
-date: 2023-03-11T17:57:13.299Z
+date: 2023-03-11T18:00:51.461Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T17:57:13.299Z
@@ -12,5 +12,4 @@ dateCreated: 2023-03-11T17:57:13.299Z
 
 Deactivate the current punctual state and return to the previously suspended positional state.
 
-# Parameters
-- *NONE*
+*This action has no parameters.*
