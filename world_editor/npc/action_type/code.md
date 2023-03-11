@@ -2,7 +2,7 @@
 title: AI Script
 description: 
 published: true
-date: 2023-03-11T11:24:31.163Z
+date: 2023-03-11T11:35:55.921Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T10:46:13.681Z
@@ -57,8 +57,8 @@ Functions can be defined like this:
 my_function()
 {
   print("message"); // print a message
-  mavar = 5 * mavar; // the variable mavar is now equal to mavar * 5
-  caller.mavar = mavar; // the variable mavar of the caller is now equal to mavar (see below for more explanation)
+  myvar = 5 * myvar; // the variable myvar is now equal to myvar * 5
+  caller.myvar = myvar; // the variable myvar of the caller is now equal to myvar (see below for more explanation)
 }
 ```
 
@@ -76,7 +76,7 @@ Some simple mathematical operators can be used: +, -, /, \* with or without pare
 For example:
     
 ```c
-mavar = (5 * mavar + 1) / 3;
+myvar = (5 * myvar + 1) / 3;
 ```
 
 Note that the negative operator should be used with caution. You MUST add a space after the "-" symbol.
@@ -86,8 +86,8 @@ You can do comparisons with variables and/or numbers (can be used for if and whi
 For example:
     
 ```c
-mavar = 10;
-if(mavar < 10)
+myvar = 10;
+if(myvar < 10)
 {
   ...
 }
