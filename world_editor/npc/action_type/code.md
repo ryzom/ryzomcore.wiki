@@ -2,11 +2,13 @@
 title: AI Script
 description: 
 published: true
-date: 2023-03-11T11:02:57.325Z
+date: 2023-03-11T11:09:35.352Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T10:46:13.681Z
 ---
+
+# AI Script Reference
 
 ## General Information
 
@@ -132,3 +134,34 @@ Native calls offer hard coded services to the scripter, and have input and outpu
 ```c
 (destVar1,destVar2)nativeMethod(ParamVar1);
 ```
+
+# Example
+
+Here's an example of a simple code block:
+
+```c
+(aggroSize)getAggorListSize(0);
+// to much player are attacking the boss
+if (aggoroSize > 10)
+{
+($player1)getAggroListElement(0);
+($player2)getAggroListElement(1);
+($player3)getAggroListElement(2);
+// so the boss teleport 3 person from its aggro list at the end of the world
+teleportPlayer($player1, 14233, 123123, 0, 0);
+teleportPlayer($player2, 14233, 123123, 0, 0);
+teleportPlayer($player2, 14233, 123123, 0, 0);
+clearAggroList();
+}
+```
+
+## World Editor
+
+### NPC Action
+
+### Script Templates
+
+In addition to code segments within AI actions you can also create AI script templates in World Editor using the script_rep and script nodes. It looks a little like this:
+
+![ai_script_rep.png](/world_editor/ai_script_rep.png)
+![ai_script_window.png](/world_editor/ai_script_window.png)
