@@ -2,7 +2,7 @@
 title: NPC Event Handler Action
 description: 
 published: true
-date: 2023-03-11T16:09:04.700Z
+date: 2023-03-11T16:12:02.575Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:59:37.577Z
@@ -32,6 +32,7 @@ dateCreated: 2023-03-11T13:59:37.577Z
   * [Punctual State End](/world_editor/npc/action_type/punctual_state_end) (**punctual\_state\_end**): End a punctual state
   * [Random Select](/world_editor/npc/action_type/random_select) (**random\_select**): Execute one of several actions at random
   * [Random Select State](/world_editor/npc/action_type/random_select_state) (**random\_select\_state**): Switch to a random state
+  * [NPC Say](/world_editor/npc/action_type/npc_say): A say action where it is possible to specify which npc is talking
   * [Say](/world_editor/npc/action_type/say) (**say**): Make the NPC say something
   * [Send Message](/world_editor/npc/action_type/send_message) (**send\_message**): Send a message to the AI
   * [Set Fauna Activity](/world_editor/npc/action_type/set_fauna_activity) (**set\_fauna\_activity**): Set the NPC's fauna activity
