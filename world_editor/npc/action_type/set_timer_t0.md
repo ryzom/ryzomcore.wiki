@@ -2,7 +2,7 @@
 title: Set Timer T0-3
 description: 
 published: true
-date: 2023-03-11T23:54:52.155Z
+date: 2023-03-11T23:58:39.383Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T23:54:14.348Z
@@ -13,7 +13,7 @@ The `set_timer_t0` to `set_timer_t3` actions sets up a timer for the NPC group t
 
 Note that the timer duration is specified in game ticks, which occur 10 times per second.
 
-For more information on Ryzom time and year day numbers, see https://www.nevrax.net/wiki/index.php/Main/HeuresJoursMoisSaisonsAnnees.
+For more information on Ryzom time and year day numbers, see https://www.nevrax.net/wiki/index.php/Main/HeuresJoursMoisSaisonsAnnees. *(Internal Nevrax wiki was lost by Winch Gate not even making backups of the only hard drives containing the production data.)*
 
 ## Parameter Syntax
 ```
