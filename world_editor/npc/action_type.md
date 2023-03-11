@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T20:59:32.322Z
+date: 2023-03-11T21:00:11.382Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -54,7 +54,7 @@ Some actions are specific to Ryzom gameplay implementation.
 | Type | Name | Description |
 | --- | --- | --- |
 | outpost\_giver\_ready | [Outpost Giver Ready](outpost_giver_ready) | Inform the outpost that one of the outpost mission giver groups is ready to spawn *(Deprecated)* |
-| outpost_send_squad_status | [Outpost Send Squad Status](outpost_send_squad_status) | Manager must be COutpost, otherwise idk |
+| outpost_send_squad_status | [Outpost Send Squad Status](outpost_send_squad_status) | --- |
 | outpost_report_squad_leader_death | [Outpost Report Squad Leader Death](outpost_report_squad_leader_death) | --- |
 | outpost_report_squad_death | [Outpost Report Squad Death](outpost_report_squad_death) | --- |
 
