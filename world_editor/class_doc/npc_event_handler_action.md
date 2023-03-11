@@ -2,7 +2,7 @@
 title: NPC Event Handler Action
 description: 
 published: true
-date: 2023-03-11T14:00:06.080Z
+date: 2023-03-11T14:02:31.874Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:59:37.577Z
