@@ -2,7 +2,7 @@
 title: NPC Event Handler Action
 description: 
 published: true
-date: 2023-03-11T15:40:26.632Z
+date: 2023-03-11T15:43:12.953Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:59:37.577Z
@@ -33,22 +33,10 @@ dateCreated: 2023-03-11T13:59:37.577Z
   * [Set Fauna Activity](/world_editor/npc/action_type/set_fauna_activity) (**set\_fauna\_activity**): Set the NPC's fauna activity
   * [Set Flags on Dyn Zones](/world_editor/npc/action_type/set_flags_on_dyn_zones) (**set\_flags\_on\_dyn\_zones**): Set flags on dynamic zones
   * [Set State Timeout](/world_editor/npc/action_type/set_state_timeout) (**set\_state\_timeout**): Set a timeout for the current state
-  * [Set Timer T0](/world_editor/npc/action_type/set_timer_t0) (**set\_timer\_t0**): Set timer T0
-  * [Set Timer T1](/world_editor/npc/action_type/set_timer_t1) (**set\_timer\_t1**): Set timer T1
-  * [Set Timer T2](/world_editor/npc/action_type/set_timer_t2) (**set\_timer\_t2**): Set timer T2
-  * [Set Timer T3](/world_editor/npc/action_type/set_timer_t3) (**set\_timer\_t3**): Set timer T3
+  * [Set Timer T0-3](/world_editor/npc/action_type/set_timer_t0_3) (**set\_timer\_t0**, **set\_timer\_t1**, **set\_timer\_t2**, **set\_timer\_t3**): Set timer T0-3
   * [Sit Down](/world_editor/npc/action_type/sit_down) (**sit\_down**): Make the NPC sit down
   * [Spawn](/world_editor/npc/action_type/spawn) (**spawn**): Spawns a new NPC.
   * [Stand Up](/world_editor/npc/action_type/stand_up) (**stand\_up**): Makes the NPC stand up.
-  * [Trigger Event 0](/world_editor/npc/action_type/trigger_event_0) (**trigger\_event\_0**): Triggers a custom event.
-  * [Trigger Event 1](/world_editor/npc/action_type/trigger_event_1) (**trigger\_event\_1**): Triggers a custom event.
-  * [Trigger Event 2](/world_editor/npc/action_type/trigger_event_2) (**trigger\_event\_2**): Triggers a custom event.
-  * [Trigger Event 3](/world_editor/npc/action_type/trigger_event_3) (**trigger\_event\_3**): Triggers a custom event.
-  * [Trigger Event 4](/world_editor/npc/action_type/trigger_event_4) (**trigger\_event\_4**): Triggers a custom event.
-  * [Trigger Event 5](/world_editor/npc/action_type/trigger_event_5) (**trigger\_event\_5**): Triggers a custom event.
-  * [Trigger Event 6](/world_editor/npc/action_type/trigger_event_6) (**trigger\_event\_6**): Triggers a custom event.
-  * [Trigger Event 7](/world_editor/npc/action_type/trigger_event_7) (**trigger\_event\_7**): Triggers a custom event.
-  * [Trigger Event 8](/world_editor/npc/action_type/trigger_event_8) (**trigger\_event\_8**): Triggers a custom event.
-  * [Trigger Event 9](/world_editor/npc/action_type/trigger_event_9) (**trigger\_event\_9**): Triggers a custom event.
+  * [Trigger Event 0-9](/world_editor/npc/action_type/trigger_event_0_9) (**trigger\_event\_0**, **trigger\_event\_1**, **trigger\_event\_2**, **trigger\_event\_3**, **trigger\_event\_4**, **trigger\_event\_5**, **trigger\_event\_6**, **trigger\_event\_7**, **trigger\_event\_8**, **trigger\_event\_9**): Triggers a custom event. <!-- TODO: Note which one Ring uses -->
 * **parameters**: Depends on the action. Click on "View" in the World Editor context menu to learn more.
 * **weight**: Affects the order in which actions within the same event are executed. (Does not work for **random_select**.)
