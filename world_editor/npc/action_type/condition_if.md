@@ -2,7 +2,7 @@
 title: Condition If
 description: 
 published: true
-date: 2023-03-11T15:32:46.555Z
+date: 2023-03-11T15:33:12.717Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T14:06:35.351Z
@@ -22,7 +22,7 @@ The condition expression must follow the pattern:
  
 `<local_variable> <operator> <local_variable|foreign_variable|constant_value>`
 
-The operator can be one of '<', '\>', '=', '!=', '<=', '\>='.
+where `operator` can be one of `<`, `>`, `=`, `!=`, `<=`, `>=`.
 
 Each group has a set of four variables with IDs 0 to 3\. Local variables are the variables of the current group and are expressed with a 'v' followed by the variable ID (0-3), for example, v0\.
 
