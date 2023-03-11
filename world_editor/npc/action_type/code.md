@@ -1,0 +1,44 @@
+---
+title: AI Script
+description: 
+published: true
+date: 2023-03-11T10:46:13.681Z
+tags: 
+editor: markdown
+dateCreated: 2023-03-11T10:46:13.681Z
+---
+
+## General Information
+
+AI script is written in C-like code. Comments are specified using two slashes (`//`). The purpose of the code is to specify decisions for a state machine on a group. Each group can have different variables and functions, which can only be affected via code.
+
+Variables do not need to be defined before they are used, as they are automatically created with a value of 0 or "". Variables can be floating point numbers (no prefix), character strings (`$` prefix), or script contexts (`@` prefix).
+
+There are two special objects that can be used to call a function:
+
+* `parent`: represents the parent group of the current group
+* `caller`: represents the group that called a function on the current group
+
+Additionally, one can reference any static group defined in the same AI instance by its name. The usage is similar to that of `parent` and `caller`. In fact, `parent`, `caller`, and group names are a kind of pseudo-contexts and can be used as such (without the `@` prefix).
+
+## Debugging and Logging
+
+There are two special functions for debugging and logging:
+
+* `print()`: used for debugging purposes, removed in release mode
+* `log()`: used to display any information that should be read in release mode
+
+The syntax for these functions is:
+    
+```c
+print("foo");
+log("bar"); 
+```
+
+You can put any number of const strings (e.g. "toto") and variables (floating point numbers or strings) separated by a comma. All the string representations are concatenated to form the final string.
+
+For example:
+
+```c
+print("My position is ", x, ":", y);
+```
