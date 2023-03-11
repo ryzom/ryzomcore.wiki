@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2022-03-16T10:34:51.705Z
+date: 2023-03-11T11:14:29.523Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -342,4 +342,4 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [AI-Movement-Wait_15925313](AI-Movement-Wait_15925313)
 [AI-Movement-Wander_15925315](AI-Movement-Wander_15925315)
 [AI-Scripting-Native-Functions-Reference_28311557](AI-Scripting-Native-Functions-Reference_28311557)
-[AI-Scripting-Overview_15925522](AI-Scripting-Overview_15925522)
+[AI-Scripting-Overview_15925522](AI-Scripting-Overview_15925522) ➜ [AI Script](/world_editor/npc/action_type/code)
