@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-11T21:47:23.486Z
+date: 2023-03-11T22:08:33.240Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -34,8 +34,9 @@ These are actions that directly instruct the bots to do specific simple things. 
 | --- | --- | --- |
 | despawn | [Despawn](despawn) | Despawn the bots of a specified group, either as soon as they are within visibility of a player, or immediately |
 | emot | [Emote](emot) | Plays an emote on either all bots or specified bots within a group *(NOTE: It really is "emot", not "emote")* |
-| say | [Say](say) | The first bot in the group says something, with the option to specify the mode of speech |
+| facing | [Facing](facing) |  Makes the first specified NPC face the second specified NPC |
 | npc\_say | [NPC Say](npc_say) | A specified NPC says a literal sentence or DSS ID (*Ryzom Ring* specific) in regular say mode only |
+| say | [Say](say) | The first bot in the group says something, with the option to specify the mode of speech |
     
 ## Behavioural State
 
@@ -64,7 +65,6 @@ Some actions are specific to Ryzom gameplay implementation.
 | outpost_report_squad_death | [Outpost Report Squad Death](outpost_report_squad_death) | --- |
 
 # Organizing
-  * [Facing](facing) (**facing**): One NPC faces another (check ring doc)
   * [Send Message](send_message) (**send\_message**): Send a message to the AI
   * [Set Fauna Activity](set_fauna_activity) (**set\_fauna\_activity**): Set the NPC's fauna activity
   * [Set Flags on Dyn Zones](set_flags_on_dyn_zones) (**set\_flags\_on\_dyn\_zones**): Set flags on dynamic zones
