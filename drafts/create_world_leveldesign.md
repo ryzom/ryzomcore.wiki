@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-11T09:56:31.700Z
+date: 2023-03-11T11:55:21.028Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -147,6 +147,8 @@ give_item : icfm1pd 1 18 : giver
 recv_money : icfm1pd 18 1,2
 recv_fame : fyros 420
 ```
+
+Missions can also be edited visually within node tree, instead of as a text script.
 
 # Ring portal
 
