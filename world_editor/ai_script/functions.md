@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T11:19:44.807Z
+date: 2023-03-12T11:23:04.857Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -196,7 +196,9 @@ getNelVar_s_s
 delNelVar_ss_
 Named entities management
 createNamedEntity_s_
-setNamedEntityProp_sss_
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()setNamedEntityProp(s, s, s) | [Set Named Entity Prop](set_named_entity_prop) | |
 setNamedEntityPropCb_sss_
 getNamedEntityProp_ss_s
 destroyNamedEntity_s_
