@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T17:31:53.900Z
+date: 2023-03-12T17:38:00.140Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -107,10 +107,9 @@ setConditionSuccess_f_
 
 ### NPC Group Creation
 
-newNpcChildGroup_sss_c
-newNpcChildGroup_sss_
-newNpcChildGroup_sssf_c
-newNpcChildGroup_sssf_
+| Function | Documentation | Description |
+| --- | --- | --- |
+| (c)newNpcChildGroup(s, s, s)<br>()newNpcChildGroup(s, s, s)<br>(c)newNpcChildGroup(s, s, s, f)<br>()newNpcChildGroup(s, s, s, f) | [New NPC Child Group](new_npc_child_group) | Creates a dynamic NPC group with a parent/children relation |
 
 newNpcChildGroupPos_ssff_c
 newNpcChildGroupPos_ssff_
