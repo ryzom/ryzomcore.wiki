@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:18:57.832Z
+date: 2023-03-12T23:24:18.030Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -93,11 +93,7 @@ giveMissionItems_ssc_
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()rename(s) | [Rename](rename) | Changes the displayed name of all bots in a group |
-
-
-<!-- //////////////////////////////////// -->
-
-vpx_s_
+| ()vpx(s) | [VPX](vpx) | Sets the VisualPropertyA, VisualPropertyB, or VisualPropertyC bitfield value for a bot NPC |
 
 #### Ring stuff
 
