@@ -2,7 +2,7 @@
 title: Condition If Else
 description: 
 published: true
-date: 2023-03-12T01:06:47.001Z
+date: 2023-03-12T01:07:07.714Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T14:16:24.983Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-11T14:16:24.983Z
 
 # condition\_if\_else
 
-This action executes one of two sub-actions based on whether the specified condition is matched or not.
+The **condition\_if\_else** action executes one of two sub-actions based on whether the specified condition is matched or not.
 
 ## Parameters
 
