@@ -2,7 +2,7 @@
 title: NPC Logic Action Types
 description: 
 published: true
-date: 2023-03-12T00:36:43.642Z
+date: 2023-03-12T00:46:39.095Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -88,10 +88,10 @@ Some actions are specific to Ryzom gameplay implementation.
 | outpost_send_squad_status | [Outpost Send Squad Status](outpost_send_squad_status) | --- |
 | outpost_report_squad_leader_death | [Outpost Report Squad Leader Death](outpost_report_squad_leader_death) | --- |
 | outpost_report_squad_death | [Outpost Report Squad Death](outpost_report_squad_death) | --- |
+| spawn_dyn_group | [Spawn Dyn Group](spawn_dyn_group) | *(Testing only. Do not use. Very slow.)* |
 
 # Organizing
   
-  * [Spawn Dyn Group](spawn_dyn_group) (**spawn_dyn_group**): Spawn dyn group (check ring doc or outpost)
   * [Stand Up](stand_up) (**stand\_up**): Makes the NPC stand up.
   * [Trigger Event 0-9](trigger_event_0) (**trigger\_event\_0**, **trigger\_event\_1**, **trigger\_event\_2**, **trigger\_event\_3**, **trigger\_event\_4**, **trigger\_event\_5**, **trigger\_event\_6**, **trigger\_event\_7**, **trigger\_event\_8**, **trigger\_event\_9**): Triggers a custom event. Can be triggered from missions running on EGS to animate AI. <!-- TODO: Note which one Ring uses -->
 
