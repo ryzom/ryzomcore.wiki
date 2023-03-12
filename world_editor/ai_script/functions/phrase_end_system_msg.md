@@ -2,7 +2,7 @@
 title: Phrase End System Msg
 description: 
 published: true
-date: 2023-03-12T20:25:00.314Z
+date: 2023-03-12T20:26:05.337Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T20:25:00.314Z
@@ -11,6 +11,9 @@ dateCreated: 2023-03-12T20:25:00.314Z
 # phraseEndSystemMsg
 
 The phraseEndSystemMsg AI script function is used to send a message with parameters through a system broadcast message. The parameters are taken from the parameter stack created by `phrasePushValue` and `phrasePushString` functions.
+
+> Because the message can be sent as "around", the broadcast message must be sent by a bot that has a valid position.
+{.is-info}
 
 ## Syntax
 
@@ -48,4 +51,4 @@ PHRASE_TOTO(literal l)
 }
 ```
 
-The first parameter is not automatically set to the bot that sends the system message as in `phraseEndNpcMsg`. Because the message can be sent as "around", the broadcast message must be sent by a bot that has a valid position.
+The first parameter is not automatically set to the bot that sends the system message as in `phraseEndNpcMsg`.
