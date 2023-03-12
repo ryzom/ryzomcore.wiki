@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:32:48.160Z
+date: 2023-03-12T23:36:40.494Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -333,13 +333,16 @@ pow_ff_f
 
 ### String Functions
 strlen_s_f
-substr_sff_s
+
 | Function | Documentation | Description |
 | --- | --- | --- |
+| (s)substr(s, f, f) | [Substring](substr) | Returns a substring of a given string starting at a specified index with a specified length |
 | (f)strtof(s)<br>(f, f)strtof(s)<br>(f, f, f)strtof(s) | [String to Float](strtof) | Convert a string to a float |
-import_s_
 
 <!-- //////////////////////////////////// -->
+
+import_s_
+
 
 ### NeL Variables
 setNelVar_sf_
