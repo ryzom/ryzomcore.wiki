@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T21:19:53.591Z
+date: 2023-03-12T21:20:04.948Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -119,7 +119,7 @@ setConditionSuccess_f_
 | Function | Documentation | Description |
 | --- | --- | --- |
 | (s)getGroupTemplateWithFlags(s, s)<br>(s)getGroupTemplateWithFlags(s, s, s) | [Get Group Template With Flags](get_group_template_with_flags) | Get a randomly chosen group template name that matches specified flags |
-| (s)getZoneWithFlag(s, s, s)<br>(s)getZoneWithFlag(s, s, s, s) | [Get Zone With Flags](get_zone_with_flags) | Selects a zone based on a set of flags and returns the name of the selected zone |
+| (s)getZoneWithFlags(s, s, s)<br>(s)getZoneWithFlags(s, s, s, s) | [Get Zone With Flags](get_zone_with_flags) | Selects a zone based on a set of flags and returns the name of the selected zone |
 
 getNeighbourZoneWithFlags_sss_s
 getNeighbourZoneWithFlags_ssss_s
