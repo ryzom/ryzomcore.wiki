@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T19:08:48.278Z
+date: 2023-03-12T19:08:58.111Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -148,6 +148,8 @@ getNearestZoneWithFlagsStrict_ffss_s
 getMidPos__ff
 getStateName__s
 setActivity_s_
+
+#### Dyn zone stuff
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()setDynEnergy(s, f, f) | [Set Dyn Energy](set_dyn_energy) | Set energy values on an index, on all groups matching the specified request |
