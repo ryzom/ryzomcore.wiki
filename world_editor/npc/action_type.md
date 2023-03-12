@@ -2,7 +2,7 @@
 title: NPC Logic Action Types
 description: 
 published: true
-date: 2023-03-12T00:50:06.641Z
+date: 2023-03-12T00:50:30.226Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -12,7 +12,7 @@ dateCreated: 2023-03-11T13:46:55.145Z
 
 Below are all the available action types in the NPC system.
 
-## Action Flow
+## Logic Action Flow
 
 Basic actions that control the flow of the action logic.
 
