@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:28:50.773Z
+date: 2023-03-12T23:32:48.160Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -198,14 +198,18 @@ removePersistentProfileParameter_s_
 addBotChat_s_
 clearBotChat__
 
+#### Cool stuff
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()setSheet(s) | [Set Sheet](set_sheet) | Change the sheet of a creature |
 | ()setClientSheet(s) | [Set Client Sheet](set_client_sheet) | Change the client sheet of a creature to affect its visual appearance |
 
-<!-- //////////////////////////////////// -->
+#### Weird stuf
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()setHealer(f) | [Set Healer](set_healer) | Sets the group as a healer *(Not ready for production use)* |
 
-setHealer_f_
+<!-- //////////////////////////////////// -->
 
 ignoreOffensiveActions_f_
 maxHitRange_f_
