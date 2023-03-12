@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-12T00:16:10.867Z
+date: 2023-03-12T00:20:54.452Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -43,6 +43,7 @@ Timers and actions that the control the flow of the action logic by triggering e
 
 | Action Type | Documentation | Description |
 | --- | --- | --- |
+| set\_punctual\_state\_timeout | [Set Punctual State Timeout](set_punctual_state_timeout) | Timer that triggers the **punctual_state_timeout** event unless the punctual state is changed before the timer elapses |
 | set\_state\_timeout | [Set State Timeout](set_state_timeout) | Sets up a timer that triggers the **state_timeout** event unless the state is changed before the timer elapses |
 | set\_timer\_t0<br>set\_timer\_t1<br>set\_timer\_t2<br>set\_timer\_t3 | [Set Timer T0-3](set_timer_t0) | Set a timer for a game cycle duration or at a specific Ryzom time that triggers **timer_t0_triggered** events |
 
