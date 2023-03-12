@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T17:05:53.145Z
+date: 2023-03-12T17:06:25.200Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -259,7 +259,7 @@ setAggroListTarget_fs_
 setGroupAggroListTarget_s_
 setManagerAggroListTarget_ss_
 
-### Teleport Function
+### Teleport Functions
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -267,9 +267,7 @@ setManagerAggroListTarget_ss_
 | ()teleportNear(f, f, f, c) | [Teleport Near](teleport_near) | Teleports a player to a specific location and sends notification user events of the teleportation to the specified NPC group |
 | ()teleportPlayer(s, f, f, f, f) | [Teleport Player](teleport_player) | Teleports a player to a specified position with a given heading |
 
-
-
-## Misc Function
+## Misc Functions
 
 Functions which do not relate to the current NPC group context.
 
