@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T13:47:23.469Z
+date: 2023-03-12T13:53:12.447Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -79,7 +79,11 @@ setMaxHP_ff_
 setBotHPScaleByAlias_fs_
 setConditionSuccess_f_
 facing_f_
-setUrl_ss_
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()setUrl(s, s) | [Set URL](set_url) | --- |
+
 
 ### NPC Group Creation
 
