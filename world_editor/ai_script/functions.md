@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T15:16:21.513Z
+date: 2023-03-12T15:19:49.729Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -250,7 +250,7 @@ Functions which do not relate to the current NPC group context.
 | (f)min(f, f) | [Min](min) | Returns the lowest of two values |
 | (f)max(f, f) | [Max](max) | Returns the highest of two values |
 | (f)rndm(f, f) | [Random](rndm) | Generates a random float value within the specified inclusive min and exclusive max bounds |
-floor_f_f
+| (f)floor(f) | [Floor](floor) | Returns the highest integer lower than or equal to a given real value |
 ceil_f_f
 round_f_f
 abs_f_f
