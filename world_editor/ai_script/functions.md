@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T22:54:14.961Z
+date: 2023-03-12T22:57:35.246Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -81,7 +81,11 @@ giveMissionItems_ssc_
 | ()standUp() | [Stand Up](stand_up) | Make the group stand up |
 | ()emote(c, s, s)<br>()emote(s, s)<br>()emote(s) | [Emote](emote) | Launch an emote for a bot or a group of bots |
 
-rename_s_
+#### Event stuff
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()rename(s) | [Rename](rename) | Changes the displayed name of all bots in a group |
 vpx_s_
 
 #### Ring stuff
