@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:51:08.208Z
+date: 2023-03-12T23:51:33.856Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -11,12 +11,6 @@ dateCreated: 2023-03-12T09:18:34.306Z
 # AI Script Functions
 
 Reference list of native functions.
-
-#### Important general purpose
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()import(s) | [Import](import) | Import and execute a script defined in a script rep |
 
 ## NPC Group Functions
 
@@ -310,6 +304,12 @@ setManagerAggroListTarget_ss_
 ## Misc Functions
 
 Functions which do not relate to the current NPC group context.
+
+### General Purpose
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()import(s) | [Import](import) | Import and execute a script defined in a script rep |
 
 ### Math Functions
 | Function | Documentation | Description |
