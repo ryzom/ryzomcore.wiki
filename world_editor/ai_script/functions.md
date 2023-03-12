@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T12:59:11.326Z
+date: 2023-03-12T12:59:39.180Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -17,7 +17,9 @@ Quick reference list of native functions
 ### Spawn
 spawn__
 despawn_f_
-Event handler creation
+
+### Event Handlers
+
 addHpUpTrigger_ff_
 addHpDownTrigger_ff_
 delHpUpTrigger_ff_
