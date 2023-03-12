@@ -2,7 +2,7 @@
 title: Despawn
 description: 
 published: true
-date: 2023-03-12T01:27:26.648Z
+date: 2023-03-12T01:27:40.932Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T14:21:16.089Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-11T14:21:16.089Z
 
 # despawn
 
-This action despawns the bots of the group. By default, the bots are 'softly' removed, which means they stop respawning if they die but they don't despawn until there is a player in visibility range.
+The **despawn** action despawns the bots of the group. By default, the bots are 'softly' removed, which means they stop respawning if they die but they don't despawn until there is a player in visibility range.
 
 You can add the optional **immediately** parameter to force an immediate despawn, regardless of player distance.
 
