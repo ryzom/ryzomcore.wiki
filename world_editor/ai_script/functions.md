@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T21:59:01.174Z
+date: 2023-03-12T22:02:13.302Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -35,8 +35,8 @@ despawn_f_
 | ()setTimer(f, f) | [Set Timer](set_timer) | Sets a timer delay and starts it |
 | ()timerSetRyzomDaytime(f, f, f) | [Timer Set Ryzom Daytime](timer_set_ryzom_daytime) | Sets a timer at a specified hour in Ryzom time and starts it |
 | ()timerDisable(f) | [Timer Disable](timer_disable) | Disable a timer |
+| ()timerSuspend(f) | [Timer Suspend](timer_suspend) | Suspend a timer |
 
-timerSuspend_f_
 timerResume_f_
 timerAdd_ff_
 timerIsEnabled_f_f
