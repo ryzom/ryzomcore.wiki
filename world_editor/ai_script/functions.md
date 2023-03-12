@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T16:44:29.376Z
+date: 2023-03-12T16:46:44.809Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -66,16 +66,20 @@ deactivateEasterEgg_fff_
 receiveMissionItems_ssc_
 giveMissionItems_ssc_
 
-
+#### Ring stuff
 | Function | Documentation | Description |
 | --- | --- | --- |
-| talkTo(s, c) | [Talk To](talk_to) | Adds an entry to the NPC contextual menu allowing a player to talk to the NPC |
+| ()talkTo(s, c) | [Talk To](talk_to) | Adds an entry to the NPC contextual menu allowing a player to talk to the NPC |
 
 
 giveRewardTo_sc_
 giveReward_ssssc_
 
-startWander_f_
+#### (Non-ring regular)
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()startWander(f) | [Start Wander](start_wander) | --- |
+
 startMoving_fff_
 followPlayer_sf_
 
