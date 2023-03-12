@@ -2,14 +2,14 @@
 title: NPC Say
 description: 
 published: true
-date: 2023-03-12T01:36:54.960Z
+date: 2023-03-12T01:52:17.141Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T21:32:44.674Z
 ---
 
 # npc_say
-The npc_say action is similar to the [Say](./say) (**say**) action, but allows specifying which NPC is talking and using literal sentences.
+The **npc_say** action is similar to the [Say](./say) (**say**) action, but allows specifying which NPC is talking and using literal sentences.
 
 ## Parameter Syntax
 ```
