@@ -2,7 +2,7 @@
 title: Send Message
 description: 
 published: true
-date: 2023-03-11T22:15:06.874Z
+date: 2023-03-12T01:48:25.961Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T22:15:06.874Z
@@ -32,3 +32,8 @@ EGS
 12345
 success
 ```
+
+# See also
+
+* [Code](./code): An action that can be used to execute more complex logic and control flow than the other basic action types, including sending messages to external services using built-in functions.
+* [Trigger Event](./trigger_event_0): An action that can be used to trigger custom event handlers on other NPC groups, which can be used in combination with external services to perform more advanced actions.
