@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T17:27:22.698Z
+date: 2023-03-12T17:31:53.900Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -111,19 +111,21 @@ newNpcChildGroup_sss_c
 newNpcChildGroup_sss_
 newNpcChildGroup_sssf_c
 newNpcChildGroup_sssf_
+
 newNpcChildGroupPos_ssff_c
 newNpcChildGroupPos_ssff_
 newNpcChildGroupPos_ssfff_c
 newNpcChildGroupPos_ssfff_
+
 newNpcChildGroupMl_sssf_c
 newNpcChildGroupMl_sssf_
 newNpcChildGroupMl_sssff_c
 newNpcChildGroupMl_sssff_
+
 newNpcChildGroupPosMl_ssfff_c
 newNpcChildGroupPosMl_ssfff_
 newNpcChildGroupPosMl_ssffff_c
 newNpcChildGroupPosMl_ssffff_
-
 
 ### Primitive Lookup
 
