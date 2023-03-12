@@ -2,7 +2,7 @@
 title: Min
 description: 
 published: true
-date: 2023-03-12T11:34:39.482Z
+date: 2023-03-12T12:45:06.051Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T11:34:39.482Z
@@ -11,6 +11,12 @@ dateCreated: 2023-03-12T11:34:39.482Z
 # min
 
 The **min** native AI script function returns the lowest of two values.
+
+## Syntax
+
+```c
+(min_value: f)min(value1: f, value2: f) // min_ff_f
+```
 
 ## Arguments
 
