@@ -2,7 +2,7 @@
 title: Copy Dyn Energy
 description: 
 published: true
-date: 2023-03-12T12:38:48.453Z
+date: 2023-03-12T12:39:07.622Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:49:11.953Z
@@ -28,7 +28,7 @@ The request parameter for this action takes the form of `[family-<family_name>] 
 
 ## Example
     
-```lua
+```c
 ()copyDynEnergy("family-tribu*", SourceIndex , DestinationIndex) 
 ```
 
