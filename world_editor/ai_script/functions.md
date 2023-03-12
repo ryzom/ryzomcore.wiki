@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T19:44:01.696Z
+date: 2023-03-12T19:47:03.156Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -294,8 +294,8 @@ Functions which do not relate to the current NPC group context.
 | (f)ceil(f) | [Ceil](ceil) | Returns the lowest integer higher than or equal to an input value |
 | (f)round(f) | [Round](round) | Rounds the input value to the nearest integer |
 | (f)abs(f) | [Abs](abs) | Returns the absolute value of the input value |
+| (f)sin(f) | [Sin](sin) | Returns the sinus of the input value |
 
-sin_f_f
 asin_f_f
 sinh_f_f
 cos_f_f
