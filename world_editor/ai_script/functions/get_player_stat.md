@@ -2,7 +2,7 @@
 title: Get Player Stat
 description: 
 published: true
-date: 2023-03-12T22:40:54.207Z
+date: 2023-03-12T22:41:10.298Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T22:40:54.207Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-12T22:40:54.207Z
 
 # getPlayerStat
 
-The getPlayerStat function retrieves a specified statistic for a given player.
+The **getPlayerStat** native AI script function retrieves a specified statistic for a given player.
 
 ## Syntax
 
