@@ -2,7 +2,7 @@
 title: Set Named Entity Prop
 description: 
 published: true
-date: 2023-03-12T11:29:42.933Z
+date: 2023-03-12T12:39:46.991Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T11:24:04.223Z
@@ -14,6 +14,13 @@ The **setNamedEntityProp** and **setNamedEntityPropCb** native AI script functio
 
 The difference between the two functions is that **setNamedEntityPropCb** triggers listeners associated with the entity property, while **setNamedEntityProp** does not.
 
+## Syntax
+
+```c
+()setNamedEntityProp(name: s, prop: s, content: s) // setNamedEntityProp_sss_
+()setNamedEntityPropCb(name: s, prop: s, content: s) // setNamedEntityPropCb_sss_
+```
+
 ## Arguments
 
 * **name** *(string)*: The name of the named entity to modify.
@@ -22,7 +29,7 @@ The difference between the two functions is that **setNamedEntityPropCb** trigge
 
 ## Example
 
-```lua
+```c
 ()setNamedEntityProp("Invasion", "state", "Active");
 ()setNamedEntityPropCb("Invasion", "state", "Active");
 ```
