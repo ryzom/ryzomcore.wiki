@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T21:44:48.540Z
+date: 2023-03-12T21:44:55.238Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -33,7 +33,7 @@ despawn_f_
 | ()setEvent(f) | [Set Event](set_event) | Trigger a user event by ID between 0 and 9 |
 | (f)getEventParam(f)<br>(s)getEventParam(f) | [Get Event Param](get_event_param) | Retrieves the content of a parameter passed by an EGS **ai_event** message |
 | ()setTimer(f, f) | [Set Timer](set_timer) | Sets a timer delay and starts it |
-| timerSetRyzomDaytime(f, f, f) | [Timer Set Ryzom Daytime](timer_set_ryzom_daytime) | Sets a timer at a specified hour in Ryzom time and starts it |
+| ()timerSetRyzomDaytime(f, f, f) | [Timer Set Ryzom Daytime](timer_set_ryzom_daytime) | Sets a timer at a specified hour in Ryzom time and starts it |
 
 timerDisable_f_
 timerSuspend_f_
