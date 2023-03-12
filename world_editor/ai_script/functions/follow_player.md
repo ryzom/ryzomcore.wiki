@@ -2,7 +2,7 @@
 title: Follow Player
 description: 
 published: true
-date: 2023-03-12T17:59:33.897Z
+date: 2023-03-12T18:00:51.769Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T17:59:33.897Z
@@ -15,7 +15,7 @@ The followPlayer native AI script function sets the activity of an NPC group to 
 ## Syntax
     
 ```c
-()followPlayer(PlayerEid: s, Radius: f)
+()followPlayer(PlayerEid: s, Radius: f) // followPlayer_sf_
 ```
 
 ## Arguments
