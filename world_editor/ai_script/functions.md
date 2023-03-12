@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T16:03:12.092Z
+date: 2023-03-12T16:09:02.204Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -64,7 +64,13 @@ activateEasterEgg_fffsfff_
 deactivateEasterEgg_fff_
 receiveMissionItems_ssc_
 giveMissionItems_ssc_
-talkTo_sc_
+
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| talkTo(s, c) | [Talk To](talk_to) | --- |
+
+
 giveRewardTo_sc_
 giveReward_ssssc_
 
@@ -245,7 +251,8 @@ setManagerAggroListTarget_ss_
 | Function | Documentation | Description |
 | --- | --- | --- |
 | summonPlayer(f, s) | [Summon Player](summon_player) | Summons a player to a bot by using the player's EntityId and the index of the bot |
-| teleportNear(f, f, f, c) | [Teleport Near](teleport_near) | |
+| teleportNear(f, f, f, c) | [Teleport Near](teleport_near) | Teleports a player to a specific location and sends the notification user events to the specified NPC group |
+
 teleportPlayer_sffff_
 
 ## Misc Function
