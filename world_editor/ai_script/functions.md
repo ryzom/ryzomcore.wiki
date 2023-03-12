@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:02:02.225Z
+date: 2023-03-12T23:02:16.494Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -51,7 +51,6 @@ timerIsSuspended_f_f
 | Function | Documentation | Description |
 | --- | --- | --- |
 | (f)getEventParam(f)<br>(s)getEventParam(f) | [Get Event Param](get_event_param) | Retrieves the content of a parameter passed by an EGS **ai_event** message |
-
 
 postNextState_s_
 moveToZone_ss_
@@ -102,7 +101,6 @@ vpx_s_
 | --- | --- | --- |
 | ()talkTo(s, c) | [Talk To](talk_to) | Adds an entry to the NPC contextual menu allowing a player to talk to the NPC |
 | ()giveReward(s, s, s, s, c) | [Give Reward](give_reward) | Send a reward to a player and notify the specified NPC group |
-
 
 npcSay_css_
 npcSay_ss_
