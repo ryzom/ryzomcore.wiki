@@ -2,7 +2,7 @@
 title: NPC Logic Action Types
 description: 
 published: true
-date: 2023-03-12T00:50:30.226Z
+date: 2023-03-12T00:51:09.472Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -28,7 +28,7 @@ Basic actions that control the flow of the action logic.
 
 ## Behavioural State Flow
 
-An AI state can either be an **npc_zone**, which specifies the movement and activity of the bots, or an **npc_punctual_state**. It can also contains its own event handlers, so bots can have different behaviours depending on their current state.
+An AI state can either be an **npc_zone**, which specifies the movement and activity of the bots, or an **npc_punctual_state**. It can also contains its own event handlers, so bots can have different behaviours depending on their current state. The initial state of an NPC group is their parent.
 
 | Action Type | Documentation | Description |
 | --- | --- | --- |
