@@ -2,7 +2,7 @@
 title: Modify Variable
 description: 
 published: true
-date: 2023-03-11T15:57:13.615Z
+date: 2023-03-12T01:08:57.657Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T15:39:30.481Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-11T15:39:30.481Z
 
 # modify\_variable
 
-This action modifies the value of one of the logic variables.
+The **modify\_variable** action modifies the value of one of the logic variables.
 
 Each group comes with a set of 4 variables with IDs ranging from 0 to 3. Variables are floating point values.
 
@@ -22,7 +22,9 @@ Constant values are floating-point numerical expressions in base 10.
 
 ## Parameter Syntax
 
-`<local_variable | foreign_variable> < = | + | - | * | / > <local_variable | foreign_variable | constant_value>`
+```
+<local_variable | foreign_variable> < = | + | - | * | / > <local_variable | foreign_variable | constant_value>
+```
 
 ## Parameters
 
@@ -37,3 +39,9 @@ This example modifies variable 3 of my_npc_group, incrementing it by 1.
 ```c
 my_npc_group:v3 + 1
 ```
+
+# See also
+
+* [Condition If](./condition_if): A similar action that performs a conditional test on group variables and executes a sub-action if the condition is met. This action can be used in conjunction with `modify_variable`.
+* [Code](./code): An action that executes a block of AI script code. This action can be used for more advanced variable manipulation that cannot be achieved with `modify_variable`.
+* [Random Select](./random_select): An action that executes one of its child actions at random. This action can be useful in combination with `modify_variable` to create randomized behavior.
