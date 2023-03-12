@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T22:13:15.180Z
+date: 2023-03-12T22:13:49.248Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -59,15 +59,9 @@ setPlayerController_ss_
 clearPlayerController_s_
 activateEasterEgg_fffsfff_
 deactivateEasterEgg_fff_
+
 receiveMissionItems_ssc_
 giveMissionItems_ssc_
-
-#### Ring stuff
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()talkTo(s, c) | [Talk To](talk_to) | Adds an entry to the NPC contextual menu allowing a player to talk to the NPC |
-| ()giveReward(s, s, s, s, c) | [Give Reward](give_reward) | Send a reward to a player and notify the specified NPC group |
 
 #### Behaviour Activity State
 
@@ -88,12 +82,20 @@ giveMissionItems_ssc_
 rename_s_
 vpx_s_
 
+#### Ring stuff
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()talkTo(s, c) | [Talk To](talk_to) | Adds an entry to the NPC contextual menu allowing a player to talk to the NPC |
+| ()giveReward(s, s, s, s, c) | [Give Reward](give_reward) | Send a reward to a player and notify the specified NPC group |
+
+
 npcSay_css_
 npcSay_ss_
 
 dssMessage_fsss_
-despawnBotByAlias_s_
 
+despawnBotByAlias_s_
 
 isAlived__f
 setMaxHP_ff_
