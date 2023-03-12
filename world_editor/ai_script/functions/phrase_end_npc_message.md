@@ -2,7 +2,7 @@
 title: Phrase End NPC Message
 description: 
 published: true
-date: 2023-03-12T20:16:34.514Z
+date: 2023-03-12T20:18:42.570Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T20:16:34.514Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-12T20:16:34.514Z
 
 # phraseEndNpcMsg
 
-The phraseEndNpcMsg AI script function is used to send a message with parameters through a bot says. The parameters are taken from the parameter stack created by `phrasePushValue` and `phrasePushString` functions.
+The phraseEndNpcMsg AI script function is used to send a message with parameters through a bot chat bubble. The parameters are taken from the parameter stack created by `phrasePushValue` and `phrasePushString` functions.
 
 ## Syntax
   
