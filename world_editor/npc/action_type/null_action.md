@@ -2,7 +2,7 @@
 title: Null Action
 description: 
 published: true
-date: 2023-03-12T01:12:15.931Z
+date: 2023-03-12T01:12:35.681Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T15:47:31.901Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-11T15:47:31.901Z
 
 # null_action
 
-Does nothing.
+The **null_action** action does nothing.
 
 Can be used with [Random Select](./random_select) to create actions that are not always executed.
 
