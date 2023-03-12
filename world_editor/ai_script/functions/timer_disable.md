@@ -2,7 +2,7 @@
 title: Timer Disable
 description: 
 published: true
-date: 2023-03-12T21:58:15.930Z
+date: 2023-03-12T21:58:29.724Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T21:58:15.930Z
@@ -16,7 +16,7 @@ The **timerDisable** native AI script function is used to disable a timer.
 
 ```c
 ()timerDisable(timerId: f) // timerDisable_f_
-```c
+```
 
 ## Arguments
 
