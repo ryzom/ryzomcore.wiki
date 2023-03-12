@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T22:57:35.246Z
+date: 2023-03-12T23:01:04.833Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -14,14 +14,29 @@ Reference list of native functions.
 
 ## NPC Group Functions
 
-### Spawn
+### Spawn and Despawn
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()spawn() | [Spawn](spawn) | Spawn the current group |
 
 despawn_f_
 
-### Event Handlers
+### General Purpose Timers and Event Triggers
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()setEvent(f) | [Set Event](set_event) | Trigger a user event by ID between 0 and 9 |
+| ()setTimer(f, f) | [Set Timer](set_timer) | Sets a timer delay and starts it |
+| ()timerSetRyzomDaytime(f, f, f) | [Timer Set Ryzom Daytime](timer_set_ryzom_daytime) | Sets a timer at a specified hour in Ryzom time and starts it |
+| ()timerDisable(f) | [Timer Disable](timer_disable) | Disable a timer |
+| ()timerSuspend(f) | [Timer Suspend](timer_suspend) | Suspend a timer |
+| ()timerResume(f) | [Timer Resume](timer_resume) | Resume a timer |
+| ()timerAdd(f, f) | [Timer Add](timer_add) | Extend a timer by adding a time delta |
+| (f)timerIsEnabled(f) | [Timer Is Enabled](timer_is_enabled) | Resume a timer |
+
+timerIsSuspended_f_f
+
+### Specialized Event Handlers
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()addHpUpTrigger(f, f)<br>()addHpUpTrigger(f, s) | [Add HP Up Trigger](add_hp_up_trigger) | Register a user event or script function to trigger when a bot's HP level increases and crosses a threshold |
@@ -33,17 +48,8 @@ despawn_f_
 
 | Function | Documentation | Description |
 | --- | --- | --- |
-| ()setEvent(f) | [Set Event](set_event) | Trigger a user event by ID between 0 and 9 |
 | (f)getEventParam(f)<br>(s)getEventParam(f) | [Get Event Param](get_event_param) | Retrieves the content of a parameter passed by an EGS **ai_event** message |
-| ()setTimer(f, f) | [Set Timer](set_timer) | Sets a timer delay and starts it |
-| ()timerSetRyzomDaytime(f, f, f) | [Timer Set Ryzom Daytime](timer_set_ryzom_daytime) | Sets a timer at a specified hour in Ryzom time and starts it |
-| ()timerDisable(f) | [Timer Disable](timer_disable) | Disable a timer |
-| ()timerSuspend(f) | [Timer Suspend](timer_suspend) | Suspend a timer |
-| ()timerResume(f) | [Timer Resume](timer_resume) | Resume a timer |
-| ()timerAdd(f, f) | [Timer Add](timer_add) | Extend a timer by adding a time delta |
 
-timerIsEnabled_f_f
-timerIsSuspended_f_f
 
 postNextState_s_
 moveToZone_ss_
