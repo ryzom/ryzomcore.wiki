@@ -2,13 +2,15 @@
 title: AI Script
 description: 
 published: true
-date: 2023-03-12T00:27:20.332Z
+date: 2023-03-12T09:17:31.562Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T10:46:13.681Z
 ---
 
 # AI Script Reference
+
+<!-- move this to worldeditr/ai_script and simplify this doc to just doc on the code action refering to the ai script doc -->
 
 ## General Information
 
