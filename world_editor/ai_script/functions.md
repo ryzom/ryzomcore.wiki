@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T21:29:23.256Z
+date: 2023-03-12T21:32:57.791Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -153,7 +153,7 @@ setActivity_s_
 | ()setDynEnergy(s, f, f) | [Set Dyn Energy](set_dyn_energy) | Set energy values on an index, on all groups matching the specified request |
 | ()copyDynEnergy(s, f, f) | [Copy Dyn Energy](copy_dyn_energy) | Copy energy values from one index to another on groups that match a specified request |
 
-#### Attackable and aggro states
+#### Attackable and aggro states, eat and rest modes, spawn options
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()setAggro(f, f) | [Set Aggro](set_aggro) | Set the aggro range and update period of the current group |
@@ -163,15 +163,11 @@ setActivity_s_
 | ()setBotAttackable(f) | [Set Bot Attackable](set_bot_attackable) | Set whether the group is attackable by bots or not |
 | ()setFactionAttackableAbove(s, f, f) | [Set Faction Attackable Above](set_faction_attackable_above) | Set the attackable status of a group based on player faction fame threshold |
 | ()setFactionAttackableBelow(s, f, f) | [Set Faction Attackable Below](set_faction_attackable_below) | Makes a group attackable by players with negative fame for a specific faction |
-
-#### Eat and rest and alert mode stuff
-| Function | Documentation | Description |
-| --- | --- | --- |
 | ()setMode(s) | [Set Mode](set_mode) | Sets the mode of every bot of a group |
+| ()setDespawnTime(f) | [Set Despawn Time](set_despawn_time) | Set the time before the current group is despawned |
 
 
 
-setDespawnTime_f_
 setRespawnTime_f_
 setAutoSpawn_f_
 setFactionProp_ss_
