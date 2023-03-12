@@ -2,7 +2,7 @@
 title: Say
 description: 
 published: true
-date: 2023-03-12T01:39:56.718Z
+date: 2023-03-12T01:40:21.620Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T21:15:27.518Z
@@ -14,14 +14,14 @@ The **say** action causes the first bot of the group to say something.
 
 # Parameter Syntax
 ```
-[tell|say|shout|universe|escort]: <phrase_id>
+tell|say|shout|universe|escort: <phrase_id>
 ```
 ```
 <phrase_id>
 ```
 
 # Parameters
-* \[**tell**|**say**|**shout**|**universe**|**escort**\]: *(Optional)* The mode in which the message is sent. Default is **say**.
+* **tell**|**say**|**shout**|**universe**|**escort**: *(Optional)* The mode in which the message is sent. Default is **say**.
   * **tell**: Sends the message to the only player who has just targeted or followed the bot. This mode can only be used under a **player_target_npc** or **player_follow_npc** event.
   * **say**: Sends the message to nearby players.
   * **shout**: Sends the message as shouting to nearby players within a larger area.
