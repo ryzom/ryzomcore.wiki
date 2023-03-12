@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T16:46:44.809Z
+date: 2023-03-12T16:47:12.858Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -78,7 +78,7 @@ giveReward_ssssc_
 #### (Non-ring regular)
 | Function | Documentation | Description |
 | --- | --- | --- |
-| ()startWander(f) | [Start Wander](start_wander) | --- |
+| ()startWander(f) | [Start Wander](start_wander) | Set activity to wander in current position |
 
 startMoving_fff_
 followPlayer_sf_
