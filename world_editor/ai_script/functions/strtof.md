@@ -2,7 +2,7 @@
 title: String to Float
 description: 
 published: true
-date: 2023-03-12T11:52:01.201Z
+date: 2023-03-12T11:52:23.998Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T11:52:01.201Z
@@ -53,4 +53,4 @@ This example code calls the **strtof** function with a string variable `$str` an
     (val, isfloat, isfull)strtof($str);
 ```
 
-This example code calls the **strtof**function with a string variable `$str` and returns the converted value as a float, as well as two booleans indicating whether the input string contained a value and whether it only contained the converted value.
+This example code calls the **strtof** function with a string variable `$str` and returns the converted value as a float, as well as two booleans indicating whether the input string contained a value and whether it only contained the converted value.
