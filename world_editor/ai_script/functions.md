@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:15:36.037Z
+date: 2023-03-12T23:18:57.832Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -18,8 +18,7 @@ Reference list of native functions.
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()spawn() | [Spawn](spawn) | Spawn the current group |
-
-despawn_f_
+| ()despawn(f) | [Despawn](despawn) | Despawn the current group |
 
 ### General Purpose Timers and Event Triggers
 
@@ -50,6 +49,8 @@ despawn_f_
 | Function | Documentation | Description |
 | --- | --- | --- |
 | (f)getEventParam(f)<br>(s)getEventParam(f) | [Get Event Param](get_event_param) | Retrieves the content of a parameter passed by an EGS **ai_event** message |
+
+<!-- //////////////////////////////////// -->
 
 postNextState_s_
 moveToZone_ss_
@@ -92,6 +93,10 @@ giveMissionItems_ssc_
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()rename(s) | [Rename](rename) | Changes the displayed name of all bots in a group |
+
+
+<!-- //////////////////////////////////// -->
+
 vpx_s_
 
 #### Ring stuff
@@ -101,6 +106,8 @@ vpx_s_
 | ()talkTo(s, c) | [Talk To](talk_to) | Adds an entry to the NPC contextual menu allowing a player to talk to the NPC |
 | ()giveReward(s, s, s, s, c) | [Give Reward](give_reward) | Send a reward to a player and notify the specified NPC group |
 | ()npcSay(s, s)<br>()npcSay(c, s, s) | [NPC Say](npc_say) | Make an NPC say a text in chat |
+
+<!-- //////////////////////////////////// -->
 
 dssMessage_fsss_
 
@@ -117,7 +124,6 @@ setConditionSuccess_f_
 | --- | --- | --- |
 | ()facing(f)<br>()facing(c, s, c, s) | [Facing](facing) | Make all NPCs in a group face a certain direction or make one NPC turn and face another NPC |
 | ()setUrl(s, s) | [Set URL](set_url) | Sets the name and URL of an action in the bot's right-click context menu |
-
 
 ### NPC Group Creation
 
@@ -150,6 +156,8 @@ setConditionSuccess_f_
 
 ### NPC Group Parameters
 
+<!-- //////////////////////////////////// -->
+
 getMidPos__ff
 getStateName__s
 setActivity_s_
@@ -173,7 +181,7 @@ setActivity_s_
 | ()setMode(s) | [Set Mode](set_mode) | Sets the mode of every bot of a group |
 | ()setDespawnTime(f) | [Set Despawn Time](set_despawn_time) | Set the time before the current group is despawned |
 
-
+<!-- //////////////////////////////////// -->
 
 setRespawnTime_f_
 setAutoSpawn_f_
@@ -198,6 +206,8 @@ clearBotChat__
 | --- | --- | --- |
 | ()setSheet(s) | [Set Sheet](set_sheet) | Change the sheet of a creature |
 | ()setClientSheet(s) | [Set Client Sheet](set_client_sheet) | Change the client sheet of a creature to affect its visual appearance |
+
+<!-- //////////////////////////////////// -->
 
 setHealer_f_
 
@@ -247,6 +257,8 @@ dataSave__
 | (f)isPlayerAlived(s) | [Is Player Alived](is_player_alived) | Checks if a player is alive based on their entity ID |
 | (f)getPlayerStat(s, s) | [Get Player Stat](get_player_stat) | Retrieve a specific player stat given a player EntityId and the stat name |
 
+<!-- //////////////////////////////////// -->
+
 getPlayerDistance_fs_f
 getCurrentPlayerEid__s
 
@@ -259,6 +271,8 @@ queryEgs_ssscfs_
 | --- | --- | --- |
 | (f)getBotIndex(s) | [Get Bot Index](get_bot_index) | Get the bot index in the group by its entity ID |
 | (s)getBotEid(f) | [Get Bot Eid](get_bot_eid) | Get the bot's entity ID by its index in the group |
+
+<!-- //////////////////////////////////// -->
 
 getCurrentSpeakerEid__s
 getBotIndexByName_s_f
@@ -307,6 +321,8 @@ Functions which do not relate to the current NPC group context.
 | (f)cos(f) | [Cos](cos) | Returns the cosine of an input value |
 | (f)acos(f) | [Acos](acos) | Returns the arccosine of an input value |
 
+<!-- //////////////////////////////////// -->
+
 cosh_f_f
 tan_f_f
 atan_f_f
@@ -322,6 +338,8 @@ substr_sff_s
 | --- | --- | --- |
 | (f)strtof(s)<br>(f, f)strtof(s)<br>(f, f, f)strtof(s) | [String to Float](strtof) | Convert a string to a float |
 import_s_
+
+<!-- //////////////////////////////////// -->
 
 ### NeL Variables
 setNelVar_sf_
@@ -369,6 +387,8 @@ setOupostMode_ss_
 | Function | Documentation | Description |
 | --- | --- | --- |
 | setScenarioPoints(f, f) | [Set Scenario Points](set_scenario_points) | Calls the DSS function `CAnimationModule::setScenarioPoints` |
+
+<!-- //////////////////////////////////// -->
 
 startScenarioTiming_f_
 endScenarioTiming_f_
