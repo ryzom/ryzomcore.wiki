@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T18:03:29.338Z
+date: 2023-03-12T18:11:08.702Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -109,11 +109,7 @@ setConditionSuccess_f_
 | --- | --- | --- |
 | (c)newNpcChildGroup(s, s, s)<br>()newNpcChildGroup(s, s, s)<br>(c)newNpcChildGroup(s, s, s, f)<br>()newNpcChildGroup(s, s, s, f) | [New NPC Child Group](new_npc_child_group) | Creates a dynamic NPC group with a parent/children relation |
 | (c)newNpcChildGroupPos(s, s, f, f)<br>()newNpcChildGroupPos(s, s, f, f)<br>(c)newNpcChildGroupPos(s, s, f, f, f)<br>()newNpcChildGroupPos(s, s, f, f, f) | [New NPC Child Group Pos](new_npc_child_group_pos) | Create a dynamic NPC group with a parent/children relation based on the provided position |
-
-newNpcChildGroupMl_sssf_c
-newNpcChildGroupMl_sssf_
-newNpcChildGroupMl_sssff_c
-newNpcChildGroupMl_sssff_
+| (c)newNpcChildGroupMl(s, s, s, f)<br>()newNpcChildGroupMl(s, s, s, f)<br>(c)newNpcChildGroupMl(s, s, s, f, f)<br>()newNpcChildGroupMl(s, s, s, f, f) | [New NPC Child Group Multilevel](new_npc_child_group_ml) | Creates a multilevel dynamic NPC group with a parent/children relation |
 
 newNpcChildGroupPosMl_ssfff_c
 newNpcChildGroupPosMl_ssfff_
