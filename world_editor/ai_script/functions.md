@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T19:47:03.156Z
+date: 2023-03-12T19:59:40.589Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -219,9 +219,9 @@ dataSave__
 | --- | --- | --- |
 | ()phraseBegin() | [Phrase Begin](phrase_begin) | Clears the parameters stack used when creating a customized message via other phrase functions |
 | ()phrasePushValue(s, f) | [Phrase Push Value](phrase_push_value) | Push a numeric value onto the parameter stack used for creating customized messages |
+| ()phrasePushString(s, s) | [Phrase Push String](phrase_push_string) | Push a value as a string on the parameter stack |
 
 
-phrasePushString_ss_
 phraseEndNpcMsg_fss_
 phraseEndSystemMsg_fss_
 phraseEndEmoteMsg_fs_
