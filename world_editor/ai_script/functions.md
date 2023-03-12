@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T10:04:00.724Z
+date: 2023-03-12T11:19:44.807Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -157,6 +157,9 @@ teleportPlayer_sffff_
 summonPlayer_fs_
 Misc function (not related to current group)
 Math functions
+| Function | Documentation | Description |
+| --- | --- | --- |
+| (f)clamp(f, f, f) | [Clamp](clamp) | Restricts a value between two limits and returns the clamped value |
 clamp_fff_f
 min_ff_f
 max_ff_f
