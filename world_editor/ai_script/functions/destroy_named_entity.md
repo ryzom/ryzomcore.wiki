@@ -2,7 +2,7 @@
 title: Destroy Named Entity
 description: 
 published: true
-date: 2023-03-12T12:02:17.910Z
+date: 2023-03-12T12:41:23.418Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T12:02:17.910Z
@@ -11,6 +11,12 @@ dateCreated: 2023-03-12T12:02:17.910Z
 # destroyNamedEntity
 
 The **destroyNamedEntity** native AI script function is used to destroy a named entity.
+
+## Syntax
+
+```c
+()destroyNamedEntity(name: s) // destroyNamedEntity_s_
+```
 
 ## Arguments
 
