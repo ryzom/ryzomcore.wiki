@@ -2,7 +2,7 @@
 title: String to Float
 description: 
 published: true
-date: 2023-03-12T11:52:23.998Z
+date: 2023-03-12T12:43:42.730Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T11:52:01.201Z
@@ -11,6 +11,14 @@ dateCreated: 2023-03-12T11:52:01.201Z
 # strtof
 
 The **strtof** native AI script function is used to convert a string to a float. There are three different versions of this function available, depending on the desired output values.
+
+## Syntax
+
+```c
+(value: f)strtof(string: s) // strtof_s_f
+(value: f, isfloat: f)strtof(string: s) // strtof_s_ff
+(value: f, isfloat: f, isfull: f)strtof(string: s) // strtof_s_fff
+```
 
 ## Arguments
 
@@ -37,20 +45,20 @@ The return values of the **strtof** function depend on which version of the func
 
 ## Examples
 
-```lua
+```c
 (val)strtof($str);
 ```
 
 This example code calls the **strtof** function with a string variable `$str` and returns the converted value as a float.
     
-```lua
-    (val, isfloat)strtof($str);
+```c
+(val, isfloat)strtof($str);
 ```
 
 This example code calls the **strtof** function with a string variable `$str` and returns the converted value as a float, as well as a boolean indicating whether the input string contained a value.
     
-```lua
-    (val, isfloat, isfull)strtof($str);
+```c
+(val, isfloat, isfull)strtof($str);
 ```
 
 This example code calls the **strtof** function with a string variable `$str` and returns the converted value as a float, as well as two booleans indicating whether the input string contained a value and whether it only contained the converted value.
