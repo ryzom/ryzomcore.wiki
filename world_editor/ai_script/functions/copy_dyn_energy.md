@@ -2,7 +2,7 @@
 title: Copy Dyn Energy
 description: 
 published: true
-date: 2023-03-12T09:49:11.953Z
+date: 2023-03-12T12:38:48.453Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:49:11.953Z
@@ -13,6 +13,12 @@ dateCreated: 2023-03-12T09:49:11.953Z
 The **copyDynEnergy** native AI script function is used to copy energy values from one index to another on all groups that match a specified request. Valid index values for this action are integers between 0 and 3\.
 
 The request parameter for this action takes the form of `[family-<family_name>] [cellZone-<cellzone_name>]`. It is possible to use wildcards (? and \*) in the family and cellzone names.
+
+## Syntax
+
+```c
+()copyDynEnergy(Request: s, IndexSrc: f, IndexDst: f) // copyDynEnergy_sff_
+```
 
 ## Arguments
 
