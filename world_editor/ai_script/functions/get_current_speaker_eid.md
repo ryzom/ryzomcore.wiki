@@ -2,7 +2,7 @@
 title: Get Current Speaker EId
 description: 
 published: true
-date: 2023-03-12T23:38:47.263Z
+date: 2023-03-12T23:38:58.165Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T23:38:47.263Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-12T23:38:47.263Z
 
 # getCurrentSpeakerEid
 
-The getCurrentSpeakerEid native AI script function gets the EntityId of the bot at which the player is clicking at.
+The **getCurrentSpeakerEid** native AI script function gets the EntityId of the bot at which the player is clicking at.
 
 > This function is only valid when called from a `player_target_npc` event.
 {.is-warning}
