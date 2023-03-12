@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T13:53:12.447Z
+date: 2023-03-12T13:56:22.508Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -82,7 +82,7 @@ facing_f_
 
 | Function | Documentation | Description |
 | --- | --- | --- |
-| ()setUrl(s, s) | [Set URL](set_url) | --- |
+| ()setUrl(s, s) | [Set URL](set_url) | Sets the name and URL of an action in the bot's right-click context menu |
 
 
 ### NPC Group Creation
