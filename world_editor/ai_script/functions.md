@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T22:13:49.248Z
+date: 2023-03-12T22:14:15.419Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -42,7 +42,6 @@ timerAdd_ff_
 timerIsEnabled_f_f
 timerIsSuspended_f_f
 
-dssStartAct_ff_
 postNextState_s_
 moveToZone_ss_
 waitInZone_s_
@@ -94,6 +93,8 @@ npcSay_css_
 npcSay_ss_
 
 dssMessage_fsss_
+
+dssStartAct_ff_
 
 despawnBotByAlias_s_
 
