@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T22:43:26.027Z
+date: 2023-03-12T22:44:10.250Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -235,7 +235,7 @@ dataSave__
 | Function | Documentation | Description |
 | --- | --- | --- |
 | (f)isPlayerAlived(s) | [Is Player Alived](is_player_alived) | Checks if a player is alive based on their entity ID |
-| (f)getPlayerStat(s, s) | [Get Player Stat](get_player_stat) | |
+| (f)getPlayerStat(s, s) | [Get Player Stat](get_player_stat) | Retrieve a specific player stat given a player EntityId and the stat name |
 
 getPlayerDistance_fs_f
 getCurrentPlayerEid__s
