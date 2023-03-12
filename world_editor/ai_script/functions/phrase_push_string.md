@@ -2,7 +2,7 @@
 title: Phrase Push String
 description: 
 published: true
-date: 2023-03-12T19:57:36.101Z
+date: 2023-03-12T19:58:07.764Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T19:53:50.411Z
@@ -52,4 +52,4 @@ phrasePushString(paramType: s, value: s) // phrasePushString_ss_
 ()phraseEndSystemMsg(0, "say", "PHRASE_WITH_SOME_PARAMETERS");
 ```
 
-This example code gets the current player's entityId and a bot's entityId and then pushes various types of values as strings on the parameter stack using the `phrasePushString` function. Finally, it ends a system message with the `phraseEndSystemMsg` function.
+In this example code, the phraseBegin function is called to clear the parameter stack, and then several values are pushed onto the stack using phrasePushValue and phrasePushString. Finally, the phraseEndSystemMsg function is called to end the system message with the specified parameters.
