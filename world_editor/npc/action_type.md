@@ -2,7 +2,7 @@
 title: NPC Logic Action Types
 description: 
 published: true
-date: 2023-03-12T01:01:05.903Z
+date: 2023-03-12T01:54:38.031Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -10,7 +10,9 @@ dateCreated: 2023-03-11T13:46:55.145Z
 
 # Available Action Types
 
-Below are all the available action types in the NPC system.
+The NPC logic system provides a variety of action types for controlling the behavior of NPCs in Ryzom Core. These actions include logic action flow, behavioral state flow, timers and event triggers, behavioral actions, activity state, general-purpose actions, and special-purpose actions. Each action type is documented with a description of its functionality and usage.
+
+Below are all the available action types in the NPC logic system.
 
 ## Logic Action Flow
 
