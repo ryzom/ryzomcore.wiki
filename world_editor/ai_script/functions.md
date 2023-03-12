@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T22:45:55.833Z
+date: 2023-03-12T22:50:25.103Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -15,7 +15,10 @@ Reference list of native functions.
 ## NPC Group Functions
 
 ### Spawn
-spawn__
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()spawn() | [Spawn](spawn) | Spawn the current group |
+
 despawn_f_
 
 ### Event Handlers
@@ -294,8 +297,8 @@ Functions which do not relate to the current NPC group context.
 | (f)sin(f) | [Sin](sin) | Returns the sinus of the input value |
 | (f)asin(f) | [Asin](asin) | Returns the arcsine of an input value |
 | (f)sinh(f) | [Sinh](sinh) | Returns the hyperbolic sinus of an input value |
+| (f)cos(f) | [Cos](cos) | Returns the cosine of an input value |
 
-cos_f_f
 acos_f_f
 cosh_f_f
 tan_f_f
