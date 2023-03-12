@@ -2,7 +2,7 @@
 title: Set Flags on Dyn Zones
 description: 
 published: true
-date: 2023-03-12T01:46:07.608Z
+date: 2023-03-12T01:46:15.120Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T23:04:53.815Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-11T23:04:53.815Z
 
 # set_flags_on_dyn_zones
 
-The `set_flags_on_dyn_zone` action sets the flags described in parameters on the cell under the current state node.
+The **set_flags_on_dyn_zone** action sets the flags described in parameters on the cell under the current state node.
 
 These flags override the default flags edited under World Editor, and will be removed at the next state transition.
 
