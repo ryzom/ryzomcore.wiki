@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T20:27:05.571Z
+date: 2023-03-12T20:39:07.086Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -80,11 +80,7 @@ giveReward_ssssc_
 | --- | --- | --- |
 | ()sitDown() | [Sit Down](sit_down) | Make the group sit down |
 | ()standUp() | [Stand Up](stand_up) | Make the group stand up |
-
-
-emote_css_
-emote_ss_
-emote_s_
+| ()emote(c, s, s)<br>()emote(s, s)<br>()emote(s) | [Emote](emote) | Launch an emote for a bot or a group of bots |
 
 rename_s_
 vpx_s_
