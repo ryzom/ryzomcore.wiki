@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T15:19:49.729Z
+date: 2023-03-12T15:21:25.424Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -88,7 +88,6 @@ npcSay_ss_
 dssMessage_fsss_
 despawnBotByAlias_s_
 
-teleportNear_fffc_
 
 isAlived__f
 setMaxHP_ff_
@@ -236,6 +235,8 @@ setGroupAggroListTarget_s_
 setManagerAggroListTarget_ss_
 
 ### Teleport Functions
+
+teleportNear_fffc_
 teleportPlayer_sffff_
 summonPlayer_fs_
 
