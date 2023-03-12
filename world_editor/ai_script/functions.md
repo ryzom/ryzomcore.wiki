@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T13:56:22.508Z
+date: 2023-03-12T14:01:19.440Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -70,15 +70,36 @@ receiveMissionItems_ssc_
 giveMissionItems_ssc_
 talkTo_sc_
 giveRewardTo_sc_
+giveReward_ssssc_
+
+startWander_f_
+startMoving_fff_
+followPlayer_sf_
 
 sitDown__
 standUp__
+
+emote_css_
+emote_ss_
+emote_s_
+
+rename_s_
+vpx_s_
+
+npcSay_css_
+npcSay_ss_
+
+dssMessage_fsss_
+despawnBotByAlias_s_
+
+teleportNear_fffc_
 
 isAlived__f
 setMaxHP_ff_
 setBotHPScaleByAlias_fs_
 setConditionSuccess_f_
 facing_f_
+facing_cscs_
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -156,6 +177,9 @@ removePersistentProfileParameter_s_
 setSheet_s_
 setClientSheet_s_
 setHealer_f_
+
+ignoreOffensiveActions_f_
+maxHitRange_f_
 
 ### Phrase management
 
@@ -298,3 +322,10 @@ debug_f_
 getOutpostStateName__s
 isOutpostTribeOwner__f
 isOutpostGuildOwner__f
+setOupostMode_ss_
+
+### Scenario
+
+setScenarioPoints_ff_
+startScenarioTiming_f_
+endScenarioTiming_f_
