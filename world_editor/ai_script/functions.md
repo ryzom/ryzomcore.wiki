@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T13:39:42.657Z
+date: 2023-03-12T13:47:23.469Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -71,16 +71,35 @@ giveMissionItems_ssc_
 talkTo_sc_
 giveRewardTo_sc_
 
+sitDown__
+standUp__
+
+isAlived__f
+setMaxHP_ff_
+setBotHPScaleByAlias_fs_
+setConditionSuccess_f_
+facing_f_
+setUrl_ss_
+
 ### NPC Group Creation
 
+newNpcChildGroup_sss_c
 newNpcChildGroup_sss_
+newNpcChildGroup_sssf_c
 newNpcChildGroup_sssf_
+newNpcChildGroupPos_ssff_c
 newNpcChildGroupPos_ssff_
+newNpcChildGroupPos_ssfff_c
 newNpcChildGroupPos_ssfff_
+newNpcChildGroupMl_sssf_c
 newNpcChildGroupMl_sssf_
+newNpcChildGroupMl_sssff_c
 newNpcChildGroupMl_sssff_
+newNpcChildGroupPosMl_ssfff_c
 newNpcChildGroupPosMl_ssfff_
+newNpcChildGroupPosMl_ssffff_c
 newNpcChildGroupPosMl_ssffff_
+
 
 ### Primitive Lookup
 
@@ -92,6 +111,8 @@ getNeighbourZoneWithFlags_sss_s
 getNeighbourZoneWithFlags_ssss_s
 getNearestZoneWithFlags_ffss_s
 getNearestZoneWithFlags_ffsss_s
+getNearestZoneWithFlagsStrict_ffsss_s
+getNearestZoneWithFlagsStrict_ffss_s
 
 ### NPC Group Parameters
 
@@ -123,6 +144,15 @@ removeProfileParameter_s_
 addBotChat_s_
 clearBotChat__
 
+addPersistentProfileParameter_s_
+addPersistentProfileParameter_ss_
+addPersistentProfileParameter_sf_
+removePersistentProfileParameter_s_
+
+setSheet_s_
+setClientSheet_s_
+setHealer_f_
+
 ### Phrase management
 
 setSimplePhrase_ss_
@@ -137,7 +167,7 @@ dataSave__
 
 ## Boss Functions
 
-### Phrases
+### Custom Phrases
 
 phraseBegin__
 phrasePushValue_sf_
@@ -161,7 +191,9 @@ getPlayerDistance_fs_f
 getCurrentPlayerEid__s
 queryEgs_sscfs_
 queryEgs_ssscfs_
-Infos on bot
+
+### Bot Info
+
 getBotIndex_s_f
 getBotEid_f_s
 getCurrentSpeakerEid__s
@@ -170,6 +202,7 @@ isGroupAlived__f
 isBotAlived_f_f
 
 ### Aggro Functions
+
 getCurrentPlayerAggroListTarget_f_s
 getRandomPlayerAggroListTarget_f_s
 getAggroListElement_ff_s
@@ -177,10 +210,12 @@ getAggroListSize_f_f
 setAggroListTarget_fs_
 setGroupAggroListTarget_s_
 setManagerAggroListTarget_ss_
+
 setAggro_ff_
 setCanAggro_f_
 clearAggroList__
-Teleport Functions
+
+### Teleport Functions
 teleportPlayer_sffff_
 summonPlayer_fs_
 
@@ -253,3 +288,9 @@ debug_s_
 warning_f_
 info_f_
 debug_f_
+
+### Outpost
+
+getOutpostStateName__s
+isOutpostTribeOwner__f
+isOutpostGuildOwner__f
