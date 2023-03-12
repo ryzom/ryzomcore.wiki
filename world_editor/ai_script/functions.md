@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T17:41:21.249Z
+date: 2023-03-12T17:43:15.239Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -130,10 +130,13 @@ newNpcChildGroupPosMl_ssffff_
 
 getGroupTemplateWithFlags_ss_s
 getGroupTemplateWithFlags_sss_s
+
 getZoneWithFlags_sss_s
 getZoneWithFlags_ssss_s
+
 getNeighbourZoneWithFlags_sss_s
 getNeighbourZoneWithFlags_ssss_s
+
 getNearestZoneWithFlags_ffss_s
 getNearestZoneWithFlags_ffsss_s
 getNearestZoneWithFlagsStrict_ffsss_s
