@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T21:54:25.833Z
+date: 2023-03-12T21:55:47.895Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -122,8 +122,7 @@ setConditionSuccess_f_
 | (s)getGroupTemplateWithFlags(s, s)<br>(s)getGroupTemplateWithFlags(s, s, s) | [Get Group Template With Flags](get_group_template_with_flags) | Get a randomly chosen group template name that matches specified flags |
 | (s)getZoneWithFlags(s, s, s)<br>(s)getZoneWithFlags(s, s, s, s) | [Get Zone With Flags](get_zone_with_flags) | Selects a zone based on a set of flags and returns the name of the selected zone |
 | (s)getNeighbourZoneWithFlags(s, s, s)<br>(s)getNeighbourZoneWithFlags(s, s, s, s) | [Get Neighbour Zone With Flags](get_neighbour_zone_with_flags) | Returns the name of a zone matching the specified flags in the current or neighbouring cells |
-
-| (s)getNearestZoneWithFlags(f, f, s, s)<br>(s)getNearestZoneWithFlags(f, f, s, s, s)<br>(s)getNearestZoneWithFlagsStrict(f, f, s, s)<br>(s)getNearestZoneWithFlagsStrict(f, f, s, s, s) | [Get Nearest Zone With Flags](get_nearest_zone_with_flags) | --- |
+| (s)getNearestZoneWithFlags(f, f, s, s)<br>(s)getNearestZoneWithFlags(f, f, s, s, s)<br>(s)getNearestZoneWithFlagsStrict(f, f, s, s)<br>(s)getNearestZoneWithFlagsStrict(f, f, s, s, s) | [Get Nearest Zone With Flags](get_nearest_zone_with_flags) | Return the zone nearest to a specified point that matches a set of specified criteria, with or without considering the zone's free space |
 
 ### Named Entities
 
