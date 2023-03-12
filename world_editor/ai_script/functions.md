@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T13:04:27.617Z
+date: 2023-03-12T13:08:29.994Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -19,7 +19,7 @@ spawn__
 despawn_f_
 
 ### Event Handlers
-
+[Add HP Up Trigger](add_hp_up_trigger) 
 addHpUpTrigger_ff_
 addHpDownTrigger_ff_
 delHpUpTrigger_ff_
