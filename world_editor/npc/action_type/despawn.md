@@ -2,7 +2,7 @@
 title: Despawn
 description: 
 published: true
-date: 2023-03-12T01:27:40.932Z
+date: 2023-03-12T01:27:54.437Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T14:21:16.089Z
@@ -22,7 +22,7 @@ You can add the optional **immediately** parameter to force an immediate despawn
 
 ## Parameters
 
-* \[**immediately**\]: *(Option)* Forces all creatures to despawn immediately.
+* \[**immediately**\]: *(Flag)* Forces all creatures to despawn immediately.
 
 # See also
 
