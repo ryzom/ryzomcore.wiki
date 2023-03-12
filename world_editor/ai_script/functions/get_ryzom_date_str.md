@@ -2,7 +2,7 @@
 title: Get Ryzom Date String
 description: 
 published: true
-date: 2023-03-12T17:21:31.369Z
+date: 2023-03-12T17:23:43.490Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T17:13:10.492Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-12T17:13:10.492Z
 
 # getRyzomDateStr
 
-The **getRyzomDateStr** native AI script function gets the Ryzom date as a string.
+The **getRyzomDateStr** native AI script function gets the Ryzom date as a string for debugging purposes.
 
 The format of the Ryzom date string returned by the **getRyzomDateStr** function is as follows:
     
