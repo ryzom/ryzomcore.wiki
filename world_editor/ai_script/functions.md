@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T12:52:38.329Z
+date: 2023-03-12T12:59:11.326Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -11,7 +11,10 @@ dateCreated: 2023-03-12T09:18:34.306Z
 # AI Script Functions
 
 Quick reference list of native functions
-Spawn/despawn
+
+## NPC Group Functions
+
+### Spawn
 spawn__
 despawn_f_
 Event handler creation
@@ -27,7 +30,9 @@ addNamedEntityListener_ssf_
 delNamedEntityListener_ssf_
 addNamedEntityListener_sss_
 delNamedEntityListener_sss_
-Actions
+
+### Actions
+
 setEvent_f_
 getEventParam_f_f
 getEventParam_f_s
@@ -60,7 +65,9 @@ receiveMissionItems_ssc_
 giveMissionItems_ssc_
 talkTo_sc_
 giveRewardTo_sc_
-Group creation
+
+### NPC Group Creation
+
 newNpcChildGroup_sss_
 newNpcChildGroup_sssf_
 newNpcChildGroupPos_ssff_
@@ -69,7 +76,9 @@ newNpcChildGroupMl_sssf_
 newNpcChildGroupMl_sssff_
 newNpcChildGroupPosMl_ssfff_
 newNpcChildGroupPosMl_ssffff_
-Primitive lookup
+
+### Primitive Lookup
+
 getGroupTemplateWithFlags_ss_s
 getGroupTemplateWithFlags_sss_s
 getZoneWithFlags_sss_s
@@ -78,7 +87,9 @@ getNeighbourZoneWithFlags_sss_s
 getNeighbourZoneWithFlags_ssss_s
 getNearestZoneWithFlags_ffss_s
 getNearestZoneWithFlags_ffsss_s
-Group parameters
+
+### NPC Group Parameters
+
 getMidPos__ff
 getStateName__s
 setActivity_s_
@@ -108,26 +119,34 @@ addBotChat_s_
 clearBotChat__
 Phrase management
 setSimplePhrase_ss_
-Persistency functions
+
+### Persistency Functions
+
 dataGetVar_s_s
 dataGetVar_s_f
 dataSetVar_ss_
 dataSetVar_sf_
 dataSave__
 Boss Functions
-Sending Text/Emote/System with parameters
+
+### Phrases
+
 phraseBegin__
 phrasePushValue_sf_
 phrasePushString_ss_
 phraseEndNpcMsg_fss_
 phraseEndSystemMsg_fss_
 phraseEndEmoteMsg_fs_
-Knowing Date of the server / Time in game
+
+### Time and Date
+
 getServerTimeStr__s
 getServerTime__s
 getRyzomDateStr__s
 getRyzomDate__s
-Knowing infos on the player
+
+### Player Info
+
 isPlayerAlived_s_f
 getPlayerStat_ss_f
 getPlayerDistance_fs_f
@@ -141,7 +160,8 @@ getCurrentSpeakerEid__s
 getBotIndexByName_s_f
 isGroupAlived__f
 isBotAlived_f_f
-Aggro functions
+
+### Aggro Functions
 getCurrentPlayerAggroListTarget_f_s
 getRandomPlayerAggroListTarget_f_s
 getAggroListElement_ff_s
@@ -155,8 +175,12 @@ clearAggroList__
 Teleport Functions
 teleportPlayer_sffff_
 summonPlayer_fs_
-Misc function (not related to current group)
-Math functions
+
+## Misc Function
+
+Functions which do not relate to the current NPC group context.
+
+### Math Functions
 | Function | Documentation | Description |
 | --- | --- | --- |
 | (f)clamp(f, f, f) | [Clamp](clamp) | Restricts a value between two limits and returns the clamped value |
@@ -179,28 +203,31 @@ tanh_f_f
 sqrt_f_f
 exp_f_f
 pow_ff_f
-String functions
+
+### String Functions
 strlen_s_f
 substr_sff_s
 | Function | Documentation | Description |
 | --- | --- | --- |
 | (f)strtof(s)<br>(f, f)strtof(s)<br>(f, f, f)strtof(s) | [String to Float](strtof) | Convert a string to a float |
 import_s_
-NeL variables management
+
+### NeL Variables
 setNelVar_sf_
 getNelVar_s_f
 delNelVar_sf_
 setNelVar_ss_
 getNelVar_s_s
 delNelVar_ss_
-Named entities management
-createNamedEntity_s_
+
+### Named Entities
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()createNamedEntity(s) | [Create Named Entity](create_named_entity) | Creates a named entity in the current AI service |
 | ()setNamedEntityProp(s, s, s)<br>()setNamedEntityPropCb(s, s, s) | [Set Named Entity Prop](set_named_entity_prop) | Set a property of an existing named entity |
 | (s)getNamedEntityProp(s, s) | [Get Named Entity Prop](get_named_entity_prop) | Returns the content of a named entity property |
 | ()destroyNamedEntity(s) | [Destroy Named Entity](destroy_named_entity) | Destroy a named entity |
-Foreign managers access
+
+### Foreign NPC Managers
 spawnManager_s_
 despawnManager_s_
