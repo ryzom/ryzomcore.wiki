@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:51:33.856Z
+date: 2023-03-12T23:54:55.615Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -15,6 +15,7 @@ Reference list of native functions.
 ## NPC Group Functions
 
 ### Spawn and Despawn
+
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()spawn() | [Spawn](spawn) | Spawn the current group |
@@ -35,6 +36,7 @@ Reference list of native functions.
 | (f)timerIsSuspended(f) | [Timer Is Suspended](timer_is_suspended) | Returns whether a timer is suspended or not |
 
 ### Specialized Event Handlers
+
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()addHpUpTrigger(f, f)<br>()addHpUpTrigger(f, s) | [Add HP Up Trigger](add_hp_up_trigger) | Register a user event or script function to trigger when a bot's HP level increases and crosses a threshold |
@@ -44,6 +46,12 @@ Reference list of native functions.
 
 <!-- Are there no functions to register on timers and user events? -->
 
+### Behavioural State
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()postNextState(s) | [Post Next State](post_next_state) | Triggers a state change by posting the next state with the given name |
+
 ### Actions
 
 | Function | Documentation | Description |
@@ -52,7 +60,6 @@ Reference list of native functions.
 
 <!-- //////////////////////////////////// -->
 
-postNextState_s_
 moveToZone_ss_
 waitInZone_s_
 stopMoving__
