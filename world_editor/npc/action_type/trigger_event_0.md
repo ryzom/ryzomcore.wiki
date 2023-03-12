@@ -2,7 +2,7 @@
 title: Trigger Event 0-9
 description: 
 published: true
-date: 2023-03-12T01:43:13.365Z
+date: 2023-03-12T01:59:53.305Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T00:55:18.850Z
@@ -22,6 +22,8 @@ This is useful to let one NPC trigger another NPC's behaviours. The user events 
 
 ## Parameters
 * <**group name**>: The name of the NPC group to trigger the event handler for. Multiple group names can be specified as separate parameter lines.
+
+<!-- TODO: Make some notes on which events the Ryzom Ring code translator uses -->
 
 # See also
 
