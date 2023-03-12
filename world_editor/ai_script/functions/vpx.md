@@ -2,7 +2,7 @@
 title: VPX
 description: 
 published: true
-date: 2023-03-12T23:23:25.122Z
+date: 2023-03-12T23:25:30.556Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T23:23:25.122Z
@@ -11,6 +11,8 @@ dateCreated: 2023-03-12T23:23:25.122Z
 # vpx
 
 The **vpx** native AI script function sets the VisualPropertyA, VisualPropertyB, VisualPropertyC bitfield values of a NPC bot using a hexadecimal entry format.
+
+<!-- No corresponding getVpx so NPCs can be funny and clone players? -->
 
 ## Syntax
 
