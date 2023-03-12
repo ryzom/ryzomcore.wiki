@@ -2,7 +2,7 @@
 title: New NPC Child Group Multilevel
 description: 
 published: true
-date: 2023-03-12T18:12:53.812Z
+date: 2023-03-12T18:14:38.429Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T18:09:23.719Z
@@ -15,9 +15,9 @@ The **newNpcChildGroupMl** native AI script function is used to create a multile
 ## Syntax
     
 ```c
-(value: c)newNpcChildGroupMl(GroupTemplate: s, StateMachine: s, Zone: s, BaseLevel: f) // newNpcChildGroupMl_sssf_c
+(Group: c)newNpcChildGroupMl(GroupTemplate: s, StateMachine: s, Zone: s, BaseLevel: f) // newNpcChildGroupMl_sssf_c
 ()newNpcChildGroupMl(GroupTemplate: s, StateMachine: s, Zone: s, BaseLevel: f) // newNpcChildGroupMl_sssf_
-(value: c)newNpcChildGroupMl(GroupTemplate: s, StateMachine: s, Zone: s, BaseLevel: f, Dispersion: f) // newNpcChildGroupMl_sssff_c
+(Group: c)newNpcChildGroupMl(GroupTemplate: s, StateMachine: s, Zone: s, BaseLevel: f, Dispersion: f) // newNpcChildGroupMl_sssff_c
 ()newNpcChildGroupMl(GroupTemplate: s, StateMachine: s, Zone: s, BaseLevel: f, Dispersion: f) // newNpcChildGroupMl_sssff_
 ```
 
@@ -35,7 +35,7 @@ The return values of the newNpcChildGroupMl function depend on which version of 
 
 ### (c)newNpcChildGroupMl(s, s, s, f) and (c)newNpcChildGroupMl(s, s, s, f, f)
 
-* **value** *(context)*: The newly created group.
+* **Group** *(context)*: The newly created group.
 
 ### ()newNpcChildGroupMl(s, s, s, f) and ()newNpcChildGroupMl(s, s, s, f, f)
 
