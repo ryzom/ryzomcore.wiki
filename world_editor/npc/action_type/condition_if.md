@@ -2,7 +2,7 @@
 title: Condition If
 description: 
 published: true
-date: 2023-03-12T01:03:55.591Z
+date: 2023-03-12T01:07:02.032Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T14:06:35.351Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-11T14:06:35.351Z
 
 # condition\_if
 
-This action performs a conditional test on group variables. It requires one sub-action. If the condition is met, then the sub-action is executed.
+The **condition\_if** action performs a conditional test on group variables. It requires one sub-action. If the condition is met, then the sub-action is executed.
 
 ## Parameters
 
