@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T17:26:47.302Z
+date: 2023-03-12T17:27:22.698Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -302,10 +302,12 @@ import_s_
 
 ### NeL Variables
 setNelVar_sf_
-getNelVar_s_f
-delNelVar_sf_
 setNelVar_ss_
+
+getNelVar_s_f
 getNelVar_s_s
+
+delNelVar_sf_
 delNelVar_ss_
 
 ### Foreign NPC Managers
@@ -318,6 +320,7 @@ despawnManager_s_
 setZoneState_sf_
 break__
 getName_c_s
+
 context__c
 warning_s_
 info_s_
