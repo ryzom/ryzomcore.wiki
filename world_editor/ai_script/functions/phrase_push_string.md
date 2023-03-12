@@ -2,7 +2,7 @@
 title: Phrase Push String
 description: 
 published: true
-date: 2023-03-12T19:53:50.411Z
+date: 2023-03-12T19:56:42.069Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T19:53:50.411Z
@@ -10,7 +10,19 @@ dateCreated: 2023-03-12T19:53:50.411Z
 
 # phrasePushString
 
-The phrasePushString AI script function is used to push a value as a string on the parameter stack used by the `()phraseEndSystemMsg(f, s, s)`, `()phraseEndNpcMsg(f, s, s)`, and `()phraseEndSystemMsg(f, s, s)` functions.
+The **phrasePushString** AI script function is used to push a value as a string on the parameter stack used by the `()phraseEndSystemMsg(f, s, s)`, `()phraseEndNpcMsg(f, s, s)`, and `()phraseEndSystemMsg(f, s, s)` functions.
+
+The value must be a string, which can be internally converted to a number, sheetId, or entityId when needed. The following input types are accepted:
+
+* Number: **money**, **integer**, and **time**
+* String literal: literal
+* EntityId: player, bot, and entity
+* SheetId name: item, outpost, creature_model, creature, sphrase, and sbrick
+* String identifier: place, event_faction, title, and bot_name
+* StringId (number): dyn_string_id and string_id
+* Enum value: skill, faction, power_type, race, damage_type, characteristic, score, and body_part
+
+Other enum types can be handled as well, but must be passed as their C++ integer value. If the input value is not one of the above enum types, the leveldesigner must ask a coder to create a scripting function that takes a string containing the enum value (e.g. "matis") and returns the C++ enum value as an integer (e.g. 4).
 
 ## Syntax
 
@@ -22,62 +34,6 @@ phrasePushString(paramType: s, value: s) // phrasePushString_ss_
 
 * **paramType** *(string)*: The type of the parameter.
 * **value** *(string)*: The value of the parameter.
-
-## Input types
-
-The input value can be of the following types:
-
-Input as a number:
-
-* money
-* integer
-* time
-
-Input as a string literal
-
-* literal
-
-Input as an entityId (obtained via getCurrentPlayerAggroListTarget\_f\_s, getRandomPlayerAggroListTarget\_f\_s, getBotEid\_f\_s, getCurrentSpeakerEid\_\_s, getAggroListElement\_ff\_s)
-
-* player
-* bot
-* entity
-
-Input as a sheetId name (example: "toto.sbrick", "toto.sitem", "toto.creature")
-
-* item
-* outpost
-* creature\_model
-* creature
-* sphrase
-* sbrick
-
-Input as a string identifier
-
-* place
-* event\_faction
-* title
-* bot\_name
-
-Input as stringId (number):
-
-*WARNING* Leveldesigner must as coder to do function that return string\_id if they want to use that type
-
-* dyn\_string\_id
-* string\_id
-
-Input as a C++ code enum value:
-
-Values other than these can be handled *BUT* the value *MUST* be the integer C++ code enum value. The leveldesigner should ask the coder to create a scripting function that takes a string containing an enum value (e.g., "matis") and returns the corresponding C++ enum value as an integer (e.g. 4). 
-
-* skill
-* faction
-* power\_type
-* race
-* damage\_type
-* characteristic
-* score
-* body\_part
 
 ## Examples
 
