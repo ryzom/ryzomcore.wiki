@@ -2,7 +2,7 @@
 title: NPC Logic Action Types
 description: 
 published: true
-date: 2023-03-12T00:46:39.095Z
+date: 2023-03-12T00:46:50.865Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -88,7 +88,7 @@ Some actions are specific to Ryzom gameplay implementation.
 | outpost_send_squad_status | [Outpost Send Squad Status](outpost_send_squad_status) | --- |
 | outpost_report_squad_leader_death | [Outpost Report Squad Leader Death](outpost_report_squad_leader_death) | --- |
 | outpost_report_squad_death | [Outpost Report Squad Death](outpost_report_squad_death) | --- |
-| spawn_dyn_group | [Spawn Dyn Group](spawn_dyn_group) | *(Testing only. Do not use. Very slow.)* |
+| spawn_dyn_group | [Spawn Dyn Group](spawn_dyn_group) | *(Not for production use)* |
 
 # Organizing
   
