@@ -2,7 +2,7 @@
 title: Spawn
 description: 
 published: true
-date: 2023-03-12T00:35:56.234Z
+date: 2023-03-12T01:45:19.080Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T00:35:56.234Z
@@ -13,3 +13,7 @@ dateCreated: 2023-03-12T00:35:56.234Z
 The spawn action spawns all the bots in the NPC group.
 
 *This action does not take any parameters.*
+
+# See also
+
+* [Despawn](./despawn): An action that despawns the bots of a specified group.
