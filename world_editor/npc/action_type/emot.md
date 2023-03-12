@@ -2,7 +2,7 @@
 title: Emote
 description: 
 published: true
-date: 2023-03-12T01:29:41.213Z
+date: 2023-03-12T01:52:00.495Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T14:38:22.479Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-11T14:38:22.479Z
 
 # emot
 
-This action triggers an emote for one or more bots.
+The **emot** action triggers an emote for one or more bots.
 
 As events and actions are group wide, you can specify the bots that will play the emote.
 
