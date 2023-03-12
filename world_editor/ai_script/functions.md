@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T21:50:01.220Z
+date: 2023-03-12T21:54:25.833Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -200,8 +200,10 @@ setSimplePhrase_ss_
 
 dataGetVar_s_s
 dataGetVar_s_f
+
 dataSetVar_ss_
 dataSetVar_sf_
+
 dataSave__
 
 ## Boss Functions
@@ -235,6 +237,7 @@ dataSave__
 getPlayerStat_ss_f
 getPlayerDistance_fs_f
 getCurrentPlayerEid__s
+
 queryEgs_sscfs_
 queryEgs_ssscfs_
 
@@ -254,6 +257,7 @@ isBotAlived_f_f
 
 clearAggroList_f_
 clearAggroList__
+
 getCurrentPlayerAggroListTarget_f_s
 getRandomPlayerAggroListTarget_f_s
 getAggroListElement_ff_s
