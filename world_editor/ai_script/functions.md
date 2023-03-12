@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:54:55.615Z
+date: 2023-03-12T23:57:12.492Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -60,7 +60,6 @@ Reference list of native functions.
 
 <!-- //////////////////////////////////// -->
 
-moveToZone_ss_
 waitInZone_s_
 stopMoving__
 wander__
@@ -86,6 +85,7 @@ giveMissionItems_ssc_
 | ()startWander(f) | [Start Wander](start_wander) | Set activity to wander in current position |
 | ()startMoving(f, f, f) | [Start Moving](start_moving) | Sets an activity to move a group to a specified position |
 | ()followPlayer(s, f) | [Follow Player](follow_player) | Sets the AI activity to follow the given player with the specified radius |
+| ()moveToZone(s, s) | [Move To Zone](move_to_zone) | Moves the current group from one zone to another |
 
 #### Behaviour Actions
 
