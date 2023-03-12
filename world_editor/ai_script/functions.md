@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T15:02:27.852Z
+date: 2023-03-12T15:05:02.697Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -143,6 +143,7 @@ setActivity_s_
 | --- | --- | --- |
 | ()setDynEnergy(s, f, f) | [Set Dyn Energy](set_dyn_energy) | Set energy values on an index, on all groups matching the specified request |
 | ()copyDynEnergy(s, f, f) | [Copy Dyn Energy](copy_dyn_energy) | Copy energy values from one index to another on groups that match a specified request |
+
 setAggro_ff_
 setCanAggro_f_
 clearAggroList_f_
@@ -233,10 +234,6 @@ getAggroListSize_f_f
 setAggroListTarget_fs_
 setGroupAggroListTarget_s_
 setManagerAggroListTarget_ss_
-
-setAggro_ff_
-setCanAggro_f_
-clearAggroList__
 
 ### Teleport Functions
 teleportPlayer_sffff_
