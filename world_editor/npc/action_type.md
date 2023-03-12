@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-12T00:10:32.823Z
+date: 2023-03-12T00:11:15.987Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -48,7 +48,7 @@ Timers and actions that the control the flow of the action logic by triggering e
 
 ## Behavioural Actions
 
-These are actions that directly instruct the bots in NPC groups to do specific simple things. For more advanced actions, use the [built-in AI script functions](code) in the [Code](code) (**code**) action instead. However, it is recommended to prefer using these basic action types whenever no **code** action is required otherwise, for performance savings reasons, as the AI script code is executed in a special purpose bytecode VM which adds another layer of runtime complexity.
+These are actions that directly instruct the bots in NPC groups to do specific simple things. For more advanced actions that require variable runtime parameters, use the [built-in AI script functions](code) in the [Code](code) (**code**) action instead. However, it is recommended to prefer using these basic action types whenever no **code** action is required otherwise, for performance savings reasons, as the AI script code is executed in a special purpose bytecode VM which adds another layer of runtime complexity.
 
 | Action Type | Documentation | Description |
 | --- | --- | --- |
