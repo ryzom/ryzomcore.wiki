@@ -2,7 +2,7 @@
 title: Get Named Entity Prop
 description: 
 published: true
-date: 2023-03-12T11:41:24.344Z
+date: 2023-03-12T12:40:50.229Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T11:41:24.339Z
@@ -18,6 +18,12 @@ The **getNamedEntityProp** native AI script function retrieves the content of a 
 
 The name of the entity cannot be retrieved, as it must be known to access the entity.
 
+## Syntax
+
+```c
+(content: s)getNamedEntityProp(name: s, prop: s) // getNamedEntityProp_ss_s
+```
+
 ## Arguments
 
 * **name** *(string)*: The name of the named entity.
@@ -29,7 +35,7 @@ The name of the entity cannot be retrieved, as it must be known to access the en
 
 ## Example
 
-```lua
+```c
 ($state)getNamedEntityProp("Invasion", "state")
 ```
 
