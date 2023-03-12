@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T22:14:15.419Z
+date: 2023-03-12T22:18:46.604Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -356,6 +356,9 @@ setOupostMode_ss_
 
 ### Scenario
 
-setScenarioPoints_ff_
+| Function | Documentation | Description |
+| --- | --- | --- |
+| setScenarioPoints(f, f) | [Set Scenario Points](set_scenario_points) | Calls the DSS function `CAnimationModule::setScenarioPoints` |
+
 startScenarioTiming_f_
 endScenarioTiming_f_
