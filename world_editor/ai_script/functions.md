@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T11:36:33.097Z
+date: 2023-03-12T11:37:01.348Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -197,8 +197,7 @@ Named entities management
 createNamedEntity_s_
 | Function | Documentation | Description |
 | --- | --- | --- |
-| ()setNamedEntityProp(s, s, s) | [Set Named Entity Prop](set_named_entity_prop) | Set a property of an existing named entity |
-setNamedEntityPropCb_sss_
+| ()setNamedEntityProp(s, s, s)<br>()setNamedEntityPropCb(s, s, s) | [Set Named Entity Prop](set_named_entity_prop) | Set a property of an existing named entity |
 getNamedEntityProp_ss_s
 destroyNamedEntity_s_
 Foreign managers access
