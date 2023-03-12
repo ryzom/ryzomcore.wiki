@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T15:25:31.149Z
+date: 2023-03-12T15:29:59.194Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -198,6 +198,10 @@ phraseEndSystemMsg_fss_
 phraseEndEmoteMsg_fs_
 
 ### Time and Date
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| --- | --- | --- |
 
 getServerTimeStr__s
 getServerTime__s
