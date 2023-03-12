@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T22:04:24.646Z
+date: 2023-03-12T22:13:15.180Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -63,13 +63,14 @@ receiveMissionItems_ssc_
 giveMissionItems_ssc_
 
 #### Ring stuff
+
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()talkTo(s, c) | [Talk To](talk_to) | Adds an entry to the NPC contextual menu allowing a player to talk to the NPC |
-
-giveReward_ssssc_
+| ()giveReward(s, s, s, s, c) | [Give Reward](give_reward) | Send a reward to a player and notify the specified NPC group |
 
 #### Behaviour Activity State
+
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()startWander(f) | [Start Wander](start_wander) | Set activity to wander in current position |
@@ -77,6 +78,7 @@ giveReward_ssssc_
 | ()followPlayer(s, f) | [Follow Player](follow_player) | Sets the AI activity to follow the given player with the specified radius |
 
 #### Behaviour Actions
+
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()sitDown() | [Sit Down](sit_down) | Make the group sit down |
@@ -287,8 +289,8 @@ Functions which do not relate to the current NPC group context.
 | (f)round(f) | [Round](round) | Rounds the input value to the nearest integer |
 | (f)abs(f) | [Abs](abs) | Returns the absolute value of the input value |
 | (f)sin(f) | [Sin](sin) | Returns the sinus of the input value |
+| (f)asin(f) | [Asin](asin) | Returns the arcsine of an input value |
 
-asin_f_f
 sinh_f_f
 cos_f_f
 acos_f_f
