@@ -2,7 +2,7 @@
 title: Timer Set Ryzom Daytime
 description: 
 published: true
-date: 2023-03-12T21:43:20.882Z
+date: 2023-03-12T21:43:33.771Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T21:43:20.882Z
@@ -15,7 +15,7 @@ The **timerSetRyzomDaytime** native AI script function sets a timer that will tr
 ## Syntax
 
 ```c
-()timerSetRyzomDaytime(TimerId: f, Hour: f, Minute: f)
+()timerSetRyzomDaytime(TimerId: f, Hour: f, Minute: f) // timerSetRyzomDaytime_fff_
 ```
 
 ## Arguments
