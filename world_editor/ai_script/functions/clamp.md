@@ -2,7 +2,7 @@
 title: Clamp
 description: 
 published: true
-date: 2023-03-12T11:21:02.502Z
+date: 2023-03-12T12:45:54.484Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T11:21:02.502Z
@@ -13,6 +13,12 @@ dateCreated: 2023-03-12T11:21:02.502Z
 The **clamp** native AI script function is used to restrict a value between two limits. The function returns the value clamped between the two limits provided.
 
 The low bound is the minimum value of the two limits provided, while the upper bound is the maximum value. If the input value is out of the specified bounds, the function returns the nearest limit value.
+
+## Syntax
+
+```c
+(clamped_value: f)clamp(value: f, lim1: f, lim2: f) // clamp_fff_f
+```
 
 ## Arguments
 
