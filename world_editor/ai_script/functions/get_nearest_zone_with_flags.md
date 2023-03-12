@@ -2,7 +2,7 @@
 title: Get Nearest Zone With Flags
 description: 
 published: true
-date: 2023-03-12T21:49:10.558Z
+date: 2023-03-12T21:51:00.401Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T21:49:10.558Z
@@ -31,7 +31,7 @@ The **getNearestZoneWithFlags** and **getNearestZoneWithFlagsStrict** native AI 
 
 ## Return value
 
-* Zone *string)*: The name of the nearest zone that matches the specified criteria.
+* **Zone** *(string)*: The name of the nearest zone that matches the specified criteria.
 
 ## Example
 
