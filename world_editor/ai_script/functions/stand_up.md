@@ -2,7 +2,7 @@
 title: Stand Up
 description: 
 published: true
-date: 2023-03-12T20:20:44.003Z
+date: 2023-03-12T20:20:58.329Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T20:20:44.003Z
@@ -15,7 +15,7 @@ The **standUp** native AI script function is used to make the group stand up if 
 ## Syntax
 
 ```c
-()standUp() // standUp
+()standUp() // standUp__
 ```
 
 ## Arguments
