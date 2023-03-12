@@ -2,7 +2,7 @@
 title: Sinh
 description: 
 published: true
-date: 2023-03-12T22:20:01.469Z
+date: 2023-03-12T22:41:26.019Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T22:20:01.469Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-12T22:20:01.469Z
 
 # sinh
 
-The sinh function returns the hyperbolic sine of an input value.
+The **sinh** native AI script function returns the hyperbolic sine of an input value.
 
 ## Syntax
 
