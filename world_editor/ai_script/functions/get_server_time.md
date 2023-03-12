@@ -2,7 +2,7 @@
 title: Get Server Time
 description: 
 published: true
-date: 2023-03-12T15:29:44.344Z
+date: 2023-03-12T15:30:58.117Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T15:29:44.344Z
@@ -15,12 +15,12 @@ The **getServerTime** native AI script function returns the server time as a str
 ## Syntax
     
 ```c
-()getServerTime(serverTime: s)
+(serverTime: s)getServerTime()
 ```
 
 ## Arguments
 
-None.
+*None.*
 
 ## Return Value
 
