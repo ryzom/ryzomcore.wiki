@@ -2,7 +2,7 @@
 title: NPC Logic Action Types
 description: List of available action types for controlling the logic, behaviour, and activity of NPCs
 published: true
-date: 2023-03-12T01:55:17.492Z
+date: 2023-03-12T01:56:06.523Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -47,8 +47,8 @@ Timers and actions that the control the flow of the action logic by triggering e
 | --- | --- | --- |
 | set\_punctual\_state\_timeout | [Set Punctual State Timeout](set_punctual_state_timeout) | Timer that triggers the **punctual_state_timeout** event unless the punctual state is ended or changed before the timer elapses |
 | set\_state\_timeout | [Set State Timeout](set_state_timeout) | Sets up a timer that triggers the **state_timeout** event unless the state is changed before the timer elapses |
-| set\_timer\_t0<br>set\_timer\_t1<br>set\_timer\_t2<br>set\_timer\_t3 | [Set Timer T0-3](set_timer_t0) | Set a timer for a game cycle duration or at a specific Ryzom time that triggers a **timer_t0_triggered** to **timer_t3_triggered** event |
-| trigger\_event\_0<br>trigger\_event\_1<br>trigger\_event\_2<br>trigger\_event\_3<br>trigger\_event\_4<br>trigger\_event\_5<br>trigger\_event\_6<br>trigger\_event\_7<br>trigger\_event\_8<br>trigger\_event\_9 | [Trigger Event 0-9](trigger_event_0) | Triggers a **user_event_0** to **user_event_9** event handler for one or more specified other NPC groups |
+| set\_timer\_t0 .. set\_timer\_t3 | [Set Timer T0-3](set_timer_t0) | Set a timer for a game cycle duration or at a specific Ryzom time that triggers a **timer_t0_triggered** to **timer_t3_triggered** event |
+| trigger\_event\_0 .. trigger\_event\_9 | [Trigger Event 0-9](trigger_event_0) | Triggers a **user_event_0** to **user_event_9** event handler for one or more specified other NPC groups |
 
 ## Behavioural Actions
 
