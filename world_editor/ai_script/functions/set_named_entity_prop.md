@@ -2,23 +2,17 @@
 title: Set Named Entity Prop
 description: 
 published: true
-date: 2023-03-12T11:24:04.223Z
+date: 2023-03-12T11:29:42.933Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T11:24:04.223Z
 ---
 
-# setNamedEntityProp
+# setNamedEntityProp and setNamedEntityPropCb
 
-The **setNamedEntityProp** native AI script function is used to set a property of an existing named entity.
+The **setNamedEntityProp** and **setNamedEntityPropCb** native AI script functions are used to set a property of an existing named entity. Valid property names are "state", "param1", and "param2". The name of the entity cannot be changed.
 
-Valid property names are:
-
-* state
-* param1
-* param2
-
-The name of the named entity cannot be changed. This function does not trigger listeners associated with the entity property.
+The difference between the two functions is that **setNamedEntityPropCb** triggers listeners associated with the entity property, while **setNamedEntityProp** does not.
 
 ## Arguments
 
@@ -27,9 +21,10 @@ The name of the named entity cannot be changed. This function does not trigger l
 * **content** *(string)*: The value to set.
 
 ## Example
-    
-```lua    
-()setNamedEntityProp("Invasion", "state", "Active")
+
+```lua
+()setNamedEntityProp("Invasion", "state", "Active");
+()setNamedEntityPropCb("Invasion", "state", "Active");
 ```
 
-This example code sets the `state` property of the `Invasion` named entity to `Active`.
+These examples set the *"state"* property of the *"Invasion"* named entity to *"Active"*. The first example uses **setNamedEntityProp**, while the second uses **setNamedEntityPropCb** to trigger any listeners associated with the *"state"* property.
