@@ -2,7 +2,7 @@
 title: New NPC Child Group Multilevel
 description: 
 published: true
-date: 2023-03-12T18:09:23.719Z
+date: 2023-03-12T18:12:53.812Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T18:09:23.719Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-12T18:09:23.719Z
 
 # newNpcChildGroupMl
 
-The **newNpcChildGroupMl** native AI script function is used to create a multilevel dynamic NPC group with a parent/children relation.
+The **newNpcChildGroupMl** native AI script function is used to create a multilevel dynamic NPC group with a parent/children relation. This function allows setting a base level for the spawned group.
 
 ## Syntax
     
