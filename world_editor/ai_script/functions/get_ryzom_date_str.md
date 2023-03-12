@@ -2,7 +2,7 @@
 title: Get Ryzom Date String
 description: 
 published: true
-date: 2023-03-12T17:18:48.949Z
+date: 2023-03-12T17:20:56.294Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T17:13:10.492Z
@@ -30,7 +30,7 @@ Where:
 For example, if the Ryzom time is currently "12:30:00" on the 5th day of the 10th month of the 2598th year, the function will return the following string:
     
 ```
-12:30:00 / Tuesday 5 Pluvia(9) 2598
+12:30:00 / Dua 5 Pluvia(9) 2598
 ```
 
 Here, "Pluvia" is the name of the 10th month in the Ryzom calendar, and it corresponds to the Gregorian month of October.
