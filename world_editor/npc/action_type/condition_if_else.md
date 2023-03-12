@@ -2,7 +2,7 @@
 title: Condition If Else
 description: 
 published: true
-date: 2023-03-11T14:17:43.170Z
+date: 2023-03-12T01:06:47.001Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T14:16:24.983Z
@@ -38,4 +38,6 @@ Constant values are floating point numerical expressions in base 10\.
 
 # See also
 
-* [Condition If](./condition_if) (**condition_if**): Perform a conditional test on group variables with only one sub action.
+* [Condition If](./condition_if): A similar action that performs a conditional test and executes a sub-action if the condition is met.
+* [Modify Variable](./modify_variable): An action that modifies a variable in a group by performing arithmetic operations with other variables or constants. This action can be useful in conjunction with `condition_if_else`.
+* [Code](./code): An action that executes a block of AI script code. This action can be used for more advanced conditional testing and branching that cannot be achieved with `condition_if_else`.
