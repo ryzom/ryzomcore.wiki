@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:42:53.408Z
+date: 2023-03-12T23:47:22.639Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -346,6 +346,11 @@ import_s_
 
 
 ### NeL Variables
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()setNelVar(s, f)<br>()setNelVar(s, s) | [Set NeL Variable](set_nel_var) | Set the content of a NeL variable |
+
 setNelVar_sf_
 setNelVar_ss_
 
