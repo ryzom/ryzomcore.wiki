@@ -2,7 +2,7 @@
 title: Set Dyn Energy
 description: 
 published: true
-date: 2023-03-12T10:03:20.965Z
+date: 2023-03-12T12:38:19.523Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T10:03:20.965Z
@@ -14,6 +14,12 @@ The ***setDynEnergy*** native AI script function is used to set energy values on
 
 The request parameter for this action takes the form of `[family-<family_name>] [cellZone-<cellzone_name>]`. It is possible to use wildcards (? and \*) in the family and cellzone names.
 
+## Syntax
+
+```c
+()setDynEnergy(Request: s, Index: f, Value: f) // setDynEnergy_sff_
+```
+
 ## Arguments
 
 * **Request** *(string)*: A request string in the format `[family-<family_name>] [cellZone-<cellzone_name>]`.
@@ -22,7 +28,7 @@ The request parameter for this action takes the form of `[family-<family_name>] 
 
 ## Example
 
-```lua
+```c
 ()setDynEnergy("family-tribu*", Index, Energy) 
 ```
 
