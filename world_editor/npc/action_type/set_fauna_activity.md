@@ -2,7 +2,7 @@
 title: Set Fauna Activity
 description: 
 published: true
-date: 2023-03-11T23:08:49.430Z
+date: 2023-03-12T01:44:30.912Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T22:57:39.077Z
@@ -22,3 +22,7 @@ rest|food
 
 ## Parameters
 * **rest|food**: The mode of fauna activity to toggle. Can be either **rest** or **food**.
+
+# See also
+
+* [Set Flags on Dyn Zones](./set_flags_on_dyn_zones): An action that sets specified flags on a cell under the current state node. This action can be useful for controlling the behavior of fauna in specific areas.
