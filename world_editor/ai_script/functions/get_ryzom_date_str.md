@@ -2,7 +2,7 @@
 title: Get Ryzom Date String
 description: 
 published: true
-date: 2023-03-12T17:13:10.492Z
+date: 2023-03-12T17:18:48.949Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T17:13:10.492Z
@@ -11,6 +11,29 @@ dateCreated: 2023-03-12T17:13:10.492Z
 # getRyzomDateStr
 
 The **getRyzomDateStr** native AI script function gets the Ryzom date as a string.
+
+The format of the Ryzom date string returned by the **getRyzomDateStr** function is as follows:
+    
+```
+<time> / <day> <dayOfMonth> <monthName>(<month>) <year>
+```
+
+Where:
+
+* `<time>` is the time of the day in the format "hour:minute:00".
+* `<day>` is the name of the day of the week.
+* `<dayOfMonth>` is the day of the month (0-based index).
+* `<monthName>` is the name of the month.
+* `<month>` is the month of the year (0-based index).
+* `<year>` is the year.
+
+For example, if the Ryzom time is currently "12:30:00" on the 5th day of the 10th month of the 2598th year, the function will return the following string:
+    
+```
+12:30:00 / Tuesday 5 Pluvia(9) 2598
+```
+
+Here, "Pluvia" is the name of the 10th month in the Ryzom calendar, and it corresponds to the Gregorian month of October.
 
 ## Syntax
     
