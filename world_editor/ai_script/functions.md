@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T12:50:13.953Z
+date: 2023-03-12T12:52:38.329Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -197,7 +197,7 @@ Named entities management
 createNamedEntity_s_
 | Function | Documentation | Description |
 | --- | --- | --- |
-| ()createNamedEntity(s) | [Create Named Entity](create_named_entity) | |
+| ()createNamedEntity(s) | [Create Named Entity](create_named_entity) | Creates a named entity in the current AI service |
 | ()setNamedEntityProp(s, s, s)<br>()setNamedEntityPropCb(s, s, s) | [Set Named Entity Prop](set_named_entity_prop) | Set a property of an existing named entity |
 | (s)getNamedEntityProp(s, s) | [Get Named Entity Prop](get_named_entity_prop) | Returns the content of a named entity property |
 | ()destroyNamedEntity(s) | [Destroy Named Entity](destroy_named_entity) | Destroy a named entity |
