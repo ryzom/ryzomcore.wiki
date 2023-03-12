@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T21:44:55.238Z
+date: 2023-03-12T21:46:37.046Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -125,8 +125,8 @@ setConditionSuccess_f_
 
 getNearestZoneWithFlags_ffss_s
 getNearestZoneWithFlags_ffsss_s
-getNearestZoneWithFlagsStrict_ffsss_s
 getNearestZoneWithFlagsStrict_ffss_s
+getNearestZoneWithFlagsStrict_ffsss_s
 
 ### Named Entities
 
