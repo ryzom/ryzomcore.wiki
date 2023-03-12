@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:57:12.492Z
+date: 2023-03-12T23:57:25.813Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -58,6 +58,15 @@ Reference list of native functions.
 | --- | --- | --- |
 | (f)getEventParam(f)<br>(s)getEventParam(f) | [Get Event Param](get_event_param) | Retrieves the content of a parameter passed by an EGS **ai_event** message |
 
+#### Behaviour Activity State
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()startWander(f) | [Start Wander](start_wander) | Set activity to wander in current position |
+| ()startMoving(f, f, f) | [Start Moving](start_moving) | Sets an activity to move a group to a specified position |
+| ()followPlayer(s, f) | [Follow Player](follow_player) | Sets the AI activity to follow the given player with the specified radius |
+| ()moveToZone(s, s) | [Move To Zone](move_to_zone) | Moves the current group from one zone to another |
+
 <!-- //////////////////////////////////// -->
 
 waitInZone_s_
@@ -77,15 +86,6 @@ deactivateEasterEgg_fff_
 
 receiveMissionItems_ssc_
 giveMissionItems_ssc_
-
-#### Behaviour Activity State
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()startWander(f) | [Start Wander](start_wander) | Set activity to wander in current position |
-| ()startMoving(f, f, f) | [Start Moving](start_moving) | Sets an activity to move a group to a specified position |
-| ()followPlayer(s, f) | [Follow Player](follow_player) | Sets the AI activity to follow the given player with the specified radius |
-| ()moveToZone(s, s) | [Move To Zone](move_to_zone) | Moves the current group from one zone to another |
 
 #### Behaviour Actions
 
