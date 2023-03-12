@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:03:51.294Z
+date: 2023-03-12T23:10:36.656Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -101,9 +101,7 @@ vpx_s_
 | --- | --- | --- |
 | ()talkTo(s, c) | [Talk To](talk_to) | Adds an entry to the NPC contextual menu allowing a player to talk to the NPC |
 | ()giveReward(s, s, s, s, c) | [Give Reward](give_reward) | Send a reward to a player and notify the specified NPC group |
-
-npcSay_css_
-npcSay_ss_
+| ()npcSay(s, s)<br>()npcSay(c, s, s) | [NPC Say](npc_say) | Make an NPC say a text in chat |
 
 dssMessage_fsss_
 
