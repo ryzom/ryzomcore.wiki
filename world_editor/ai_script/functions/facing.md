@@ -2,7 +2,7 @@
 title: Facing
 description: 
 published: true
-date: 2023-03-12T14:12:53.959Z
+date: 2023-03-12T14:17:10.372Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T14:12:53.959Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-12T14:12:53.959Z
 
 # facing
 
-The facing native AI script function is used to change the orientation of an NPC to face a particular direction or another NPC.
+The **facing** native AI script function is used to make all NPCs in a group face a certain direction or to make one NPC turn and face another NPC.
 
 ## Syntax
     
@@ -23,7 +23,7 @@ The facing native AI script function is used to change the orientation of an NPC
 
 ### ()facing(f)
 
-* **direction** *(float)*: The new angle of the NPC in radians.
+* **direction** *(float)*: The new angle of the NPCs in the group in radians.
 
 ### ()facing(c, s, c, s)
 
@@ -40,7 +40,7 @@ The facing native AI script function is used to change the orientation of an NPC
 ()facing(3.14); 
 ```
 
-This example code sets the orientation of the current NPC to 3.14 radians.
+This example code sets the orientation of all the NPC in the current group to 3.14 radians.
 
 ### Turn towards another bot
     
