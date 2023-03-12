@@ -2,18 +2,21 @@
 title: Punctual State
 description: 
 published: true
-date: 2023-03-12T01:18:57.536Z
+date: 2023-03-12T01:19:49.614Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T17:53:40.743Z
 ---
 
 # punctual_state
-The **punctual_state** action sus^pends the current active state for a group and begins a punctual state, which is an AI state without positional behavior. This is useful for temporary special states, for example, to suppress normal wandering and route changing behaviours while a group is under attack.
+The **punctual_state** action suspends the current active state for a group and begins a punctual state, which is an AI state without positional behavior. This is useful for temporary special states, for example, to suppress normal wandering and route changing behaviours while a group is under attack.
 
 ## Parameter Syntax
 
-`<state name> [...]`
+```
+<state name>
+[...]
+```
 
 ## Parameters
 * <**state name**>: Name of the punctual state to begin.
