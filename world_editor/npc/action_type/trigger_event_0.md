@@ -2,7 +2,7 @@
 title: Trigger Event 0-9
 description: 
 published: true
-date: 2023-03-12T00:55:18.850Z
+date: 2023-03-12T01:43:13.365Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T00:55:18.850Z
@@ -22,3 +22,8 @@ This is useful to let one NPC trigger another NPC's behaviours. The user events 
 
 ## Parameters
 * <**group name**>: The name of the NPC group to trigger the event handler for. Multiple group names can be specified as separate parameter lines.
+
+# See also
+
+* [Set Timer T0-3](./set_timer_t0): Set a timer for a game cycle duration or at a specific Ryzom time that triggers a `timer_t0_triggered` to `timer_t3_triggered` event.
+* [Code](./code): An action that executes a block of AI script code. This action can be used to create custom event handlers and to perform advanced event processing logic.
