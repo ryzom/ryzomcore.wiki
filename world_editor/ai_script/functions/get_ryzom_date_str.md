@@ -2,7 +2,7 @@
 title: Get Ryzom Date String
 description: 
 published: true
-date: 2023-03-12T17:21:24.922Z
+date: 2023-03-12T17:21:31.369Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T17:13:10.492Z
@@ -27,7 +27,7 @@ Where:
 * `<month>` is the month of the year (0-based index).
 * `<year>` is the year.
 
-For example, if the Ryzom time is currently "12:30:00" on the 6th day of the 10th month of the 2598th year, the function will return the following string:
+For example, if the Ryzom time is currently "12:30:00" on the 6th day of the 10th month of the 2598th year, the function may return the following string:
     
 ```
 12:30:00 / Dua 5 Pluvia(9) 2598
