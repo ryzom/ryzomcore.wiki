@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T12:37:19.198Z
+date: 2023-03-12T12:47:05.324Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -162,7 +162,7 @@ Math functions
 | (f)clamp(f, f, f) | [Clamp](clamp) | Restricts a value between two limits and returns the clamped value |
 | (f)min(f, f) | [Min](min) | Returns the lowest of two values |
 | (f)max(f, f) | [Max](max) | Returns the highest of two values |
-| (f)rndm(f, f) | [Random](rndm) | Generates a random float value in the specified min inclusive, max exclusive bounds |
+| (f)rndm(f, f) | [Random](rndm) | Generates a random float value within the specified inclusive min and exclusive max bounds |
 floor_f_f
 ceil_f_f
 round_f_f
