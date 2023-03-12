@@ -2,7 +2,7 @@
 title: Say
 description: 
 published: true
-date: 2023-03-12T01:39:50.650Z
+date: 2023-03-12T01:39:56.718Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T21:15:27.518Z
@@ -32,4 +32,4 @@ The **say** action causes the first bot of the group to say something.
 # See also
 
 * [NPC Say](./npc_say): An action that allows a specified NPC to say a literal sentence or DSS ID in regular say mode only.
-* [Emote](./emot): An action that allows all or specified bots in a group to play an emote.
+* [Emot](./emot): An action that allows all or specified bots in a group to play an emote.
