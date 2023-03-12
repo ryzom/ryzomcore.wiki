@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T20:50:01.713Z
+date: 2023-03-12T20:53:56.248Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -28,7 +28,10 @@ despawn_f_
 
 ### Actions
 
-setEvent_f_
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()setEvent(f) | [Set Event](set_event) | Trigger a user event by ID between 0 and 9 |
+
 getEventParam_f_f
 getEventParam_f_s
 setTimer_ff_
