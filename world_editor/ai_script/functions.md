@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T16:54:01.243Z
+date: 2023-03-12T16:58:18.901Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -160,8 +160,11 @@ setActivity_s_
 | ()setAggro(f, f) | [Set Aggro](set_aggro) | Set the aggro range and update period of the current group |
 | ()setCanAggro(f) | [Set Can Aggro](set_can_aggro) | Set whether a bot can aggro or not |
 | ()setAttackable(f) | [Set Attackable](set_attackable) | Set a group as attackable or non-attackable by bots and players |
+| ()setPlayerAttackable(f) | [Set Player Attackable](set_player_attackable) | Set whether a group is attackable by players or not |
 
-setPlayerAttackable_f_
+
+
+_f_
 setBotAttackable_f_
 setFactionAttackableAbove_sff_
 setFactionAttackableBelow_sff_
