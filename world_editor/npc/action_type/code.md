@@ -2,7 +2,7 @@
 title: AI Script
 description: 
 published: true
-date: 2023-03-12T00:26:16.207Z
+date: 2023-03-12T00:27:20.332Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T10:46:13.681Z
@@ -170,4 +170,4 @@ In the World Editor, you can create AI script templates using the script_rep and
 
 # See also
 * [NPC Event Handler Action](/world_editor/class_doc/npc_event_handler_action)
-* [Action Types](/world_editor/npc/action_type)
+* [NPC Logic Action Types](/world_editor/npc/action_type)
