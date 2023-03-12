@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T16:51:41.315Z
+date: 2023-03-12T16:53:33.640Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -25,8 +25,6 @@ despawn_f_
 | ()delHpUpTrigger(f, f)<br>()delHpUpTrigger(f, s) | [Delete HP Up Trigger](del_hp_up_trigger) | Unregister a previously registered HP increase trigger |
 | ()addHpDownTrigger(f, f)<br>()addHpDownTrigger(f, s) | [Add HP Down Trigger](add_hp_down_trigger) | Register a user event or script function to trigger on HP decreases that cross a threshold |
 | ()delHpDownTrigger(f, f)<br>()delHpDownTrigger(f, s) | [Delete HP Down Trigger](del_hp_down_trigger) | Unregisters a trigger on HP decreases for a specified user event or script function |
-| ()addNamedEntityListener(s, s, f)<br>()addNamedEntityListener(s, s, s) | [Add Named Entity Listener](add_named_entity_listener) | Associates a user event or script function to trigger when a named entity property changes |
-| ()delNamedEntityListener(s, s, f)<br>()delNamedEntityListener(s, s, s) | [Delete Named Entity Listener](del_named_entity_listener) | Removes a listener from a named entity property |
 
 
 
@@ -143,6 +141,17 @@ getNearestZoneWithFlags_ffss_s
 getNearestZoneWithFlags_ffsss_s
 getNearestZoneWithFlagsStrict_ffsss_s
 getNearestZoneWithFlagsStrict_ffss_s
+
+### Named Entities
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()createNamedEntity(s) | [Create Named Entity](create_named_entity) | Creates a named entity in the current AI service |
+| ()setNamedEntityProp(s, s, s)<br>()setNamedEntityPropCb(s, s, s) | [Set Named Entity Prop](set_named_entity_prop) | Set a property of an existing named entity |
+| (s)getNamedEntityProp(s, s) | [Get Named Entity Prop](get_named_entity_prop) | Returns the content of a named entity property |
+| ()destroyNamedEntity(s) | [Destroy Named Entity](destroy_named_entity) | Destroy a named entity |
+| ()addNamedEntityListener(s, s, f)<br>()addNamedEntityListener(s, s, s) | [Add Named Entity Listener](add_named_entity_listener) | Associates a user event or script function in the current NPC group to trigger when a named entity property changes |
+| ()delNamedEntityListener(s, s, f)<br>()delNamedEntityListener(s, s, s) | [Delete Named Entity Listener](del_named_entity_listener) | Removes a listener in the current NPC group from a named entity property |
 
 ### NPC Group Parameters
 
@@ -304,14 +313,6 @@ delNelVar_sf_
 setNelVar_ss_
 getNelVar_s_s
 delNelVar_ss_
-
-### Named Entities
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()createNamedEntity(s) | [Create Named Entity](create_named_entity) | Creates a named entity in the current AI service |
-| ()setNamedEntityProp(s, s, s)<br>()setNamedEntityPropCb(s, s, s) | [Set Named Entity Prop](set_named_entity_prop) | Set a property of an existing named entity |
-| (s)getNamedEntityProp(s, s) | [Get Named Entity Prop](get_named_entity_prop) | Returns the content of a named entity property |
-| ()destroyNamedEntity(s) | [Destroy Named Entity](destroy_named_entity) | Destroy a named entity |
 
 ### Foreign NPC Managers
 spawnManager_s_
