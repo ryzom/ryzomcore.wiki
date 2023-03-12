@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T19:06:09.575Z
+date: 2023-03-12T19:08:30.403Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -158,9 +158,9 @@ setActivity_s_
 | ()setPlayerAttackable(f) | [Set Player Attackable](set_player_attackable) | Set whether a group is attackable by players or not |
 | ()setBotAttackable(f) | [Set Bot Attackable](set_bot_attackable) | Set whether the group is attackable by bots or not |
 | ()setFactionAttackableAbove(s, f, f) | [Set Faction Attackable Above](set_faction_attackable_above) | Set the attackable status of a group based on player faction fame threshold |
+| ()setFactionAttackableBelow(s, f, f) | [Set Faction Attackable Below](set_faction_attackable_below) | Makes a group attackable by players with negative fame for a specific faction |
 
 
-setFactionAttackableBelow_sff_
 setMode_s_
 setDespawnTime_f_
 setRespawnTime_f_
