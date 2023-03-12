@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T20:03:03.113Z
+date: 2023-03-12T20:03:11.530Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -254,7 +254,6 @@ queryEgs_ssscfs_
 | (f)getBotIndex(s) | [Get Bot Index](get_bot_index) | Get the bot index in the group by its entity ID |
 | (s)getBotEid(f) | [Get Bot Eid](get_bot_eid) | Get the bot's entity ID by its index in the group |
 
-getBotEid_f_s
 getCurrentSpeakerEid__s
 getBotIndexByName_s_f
 isGroupAlived__f
