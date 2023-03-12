@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T21:32:57.791Z
+date: 2023-03-12T21:33:42.721Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -171,17 +171,21 @@ setActivity_s_
 setRespawnTime_f_
 setAutoSpawn_f_
 setFactionProp_ss_
+
 addProfileParameter_s_
 addProfileParameter_ss_
 addProfileParameter_sf_
+
 removeProfileParameter_s_
-addBotChat_s_
-clearBotChat__
 
 addPersistentProfileParameter_s_
 addPersistentProfileParameter_ss_
 addPersistentProfileParameter_sf_
+
 removePersistentProfileParameter_s_
+
+addBotChat_s_
+clearBotChat__
 
 | Function | Documentation | Description |
 | --- | --- | --- |
