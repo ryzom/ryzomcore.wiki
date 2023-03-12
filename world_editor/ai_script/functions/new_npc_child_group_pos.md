@@ -2,7 +2,7 @@
 title: New NPC Child Group Pos
 description: 
 published: true
-date: 2023-03-12T17:55:30.175Z
+date: 2023-03-12T18:14:59.635Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T17:55:30.175Z
@@ -15,9 +15,9 @@ The **newNpcChildGroupPos** native AI script function is used to create a dynami
 ## Syntax
     
 ```c
-(value: c)newNpcChildGroupPos(GroupTemplate: s, StateMachine: s, x: f, y: f) // newNpcChildGroupPos_ssff_c
+(Group: c)newNpcChildGroupPos(GroupTemplate: s, StateMachine: s, x: f, y: f) // newNpcChildGroupPos_ssff_c
 ()newNpcChildGroupPos(GroupTemplate: s, StateMachine: s, x: f, y: f) // newNpcChildGroupPos_ssff_
-(value: c)newNpcChildGroupPos(GroupTemplate: s, StateMachine: s, x: f, y: f, Dispersion: f) // newNpcChildGroupPos_ssfff_c
+(Group: c)newNpcChildGroupPos(GroupTemplate: s, StateMachine: s, x: f, y: f, Dispersion: f) // newNpcChildGroupPos_ssfff_c
 ()newNpcChildGroupPos(GroupTemplate: s, StateMachine: s, x: f, y: f, Dispersion: f) // newNpcChildGroupPos_ssfff_
 ```
 
@@ -35,7 +35,7 @@ The return values of the **newNpcChildGroupPos** function depend on which versio
 
 ### (c)newNpcChildGroupPos(s, s, f, f) and (c)newNpcChildGroupPos(s, s, f, f, f)
 
-* **value** *(context)*: The newly created group.
+* **Group** *(context)*: The newly created group.
 
 ### ()newNpcChildGroupPos(s, s, f, f) and ()newNpcChildGroupPos(s, s, f, f, f)
 
