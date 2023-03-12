@@ -2,7 +2,7 @@
 title: Set Flags on Dyn Zones
 description: 
 published: true
-date: 2023-03-11T23:04:53.815Z
+date: 2023-03-12T01:46:07.608Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T23:04:53.815Z
@@ -42,3 +42,7 @@ The available flags are:
 * **rest_kitin_invasion**
 
 These flags should be placed in the parameter list, with one flag per line.
+
+# See also
+
+[Code](./code): Execute a block of AI script code. This action can be used to perform more complex logic involving dyn zones and flags.
