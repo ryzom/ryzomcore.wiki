@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T15:41:00.074Z
+date: 2023-03-12T15:52:53.358Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -202,8 +202,7 @@ phraseEndEmoteMsg_fs_
 | Function | Documentation | Description |
 | --- | --- | --- |
 | (s)getServerTime() | [Get Server Time](get_server_time) | Returns the current server time as a string in seconds since 1970 |
-
-getServerTimeStr__s
+| (s)getServerTimeStr() | [Get Server Time String](get_server_time_str) | Returns the server time as a debug string |
 
 getRyzomDateStr__s
 getRyzomDate__s
