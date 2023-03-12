@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T09:53:53.555Z
+date: 2023-03-12T09:54:19.543Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -85,7 +85,7 @@ setActivity_s_
 setDynEnergy_sff_
 | Function | Documentation | Description |
 | --- | --- | --- |
-| ()copyDynEnergy(s,&nbsp;f, f) | [Copy Dyn Energy](copy_dyn_energy) | Copy energy values from one index to another on groups that match a specified request |
+| ()copyDynEnergy(s, f, f) | [Copy Dyn Energy](copy_dyn_energy) | Copy energy values from one index to another on groups that match a specified request |
 setAggro_ff_
 setCanAggro_f_
 clearAggroList_f_
