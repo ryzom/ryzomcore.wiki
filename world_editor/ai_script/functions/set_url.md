@@ -2,7 +2,7 @@
 title: Set URL
 description: 
 published: true
-date: 2023-03-12T13:54:25.498Z
+date: 2023-03-12T13:54:47.659Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T13:54:25.498Z
@@ -20,8 +20,8 @@ The setUrl native AI script function is used to set the name and URL of an actio
 
 ## Arguments
 
-* actionName _(string)_: The name of the action that will be displayed in the context menu when the player mouses over it.
-* url _(string)_: The URL that will be opened in the in-game browser when the player clicks on the action.
+* **actionName** *(string)*: The name of the action that will be displayed in the context menu when the player mouses over it.
+* **url** *(string)*: The URL that will be opened in the in-game browser when the player clicks on the action.
 
 ## Example
 
