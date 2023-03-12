@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:47:22.639Z
+date: 2023-03-12T23:51:08.208Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -11,6 +11,12 @@ dateCreated: 2023-03-12T09:18:34.306Z
 # AI Script Functions
 
 Reference list of native functions.
+
+#### Important general purpose
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()import(s) | [Import](import) | Import and execute a script defined in a script rep |
 
 ## NPC Group Functions
 
@@ -340,19 +346,12 @@ strlen_s_f
 | (s)substr(s, f, f) | [Substring](substr) | Returns a substring of a given string starting at a specified index with a specified length |
 | (f)strtof(s)<br>(f, f)strtof(s)<br>(f, f, f)strtof(s) | [String to Float](strtof) | Convert a string to a float |
 
-<!-- //////////////////////////////////// -->
-
-import_s_
-
 
 ### NeL Variables
 
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()setNelVar(s, f)<br>()setNelVar(s, s) | [Set NeL Variable](set_nel_var) | Set the content of a NeL variable |
-
-setNelVar_sf_
-setNelVar_ss_
 
 getNelVar_s_f
 getNelVar_s_s
