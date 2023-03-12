@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T11:41:58.374Z
+date: 2023-03-12T11:49:11.915Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -182,9 +182,9 @@ pow_ff_f
 String functions
 strlen_s_f
 substr_sff_s
-strtof_s_f
-strtof_s_ff
-strtof_s_fff
+| Function | Documentation | Description |
+| --- | --- | --- |
+| (f)strtof(s)<br>(f, f)strtof(s)<br>(f, f, f)strtof(s) | [String to Float](strtof) | |
 import_s_
 NeL variables management
 setNelVar_sf_
