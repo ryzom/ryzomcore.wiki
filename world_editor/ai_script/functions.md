@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:24:18.030Z
+date: 2023-03-12T23:28:50.773Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -252,10 +252,10 @@ dataSave__
 | --- | --- | --- |
 | (f)isPlayerAlived(s) | [Is Player Alived](is_player_alived) | Checks if a player is alive based on their entity ID |
 | (f)getPlayerStat(s, s) | [Get Player Stat](get_player_stat) | Retrieve a specific player stat given a player EntityId and the stat name |
+| (f)getPlayerDistance(f, s) | [Get Player Distance](get_player_distance) | Calculate the distance between a player and a bot in meters |
 
 <!-- //////////////////////////////////// -->
 
-getPlayerDistance_fs_f
 getCurrentPlayerEid__s
 
 queryEgs_sscfs_
