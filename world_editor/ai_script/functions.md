@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T13:13:51.308Z
+date: 2023-03-12T13:34:41.179Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -22,9 +22,7 @@ despawn_f_
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()addHpUpTrigger(f, f)<br>()addHpUpTrigger(f, s) | [Add HP Up Trigger](add_hp_up_trigger) | Register a user event or script function to trigger when a bot's HP level crosses a threshold |
-
-delHpUpTrigger_ff_
-delHpUpTrigger_fs_
+| ()delHpUpTrigger(f, f)<br>()delHpUpTrigger(f, s) | [Delete HP Up Trigger](del_hp_up_trigger) |  |
 
 addHpDownTrigger_ff_
 addHpDownTrigger_fs_
