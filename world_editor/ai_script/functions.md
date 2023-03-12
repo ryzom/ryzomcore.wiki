@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T15:21:25.424Z
+date: 2023-03-12T15:21:34.634Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -236,9 +236,9 @@ setManagerAggroListTarget_ss_
 
 ### Teleport Functions
 
+summonPlayer_fs_
 teleportNear_fffc_
 teleportPlayer_sffff_
-summonPlayer_fs_
 
 ## Misc Function
 
