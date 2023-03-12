@@ -2,7 +2,7 @@
 title: Emote
 description: 
 published: true
-date: 2023-03-12T20:36:29.520Z
+date: 2023-03-12T20:36:49.066Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T20:36:29.520Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-12T20:36:29.520Z
 
 # emote
 
-The emote AI script function allows a NPC or group of NPCs to launch an emote.
+The **emote** native AI script function allows a NPC or group of NPCs to launch an emote.
 
 The `emote(c, s, s)` and `emote(s, s)` functions allow a specific bot to perform an emote. The `emote(s)` function launches the emote for all bots in the current group.
 
