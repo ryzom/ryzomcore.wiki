@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T21:33:42.721Z
+date: 2023-03-12T21:39:59.388Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -121,9 +121,7 @@ setConditionSuccess_f_
 | --- | --- | --- |
 | (s)getGroupTemplateWithFlags(s, s)<br>(s)getGroupTemplateWithFlags(s, s, s) | [Get Group Template With Flags](get_group_template_with_flags) | Get a randomly chosen group template name that matches specified flags |
 | (s)getZoneWithFlags(s, s, s)<br>(s)getZoneWithFlags(s, s, s, s) | [Get Zone With Flags](get_zone_with_flags) | Selects a zone based on a set of flags and returns the name of the selected zone |
-
-getNeighbourZoneWithFlags_sss_s
-getNeighbourZoneWithFlags_ssss_s
+| (s)getNeighbourZoneWithFlags(s, s, s)<br>(s)getNeighbourZoneWithFlags(s, s, s, s) | [Get Neighbour Zone With Flags](get_neighbour_zone_with_flags) | Returns the name of a zone matching the specified flags in the current or neighbouring cells |
 
 getNearestZoneWithFlags_ffss_s
 getNearestZoneWithFlags_ffsss_s
