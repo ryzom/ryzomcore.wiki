@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T15:52:53.358Z
+date: 2023-03-12T16:03:12.092Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -245,8 +245,7 @@ setManagerAggroListTarget_ss_
 | Function | Documentation | Description |
 | --- | --- | --- |
 | summonPlayer(f, s) | [Summon Player](summon_player) | Summons a player to a bot by using the player's EntityId and the index of the bot |
-
-teleportNear_fffc_
+| teleportNear(f, f, f, c) | [Teleport Near](teleport_near) | |
 teleportPlayer_sffff_
 
 ## Misc Function
