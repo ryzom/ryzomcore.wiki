@@ -2,7 +2,7 @@
 title: Action Type
 description: 
 published: true
-date: 2023-03-12T00:11:15.987Z
+date: 2023-03-12T00:16:10.867Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -57,7 +57,7 @@ These are actions that directly instruct the bots in NPC groups to do specific s
 | facing | [Facing](facing) |  Makes the first specified NPC face the second specified NPC |
 | npc\_say | [NPC Say](npc_say) | A specified NPC says a literal sentence or DSS ID (*Ryzom Ring* specific) in regular say mode only |
 | say | [Say](say) | The first bot in the group says something, with the option to specify the mode of speech |
-
+| sit\_down | [Sit Down](sit_down) | Causes all bots in the group to sit down |
 
 ## Behavioural Activity State
 
@@ -89,7 +89,6 @@ Some actions are specific to Ryzom gameplay implementation.
 
 # Organizing
   
-  * [Sit Down](sit_down) (**sit\_down**): Make the NPC sit down
   * [Spawn](spawn) (**spawn**): Spawns a new NPC.
   * [Spawn Dyn Group](spawn_dyn_group) (**spawn_dyn_group**): Spawn dyn group (check ring doc or outpost)
   * [Stand Up](stand_up) (**stand\_up**): Makes the NPC stand up.
