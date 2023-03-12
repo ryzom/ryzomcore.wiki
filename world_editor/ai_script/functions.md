@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T14:06:47.760Z
+date: 2023-03-12T14:17:34.449Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -96,11 +96,10 @@ isAlived__f
 setMaxHP_ff_
 setBotHPScaleByAlias_fs_
 setConditionSuccess_f_
-facing_f_
-facing_cscs_
 
 | Function | Documentation | Description |
 | --- | --- | --- |
+| ()facing(f)<br>()facing(c, s, c, s) | [Facing](facing) | Make an NPC face a given direction or another NPC |
 | ()setUrl(s, s) | [Set URL](set_url) | Sets the name and URL of an action in the bot's right-click context menu |
 
 
