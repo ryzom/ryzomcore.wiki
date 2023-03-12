@@ -2,7 +2,7 @@
 title: Teleport Player
 description: 
 published: true
-date: 2023-03-12T17:04:36.396Z
+date: 2023-03-12T17:08:56.888Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T17:04:36.396Z
@@ -15,7 +15,7 @@ The **teleportPlayer** native AI script function teleports a player to a specifi
 ## Syntax
     
 ```c
-()teleportPlayer(playerId: s, x: f, y: f, z: f, heading: f)
+()teleportPlayer(playerId: s, x: f, y: f, z: f, heading: f) // teleportPlayer_sffff_
 ```
 
 ## Arguments
