@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T11:24:50.303Z
+date: 2023-03-12T11:33:45.299Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -160,9 +160,8 @@ Math functions
 | Function | Documentation | Description |
 | --- | --- | --- |
 | (f)clamp(f, f, f) | [Clamp](clamp) | Restricts a value between two limits and returns the clamped value |
-clamp_fff_f
-min_ff_f
-max_ff_f
+| (f)min(f, f) | [Min](min) | |
+| (f)max(f, f) | [Max](max) | |
 rndm_ff_f
 floor_f_f
 ceil_f_f
