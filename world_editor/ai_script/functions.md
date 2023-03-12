@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T17:23:53.436Z
+date: 2023-03-12T17:26:47.302Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -72,8 +72,9 @@ giveReward_ssssc_
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()startWander(f) | [Start Wander](start_wander) | Set activity to wander in current position |
+| ()startMoving(f, f, f) | [Start Moving](start_moving) | Sets an activity to move a group to a specified position |
 
-startMoving_fff_
+
 followPlayer_sf_
 
 sitDown__
