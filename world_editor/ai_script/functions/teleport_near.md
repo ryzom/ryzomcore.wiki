@@ -2,7 +2,7 @@
 title: Teleport Near
 description: 
 published: true
-date: 2023-03-12T16:16:40.730Z
+date: 2023-03-12T16:16:52.215Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T16:07:12.272Z
@@ -28,10 +28,6 @@ The **teleportNear** native AI script function teleports a player to a specific 
 * **y** *(float)*: The Y-coordinate of the target location.
 * **z** *(float)*: The Z-coordinate of the target location.
 * **groupToNotify** *(group)*: The NPC group that will receive the user events to notify of the teleportations.
-
-## Return Value
-
-*None.*
 
 ## Example
     
