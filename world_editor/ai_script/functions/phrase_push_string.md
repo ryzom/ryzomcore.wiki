@@ -2,7 +2,7 @@
 title: Phrase Push String
 description: 
 published: true
-date: 2023-03-12T19:56:42.069Z
+date: 2023-03-12T19:57:36.101Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T19:53:50.411Z
@@ -15,12 +15,12 @@ The **phrasePushString** AI script function is used to push a value as a string 
 The value must be a string, which can be internally converted to a number, sheetId, or entityId when needed. The following input types are accepted:
 
 * Number: **money**, **integer**, and **time**
-* String literal: literal
-* EntityId: player, bot, and entity
-* SheetId name: item, outpost, creature_model, creature, sphrase, and sbrick
-* String identifier: place, event_faction, title, and bot_name
-* StringId (number): dyn_string_id and string_id
-* Enum value: skill, faction, power_type, race, damage_type, characteristic, score, and body_part
+* String literal: **literal**
+* EntityId: **player**, **bot**, and **entity**
+* SheetId name: **item**, **outpost**, **creature_model**, **creature**, **sphrase**, and **sbrick**
+* String identifier: **place**, **event_faction**, **title**, and **bot_name**
+* StringId (number): **dyn_string_id** and **string_id**
+* Enum value: **skill**, **faction**, **power_type**, **race**, **damage_type**, **characteristic**, **score**, and **body_part**
 
 Other enum types can be handled as well, but must be passed as their C++ integer value. If the input value is not one of the above enum types, the leveldesigner must ask a coder to create a scripting function that takes a string containing the enum value (e.g. "matis") and returns the C++ enum value as an integer (e.g. 4).
 
