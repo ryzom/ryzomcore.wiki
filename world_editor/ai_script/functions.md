@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T14:17:34.449Z
+date: 2023-03-12T14:17:57.630Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -99,7 +99,7 @@ setConditionSuccess_f_
 
 | Function | Documentation | Description |
 | --- | --- | --- |
-| ()facing(f)<br>()facing(c, s, c, s) | [Facing](facing) | Make an NPC face a given direction or another NPC |
+| ()facing(f)<br>()facing(c, s, c, s) | [Facing](facing) | Make all NPCs in a group face a certain direction or make one NPC turn and face another NPC |
 | ()setUrl(s, s) | [Set URL](set_url) | Sets the name and URL of an action in the bot's right-click context menu |
 
 
