@@ -1,8 +1,8 @@
 ---
-title: Action Type
+title: NPC Logic Action Types
 description: 
 published: true
-date: 2023-03-12T00:20:54.452Z
+date: 2023-03-12T00:27:26.467Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
