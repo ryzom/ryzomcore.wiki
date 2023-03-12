@@ -2,7 +2,7 @@
 title: Phrase End Emote Msg
 description: 
 published: true
-date: 2023-03-12T20:47:29.585Z
+date: 2023-03-12T20:48:59.301Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T20:47:29.585Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-12T20:47:29.585Z
 
 # phraseEndEmoteMsg
 
-The **phraseEndEmoteMsg** native AI script function is used to send a custom emote message with parameters through the system broadcast message. The parameters are taken from the parameter stack created by `phrasePushValue` and `phrasePushString` functions.
+The **phraseEndEmoteMsg** native AI script function is used to send a custom emote message with parameters through a chat message. The parameters are taken from the parameter stack created by `phrasePushValue` and `phrasePushString` functions.
 
 ## Syntax
 
