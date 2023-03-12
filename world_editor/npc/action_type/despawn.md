@@ -2,7 +2,7 @@
 title: Despawn
 description: 
 published: true
-date: 2023-03-11T14:21:30.687Z
+date: 2023-03-12T01:27:26.648Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T14:21:16.089Z
@@ -14,10 +14,17 @@ This action despawns the bots of the group. By default, the bots are 'softly' re
 
 You can add the optional **immediately** parameter to force an immediate despawn, regardless of player distance.
 
+## Parameter Syntax
+
+```
+[immediately]
+```
+
 ## Parameters
 
-* **immediately**: Forces all creatures to despawn immediately.
+* \[**immediately**\]: *(Option)* Forces all creatures to despawn immediately.
 
 # See also
 
-* [Spawn](./spawn) (**spawn**): Spawn creatures or NPC's.
+* [Spawn](./spawn): An action that spawns all the bots in an NPC group.
+* [Code](./code): An action that executes a block of AI script code. This action can be used to create more complex logic around when and how to despawn NPCs.
