@@ -2,7 +2,7 @@
 title: New NPC Child Group Pos Multilevel
 description: 
 published: true
-date: 2023-03-12T18:23:24.907Z
+date: 2023-03-12T18:24:04.669Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T18:21:59.225Z
@@ -13,7 +13,7 @@ dateCreated: 2023-03-12T18:21:59.225Z
 The newNpcChildGroupPosMl native AI script function is used to create a multilevel dynamic NPC group with a parent/children relation based on the provided position. This function allows setting a base level for the spawned group.
 
 ## Syntax
-    
+
 ```c
 (Group: c)newNpcChildGroupPosMl(GroupTemplate: s, StateMachine: s, x: f, y: f, BaseLevel: f) // newNpcChildGroupPosMl_ssfff_c
 ()newNpcChildGroupPosMl(GroupTemplate: s, StateMachine: s, x: f, y: f, BaseLevel: f) // newNpcChildGroupPosMl_ssfff_
