@@ -2,16 +2,16 @@
 title: Send Message
 description: 
 published: true
-date: 2023-03-12T01:48:25.961Z
+date: 2023-03-12T01:48:48.308Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T22:15:06.874Z
 ---
 
 # send_message
-The `send_message action` is used to send a message to another service. This can be useful for sending information to EGS or other external systems.
+The **send_message action** is used to send a message to another service. This can be useful for sending information to EGS or other external systems.
 
-The `content` parameter is a free-form string that should be understood by the destination service.
+The **content** parameter is a free-form string that should be understood by the destination service.
 
 ## Parameter Syntax
 ```
