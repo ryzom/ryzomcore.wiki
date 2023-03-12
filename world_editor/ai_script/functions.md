@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T21:46:37.046Z
+date: 2023-03-12T21:50:01.220Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -123,10 +123,7 @@ setConditionSuccess_f_
 | (s)getZoneWithFlags(s, s, s)<br>(s)getZoneWithFlags(s, s, s, s) | [Get Zone With Flags](get_zone_with_flags) | Selects a zone based on a set of flags and returns the name of the selected zone |
 | (s)getNeighbourZoneWithFlags(s, s, s)<br>(s)getNeighbourZoneWithFlags(s, s, s, s) | [Get Neighbour Zone With Flags](get_neighbour_zone_with_flags) | Returns the name of a zone matching the specified flags in the current or neighbouring cells |
 
-getNearestZoneWithFlags_ffss_s
-getNearestZoneWithFlags_ffsss_s
-getNearestZoneWithFlagsStrict_ffss_s
-getNearestZoneWithFlagsStrict_ffsss_s
+| (s)getNearestZoneWithFlags(f, f, s, s)<br>(s)getNearestZoneWithFlags(f, f, s, s, s)<br>(s)getNearestZoneWithFlagsStrict(f, f, s, s)<br>(s)getNearestZoneWithFlagsStrict(f, f, s, s, s) | [Get Nearest Zone With Flags](get_nearest_zone_with_flags) | --- |
 
 ### Named Entities
 
