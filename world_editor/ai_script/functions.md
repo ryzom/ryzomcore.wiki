@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T15:31:09.098Z
+date: 2023-03-12T15:41:00.074Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -204,13 +204,16 @@ phraseEndEmoteMsg_fs_
 | (s)getServerTime() | [Get Server Time](get_server_time) | Returns the current server time as a string in seconds since 1970 |
 
 getServerTimeStr__s
-__s
+
 getRyzomDateStr__s
 getRyzomDate__s
 
 ### Player Info
 
-isPlayerAlived_s_f
+| Function | Documentation | Description |
+| --- | --- | --- |
+| (f)isPlayerAlived(s) | [Is Player Alived](is_player_alived) | Checks if a player is alive based on their entity ID |
+
 getPlayerStat_ss_f
 getPlayerDistance_fs_f
 getCurrentPlayerEid__s
