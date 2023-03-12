@@ -1,8 +1,8 @@
 ---
 title: NPC Logic Action Types
-description: 
+description: List of available action types for controlling the logic, behaviour, and activity of NPCs
 published: true
-date: 2023-03-12T01:54:38.031Z
+date: 2023-03-12T01:55:17.492Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
