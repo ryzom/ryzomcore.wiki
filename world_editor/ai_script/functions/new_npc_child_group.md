@@ -2,7 +2,7 @@
 title: New NPC Child Group
 description: 
 published: true
-date: 2023-03-12T18:14:01.372Z
+date: 2023-03-12T18:14:16.550Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T17:36:29.548Z
@@ -15,9 +15,9 @@ The **newNpcChildGroup** native AI script function is used to create a dynamic N
 ## Syntax
     
 ```c
-(value: c) newNpcChildGroup(GroupTemplate: s, StateMachine: s, Zone: s) // newNpcChildGroup_sss_c
+(Group: c) newNpcChildGroup(GroupTemplate: s, StateMachine: s, Zone: s) // newNpcChildGroup_sss_c
 () newNpcChildGroup(GroupTemplate: s, StateMachine: s, Zone: s) // newNpcChildGroup_sss_
-(value: c) newNpcChildGroup(GroupTemplate: s, StateMachine: s, Zone: s, Dispersion: f) // newNpcChildGroup_sssf_c
+(Group: c) newNpcChildGroup(GroupTemplate: s, StateMachine: s, Zone: s, Dispersion: f) // newNpcChildGroup_sssf_c
 () newNpcChildGroup(GroupTemplate: s, StateMachine: s, Zone: s, Dispersion: f) // newNpcChildGroup_sssf_
 ```
 
@@ -34,7 +34,7 @@ The return value of the **newNpcChildGroup** function depends on which version o
 
 ### (c)newNpcChildGroup(s, s, s) and (c)newNpcChildGroup(s, s, s, f)
 
-* **Group** *(Group)*: The newly created NPC group.
+* **Group** *(context)*: The newly created NPC group.
 
 ### ()newNpcChildGroup(s, s, s) and ()newNpcChildGroup(s, s, s, f)
 
