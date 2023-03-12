@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T18:28:23.627Z
+date: 2023-03-12T18:29:37.591Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -68,12 +68,16 @@ giveMissionItems_ssc_
 giveRewardTo_sc_
 giveReward_ssssc_
 
-#### (Non-ring regular)
+#### Behaviour Activity State
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()startWander(f) | [Start Wander](start_wander) | Set activity to wander in current position |
 | ()startMoving(f, f, f) | [Start Moving](start_moving) | Sets an activity to move a group to a specified position |
 | ()followPlayer(s, f) | [Follow Player](follow_player) | Sets the AI activity to follow the given player with the specified radius |
+
+#### Behaviour Actions
+| Function | Documentation | Description |
+| --- | --- | --- |
 | ()sitDown() | [Sit Down](sit_down) | Make the group sit down |
 
 sitDown__
