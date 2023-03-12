@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:36:40.494Z
+date: 2023-03-12T23:40:46.999Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -271,10 +271,11 @@ queryEgs_ssscfs_
 | --- | --- | --- |
 | (f)getBotIndex(s) | [Get Bot Index](get_bot_index) | Get the bot index in the group by its entity ID |
 | (s)getBotEid(f) | [Get Bot Eid](get_bot_eid) | Get the bot's entity ID by its index in the group |
+| (s)getCurrentSpeakerEid() | [Get Current Speaker Eid](get_current_speaker_eid) | Returns the entity ID of the bot at which the player is clicking |
 
 <!-- //////////////////////////////////// -->
 
-getCurrentSpeakerEid__s
+
 getBotIndexByName_s_f
 isGroupAlived__f
 isBotAlived_f_f
