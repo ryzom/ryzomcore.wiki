@@ -2,7 +2,7 @@
 title: Say
 description: 
 published: true
-date: 2023-03-11T22:27:27.963Z
+date: 2023-03-12T01:39:50.650Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T21:15:27.518Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-11T21:15:27.518Z
 
 # say
 
-The `say` action causes the first bot of the group to say something.
+The **say** action causes the first bot of the group to say something.
 
 # Parameter Syntax
 ```
@@ -28,3 +28,8 @@ The `say` action causes the first bot of the group to say something.
   * **universe**: Sends the message to all players.
   * **escort**: Sends the message to the player member of the team escorting the bot group.
 * <**phrase_id**>: The ID of the phrase to be spoken.
+
+# See also
+
+* [NPC Say](./npc_say): An action that allows a specified NPC to say a literal sentence or DSS ID in regular say mode only.
+* [Emote](./emot): An action that allows all or specified bots in a group to play an emote.
