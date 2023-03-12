@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T16:58:18.901Z
+date: 2023-03-12T17:02:31.038Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -221,9 +221,10 @@ phraseEndEmoteMsg_fs_
 | --- | --- | --- |
 | (s)getServerTime() | [Get Server Time](get_server_time) | Returns the current server time as a string in seconds since 1970 |
 | (s)getServerTimeStr() | [Get Server Time String](get_server_time_str) | Returns the server time as a debug string |
+| (s)getRyzomDate() | [Get Ryzom Date](get_ryzom_date) | Returns the Ryzom game cycle tick count |
 
 getRyzomDateStr__s
-getRyzomDate__s
+
 
 ### Player Info
 
