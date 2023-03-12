@@ -2,7 +2,7 @@
 title: Max
 description: 
 published: true
-date: 2023-03-12T11:36:03.575Z
+date: 2023-03-12T12:44:46.147Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T11:36:03.575Z
@@ -11,6 +11,12 @@ dateCreated: 2023-03-12T11:36:03.575Z
 # max
 
 The **max** native AI script function returns the highest of two values.
+
+## Syntax
+
+```c
+(max_value: f)max(value1: f, value2: f) // max_ff_f
+```
 
 ## Arguments
 
@@ -23,7 +29,7 @@ The **max** native AI script function returns the highest of two values.
 
 ## Example
     
-```lua
+```c
 (longest)max(left, right)
 ```
 
