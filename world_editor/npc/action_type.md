@@ -2,7 +2,7 @@
 title: NPC Logic Action Types
 description: 
 published: true
-date: 2023-03-12T00:46:50.865Z
+date: 2023-03-12T00:48:13.711Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T13:46:55.145Z
@@ -78,7 +78,7 @@ Actions of more technical nature.
 | --- | --- | --- |
 | send\_message | [Send Message](send_message) | Sends a free-form string message to an external service like EGS |
 
-## Ryzom Gameplay
+## Special Purpose
 
 Some actions are specific to Ryzom gameplay implementation.
 
