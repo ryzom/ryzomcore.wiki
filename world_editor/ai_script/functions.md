@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T20:21:43.720Z
+date: 2023-03-12T20:27:05.571Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -221,9 +221,8 @@ dataSave__
 | ()phrasePushValue(s, f) | [Phrase Push Value](phrase_push_value) | Push a numeric value onto the parameter stack used for creating customized messages |
 | ()phrasePushString(s, s) | [Phrase Push String](phrase_push_string) | Push a value as a string on the parameter stack |
 | ()phraseEndNpcMsg(f, s, s) | [Phrase End NPC Msg](phrase_end_npc_msg) | Send a message with parameters through a bot chat bubble |
+| ()phraseEndSystemMsg(f, s, s) | [Phrase End System Msg](phrase_end_system_msg) | Send a message with parameters through a system broadcast message |
 
-
-phraseEndSystemMsg_fss_
 phraseEndEmoteMsg_fs_
 
 ### Time and Date
