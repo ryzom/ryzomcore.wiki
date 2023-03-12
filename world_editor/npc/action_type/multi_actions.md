@@ -1,15 +1,15 @@
 ---
-title: Multi Action
+title: Multi Actions
 description: 
 published: true
-date: 2023-03-12T01:10:51.700Z
+date: 2023-03-12T01:15:03.873Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T15:44:31.064Z
 ---
 
-# multi_action
-The **multi_action** action executes all of the child actions of this action. The order is specified by the **weight** parameter of the child actions.
+# multi_actions
+The **multi_actions** action executes all of the child actions of this action. The order is specified by the **weight** parameter of the child actions.
 
 *This action does not take any parameters.*
 
