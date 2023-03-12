@@ -2,7 +2,7 @@
 title: Teleport Near
 description: 
 published: true
-date: 2023-03-12T16:07:12.272Z
+date: 2023-03-12T16:08:12.845Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T16:07:12.272Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-12T16:07:12.272Z
 
 # teleportNear
 
-The **teleportNear** native AI script function teleports a player to a specific location and sends a notification user events to the specified NPC group.
+The **teleportNear** native AI script function teleports a player to a specific location and sends the notification user events to the specified NPC group.
 
 ## Syntax
 
