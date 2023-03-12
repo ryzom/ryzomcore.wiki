@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T16:09:02.204Z
+date: 2023-03-12T16:14:12.508Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -68,7 +68,7 @@ giveMissionItems_ssc_
 
 | Function | Documentation | Description |
 | --- | --- | --- |
-| talkTo(s, c) | [Talk To](talk_to) | --- |
+| talkTo(s, c) | [Talk To](talk_to) | Adds an entry to the NPC contextual menu allowing a player to talk to the NPC |
 
 
 giveRewardTo_sc_
