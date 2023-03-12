@@ -2,7 +2,7 @@
 title: Set Timer T0-3
 description: 
 published: true
-date: 2023-03-12T00:02:52.621Z
+date: 2023-03-12T01:38:12.600Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T23:54:14.348Z
@@ -56,3 +56,9 @@ year_day <day_number> <hour>[:<minute>]
 | set_timer_t1 | timer_t1_triggered |
 | set_timer_t2 | timer_t2_triggered |
 | set_timer_t3 | timer_t3_triggered |
+
+# See also
+
+* [Set Punctual State Timeout](https://chat.openai.com/set_punctual_state_timeout): A timer that triggers the `punctual_state_timeout` event unless the punctual state is ended or changed before the timer elapses.
+* [Set State Timeout](https://chat.openai.com/set_state_timeout): Sets up a timer that triggers the `state_timeout` event unless the state is changed before the timer elapses.
+* [Trigger Event 0-9](https://chat.openai.com/trigger_event_0): Triggers an event handler for one or more specified other NPC groups. These events are `user_event_0` through `user_event_9`.
