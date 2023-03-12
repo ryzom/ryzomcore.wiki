@@ -2,7 +2,7 @@
 title: Add HP Up Trigger
 description: 
 published: true
-date: 2023-03-12T13:10:42.525Z
+date: 2023-03-12T13:36:43.984Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T13:10:42.525Z
@@ -34,7 +34,7 @@ The **addHpUpTrigger** native AI script function registers a trigger on HP incre
 ### Trigger user event
 
 ```c
-    ()addHpUpTrigger(0.5, 4);
+()addHpUpTrigger(0.5, 4);
 ```
 
 This example code registers a trigger that will trigger user event 4 when the HP level of a bot crosses 0.5\.
@@ -42,7 +42,7 @@ This example code registers a trigger that will trigger user event 4 when the HP
 ### Call script function
 
 ```c
-    ()addHpUpTrigger(0.5, "onHPIncrease");
+()addHpUpTrigger(0.5, "onHPIncrease");
 ```
 
 This example code registers a trigger that will call the "onHPIncrease" script function when the HP level of a bot crosses 0.5\.
