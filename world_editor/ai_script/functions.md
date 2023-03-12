@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T12:59:39.180Z
+date: 2023-03-12T13:03:08.567Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -119,7 +119,9 @@ addProfileParameter_sf_
 removeProfileParameter_s_
 addBotChat_s_
 clearBotChat__
-Phrase management
+
+### Phrase management
+
 setSimplePhrase_ss_
 
 ### Persistency Functions
@@ -129,7 +131,8 @@ dataGetVar_s_f
 dataSetVar_ss_
 dataSetVar_sf_
 dataSave__
-Boss Functions
+
+## Boss Functions
 
 ### Phrases
 
