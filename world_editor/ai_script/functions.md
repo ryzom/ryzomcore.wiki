@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T22:50:25.103Z
+date: 2023-03-12T22:54:14.961Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -40,8 +40,8 @@ despawn_f_
 | ()timerDisable(f) | [Timer Disable](timer_disable) | Disable a timer |
 | ()timerSuspend(f) | [Timer Suspend](timer_suspend) | Suspend a timer |
 | ()timerResume(f) | [Timer Resume](timer_resume) | Resume a timer |
+| ()timerAdd(f, f) | [Timer Add](timer_add) | Extend a timer by adding a time delta |
 
-timerAdd_ff_
 timerIsEnabled_f_f
 timerIsSuspended_f_f
 
