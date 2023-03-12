@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T15:11:53.441Z
+date: 2023-03-12T15:12:54.279Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -145,8 +145,6 @@ setActivity_s_
 | ()copyDynEnergy(s, f, f) | [Copy Dyn Energy](copy_dyn_energy) | Copy energy values from one index to another on groups that match a specified request |
 | ()setAggro(f, f) | [Set Aggro](set_aggro) | Sets the aggro range and update period of the current group |
 setCanAggro_f_
-clearAggroList_f_
-clearAggroList__
 setAttackable_f_
 setPlayerAttackable_f_
 setBotAttackable_f_
@@ -226,6 +224,8 @@ isBotAlived_f_f
 
 ### Aggro Functions
 
+clearAggroList_f_
+clearAggroList__
 getCurrentPlayerAggroListTarget_f_s
 getRandomPlayerAggroListTarget_f_s
 getAggroListElement_ff_s
