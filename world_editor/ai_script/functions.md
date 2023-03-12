@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T19:11:53.102Z
+date: 2023-03-12T19:15:13.813Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -210,7 +210,10 @@ dataSave__
 
 ### Custom Phrases
 
-phraseBegin__
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()phraseBegin() | [Phrase Begin](phrase_begin) | Clears the parameters stack used when creating a customized message via other phrase functions |
+
 phrasePushValue_sf_
 phrasePushString_ss_
 phraseEndNpcMsg_fss_
