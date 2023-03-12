@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T19:08:58.111Z
+date: 2023-03-12T19:11:53.102Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -187,8 +187,8 @@ removePersistentProfileParameter_s_
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()setSheet(s) | [Set Sheet](set_sheet) | Change the sheet of a creature |
+| ()setClientSheet(s) | [Set Client Sheet](set_client_sheet) | Change the client sheet of a creature to affect its visual appearance |
 
-setClientSheet_s_
 setHealer_f_
 
 ignoreOffensiveActions_f_
