@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T01:54:57.434Z
+date: 2023-03-13T01:59:14.745Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -179,17 +179,16 @@ setConditionSuccess_f_
 | ()setBotAttackable(f) | [Set Bot Attackable](set_bot_attackable) | Set whether the group is attackable by bots or not |
 | ()setFactionAttackableAbove(s, f, f) | [Set Faction Attackable Above](set_faction_attackable_above) | Set the attackable status of a group based on player faction fame threshold |
 | ()setFactionAttackableBelow(s, f, f) | [Set Faction Attackable Below](set_faction_attackable_below) | Makes a group attackable by players with negative fame for a specific faction |
+| ()ignoreOffensiveActions(f) | [Ignore Offensive Actions](ignore_offensive_actions) | Makes the bots of the group ignore offensive actions issued on them |
+| ()maxHitRange(f) | [Max Hit Range](max_hit_range) | Sets the maximum hit range possible for players to hit a particular NPC group |
 | ()setMode(s) | [Set Mode](set_mode) | Sets the mode of every bot of a group (e.g. "eat", "rest", ...) |
 | ()setActivity(s) | [Set Activity](set_activity) | Sets the activity of the group to a specified value (e.g. "guard", "normal", "bandit", ...) |
 | ()setDespawnTime(f) | [Set Despawn Time](set_despawn_time) | Set the time before the current group is despawned |
 | ()setRespawnTime(f) | [Set Respawn Time](set_respawn_time) | Sets the time in game cycles before the current group being respawned |
 | ()setAutoSpawn(f) | [Set Auto Spawn](set_auto_spawn) | Sets whether the current group should respawn automatically after despawn |
-| ()ignoreOffensiveActions(f) | [Ignore Offensive Actions](ignore_offensive_actions) | Makes the bots of the group ignore offensive actions issued on them |
 | ()setFactionProp(s, s) | [Set Faction Prop](set_faction_prop) | Sets the faction, ennemyFaction, or friendFaction property of the group's faction profile |
 
 <!-- //////////////////////////////////// -->
-
-maxHitRange_f_
 
 addProfileParameter_s_
 addProfileParameter_ss_
