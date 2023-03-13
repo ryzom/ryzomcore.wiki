@@ -2,7 +2,7 @@
 title: AI Action Self
 description: 
 published: true
-date: 2023-03-13T03:22:23.519Z
+date: 2023-03-13T03:23:31.259Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T03:22:23.519Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-13T03:22:23.519Z
 
 # aiActionSelf
 
-The **aiActionSelf** native AI script function triggers an AI action, defined by its sheet name, on the bot itself.
+The **aiActionSelf** native AI script function triggers an AI action, defined by its sheet name, on the bot itself, allowing the bot to perform various actions such as auras and self heal.
 
 ## Syntax
 
