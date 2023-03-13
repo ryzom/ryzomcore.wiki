@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T03:28:04.698Z
+date: 2023-03-13T03:30:38.534Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -342,10 +342,10 @@ Functions which do not relate to the current NPC group context.
 | (f)cos(f) | [Cos](cos) | Returns the cosine of an input value |
 | (f)acos(f) | [Acos](acos) | Returns the arccosine of an input value |
 | (f)cosh(f) | [Cosh](cosh) | Returns the hyperbolic cosine of the input value |
+| (f)tan(f) | [Tan](tan) | Returns the tangent of a given input value |
 
 <!-- //////////////////////////////////// -->
 
-tan_f_f
 atan_f_f
 tanh_f_f
 sqrt_f_f
