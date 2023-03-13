@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:50:10.587Z
+date: 2023-03-13T00:55:04.855Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -269,28 +269,27 @@ dataSave__
 | (s)getRyzomDate() | [Get Ryzom Date](get_ryzom_date) | Returns the Ryzom game cycle tick count |
 | (s)getRyzomDateStr() | [Get Ryzom Date String](get_ryzom_date_str) | Returns the current Ryzom date and time as a debug string |
 
+<!-- //////////////////////////////////// -->
+
+queryEgs_sscfs_
+queryEgs_ssscfs_
+
 ### Player Info
 
 | Function | Documentation | Description |
 | --- | --- | --- |
+| (s)getCurrentPlayerEid() | [Get Current Player Eid](get_current_player_eid) | Gets the entity id of the player that is clicking on a bot |
 | (f)isPlayerAlived(s) | [Is Player Alived](is_player_alived) | Checks if a player is alive based on their entity ID |
 | (f)getPlayerStat(s, s) | [Get Player Stat](get_player_stat) | Retrieve a specific player stat given a player EntityId and the stat name |
 | (f)getPlayerDistance(f, s) | [Get Player Distance](get_player_distance) | Calculate the distance between a player and a bot in meters |
-
-<!-- //////////////////////////////////// -->
-
-getCurrentPlayerEid__s
-
-queryEgs_sscfs_
-queryEgs_ssscfs_
 
 ### Bot Info
 
 | Function | Documentation | Description |
 | --- | --- | --- |
+| (s)getCurrentSpeakerEid() | [Get Current Speaker Eid](get_current_speaker_eid) | Returns the entity ID of the bot on which the player is clicking |
 | (f)getBotIndex(s) | [Get Bot Index](get_bot_index) | Get the bot index in the group by its entity ID |
 | (s)getBotEid(f) | [Get Bot Eid](get_bot_eid) | Get the bot's entity ID by its index in the group |
-| (s)getCurrentSpeakerEid() | [Get Current Speaker Eid](get_current_speaker_eid) | Returns the entity ID of the bot at which the player is clicking |
 
 <!-- //////////////////////////////////// -->
 
