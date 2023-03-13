@@ -2,7 +2,7 @@
 title: Clamp
 description: 
 published: true
-date: 2023-03-12T12:45:54.484Z
+date: 2023-03-12T12:45:57.684Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T11:21:02.502Z

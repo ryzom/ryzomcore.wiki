@@ -2,7 +2,7 @@
 title: Trigger Event 9
 description: 
 published: true
-date: 2023-03-12T00:58:23.690Z
+date: 2023-03-12T00:58:26.889Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T00:58:23.690Z

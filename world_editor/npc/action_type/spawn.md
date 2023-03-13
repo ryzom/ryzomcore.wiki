@@ -2,7 +2,7 @@
 title: Spawn
 description: 
 published: true
-date: 2023-03-12T01:46:20.232Z
+date: 2023-03-12T01:46:23.380Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T00:35:56.234Z

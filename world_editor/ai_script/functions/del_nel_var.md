@@ -2,7 +2,7 @@
 title: Delete NeL Variable
 description: 
 published: true
-date: 2023-03-13T00:49:14.896Z
+date: 2023-03-13T00:49:18.322Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T00:49:14.896Z

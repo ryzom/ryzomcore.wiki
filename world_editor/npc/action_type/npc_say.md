@@ -2,7 +2,7 @@
 title: NPC Say
 description: 
 published: true
-date: 2023-03-12T01:52:17.141Z
+date: 2023-03-12T01:52:20.075Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T21:32:44.674Z

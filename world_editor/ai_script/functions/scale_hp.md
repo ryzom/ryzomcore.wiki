@@ -2,7 +2,7 @@
 title: Scale HP
 description: 
 published: true
-date: 2023-03-13T01:08:04.894Z
+date: 2023-03-13T01:08:08.241Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T01:08:04.894Z

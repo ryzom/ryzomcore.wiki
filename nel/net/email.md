@@ -2,7 +2,7 @@
 title: Sending e-mails
 description: 
 published: true
-date: 2022-03-08T08:12:30.498Z
+date: 2023-03-01T05:18:42.999Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T08:12:27.702Z

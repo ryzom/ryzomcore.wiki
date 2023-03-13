@@ -2,7 +2,7 @@
 title: Outpost Giver Ready
 description: 
 published: true
-date: 2023-03-12T01:49:46.273Z
+date: 2023-03-12T01:49:49.069Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T15:50:58.540Z

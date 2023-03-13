@@ -2,7 +2,7 @@
 title: Facing
 description: 
 published: true
-date: 2023-03-12T01:32:16.221Z
+date: 2023-03-12T01:32:19.180Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T22:05:44.778Z

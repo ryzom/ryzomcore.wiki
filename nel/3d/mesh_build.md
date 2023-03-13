@@ -2,7 +2,7 @@
 title: How to build a mesh or create an exporter
 description: 
 published: true
-date: 2022-03-14T01:42:14.914Z
+date: 2023-03-01T05:21:46.981Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-14T01:39:17.269Z

@@ -2,7 +2,7 @@
 title: Set Named Entity Prop
 description: 
 published: true
-date: 2023-03-12T12:39:46.991Z
+date: 2023-03-12T12:39:50.349Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T11:24:04.223Z

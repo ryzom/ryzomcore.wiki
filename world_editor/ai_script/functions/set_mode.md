@@ -2,7 +2,7 @@
 title: Set Mode
 description: 
 published: true
-date: 2023-03-12T19:17:08.256Z
+date: 2023-03-12T19:17:11.250Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T19:17:08.256Z

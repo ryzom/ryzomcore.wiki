@@ -2,7 +2,7 @@
 title: Frontend Service
 description: 
 published: true
-date: 2023-02-28T05:42:48.770Z
+date: 2023-03-01T05:23:31.740Z
 tags: 
 editor: markdown
 dateCreated: 2023-02-16T20:13:05.027Z

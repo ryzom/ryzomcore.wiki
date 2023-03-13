@@ -2,7 +2,7 @@
 title: Quick Start for Windows - Build from Source
 description: 
 published: true
-date: 2022-04-25T06:09:31.022Z
+date: 2023-03-01T05:23:08.952Z
 tags: 
 editor: markdown
 dateCreated: 2022-04-23T11:26:12.885Z

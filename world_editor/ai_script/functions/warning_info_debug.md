@@ -2,7 +2,7 @@
 title: Warning, Info, and Debug
 description: 
 published: true
-date: 2023-03-13T02:15:25.650Z
+date: 2023-03-13T02:15:28.813Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T02:15:25.650Z

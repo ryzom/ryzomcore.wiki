@@ -2,7 +2,7 @@
 title: Modify Variable
 description: 
 published: true
-date: 2023-03-12T01:08:57.657Z
+date: 2023-03-12T01:09:00.666Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T15:39:30.481Z

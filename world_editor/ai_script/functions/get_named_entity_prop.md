@@ -2,7 +2,7 @@
 title: Get Named Entity Prop
 description: 
 published: true
-date: 2023-03-12T12:40:50.229Z
+date: 2023-03-12T12:40:54.155Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T11:41:24.339Z

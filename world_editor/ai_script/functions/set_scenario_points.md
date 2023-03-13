@@ -2,7 +2,7 @@
 title: Set Scenario Points
 description: 
 published: true
-date: 2023-03-12T22:17:44.064Z
+date: 2023-03-12T22:17:47.536Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T22:17:44.064Z

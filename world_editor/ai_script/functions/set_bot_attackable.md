@@ -2,7 +2,7 @@
 title: Set Bot Attackable
 description: 
 published: true
-date: 2023-03-12T17:08:33.420Z
+date: 2023-03-12T17:08:36.566Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T17:08:33.420Z

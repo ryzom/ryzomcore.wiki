@@ -2,7 +2,7 @@
 title: Phrase Begin
 description: 
 published: true
-date: 2023-03-12T19:14:26.346Z
+date: 2023-03-12T19:14:29.199Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T19:14:26.346Z

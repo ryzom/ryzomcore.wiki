@@ -2,7 +2,7 @@
 title: Max Hit Range
 description: 
 published: true
-date: 2023-03-13T01:57:15.673Z
+date: 2023-03-13T01:57:19.644Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T01:57:15.673Z

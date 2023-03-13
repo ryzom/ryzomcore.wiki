@@ -2,7 +2,7 @@
 title: Set Faction Prop
 description: 
 published: true
-date: 2023-03-13T00:35:06.034Z
+date: 2023-03-13T00:35:09.883Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T00:35:06.034Z

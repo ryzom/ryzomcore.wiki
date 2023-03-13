@@ -2,7 +2,7 @@
 title: Painting the landscape texture placement
 description: 
 published: true
-date: 2022-03-13T22:01:20.518Z
+date: 2023-03-01T05:21:04.008Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T03:20:11.647Z

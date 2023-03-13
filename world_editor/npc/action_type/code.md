@@ -2,7 +2,7 @@
 title: AI Script
 description: 
 published: true
-date: 2023-03-12T09:19:11.578Z
+date: 2023-03-12T09:19:15.290Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T10:46:13.681Z

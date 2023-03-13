@@ -2,7 +2,7 @@
 title: Introduction to Georges Types, Definitions, and Forms
 description: 
 published: true
-date: 2022-03-16T10:34:58.751Z
+date: 2023-03-01T05:22:50.307Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-16T10:34:55.822Z

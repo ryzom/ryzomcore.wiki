@@ -2,7 +2,7 @@
 title: Emote
 description: 
 published: true
-date: 2023-03-12T01:52:00.495Z
+date: 2023-03-12T01:52:03.720Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T14:38:22.479Z

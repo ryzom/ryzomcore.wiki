@@ -2,7 +2,7 @@
 title: Google Summer of Code
 description: 
 published: true
-date: 2022-03-27T11:55:08.045Z
+date: 2023-03-01T05:20:48.733Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-12T22:49:22.722Z

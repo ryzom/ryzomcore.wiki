@@ -2,7 +2,7 @@
 title: Entity Type Bugs
 description: 
 published: true
-date: 2022-03-11T00:10:53.192Z
+date: 2023-03-01T05:20:11.694Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-11T00:10:50.688Z

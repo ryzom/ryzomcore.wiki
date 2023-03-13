@@ -2,7 +2,7 @@
 title: Multi Actions
 description: 
 published: true
-date: 2023-03-12T01:15:03.873Z
+date: 2023-03-12T01:15:07.119Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T15:44:31.064Z

@@ -2,7 +2,7 @@
 title: Cosh
 description: 
 published: true
-date: 2023-03-13T00:19:38.667Z
+date: 2023-03-13T00:19:42.055Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T00:19:38.667Z

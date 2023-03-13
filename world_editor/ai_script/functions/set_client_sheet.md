@@ -2,7 +2,7 @@
 title: Set Client Sheet
 description: 
 published: true
-date: 2023-03-12T19:10:34.755Z
+date: 2023-03-12T19:10:37.482Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T19:10:34.755Z

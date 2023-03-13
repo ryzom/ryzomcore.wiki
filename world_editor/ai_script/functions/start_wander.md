@@ -2,7 +2,7 @@
 title: Start Wander
 description: 
 published: true
-date: 2023-03-12T16:46:00.200Z
+date: 2023-03-12T16:46:03.784Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T16:46:00.200Z

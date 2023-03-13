@@ -2,7 +2,7 @@
 title: Entity Visual Properties: Item Limits
 description: 
 published: true
-date: 2022-03-11T00:09:45.170Z
+date: 2023-03-01T05:20:08.150Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-11T00:09:41.304Z

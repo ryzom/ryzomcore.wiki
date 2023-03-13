@@ -2,7 +2,7 @@
 title: Teleport Near
 description: 
 published: true
-date: 2023-03-12T22:42:46.310Z
+date: 2023-03-12T22:42:49.356Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T16:07:12.272Z

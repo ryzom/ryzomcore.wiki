@@ -2,7 +2,7 @@
 title: How does time synchronization work on the shard
 description: 
 published: true
-date: 2022-03-08T07:39:24.796Z
+date: 2023-03-01T05:18:26.827Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T07:07:11.785Z

@@ -2,7 +2,7 @@
 title: Set Simple Phrase
 description: 
 published: true
-date: 2023-03-13T02:28:50.312Z
+date: 2023-03-13T02:28:53.747Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T02:28:34.530Z

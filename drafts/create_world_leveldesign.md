@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-11T11:57:08.612Z
+date: 2023-03-11T11:57:12.685Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z

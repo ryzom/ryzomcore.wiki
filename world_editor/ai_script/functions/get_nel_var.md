@@ -2,7 +2,7 @@
 title: Get NeL Variable
 description: 
 published: true
-date: 2023-03-13T00:41:44.488Z
+date: 2023-03-13T00:41:47.912Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T00:41:44.488Z

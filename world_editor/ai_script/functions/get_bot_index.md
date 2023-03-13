@@ -2,7 +2,7 @@
 title: Get Bot Index
 description: 
 published: true
-date: 2023-03-12T19:42:43.359Z
+date: 2023-03-12T19:42:46.709Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T19:42:43.359Z

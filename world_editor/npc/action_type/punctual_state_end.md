@@ -2,7 +2,7 @@
 title: Punctual State End
 description: 
 published: true
-date: 2023-03-12T01:51:30.704Z
+date: 2023-03-12T01:51:33.825Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T17:57:13.299Z

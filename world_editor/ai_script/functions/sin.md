@@ -2,7 +2,7 @@
 title: Sin
 description: 
 published: true
-date: 2023-03-12T19:46:21.012Z
+date: 2023-03-12T19:46:24.556Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T19:46:21.012Z

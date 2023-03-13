@@ -2,7 +2,7 @@
 title: Localization System
 description: How to translate for level programmers.
 published: true
-date: 2022-03-06T08:51:43.525Z
+date: 2023-03-01T05:11:36.267Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T06:48:26.289Z

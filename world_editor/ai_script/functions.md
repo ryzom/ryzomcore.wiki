@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T04:07:24.666Z
+date: 2023-03-13T04:07:28.939Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z

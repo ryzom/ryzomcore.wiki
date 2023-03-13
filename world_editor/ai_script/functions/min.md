@@ -2,7 +2,7 @@
 title: Min
 description: 
 published: true
-date: 2023-03-12T12:45:06.051Z
+date: 2023-03-12T12:45:09.817Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T11:34:39.482Z

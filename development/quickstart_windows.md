@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2023-03-08T10:52:23.950Z
+date: 2023-03-08T10:52:29.245Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z

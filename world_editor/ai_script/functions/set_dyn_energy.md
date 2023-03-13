@@ -2,7 +2,7 @@
 title: Set Dyn Energy
 description: 
 published: true
-date: 2023-03-12T12:38:19.523Z
+date: 2023-03-12T12:38:23.865Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T10:03:20.965Z

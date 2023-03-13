@@ -2,7 +2,7 @@
 title: Move To Zone
 description: 
 published: true
-date: 2023-03-12T23:56:22.229Z
+date: 2023-03-12T23:56:25.561Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T23:56:22.229Z

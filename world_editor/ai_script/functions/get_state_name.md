@@ -2,7 +2,7 @@
 title: Get State Name
 description: 
 published: true
-date: 2023-03-13T00:11:52.728Z
+date: 2023-03-13T00:11:55.494Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T00:11:15.134Z

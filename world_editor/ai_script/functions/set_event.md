@@ -2,7 +2,7 @@
 title: Set Event
 description: 
 published: true
-date: 2023-03-12T20:52:13.129Z
+date: 2023-03-12T20:52:16.080Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T20:52:13.129Z

@@ -2,7 +2,7 @@
 title: Create and render a custom mesh type
 description: 
 published: true
-date: 2022-03-14T01:42:59.991Z
+date: 2023-03-01T05:05:21.329Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:41:54.258Z

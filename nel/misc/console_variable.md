@@ -2,7 +2,7 @@
 title: Console Variables
 description: 
 published: true
-date: 2022-03-07T11:05:40.845Z
+date: 2023-03-01T05:17:35.182Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T11:05:26.767Z

@@ -2,7 +2,7 @@
 title: Trigger Event 8
 description: 
 published: true
-date: 2023-03-12T00:58:06.931Z
+date: 2023-03-12T00:58:09.758Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T00:58:06.931Z

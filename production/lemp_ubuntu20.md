@@ -2,7 +2,7 @@
 title: LEMP for Ubuntu 20.04 LTS
 description: 
 published: true
-date: 2022-03-06T08:53:33.155Z
+date: 2023-03-01T05:15:22.046Z
 tags: 
 editor: markdown
 dateCreated: 2021-09-27T12:42:59.687Z

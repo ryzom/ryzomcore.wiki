@@ -2,7 +2,7 @@
 title: Get Name
 description: 
 published: true
-date: 2023-03-13T02:01:05.183Z
+date: 2023-03-13T02:01:09.821Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T02:01:05.183Z

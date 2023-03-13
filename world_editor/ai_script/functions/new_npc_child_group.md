@@ -2,7 +2,7 @@
 title: New NPC Child Group
 description: 
 published: true
-date: 2023-03-12T18:14:16.550Z
+date: 2023-03-12T18:14:19.632Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T17:36:29.548Z

@@ -2,7 +2,7 @@
 title: Get Current Speaker EId
 description: 
 published: true
-date: 2023-03-12T23:38:58.165Z
+date: 2023-03-12T23:39:01.161Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T23:38:47.263Z

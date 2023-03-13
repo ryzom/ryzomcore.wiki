@@ -2,7 +2,7 @@
 title: Specs of the stat tool
 description: Specs of the stat analysis tool related to the installation process
 published: true
-date: 2022-03-14T03:26:32.914Z
+date: 2023-03-01T05:15:59.114Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-06T02:45:16.049Z

@@ -2,7 +2,7 @@
 title: Condition If
 description: 
 published: true
-date: 2023-03-12T01:07:02.032Z
+date: 2023-03-12T01:07:05.447Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T14:06:35.351Z

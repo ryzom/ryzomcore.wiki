@@ -2,7 +2,7 @@
 title: Create Named Entity
 description: 
 published: true
-date: 2023-03-12T12:51:49.930Z
+date: 2023-03-12T12:51:53.808Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T12:51:49.930Z

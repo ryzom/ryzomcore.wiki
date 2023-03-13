@@ -2,7 +2,7 @@
 title: Ceil
 description: 
 published: true
-date: 2023-03-12T16:37:28.454Z
+date: 2023-03-12T16:37:31.606Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T16:37:28.454Z

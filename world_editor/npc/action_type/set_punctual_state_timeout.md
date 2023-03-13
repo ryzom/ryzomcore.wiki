@@ -2,7 +2,7 @@
 title: Set Punctual State Timeout
 description: 
 published: true
-date: 2023-03-12T01:33:23.455Z
+date: 2023-03-12T01:33:26.434Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T00:23:25.378Z

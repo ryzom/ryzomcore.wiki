@@ -2,7 +2,7 @@
 title: Asin
 description: 
 published: true
-date: 2023-03-12T22:07:56.694Z
+date: 2023-03-12T22:07:59.526Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T22:07:56.694Z

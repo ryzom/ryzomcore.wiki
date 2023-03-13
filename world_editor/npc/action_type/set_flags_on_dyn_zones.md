@@ -2,7 +2,7 @@
 title: Set Flags on Dyn Zones
 description: 
 published: true
-date: 2023-03-12T01:46:15.120Z
+date: 2023-03-12T01:46:18.093Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T23:04:53.815Z

@@ -2,7 +2,7 @@
 title: Sit Down
 description: 
 published: true
-date: 2023-03-12T18:27:36.947Z
+date: 2023-03-12T18:27:39.751Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T18:27:36.947Z

@@ -2,7 +2,7 @@
 title: Get Zone With Flags
 description: 
 published: true
-date: 2023-03-12T21:17:37.874Z
+date: 2023-03-12T21:17:41.025Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T21:17:37.874Z

@@ -2,7 +2,7 @@
 title: Log Displayer
 description: 
 published: true
-date: 2022-03-07T13:32:51.028Z
+date: 2023-03-01T05:17:38.688Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T13:32:48.109Z

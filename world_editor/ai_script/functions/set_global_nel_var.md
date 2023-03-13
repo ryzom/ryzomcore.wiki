@@ -2,7 +2,7 @@
 title: Set Global NeL Variable
 description: 
 published: true
-date: 2023-03-13T00:58:10.181Z
+date: 2023-03-13T00:58:13.177Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T00:58:10.181Z

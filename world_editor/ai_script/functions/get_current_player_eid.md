@@ -2,7 +2,7 @@
 title: Get Current Player EId
 description: 
 published: true
-date: 2023-03-13T00:52:56.500Z
+date: 2023-03-13T00:52:59.305Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T00:52:56.500Z

@@ -2,7 +2,7 @@
 title: Set NeL Variable
 description: 
 published: true
-date: 2023-03-12T23:46:09.627Z
+date: 2023-03-12T23:46:13.945Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T23:46:09.627Z

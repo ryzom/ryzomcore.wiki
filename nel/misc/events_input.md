@@ -2,7 +2,7 @@
 title: Events and Managing Inputs
 description: 
 published: true
-date: 2022-03-07T14:05:43.863Z
+date: 2023-03-01T05:17:03.139Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T10:53:39.022Z
