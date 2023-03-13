@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T01:14:20.593Z
+date: 2023-03-13T01:15:16.059Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -375,7 +375,7 @@ strlen_s_f
 
 | Function | Documentation | Description |
 | --- | --- | --- |
-| ()loadFile(s) | [Load File](load_file) | Loads an AI script file, compiles it and interprets the code for the group |
+| ()loadFile(s) | [Load File](load_file) | Loads an AI script file, compiles it and interprets the code for the group *(Not for production use)* |
 
 ### Foreign NPC Managers
 spawnManager_s_
