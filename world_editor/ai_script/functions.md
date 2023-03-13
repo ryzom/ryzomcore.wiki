@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T03:57:49.784Z
+date: 2023-03-13T04:01:47.454Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -283,10 +283,10 @@ dataSave__
 | (f)getBotIndex(s) | [Get Bot Index](get_bot_index) | Get the bot index in the group by its entity ID |
 | (s)getBotEid(f) | [Get Bot Eid](get_bot_eid) | Get the bot's entity ID by its index in the group |
 | (f)getBotIndexByName(s) | [Get Bot Index by Name](get_bot_index_by_name) | Returns the index of a bot in a group by its name, or -1 if not found |
+| (f)isGroupAlived() | [Is Group Alived](is_group_alived) | Checks if at least one member of the group is alive |
 
 <!-- //////////////////////////////////// -->
 
-isGroupAlived__f
 isBotAlived_f_f
 
 ## Aggro Functions
