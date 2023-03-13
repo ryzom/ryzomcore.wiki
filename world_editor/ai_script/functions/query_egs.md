@@ -2,7 +2,7 @@
 title: Query EGS
 description: 
 published: true
-date: 2023-03-13T02:43:50.518Z
+date: 2023-03-13T02:46:12.334Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T02:39:10.627Z
@@ -10,9 +10,7 @@ dateCreated: 2023-03-13T02:39:10.627Z
 
 # queryEgs
 
-The **queryEgs** native AI script function sends a query message to EGS to get information about a player.
-
-Answer is asynchronous so we have to indicate a group and a user event that will be triggered when the answer will come back to AIS.
+The **queryEgs** native AI script function sends a query message to EGS to get information about a player. The answer is asynchronous, so we have to indicate a group and a user event that will be triggered when the answer comes back to AIS.
 
 ## Syntax
 
@@ -31,6 +29,8 @@ Answer is asynchronous so we have to indicate a group and a user event that will
 * **msgId** *(string)*: The ID of the message.
 
 ## Examples
+
+The following code sends multiple queries to EGS to get information about a player:
 
 ```c
 // Send message to EGS
