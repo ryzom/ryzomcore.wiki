@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:31:50.665Z
+date: 2023-03-13T02:35:50.034Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -51,7 +51,10 @@ Reference list of native functions.
 | (s)getStateName() | [Get State Name](get_state_name) | Returns the name of the group's current state |
 | ()postNextState(s) | [Post Next State](post_next_state) | Triggers a state change by posting the next state with the given name |
 
-## Weird Event Parameter Stuff
+## EGS Query
+
+queryEgs_sscfs_
+queryEgs_ssscfs_
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -256,9 +259,6 @@ dataSave__
 | (s)getRyzomDateStr() | [Get Ryzom Date String](get_ryzom_date_str) | Returns the current Ryzom date and time as a debug string |
 
 <!-- //////////////////////////////////// -->
-
-queryEgs_sscfs_
-queryEgs_ssscfs_
 
 ## Player Info
 
