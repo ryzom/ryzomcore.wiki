@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T01:21:58.989Z
+date: 2023-03-13T01:23:32.060Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -12,7 +12,7 @@ dateCreated: 2023-03-12T09:18:34.306Z
 
 Reference list of native functions.
 
-### Spawn and Despawn
+## Spawn and Despawn
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -20,7 +20,10 @@ Reference list of native functions.
 | ()despawn(f) | [Despawn](despawn) | Despawn the current group |
 | ()spawnManager(s) | [Spawn Manager](spawn_manager) | Spawns the specified NPC manager |
 
-### General Purpose Timers and Event Triggers
+<!-- //////////////////////////////////// -->
+despawnManager_s_
+
+## General Purpose Timers and Event Triggers
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -36,20 +39,20 @@ Reference list of native functions.
 
 <!-- Are there no functions to register on timers and user events? -->
 
-### Behavioural Logic State
+## Behavioural Logic State
 
 | Function | Documentation | Description |
 | --- | --- | --- |
 | (s)getStateName() | [Get State Name](get_state_name) | Returns the name of the group's current state |
 | ()postNextState(s) | [Post Next State](post_next_state) | Triggers a state change by posting the next state with the given name |
 
-### Actions
+## Actions
 
 | Function | Documentation | Description |
 | --- | --- | --- |
 | (f)getEventParam(f)<br>(s)getEventParam(f) | [Get Event Param](get_event_param) | Retrieves the content of a parameter passed by an EGS **ai_event** message |
 
-#### Behaviour Activity Movement State
+## Behaviour Activity Movement State
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -63,7 +66,7 @@ Reference list of native functions.
 
 <!-- //////////////////////////////////// -->
 
-#### Stat Parameter Changes
+## Stat Parameter Changes
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -85,7 +88,7 @@ deactivateEasterEgg_fff_
 receiveMissionItems_ssc_
 giveMissionItems_ssc_
 
-#### Behaviour Actions
+## Behaviour Actions
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -93,7 +96,7 @@ giveMissionItems_ssc_
 | ()standUp() | [Stand Up](stand_up) | Make the group stand up |
 | ()emote(c, s, s)<br>()emote(s, s)<br>()emote(s) | [Emote](emote) | Launch an emote for a bot or a group of bots |
 
-#### NPC Group Parameters
+## NPC Group Parameters
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -103,14 +106,14 @@ giveMissionItems_ssc_
 
 setActivity_s_
 
-#### Event stuff
+## Event stuff
 
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()rename(s) | [Rename](rename) | Changes the displayed name of all bots in a group |
 | ()vpx(s) | [VPX](vpx) | Sets the VisualPropertyA, VisualPropertyB, or VisualPropertyC bitfield value for a bot NPC |
 
-#### Ring stuff
+## Ring stuff
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -118,7 +121,7 @@ setActivity_s_
 | ()giveReward(s, s, s, s, c) | [Give Reward](give_reward) | Send a reward to a player and notify the specified NPC group |
 | ()npcSay(s, s)<br>()npcSay(c, s, s) | [NPC Say](npc_say) | Make an NPC say a text in chat |
 
-#### Weird Ring stuff
+## Weird Ring stuff
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()dssMessage(f, s, s, s) | [DSS Message](dss_message) | Calls the DSS function `CAnimationModule::dssMessage` |
@@ -144,7 +147,7 @@ setConditionSuccess_f_
 | ()facing(f)<br>()facing(c, s, c, s) | [Facing](facing) | Make all NPCs in a group face a certain direction or make one NPC turn and face another NPC |
 | ()setUrl(s, s) | [Set URL](set_url) | Sets the name and URL of an action in the bot's right-click context menu |
 
-### NPC Group Creation
+## NPC Group Creation
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -153,7 +156,7 @@ setConditionSuccess_f_
 | (c)newNpcChildGroupMl(s, s, s, f)<br>()newNpcChildGroupMl(s, s, s, f)<br>(c)newNpcChildGroupMl(s, s, s, f, f)<br>()newNpcChildGroupMl(s, s, s, f, f) | [New NPC Child Group Multilevel](new_npc_child_group_ml) | Creates a multilevel dynamic NPC group with a parent/children relation |
 | (c)newNpcChildGroupPosMl(s, s, f, f, f)<br>()newNpcChildGroupPosMl(s, s, f, f, f)<br>(c)newNpcChildGroupPosMl(s, s, f, f, f, f)<br>()newNpcChildGroupPosMl(s, s, f, f, f, f) | [New NPC Child Group Pos Multilevel](new_npc_child_group_pos_ml) | Create a multilevel dynamic NPC group with a parent/children relation based on the provided position |
 
-### Primitive Lookup
+## Primitive Lookup
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -162,7 +165,7 @@ setConditionSuccess_f_
 | (s)getNeighbourZoneWithFlags(s, s, s)<br>(s)getNeighbourZoneWithFlags(s, s, s, s) | [Get Neighbour Zone With Flags](get_neighbour_zone_with_flags) | Returns the name of a zone matching the specified flags in the current or neighbouring cells |
 | (s)getNearestZoneWithFlags(f, f, s, s)<br>(s)getNearestZoneWithFlags(f, f, s, s, s)<br>(s)getNearestZoneWithFlagsStrict(f, f, s, s)<br>(s)getNearestZoneWithFlagsStrict(f, f, s, s, s) | [Get Nearest Zone With Flags](get_nearest_zone_with_flags) | Return the zone nearest to a specified point that matches a set of specified criteria, with or without considering the zone's free space |
 
-### Named Entities
+## Named Entities
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -173,13 +176,13 @@ setConditionSuccess_f_
 | ()addNamedEntityListener(s, s, f)<br>()addNamedEntityListener(s, s, s) | [Add Named Entity Listener](add_named_entity_listener) | Associates a user event or script function in the current NPC group to trigger when a named entity property changes |
 | ()delNamedEntityListener(s, s, f)<br>()delNamedEntityListener(s, s, s) | [Delete Named Entity Listener](del_named_entity_listener) | Removes a listener in the current NPC group from a named entity property |
 
-#### Dyn zone stuff
+## Dyn zone stuff
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()setDynEnergy(s, f, f) | [Set Dyn Energy](set_dyn_energy) | Set energy values on an index, on all groups matching the specified request |
 | ()copyDynEnergy(s, f, f) | [Copy Dyn Energy](copy_dyn_energy) | Copy energy values from one index to another on groups that match a specified request |
 
-#### Attackable and aggro states, eat and rest modes, spawn options
+## Attackable and aggro states, eat and rest modes, spawn options
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()setAggro(f, f) | [Set Aggro](set_aggro) | Set the aggro range and update period of the current group |
@@ -213,27 +216,23 @@ removePersistentProfileParameter_s_
 addBotChat_s_
 clearBotChat__
 
-#### Cool stuff
+## Cool stuff
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()setSheet(s) | [Set Sheet](set_sheet) | Change the sheet of a creature |
 | ()setClientSheet(s) | [Set Client Sheet](set_client_sheet) | Change the client sheet of a creature to affect its visual appearance |
 
-#### Weird stuf
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()setHealer(f) | [Set Healer](set_healer) | Sets the group as a healer *(Not ready for production use)* |
 
 
 <!-- //////////////////////////////////// -->
 
 maxHitRange_f_
 
-### Phrase management
+## Phrase management
 
 setSimplePhrase_ss_
 
-### Persistency Functions
+## Persistency Functions
 
 dataGetVar_s_s
 dataGetVar_s_f
@@ -245,7 +244,7 @@ dataSave__
 
 ## Boss Functions
 
-### Variadic Phrases
+## Variadic Phrases
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -256,7 +255,7 @@ dataSave__
 | ()phraseEndSystemMsg(f, s, s) | [Phrase End System Msg](phrase_end_system_msg) | Send a message with parameters through a system broadcast message |
 | ()phraseEndEmoteMsg(f, s) | [Phrase End Emote Msg](phrase_end_emote_msg) | Send a custom emote message with parameters through a chat message |
 
-### Time and Date
+## Time and Date
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -270,7 +269,7 @@ dataSave__
 queryEgs_sscfs_
 queryEgs_ssscfs_
 
-### Player Info
+## Player Info
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -279,7 +278,7 @@ queryEgs_ssscfs_
 | (f)getPlayerStat(s, s) | [Get Player Stat](get_player_stat) | Retrieve a specific player stat given a player EntityId and the stat name |
 | (f)getPlayerDistance(f, s) | [Get Player Distance](get_player_distance) | Calculate the distance between a player and a bot in meters |
 
-### Bot Info
+## Bot Info
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -294,7 +293,7 @@ getBotIndexByName_s_f
 isGroupAlived__f
 isBotAlived_f_f
 
-### Aggro Functions
+## Aggro Functions
 
 clearAggroList_f_
 clearAggroList__
@@ -307,7 +306,7 @@ setAggroListTarget_fs_
 setGroupAggroListTarget_s_
 setManagerAggroListTarget_ss_
 
-### Teleport Functions
+## Teleport Functions
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -319,13 +318,13 @@ setManagerAggroListTarget_ss_
 
 Functions which do not relate to the current NPC group context.
 
-### General Purpose
+## General Purpose
 
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()import(s) | [Import](import) | Import and execute a script defined in a script rep |
 
-### Math Functions
+## Math Functions
 | Function | Documentation | Description |
 | --- | --- | --- |
 | (f)clamp(f, f, f) | [Clamp](clamp) | Restricts a value between two limits and returns the clamped value |
@@ -352,7 +351,7 @@ sqrt_f_f
 exp_f_f
 pow_ff_f
 
-### String Functions
+## String Functions
 strlen_s_f
 
 | Function | Documentation | Description |
@@ -361,7 +360,7 @@ strlen_s_f
 | (f)strtof(s)<br>(f, f)strtof(s)<br>(f, f, f)strtof(s) | [String to Float](strtof) | Convert a string to a float |
 
 
-### NeL Variables
+## NeL Variables
 
 | Function | Documentation | Description |
 | --- | --- | --- |
@@ -375,14 +374,9 @@ strlen_s_f
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()loadFile(s) | [Load File](load_file) | Loads an AI script file, compiles it and interprets the code for the group *(Not for production use)* |
-
-### Foreign NPC Managers
-
-despawnManager_s_
+| ()setHealer(f) | [Set Healer](set_healer) | Sets the group as a healer *(Not ready for production use)* |
 
 ## Other
-
-### Other
 setZoneState_sf_
 break__
 getName_c_s
@@ -395,7 +389,7 @@ warning_f_
 info_f_
 debug_f_
 
-### Outpost
+## Outpost
 
 getOutpostStateName__s
 isOutpostTribeOwner__f
