@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T04:07:28.939Z
+date: 2023-03-13T04:19:13.161Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -84,19 +84,21 @@ Reference list of native AI script functions.
 
 <!-- //////////////////////////////////// --> 
 
+> 
+> activateEasterEgg_fffsfff_
+> deactivateEasterEgg_fff_
+> 
+> receiveMissionItems_ssc_
+> giveMissionItems_ssc_
+> 
+> despawnBotByAlias_s_
+> 
+> isAlived__f
+> setMaxHP_ff_
+> setBotHPScaleByAlias_fs_
+> setConditionSuccess_f_
+{.is-warning}
 
-activateEasterEgg_fffsfff_
-deactivateEasterEgg_fff_
-
-receiveMissionItems_ssc_
-giveMissionItems_ssc_
-
-despawnBotByAlias_s_
-
-isAlived__f
-setMaxHP_ff_
-setBotHPScaleByAlias_fs_
-setConditionSuccess_f_
 
 ## Behaviour Actions
 
@@ -205,8 +207,6 @@ setConditionSuccess_f_
 | ()addBotChat(s) | [Add Bot Chat](add_bot_chat) | Adds an entry to the botchat menu of every bot in the group |
 | ()clearBotChat() | [Clear Bot Chat](clear_bot_chat) |  Eemoves all entries from the botchat menu of every bot of the group |
 
-<!-- //////////////////////////////////// -->
-
 ## Profile parameter idk
 
 | Function | Documentation | Description |
@@ -214,21 +214,25 @@ setConditionSuccess_f_
 | ()addProfileParameter(s)<br>()addProfileParameter(s, s)<br>()addProfileParameter(s, f) | [Add Profile Parameter](add_profile_parameter) | Add a profile parameter to the current group |
 | ()removeProfileParameter(s) | [Remove Profile Parameter](remove_profile_parameter) | Remove a profile parameter from the current group |
 
-addPersistentProfileParameter_s_
-addPersistentProfileParameter_ss_
-addPersistentProfileParameter_sf_
+<!-- //////////////////////////////////// -->
 
-removePersistentProfileParameter_s_
+> addPersistentProfileParameter_s_
+> addPersistentProfileParameter_ss_
+> addPersistentProfileParameter_sf_
+> 
+> removePersistentProfileParameter_s_
+> 
+> ## Persistency Functions
+> 
+> dataGetVar_s_s
+> dataGetVar_s_f
+> 
+> dataSetVar_ss_
+> dataSetVar_sf_
+> 
+> dataSave__
+{.is-warning}
 
-## Persistency Functions
-
-dataGetVar_s_s
-dataGetVar_s_f
-
-dataSetVar_ss_
-dataSetVar_sf_
-
-dataSave__
 
 ## Zone
 
@@ -287,25 +291,27 @@ dataSave__
 
 <!-- //////////////////////////////////// -->
 
-## Aggro Functions
+> ## Aggro Functions
+> 
+> clearAggroList_f_
+> clearAggroList__
+> 
+> getCurrentPlayerAggroListTarget_f_s
+> getRandomPlayerAggroListTarget_f_s
+> getAggroListElement_ff_s
+> getAggroListSize_f_f
+> setAggroListTarget_fs_
+> setGroupAggroListTarget_s_
+> setManagerAggroListTarget_ss_
+> 
+> ## Outpost
+> 
+> getOutpostStateName__s
+> isOutpostTribeOwner__f
+> isOutpostGuildOwner__f
+> setOupostMode_ss_
+{.is-warning}
 
-clearAggroList_f_
-clearAggroList__
-
-getCurrentPlayerAggroListTarget_f_s
-getRandomPlayerAggroListTarget_f_s
-getAggroListElement_ff_s
-getAggroListSize_f_f
-setAggroListTarget_fs_
-setGroupAggroListTarget_s_
-setManagerAggroListTarget_ss_
-
-## Outpost
-
-getOutpostStateName__s
-isOutpostTribeOwner__f
-isOutpostGuildOwner__f
-setOupostMode_ss_
 
 ## Teleport Functions
 
@@ -344,16 +350,17 @@ Functions which do not relate to the current NPC group context.
 | (f)cosh(f) | [Cosh](cosh) | Returns the hyperbolic cosine of the input value |
 | (f)tan(f) | [Tan](tan) | Returns the tangent of a given input value |
 
-<!-- //////////////////////////////////// -->
-
-atan_f_f
-tanh_f_f
-sqrt_f_f
-exp_f_f
-pow_ff_f
-
-## String Functions
-strlen_s_f
+> <!-- //////////////////////////////////// -->
+> 
+> atan_f_f
+> tanh_f_f
+> sqrt_f_f
+> exp_f_f
+> pow_ff_f
+> 
+> ## String Functions
+> strlen_s_f
+{.is-warning}
 
 | Function | Documentation | Description |
 | --- | --- | --- |
