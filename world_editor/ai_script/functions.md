@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T01:33:42.418Z
+date: 2023-03-13T01:45:23.797Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -364,8 +364,13 @@ strlen_s_f
 | ()loadFile(s) | [Load File](load_file) | Loads an AI script file, compiles it and interprets the code for the group *(Not for production use)* |
 | ()setHealer(f) | [Set Healer](set_healer) | Sets the group as a healer *(Not ready for production use)* |
 
-## Other
+## Spire
+
+| Function | Documentation | Description |
+| --- | --- | --- |
 setZoneState_sf_
+
+## Other
 break__
 getName_c_s
 
