@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:48:47.468Z
+date: 2023-03-13T02:49:53.894Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -276,7 +276,6 @@ dataSave__
 
 <!-- //////////////////////////////////// -->
 
-
 getBotIndexByName_s_f
 isGroupAlived__f
 isBotAlived_f_f
@@ -293,6 +292,13 @@ getAggroListSize_f_f
 setAggroListTarget_fs_
 setGroupAggroListTarget_s_
 setManagerAggroListTarget_ss_
+
+## Outpost
+
+getOutpostStateName__s
+isOutpostTribeOwner__f
+isOutpostGuildOwner__f
+setOupostMode_ss_
 
 ## Teleport Functions
 
@@ -364,12 +370,3 @@ strlen_s_f
 | ()loadFile(s) | [Load File](load_file) | Loads an AI script file, compiles it and interprets the code for the group *(Not for production use)* |
 | ()break() | [Break](break) | Immediately stops the AIS *(Not for production use)* |
 | ()setHealer(f) | [Set Healer](set_healer) | Sets the group as a healer *(Not ready for production use)* |
-
-
-## Outpost
-
-getOutpostStateName__s
-isOutpostTribeOwner__f
-isOutpostGuildOwner__f
-setOupostMode_ss_
-
