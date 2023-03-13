@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:12:28.399Z
+date: 2023-03-13T00:14:52.735Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -194,11 +194,11 @@ setConditionSuccess_f_
 | ()setFactionAttackableBelow(s, f, f) | [Set Faction Attackable Below](set_faction_attackable_below) | Makes a group attackable by players with negative fame for a specific faction |
 | ()setMode(s) | [Set Mode](set_mode) | Sets the mode of every bot of a group |
 | ()setDespawnTime(f) | [Set Despawn Time](set_despawn_time) | Set the time before the current group is despawned |
-| ()setRespawnTime(f) | [Set Rspawn Time](set_respawn_time) | Sets the time in game cycles before the current group being respawned |
+| ()setRespawnTime(f) | [Set Respawn Time](set_respawn_time) | Sets the time in game cycles before the current group being respawned |
+| ()setAutoSpawn(f) | [Set Auto Spawn](set_auto_spawn) | Sets whether the current group should respawn automatically after despawn |
 
 <!-- //////////////////////////////////// -->
 
-setAutoSpawn_f_
 setFactionProp_ss_
 
 addProfileParameter_s_
