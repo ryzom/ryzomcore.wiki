@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T13:33:57.543Z
+date: 2023-03-13T13:36:10.721Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -17,6 +17,7 @@ Reference list of native AI script functions.
 | Function | Documentation | Descriptio |
 | --- | --- | --- |
 | (c)context() | [Context](context) | Returns the script context of the current or specified NPC group |
+| ()import(s) | [Import](import) | Import and execute a script defined in a script rep |
 | ()warning(s)<br>()warning(f)<br>()info(s)<br>()info(f)<br>()debug(s)<br>()debug(f) | [Warning, Info, and Debug](warning_info_debug) | Log output messages to the AIS console during AI script execution |
 
 ## Spawn and Despawn
@@ -161,13 +162,6 @@ Reference list of native AI script functions.
 | ()addNamedEntityListener(s, s, f)<br>()addNamedEntityListener(s, s, s) | [Add Named Entity Listener](add_named_entity_listener) | Associates a user event or script function in the current NPC group to trigger when a named entity property changes |
 | ()delNamedEntityListener(s, s, f)<br>()delNamedEntityListener(s, s, s) | [Delete Named Entity Listener](del_named_entity_listener) | Removes a listener in the current NPC group from a named entity property |
 
-## Dynamic Zone Energy
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()setDynEnergy(s, f, f) | [Set Dyn Energy](set_dyn_energy) | Set energy values on an index, on all groups matching the specified request |
-| ()copyDynEnergy(s, f, f) | [Copy Dyn Energy](copy_dyn_energy) | Copy energy values from one index to another on groups that match a specified request |
-
 ## Attackable and aggro states, eat and rest modes, spawn options
 
 | Function | Documentation | Description |
@@ -229,11 +223,6 @@ Reference list of native AI script functions.
 {.is-warning}
 
 
-## Zone
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| setZoneState(s, f) | [Set Zone State](set_zone_state) | Sets the active state flag of a zone |
 
 ## Variadic Phrase Translation
 
@@ -316,15 +305,18 @@ Reference list of native AI script functions.
 | ()teleportNear(f, f, f, c) | [Teleport Near](teleport_near) | Teleports a player to a specific location and sends notification user events of the teleportation to the specified NPC group |
 | ()teleportPlayer(s, f, f, f, f) | [Teleport Player](teleport_player) | Teleports a player to a specified position with a given heading |
 
-## Misc Functions
-
-Functions which do not relate to the current NPC group context.
-
-## General Purpose
+## Dynamic Zone Energy
 
 | Function | Documentation | Description |
 | --- | --- | --- |
-| ()import(s) | [Import](import) | Import and execute a script defined in a script rep |
+| ()setDynEnergy(s, f, f) | [Set Dyn Energy](set_dyn_energy) | Set energy values on an index, on all groups matching the specified request |
+| ()copyDynEnergy(s, f, f) | [Copy Dyn Energy](copy_dyn_energy) | Copy energy values from one index to another on groups that match a specified request |
+
+## Zone
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| setZoneState(s, f) | [Set Zone State](set_zone_state) | Sets the active state flag of a zone |
 
 ## Math Functions
 | Function | Documentation | Description |
