@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T17:10:44.424Z
+date: 2023-03-13T17:13:15.102Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -211,8 +211,6 @@ Reference list of native AI script functions.
 
 > 222
 > 
-> 
-> 
 > ## Persistency Functions
 > 
 > dataGetVar_s_s
@@ -223,8 +221,6 @@ Reference list of native AI script functions.
 > 
 > dataSave__
 {.is-warning}
-
-
 
 ## Variadic Phrase Translation
 
