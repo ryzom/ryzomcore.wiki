@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:30:15.553Z
+date: 2023-03-13T02:31:06.829Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -197,6 +197,9 @@ setConditionSuccess_f_
 
 <!-- //////////////////////////////////// -->
 
+addBotChat_s_
+clearBotChat__
+
 addProfileParameter_s_
 addProfileParameter_ss_
 addProfileParameter_sf_
@@ -209,8 +212,15 @@ addPersistentProfileParameter_sf_
 
 removePersistentProfileParameter_s_
 
-addBotChat_s_
-clearBotChat__
+## Persistency Functions
+
+dataGetVar_s_s
+dataGetVar_s_f
+
+dataSetVar_ss_
+dataSetVar_sf_
+
+dataSave__
 
 ## Cool stuff
 | Function | Documentation | Description |
@@ -223,21 +233,6 @@ clearBotChat__
 | Function | Documentation | Description |
 | --- | --- | --- |
 | setZoneState(s, f) | [Set Zone State](set_zone_state) | Sets the active state flag of a zone |
-
-<!-- //////////////////////////////////// -->
-
-## Phrase management
-
-
-## Persistency Functions
-
-dataGetVar_s_s
-dataGetVar_s_f
-
-dataSetVar_ss_
-dataSetVar_sf_
-
-dataSave__
 
 ## Variadic Phrase Translation
 
