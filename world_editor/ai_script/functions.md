@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T15:19:08.464Z
+date: 2023-03-13T15:37:50.634Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -115,6 +115,8 @@ Reference list of native AI script functions.
 
 <!-- //////////////////////////////////// -->
 
+> 111
+>
 > despawnBotByAlias_s_
 > 
 > isAlived__f
@@ -204,6 +206,8 @@ Reference list of native AI script functions.
 
 <!-- //////////////////////////////////// -->
 
+> 222
+>
 > addPersistentProfileParameter_s_
 > addPersistentProfileParameter_ss_
 > addPersistentProfileParameter_sf_
@@ -282,7 +286,10 @@ Reference list of native AI script functions.
 | (s)getCurrentPlayerAggroListTarget(f) | [Get Current Player Aggro List Target](get_current_player_aggro_list_target) | Returns the entity ID of the player with the most aggro in the aggro list of a bot |
 | ()setAggroListTarget(f, s) | [Set Aggro List Target](set_aggro_list_target) | Maximizes the aggro of a target from the aggro list of a bot |
 
-> 
+<!-- //////////////////////////////////// -->
+
+> 333
+>
 > setGroupAggroListTarget_s_
 > setManagerAggroListTarget_ss_
 > 
@@ -336,8 +343,9 @@ Reference list of native AI script functions.
 | (f)tan(f) | [Tan](tan) | Returns the tangent of a given input value |
 | (f)atan(f) | [Atan](atan) | Returns the arctangent of the input value |
 
-> <!-- //////////////////////////////////// -->
-> 
+<!-- //////////////////////////////////// -->
+
+> 444
 > 
 > tanh_f_f
 > sqrt_f_f
