@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T16:58:34.907Z
+date: 2023-03-13T17:10:44.424Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -205,12 +205,13 @@ Reference list of native AI script functions.
 | ()addProfileParameter(s)<br>()addProfileParameter(s, s)<br>()addProfileParameter(s, f) | [Add Profile Parameter](add_profile_parameter) | Add a profile parameter to the current group |
 | ()removeProfileParameter(s) | [Remove Profile Parameter](remove_profile_parameter) | Remove a profile parameter from the current group |
 | ()addPersistentProfileParameter(s)<br>()addPersistentProfileParameter(s, s)<br>()addPersistentProfileParameter(s, f) | [Add Persistent Profile Parameter](add_persistent_profile_parameter) | Adds a profile parameter to the current group |
+| ()removePersistentProfileParameter(s) | [Remove Persistent Profile Parameter](remove_persistent_profile_parameter) | Remove a profile parameter from the current group |
 
 <!-- //////////////////////////////////// -->
 
 > 222
 > 
-> removePersistentProfileParameter_s_
+> 
 > 
 > ## Persistency Functions
 > 
@@ -288,11 +289,14 @@ Reference list of native AI script functions.
 
 <!-- //////////////////////////////////// -->
 
+## Outpost
+| Function | Documentation | Description |
+| --- | --- | --- |
+| (s)getOutpostStateName() | [Get Outpost State Name](get_outpost_state_name) | Returns the name of the current outpost state for a group that is in an outpost NPC manager |
+ 
+ 
 > 333
 >
-> ## Outpost
-> 
-> getOutpostStateName__s
 > isOutpostTribeOwner__f
 > isOutpostGuildOwner__f
 > setOupostMode_ss_
