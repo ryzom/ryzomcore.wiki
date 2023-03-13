@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:47:40.678Z
+date: 2023-03-13T02:48:47.468Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -111,13 +111,6 @@ setConditionSuccess_f_
 | ()rename(s) | [Rename](rename) | Changes the displayed name of all bots in a group |
 | ()vpx(s) | [VPX](vpx) | Sets the VisualPropertyA, VisualPropertyB, or VisualPropertyC bitfield value for a bot NPC |
 | (f, f)getMidPos() | [Get Mid Pos](get_mid_pos) | Returns the position (x, y) of the current group |
-
-## EGS Query
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()queryEgs(s, s, c, f, s)<br>()queryEgs(s, s, s, c, f, s) | [Query EGS](query_egs) | Sends a query message to EGS to get information about a player, triggering a user event in response |
-| (f)getEventParam(f)<br>(s)getEventParam(f) | [Get Event Param](get_event_param) | Retrieves the content of a parameter received by an EGS **ai_event** message |
 
 ## Ring stuff
 
@@ -256,8 +249,6 @@ dataSave__
 | (s)getRyzomDate() | [Get Ryzom Date](get_ryzom_date) | Returns the Ryzom game cycle tick count |
 | (s)getRyzomDateStr() | [Get Ryzom Date String](get_ryzom_date_str) | Returns the current Ryzom date and time as a debug string |
 
-<!-- //////////////////////////////////// -->
-
 ## Player Info
 
 | Function | Documentation | Description |
@@ -266,6 +257,13 @@ dataSave__
 | (f)isPlayerAlived(s) | [Is Player Alived](is_player_alived) | Checks if a player is alive based on their entity ID |
 | (f)getPlayerStat(s, s) | [Get Player Stat](get_player_stat) | Retrieve a specific player stat given a player EntityId and the stat name |
 | (f)getPlayerDistance(f, s) | [Get Player Distance](get_player_distance) | Calculate the distance between a player and a bot in meters |
+
+## EGS Player Info Query
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()queryEgs(s, s, c, f, s)<br>()queryEgs(s, s, s, c, f, s) | [Query EGS](query_egs) | Sends a query message to EGS to get information about a player, triggering a user event in response |
+| (f)getEventParam(f)<br>(s)getEventParam(f) | [Get Event Param](get_event_param) | Retrieves the content of a parameter received by an EGS **ai_event** message |
 
 ## Bot Info
 
