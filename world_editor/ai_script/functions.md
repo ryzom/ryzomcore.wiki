@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T13:13:53.604Z
+date: 2023-03-13T13:14:14.148Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -41,8 +41,6 @@ Reference list of native AI script functions.
 | ()timerAdd(f, f) | [Timer Add](timer_add) | Extend a timer by adding a time delta |
 | (f)timerIsEnabled(f) | [Timer Is Enabled](timer_is_enabled) | Check if a timer is enabled |
 | (f)timerIsSuspended(f) | [Timer Is Suspended](timer_is_suspended) | Returns whether a timer is suspended or not |
-
-<!-- Are there no functions to register new handlers on timers and user events, aside from through the logic nodes? -->
 
 ## Behavioural Logic State
 
