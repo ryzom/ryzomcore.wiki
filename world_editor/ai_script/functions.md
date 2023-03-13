@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:11:10.619Z
+date: 2023-03-13T02:11:25.279Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -241,7 +241,7 @@ dataSave__
 
 ## Boss Functions
 
-## Variadic Phrases
+## Variadic Translation Phrases
 
 | Function | Documentation | Description |
 | --- | --- | --- |
