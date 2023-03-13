@@ -2,7 +2,7 @@
 title: Query EGS
 description: 
 published: true
-date: 2023-03-13T03:01:30.044Z
+date: 2023-03-13T03:02:03.275Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T02:39:10.627Z
@@ -23,7 +23,7 @@ The **queryEgs** native AI script function sends a query message to EGS to get i
 
 * **botIndex** *(string)*: The position of the bot in the group.
 * **query** *(string)*: The type of query to be sent. Possible queries are "Name", "Hp", "MaxHp", "RatioHp", "Sap", "MaxSap", "RatioSap", "Focus", "MaxFocus", "RatioFocus", "Stamina", "MaxStamina", "RatioStamina", "BestSkillLevel", "KnowBrick", "IsInInventory", and "Target".
-* **queryParam** *(string, optional)*: The parameter of the query. This should be a .creature for "IsInInventory", a .sbrick for "KnowBrick", or a bot entity ID for "Target".
+* **queryParam** *(string, optional)*: The parameter of the query. This should be a .sitem for "IsInInventory", a .sbrick for "KnowBrick", or a bot entity ID for "Target".
 * **groupThatWillBeTriggered** *(context)*: The group that will receive a user event when the answer comes.
 * **idOfTheUserEvent** *(float)*: The number of the user event that will be triggered.
 * **msgId** *(string)*: The ID of the message.
