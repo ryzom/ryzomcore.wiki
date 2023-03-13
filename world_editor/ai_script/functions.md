@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T13:14:14.148Z
+date: 2023-03-13T13:16:10.278Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -73,12 +73,41 @@ Reference list of native AI script functions.
 | ()addHpDownTrigger(f, f)<br>()addHpDownTrigger(f, s) | [Add HP Down Trigger](add_hp_down_trigger) | Register a user event or script function to trigger on HP decreases that cross a threshold |
 | ()delHpDownTrigger(f, f)<br>()delHpDownTrigger(f, s) | [Delete HP Down Trigger](del_hp_down_trigger) | Unregisters a trigger on HP decreases for a specified user event or script function |
 
+## Behaviour Actions
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()sitDown() | [Sit Down](sit_down) | Make the group sit down |
+| ()standUp() | [Stand Up](stand_up) | Make the group stand up |
+| ()emote(c, s, s)<br>()emote(s, s)<br>()emote(s) | [Emote](emote) | Launch an emote for a bot or a group of bots |
+| ()facing(f)<br>()facing(c, s, c, s) | [Facing](facing) | Make all NPCs in a group face a certain direction or make one NPC turn and face another NPC |
+
 ## Fighting actions and stuff
 
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()aiAction(s) | [AI Action](ai_action) | Triggers an AI action, such as attacking, healing, or casting spells, on the current target, defined by its sheet name |
 | ()aiActionSelf(s) | [AI Action Self](ai_action_self) | Triggers an AI action, such as aura and self heal on the bot itself, defined by its sheet name |
+
+## Event stuff
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()rename(s) | [Rename](rename) | Changes the displayed name of all bots in a group |
+| ()vpx(s) | [VPX](vpx) | Sets the VisualPropertyA, VisualPropertyB, or VisualPropertyC bitfield value for a bot NPC |
+| (f, f)getMidPos() | [Get Mid Pos](get_mid_pos) | Returns the position (x, y) of the current group |
+| ()setUrl(s, s) | [Set URL](set_url) | Sets the name and URL of an action in the bot's right-click context menu |
+
+## Ring Behaviour Actions
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()talkTo(s, c) | [Talk To](talk_to) | Adds an entry to the NPC contextual menu allowing a player to talk to the NPC |
+| ()giveReward(s, s, s, s, c) | [Give Reward](give_reward) | Send a reward to a player and notify the specified NPC group |
+| ()npcSay(s, s)<br>()npcSay(c, s, s) | [NPC Say](npc_say) | Make an NPC say a text in chat |
+| ()setPlayerController(s, s) | [Set Player Controller](set_player_controller) | Make a player control a NPC |
+| ()clearPlayerController(s) | [Clear Player Controller](clear_player_controller) | Stops an NPC from being controlled by a player |
+| ()activateEasterEgg(f, f, f, s, f, f, f, f, s, s, s) | [Activate Easter Egg](activate_easter_egg) | Activate an Easter Egg, a lootable item in a Ryzom Ring scenario |
 
 <!-- //////////////////////////////////// --> 
 
@@ -96,36 +125,6 @@ Reference list of native AI script functions.
 > setBotHPScaleByAlias_fs_
 > setConditionSuccess_f_
 {.is-warning}
-
-
-## Behaviour Actions
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()sitDown() | [Sit Down](sit_down) | Make the group sit down |
-| ()standUp() | [Stand Up](stand_up) | Make the group stand up |
-| ()emote(c, s, s)<br>()emote(s, s)<br>()emote(s) | [Emote](emote) | Launch an emote for a bot or a group of bots |
-| ()facing(f)<br>()facing(c, s, c, s) | [Facing](facing) | Make all NPCs in a group face a certain direction or make one NPC turn and face another NPC |
-
-## Event stuff
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()rename(s) | [Rename](rename) | Changes the displayed name of all bots in a group |
-| ()vpx(s) | [VPX](vpx) | Sets the VisualPropertyA, VisualPropertyB, or VisualPropertyC bitfield value for a bot NPC |
-| (f, f)getMidPos() | [Get Mid Pos](get_mid_pos) | Returns the position (x, y) of the current group |
-| ()setUrl(s, s) | [Set URL](set_url) | Sets the name and URL of an action in the bot's right-click context menu |
-
-## Ring stuff
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()talkTo(s, c) | [Talk To](talk_to) | Adds an entry to the NPC contextual menu allowing a player to talk to the NPC |
-| ()giveReward(s, s, s, s, c) | [Give Reward](give_reward) | Send a reward to a player and notify the specified NPC group |
-| ()npcSay(s, s)<br>()npcSay(c, s, s) | [NPC Say](npc_say) | Make an NPC say a text in chat |
-| ()setPlayerController(s, s) | [Set Player Controller](set_player_controller) | Make a player control a NPC |
-| ()clearPlayerController(s) | [Clear Player Controller](clear_player_controller) | Stops an NPC from being controlled by a player |
-| ()activateEasterEgg(f, f, f, s, f, f, f, f, s, s, s) | [Activate Easter Egg](activate_easter_egg) | Activate an Easter Egg, a lootable item in a Ryzom Ring scenario |
 
 ## Weird Ring stuff
 | Function | Documentation | Description |
