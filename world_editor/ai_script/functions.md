@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T01:59:14.745Z
+date: 2023-03-13T02:02:32.477Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -274,6 +274,7 @@ queryEgs_ssscfs_
 | Function | Documentation | Description |
 | --- | --- | --- |
 | (s)getCurrentSpeakerEid() | [Get Current Speaker Eid](get_current_speaker_eid) | Returns the entity ID of the bot on which the player is clicking |
+| (s)getName(c) | [Get Name](get_name) | Retrieves the name of an NPC group |
 | (f)getBotIndex(s) | [Get Bot Index](get_bot_index) | Get the bot index in the group by its entity ID |
 | (s)getBotEid(f) | [Get Bot Eid](get_bot_eid) | Get the bot's entity ID by its index in the group |
 
@@ -369,8 +370,6 @@ strlen_s_f
 | ()setHealer(f) | [Set Healer](set_healer) | Sets the group as a healer *(Not ready for production use)* |
 
 ## Other
-
-getName_c_s
 
 context__c
 warning_s_
