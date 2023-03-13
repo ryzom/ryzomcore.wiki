@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T15:46:42.389Z
+date: 2023-03-13T15:50:02.016Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -342,12 +342,12 @@ Reference list of native AI script functions.
 | (f)cosh(f) | [Cosh](cosh) | Returns the hyperbolic cosine of the input value |
 | (f)tan(f) | [Tan](tan) | Returns the tangent of a given input value |
 | (f)atan(f) | [Atan](atan) | Returns the arctangent of the input value |
+| (f)tanh(f) | [Tanh](tanh) | Returns the hyperbolic tangent of the input value |
 
 <!-- //////////////////////////////////// -->
 
 > 444
 > 
-> tanh_f_f
 > sqrt_f_f
 > exp_f_f
 > pow_ff_f
