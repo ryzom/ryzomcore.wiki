@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:49:53.894Z
+date: 2023-03-13T02:50:27.909Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-12T09:18:34.306Z
 
 # AI Script Functions
 
-Reference list of native functions.
+Reference list of native AI script functions.
 
 ## Utility
 
