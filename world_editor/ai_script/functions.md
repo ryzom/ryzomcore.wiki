@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:28:59.226Z
+date: 2023-03-13T00:36:38.036Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -196,10 +196,9 @@ setConditionSuccess_f_
 | ()setDespawnTime(f) | [Set Despawn Time](set_despawn_time) | Set the time before the current group is despawned |
 | ()setRespawnTime(f) | [Set Respawn Time](set_respawn_time) | Sets the time in game cycles before the current group being respawned |
 | ()setAutoSpawn(f) | [Set Auto Spawn](set_auto_spawn) | Sets whether the current group should respawn automatically after despawn |
+| ()setFactionProp(s, s) | [Set Faction Prop](set_faction_prop) | Sets the faction, ennemyFaction, or friendFaction property of the group's faction profile |
 
 <!-- //////////////////////////////////// -->
-
-setFactionProp_ss_
 
 addProfileParameter_s_
 addProfileParameter_ss_
