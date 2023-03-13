@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:24:59.808Z
+date: 2023-03-13T00:28:59.226Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -127,10 +127,11 @@ setActivity_s_
 | ()dssMessage(f, s, s, s) | [DSS Message](dss_message) | Calls the DSS function `CAnimationModule::dssMessage` |
 | ()setScenarioPoints(f, f) | [Set Scenario Points](set_scenario_points) | Calls the DSS function `CAnimationModule::setScenarioPoints` |
 | ()startScenarioTiming(f) | [Start Scenario Timing](start_scenario_timing) | Starts the timing of a DSS scenario |
+| ()endScenarioTiming(f) | [End Scenario Timing](end_scenario_timing) | Calls the DSS function `CAnimationModule::endScenarioTiming` |
 
 <!-- //////////////////////////////////// -->
 
-endScenarioTiming_f_
+
 
 dssStartAct_ff_
 
