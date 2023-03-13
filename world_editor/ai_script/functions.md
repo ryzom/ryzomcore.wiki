@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:01:38.129Z
+date: 2023-03-13T00:05:56.701Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -123,7 +123,16 @@ setActivity_s_
 
 <!-- //////////////////////////////////// -->
 
-dssMessage_fsss_
+#### Weird Ring stuff
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()dssMessage(f, s, s, s) | [DSS Message](dss_message) | Calls the DSS function `CAnimationModule::dssMessage` |
+| ()setScenarioPoints(f, f) | [Set Scenario Points](set_scenario_points) | Calls the DSS function `CAnimationModule::setScenarioPoints` |
+
+<!-- //////////////////////////////////// -->
+
+startScenarioTiming_f_
+endScenarioTiming_f_
 
 dssStartAct_ff_
 
@@ -400,13 +409,3 @@ isOutpostTribeOwner__f
 isOutpostGuildOwner__f
 setOupostMode_ss_
 
-### Scenario
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| setScenarioPoints(f, f) | [Set Scenario Points](set_scenario_points) | Calls the DSS function `CAnimationModule::setScenarioPoints` |
-
-<!-- //////////////////////////////////// -->
-
-startScenarioTiming_f_
-endScenarioTiming_f_
