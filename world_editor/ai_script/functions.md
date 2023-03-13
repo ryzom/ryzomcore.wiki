@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T01:26:49.196Z
+date: 2023-03-13T01:29:25.082Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -19,9 +19,7 @@ Reference list of native functions.
 | ()spawn() | [Spawn](spawn) | Spawn the current group |
 | ()despawn(f) | [Despawn](despawn) | Despawn the current group |
 | ()spawnManager(s) | [Spawn Manager](spawn_manager) | Spawns the specified NPC manager |
-
-<!-- //////////////////////////////////// -->
-despawnManager_s_
+| ()despawnManager(s) | [Despawn Manager](despawn_manager) | Despawns an NPC manager |
 
 ## General Purpose Timers and Event Triggers
 
@@ -37,7 +35,7 @@ despawnManager_s_
 | (f)timerIsEnabled(f) | [Timer Is Enabled](timer_is_enabled) | Check if a timer is enabled |
 | (f)timerIsSuspended(f) | [Timer Is Suspended](timer_is_suspended) | Returns whether a timer is suspended or not |
 
-<!-- Are there no functions to register on timers and user events? -->
+<!-- Are there no functions to register new handlers on timers and user events, aside from through the logic nodes? -->
 
 ## Behavioural Logic State
 
