@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T13:16:24.764Z
+date: 2023-03-13T13:16:58.212Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -144,7 +144,7 @@ Reference list of native AI script functions.
 | (c)newNpcChildGroupMl(s, s, s, f)<br>()newNpcChildGroupMl(s, s, s, f)<br>(c)newNpcChildGroupMl(s, s, s, f, f)<br>()newNpcChildGroupMl(s, s, s, f, f) | [New NPC Child Group Multilevel](new_npc_child_group_ml) | Creates a multilevel dynamic NPC group with a parent/children relation |
 | (c)newNpcChildGroupPosMl(s, s, f, f, f)<br>()newNpcChildGroupPosMl(s, s, f, f, f)<br>(c)newNpcChildGroupPosMl(s, s, f, f, f, f)<br>()newNpcChildGroupPosMl(s, s, f, f, f, f) | [New NPC Child Group Pos Multilevel](new_npc_child_group_pos_ml) | Create a multilevel dynamic NPC group with a parent/children relation based on the provided position |
 
-## Primitive Lookup
+## Primitive Lookup for Dynamic NPC Behaviour
 
 | Function | Documentation | Description |
 | --- | --- | --- |
