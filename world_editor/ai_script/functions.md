@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:20:46.622Z
+date: 2023-03-13T02:24:20.567Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -124,12 +124,12 @@ giveMissionItems_ssc_
 | --- | --- | --- |
 | ()dssMessage(f, s, s, s) | [DSS Message](dss_message) | Calls the DSS function `CAnimationModule::dssMessage` |
 | ()setScenarioPoints(f, f) | [Set Scenario Points](set_scenario_points) | Calls the DSS function `CAnimationModule::setScenarioPoints` |
-| ()startScenarioTiming(f) | [Start Scenario Timing](start_scenario_timing) | Starts the timing of a DSS scenario |
+| ()startScenarioTiming(f) | [Start Scenario Timing](start_scenario_timing) | Calls the DSS function `CAnimationModule::startScenarioTiming` |
 | ()endScenarioTiming(f) | [End Scenario Timing](end_scenario_timing) | Calls the DSS function `CAnimationModule::endScenarioTiming` |
+| ()dssStartAct(f, f) | [DSS Start Act](dss_start_act) | Start the specified act of the scenario in a DSS session |
 
 <!-- //////////////////////////////////// -->
 
-dssStartAct_ff_
 
 despawnBotByAlias_s_
 
