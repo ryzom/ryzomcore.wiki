@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T16:55:30.401Z
+date: 2023-03-13T16:58:34.907Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -340,12 +340,12 @@ Reference list of native AI script functions.
 | (f)tan(f) | [Tan](tan) | Returns the tangent of a given input value |
 | (f)atan(f) | [Atan](atan) | Returns the arctangent of the input value |
 | (f)tanh(f) | [Tanh](tanh) | Returns the hyperbolic tangent of the input value |
+| (f)sqrt(f) | [Sqrt](sqrt) | Returns the square root of a given number |
 
 <!-- //////////////////////////////////// -->
 
 > 444
 > 
-> sqrt_f_f
 > exp_f_f
 > pow_ff_f
 > 
