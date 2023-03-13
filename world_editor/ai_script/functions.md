@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:11:51.909Z
+date: 2023-03-13T02:12:39.849Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -377,10 +377,10 @@ strlen_s_f
 
 <!-- //////////////////////////////////// -->
 warning_s_
-info_s_
-debug_s_
 warning_f_
+info_s_
 info_f_
+debug_s_
 debug_f_
 
 ## Outpost
