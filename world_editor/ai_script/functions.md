@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T13:13:14.290Z
+date: 2023-03-13T13:13:37.042Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -127,6 +127,7 @@ Reference list of native AI script functions.
 | ()npcSay(s, s)<br>()npcSay(c, s, s) | [NPC Say](npc_say) | Make an NPC say a text in chat |
 | ()setPlayerController(s, s) | [Set Player Controller](set_player_controller) | Make a player control a NPC |
 | ()clearPlayerController(s) | [Clear Player Controller](clear_player_controller) | Stops and NPC from being controlled by a player |
+| ()activateEasterEgg(f, f, f, s, f, f, f, f, s, s, s) | [Activate Easter Egg](activate_easter_egg) | Activate an Easter Egg, a lootable item in a Ryzom Ring scenario |
 
 ## Weird Ring stuff
 | Function | Documentation | Description |
@@ -136,7 +137,6 @@ Reference list of native AI script functions.
 | ()startScenarioTiming(f) | [Start Scenario Timing](start_scenario_timing) | Calls the DSS function `CAnimationModule::startScenarioTiming` |
 | ()endScenarioTiming(f) | [End Scenario Timing](end_scenario_timing) | Calls the DSS function `CAnimationModule::endScenarioTiming` |
 | ()dssStartAct(f, f) | [DSS Start Act](dss_start_act) | Start the specified act of the scenario in a DSS session |
-| ()activateEasterEgg(f, f, f, s, f, f, f, f, s, s, s) | [Activate Easter Egg](activate_easter_egg) | Activate an Easter Egg, a lootable item in a Ryzom Ring scenario |
 
 ## NPC Group Creation
 
