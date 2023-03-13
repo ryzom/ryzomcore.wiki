@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T01:29:38.520Z
+date: 2023-03-13T01:33:42.418Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -92,22 +92,13 @@ giveMissionItems_ssc_
 | ()standUp() | [Stand Up](stand_up) | Make the group stand up |
 | ()emote(c, s, s)<br>()emote(s, s)<br>()emote(s) | [Emote](emote) | Launch an emote for a bot or a group of bots |
 
-## NPC Group Parameters
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| (f, f)getMidPos() | [Get Mid Pos](get_mid_pos) | Returns the position (x, y) of the current group |
-
-<!-- //////////////////////////////////// -->
-
-setActivity_s_
-
 ## Event stuff
 
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()rename(s) | [Rename](rename) | Changes the displayed name of all bots in a group |
 | ()vpx(s) | [VPX](vpx) | Sets the VisualPropertyA, VisualPropertyB, or VisualPropertyC bitfield value for a bot NPC |
+| (f, f)getMidPos() | [Get Mid Pos](get_mid_pos) | Returns the position (x, y) of the current group |
 
 ## Ring stuff
 
@@ -188,7 +179,8 @@ setConditionSuccess_f_
 | ()setBotAttackable(f) | [Set Bot Attackable](set_bot_attackable) | Set whether the group is attackable by bots or not |
 | ()setFactionAttackableAbove(s, f, f) | [Set Faction Attackable Above](set_faction_attackable_above) | Set the attackable status of a group based on player faction fame threshold |
 | ()setFactionAttackableBelow(s, f, f) | [Set Faction Attackable Below](set_faction_attackable_below) | Makes a group attackable by players with negative fame for a specific faction |
-| ()setMode(s) | [Set Mode](set_mode) | Sets the mode of every bot of a group |
+| ()setMode(s) | [Set Mode](set_mode) | Sets the mode of every bot of a group (e.g. "eat", "rest", ...) |
+| ()setActivity(s) | [Set Activity](set_activity) | Sets the activity of the group to a specified value (e.g. "guard", "normal", "bandit", ...) |
 | ()setDespawnTime(f) | [Set Despawn Time](set_despawn_time) | Set the time before the current group is despawned |
 | ()setRespawnTime(f) | [Set Respawn Time](set_respawn_time) | Sets the time in game cycles before the current group being respawned |
 | ()setAutoSpawn(f) | [Set Auto Spawn](set_auto_spawn) | Sets whether the current group should respawn automatically after despawn |
