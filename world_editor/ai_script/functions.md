@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:31:06.829Z
+date: 2023-03-13T02:31:50.665Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -195,6 +195,12 @@ setConditionSuccess_f_
 | ()setAutoSpawn(f) | [Set Auto Spawn](set_auto_spawn) | Sets whether the current group should respawn automatically after despawn |
 | ()setFactionProp(s, s) | [Set Faction Prop](set_faction_prop) | Sets the faction, ennemyFaction, or friendFaction property of the group's faction profile |
 
+## Cool stuff
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()setSheet(s) | [Set Sheet](set_sheet) | Change the sheet of a creature |
+| ()setClientSheet(s) | [Set Client Sheet](set_client_sheet) | Change the client sheet of a creature to affect its visual appearance |
+
 <!-- //////////////////////////////////// -->
 
 addBotChat_s_
@@ -221,12 +227,6 @@ dataSetVar_ss_
 dataSetVar_sf_
 
 dataSave__
-
-## Cool stuff
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()setSheet(s) | [Set Sheet](set_sheet) | Change the sheet of a creature |
-| ()setClientSheet(s) | [Set Client Sheet](set_client_sheet) | Change the client sheet of a creature to affect its visual appearance |
 
 ## Zone
 
