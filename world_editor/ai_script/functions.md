@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:24:13.090Z
+date: 2023-03-13T00:24:59.808Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -95,7 +95,6 @@ giveMissionItems_ssc_
 | ()sitDown() | [Sit Down](sit_down) | Make the group sit down |
 | ()standUp() | [Stand Up](stand_up) | Make the group stand up |
 | ()emote(c, s, s)<br>()emote(s, s)<br>()emote(s) | [Emote](emote) | Launch an emote for a bot or a group of bots |
-
 
 #### NPC Group Parameters
 
