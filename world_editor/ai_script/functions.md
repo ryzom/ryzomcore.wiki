@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T04:19:13.161Z
+date: 2023-03-13T12:52:59.625Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -289,13 +289,14 @@ Reference list of native AI script functions.
 | (f)isGroupAlived() | [Is Group Alived](is_group_alived) | Checks if at least one member of the group is alive |
 | (f)isBotAlived(f) | [Is Bot Alived](is_bot_alived) | Test if a specific bot in the current group is alive |
 
+## Aggro List Functions
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()clearAggroList()<br>()clearAggroList(f) | [Clear Aggro List](clear_aggro_list) | Reset the aggro list of a bot |
+
 <!-- //////////////////////////////////// -->
 
-> ## Aggro Functions
-> 
-> clearAggroList_f_
-> clearAggroList__
-> 
 > getCurrentPlayerAggroListTarget_f_s
 > getRandomPlayerAggroListTarget_f_s
 > getAggroListElement_ff_s
