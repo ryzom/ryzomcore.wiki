@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:39:28.225Z
+date: 2023-03-13T00:42:12.772Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -370,9 +370,8 @@ strlen_s_f
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()setNelVar(s, f)<br>()setNelVar(s, s) | [Set NeL Variable](set_nel_var) | Set the content of a NeL variable |
+| (f)getNelVar(s)<br>(s)getNelVar(s) | [Get NeL Variable](get_nel_var) | --- |
 
-getNelVar_s_f
-getNelVar_s_s
 
 delNelVar_sf_
 delNelVar_ss_
