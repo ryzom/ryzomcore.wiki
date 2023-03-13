@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T01:29:25.082Z
+date: 2023-03-13T01:29:38.520Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -61,8 +61,6 @@ Reference list of native functions.
 | ()waitInZone(s) | [Wait in Zone](wait_in_zone) | Makes the group wander in the specified zone |
 | ()stopMoving() | [Stop Moving](stop_moving) | Makes the group stop moving and stand at its current position |
 | ()wander() | [Wander](wander) | Makes the group wander in the current npc state zone |
-
-<!-- //////////////////////////////////// -->
 
 ## Stat Parameter Changes
 
