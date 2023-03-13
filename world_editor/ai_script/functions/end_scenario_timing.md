@@ -2,7 +2,7 @@
 title: End Scenario Timing
 description: 
 published: true
-date: 2023-03-13T00:27:20.581Z
+date: 2023-03-13T00:28:02.087Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T00:27:20.581Z
@@ -15,7 +15,7 @@ The **endScenarioTiming** native AI script function calls the DSS function `CAni
 ## Syntax
 
 ```c
-()endScenarioTiming(scenarioInstance: f)
+()endScenarioTiming(scenarioInstance: f) // endScenarioTiming_f_
 ```
 
 ## Arguments
