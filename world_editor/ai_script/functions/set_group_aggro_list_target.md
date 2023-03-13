@@ -2,7 +2,7 @@
 title: Set Group Aggro List Target
 description: 
 published: true
-date: 2023-03-13T15:43:11.253Z
+date: 2023-03-13T15:43:42.300Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T15:43:11.253Z
@@ -17,7 +17,7 @@ A player entity ID is used to identify the player. If the entity ID is not from 
 ## Syntax
 
 ```c
-()setGroupAggroListTarget(playerEidAsString: s)
+()setGroupAggroListTarget(playerEidAsString: s) // setGroupAggroListTarget_s_
 ```
 
 ## Arguments
