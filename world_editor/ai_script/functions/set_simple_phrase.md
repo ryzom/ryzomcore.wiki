@@ -2,7 +2,7 @@
 title: Set Simple Phrase
 description: 
 published: true
-date: 2023-03-13T02:28:34.530Z
+date: 2023-03-13T02:28:50.312Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T02:28:34.530Z
@@ -21,7 +21,7 @@ The **setSimplePhrase** native AI script function defines a new phrase with the 
 ## Arguments
 
 * **phraseName** *(string)*: The ID of the phrase to define.
-* **phraseContent** *(string)*: The content associated with the phrase.
+* **phraseContent** *(string)*: The text associated with the phrase.
 
 ## Example
 
