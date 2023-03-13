@@ -2,7 +2,7 @@
 title: Set Zone State
 description: 
 published: true
-date: 2023-03-13T01:47:23.368Z
+date: 2023-03-13T01:49:22.373Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T01:47:23.368Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-13T01:47:23.368Z
 
 # setZoneState
 
-The **setZoneState** native AI script function is used to set the active state of a zone.
+The **setZoneState** native AI script function is used to set the active state flag of a zone.
 
 ## Syntax
 
