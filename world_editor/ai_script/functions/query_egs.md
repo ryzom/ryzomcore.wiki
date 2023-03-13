@@ -2,7 +2,7 @@
 title: Query EGS
 description: 
 published: true
-date: 2023-03-13T02:46:12.334Z
+date: 2023-03-13T03:01:30.044Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T02:39:10.627Z
@@ -91,8 +91,7 @@ if ($msgName == "MSG_NAME") {
 ($playerEid)getEventParam(3);
 ($param1)getEventParam(4);
 
-if ($msgName == "MSG_ITEM")
-{
+if ($msgName == "MSG_ITEM") {
     // Handle the answer when checking for an item in inventory or equipment
     ()phrasePushString("item", $param1);
     ()phrasePushString("integer", $ret);
