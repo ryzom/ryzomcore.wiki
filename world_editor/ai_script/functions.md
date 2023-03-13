@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-12T23:57:25.813Z
+date: 2023-03-13T00:01:17.659Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -95,6 +95,17 @@ giveMissionItems_ssc_
 | ()standUp() | [Stand Up](stand_up) | Make the group stand up |
 | ()emote(c, s, s)<br>()emote(s, s)<br>()emote(s) | [Emote](emote) | Launch an emote for a bot or a group of bots |
 
+
+### NPC Group Parameters
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| (f, f)getMidPos() | [Get Mid Pos](get_mid_pos) | Returns the position (x, y) of the current group |
+
+<!-- //////////////////////////////////// -->
+getStateName__s
+setActivity_s_
+
 #### Event stuff
 
 | Function | Documentation | Description |
@@ -156,14 +167,6 @@ setConditionSuccess_f_
 | ()destroyNamedEntity(s) | [Destroy Named Entity](destroy_named_entity) | Destroy a named entity |
 | ()addNamedEntityListener(s, s, f)<br>()addNamedEntityListener(s, s, s) | [Add Named Entity Listener](add_named_entity_listener) | Associates a user event or script function in the current NPC group to trigger when a named entity property changes |
 | ()delNamedEntityListener(s, s, f)<br>()delNamedEntityListener(s, s, s) | [Delete Named Entity Listener](del_named_entity_listener) | Removes a listener in the current NPC group from a named entity property |
-
-### NPC Group Parameters
-
-<!-- //////////////////////////////////// -->
-
-getMidPos__ff
-getStateName__s
-setActivity_s_
 
 #### Dyn zone stuff
 | Function | Documentation | Description |
