@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:42:38.425Z
+date: 2023-03-13T00:45:35.522Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -35,15 +35,6 @@ Reference list of native functions.
 | (f)timerIsEnabled(f) | [Timer Is Enabled](timer_is_enabled) | Check if a timer is enabled |
 | (f)timerIsSuspended(f) | [Timer Is Suspended](timer_is_suspended) | Returns whether a timer is suspended or not |
 
-### Specialized Event Handlers
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()addHpUpTrigger(f, f)<br>()addHpUpTrigger(f, s) | [Add HP Up Trigger](add_hp_up_trigger) | Register a user event or script function to trigger when a bot's HP level increases and crosses a threshold |
-| ()delHpUpTrigger(f, f)<br>()delHpUpTrigger(f, s) | [Delete HP Up Trigger](del_hp_up_trigger) | Unregister a previously registered HP increase trigger |
-| ()addHpDownTrigger(f, f)<br>()addHpDownTrigger(f, s) | [Add HP Down Trigger](add_hp_down_trigger) | Register a user event or script function to trigger on HP decreases that cross a threshold |
-| ()delHpDownTrigger(f, f)<br>()delHpDownTrigger(f, s) | [Delete HP Down Trigger](del_hp_down_trigger) | Unregisters a trigger on HP decreases for a specified user event or script function |
-
 <!-- Are there no functions to register on timers and user events? -->
 
 ### Behavioural Logic State
@@ -69,10 +60,20 @@ Reference list of native functions.
 | ()moveToZone(s, s) | [Move To Zone](move_to_zone) | Moves the current group from one zone to another |
 | ()waitInZone(s) | [Wait in Zone](wait_in_zone) | Makes the group wander in the specified zone |
 | ()stopMoving() | [Stop Moving](stop_moving) | Makes the group stop moving and stand at its current position |
+| ()wander() | [Wander](wander) | Makes the group wander in the current npc state zone |
 
 <!-- //////////////////////////////////// -->
 
-wander__
+#### Stat Parameter Changes
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()addHpUpTrigger(f, f)<br>()addHpUpTrigger(f, s) | [Add HP Up Trigger](add_hp_up_trigger) | Register a user event or script function to trigger when a bot's HP level increases and crosses a threshold |
+| ()delHpUpTrigger(f, f)<br>()delHpUpTrigger(f, s) | [Delete HP Up Trigger](del_hp_up_trigger) | Unregister a previously registered HP increase trigger |
+| ()addHpDownTrigger(f, f)<br>()addHpDownTrigger(f, s) | [Add HP Down Trigger](add_hp_down_trigger) | Register a user event or script function to trigger on HP decreases that cross a threshold |
+| ()delHpDownTrigger(f, f)<br>()delHpDownTrigger(f, s) | [Delete HP Down Trigger](del_hp_down_trigger) | Unregisters a trigger on HP decreases for a specified user event or script function |
+| --- | --- | --- |
+
 downScaleHP_f_
 upScaleHP_f_
 scaleHP_f_
