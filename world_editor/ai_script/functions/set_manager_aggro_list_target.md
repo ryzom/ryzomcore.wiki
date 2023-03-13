@@ -2,7 +2,7 @@
 title: Set Manager Aggro List Target
 description: 
 published: true
-date: 2023-03-13T15:59:17.668Z
+date: 2023-03-13T15:59:40.513Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T15:58:50.964Z
@@ -10,8 +10,7 @@ dateCreated: 2023-03-13T15:58:50.964Z
 
 # setManagerAggroListTarget
 
-
-The **setManagerAggroListTarget** native AI script function is used to maximize the aggro of a target of one bot to one or more bots in the same NPC manager as the current NPC group. The target player entity ID must be in the aggro list of the bot, and it can be obtained using the `getRandomPlayerAggroListTarget` function for example.
+The **setManagerAggroListTarget** native AI script function is used to maximize the aggro of a target of one bot to one or more bots in the same NPC manager as the current NPC group. The target player entity ID must be in the aggro list of the bot, and it can be obtained using the [`getRandomPlayerAggroListTarget`](./get_random_player_aggro_list_target) function for example.
 
 A player entity ID is used to identify the player. If the entity ID is not in the aggro list, a warning message is displayed in the log. If the entity ID is an empty string, no message is displayed.
 
