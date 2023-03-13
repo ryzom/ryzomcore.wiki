@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T01:45:23.797Z
+date: 2023-03-13T01:49:26.494Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -189,6 +189,8 @@ setConditionSuccess_f_
 
 <!-- //////////////////////////////////// -->
 
+maxHitRange_f_
+
 addProfileParameter_s_
 addProfileParameter_ss_
 addProfileParameter_sf_
@@ -210,11 +212,13 @@ clearBotChat__
 | ()setSheet(s) | [Set Sheet](set_sheet) | Change the sheet of a creature |
 | ()setClientSheet(s) | [Set Client Sheet](set_client_sheet) | Change the client sheet of a creature to affect its visual appearance |
 
+## Zone
 
+| Function | Documentation | Description |
+| --- | --- | --- |
+| setZoneState(s, f) | [Set Zone State](set_zone_state) | Sets the active state flag of a zone |
 
 <!-- //////////////////////////////////// -->
-
-maxHitRange_f_
 
 ## Phrase management
 
@@ -363,12 +367,6 @@ strlen_s_f
 | --- | --- | --- |
 | ()loadFile(s) | [Load File](load_file) | Loads an AI script file, compiles it and interprets the code for the group *(Not for production use)* |
 | ()setHealer(f) | [Set Healer](set_healer) | Sets the group as a healer *(Not ready for production use)* |
-
-## Spire
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-setZoneState_sf_
 
 ## Other
 break__
