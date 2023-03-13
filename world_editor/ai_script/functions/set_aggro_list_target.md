@@ -2,7 +2,7 @@
 title: Set Aggro List Target
 description: 
 published: true
-date: 2023-03-13T15:07:55.380Z
+date: 2023-03-13T15:08:56.384Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T15:07:55.380Z
@@ -15,7 +15,7 @@ The **setAggroListTarget** native AI script function maximizes the aggro of a pl
 ## Syntax
 
 ```c
-()setAggroListTarget(botIndex: f, playerEidAsString: s)
+()setAggroListTarget(botIndex: f, playerEidAsString: s) // setAggroListTarget_fs_
 ```
 
 ## Arguments
