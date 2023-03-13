@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T01:49:26.494Z
+date: 2023-03-13T01:54:57.434Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -366,10 +366,11 @@ strlen_s_f
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()loadFile(s) | [Load File](load_file) | Loads an AI script file, compiles it and interprets the code for the group *(Not for production use)* |
+| ()break() | [Break](break) | Immediately stops the AIS *(Not for production use)* |
 | ()setHealer(f) | [Set Healer](set_healer) | Sets the group as a healer *(Not ready for production use)* |
 
 ## Other
-break__
+
 getName_c_s
 
 context__c
