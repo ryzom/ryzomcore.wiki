@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:01:17.659Z
+date: 2023-03-13T00:01:38.129Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -96,7 +96,7 @@ giveMissionItems_ssc_
 | ()emote(c, s, s)<br>()emote(s, s)<br>()emote(s) | [Emote](emote) | Launch an emote for a bot or a group of bots |
 
 
-### NPC Group Parameters
+#### NPC Group Parameters
 
 | Function | Documentation | Description |
 | --- | --- | --- |
