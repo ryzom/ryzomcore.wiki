@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T13:27:28.541Z
+date: 2023-03-13T13:33:57.543Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -108,13 +108,10 @@ Reference list of native AI script functions.
 | ()setPlayerController(s, s) | [Set Player Controller](set_player_controller) | Make a player control a NPC |
 | ()clearPlayerController(s) | [Clear Player Controller](clear_player_controller) | Stops an NPC from being controlled by a player |
 | ()activateEasterEgg(f, f, f, s, f, f, f, f, s, s, s) | [Activate Easter Egg](activate_easter_egg) | Activate an Easter Egg, a lootable item in a Ryzom Ring scenario |
+| ()deactivateEasterEgg(f, f, f) | [Deactivate Easter Egg](deactivate_easter_egg) |  Deactivates an Easter Egg that was spawned by a Ryzom Ring scenario |
 
 <!-- //////////////////////////////////// --> 
 
-> 
-> 
-> deactivateEasterEgg_fff_
-> 
 > receiveMissionItems_ssc_
 > giveMissionItems_ssc_
 > 
