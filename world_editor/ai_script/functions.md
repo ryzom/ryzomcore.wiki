@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T15:50:02.016Z
+date: 2023-03-13T16:01:57.144Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -286,13 +286,12 @@ Reference list of native AI script functions.
 | (s)getCurrentPlayerAggroListTarget(f) | [Get Current Player Aggro List Target](get_current_player_aggro_list_target) | Returns the entity ID of the player with the most aggro in the aggro list of a bot |
 | ()setAggroListTarget(f, s) | [Set Aggro List Target](set_aggro_list_target) | Maximizes the aggro of a target from the aggro list of a bot |
 | ()setGroupAggroListTarget(s) | [Set Group Aggro List Target](set_group_aggro_list_target) | Maximizes the aggro of a target from the aggro list of one bot for the entire group |
+| ()setManagerAggroListTarget(s, s) | [Set Manager Aggro List Target](set_manager_aggro_list_target) | Maximizes the aggro of a target of one bot to matching groups in the same NPC manager |
 
 <!-- //////////////////////////////////// -->
 
 > 333
 >
-> setManagerAggroListTarget_ss_
-> 
 > ## Outpost
 > 
 > getOutpostStateName__s
