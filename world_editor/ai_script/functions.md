@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T03:12:22.582Z
+date: 2023-03-13T03:25:00.621Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -80,10 +80,9 @@ Reference list of native AI script functions.
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()aiAction(s) | [AI Action](ai_action) | Triggers an AI action, such as attacking, healing, or casting spells, on the current target, defined by its sheet name |
+| ()aiActionSelf(s) | [AI Action Self](ai_action_self) | Triggers an AI action, such as aura and self heal on the bot itself, defined by its sheet name |
 
-<!-- //////////////////////////////////// -->
-
-aiActionSelf_s_
+<!-- //////////////////////////////////// --> 
 
 setPlayerController_ss_
 clearPlayerController_s_
