@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:17:38.839Z
+date: 2023-03-13T00:20:11.194Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -345,10 +345,10 @@ Functions which do not relate to the current NPC group context.
 | (f)sinh(f) | [Sinh](sinh) | Returns the hyperbolic sinus of an input value |
 | (f)cos(f) | [Cos](cos) | Returns the cosine of an input value |
 | (f)acos(f) | [Acos](acos) | Returns the arccosine of an input value |
+| (f)cosh(f) | [Cosh](cosh) | Returns the hyperbolic cosine of the input value |
 
 <!-- //////////////////////////////////// -->
 
-cosh_f_f
 tan_f_f
 atan_f_f
 tanh_f_f
