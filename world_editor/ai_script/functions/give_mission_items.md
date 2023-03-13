@@ -2,7 +2,7 @@
 title: Give Mission Items
 description: 
 published: true
-date: 2023-03-13T15:19:50.655Z
+date: 2023-03-13T15:22:22.114Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T15:15:58.307Z
@@ -12,7 +12,7 @@ dateCreated: 2023-03-13T15:15:58.307Z
 
 The **giveMissionItems** native AI script function allows a targeted NPC to give mission items to the targeting player.
 
-A new entry will be added to the NPC contextual menu, allowing the player to receive the mission items from the NPC. Upon completion of the action, a user event will be triggered on a specified NPC group, indicating that the player has received the mission items.
+A new entry will be added to the NPC contextual menu, allowing the player to receive the mission items from the NPC. Upon completion of the action, a user event with the ID `user_event_1` will be triggered on a specified NPC group, indicating that the player has received the mission items.
 
 > This function can only be called after the event "player\_target\_npc", and only works on an R2 shard for R2 plot items.
 {.is-warning}
