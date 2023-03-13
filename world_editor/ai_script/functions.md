@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T15:11:53.243Z
+date: 2023-03-13T15:19:08.464Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -110,12 +110,11 @@ Reference list of native AI script functions.
 | ()clearPlayerController(s) | [Clear Player Controller](clear_player_controller) | Stops an NPC from being controlled by a player |
 | ()activateEasterEgg(f, f, f, s, f, f, f, f, s, s, s) | [Activate Easter Egg](activate_easter_egg) | Activate an Easter Egg, a lootable item in a Ryzom Ring scenario |
 | ()deactivateEasterEgg(f, f, f) | [Deactivate Easter Egg](deactivate_easter_egg) | Deactivates an Easter Egg that was spawned by a Ryzom Ring scenario |
-| ()receiveMissionItems(s, s, c) | [Receive Mission Items](receive_mission_items) | Allows an NPC to request mission items from a player and trigger events accordingly |
+| ()receiveMissionItems(s, s, c) | [Receive Mission Items](receive_mission_items) | Allows a targeted NPC to request mission items from a player and trigger events accordingly |
+| ()giveMissionItems(s, s, c) | [Give Mission Items](give_mission_items) | Add a contextual menu to a targeted NPC that proposes to give mission items to the player and triggers events accordingly |
 
 <!-- //////////////////////////////////// -->
 
-> giveMissionItems_ssc_
-> 
 > despawnBotByAlias_s_
 > 
 > isAlived__f
