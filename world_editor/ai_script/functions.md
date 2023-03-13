@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:24:58.620Z
+date: 2023-03-13T02:30:15.553Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -228,7 +228,6 @@ clearBotChat__
 
 ## Phrase management
 
-setSimplePhrase_ss_
 
 ## Persistency Functions
 
@@ -250,6 +249,7 @@ dataSave__
 | ()phraseEndNpcMsg(f, s, s) | [Phrase End NPC Msg](phrase_end_npc_msg) | Send a message with parameters through a bot chat bubble |
 | ()phraseEndSystemMsg(f, s, s) | [Phrase End System Msg](phrase_end_system_msg) | Send a message with parameters through a system broadcast message |
 | ()phraseEndEmoteMsg(f, s) | [Phrase End Emote Msg](phrase_end_emote_msg) | Send a custom emote message with parameters through a chat message |
+| ()setSimplePhrase(s, s) | [Set Simple Phrase](set_simple_phrase) | Defines a new phrase ID with associated text |
 
 ## Time and Date
 
