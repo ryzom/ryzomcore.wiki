@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:35:50.034Z
+date: 2023-03-13T02:47:40.678Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -50,15 +50,6 @@ Reference list of native functions.
 | --- | --- | --- |
 | (s)getStateName() | [Get State Name](get_state_name) | Returns the name of the group's current state |
 | ()postNextState(s) | [Post Next State](post_next_state) | Triggers a state change by posting the next state with the given name |
-
-## EGS Query
-
-queryEgs_sscfs_
-queryEgs_ssscfs_
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| (f)getEventParam(f)<br>(s)getEventParam(f) | [Get Event Param](get_event_param) | Retrieves the content of a parameter passed by an EGS **ai_event** message |
 
 ## Behaviour Activity Movement State
 
@@ -120,6 +111,13 @@ setConditionSuccess_f_
 | ()rename(s) | [Rename](rename) | Changes the displayed name of all bots in a group |
 | ()vpx(s) | [VPX](vpx) | Sets the VisualPropertyA, VisualPropertyB, or VisualPropertyC bitfield value for a bot NPC |
 | (f, f)getMidPos() | [Get Mid Pos](get_mid_pos) | Returns the position (x, y) of the current group |
+
+## EGS Query
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()queryEgs(s, s, c, f, s)<br>()queryEgs(s, s, s, c, f, s) | [Query EGS](query_egs) | Sends a query message to EGS to get information about a player, triggering a user event in response |
+| (f)getEventParam(f)<br>(s)getEventParam(f) | [Get Event Param](get_event_param) | Retrieves the content of a parameter received by an EGS **ai_event** message |
 
 ## Ring stuff
 
