@@ -2,7 +2,7 @@
 title: Receive Mission Items
 description: 
 published: true
-date: 2023-03-13T13:59:13.872Z
+date: 2023-03-13T15:24:34.125Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T13:59:13.872Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-13T13:59:13.872Z
 
 # receiveMissionItems
 
-The **receiveMissionItems** native AI script function allows an NPC to ask for mission items from the targeted player in Ryzom Ring.
+The **receiveMissionItems** native AI script function allows a targeted NPC to ask for mission items from the targeting player in Ryzom Ring.
 
 > This function can only be called after the event "player\_target\_npc". It only works on an R2 shard for R2 plot items.
 {.is-warning}
@@ -34,7 +34,7 @@ receiveMissionItems(missionItems: s, missionText: s, groupToNotify: c)
 receiveMissionItems("toto.sitem:2;tata.sitem:1;titi.sitem:3", "Mission text", @groupToNotify);
 ```
 
-This example code asks for three different mission items ("toto.sitem", "tata.sitem", and "titi.sitem") from the targeted player. The text "Mission text" will appear in the NPC's contextual menu. The NPC group named "group\_name" will receive user events after the player has given the mission items to the NPC.
+This example code asks for three different mission items ("toto.sitem", "tata.sitem", and "titi.sitem") from the targeting player. The text "Mission text" will appear in the NPC's contextual menu. The NPC group named "group\_name" will receive user events after the player has given the mission items to the NPC.
 
 ## Notes
 
