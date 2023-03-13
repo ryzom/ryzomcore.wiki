@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:59:02.637Z
+date: 2023-03-13T01:08:49.717Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -68,15 +68,12 @@ Reference list of native functions.
 
 | Function | Documentation | Description |
 | --- | --- | --- |
+| ()downScaleHP(f)<br>()upScaleHP(f)<br>()scaleHP(f) | [Scale HP](scale_hp) | --- |
 | ()addHpUpTrigger(f, f)<br>()addHpUpTrigger(f, s) | [Add HP Up Trigger](add_hp_up_trigger) | Register a user event or script function to trigger when a bot's HP level increases and crosses a threshold |
 | ()delHpUpTrigger(f, f)<br>()delHpUpTrigger(f, s) | [Delete HP Up Trigger](del_hp_up_trigger) | Unregister a previously registered HP increase trigger |
 | ()addHpDownTrigger(f, f)<br>()addHpDownTrigger(f, s) | [Add HP Down Trigger](add_hp_down_trigger) | Register a user event or script function to trigger on HP decreases that cross a threshold |
 | ()delHpDownTrigger(f, f)<br>()delHpDownTrigger(f, s) | [Delete HP Down Trigger](del_hp_down_trigger) | Unregisters a trigger on HP decreases for a specified user event or script function |
-| --- | --- | --- |
 
-downScaleHP_f_
-upScaleHP_f_
-scaleHP_f_
 setHPLevel_f_
 addHP_f_
 aiAction_s_
