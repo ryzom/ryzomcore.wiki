@@ -2,7 +2,7 @@
 title: Break
 description: 
 published: true
-date: 2023-03-13T01:53:36.067Z
+date: 2023-03-13T01:54:11.738Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T01:53:36.067Z
@@ -25,7 +25,7 @@ This function takes no arguments.
 ## Example
 
 ```c
-()break__();
+()break();
 ```
 
 This example code stops the AIS.
