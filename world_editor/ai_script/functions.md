@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T12:52:59.625Z
+date: 2023-03-13T13:13:14.290Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -85,7 +85,7 @@ Reference list of native AI script functions.
 <!-- //////////////////////////////////// --> 
 
 > 
-> activateEasterEgg_fffsfff_
+> 
 > deactivateEasterEgg_fff_
 > 
 > receiveMissionItems_ssc_
@@ -107,6 +107,7 @@ Reference list of native AI script functions.
 | ()sitDown() | [Sit Down](sit_down) | Make the group sit down |
 | ()standUp() | [Stand Up](stand_up) | Make the group stand up |
 | ()emote(c, s, s)<br>()emote(s, s)<br>()emote(s) | [Emote](emote) | Launch an emote for a bot or a group of bots |
+| ()facing(f)<br>()facing(c, s, c, s) | [Facing](facing) | Make all NPCs in a group face a certain direction or make one NPC turn and face another NPC |
 
 ## Event stuff
 
@@ -115,6 +116,7 @@ Reference list of native AI script functions.
 | ()rename(s) | [Rename](rename) | Changes the displayed name of all bots in a group |
 | ()vpx(s) | [VPX](vpx) | Sets the VisualPropertyA, VisualPropertyB, or VisualPropertyC bitfield value for a bot NPC |
 | (f, f)getMidPos() | [Get Mid Pos](get_mid_pos) | Returns the position (x, y) of the current group |
+| ()setUrl(s, s) | [Set URL](set_url) | Sets the name and URL of an action in the bot's right-click context menu |
 
 ## Ring stuff
 
@@ -134,12 +136,7 @@ Reference list of native AI script functions.
 | ()startScenarioTiming(f) | [Start Scenario Timing](start_scenario_timing) | Calls the DSS function `CAnimationModule::startScenarioTiming` |
 | ()endScenarioTiming(f) | [End Scenario Timing](end_scenario_timing) | Calls the DSS function `CAnimationModule::endScenarioTiming` |
 | ()dssStartAct(f, f) | [DSS Start Act](dss_start_act) | Start the specified act of the scenario in a DSS session |
-
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()facing(f)<br>()facing(c, s, c, s) | [Facing](facing) | Make all NPCs in a group face a certain direction or make one NPC turn and face another NPC |
-| ()setUrl(s, s) | [Set URL](set_url) | Sets the name and URL of an action in the bot's right-click context menu |
+| ()activateEasterEgg(f, f, f, s, f, f, f, f, s, s, s) | [Activate Easter Egg](activate_easter_egg) | Activate an Easter Egg, a lootable item in a Ryzom Ring scenario |
 
 ## NPC Group Creation
 
