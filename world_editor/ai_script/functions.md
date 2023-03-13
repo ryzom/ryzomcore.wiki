@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T03:45:20.456Z
+date: 2023-03-13T03:52:05.048Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -208,9 +208,11 @@ setConditionSuccess_f_
 
 <!-- //////////////////////////////////// -->
 
-addProfileParameter_s_
-addProfileParameter_ss_
-addProfileParameter_sf_
+## Profile parameter idk
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()addProfileParameter(s)<br>()addProfileParameter(s, s)<br>()addProfileParameter(s, f) | [Add Profile Parameter](add_profile_parameter) | Add a profile parameter to the current group |
 
 removeProfileParameter_s_
 
