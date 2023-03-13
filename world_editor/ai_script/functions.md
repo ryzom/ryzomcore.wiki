@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:50:27.909Z
+date: 2023-03-13T03:07:28.375Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -77,7 +77,12 @@ Reference list of native AI script functions.
 
 <!-- //////////////////////////////////// -->
 
-aiAction_s_
+## Fighting actions and stuff
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()aiAction(s) | [AI Action](ai_action) | Triggers an AI action on the current target, defined by its sheet name |
+
 aiActionSelf_s_
 
 setPlayerController_ss_
