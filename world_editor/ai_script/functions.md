@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:09:31.081Z
+date: 2023-03-13T00:12:28.399Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -46,10 +46,11 @@ Reference list of native functions.
 
 <!-- Are there no functions to register on timers and user events? -->
 
-### Behavioural State
+### Behavioural Logic State
 
 | Function | Documentation | Description |
 | --- | --- | --- |
+| (s)getStateName() | [Get State Name](get_state_name) | Returns the name of the group's current state |
 | ()postNextState(s) | [Post Next State](post_next_state) | Triggers a state change by posting the next state with the given name |
 
 ### Actions
@@ -103,7 +104,7 @@ giveMissionItems_ssc_
 | (f, f)getMidPos() | [Get Mid Pos](get_mid_pos) | Returns the position (x, y) of the current group |
 
 <!-- //////////////////////////////////// -->
-getStateName__s
+
 setActivity_s_
 
 #### Event stuff
