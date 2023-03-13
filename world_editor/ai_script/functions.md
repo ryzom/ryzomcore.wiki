@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T13:16:58.212Z
+date: 2023-03-13T13:18:20.558Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -164,13 +164,15 @@ Reference list of native AI script functions.
 | ()addNamedEntityListener(s, s, f)<br>()addNamedEntityListener(s, s, s) | [Add Named Entity Listener](add_named_entity_listener) | Associates a user event or script function in the current NPC group to trigger when a named entity property changes |
 | ()delNamedEntityListener(s, s, f)<br>()delNamedEntityListener(s, s, s) | [Delete Named Entity Listener](del_named_entity_listener) | Removes a listener in the current NPC group from a named entity property |
 
-## Dyn zone stuff
+## Dynamic Zone Energy
+
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()setDynEnergy(s, f, f) | [Set Dyn Energy](set_dyn_energy) | Set energy values on an index, on all groups matching the specified request |
 | ()copyDynEnergy(s, f, f) | [Copy Dyn Energy](copy_dyn_energy) | Copy energy values from one index to another on groups that match a specified request |
 
 ## Attackable and aggro states, eat and rest modes, spawn options
+
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()setAggro(f, f) | [Set Aggro](set_aggro) | Set the aggro range and update period of the current group |
@@ -190,18 +192,20 @@ Reference list of native AI script functions.
 | ()setFactionProp(s, s) | [Set Faction Prop](set_faction_prop) | Sets the faction, ennemyFaction, or friendFaction property of the group's faction profile |
 
 ## Cool stuff
+
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()setSheet(s) | [Set Sheet](set_sheet) | Change the sheet of a creature |
 | ()setClientSheet(s) | [Set Client Sheet](set_client_sheet) | Change the client sheet of a creature to affect its visual appearance |
 
-## Bot chat menu
+## Bot Chat Menu
+
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()addBotChat(s) | [Add Bot Chat](add_bot_chat) | Adds an entry to the botchat menu of every bot in the group |
 | ()clearBotChat() | [Clear Bot Chat](clear_bot_chat) |  Eemoves all entries from the botchat menu of every bot of the group |
 
-## Profile parameter idk
+## Bot Profile Parameters
 
 | Function | Documentation | Description |
 | --- | --- | --- |
