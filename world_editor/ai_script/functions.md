@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:12:39.849Z
+date: 2023-03-13T02:17:25.998Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -17,6 +17,7 @@ Reference list of native functions.
 | Function | Documentation | Descriptio |
 | --- | --- | --- |
 | (c)context() | [Context](context) | Returns the script context of the current or specified NPC group |
+| ()warning(s)<br>()warning(f)<br>()info(s)<br>()info(f)<br>()debug(s)<br>()debug(f) | [Warning, Info, and Debug](warning_info_debug) | Log output messages to the AIS console during AI script execution |
 
 ## Spawn and Despawn
 
@@ -373,15 +374,6 @@ strlen_s_f
 | ()break() | [Break](break) | Immediately stops the AIS *(Not for production use)* |
 | ()setHealer(f) | [Set Healer](set_healer) | Sets the group as a healer *(Not ready for production use)* |
 
-## Log
-
-<!-- //////////////////////////////////// -->
-warning_s_
-warning_f_
-info_s_
-info_f_
-debug_s_
-debug_f_
 
 ## Outpost
 
