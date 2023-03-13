@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:20:11.194Z
+date: 2023-03-13T00:24:13.090Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -68,10 +68,10 @@ Reference list of native functions.
 | ()followPlayer(s, f) | [Follow Player](follow_player) | Sets the AI activity to follow the given player with the specified radius |
 | ()moveToZone(s, s) | [Move To Zone](move_to_zone) | Moves the current group from one zone to another |
 | ()waitInZone(s) | [Wait in Zone](wait_in_zone) | Makes the group wander in the specified zone |
+| ()stopMoving() | [Stop Moving](stop_moving) | Makes the group stop moving and stand at its current position |
 
 <!-- //////////////////////////////////// -->
 
-stopMoving__
 wander__
 downScaleHP_f_
 upScaleHP_f_
