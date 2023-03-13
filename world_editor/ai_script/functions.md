@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T01:15:16.059Z
+date: 2023-03-13T01:21:45.326Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -20,6 +20,7 @@ Reference list of native functions.
 | --- | --- | --- |
 | ()spawn() | [Spawn](spawn) | Spawn the current group |
 | ()despawn(f) | [Despawn](despawn) | Despawn the current group |
+| ()spawnManager(s) | [Spawn Manager](spawn_manager) | Spawns the specified NPC manager |
 
 ### General Purpose Timers and Event Triggers
 
@@ -378,7 +379,7 @@ strlen_s_f
 | ()loadFile(s) | [Load File](load_file) | Loads an AI script file, compiles it and interprets the code for the group *(Not for production use)* |
 
 ### Foreign NPC Managers
-spawnManager_s_
+
 despawnManager_s_
 
 ## Other
