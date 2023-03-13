@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T13:16:10.278Z
+date: 2023-03-13T13:16:24.764Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -135,7 +135,7 @@ Reference list of native AI script functions.
 | ()endScenarioTiming(f) | [End Scenario Timing](end_scenario_timing) | Calls the DSS function `CAnimationModule::endScenarioTiming` |
 | ()dssStartAct(f, f) | [DSS Start Act](dss_start_act) | Start the specified act of the scenario in a DSS session |
 
-## NPC Group Creation
+## Dynamic NPC Group Creation
 
 | Function | Documentation | Description |
 | --- | --- | --- |
