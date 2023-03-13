@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T03:08:15.939Z
+date: 2023-03-13T03:12:22.582Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -75,13 +75,13 @@ Reference list of native AI script functions.
 | ()addHpDownTrigger(f, f)<br>()addHpDownTrigger(f, s) | [Add HP Down Trigger](add_hp_down_trigger) | Register a user event or script function to trigger on HP decreases that cross a threshold |
 | ()delHpDownTrigger(f, f)<br>()delHpDownTrigger(f, s) | [Delete HP Down Trigger](del_hp_down_trigger) | Unregisters a trigger on HP decreases for a specified user event or script function |
 
-<!-- //////////////////////////////////// -->
-
 ## Fighting actions and stuff
 
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()aiAction(s) | [AI Action](ai_action) | Triggers an AI action, such as attacking, healing, or casting spells, on the current target, defined by its sheet name |
+
+<!-- //////////////////////////////////// -->
 
 aiActionSelf_s_
 
@@ -200,9 +200,13 @@ setConditionSuccess_f_
 | ()setSheet(s) | [Set Sheet](set_sheet) | Change the sheet of a creature |
 | ()setClientSheet(s) | [Set Client Sheet](set_client_sheet) | Change the client sheet of a creature to affect its visual appearance |
 
+## Bot chat menu
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()addBotChat(s) | [Add bot chat](add_bot_chat) | Adds an entry to the botchat menu of every bot in the group |
+
 <!-- //////////////////////////////////// -->
 
-addBotChat_s_
 clearBotChat__
 
 addProfileParameter_s_
