@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:36:38.036Z
+date: 2023-03-13T00:39:28.225Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -196,6 +196,7 @@ setConditionSuccess_f_
 | ()setDespawnTime(f) | [Set Despawn Time](set_despawn_time) | Set the time before the current group is despawned |
 | ()setRespawnTime(f) | [Set Respawn Time](set_respawn_time) | Sets the time in game cycles before the current group being respawned |
 | ()setAutoSpawn(f) | [Set Auto Spawn](set_auto_spawn) | Sets whether the current group should respawn automatically after despawn |
+| ()ignoreOffensiveActions(f) | [Ignore Offensive Actions](ignore_offensive_actions) | Makes the bots of the group ignore offensive actions issued on them |
 | ()setFactionProp(s, s) | [Set Faction Prop](set_faction_prop) | Sets the faction, ennemyFaction, or friendFaction property of the group's faction profile |
 
 <!-- //////////////////////////////////// -->
@@ -226,9 +227,9 @@ clearBotChat__
 | --- | --- | --- |
 | ()setHealer(f) | [Set Healer](set_healer) | Sets the group as a healer *(Not ready for production use)* |
 
+
 <!-- //////////////////////////////////// -->
 
-ignoreOffensiveActions_f_
 maxHitRange_f_
 
 ### Phrase management
