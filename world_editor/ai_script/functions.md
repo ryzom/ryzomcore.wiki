@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:18:18.860Z
+date: 2023-03-13T02:20:46.622Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -75,16 +75,20 @@ Reference list of native functions.
 | --- | --- | --- |
 | ()downScaleHP(f)<br>()upScaleHP(f)<br>()scaleHP(f) | [Scale HP](scale_hp) | Modify the current HP of bots by scaling it down, restoring a percentage of missing HP, or scaling it up by a percentage of current HP |
 | ()setHPLevel(f) | [Set HP Level](set_hp_level) | Sets the current HP level of each bot of the group as a factor of their max HP |
+| ()addHP(f) | [Add HP](add_hp) | Adds hit points to each bot in the group |
 | ()addHpUpTrigger(f, f)<br>()addHpUpTrigger(f, s) | [Add HP Up Trigger](add_hp_up_trigger) | Register a user event or script function to trigger when a bot's HP level increases and crosses a threshold |
 | ()delHpUpTrigger(f, f)<br>()delHpUpTrigger(f, s) | [Delete HP Up Trigger](del_hp_up_trigger) | Unregister a previously registered HP increase trigger |
 | ()addHpDownTrigger(f, f)<br>()addHpDownTrigger(f, s) | [Add HP Down Trigger](add_hp_down_trigger) | Register a user event or script function to trigger on HP decreases that cross a threshold |
 | ()delHpDownTrigger(f, f)<br>()delHpDownTrigger(f, s) | [Delete HP Down Trigger](del_hp_down_trigger) | Unregisters a trigger on HP decreases for a specified user event or script function |
 
-addHP_f_
+<!-- //////////////////////////////////// -->
+
 aiAction_s_
 aiActionSelf_s_
+
 setPlayerController_ss_
 clearPlayerController_s_
+
 activateEasterEgg_fffsfff_
 deactivateEasterEgg_fff_
 
@@ -124,8 +128,6 @@ giveMissionItems_ssc_
 | ()endScenarioTiming(f) | [End Scenario Timing](end_scenario_timing) | Calls the DSS function `CAnimationModule::endScenarioTiming` |
 
 <!-- //////////////////////////////////// -->
-
-
 
 dssStartAct_ff_
 
