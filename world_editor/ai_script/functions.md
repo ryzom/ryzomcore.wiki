@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T13:18:20.558Z
+date: 2023-03-13T13:27:28.541Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -292,11 +292,10 @@ Reference list of native AI script functions.
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()clearAggroList()<br>()clearAggroList(f) | [Clear Aggro List](clear_aggro_list) | Reset the aggro list of a bot |
+| (s)getCurrentPlayerAggroListTarget(f) | [Get Current Player Aggro List Target](get_current_player_aggro_list_target) | Returns the entity ID of the player with the most aggro in the aggro list of a bot |
 
 <!-- //////////////////////////////////// -->
 
-> getCurrentPlayerAggroListTarget_f_s
-> getRandomPlayerAggroListTarget_f_s
 > getAggroListElement_ff_s
 > getAggroListSize_f_f
 > setAggroListTarget_fs_
