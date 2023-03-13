@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T00:05:56.701Z
+date: 2023-03-13T00:09:06.591Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -66,10 +66,11 @@ Reference list of native functions.
 | ()startMoving(f, f, f) | [Start Moving](start_moving) | Sets an activity to move a group to a specified position |
 | ()followPlayer(s, f) | [Follow Player](follow_player) | Sets the AI activity to follow the given player with the specified radius |
 | ()moveToZone(s, s) | [Move To Zone](move_to_zone) | Moves the current group from one zone to another |
+| ()waitInZone(s) | [Wait in Zone](wait_in_zone) | Makes the group wander in the specified zone |
+
 
 <!-- //////////////////////////////////// -->
 
-waitInZone_s_
 stopMoving__
 wander__
 downScaleHP_f_
@@ -120,8 +121,6 @@ setActivity_s_
 | ()talkTo(s, c) | [Talk To](talk_to) | Adds an entry to the NPC contextual menu allowing a player to talk to the NPC |
 | ()giveReward(s, s, s, s, c) | [Give Reward](give_reward) | Send a reward to a player and notify the specified NPC group |
 | ()npcSay(s, s)<br>()npcSay(c, s, s) | [NPC Say](npc_say) | Make an NPC say a text in chat |
-
-<!-- //////////////////////////////////// -->
 
 #### Weird Ring stuff
 | Function | Documentation | Description |
