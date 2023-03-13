@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T16:01:57.144Z
+date: 2023-03-13T16:06:20.980Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -194,8 +194,8 @@ Reference list of native AI script functions.
 
 | Function | Documentation | Description |
 | --- | --- | --- |
-| ()addBotChat(s) | [Add Bot Chat](add_bot_chat) | Adds an entry to the botchat menu of every bot in the group |
-| ()clearBotChat() | [Clear Bot Chat](clear_bot_chat) |  Eemoves all entries from the botchat menu of every bot of the group |
+| ()addBotChat(s) | [Add Bot Chat](add_bot_chat) | Add an entry to the botchat menu of every bot in the group |
+| ()clearBotChat() | [Clear Bot Chat](clear_bot_chat) |  Remove all entries from the botchat menu of every bot of the group |
 
 ## Bot Profile Parameters
 
@@ -203,14 +203,11 @@ Reference list of native AI script functions.
 | --- | --- | --- |
 | ()addProfileParameter(s)<br>()addProfileParameter(s, s)<br>()addProfileParameter(s, f) | [Add Profile Parameter](add_profile_parameter) | Add a profile parameter to the current group |
 | ()removeProfileParameter(s) | [Remove Profile Parameter](remove_profile_parameter) | Remove a profile parameter from the current group |
+| ()addPersistentProfileParameter(s)<br>()addPersistentProfileParameter(s, s)<br>()addPersistentProfileParameter(s, f) | [Add Persistent Profile Parameter](add_persistent_profile_parameter) | Adds a profile parameter to the current group |
 
 <!-- //////////////////////////////////// -->
 
 > 222
->
-> addPersistentProfileParameter_s_
-> addPersistentProfileParameter_ss_
-> addPersistentProfileParameter_sf_
 > 
 > removePersistentProfileParameter_s_
 > 
