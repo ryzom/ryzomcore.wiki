@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T01:10:35.324Z
+date: 2023-03-13T01:14:20.593Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -371,7 +371,11 @@ strlen_s_f
 | ()delNelVar(s, f)<br>()delNelVar(s, s) | [Delete NeL Variable](del_nel_var) | Delete a NeL variable |
 | ()setGlobalNelVar(s, f)<br>()setGlobalNelVar(s, s) | [Set Global NeL Variable](set_global_nel_var) | Set the content of a NeL variable globally |
 
-loadFile_s_
+## Debug stuff
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()loadFile(s) | [Load File](load_file) | Loads an AI script file, compiles it and interprets the code for the group |
 
 ### Foreign NPC Managers
 spawnManager_s_
