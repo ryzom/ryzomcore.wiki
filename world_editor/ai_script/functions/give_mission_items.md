@@ -2,7 +2,7 @@
 title: Give Mission Items
 description: 
 published: true
-date: 2023-03-13T15:22:22.114Z
+date: 2023-03-13T15:22:44.067Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T15:15:58.307Z
@@ -20,7 +20,7 @@ A new entry will be added to the NPC contextual menu, allowing the player to rec
 ## Syntax
 
 ```c
-()giveMissionItems(missionItems: s, missionText: s, groupToNotify: c)
+()giveMissionItems(missionItems: s, missionText: s, groupToNotify: c) // giveMissionItems_ssc_
 ```
 
 ## Arguments
