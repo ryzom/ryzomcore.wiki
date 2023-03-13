@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T03:30:38.534Z
+date: 2023-03-13T03:45:20.456Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -84,7 +84,7 @@ Reference list of native AI script functions.
 
 <!-- //////////////////////////////////// --> 
 
-setPlayerController_ss_
+
 clearPlayerController_s_
 
 activateEasterEgg_fffsfff_
@@ -123,6 +123,7 @@ setConditionSuccess_f_
 | ()talkTo(s, c) | [Talk To](talk_to) | Adds an entry to the NPC contextual menu allowing a player to talk to the NPC |
 | ()giveReward(s, s, s, s, c) | [Give Reward](give_reward) | Send a reward to a player and notify the specified NPC group |
 | ()npcSay(s, s)<br>()npcSay(c, s, s) | [NPC Say](npc_say) | Make an NPC say a text in chat |
+| ()setPlayerController(s, s) | [Set Player Controller](set_player_controller) | Make a player control a NPC |
 
 ## Weird Ring stuff
 | Function | Documentation | Description |
