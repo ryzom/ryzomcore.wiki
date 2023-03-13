@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:24:20.567Z
+date: 2023-03-13T02:24:58.620Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -95,6 +95,13 @@ deactivateEasterEgg_fff_
 receiveMissionItems_ssc_
 giveMissionItems_ssc_
 
+despawnBotByAlias_s_
+
+isAlived__f
+setMaxHP_ff_
+setBotHPScaleByAlias_fs_
+setConditionSuccess_f_
+
 ## Behaviour Actions
 
 | Function | Documentation | Description |
@@ -128,15 +135,6 @@ giveMissionItems_ssc_
 | ()endScenarioTiming(f) | [End Scenario Timing](end_scenario_timing) | Calls the DSS function `CAnimationModule::endScenarioTiming` |
 | ()dssStartAct(f, f) | [DSS Start Act](dss_start_act) | Start the specified act of the scenario in a DSS session |
 
-<!-- //////////////////////////////////// -->
-
-
-despawnBotByAlias_s_
-
-isAlived__f
-setMaxHP_ff_
-setBotHPScaleByAlias_fs_
-setConditionSuccess_f_
 
 | Function | Documentation | Description |
 | --- | --- | --- |
