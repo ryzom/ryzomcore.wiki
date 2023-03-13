@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T03:25:00.621Z
+date: 2023-03-13T03:28:04.698Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -202,11 +202,10 @@ setConditionSuccess_f_
 ## Bot chat menu
 | Function | Documentation | Description |
 | --- | --- | --- |
-| ()addBotChat(s) | [Add bot chat](add_bot_chat) | Adds an entry to the botchat menu of every bot in the group |
+| ()addBotChat(s) | [Add Bot Chat](add_bot_chat) | Adds an entry to the botchat menu of every bot in the group |
+| ()clearBotChat() | [Clear Bot Chat](clear_bot_chat) |  Eemoves all entries from the botchat menu of every bot of the group |
 
 <!-- //////////////////////////////////// -->
-
-clearBotChat__
 
 addProfileParameter_s_
 addProfileParameter_ss_
