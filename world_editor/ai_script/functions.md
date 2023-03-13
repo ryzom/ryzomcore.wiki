@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T02:11:38.691Z
+date: 2023-03-13T02:11:51.909Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -238,8 +238,6 @@ dataSetVar_ss_
 dataSetVar_sf_
 
 dataSave__
-
-## Boss Functions
 
 ## Variadic Phrase Translation
 
