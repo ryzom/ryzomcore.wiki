@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T03:50:09.930Z
+date: 2023-03-14T03:53:05.875Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -279,8 +279,6 @@ Reference list of native AI script functions.
 | ()setAggroListTarget(f, s) | [Set Aggro List Target](set_aggro_list_target) | Maximizes the aggro of a target from the aggro list of a bot |
 | ()setGroupAggroListTarget(s) | [Set Group Aggro List Target](set_group_aggro_list_target) | Maximizes the aggro of a target from the aggro list of one bot for the entire group |
 | ()setManagerAggroListTarget(s, s) | [Set Manager Aggro List Target](set_manager_aggro_list_target) | Maximizes the aggro of a target of one bot to matching groups in the same NPC manager |
-
-<!-- //////////////////////////////////// -->
 
 ## Outpost
 | Function | Documentation | Description |
