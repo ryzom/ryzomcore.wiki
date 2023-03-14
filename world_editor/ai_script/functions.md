@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-13T17:13:15.102Z
+date: 2023-03-14T02:31:01.721Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -120,7 +120,7 @@ Reference list of native AI script functions.
 >
 > 
 > 
-> isAlived__f
+> 
 > setMaxHP_ff_
 > setBotHPScaleByAlias_fs_
 > setConditionSuccess_f_
@@ -270,6 +270,7 @@ Reference list of native AI script functions.
 | (f)getBotIndexByName(s) | [Get Bot Index by Name](get_bot_index_by_name) | Returns the index of a bot in a group by its name, or -1 if not found |
 | (f)isGroupAlived() | [Is Group Alived](is_group_alived) | Checks if at least one member of the group is alive |
 | (f)isBotAlived(f) | [Is Bot Alived](is_bot_alived) | Test if a specific bot in the current group is alive |
+| (f)isAlived() | [Is Alived](is_alived) | Checks if a group is spawned and at least one bot is alive |
 
 ## Aggro List Functions
 
