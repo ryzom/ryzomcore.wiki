@@ -2,7 +2,7 @@
 title: Get Current Player EId
 description: 
 published: true
-date: 2023-03-13T00:52:59.305Z
+date: 2023-03-14T13:47:39.735Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T00:52:56.500Z
@@ -32,8 +32,9 @@ The **getCurrentPlayerEid** native AI script function gets the entity id of the 
 ($playerEid)getCurrentPlayerEid();
 (index)getBotIndexByName("toto");
 (distance)getPlayerDistance(index, $playerEid);
+
 phrasePushString("player", $playerEid);
-phrasePushValue("interger", distance);
+phrasePushValue("integer", distance);
 phraseEndNpcMsg(index, "say", "MSG_BOT_B_SAYS_THE_PLAYER_P_IS_AT_DISTANCE_D");
 ```
 
