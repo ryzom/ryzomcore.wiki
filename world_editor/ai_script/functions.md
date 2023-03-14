@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T13:35:38.430Z
+date: 2023-03-14T14:41:41.951Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -100,6 +100,7 @@ Reference list of native AI script functions.
 | --- | --- | --- |
 | ()downScaleHP(f)<br>()upScaleHP(f)<br>()scaleHP(f) | [Scale HP](scale_hp) | Modify the current HP of bots by scaling it down, restoring a percentage of missing HP, or scaling it up by a percentage of current HP |
 | ()setHPLevel(f) | [Set HP Level](set_hp_level) | Sets the current HP level of each bot of the group as a factor of their max HP |
+| ()setHPScale(f) | [Set HP Scale](set_hp_scale) | ... |
 | ()addHP(f) | [Add HP](add_hp) | Adds hit points to each bot in the group |
 | ()setMaxHP(f, f) | [Set Max HP](set_max_hp) | Sets the Max HP level of all bots in the group |
 | ()addHpUpTrigger(f, f)<br>()addHpUpTrigger(f, s) | [Add HP Up Trigger](add_hp_up_trigger) | Register a user event or script function to trigger when a bot's HP level increases and crosses a threshold |
