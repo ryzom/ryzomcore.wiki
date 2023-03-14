@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T14:46:55.701Z
+date: 2023-03-14T14:54:55.135Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -99,7 +99,7 @@ Reference list of native AI script functions.
 | Function | Documentation | Description |
 | --- | --- | --- |
 | ()downScaleHP(f)<br>()upScaleHP(f)<br>()scaleHP(f) | [Scale HP](scale_hp) | Modify the current HP of bots by scaling it down, restoring a percentage of missing HP, or scaling it up by a percentage of current HP |
-| ()setHPLevel(f) | [Set HP Level](set_hp_level) | Adds to the current HP level of each bot of the group a factor of their max HP |
+| ()setHPLevel(f) | [Set HP Level](set_hp_level) | Adds a factor of their max HP to the current HP level of each bot in the group |
 | ()setHPScale(f) | [Set HP Scale](set_hp_scale) | Sets the current HP level of each bot of a group based on a percentage of its max HP |
 | ()addHP(f) | [Add HP](add_hp) | Adds hit points to each bot in the group |
 | ()setMaxHP(f, f) | [Set Max HP](set_max_hp) | Sets the Max HP level of all bots in the group |
