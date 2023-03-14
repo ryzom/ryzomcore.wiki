@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T03:53:05.875Z
+date: 2023-03-14T04:03:36.109Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -120,8 +120,6 @@ Reference list of native AI script functions.
 
 > 111
 >
-> 
-> 
 > setConditionSuccess_f_
 {.is-warning}
 
@@ -207,17 +205,12 @@ Reference list of native AI script functions.
 | ()removePersistentProfileParameter(s) | [Remove Persistent Profile Parameter](remove_persistent_profile_parameter) | Remove a profile parameter from the current group |
 
 ## Persistency Functions
+
 | Function | Documentation | Description |
 | --- | --- | --- |
 | (s)dataGetVar(s)<br>(f)dataGetVar(s) | [Data Get Var](dataGetVar) | Retrieve the content of a script data variable |
 | ()dataSetVar(s, s)<br>()dataSetVar(s, f) | [Data Set Var](dataSetVar) | Change the content of a script data variable |
-
-<!-- //////////////////////////////////// -->
-
-> 222
-> 
-> dataSave__
-{.is-warning}
+| ()dataSave() | [Data Save](dataSave) | Save all previously written script data variables to file *(Not actually implemented)* |
 
 ## Variadic Phrase Translation
 
