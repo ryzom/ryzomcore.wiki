@@ -2,7 +2,7 @@
 title: Get Current Speaker EId
 description: 
 published: true
-date: 2023-03-12T23:39:01.161Z
+date: 2023-03-14T13:47:36.152Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T23:38:47.263Z
@@ -30,10 +30,10 @@ The **getCurrentSpeakerEid** native AI script function gets the EntityId of the 
 
 ```c
 ($botEid)getCurrentSpeakerEid();
-($playerEid)getCurrentSpeakerEid();
+($playerEid)getCurrentPlayerEid();
 
 phrasePushString("player", $playerEid);
-phrasePushValue("bot", $botEid);
+phrasePushString("bot", $botEid);
 phraseEndEmotMsg(index, "EMOT_PLAYER_INSULT_BOT");
 ```
 
