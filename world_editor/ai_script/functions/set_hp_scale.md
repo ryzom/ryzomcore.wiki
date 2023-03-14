@@ -2,7 +2,7 @@
 title: Set HP Scale
 description: 
 published: true
-date: 2023-03-14T14:44:46.212Z
+date: 2023-03-14T14:47:54.437Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-14T14:44:46.212Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-14T14:44:46.212Z
 
 # setHPScale
 
-The **setHPScale**  AI script function sets the current HP level of each bot in the current group based on a given coefficient. The maximum HP of the bot is used to calculate the HP level to be set.
+The **setHPScale** native AI script function sets the current HP level of each bot in the current group based on a given coefficient. The maximum HP of the bot is used to calculate the HP level to be set.
 
 ## Syntax
 
