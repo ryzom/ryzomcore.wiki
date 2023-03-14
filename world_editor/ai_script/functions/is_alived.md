@@ -2,20 +2,21 @@
 title: Is Alived
 description: 
 published: true
-date: 2023-03-14T02:37:57.764Z
+date: 2023-03-14T02:43:21.528Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-14T02:29:15.538Z
 ---
 
-# isAlived
+# isAlived and isGroupAlived
 
-The isAlived native AI script function is used to test if the current group is spawned or not.
+The **isAlived** and **isGroupAlived** native AI script functions check if the group is alive. They return 1 if the group is spawned and at least one member of the group is alive.
 
 ## Syntax
 
 ```c
-(alive: f)isAlived() // isAlived__f
+(alive)isAlived(); // isAlived__f
+(alive)isGroupAlived(); // isGroupAlived__f
 ```
 
 ## Return value
@@ -25,38 +26,27 @@ The isAlived native AI script function is used to test if the current group is s
 ## Examples
 
 ```c
-(alive)isAlived();
+($alive)isAlived();
+if ($alive == 1.0f) {
+    debug("At least one member of the group is alive!");
+}
 ```
 
-This example code checks if the current group is alive and stores the result in the variable `alive`.
+This example code calls the isAlived function and stores the result in the `$alive` variable. If at least one member of the group is alive, it prints a debug message.
+
+```c
+($alive)isGroupAlived();
+if ($alive == 1.0f) {
+    debug("At least one member of the group is alive!");
+}
+```
+
+This example code calls the isGroupAlived function and stores the result in the `$alive` variable. If at least one member of the group is alive, it prints a debug message.
 
 ## Notes
 
+The `isGroupAlived` function is an alias of `isAlived`.
+
 This function is used to determine if the current group is alive and can be interacted with. If the group is not alive, some functions that depend on a spawned group may not work correctly.
 
-The [`isBotAlived`](https://chat.openai.com/is_bot_alived) function can be used to determine if a specific bot in the group is alive.
-
-# isGroupAlived
-
-The **isGroupAlived** native AI script function is used to test if at least one member of the current group is alive.
-
-## Syntax
-
-```c
-(isAlive: f)isGroupAlived() // isGroupAlived__f
-```
-
-## Return Value
-
-* **isAlive** *(float)*: Returns 1.0f if at least one member of the group is alive, 0.0f otherwise.
-
-## Example
-
-```c
-(isAlive)isGroupAlived();
-if (isAlive == 1.0f) {
-    // There is at least one member of the group alive
-} 
-```
-
-This example code uses isGroupAlived to check if there is at least one member of the current group alive.
+The [`isBotAlived`](./is_bot_alived) function can be used to determine if a specific bot in the group is alive.
