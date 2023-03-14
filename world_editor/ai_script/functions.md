@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T04:16:20.956Z
+date: 2023-03-14T04:17:15.857Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -168,15 +168,6 @@ Reference list of native AI script functions.
 | ()phraseEndEmoteMsg(f, s) | [Phrase End Emote Msg](phrase_end_emote_msg) | Send a custom emote message with parameters through a chat message |
 | ()setSimplePhrase(s, s) | [Set Simple Phrase](set_simple_phrase) | Defines a new phrase ID with associated text |
 
-## Time and Date
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| (s)getServerTime() | [Get Server Time](get_server_time) | Returns the current server time as a string in seconds since 1970 |
-| (s)getServerTimeStr() | [Get Server Time String](get_server_time_str) | Returns the server time as a debug string |
-| (s)getRyzomDate() | [Get Ryzom Date](get_ryzom_date) | Returns the Ryzom game cycle tick count |
-| (s)getRyzomDateStr() | [Get Ryzom Date String](get_ryzom_date_str) | Returns the current Ryzom date and time as a debug string |
-
 ## Player Info
 
 | Function | Documentation | Description |
@@ -290,6 +281,15 @@ Reference list of native AI script functions.
 | (f)isOutpostTribeOwner() | [Is Outpost Tribe Owner](is_outpost_tribe_owner) | Returns whether the current outpost owner is a tribe or not |
 | (f)isOutpostGuildOwner() | [Is Outpost Guild Owner](is_outpost_guild_owner) | Checks if the current outpost owner is a guild or not |
 | ()setOupostMode(s, s) | [Set Oupost Mode](set_oupost_mode) | Sets the outpost mode of a group of NPCs based on the specified side and alias |
+
+## Time and Date
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| (s)getServerTime() | [Get Server Time](get_server_time) | Returns the current server time as a string in seconds since 1970 |
+| (s)getServerTimeStr() | [Get Server Time String](get_server_time_str) | Returns the server time as a debug string |
+| (s)getRyzomDate() | [Get Ryzom Date](get_ryzom_date) | Returns the Ryzom game cycle tick count |
+| (s)getRyzomDateStr() | [Get Ryzom Date String](get_ryzom_date_str) | Returns the current Ryzom date and time as a debug string |
 
 ## Math Functions
 | Function | Documentation | Description |
