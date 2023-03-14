@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T04:21:45.953Z
+date: 2023-03-14T13:35:38.430Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -228,9 +228,9 @@ Reference list of native AI script functions.
 
 | Function | Documentation | Description |
 | --- | --- | --- |
-| (s)dataGetVar(s)<br>(f)dataGetVar(s) | [Data Get Var](dataGetVar) | Retrieve the content of a script data variable |
-| ()dataSetVar(s, s)<br>()dataSetVar(s, f) | [Data Set Var](dataSetVar) | Change the content of a script data variable |
-| ()dataSave() | [Data Save](dataSave) | Save all previously written script data variables to file *(Not actually implemented)* |
+| (s)dataGetVar(s)<br>(f)dataGetVar(s) | [Data Get Var](data_get_var) | Retrieve the content of a script data variable |
+| ()dataSetVar(s, s)<br>()dataSetVar(s, f) | [Data Set Var](data_set_var) | Change the content of a script data variable |
+| ()dataSave() | [Data Save](data_save) | Save all previously written script data variables to file *(Not actually implemented)* |
 
 ## Dynamic NPC Group Creation
 
