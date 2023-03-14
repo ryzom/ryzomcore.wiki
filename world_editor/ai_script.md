@@ -1,8 +1,8 @@
 ---
 title: AI Script
-description: 
+description: Syntax and structure of the AI script language
 published: true
-date: 2023-03-14T14:21:44.321Z
+date: 2023-03-14T14:22:40.675Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-14T14:21:44.321Z
