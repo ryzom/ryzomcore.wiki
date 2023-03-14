@@ -2,7 +2,7 @@
 title: DSS Message
 description: 
 published: true
-date: 2023-03-13T00:04:31.191Z
+date: 2023-03-14T00:53:08.264Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T00:04:27.776Z
@@ -36,3 +36,15 @@ None.
 ```
 
 This example code calls the DSS function with session ID 114, mode "BC", speaker "Bob", and message "Life is hard".
+
+```c
+()dssMessage(123, "SYS", "", "Hello world")
+```
+
+Broadcasts "Hello world" to everyone in session 123.
+
+```c
+()dssMessage(123, "DM", "System", "Secret message")
+```
+
+Broadcasts "Secret message" to the DM who is running the scenario in session 123.
