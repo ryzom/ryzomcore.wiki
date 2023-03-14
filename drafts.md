@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2023-03-10T15:51:45.499Z
+date: 2023-03-14T23:51:47.423Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -27,6 +27,7 @@ dateCreated: 2020-11-15T23:25:22.912Z
 
 # Developer Notes
 
+* [Swap out AI script for Lua](swap_ai_script_lua): Some notes on swapping out AI script for Lua
 * [Missing Nevrax Documents](missing_docs): List of missing documentation that is known to exist
 * [Quick Start v2 Notes](quick_start_v2): Development notes for the quick start scripts
 * [Pipeline v4](pipeline_v4)
