@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T03:44:24.449Z
+date: 2023-03-14T03:50:09.930Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -288,14 +288,8 @@ Reference list of native AI script functions.
 | (s)getOutpostStateName() | [Get Outpost State Name](get_outpost_state_name) | Returns the name of the current outpost state for a group that is in an outpost NPC manager |
 | (f)isOutpostTribeOwner() | [Is Outpost Tribe Owner](is_outpost_tribe_owner) | Returns whether the current outpost owner is a tribe or not |
 | (f)isOutpostGuildOwner() | [Is Outpost Guild Owner](is_outpost_guild_owner) | Checks if the current outpost owner is a guild or not |
+| ()setOupostMode(s, s) | [Set Oupost Mode](set_oupost_mode) | Sets the outpost mode of a group of NPCs based on the specified side and alias |
  
- 
-> 333
->
-> setOupostMode_ss_
-{.is-warning}
-
-
 ## Teleport Functions
 
 | Function | Documentation | Description |
