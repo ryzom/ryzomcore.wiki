@@ -2,7 +2,7 @@
 title: Set Bot HP Scale by Alias
 description: 
 published: true
-date: 2023-03-14T03:34:39.568Z
+date: 2023-03-14T14:50:52.970Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-14T03:34:09.707Z
@@ -20,16 +20,16 @@ The `setBotHPScaleByAlias` function is used to set the HP scale of a specific bo
 
 ## Arguments
 
-* **coef** *(float)*: The percentage of its current HP that the bot will have.
+* **coef** *(float)*: The percentage of its max HP that the bot will have.
 * **alias** *(string)*: The alias of the bot.
 
 ## Example
 
 ```c
-()setBotHPScaleByAlias(2, '(A:1000:10560)');
+()setBotHPScaleByAlias(0.5, '(A:1000:10560)');
 ```
 
-This code sets the HP scale of the bot with the alias `(A:1000:10560)` to 2\.
+This code sets the HP scale of the bot with the alias `(A:1000:10560)` to 50%\.
 
 ## Notes
 
