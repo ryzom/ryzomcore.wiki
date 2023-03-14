@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T04:15:35.585Z
+date: 2023-03-14T04:16:20.956Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -156,30 +156,6 @@ Reference list of native AI script functions.
 | ()despawnBotByAlias(s) | [Despawn Bot by Alias](despawn_bot_by_alias) | Despawn a specific bot in the current NPC group by its alias |
 | ()setBotHPScaleByAlias(f, s) | [Set Bot HP Scale by Alias](set_bot_hp_scale_by_alias) | Sets the HP scale of a specific bot in the current group based on its alias |
 
-## Bot Chat Menu
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()addBotChat(s) | [Add Bot Chat](add_bot_chat) | Add an entry to the botchat menu of every bot in the group |
-| ()clearBotChat() | [Clear Bot Chat](clear_bot_chat) |  Remove all entries from the botchat menu of every bot of the group |
-
-## Bot Profile Parameters
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| ()addProfileParameter(s)<br>()addProfileParameter(s, s)<br>()addProfileParameter(s, f) | [Add Profile Parameter](add_profile_parameter) | Add a profile parameter to the current group |
-| ()removeProfileParameter(s) | [Remove Profile Parameter](remove_profile_parameter) | Remove a profile parameter from the current group |
-| ()addPersistentProfileParameter(s)<br>()addPersistentProfileParameter(s, s)<br>()addPersistentProfileParameter(s, f) | [Add Persistent Profile Parameter](add_persistent_profile_parameter) | Adds a profile parameter to the current group |
-| ()removePersistentProfileParameter(s) | [Remove Persistent Profile Parameter](remove_persistent_profile_parameter) | Remove a profile parameter from the current group |
-
-## Persistency Functions
-
-| Function | Documentation | Description |
-| --- | --- | --- |
-| (s)dataGetVar(s)<br>(f)dataGetVar(s) | [Data Get Var](dataGetVar) | Retrieve the content of a script data variable |
-| ()dataSetVar(s, s)<br>()dataSetVar(s, f) | [Data Set Var](dataSetVar) | Change the content of a script data variable |
-| ()dataSave() | [Data Save](dataSave) | Save all previously written script data variables to file *(Not actually implemented)* |
-
 ## Variadic Phrase Translation
 
 | Function | Documentation | Description |
@@ -240,6 +216,30 @@ Reference list of native AI script functions.
 | ()setAggroListTarget(f, s) | [Set Aggro List Target](set_aggro_list_target) | Maximizes the aggro of a target from the aggro list of a bot |
 | ()setGroupAggroListTarget(s) | [Set Group Aggro List Target](set_group_aggro_list_target) | Maximizes the aggro of a target from the aggro list of one bot for the entire group |
 | ()setManagerAggroListTarget(s, s) | [Set Manager Aggro List Target](set_manager_aggro_list_target) | Maximizes the aggro of a target of one bot to matching groups in the same NPC manager |
+
+## Bot Chat Menu
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()addBotChat(s) | [Add Bot Chat](add_bot_chat) | Add an entry to the botchat menu of every bot in the group |
+| ()clearBotChat() | [Clear Bot Chat](clear_bot_chat) |  Remove all entries from the botchat menu of every bot of the group |
+
+## Bot Profile Parameters
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| ()addProfileParameter(s)<br>()addProfileParameter(s, s)<br>()addProfileParameter(s, f) | [Add Profile Parameter](add_profile_parameter) | Add a profile parameter to the current group |
+| ()removeProfileParameter(s) | [Remove Profile Parameter](remove_profile_parameter) | Remove a profile parameter from the current group |
+| ()addPersistentProfileParameter(s)<br>()addPersistentProfileParameter(s, s)<br>()addPersistentProfileParameter(s, f) | [Add Persistent Profile Parameter](add_persistent_profile_parameter) | Adds a profile parameter to the current group |
+| ()removePersistentProfileParameter(s) | [Remove Persistent Profile Parameter](remove_persistent_profile_parameter) | Remove a profile parameter from the current group |
+
+## Persistency Functions
+
+| Function | Documentation | Description |
+| --- | --- | --- |
+| (s)dataGetVar(s)<br>(f)dataGetVar(s) | [Data Get Var](dataGetVar) | Retrieve the content of a script data variable |
+| ()dataSetVar(s, s)<br>()dataSetVar(s, f) | [Data Set Var](dataSetVar) | Change the content of a script data variable |
+| ()dataSave() | [Data Save](dataSave) | Save all previously written script data variables to file *(Not actually implemented)* |
 
 ## Dynamic NPC Group Creation
 
