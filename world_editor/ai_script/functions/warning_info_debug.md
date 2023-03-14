@@ -2,7 +2,7 @@
 title: Warning, Info, and Debug
 description: 
 published: true
-date: 2023-03-13T02:15:28.813Z
+date: 2023-03-14T04:23:01.802Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T02:15:25.650Z
@@ -25,8 +25,8 @@ The **warning**, **info**, and **debug** native AI script functions are used to 
 
 ## Arguments
 
-* string _(string)_: A string containing the message to be output.
-* value _(float)_: A float value to be output.
+* **string** *(string)*: A string containing the message to be output.
+* **value** *(float)*: A float value to be output.
 
 ## Example
 
