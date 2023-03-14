@@ -2,7 +2,7 @@
 title: AI Script
 description: Syntax and structure of the AI script language
 published: true
-date: 2023-03-14T14:29:43.175Z
+date: 2023-03-14T14:30:29.157Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-14T14:21:44.321Z
@@ -10,13 +10,13 @@ dateCreated: 2023-03-14T14:21:44.321Z
 
 # AI Script Reference
 
-<!-- move this to worldeditr/ai_script and simplify this doc to just doc on the code action refering to the ai script doc -->
-
 ## General Information
 
 AI scripts are written in C-like language. Comments are specified using two slashes (`//`). The purpose of a script is to specify decisions for a state machine on a group. Each group can have different variables and functions, which can only be affected via code.
 
 Variables do not need to be defined before they are used, as they are automatically created with a value of 0 or "". Variables can be floating point numbers (no prefix), character strings (`$` prefix), or script contexts (`@` prefix).
+
+<!-- TODO: Clarify the scope and lifetime of variables. -->
 
 There are two special objects that can be used to call a function:
 
