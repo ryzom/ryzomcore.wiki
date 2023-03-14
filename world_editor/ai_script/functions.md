@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T03:35:54.685Z
+date: 2023-03-14T03:44:24.449Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -341,17 +341,11 @@ Reference list of native AI script functions.
 | (f)exp(f) | [Exp](exp) | Returns the exponent of the input value (i.e. e^x) |
 | (f)pow(f, f) | [Pow](pow) | Returns the result of a base raised to the power of an exponent |
 
-<!-- //////////////////////////////////// -->
-
-> 444
-> 
-> strlen_s_f
-{.is-warning}
-
 ## String Functions
 
 | Function | Documentation | Description |
 | --- | --- | --- |
+| (f)strlen(s) | [Strlen](strlen) | Returns the length of a string |
 | (s)substr(s, f, f) | [Substring](substr) | Returns a substring of a given string starting at a specified index with a specified length |
 | (f)strtof(s)<br>(f, f)strtof(s)<br>(f, f, f)strtof(s) | [String to Float](strtof) | Convert a string to a float |
 
