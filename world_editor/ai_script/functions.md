@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T14:54:55.135Z
+date: 2023-03-14T14:57:18.608Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -98,11 +98,11 @@ Reference list of native AI script functions.
 
 | Function | Documentation | Description |
 | --- | --- | --- |
+| ()setMaxHP(f, f) | [Set Max HP](set_max_hp) | Sets the maximum HP level of all bots in the group |
+| ()setHPScale(f) | [Set HP Scale](set_hp_scale) | Sets the current HP level of each bot of a group based on a percentage of its max HP, which can be used to kill an NPC or fauna bot
 | ()downScaleHP(f)<br>()upScaleHP(f)<br>()scaleHP(f) | [Scale HP](scale_hp) | Modify the current HP of bots by scaling it down, restoring a percentage of missing HP, or scaling it up by a percentage of current HP |
-| ()setHPLevel(f) | [Set HP Level](set_hp_level) | Adds a factor of their max HP to the current HP level of each bot in the group |
-| ()setHPScale(f) | [Set HP Scale](set_hp_scale) | Sets the current HP level of each bot of a group based on a percentage of its max HP |
+| ()setHPLevel(f) | [Set HP Level](set_hp_level) | Adds a factor of their max HP to the current HP level of each bot in the group *(Badly named function)* | |
 | ()addHP(f) | [Add HP](add_hp) | Adds hit points to each bot in the group |
-| ()setMaxHP(f, f) | [Set Max HP](set_max_hp) | Sets the Max HP level of all bots in the group |
 | ()addHpUpTrigger(f, f)<br>()addHpUpTrigger(f, s) | [Add HP Up Trigger](add_hp_up_trigger) | Register a user event or script function to trigger when a bot's HP level increases and crosses a threshold |
 | ()delHpUpTrigger(f, f)<br>()delHpUpTrigger(f, s) | [Delete HP Up Trigger](del_hp_up_trigger) | Unregister a previously registered HP increase trigger |
 | ()addHpDownTrigger(f, f)<br>()addHpDownTrigger(f, s) | [Add HP Down Trigger](add_hp_down_trigger) | Register a user event or script function to trigger on HP decreases that cross a threshold |
