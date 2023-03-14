@@ -1,14 +1,14 @@
 ---
-title: Scale HP by Alias
+title: Set Bot HP Scale by Alias
 description: 
 published: true
-date: 2023-03-14T03:34:09.707Z
+date: 2023-03-14T03:34:39.568Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-14T03:34:09.707Z
 ---
 
-# scaleHpByAlias
+# setBotHPScaleByAlias
 
 The `setBotHPScaleByAlias` function is used to set the HP scale of a specific bot in the current group based on its alias.
 
