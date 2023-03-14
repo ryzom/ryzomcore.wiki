@@ -2,7 +2,7 @@
 title: AI Script
 description: Syntax and structure of the AI script language
 published: true
-date: 2023-03-14T14:22:40.675Z
+date: 2023-03-14T14:29:43.175Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-14T14:21:44.321Z
@@ -131,17 +131,21 @@ random()
 
 ## Native Function Calls
 
-Native calls offer hard coded services to the scripter, and have input and output parameters (AKA parameters and return values). The following syntax calls the `nativeMethod` function for the current group. The left parenthesis are used to define output arguments, the right for input arguments.
-    
+Native calls provide hardcoded services to the scripter and have input and output parameters, also known as arguments and return values. The syntax for calling a native function is as follows:
+
 ```c
 (destVar1,destVar2)nativeMethod(paramVar1);
 ```
 
-Function calls without return variables can omit the return parentheses entirely.
+This example calls the `nativeMethod` function for the current group. The left parentheses define the output arguments, and the right parentheses define the input arguments.
+
+If a function call does not have return variables, the return parentheses can be omitted entirely:
 
 ```c
 anotherNativeMethod(paramVar1);
 ```
+
+For more information on the available native built-in AI script functions, see the [AI Script Function Reference document](/world_editor/ai_script/functions).
 
 # Example
 
