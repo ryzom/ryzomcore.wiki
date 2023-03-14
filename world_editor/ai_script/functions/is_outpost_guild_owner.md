@@ -2,7 +2,7 @@
 title: Is Outpost Guild Owner
 description: 
 published: true
-date: 2023-03-14T03:23:17.904Z
+date: 2023-03-14T03:26:29.325Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-14T03:23:17.904Z
@@ -38,4 +38,4 @@ This example code calls the isOutpostGuildOwner function and stores the result i
 
 This function is used to determine if the current outpost owner is a guild or not. If the owner is not a guild, it is assumed to be a tribe.
 
-The [`isOutpostTribeOwner`](https://chat.openai.com/is_outpost_tribe_owner) function can be used to determine if the current outpost owner is a tribe.
+The [`isOutpostTribeOwner`](./is_outpost_tribe_owner) function can be used to determine if the current outpost owner is a tribe.
