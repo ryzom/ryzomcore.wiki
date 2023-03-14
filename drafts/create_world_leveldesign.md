@@ -2,7 +2,7 @@
 title: Adding NPCs and mobs
 description: 
 published: true
-date: 2023-03-11T11:57:12.685Z
+date: 2023-03-14T15:46:47.818Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-10T15:51:38.956Z
@@ -149,6 +149,14 @@ recv_fame : fyros 420
 ```
 
 Missions can also be edited visually within node tree, instead of as a text script.
+
+### Notes on missions
+
+You must handle when giving items to players the case when player's bag is full, there should be a separate dialog to loop around back to the item giving state.
+
+If you modify AI state during the mission and AIS goes down, or server is rebooted, mission may get stuck or not work correctly anymore. We need exception handlers to resume or abort the mission in these cases. This needs to be trackable per NPC in some way and not for the entire mission, as NPCs may be in different continents.
+
+If mission is aborted by player, AI state affected by the mission needs to be reset or proceed in a sane way as well.
 
 ## Ring portal
 
