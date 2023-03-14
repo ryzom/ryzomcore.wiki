@@ -2,7 +2,7 @@
 title: Set HP Level
 description: 
 published: true
-date: 2023-03-13T01:25:35.267Z
+date: 2023-03-14T14:48:47.363Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-13T01:25:31.911Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-13T01:25:31.911Z
 
 # setHPLevel
 
-The **setHPLevel** native AI script function sets the current HP level of each bot of the group.
+The **setHPLevel** native AI script function adds a factor of the max HP to the current HP level of each bot of the group.
 
 ## Syntax
 
@@ -20,7 +20,7 @@ The **setHPLevel** native AI script function sets the current HP level of each b
 
 ## Arguments
 
-* **Coef** *(float)*: The percentage of its max HP each creature will have.
+* **Coef** *(float)*: The percentage of its max HP each creature will have added to its current HP.
 
 ## Example
 
@@ -28,4 +28,4 @@ The **setHPLevel** native AI script function sets the current HP level of each b
 ()setHPLevel(0.8);
 ```
 
-This example code sets the current HP level of each bot of the group to 80% of its max HP.
+This example code adds 80% of its max HP to the current HP level of each bot of the group.
