@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T02:50:37.160Z
+date: 2023-03-14T02:56:55.914Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -207,14 +207,14 @@ Reference list of native AI script functions.
 | ()addPersistentProfileParameter(s)<br>()addPersistentProfileParameter(s, s)<br>()addPersistentProfileParameter(s, f) | [Add Persistent Profile Parameter](add_persistent_profile_parameter) | Adds a profile parameter to the current group |
 | ()removePersistentProfileParameter(s) | [Remove Persistent Profile Parameter](remove_persistent_profile_parameter) | Remove a profile parameter from the current group |
 
+## Persistency Functions
+| Function | Documentation | Description |
+| --- | --- | --- |
+| (s)dataGetVar(s)<br>(f)dataGetVar(s) | [Data Get Var](dataGetVar) | Retrieve the content of a script data variable |
+
 <!-- //////////////////////////////////// -->
 
 > 222
-> 
-> ## Persistency Functions
-> 
-> dataGetVar_s_s
-> dataGetVar_s_f
 > 
 > dataSetVar_ss_
 > dataSetVar_sf_
