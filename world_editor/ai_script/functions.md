@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T03:24:04.570Z
+date: 2023-03-14T03:28:24.815Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -209,13 +209,11 @@ Reference list of native AI script functions.
 | Function | Documentation | Description |
 | --- | --- | --- |
 | (s)dataGetVar(s)<br>(f)dataGetVar(s) | [Data Get Var](dataGetVar) | Retrieve the content of a script data variable |
+| ()dataSetVar(s, s)<br>()dataSetVar(s, f) | [Data Set Var](dataSetVar) | Change the content of a script data variable |
 
 <!-- //////////////////////////////////// -->
 
 > 222
-> 
-> dataSetVar_ss_
-> dataSetVar_sf_
 > 
 > dataSave__
 {.is-warning}
