@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T03:00:31.082Z
+date: 2023-03-14T03:20:52.798Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -341,16 +341,16 @@ Reference list of native AI script functions.
 | (f)tanh(f) | [Tanh](tanh) | Returns the hyperbolic tangent of the input value |
 | (f)sqrt(f) | [Sqrt](sqrt) | Returns the square root of a given number |
 | (f)exp(f) | [Exp](exp) | Returns the exponent of the input value (i.e. e^x) |
+| (f)pow(f, f) | [Pow](pow) | Returns the result of a base raised to the power of an exponent |
 
 <!-- //////////////////////////////////// -->
 
 > 444
 > 
-> pow_ff_f
-> 
-> ## String Functions
 > strlen_s_f
 {.is-warning}
+
+## String Functions
 
 | Function | Documentation | Description |
 | --- | --- | --- |
