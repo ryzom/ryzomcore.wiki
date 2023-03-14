@@ -2,7 +2,7 @@
 title: AI Script
 description: 
 published: true
-date: 2023-03-12T09:19:15.290Z
+date: 2023-03-14T14:05:56.234Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-11T10:46:13.681Z
@@ -134,7 +134,13 @@ random()
 Native calls offer hard coded services to the scripter, and have input and output parameters (AKA parameters and return values). The following syntax calls the `nativeMethod` function for the current group. The left parenthesis are used to define output arguments, the right for input arguments.
     
 ```c
-(destVar1,destVar2)nativeMethod(ParamVar1);
+(destVar1,destVar2)nativeMethod(paramVar1);
+```
+
+Function calls without return variables can omit the return parentheses entirely.
+
+```c
+anotherNativeMethod(paramVar1);
 ```
 
 # Example
@@ -144,7 +150,7 @@ Here's an example of a simple code block written in AI script:
 ```c
 (aggroSize)getAggroListSize(0);
 // If too many players are attacking the boss
-if (aggoroSize > 10)
+if (aggroSize > 10)
 {
   ($player1)getAggroListElement(0);
   ($player2)getAggroListElement(1);
