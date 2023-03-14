@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T04:18:29.694Z
+date: 2023-03-14T04:21:45.953Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -340,3 +340,7 @@ Reference list of native AI script functions.
 | ()loadFile(s) | [Load File](load_file) | Loads an AI script file, compiles it and interprets the code for the group *(Not for production use)* |
 | ()setHealer(f) | [Set Healer](set_healer) | Sets the group as a healer *(Not ready for production use)* |
 | ()setConditionSuccess(f) | [Set Condition Success](set_condition_success) | Set the success status of a `dynamic_if` condition *(Internal behaviour)* |
+
+# See also
+
+* [AI Script](/world_editor/npc/action_type/code)
