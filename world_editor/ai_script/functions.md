@@ -2,7 +2,7 @@
 title: AI Script Function Reference
 description: 
 published: true
-date: 2023-03-14T03:28:24.815Z
+date: 2023-03-14T03:35:54.685Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-12T09:18:34.306Z
@@ -99,7 +99,8 @@ Reference list of native AI script functions.
 | ()vpx(s) | [VPX](vpx) | Sets the VisualPropertyA, VisualPropertyB, or VisualPropertyC bitfield value for a bot NPC |
 | (f, f)getMidPos() | [Get Mid Pos](get_mid_pos) | Returns the position (x, y) of the current group |
 | ()setUrl(s, s) | [Set URL](set_url) | Sets the name and URL of an action in the bot's right-click context menu |
-| ()despawnBotByAlias(s) | [Despawn Bot By Alias](despawn_bot_by_alias) | Despawn a specific bot in the current NPC group by its alias |
+| ()despawnBotByAlias(s) | [Despawn Bot by Alias](despawn_bot_by_alias) | Despawn a specific bot in the current NPC group by its alias |
+| ()setBotHPScaleByAlias(f, s) | [Set Bot HP Scale by Alias](set_bot_hp_scale_by_alias) | Sets the HP scale of a specific bot in the current group based on its alias |
 
 ## Ring Behaviour Actions
 
@@ -120,7 +121,7 @@ Reference list of native AI script functions.
 > 111
 >
 > 
-> setBotHPScaleByAlias_fs_
+> 
 > setConditionSuccess_f_
 {.is-warning}
 
