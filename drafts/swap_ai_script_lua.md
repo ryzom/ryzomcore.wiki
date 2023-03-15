@@ -2,7 +2,7 @@
 title: Swap out AI script for Lua
 description: 
 published: true
-date: 2023-03-14T23:55:26.888Z
+date: 2023-03-15T00:02:58.966Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-14T23:55:26.888Z
@@ -121,3 +121,28 @@ user_function()
 
 
 By using this approach, the user will not have access to the `debug.sethook()` function, and they will not be able to remove or modify the limiter hook you set. Remember to balance security and functionality, as you may need to provide certain functionality from the `debug` library to the user.
+
+
+# Backwards compatibility
+
+## Person: 
+And then for supporting legacy AI script, would it be easiest to simply write a class in the AI service C++ code that parses the old AI scripts and translates them to the Lua syntax? That way we only have to maintain Lua interfaces for the native AI script functions. Any alternative suggestions for backwards compatibility?
+
+## ChatGPT: 
+Translating the old AI scripts to Lua syntax by writing a parser in the AI service C++ code is one way to maintain backward compatibility while focusing on supporting Lua interfaces for native AI script functions. This approach allows you to consolidate the scripting functionality into Lua and reduce the maintenance overhead of supporting two separate scripting systems.
+
+Here are a couple of alternative suggestions for backward compatibility: 
+1. **Dual Scripting Engine Support** : Maintain both the old AI scripting engine and the new Lua-based engine. You could implement a mechanism to detect the type of script being used and route it to the appropriate engine. This approach might require more maintenance and debugging but allows for a smooth transition between the old and new systems. 
+2. **Automatic Script Conversion Tool** : Develop a standalone tool that can automatically convert old AI scripts to Lua scripts. This tool can be provided to users, allowing them to convert their existing AI scripts to the new Lua-based system before uploading them to the server. Once the scripts are converted, only the Lua interfaces need to be maintained. This method requires an initial investment in creating the conversion tool but could reduce maintenance in the long run.
+
+Each of these approaches has its own set of trade-offs in terms of maintenance, performance, and ease of use. You may want to consider which option best aligns with your project goals and resources before making a decision.
+
+## Person: 
+Regardless of the solution, our old AI script native functions are 0 index based, while Lua is normally 1 index based. Does it seem reasonable to transition all the AI script interface functions to 1 index based, for consistency? The script translator utility would have to be aware of this as well.
+
+## ChatGPT: 
+Yes, transitioning all the AI script interface functions to be 1 index-based for consistency with Lua would be a reasonable decision. This change would make it more intuitive for users familiar with Lua, as they would not have to adjust to a different indexing system while working with the AI script interface functions.
+
+If you decide to go with this approach, you would need to update the script translator utility to handle this change. The utility should be able to detect the 0 index-based functions in the old AI scripts and convert them to the corresponding 1 index-based functions in the Lua syntax. This would ensure a smooth transition and maintain compatibility between the old and new systems.
+
+Keep in mind that making this change might have some implications on the existing AI scripts, which would need to be updated accordingly. Make sure to thoroughly test the updated scripts to identify and resolve any issues caused by the change in indexing.
