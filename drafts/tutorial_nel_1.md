@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T03:15:47.845Z
+date: 2023-03-18T04:25:23.369Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -10,6 +10,211 @@ dateCreated: 2023-03-18T01:59:31.723Z
 
 > The overall goal of this tutorial is as follows. We'll teach how to get the Ryzom Core repo, add an initial stub main.cpp to the personal project folder that just includes NLMISC::CApplicationContext, and then configure the CMake with the project folder, tools, and samples enabled. Disable MFC, Qt, Ryzom, NeLNS, and Snowballs. Then explain step by step how to set up the NL3D driver to open up a blank window, and have a basic game loop stub, with some basic game state switching and initialization and release mechanism between states. At the end show the complete source code of what should've been created by following the tutorial.
 {.is-danger}
+
+In this tutorial, we will guide you through setting up a Ryzom Core project, creating an initial main.cpp file, configuring CMake, and initializing the NeL driver to open up a blank window with a basic game loop.
+
+## Get the Ryzom Core Repository
+
+First, clone the Ryzom Core repository from GitHub:
+
+```bash
+git clone https://github.com/ryzom/ryzomcore.git
+```
+
+## Step 2: Create Your Personal Project Folder
+
+Navigate to the Ryzom Core folder and create a new folder for your personal project:
+
+```bash
+cd ryzomcore
+mkdir my_project
+```
+
+Inside the `my_project` folder, create a new file named `main.cpp`. This file will serve as the entry point for your project.
+## Step 3: Configure CMake
+
+To configure CMake, open the CMakeLists.txt file in the root directory of the Ryzom Core repository. Add the following line to include your project folder:
+
+```scss
+add_subdirectory(my_project)
+```
+
+
+
+Enable the project folder, tools, and samples by setting the corresponding options to ON:
+
+```vbnet
+option(WITH_MY_PROJECT "Build My Project" ON)
+option(WITH_TOOLS "Build Tools" ON)
+option(WITH_SAMPLES "Build Samples" ON)
+```
+
+
+
+Disable MFC, Qt, Ryzom, NeLNS, and Snowballs by setting the corresponding options to OFF:
+
+```vbnet
+option(WITH_MFC "Build with MFC" OFF)
+option(WITH_QT "Build with Qt" OFF)
+option(WITH_RYZOM "Build Ryzom" OFF)
+option(WITH_NELNS "Build NeLNS" OFF)
+option(WITH_SNOWBALLS "Build Snowballs" OFF)
+```
+
+
+
+Save the changes and run CMake to generate the build files.
+## Step 4: Set Up the NL3D Driver
+
+Open the `main.cpp` file in your project folder and include the necessary headers:
+
+```cpp
+#include <nel/misc/app_context.h>
+#include <nel/misc/dynloadlib.h>
+#include <nel/3d/u_driver.h>
+```
+
+
+
+Create a class for your application that inherits from NLMISC::CApplicationContext:
+
+```cpp
+class CMyApplication : public NLMISC::CApplicationContext
+{
+public:
+  void run();
+};
+```
+
+
+
+Implement the `run()` method to initialize the NL3D driver, open a blank window, and create a basic game loop:
+
+```cpp
+void CMyApplication::run()
+{
+  // Create the driver
+  NL3D::UDriver *driver = NL3D::UDriver::createDriver();
+  if (!driver)
+  {
+    nlerror("Failed to create driver");
+    return;
+  }
+
+  // Initialize the window
+  driver->setDisplay(NL3D::UDriver::CMode(800, 600, 32));
+
+  // Set the window title
+  driver->setWindowTitle(ucstring("My Project"));
+
+  // Main game loop
+  while (driver->isActive())
+  {
+    driver->clearBuffers(NLMISC::CRGBA(0, 0, 0));
+    driver->swapBuffers();
+  }
+
+  // Release resources and delete the driver
+  driver->release();
+  delete driver;
+}
+```
+
+
+## Step 5: Create the Main Function
+
+In the `main.cpp` file, create the main function that initializes the application and runs the game loop:
+
+```cpp
+int main(int argc, char *argv[])
+{
+  CMyApplication app;
+  app.run();
+  return 0;
+}
+```
+
+
+
+Now,
+
+Person: 
+- Keep going
+
+ChatGPT: 
+- compile and run your project. You should see a blank window with the title "My Project". The window should remain open until you close it manually.
+## Step 6: Implement Basic Game State Switching
+
+To implement basic game state switching, create an enumeration for different game states:
+
+```cpp
+enum class EGameState
+{
+  Init,
+  Running,
+  Exit
+};
+```
+
+
+
+Modify the `CMyApplication` class to include a game state member variable:
+
+```cpp
+class CMyApplication : public NLMISC::CApplicationContext
+{
+public:
+  void run();
+
+private:
+  EGameState m_GameState;
+};
+```
+
+
+
+In the `run()` method, initialize the game state to `EGameState::Init` and modify the game loop to switch between game states:
+
+```cpp
+void CMyApplication::run()
+{
+  // Initialize the game state
+  m_GameState = EGameState::Init;
+
+  // ...
+
+  // Main game loop
+  while (driver->isActive())
+  {
+    switch (m_GameState)
+    {
+      case EGameState::Init:
+        // Perform initialization tasks
+        m_GameState = EGameState::Running;
+        break;
+
+      case EGameState::Running:
+        // Update and render the scene
+        driver->clearBuffers(NLMISC::CRGBA(0, 0, 0));
+        driver->swapBuffers();
+        break;
+
+      case EGameState::Exit:
+        // Perform cleanup tasks
+        driver->release();
+        delete driver;
+        return;
+    }
+  }
+}
+```
+
+
+
+You can now switch between game states by modifying the `m_GameState` variable. For example, you can set the game state to `EGameState::Exit` when the user presses a specific key.
+## Conclusion
+
+By following this tutorial, you should have set up a Ryzom Core project, configured CMake, initialized the NeL driver, opened a blank window, and implemented a basic game loop with state-switching. You can now build upon this foundation to create more advanced functionality, such as rendering text and 3D shapes, in subsequent parts of the tutorial.
 
 ## 6. Exploring NeL with Snowballs
 
