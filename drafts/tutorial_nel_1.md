@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T05:26:39.667Z
+date: 2023-03-18T05:33:40.593Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -201,7 +201,7 @@ CMyGame::~CMyGame()
 
 Implement a basic game loop in the `run()` method.
 
-This loop should repeat until the window is closed or the application is exited. You can use the `isActive()` method of the graphics driver to check if the window is still open.
+This loop should repeat until the window is closed or the application is exited. You can use the `isActive()` method of the graphics driver to check if the window is still open. In order for the window to receive messages, such as user input, from the window manager, the messages must be received using the `pump()` method on the `EventServer` of the driver.
 
 Use the `clearBuffers()` method of the driver to clear the screen with a specified color, and `swapBuffers()` to display the updated screen.
 
@@ -211,7 +211,11 @@ void CMyGame::run()
 	// Main game loop
 	while (m_Driver->isActive())
 	{
-		m_Driver->clearBuffers(NLMISC::CRGBA(0, 0, 0));
+		// Update window messages
+		m_Driver->EventServer.pump();
+
+		// Clear the screen
+		m_Driver->clearBuffers(NLMISC::CRGBA(0, 0, 128));
 		m_Driver->swapBuffers();
 	}
 }
