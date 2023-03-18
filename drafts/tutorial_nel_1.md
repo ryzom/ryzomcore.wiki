@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T05:23:32.663Z
+date: 2023-03-18T05:26:39.667Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -217,32 +217,29 @@ void CMyGame::run()
 }
 ```
 
+Now, compile and run your project. You should see a blank window with the title "My Game". The window should remain open until you close it manually.
 
-## Step 5: Create the Main Function
+# Conclusion
 
-In the `main.cpp` file, create the main function that initializes the application and runs the game loop:
+By following this tutorial, you should have set up a Ryzom Core project, configured CMake, initialized the NeL 3D driver, opened a blank window, and implemented a basic game loop. You can now build upon this foundation to create more advanced functionality, such as rendering text and 3D shapes, in subsequent parts of the tutorial.
+
+Here's the complete source of the tutorial project at this point.
 
 ```cpp
-int main(int argc, char *argv[])
-{
-  CMyApplication app;
-  app.run();
-  return 0;
-}
 ```
 
+
 ---
 ---
 ---
 ---
 
-Now,
 
 Person: 
 - Keep going
 
 ChatGPT: 
-- compile and run your project. You should see a blank window with the title "My Project". The window should remain open until you close it manually.
+- 
 ## Step 6: Implement Basic Game State Switching
 
 To implement basic game state switching, create an enumeration for different game states:
@@ -313,8 +310,6 @@ void CMyApplication::run()
 
 You can now switch between game states by modifying the `m_GameState` variable. For example, you can set the game state to `EGameState::Exit` when the user presses a specific key.
 ## Conclusion
-
-By following this tutorial, you should have set up a Ryzom Core project, configured CMake, initialized the NeL driver, opened a blank window, and implemented a basic game loop with state-switching. You can now build upon this foundation to create more advanced functionality, such as rendering text and 3D shapes, in subsequent parts of the tutorial.
 
 ## 6. Exploring NeL with Snowballs
 
