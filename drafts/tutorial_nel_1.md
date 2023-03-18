@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T06:37:28.561Z
+date: 2023-03-18T06:38:41.855Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -10,7 +10,7 @@ dateCreated: 2023-03-18T01:59:31.723Z
 
 <!-- The overall goal of this tutorial is as follows. We'll teach how to get the Ryzom Core repo, add an initial stub main.cpp to the personal project folder that just includes NLMISC::CApplicationContext, and then configure the CMake with the project folder, tools, and samples enabled. Disable MFC, Qt, Ryzom, NeLNS, and Snowballs. Then explain step by step how to set up the NL3D driver to open up a blank window, and have a basic game loop stub, with some basic initialization and release mechanism. At the end show the complete source code of what should've been created by following the tutorial. -->
 
-In this tutorial, we will guide you through setting up a Ryzom Core project, creating an initial main.cpp file, configuring CMake, and initializing the NeL driver to open up a blank window with a basic game loop.
+In this tutorial, we will guide you through setting up a personal NeL project, creating an initial main.cpp file, configuring CMake, and initializing the NeL driver to open up a blank window with a basic game loop.
 
 ## Get the Ryzom Core Repository
 
@@ -292,7 +292,7 @@ The window should now remain open until you close it manually.
 
 # Conclusion
 
-By following this tutorial, you should have set up a Ryzom Core project, configured CMake, initialized the NeL 3D driver, opened a blank window, and implemented a basic game loop. You can now build upon this foundation to create more advanced functionality, such as rendering text and 3D shapes, in subsequent parts of the tutorial.
+By following this tutorial, you should have set up a personal NeL project, configured CMake, initialized the NeL 3D driver, opened a blank window, and implemented a basic game loop. You can now build upon this foundation to create more advanced functionality, such as rendering text and 3D shapes, in subsequent parts of the tutorial.
 
 Here's the complete source of the tutorial project at this point.
 
