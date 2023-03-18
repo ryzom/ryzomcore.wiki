@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T01:59:31.723Z
+date: 2023-03-18T02:03:35.525Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -94,3 +94,79 @@ cmake --build .
 ```
 4. Once the build is complete, navigate to the directory containing the executable. This may vary depending on your system and build configuration.
 5. Run the executable to start your NeL game project, which should display the "Hello, World!" text message and render basic 3D shapes.
+
+---
+
+## Initializing the NeL Driver
+### Introduction
+
+In this tutorial, we will guide you through the process of initializing the NeL driver for your Ryzom Core project. The driver is an essential component of NeL, as it handles graphics, input, and window management.
+### Prerequisites
+
+Before starting this tutorial, make sure you have set up a NeL game project as described in the [Creating a Blank NeL Game Project](https://chat.openai.com/chat/3fb565d5-ee9a-4675-bf39-54cdfaa656f6#creating-a-blank-nel-game-project)  section.
+### Step-by-step Instructions 
+1. **Include necessary headers:**  To initialize the NeL driver, you need to include the following headers in your source code:
+
+```cpp
+#include <nel/misc/app_context.h>
+#include <nel/misc/debug.h>
+#include <nel/3d/u_driver.h>
+```
+
+ 
+1. **Create an application context:**  Add the following code to your `main()` function to create an application context. This context helps manage global variables in NeL applications:
+
+```cpp
+NLMISC::CApplicationContext applicationContext;
+```
+
+ 
+1. **Create a driver instance:**  Use the `UDriver::createDriver` function to create a driver instance. Pass `0` as the first argument to use the default 3D API. The second argument should be `nullptr` if you don't have an existing window to use. The third argument should be `true` to enable window management:
+
+```cpp
+NL3D::UDriver *driver = nullptr;
+driver = NL3D::UDriver::createDriver(0, nullptr, true);
+```
+
+ 
+1. **Check for driver creation errors:**  If the driver instance is not created successfully, display an error message and exit the application:
+
+```cpp
+if (!driver)
+{
+    nlerror("Unable to create a NeL driver.");
+    return 1;
+}
+```
+
+ 
+1. **Set up the display mode:**  Define the display mode by setting the width, height, and depth of the window:
+
+```cpp
+NL3D::UDriver::CMode mode;
+mode.Width = 800;
+mode.Height = 600;
+mode.Depth = 32;
+```
+
+ 
+1. **Initialize the window:**  Call the `setDisplay()` method on the driver instance to create and initialize the window:
+
+```cpp
+driver->setDisplay(mode, 32, false, "My NeL Application");
+```
+
+ 
+1. **Handle driver initialization errors:**  If an error occurs during driver initialization, display an error message and exit the application:
+
+```cpp
+catch (const NLMISC::Exception &e)
+{
+    nlerror("NeL driver initialization error: %s", e.what());
+    return 1;
+}
+```
+
+
+
+Congratulations! You have successfully initialized the NeL driver. You can now move on to other tasks such as displaying text or rendering 3D shapes.
