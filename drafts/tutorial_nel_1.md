@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T04:43:01.746Z
+date: 2023-03-18T04:45:48.499Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -101,6 +101,16 @@ INSTALL(TARGETS my_game RUNTIME DESTINATION ${NL_BIN_PREFIX} COMPONENT personal)
 
 To configure CMake, create a `build` directory under the `ryzomcore` repository folder.
 
+```bash
+mkdir build
+cd build
+```
+
+Run CMake with the project folder, tools, and samples set to ON, and MFC, Qt, Ryzom, NeLNS, and Snowballs set to OFF.
+
+```
+cmake -DWITH_PERSONAL=ON -DWITH_TOOLS=ON -DWITH_SAMPLES=ON -DWITH_MFC=OFF -DWITH_QT=OFF -DWITH_RYZOM=OFF -DWITH_NELNS=OFF -DWITH_SNOWBALLS=OFF
+```
 
 <!--
 To configure CMake, open the CMakeLists.txt file in the root directory of the Ryzom Core repository. Add the following line to include your project folder:
