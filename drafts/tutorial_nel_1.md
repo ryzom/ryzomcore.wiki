@@ -2,13 +2,13 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T02:18:21.773Z
+date: 2023-03-18T03:15:47.845Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
 ---
 
-> The overall goal of this tutorial is as follows. We'll teach get the Ryzom Core repo, add an initial stub main.cpp to the personal project folder that just includes NLMISC::CApplicationContext, and then configure the CMake with the project folder, tools, and samples enabled. Disable MFC, Qt, Ryzom, NeLNS, and Snowballs. Then explain step by step how to set up the NL3D driver to open up a blank window, and have a basic game loop stub, with some basic game state switching and initialization and release mechanism between states. At the end show the complete source code of what should've been created by following the tutorial.
+> The overall goal of this tutorial is as follows. We'll teach how to get the Ryzom Core repo, add an initial stub main.cpp to the personal project folder that just includes NLMISC::CApplicationContext, and then configure the CMake with the project folder, tools, and samples enabled. Disable MFC, Qt, Ryzom, NeLNS, and Snowballs. Then explain step by step how to set up the NL3D driver to open up a blank window, and have a basic game loop stub, with some basic game state switching and initialization and release mechanism between states. At the end show the complete source code of what should've been created by following the tutorial.
 {.is-danger}
 
 ## 6. Exploring NeL with Snowballs
