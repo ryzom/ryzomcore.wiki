@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T05:05:48.554Z
+date: 2023-03-18T05:16:11.373Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -36,46 +36,46 @@ using namespace NLMISC;
 class CMyGame
 {
 public:
-    CMyGame();
-    ~CMyGame();
-    void run();
+	CMyGame();
+	~CMyGame();
+	void run();
 
 private:
-    // ...
+	// ...
 };
 
 // Initialize game resources
 CMyGame::CMyGame()
 {
-		// Initialize the NeL driver, event listener, and other required components here
-    // ...
+	// Initialize the NeL driver, event listener, and other required components here
+	// ...
 }
 
 // Release game resources
 CMyGame::~CMyGame()
 {
-		// Release resources here
-    // ...
+	// Release resources here
+	// ...
 }
 
 // Main loop
 void CMyGame::run()
 {
-		// Implement the main loop here
-    // ...
+	// Implement the main loop here
+	// ...
 }
 
 // Main function
 int main(int argc, char *argv[])
 {
-    // Create the application context
-    CApplicationContext applicationContext;
-		
-    // Run the game
-    CMyGame myGame;
-    myGame.run();
+	// Create the application context
+	CApplicationContext applicationContext;
 
-    return EXIT_SUCCESS;
+	// Run the game
+	CMyGame myGame;
+	myGame.run();
+
+	return EXIT_SUCCESS;
 }
 ```
 
@@ -122,7 +122,7 @@ PATH=C:\2022q2_external_v143_x64\zlib\bin;C:\2022q2_external_v143_x64\curl\bin;C
 QT_PLUGIN_PATH=C:\2022q2_external_v143_x64\qt5\plugins
 ```
 
-Switch to the **Debug** build target, and hit the **Build Solution** button to build your project.
+Switch to the **Debug** build target, and hit the **Build Solution** button to build your project. This might take a while!
 
 ### Linux
 
@@ -144,6 +144,47 @@ Open the `main.cpp` file in your project folder and include the necessary header
 
 ```cpp
 #include <nel/3d/u_driver.h>
+```
+
+Add a member variable for the NL3D driver to the game class.
+
+```cpp
+// Main game class
+class CMyGame
+{
+public:
+	CMyGame();
+	~CMyGame();
+	void run();
+
+private:
+  // Graphics driver
+  NL3D::UDriver *m_Driver;
+};
+```
+
+In the constructor method, initialize the graphics driver and open a blank window.
+
+Create the driver using the `createDriver()` method of the `NL3D::UDriver` class. If the driver cannot be created, display an error message using the `nlerror()` method. Initialize the window and window title. You can specify the dimensions and color depth of the window here.
+
+```cpp
+// Initialize game resources
+CMyGame::CMyGame()
+{
+	// Create the graphics driver
+	m_Driver = NL3D::UDriver::createDriver();
+	if (!m_Driver)
+	{
+		nlerror("Failed to create driver");
+		return;
+	}
+
+	// Initialize the window
+	m_Driver->setDisplay(NL3D::UDriver::CMode(800, 600, 32));
+
+	// Set the window title
+	m_Driver->setWindowTitle(ucstring("My Project"));
+}
 ```
 
 Implement the `run()` method to initialize the NL3D driver, open a blank window, and create a basic game loop:
@@ -192,7 +233,10 @@ int main(int argc, char *argv[])
 }
 ```
 
-
+---
+---
+---
+---
 
 Now,
 
