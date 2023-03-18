@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T04:25:23.369Z
+date: 2023-03-18T04:35:34.898Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -21,25 +21,81 @@ First, clone the Ryzom Core repository from GitHub:
 git clone https://github.com/ryzom/ryzomcore.git
 ```
 
-## Step 2: Create Your Personal Project Folder
+## Create Your Personal Project
 
-Navigate to the Ryzom Core folder and create a new folder for your personal project:
+Inside the `personal` folder, create a new file named `main.cpp`. This file will serve as the entry point for your project.
 
-```bash
-cd ryzomcore
-mkdir my_project
+```cpp
+#include <nel/misc/app_context.h>
+#include <nel/misc/debug.h>
+
+using namespace std;
+using namespace NLMISC;
+
+// Main game class
+class CMyGame
+{
+public:
+    CMyGame();
+    ~CMyGame();
+    void run();
+
+private:
+    // ...
+};
+
+// Main function
+int main(int argc, char *argv[])
+{
+    // Create the application context
+    CApplicationContext applicationContext;
+		
+    // Run the game
+    CMyGame myGame;
+    myGame.run();
+
+    return EXIT_SUCCESS;
+}
+
+// Initialize game resources
+CMyGame::CMyGame()
+{
+		// Initialize the NeL driver, event listener, and other required components here
+    // ...
+}
+
+// Release game resources
+CMyGame::~CMyGame()
+{
+		// Release resources here
+    // ...
+}
+
+// Main loop
+void CMyGame::run()
+{
+		// Implement the main loop here
+    // ...
+}
 ```
 
-Inside the `my_project` folder, create a new file named `main.cpp`. This file will serve as the entry point for your project.
-## Step 3: Configure CMake
+Add a `CMakeLists.txt` file with the following contents.
 
+```cmake
+sdf
+```
+
+## Configure CMake
+
+To configure CMake, create a `build` directory under the `ryzomcore` repository folder.
+
+
+<!--
 To configure CMake, open the CMakeLists.txt file in the root directory of the Ryzom Core repository. Add the following line to include your project folder:
 
 ```scss
 add_subdirectory(my_project)
 ```
-
-
 
 Enable the project folder, tools, and samples by setting the corresponding options to ON:
 
@@ -48,8 +104,6 @@ option(WITH_MY_PROJECT "Build My Project" ON)
 option(WITH_TOOLS "Build Tools" ON)
 option(WITH_SAMPLES "Build Samples" ON)
 ```
-
-
 
 Disable MFC, Qt, Ryzom, NeLNS, and Snowballs by setting the corresponding options to OFF:
 
@@ -61,9 +115,9 @@ option(WITH_NELNS "Build NeLNS" OFF)
 option(WITH_SNOWBALLS "Build Snowballs" OFF)
 ```
 
-
-
 Save the changes and run CMake to generate the build files.
+-->
+
 ## Step 4: Set Up the NL3D Driver
 
 Open the `main.cpp` file in your project folder and include the necessary headers:
@@ -73,8 +127,6 @@ Open the `main.cpp` file in your project folder and include the necessary header
 #include <nel/misc/dynloadlib.h>
 #include <nel/3d/u_driver.h>
 ```
-
-
 
 Create a class for your application that inherits from NLMISC::CApplicationContext:
 
