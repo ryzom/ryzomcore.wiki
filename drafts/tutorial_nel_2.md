@@ -1,8 +1,8 @@
 ---
-title: Tutorial NeL Part 2
+title: Tutorial NeL Part 2 - Displaying "Hello, World!" Text
 description: 
 published: true
-date: 2023-03-18T06:29:33.501Z
+date: 2023-03-18T06:29:59.774Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T02:03:07.327Z
