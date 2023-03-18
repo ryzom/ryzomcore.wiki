@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T04:45:48.499Z
+date: 2023-03-18T04:48:27.335Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -106,10 +106,18 @@ mkdir build
 cd build
 ```
 
-Run CMake with the project folder, tools, and samples set to ON, and MFC, Qt, Ryzom, NeLNS, and Snowballs set to OFF.
+Run CMake with the project folder, tools, and samples set to `O`N, and MFC, Qt, Ryzom, NeLNS, and Snowballs set to `OFF`.
 
+The `CMAKE_PREFIX_PATH` option should point to your externals package on Windows.
+
+```bash
+cmake -DWITH_PERSONAL=ON -DWITH_TOOLS=ON -DWITH_SAMPLES=ON -DWITH_MFC=OFF -DWITH_QT=OFF -DWITH_RYZOM=OFF -DWITH_NELNS=OFF -DWITH_SNOWBALLS=OFF "-DCMAKE_PREFIX_PATH=C:\2022q2_external_v143_x64\zlib;C:\2022q2_external_v143_x64\openssl;C:\2022q2_external_v143_x64\curl;C:\2022q2_external_v143_x64\libjpeg;C:\2022q2_external_v143_x64\libpng;C:\2022q2_external_v143_x64\libxml2;C:\2022q2_external_v143_x64\freetype;C:\2022q2_external_v143_x64\squish;C:\2022q2_external_v143_x64\ogg;C:\2022q2_external_v143_x64\vorbis;C:\2022q2_external_v143_x64\ffmpeg;C:\2022q2_external_v143_x64\openal-soft;C:\2022q2_external_v143_x64\lua;C:\2022q2_external_v143_x64\luabind;C:\2022q2_external_v143_x64\ffmpeg;C:\2022q2_external_v143_x64\mariadb-connector-c;C:\2022q2_external_v143_x64\assimp;C:\2022q2_external_v143_x64\qt5;C:\2022q2_external_v143_x64\boost" ..
 ```
-cmake -DWITH_PERSONAL=ON -DWITH_TOOLS=ON -DWITH_SAMPLES=ON -DWITH_MFC=OFF -DWITH_QT=OFF -DWITH_RYZOM=OFF -DWITH_NELNS=OFF -DWITH_SNOWBALLS=OFF
+
+On Linux distributions, the externals are installed through the package manager, and the `CMAKE_PREFIX_PATH` should be omitted.
+
+```bash
+cmake -DWITH_PERSONAL=ON -DWITH_TOOLS=ON -DWITH_SAMPLES=ON -DWITH_MFC=OFF -DWITH_QT=OFF -DWITH_RYZOM=OFF -DWITH_NELNS=OFF -DWITH_SNOWBALLS=OFF ..
 ```
 
 <!--
