@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T06:34:05.352Z
+date: 2023-03-18T06:36:28.807Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -221,11 +221,11 @@ void CMyGame::run()
 }
 ```
 
-Now, compile and run your project.
+Now, compile and run your project. When running your project, you should see a blank window with the title "My Game". However, it will stay open when you try to close it.
 
 ### Handle window events
 
-When running your project, you should see a blank window with the title "My Game". However, it will stay open when you try to close it. To handle this, you must register a listener for the relevant window events. Include the event listener header, and modify the game class to inherit from `IEventListener`. Also add a flag to handle the window being closed, the final `release()` call on the driver will actually close the window.
+To make the window close, you must register a listener for the relevant window event. Include the event listener header, and modify the game class to inherit from `IEventListener`. You'll also need a variable in your class to flag when the window is being closed. The `release()` call on the driver will actually close the window.
 
 ```cpp
 #include <nel/misc/event_listener.h>
