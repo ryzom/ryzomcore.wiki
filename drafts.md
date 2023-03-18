@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2023-03-18T00:23:56.292Z
+date: 2023-03-18T01:58:28.874Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -15,6 +15,9 @@ dateCreated: 2020-11-15T23:25:22.912Z
 * [Building Game Data](building_game_data): How to use the gamedata build pipeline
 * [3D Tile Algorithm](3d_tile_algorithm)
 * [Shard Commands](shard_commands)
+* [Tutorial NeL Part 1](tutorial_nel_1)
+* [Tutorial NeL Part 2](tutorial_nel_2)
+* [Tutorial NeL Part 3](tutorial_nel_3)
 
 # Documentation Notes
 * [Section Summaries](section_summaries)
