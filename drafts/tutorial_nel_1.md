@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T05:48:04.752Z
+date: 2023-03-18T05:49:42.012Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -270,6 +270,21 @@ void CMyGame::run()
 	{
 		// ...
 	}
+}
+```
+
+Initialize the flag, and register the listener to handle the window close event.
+
+```cpp
+CMyGame::CMyGame()
+    : m_CloseWindow(false)
+{
+	// ...
+ 
+	// Add event listeners
+	m_Driver->EventServer.addListener(EventCloseWindowId, this);
+ 
+	// ...
 }
 ```
 
