@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T06:36:28.807Z
+date: 2023-03-18T06:37:28.561Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -47,7 +47,7 @@ private:
 // Initialize game resources
 CMyGame::CMyGame()
 {
-	// Initialize the NeL driver, event listener, and other required components here
+	// Initialize the NeL driver, and other required components here
 	// ...
 }
 
