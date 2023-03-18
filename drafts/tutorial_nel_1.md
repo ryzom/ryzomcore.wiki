@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T05:33:40.593Z
+date: 2023-03-18T05:45:42.490Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -138,7 +138,7 @@ To build the project, simply run Ninja from the build folder using the following
 ninja
 ```
 
-## Step 4: Set Up the NL3D Driver
+## Set up the graphics driver
 
 Open the `main.cpp` file in your project folder and include the necessary headers:
 
@@ -201,7 +201,7 @@ CMyGame::~CMyGame()
 
 Implement a basic game loop in the `run()` method.
 
-This loop should repeat until the window is closed or the application is exited. You can use the `isActive()` method of the graphics driver to check if the window is still open. In order for the window to receive messages, such as user input, from the window manager, the messages must be received using the `pump()` method on the `EventServer` of the driver.
+This loop should repeat until the window is closed or the application is exited. You can use the `isActive()` method of the graphics driver to check if the window is still open. In order for the window to receive event messages, such as user input, from the window manager, the events will be received using the `pump()` method on the `EventServer` of the driver.
 
 Use the `clearBuffers()` method of the driver to clear the screen with a specified color, and `swapBuffers()` to display the updated screen.
 
@@ -221,7 +221,36 @@ void CMyGame::run()
 }
 ```
 
-Now, compile and run your project. You should see a blank window with the title "My Game". The window should remain open until you close it manually.
+Now, compile and run your project.
+
+### Handle window events
+
+When running your project, you should see a blank window with the title "My Game". However, it will stay open when you try to close it. To handle this, you must register a listener for the relevant window events. Include the event listener header, and modify the game class to inherit from `IEventListener`. Also add a flag to handle the window being closed, the final `release()` call on the driver will actually close the window.
+
+```cpp
+#include <nel/misc/event_listener.h>
+```
+
+```cpp
+class CMyGame : public IEventListener
+{
+public:
+	CMyGame();
+	~CMyGame();
+	void run();
+
+	virtual void operator()(const CEvent &event) NL_OVERRIDE;
+
+private:
+	// Graphics driver
+	NL3D::UDriver *m_Driver;
+	bool m_CloseWindow;
+};
+```
+
+Implement the event handler for the window close message.
+
+The window should now remain open until you close it manually.
 
 # Conclusion
 
