@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 2
 description: 
 published: true
-date: 2023-03-18T02:03:07.327Z
+date: 2023-03-18T02:04:04.403Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T02:03:07.327Z
@@ -526,3 +526,86 @@ int main(int argc, char *argv[])
 
         // Swap buffers
 ```
+
+---
+
+## Displaying "Hello, World!" Text in NeL
+### Introduction
+
+In this tutorial, we will show you how to display "Hello, World!" text on the screen in a NeL project. This involves loading a font, creating a text context, and rendering the text using the NeL driver.
+### Prerequisites
+
+Before starting this tutorial, make sure you have completed the following steps: 
+1. Set up a NeL game project as described in the [Creating a Blank NeL Game Project](https://chat.openai.com/chat/3fb565d5-ee9a-4675-bf39-54cdfaa656f6#creating-a-blank-nel-game-project)  section. 
+2. Initialize the NeL driver as described in the [Initializing the NeL Driver](https://chat.openai.com/chat/3fb565d5-ee9a-4675-bf39-54cdfaa656f6#initializing-the-nel-driver)  section.
+### Step-by-step Instructions 
+1. **Include necessary headers:**  Add the following headers to your source code to handle text rendering in NeL:
+
+```cpp
+#include <nel/3d/u_text_context.h>
+```
+
+
+1. **Load a font
+
+Person: 
+- I received up to Prerequisites of the Hello world tutorial, please resume
+
+ChatGPT: 
+- Before starting this tutorial, make sure you have completed the following steps: 
+1. Set up a NeL game project as described in the [Creating a Blank NeL Game Project](https://chat.openai.com/chat/3fb565d5-ee9a-4675-bf39-54cdfaa656f6#creating-a-blank-nel-game-project)  section. 
+2. Initialize the NeL driver as described in the [Initializing the NeL Driver](https://chat.openai.com/chat/3fb565d5-ee9a-4675-bf39-54cdfaa656f6#initializing-the-nel-driver)  section.
+### Step-by-step Instructions 
+1. **Include necessary headers:**  Add the following headers to your source code to handle text rendering in NeL:
+
+```cpp
+#include <nel/3d/u_text_context.h>
+```
+
+ 
+1. **Load a font:**  Load a font file (TTF or Type 1 format) from the filesystem using the `loadFont` method of the `UTextContext` class:
+
+```cpp
+std::string fontPath = "path/to/your/font.ttf";
+uint fontSize = 18;
+NL3D::UTextContext *textContext = nullptr;
+textContext = driver->createTextContext(fontPath, fontSize);
+```
+
+ 
+1. **Check for font loading errors:**  If the font cannot be loaded, display an error message and exit the application:
+
+```cpp
+if (!textContext)
+{
+    nlerror("Unable to load font.");
+    delete driver;
+    return 1;
+}
+```
+
+ 
+1. **Set the text to display:**  Set the text to display using the `setText` method of the `UTextContext` class:
+
+```cpp
+textContext->setText("Hello, World!");
+```
+
+ 
+1. **Set the text position and color:**  Specify the position and color of the text using the `setHotSpot` and `setColor` methods of the `UTextContext` class:
+
+```cpp
+textContext->setHotSpot(NL3D::UTextContext::BottomLeft);
+textContext->setColor(NL3D::CRGBA(255, 255, 255));
+```
+
+ 
+1. **Render the text:**  In your main rendering loop, call the `render` method of the `UTextContext` class to draw the text on the screen:
+
+```cpp
+textContext->render(driver, 10, 10);
+```
+
+
+
+Congratulations! You have successfully displayed "Hello, World!" text on the screen in your NeL project.
