@@ -1,0 +1,96 @@
+---
+title: Tutorial NeL Part 1
+description: 
+published: true
+date: 2023-03-18T01:59:31.723Z
+tags: 
+editor: markdown
+dateCreated: 2023-03-18T01:59:31.723Z
+---
+
+## 6. Exploring NeL with Snowballs
+
+In this section, we'll guide you through the process of obtaining, building, and running the Snowballs demonstration game, which is part of the Ryzom Core Git repository. Snowballs is a small game that showcases NeL's capabilities and serves as a starting point for developers who wish to learn more about using NeL independently from Ryzom Core.
+### 6.1 Getting the Ryzom Core Git Repository 
+1. Install Git on your system if you haven't already. You can download it from [https://git-scm.com/](https://git-scm.com/) .
+2. Open a command prompt or terminal and navigate to the directory where you want to clone the repository. 
+3. Run the following command to clone the Ryzom Core repository:
+
+```bash
+git clone https://github.com/ryzom/ryzomcore.git
+``` 
+4. Once the cloning process is complete, navigate to the `ryzomcore` directory.
+### 6.2 Configuring the Build with CMake and Enabling WITH_SNOWBALLS 
+1. Install CMake on your system if you haven't already. You can download it from [https://cmake.org/download/](https://cmake.org/download/) . 
+2. Create a new directory named `build` within the `ryzomcore` directory. 
+3. Open a command prompt or terminal and navigate to the `build` directory. 
+4. Run the following command to configure the build using CMake, enabling the `WITH_SNOWBALLS` configuration flag:
+
+```graphql
+cmake .. -DWITH_SNOWBALLS=ON
+```
+5. CMake will generate the necessary build files based on your system and the available compilers. If you encounter any issues or missing dependencies, refer to the troubleshooting section or consult the NeL documentation.
+### 6.3 Running the Snowballs Demonstration Game 
+1. Build the Snowballs project by running the following command within the `build` directory, or by using the generated build files with your preferred development environment:
+
+```css
+cmake --build .
+``` 
+2. Once the build is complete, navigate to the directory containing the Snowballs executable. This may vary depending on your system and build configuration. 
+3. Run the Snowballs executable to start the demonstration game. 
+4. Experiment with the Snowballs game to familiarize yourself with NeL's capabilities. Use this as a starting point for learning more about NeL and creating your own projects.
+
+## 7. Creating a Blank NeL Game Project
+
+In this section, we will guide you through the process of creating a blank NeL game project that displays a "Hello, World!" text message and renders some basic 3D shapes. This will help you understand how to set up a new NeL project and get started with development.
+### 7.1 Setting Up the Project Directory Structure 
+1. Create a new directory for your NeL game project, e.g., `MyNeLProject`. 
+2. Inside the project directory, create the following subdirectories: `src`, `data`, and `build`.
+### 7.2 Creating the Main Application Source File 
+1. In the `src` directory, create a new C++ source file named `main.cpp`. 
+2. Open `main.cpp` in your preferred text editor or IDE. 
+3. Include the necessary NeL headers at the beginning of the file:
+
+```cpp
+#include <nel/misc/app_context.h>
+#include <nel/misc/debug.h>
+#include <nel/misc/path.h>
+#include <nel/misc/config_file.h>
+#include <nel/misc/event_listener.h>
+#include <nel/misc/rgba.h>
+#include <nel/3d/u_driver.h>
+#include <nel/3d/u_text_context.h>
+#include <nel/3d/u_shape_bank.h>
+``` 
+4. Create the main function and initialize the NeL application context:
+
+```cpp
+int main(int argc, char *argv[])
+{
+    NLMISC::CApplicationContext applicationContext;
+
+    // Initialize the NeL driver, event listener, and other required components here.
+
+    return 0;
+}
+```
+5. Implement the initialization and main loop of your NeL game project, including the driver, event listener, and the rendering of the "Hello, World!" text message and basic 3D shapes. For detailed information on these components, refer to the NeL documentation and examples.
+### 7.3 Configuring the Build with CMake 
+1. In your project directory, create a new file named `CMakeLists.txt`. 
+2. Open `CMakeLists.txt` in your preferred text editor or IDE.
+3. Add the necessary CMake commands to configure the build of your NeL game project, specifying the required NeL libraries and their include paths. Consult the NeL documentation and examples for guidance on the specific commands and options to use.
+### 7.4 Building and Running Your NeL Game Project 
+1. Open a command prompt or terminal and navigate to the `build` directory within your project directory. 
+2. Run the following command to configure the build using CMake:
+
+```
+Copy code
+cmake ..
+``` 
+3. Build your NeL game project by running the following command within the `build` directory or by using the generated build files with your preferred development environment:
+
+```css
+cmake --build .
+```
+4. Once the build is complete, navigate to the directory containing the executable. This may vary depending on your system and build configuration.
+5. Run the executable to start your NeL game project, which should display the "Hello, World!" text message and render basic 3D shapes.
