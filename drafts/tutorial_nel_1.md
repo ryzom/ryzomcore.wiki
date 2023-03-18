@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T05:20:54.415Z
+date: 2023-03-18T05:23:32.663Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -170,7 +170,6 @@ To initialize the graphics driver, use the `createDriver()` method of the `NL3D:
 Then initialize the window using the `setDisplay()` method of the driver. You can pass in a `NL3D::UDriver::CMode` object to specify the dimensions and color depth of the window. You can also set the window title using the `setWindowTitle()` method of the driver.
 
 ```cpp
-// Initialize game resources
 CMyGame::CMyGame()
 {
 	// Create the graphics driver
@@ -189,35 +188,32 @@ CMyGame::CMyGame()
 }
 ```
 
-Implement the `run()` method to initialize the NL3D driver, open a blank window, and create a basic game loop:
+In the destructor, release any resources used.
 
 ```cpp
-void CMyApplication::run()
+CMyGame::~CMyGame()
 {
-  // Create the driver
-  NL3D::UDriver *driver = NL3D::UDriver::createDriver();
-  if (!driver)
-  {
-    nlerror("Failed to create driver");
-    return;
-  }
+	// Release resources and delete the driver
+	m_Driver->release();
+	delete m_Driver;
+}
+```
 
-  // Initialize the window
-  driver->setDisplay(NL3D::UDriver::CMode(800, 600, 32));
+Implement a basic game loop in the `run()` method.
 
-  // Set the window title
-  driver->setWindowTitle(ucstring("My Project"));
+This loop should repeat until the window is closed or the application is exited. You can use the `isActive()` method of the graphics driver to check if the window is still open.
 
-  // Main game loop
-  while (driver->isActive())
-  {
-    driver->clearBuffers(NLMISC::CRGBA(0, 0, 0));
-    driver->swapBuffers();
-  }
+Use the `clearBuffers()` method of the driver to clear the screen with a specified color, and `swapBuffers()` to display the updated screen.
 
-  // Release resources and delete the driver
-  driver->release();
-  delete driver;
+```cpp
+void CMyGame::run()
+{
+	// Main game loop
+	while (m_Driver->isActive())
+	{
+		m_Driver->clearBuffers(NLMISC::CRGBA(0, 0, 0));
+		m_Driver->swapBuffers();
+	}
 }
 ```
 
