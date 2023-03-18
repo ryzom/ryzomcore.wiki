@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T05:50:43.353Z
+date: 2023-03-18T06:28:36.167Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -390,107 +390,3 @@ int main(int argc, char *argv[])
 	return EXIT_SUCCESS;
 }
 ```
-
----
-
-## Displaying "Hello, World!" and Rendering Basic 3D Shapes
-
-This tutorial will guide you through the process of displaying a "Hello, World!" message and rendering basic 3D shapes using NeL in your blank game project.
-
-### Prerequisites
-
-Before proceeding, make sure you have completed the steps in sections 7.1 through 7.4, ensuring that you have set up the project directory structure, created the main application source file, configured the build with CMake, and built your NeL game project.
-
-### Displaying "Hello, World!" Text
-
-To display a "Hello, World!" text message on the screen, you will need to use the NeL text rendering classes. Here's a step-by-step implementation:
-1. Include the required headers at the top of your main application source file:
-
-```cpp
-#include <nel/misc/app_context.h>
-#include <nel/misc/debug.h>
-#include <nel/misc/path.h>
-#include <nel/3d/u_driver.h>
-#include <nel/3d/u_text_context.h>
-```
-
- 
-1. Add a new method called `displayHelloWorld()` in your main application class:
-
-```cpp
-void displayHelloWorld()
-{
-    // Get the text context
-    NL3D::UTextContext *textContext = Driver->createTextContext(NLMISC::CPath::lookup("font.packed"));
-
-    // Set the text color and font size
-    textContext->setColor(NLMISC::CRGBA(255, 255, 255));
-    textContext->setFontSize(18);
-
-    // Set the text position on the screen
-    textContext->setHotSpot(NL3D::UTextContext::BottomLeft);
-    textContext->setPos(0.05f, 0.05f);
-
-    // Display the text
-    textContext->printAt(0, "Hello, World!");
-
-    // Release the text context
-    Driver->deleteTextContext(textContext);
-}
-```
-
- 
-1. Call the `displayHelloWorld()` method inside your main rendering loop, after clearing the screen and before swapping buffers:
-
-```cpp
-Driver->clearBuffers(NLMISC::CRGBA(0, 0, 0, 255));
-displayHelloWorld();
-Driver->swapBuffers();
-```
-
-### Rendering Basic 3D Shapes
-
-To render basic 3D shapes, you will need to create and manipulate 3D models using NeL classes. In this example, we will render a simple cube:
-1. Include the required headers at the top of your main application source file:
-
-```cpp
-#include <nel/3d/u_shape.h>
-#include <nel/3d/u_instance.h>
-```
-
- 
-1. Add a new method called `renderCube()` in your main application class:
-
-```cpp
-void renderCube()
-{
-    // Load the cube model
-    NL3D::UShape *cubeShape = Driver->createShape("cube.shape");
-    NL3D::UInstance cubeInstance = Driver->createInstance(cubeShape);
-
-    // Set the cube position and scale
-    cubeInstance.setPos(NLMISC::CVector(0.0f, 0.0f, 0.0f));
-    cubeInstance.setScale(NLMISC::CVector(1.0f, 1.0f, 1.0f));
-
-    // Render the cube
-    Driver->drawInstance(cubeInstance);
-
-    // Release the cube resources
-    Driver->deleteShape(cubeShape);
-    Driver->deleteInstance(cubeInstance);
-}
-```
-
- 
-1. Call the `renderCube()` method inside your main rendering loop, after clearing the screen and before displaying the "Hello, World!" text and swapping buffers:
-
-```cpp
-Driver->clearBuffers(NLMISC::CRGBA(0, 0, 0, 255));
-renderCube();
-displayHelloWorld();
-Driver->swapBuffers();
-```
-
-With these changes, your NeL game project should now display a "Hello, World!" text message on the screen and render a simple 3D cube. You can expand on this code to display more text or render additional 3D shapes as needed.
-
----
