@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T04:56:25.177Z
+date: 2023-03-18T05:04:06.888Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -108,11 +108,24 @@ cd build
 
 Run CMake with the project folder, tools, samples, and Assimp set to `ON`, and MFC, Qt, Ryzom, NeLNS, and Snowballs set to `OFF`.
 
+### Windows
+
 The `CMAKE_PREFIX_PATH` option should point to your externals package on Windows. With the following command, we'll generate a Visual Studio 2022 project.
 
 ```bash
 cmake -G "Visual Studio 17 2022" -DWITH_PERSONAL=ON -DWITH_NEL_TOOLS=ON -DWITH_NEL_SAMPLES=ON -DWITH_ASSIMP=ON -DWITH_NEL_TESTS=OFF -DWITH_MFC=OFF -DWITH_QT=OFF -DWITH_RYZOM=OFF -DWITH_NELNS=OFF -DWITH_SNOWBALLS=OFF -DWITH_EXTERNAL=OFF -DWITH_STATIC_LIBXML2=OFF "-DCMAKE_PREFIX_PATH=C:\2022q2_external_v143_x64\zlib;C:\2022q2_external_v143_x64\openssl;C:\2022q2_external_v143_x64\curl;C:\2022q2_external_v143_x64\libjpeg;C:\2022q2_external_v143_x64\libpng;C:\2022q2_external_v143_x64\libxml2;C:\2022q2_external_v143_x64\freetype;C:\2022q2_external_v143_x64\squish;C:\2022q2_external_v143_x64\ogg;C:\2022q2_external_v143_x64\vorbis;C:\2022q2_external_v143_x64\ffmpeg;C:\2022q2_external_v143_x64\openal-soft;C:\2022q2_external_v143_x64\lua;C:\2022q2_external_v143_x64\luabind;C:\2022q2_external_v143_x64\ffmpeg;C:\2022q2_external_v143_x64\mariadb-connector-c;C:\2022q2_external_v143_x64\assimp;C:\2022q2_external_v143_x64\qt5;C:\2022q2_external_v143_x64\boost" ..
 ```
+
+Open the **RyzomCore.sln** file in the **build** folder. Right click on the "**My Game**" project, click on **Set as Startup Project**. Then right click again, and open the **Properties** panel. Under the **Debugging** header, open the **\<Edit\>** window for the **Environment** option, and fill in the directories containing the binaries from the externals package. Then push **OK** and save the project. This way the executable will find all the libraries without having to copy them manually.
+
+```bat
+PATH=C:\2022q2_external_v143_x64\zlib\bin;C:\2022q2_external_v143_x64\curl\bin;C:\2022q2_external_v143_x64\openssl\bin;C:\2022q2_external_v143_x64\libjpeg\bin;C:\2022q2_external_v143_x64\libpng\bin;C:\2022q2_external_v143_x64\libxml2\bin;C:\2022q2_external_v143_x64\freetype\bin;C:\2022q2_external_v143_x64\ogg\bin;C:\2022q2_external_v143_x64\vorbis\bin;C:\2022q2_external_v143_x64\openal-soft\bin;C:\2022q2_external_v143_x64\lua\bin;C:\2022q2_external_v143_x64\luabind\bin;C:\2022q2_external_v143_x64\mariadb-connector-c\bin;C:\2022q2_external_v143_x64\assimp\bin;C:\2022q2_external_v143_x64\ffmpeg\bin;C:\2022q2_external_v143_x64\gles\bin;C:\2022q2_external_v143_x64\msquic\bin;C:\2022q2_external_v143_x64\protobuf\bin;C:\2022q2_external_v143_x64\squish\bin;C:\2022q2_external_v143_x64\qt5\bin;C:\2022q2_external_v143_x64\qt5\plugins;%PATH%
+QT_PLUGIN_PATH=C:\2022q2_external_v143_x64\qt5\plugins
+```
+
+Switch to the **Debug** build target, and hit the **Build Solution** button to build your project.
+
+### Linux
 
 On Linux distributions, the externals are installed through the package manager, and the `CMAKE_PREFIX_PATH` should be omitted. Here we'll use Ninja to build the project.
 
@@ -120,55 +133,19 @@ On Linux distributions, the externals are installed through the package manager,
 cmake -G "Ninja" -DWITH_PERSONAL=ON -DWITH_NEL_TOOLS=ON -DWITH_NEL_SAMPLES=ON -DWITH_ASSIMP=ON -DWITH_NEL_TESTS=OFF -DWITH_MFC=OFF -DWITH_QT=OFF -DWITH_RYZOM=OFF -DWITH_NELNS=OFF -DWITH_SNOWBALLS=OFF -DWITH_EXTERNAL=OFF -DWITH_STATIC_LIBXML2=OFF ..
 ```
 
-<!--
-To configure CMake, open the CMakeLists.txt file in the root directory of the Ryzom Core repository. Add the following line to include your project folder:
+To build the project, simply run Ninja from the build folder using the following command line.
 
-```scss
-add_subdirectory(my_project)
+```bash
+ninja
 ```
-
-Enable the project folder, tools, and samples by setting the corresponding options to ON:
-
-```vbnet
-option(WITH_MY_PROJECT "Build My Project" ON)
-option(WITH_TOOLS "Build Tools" ON)
-option(WITH_SAMPLES "Build Samples" ON)
-```
-
-Disable MFC, Qt, Ryzom, NeLNS, and Snowballs by setting the corresponding options to OFF:
-
-```vbnet
-option(WITH_MFC "Build with MFC" OFF)
-option(WITH_QT "Build with Qt" OFF)
-option(WITH_RYZOM "Build Ryzom" OFF)
-option(WITH_NELNS "Build NeLNS" OFF)
-option(WITH_SNOWBALLS "Build Snowballs" OFF)
-```
-
-Save the changes and run CMake to generate the build files.
--->
 
 ## Step 4: Set Up the NL3D Driver
 
 Open the `main.cpp` file in your project folder and include the necessary headers:
 
 ```cpp
-#include <nel/misc/app_context.h>
-#include <nel/misc/dynloadlib.h>
 #include <nel/3d/u_driver.h>
 ```
-
-Create a class for your application that inherits from NLMISC::CApplicationContext:
-
-```cpp
-class CMyApplication : public NLMISC::CApplicationContext
-{
-public:
-  void run();
-};
-```
-
-
 
 Implement the `run()` method to initialize the NL3D driver, open a blank window, and create a basic game loop:
 
