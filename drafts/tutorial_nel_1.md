@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T04:42:07.017Z
+date: 2023-03-18T04:43:01.746Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -94,7 +94,7 @@ TARGET_LINK_LIBRARIES(my_game nelmisc nel3d nelsound)
 NL_DEFAULT_PROPS(my_game "My Game")
 NL_ADD_RUNTIME_FLAGS(my_game)
 
-INSTALL(TARGETS snowballs_client RUNTIME DESTINATION ${NL_BIN_PREFIX} COMPONENT personal)
+INSTALL(TARGETS my_game RUNTIME DESTINATION ${NL_BIN_PREFIX} COMPONENT personal)
 ```
 
 ## Configure CMake
