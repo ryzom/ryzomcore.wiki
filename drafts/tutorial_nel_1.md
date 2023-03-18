@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T04:36:45.631Z
+date: 2023-03-18T04:42:07.017Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -26,6 +26,7 @@ git clone https://github.com/ryzom/ryzomcore.git
 Inside the `personal` folder, create a new file named `main.cpp`. This file will serve as the entry point for your project.
 
 ```cpp
+#include <nel/misc/types_nl.h>
 #include <nel/misc/app_context.h>
 #include <nel/misc/debug.h>
 
@@ -82,7 +83,18 @@ void CMyGame::run()
 Add a `CMakeLists.txt` file with the following contents.
 
 ```cmake
-sdf
+FILE(GLOB SRCS *.cpp)
+FILE(GLOB HDRS *.h)
+FILE(GLOB RECS *.rc)
+
+SOURCE_GROUP("" FILES ${SRCS} ${HDRS} ${RECS})
+ADD_EXECUTABLE(my_game ${SRCS} ${HDRS} ${RECS})
+
+TARGET_LINK_LIBRARIES(my_game nelmisc nel3d nelsound)
+NL_DEFAULT_PROPS(my_game "My Game")
+NL_ADD_RUNTIME_FLAGS(my_game)
+
+INSTALL(TARGETS snowballs_client RUNTIME DESTINATION ${NL_BIN_PREFIX} COMPONENT personal)
 ```
 
 ## Configure CMake
