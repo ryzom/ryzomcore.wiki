@@ -2,14 +2,13 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T05:04:06.888Z
+date: 2023-03-18T05:05:48.554Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
 ---
 
-> The overall goal of this tutorial is as follows. We'll teach how to get the Ryzom Core repo, add an initial stub main.cpp to the personal project folder that just includes NLMISC::CApplicationContext, and then configure the CMake with the project folder, tools, and samples enabled. Disable MFC, Qt, Ryzom, NeLNS, and Snowballs. Then explain step by step how to set up the NL3D driver to open up a blank window, and have a basic game loop stub, with some basic game state switching and initialization and release mechanism between states. At the end show the complete source code of what should've been created by following the tutorial.
-{.is-danger}
+<!-- The overall goal of this tutorial is as follows. We'll teach how to get the Ryzom Core repo, add an initial stub main.cpp to the personal project folder that just includes NLMISC::CApplicationContext, and then configure the CMake with the project folder, tools, and samples enabled. Disable MFC, Qt, Ryzom, NeLNS, and Snowballs. Then explain step by step how to set up the NL3D driver to open up a blank window, and have a basic game loop stub, with some basic initialization and release mechanism. At the end show the complete source code of what should've been created by following the tutorial. -->
 
 In this tutorial, we will guide you through setting up a Ryzom Core project, creating an initial main.cpp file, configuring CMake, and initializing the NeL driver to open up a blank window with a basic game loop.
 
@@ -45,19 +44,6 @@ private:
     // ...
 };
 
-// Main function
-int main(int argc, char *argv[])
-{
-    // Create the application context
-    CApplicationContext applicationContext;
-		
-    // Run the game
-    CMyGame myGame;
-    myGame.run();
-
-    return EXIT_SUCCESS;
-}
-
 // Initialize game resources
 CMyGame::CMyGame()
 {
@@ -77,6 +63,19 @@ void CMyGame::run()
 {
 		// Implement the main loop here
     // ...
+}
+
+// Main function
+int main(int argc, char *argv[])
+{
+    // Create the application context
+    CApplicationContext applicationContext;
+		
+    // Run the game
+    CMyGame myGame;
+    myGame.run();
+
+    return EXIT_SUCCESS;
 }
 ```
 
