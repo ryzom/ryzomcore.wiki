@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T05:45:42.490Z
+date: 2023-03-18T05:48:04.752Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -248,7 +248,30 @@ private:
 };
 ```
 
-Implement the event handler for the window close message.
+Implement the event handler for the window close message, and update the main loop to exit when the close event has been flagged.
+
+```cpp
+// Handle events
+void CMyGame::operator()(const CEvent &event)
+{
+	// Handle events
+	if (event == EventCloseWindowId)
+	{
+		m_CloseWindow = true;
+	}
+}
+```
+
+```cpp
+void CMyGame::run()
+{
+	// Main game loop
+	while (m_Driver->isActive() && !m_CloseWindow)
+	{
+		// ...
+	}
+}
+```
 
 The window should now remain open until you close it manually.
 
