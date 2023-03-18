@@ -2,13 +2,16 @@
 title: Ryzom Core Client Reference
 description: A programming reference for the Ryzom Core game client, providing essential information for developers working on client-side components and functionality.
 published: true
-date: 2023-03-18T00:49:54.259Z
+date: 2023-03-18T00:56:14.230Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T03:04:33.835Z
 ---
 
 The Ryzom Client is responsible for rendering the game world, handling user input, and managing client-side components. In this section, you'll find a programming reference for the Ryzom Core game client, providing essential information for developers working on client-side components and functionality.
+
+> This documentation has not yet been written, the following sections are placeholder content.
+{.is-danger}
 
 # Ryzom Client Components
 
@@ -29,6 +32,9 @@ To work with the Ryzom Client, follow these guides:  <!-- This is just some plac
 3. [Optimizing the Client](optimize): Find out how to improve the performance and resource usage of the Ryzom Client.
 
 # See also
+
+> In the meantime, you can check our NeL reference documentation, help out with writing the client reference, or just try out the Ryzom Client below.
+{.is-success}
 
 With a deep understanding of the Ryzom Client, you can continue to explore other aspects of Ryzom Core development, such as Graphics, Landscape, Sound, and more. The other sections in this wiki provide detailed information on these topics, helping you enhance your skills and create immersive virtual worlds. Happy developing!
 
