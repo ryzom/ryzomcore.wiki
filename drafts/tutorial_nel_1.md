@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T05:49:42.012Z
+date: 2023-03-18T05:50:43.353Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -297,458 +297,97 @@ By following this tutorial, you should have set up a Ryzom Core project, configu
 Here's the complete source of the tutorial project at this point.
 
 ```cpp
-```
-
-
----
----
----
----
-
-
-Person: 
-- Keep going
-
-ChatGPT: 
-- 
-## Step 6: Implement Basic Game State Switching
-
-To implement basic game state switching, create an enumeration for different game states:
-
-```cpp
-enum class EGameState
-{
-  Init,
-  Running,
-  Exit
-};
-```
-
-
-
-Modify the `CMyApplication` class to include a game state member variable:
-
-```cpp
-class CMyApplication : public NLMISC::CApplicationContext
-{
-public:
-  void run();
-
-private:
-  EGameState m_GameState;
-};
-```
-
-
-
-In the `run()` method, initialize the game state to `EGameState::Init` and modify the game loop to switch between game states:
-
-```cpp
-void CMyApplication::run()
-{
-  // Initialize the game state
-  m_GameState = EGameState::Init;
-
-  // ...
-
-  // Main game loop
-  while (driver->isActive())
-  {
-    switch (m_GameState)
-    {
-      case EGameState::Init:
-        // Perform initialization tasks
-        m_GameState = EGameState::Running;
-        break;
-
-      case EGameState::Running:
-        // Update and render the scene
-        driver->clearBuffers(NLMISC::CRGBA(0, 0, 0));
-        driver->swapBuffers();
-        break;
-
-      case EGameState::Exit:
-        // Perform cleanup tasks
-        driver->release();
-        delete driver;
-        return;
-    }
-  }
-}
-```
-
-
-
-You can now switch between game states by modifying the `m_GameState` variable. For example, you can set the game state to `EGameState::Exit` when the user presses a specific key.
-## Conclusion
-
-## 6. Exploring NeL with Snowballs
-
-In this section, we'll guide you through the process of obtaining, building, and running the Snowballs demonstration game, which is part of the Ryzom Core Git repository. Snowballs is a small game that showcases NeL's capabilities and serves as a starting point for developers who wish to learn more about using NeL independently from Ryzom Core.
-### 6.1 Getting the Ryzom Core Git Repository 
-1. Install Git on your system if you haven't already. You can download it from [https://git-scm.com/](https://git-scm.com/) .
-2. Open a command prompt or terminal and navigate to the directory where you want to clone the repository. 
-3. Run the following command to clone the Ryzom Core repository:
-
-```bash
-git clone https://github.com/ryzom/ryzomcore.git
-``` 
-4. Once the cloning process is complete, navigate to the `ryzomcore` directory.
-### 6.2 Configuring the Build with CMake and Enabling WITH_SNOWBALLS 
-1. Install CMake on your system if you haven't already. You can download it from [https://cmake.org/download/](https://cmake.org/download/) . 
-2. Create a new directory named `build` within the `ryzomcore` directory. 
-3. Open a command prompt or terminal and navigate to the `build` directory. 
-4. Run the following command to configure the build using CMake, enabling the `WITH_SNOWBALLS` configuration flag:
-
-```graphql
-cmake .. -DWITH_SNOWBALLS=ON
-```
-5. CMake will generate the necessary build files based on your system and the available compilers. If you encounter any issues or missing dependencies, refer to the troubleshooting section or consult the NeL documentation.
-### 6.3 Running the Snowballs Demonstration Game 
-1. Build the Snowballs project by running the following command within the `build` directory, or by using the generated build files with your preferred development environment:
-
-```css
-cmake --build .
-``` 
-2. Once the build is complete, navigate to the directory containing the Snowballs executable. This may vary depending on your system and build configuration. 
-3. Run the Snowballs executable to start the demonstration game. 
-4. Experiment with the Snowballs game to familiarize yourself with NeL's capabilities. Use this as a starting point for learning more about NeL and creating your own projects.
-
-## 7. Creating a Blank NeL Game Project
-
-In this section, we will guide you through the process of creating a blank NeL game project that displays a "Hello, World!" text message and renders some basic 3D shapes. This will help you understand how to set up a new NeL project and get started with development.
-### 7.1 Setting Up the Project Directory Structure 
-1. Create a new directory for your NeL game project, e.g., `MyNeLProject`. 
-2. Inside the project directory, create the following subdirectories: `src`, `data`, and `build`.
-### 7.2 Creating the Main Application Source File 
-1. In the `src` directory, create a new C++ source file named `main.cpp`. 
-2. Open `main.cpp` in your preferred text editor or IDE. 
-3. Include the necessary NeL headers at the beginning of the file:
-
-```cpp
+#include <nel/misc/types_nl.h>
 #include <nel/misc/app_context.h>
-#include <nel/misc/debug.h>
-#include <nel/misc/path.h>
-#include <nel/misc/config_file.h>
 #include <nel/misc/event_listener.h>
-#include <nel/misc/rgba.h>
-#include <nel/3d/u_driver.h>
-#include <nel/3d/u_text_context.h>
-#include <nel/3d/u_shape_bank.h>
-``` 
-4. Create the main function and initialize the NeL application context:
-
-```cpp
-int main(int argc, char *argv[])
-{
-    NLMISC::CApplicationContext applicationContext;
-
-    // Initialize the NeL driver, event listener, and other required components here.
-
-    return 0;
-}
-```
-5. Implement the initialization and main loop of your NeL game project, including the driver, event listener, and the rendering of the "Hello, World!" text message and basic 3D shapes. For detailed information on these components, refer to the NeL documentation and examples.
-### 7.3 Configuring the Build with CMake 
-1. In your project directory, create a new file named `CMakeLists.txt`. 
-2. Open `CMakeLists.txt` in your preferred text editor or IDE.
-3. Add the necessary CMake commands to configure the build of your NeL game project, specifying the required NeL libraries and their include paths. Consult the NeL documentation and examples for guidance on the specific commands and options to use.
-### 7.4 Building and Running Your NeL Game Project 
-1. Open a command prompt or terminal and navigate to the `build` directory within your project directory. 
-2. Run the following command to configure the build using CMake:
-
-```
-Copy code
-cmake ..
-``` 
-3. Build your NeL game project by running the following command within the `build` directory or by using the generated build files with your preferred development environment:
-
-```css
-cmake --build .
-```
-4. Once the build is complete, navigate to the directory containing the executable. This may vary depending on your system and build configuration.
-5. Run the executable to start your NeL game project, which should display the "Hello, World!" text message and render basic 3D shapes.
-
----
-
-## Initializing the NeL Driver
-### Introduction
-
-In this tutorial, we will guide you through the process of initializing the NeL driver for your Ryzom Core project. The driver is an essential component of NeL, as it handles graphics, input, and window management.
-### Prerequisites
-
-Before starting this tutorial, make sure you have set up a NeL game project as described in the [Creating a Blank NeL Game Project](https://chat.openai.com/chat/3fb565d5-ee9a-4675-bf39-54cdfaa656f6#creating-a-blank-nel-game-project)  section.
-### Step-by-step Instructions 
-1. **Include necessary headers:**  To initialize the NeL driver, you need to include the following headers in your source code:
-
-```cpp
-#include <nel/misc/app_context.h>
 #include <nel/misc/debug.h>
 #include <nel/3d/u_driver.h>
-```
-
- 
-1. **Create an application context:**  Add the following code to your `main()` function to create an application context. This context helps manage global variables in NeL applications:
-
-```cpp
-NLMISC::CApplicationContext applicationContext;
-```
-
- 
-1. **Create a driver instance:**  Use the `UDriver::createDriver` function to create a driver instance. Pass `0` as the first argument to use the default 3D API. The second argument should be `nullptr` if you don't have an existing window to use. The third argument should be `true` to enable window management:
-
-```cpp
-NL3D::UDriver *driver = nullptr;
-driver = NL3D::UDriver::createDriver(0, nullptr, true);
-```
-
- 
-1. **Check for driver creation errors:**  If the driver instance is not created successfully, display an error message and exit the application:
-
-```cpp
-if (!driver)
-{
-    nlerror("Unable to create a NeL driver.");
-    return 1;
-}
-```
-
- 
-1. **Set up the display mode:**  Define the display mode by setting the width, height, and depth of the window:
-
-```cpp
-NL3D::UDriver::CMode mode;
-mode.Width = 800;
-mode.Height = 600;
-mode.Depth = 32;
-```
-
- 
-1. **Initialize the window:**  Call the `setDisplay()` method on the driver instance to create and initialize the window:
-
-```cpp
-driver->setDisplay(mode, 32, false, "My NeL Application");
-```
-
- 
-1. **Handle driver initialization errors:**  If an error occurs during driver initialization, display an error message and exit the application:
-
-```cpp
-catch (const NLMISC::Exception &e)
-{
-    nlerror("NeL driver initialization error: %s", e.what());
-    return 1;
-}
-```
-
-
-
-Congratulations! You have successfully initialized the NeL driver. You can now move on to other tasks such as displaying text or rendering 3D shapes.
-
----
-
-
-1. Add a new method called `initScene()` in your main application class to create the cube instance:
-
-```cpp
-NL3D::UInstance cubeInstance;
-
-void initScene()
-{
-    // Load the cube model
-    NL3D::UShape *cubeShape = Driver->createShape("cube.shape");
-    cubeInstance = Driver->createInstance(cubeShape);
-
-    // Set the cube position and scale
-    cubeInstance.setPos(NLMISC::CVector(0.0f, 0.0f, 0.0f));
-    cubeInstance.setScale(NLMISC::CVector(1.0f, 1.0f, 1.0f));
-}
-```
-
- 
-1. Add a new method called `releaseScene()` in your main application class to release the cube resources:
-
-```cpp
-void releaseScene()
-{
-    Driver->deleteInstance(cubeInstance);
-}
-```
-
- 
-1. Modify the `renderCube()` method to only render the cube:
-
-```cpp
-void renderCube()
-{
-    // Render the cube
-    Driver->drawInstance(cubeInstance);
-}
-```
-
- 
-1. Call the `initScene()` method after initializing the driver and before entering the main rendering loop:
-
-```cpp
-initDriver();
-initScene();
-```
-
- 
-1. Call the `releaseScene()` method after exiting the main rendering loop and before releasing the driver:
-
-```cpp
-releaseScene();
-releaseDriver();
-```
-
- 
-1. Call the `renderCube()` method inside your main rendering loop, after clearing the screen and before displaying the "Hello, World!" text and swapping buffers:
-
-```cpp
-Driver->clearBuffers(NLMISC::CRGBA(0, 0, 0, 255));
-renderCube();
-displayHelloWorld();
-Driver->swapBuffers();
-```
-
- 
-1. The final `main()` function:
-
-```cpp
-int main(int argc, char *argv[])
-{
-    try
-    {
-        initDriver();
-        initScene();
-
-        while (!Driver->isWindowClosed())
-        {
-            Driver->clearBuffers(NLMISC::CRGBA(0, 0, 0, 255));
-            renderCube();
-            displayHelloWorld();
-            Driver->swapBuffers();
-        }
-
-        releaseScene();
-        releaseDriver();
-    }
-    catch (const NLMISC::Exception &e)
-    {
-        nlerror("Caught exception: %s", e.what());
-        return EXIT_FAILURE;
-    }
-
-    return EXIT_SUCCESS;
-}
-```
-
----
-
-1. Creating a Blank NeL Game Project
-7.1. Setting Up the Project
-- Create a new C++ project
-- Add NeL and its dependencies to the include and library paths
-- Configure the project to link against NeL libraries
-
-7.2. Basic NeL Application Structure
-7.2.1. Initializing the NeL Driver
-- Select the appropriate driver for the platform (e.g., OpenGL, Direct3D)
-- Create a window and set up the driver with desired display settings
-- Handle errors and exceptions during initialization
-
-7.2.2. Main Rendering Loop
-     - Create a while loop that continues until the window is closed
-     - Clear the screen and swap buffers at each iteration
-     - Handle user input and other game logic within the loop
-
- 7.2.3. Displaying "Hello, World!" Text
-     - Load a font and create a text context
-     - Render the text on screen using the text context and the NeL driver
-
- 7.2.4. Rendering Basic 3D Shapes
-     - Load and create 3D shapes (e.g., a cube) using NeL's UShape and UInstance classes
-     - Set up the camera and projection matrix
-     - Render the shapes in the main rendering loop
-
- 7.2.5. Cleaning Up Resources
-     - Release all resources and instances created during the application
-     - Handle errors and exceptions during cleanup
-
----
-
-# Initializing the NeL Driver
-
-In this section, we will cover how to initialize the NeL driver, create a window, and set up the desired display settings.
-## Setting up the Project
-
-Before starting, make sure you have set up the project correctly, added NeL and its dependencies to the include and library paths, and configured the project to link against NeL libraries.
-## Source Code
-
-Here's the complete source code for initializing the NeL driver:
-
-```cpp
-#include <nel/misc/app_context.h>
-#include <nel/misc/debug.h>
-#include <nel/misc/path.h>
-#include <nel/misc/file.h>
-#include <nel/misc/config_file.h>
-#include <nel/3d/u_driver.h>
-#include <nel/3d/u_text_context.h>
-#include <nel/3d/u_shape_bank.h>
 
 using namespace std;
 using namespace NLMISC;
-using namespace NL3D;
+
+// Main game class
+class CMyGame : public IEventListener
+{
+public:
+	CMyGame();
+	~CMyGame();
+	void run();
+
+	virtual void operator()(const CEvent &event) NL_OVERRIDE;
+
+private:
+	// Graphics driver
+	NL3D::UDriver *m_Driver;
+	bool m_CloseWindow;
+};
+
+// Initialize game resources
+CMyGame::CMyGame()
+    : m_CloseWindow(false)
+{
+	// Create the graphics driver
+	m_Driver = NL3D::UDriver::createDriver();
+	if (!m_Driver)
+	{
+		nlerror("Failed to create driver");
+		return;
+	}
+
+	// Add event listeners
+	m_Driver->EventServer.addListener(EventCloseWindowId, this);
+
+	// Initialize the window
+	m_Driver->setDisplay(NL3D::UDriver::CMode(800, 600, 32));
+
+	// Set the window title
+	m_Driver->setWindowTitle(ucstring("My Game"));
+}
+
+// Release game resources
+CMyGame::~CMyGame()
+{
+	// Release resources and delete the driver
+	m_Driver->release();
+	delete m_Driver;
+}
+
+// Main loop
+void CMyGame::run()
+{
+	// Main game loop
+	while (m_Driver->isActive() && !m_CloseWindow)
+	{
+		// Update window messages
+		m_Driver->EventServer.pump();
+
+		// Clear the screen
+		m_Driver->clearBuffers(NLMISC::CRGBA(0, 0, 128));
+		m_Driver->swapBuffers();
+	}
+}
+
+// Handle events
+void CMyGame::operator()(const CEvent &event)
+{
+	// Handle events
+	if (event == EventCloseWindowId)
+	{
+		m_CloseWindow = true;
+	}
+}
 
 // Main function
 int main(int argc, char *argv[])
 {
-    // Create the application context
-    CApplicationContext applicationContext;
+	// Create the application context
+	CApplicationContext applicationContext;
 
-    // Initialize the driver
-    UDriver *driver = nullptr;
+	// Run the game
+	CMyGame myGame;
+	myGame.run();
 
-    try
-    {
-        driver = UDriver::createDriver(0, nullptr, true);
-        if (!driver)
-        {
-            nlerror("Unable to create a NeL driver.");
-            return 1;
-        }
-
-        // Set up the display mode
-        UDriver::CMode mode;
-        mode.Width = 800;
-        mode.Height = 600;
-        mode.Depth = 32;
-
-        // Initialize the window
-        driver->setDisplay(mode, 32, false, "NeL Hello World");
-    }
-    catch (const Exception &e)
-    {
-        nlerror("NeL driver initialization error: %s", e.what());
-        return 1;
-    }
-
-    // Main rendering loop
-    while (!driver->AsyncDownloader->isTerminated() && !driver->AsyncTextureUploader->isTerminated() && !driver->Exit)
-    {
-        // Clear the screen
-        driver->clearBuffers();
-
-        // Swap buffers
-        driver->swapBuffers();
-    }
-
-    // Release the driver
-    delete driver;
-
-    return 0;
+	return EXIT_SUCCESS;
 }
 ```
 
