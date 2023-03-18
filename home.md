@@ -2,7 +2,7 @@
 title: Getting Started
 description: Build your own beautiful worlds using the Ryzom Core MMORPG tools and NeL game engine.
 published: true
-date: 2023-03-01T04:55:56.810Z
+date: 2023-03-18T01:09:34.898Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:11:24.357Z
@@ -83,8 +83,8 @@ To contribute to the commercial Ryzom game published by Winch Gate.
 
 # Contribute
 
-To contribute to this Wiki, and to Ryzom Core, just sign up through [GitHub](https://github.com/ryzom) by clicking [Login](https://wiki.ryzom.dev/login) in the upper right hand corner of the screen. Contact [Kaetemi](mailto:kaetemi@gmail.com) in case of questions.
+To contribute to this Wiki, and to Ryzom Core, just sign up through [GitHub](https://github.com/ryzom) by clicking Login in the upper right hand corner of the screen. Contact [Kaetemi](mailto:kaetemi@gmail.com) in case of questions.
 
 # Notice
 
-Documentation on this site is available under both [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) and the [GNU FDL 1.3](https://www.gnu.org/licenses/fdl-1.3.en.html), unless otherwise specified by the source material. This Wiki is currently hosted at [wiki.ryzom.dev](https://wiki.ryzom.dev) and is stored on the [Ryzom Core Git Repository](https://github.com/ryzom/ryzomcore/wiki).
+Documentation on this site is available under both [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) and the [GNU FDL 1.3](https://www.gnu.org/licenses/fdl-1.3.en.html), unless otherwise specified by the source material. This Wiki is currently hosted at **[wiki.ryzom.dev](https://wiki.ryzom.dev)** and is stored on the [Ryzom Core Git Repository](https://github.com/ryzom/ryzomcore/wiki).
