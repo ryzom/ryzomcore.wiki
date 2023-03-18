@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T05:16:11.373Z
+date: 2023-03-18T05:20:54.415Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -165,7 +165,9 @@ private:
 
 In the constructor method, initialize the graphics driver and open a blank window.
 
-Create the driver using the `createDriver()` method of the `NL3D::UDriver` class. If the driver cannot be created, display an error message using the `nlerror()` method. Initialize the window and window title. You can specify the dimensions and color depth of the window here.
+To initialize the graphics driver, use the `createDriver()` method of the `NL3D::UDriver` class. If the driver cannot be created, display an error message using the `nlerror()` method.
+
+Then initialize the window using the `setDisplay()` method of the driver. You can pass in a `NL3D::UDriver::CMode` object to specify the dimensions and color depth of the window. You can also set the window title using the `setWindowTitle()` method of the driver.
 
 ```cpp
 // Initialize game resources
@@ -183,7 +185,7 @@ CMyGame::CMyGame()
 	m_Driver->setDisplay(NL3D::UDriver::CMode(800, 600, 32));
 
 	// Set the window title
-	m_Driver->setWindowTitle(ucstring("My Project"));
+	m_Driver->setWindowTitle(ucstring("My Game"));
 }
 ```
 
