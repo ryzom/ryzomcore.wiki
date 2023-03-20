@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-18T06:38:41.855Z
+date: 2023-03-20T19:15:03.525Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z
@@ -290,7 +290,7 @@ CMyGame::CMyGame()
 
 The window should now remain open until you close it manually.
 
-# Conclusion
+## Conclusion
 
 By following this tutorial, you should have set up a personal NeL project, configured CMake, initialized the NeL 3D driver, opened a blank window, and implemented a basic game loop. You can now build upon this foundation to create more advanced functionality, such as rendering text and 3D shapes, in subsequent parts of the tutorial.
 
