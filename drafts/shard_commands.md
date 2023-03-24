@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T02:42:04.583Z
+date: 2023-03-24T03:29:00.809Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -105,7 +105,9 @@ Each abbreviation starts with the letter "S." This simply means "skill."
 
 There are three common suffix that a skill can have. These are "A" for advanced, "E" for expert, or "M" for master. i.e. SCAHBEM  for (**S**kill) **C**rafting **A**rmor **H**eavy **B**oots (**E**xpert) **M**aster.
 
-As you may have noticed, despite being the master skill, which is the final tier, it still contains the expert tag. This is required to maintain proper progression of skill trees. However, not every skill has an "advanced" suffix (like the example shown above), but all trees eventually have an "expert" and "master" tag.
+As you may have noticed, despite being the master skill, which is the final tier, it still contains the expert tag. This is required to maintain proper progression of skill trees. However, not every skill has an "advanced" suffix, instead being replaced by another descriptor such as "Boots," as shown in the above example. Regardless, all trees eventually have an "expert\*" and "master" tag.
+
+\*Except Close Combat and the Range trees within the Fight tree. They split at the expert tier instead of advanced.
 
 ### Craft
 @startuml
@@ -552,6 +554,50 @@ SFR2A -d-> SFR2AR
 SFR2AR -d-> SFR2ARM
 @enduml
 
+**Melee Fight (SFM)**
+- SFM1: 1H Melee
+- SFM1B: 1H Smashing
+- SFM1P: 1H Piercing
+- SFM1S: 1H Slashing
+
+- SFM2: 2H Melee
+- SFM2B: 2H Smashing
+- SFM2P: 2H Piercing
+- SFM2S: 2H Slashing
+
+- SFMC: Close Combat
+
+*.:Advanced Tier*
+- SFM1BM: 1H Mace
+- SFM1BS: Staff
+- SFM1PS: Spear
+- SFM1SA: 1H Axe
+- SFM1SS: 1H Sword
+- SFM2BM: 2H Mace
+- SFM2PP: Pike
+- SFM2SA: 2H Axe
+- SFM2SS: 2H Sword
+- SFMCA: Advanced Close Combat
+
+*.:Expert Tier*
+- SFMCAD: Daggers
+- SFMCAH: Hand to Hand
+
+**Range Fight (SFR)**
+- SFR1: 1H Ranged
+- SFR2: 2H Ranged
+
+*.:Advanced Tier*
+- SFR1A: Advanced 1H Ranged
+- SFR2A: Advanced 2H Ranged
+
+*.:Expert Tier*
+- SFR1AP: Pistol\*
+- SFR2AA: Autolauncher
+- SFR2AL: Launcher
+- SFR2AR: Rifle\*
+\* Also includes Bowpistol and Bowrifle, respectively.
+
 ### Harvest
 
 @startuml
@@ -601,6 +647,15 @@ SHFPA -d-> SHFPAE
 SHFPAE -d-> SHFPAEM
 @enduml
 
+**Foraging (SHF)**
+- SHFD: Desert
+- SHFF: Forest
+- SHFJ: Jungle
+- SHFL: Lakes
+- SHFP: Prime Roots
+
+Trees do not split further.
+
 ### Magic
 
 @startuml
@@ -644,6 +699,17 @@ SMOE -d-> SMOEA
 SMOEA -d-> SMOEAE
 SMOEAE -d-> SMOEAEM
 @enduml
+
+**Defensive Magic (SMD)**
+- SMDA: Defensive Affliction
+- SMDH: Standard Healing Magic
+
+**Offensive Magic (SMO)**
+- SMOA: Offensive Affliction
+- SMOE: Elemental Magic
+
+Trees do not split further.
+
 ## Commands
 
 - /a setFamePlayer <Faction> <desiredFame>
