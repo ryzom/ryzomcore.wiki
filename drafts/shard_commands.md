@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T01:58:47.165Z
+date: 2023-03-24T02:04:30.548Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -534,26 +534,47 @@ SHFPAE -d-> SHFPAEM
 
 ### Magic
 
-- SM
-- SMD
-- SMDA
-- SMDAA
-- SMDAAE
-- SMDAAEM
-- SMDH
-- SMDHA
-- SMDHAE
-- SMDHAEM
-- SMO
-- SMOA
-- SMOAA
-- SMOAAE
-- SMOAAEM
-- SMOE
-- SMOEA
-- SMOEAE
-- SMOEAEM
+@startuml
+!pragma layout smetana
 
+label SM
+label SMD
+label SMDA
+label SMDAA
+label SMDAAE
+label SMDAAEM
+label SMDH
+label SMDHA
+label SMDHAE
+label SMDHAEM
+label SMO
+label SMOA
+label SMOAA
+label SMOAAE
+label SMOAAEM
+label SMOE
+label SMOEA
+label SMOEAE
+label SMOEAEM
+SM -d-> SMD
+SMD -d-> SMDA
+SMDA -d-> SMDAA
+SMDAA -d-> SMDAAE
+SMDAAE -d-> SMDAAEM
+SMD -d-> SMDH
+SMDH -d-> SMDHA
+SMDHA -d-> SMDHAE
+SMDHAE -d-> SMDHAEM
+SM -d-> SMO
+SMO -d-> SMOA
+SMOA -d-> SMOAA
+SMOAA -d-> SMOAAE
+SMOAAE -d-> SMOAAEM
+SMO -d-> SMOE
+SMOE -d-> SMOEA
+SMOEA -d-> SMOEAE
+SMOEAE -d-> SMOEAEM
+@enduml
 ## Commands
 
 - /a setFamePlayer <Faction> <desiredFame>
