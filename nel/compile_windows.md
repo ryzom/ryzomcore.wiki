@@ -2,15 +2,55 @@
 title: Compile NeL using Visual Studio on Windows
 description: 
 published: true
-date: 2023-03-01T05:19:44.618Z
+date: 2023-03-24T09:18:04.187Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:07:33.495Z
 ---
 
-> TODO
-{.is-danger}
+This guide covers the process of compiling the **NeL engine** using Visual Studio 2019 or later on **Windows**. The steps below will help you set up the environment, clone the repository, and build the project.
 
-Install git, CMake, and Visual Studio
-Get dependencies (download or build it yourself)
-Build NeL
+## 3rd Party Libraries
+
+* **Source**: *(Optional)* https://cdn.ryzom.dev/core/2022q2_external_v143_x64_src.7z *(1.29 GiB)*
+  * Extract to **C:\\2022q2_external_v143_x64_src**
+* **Binaries and Debug Symbols**: https://cdn.ryzom.dev/core/2022q2_external_v143_x64.7z *(1.31 GiB)*
+  * Extract to **C:\\2022q2_external_v143_x64**
+
+## Install Required Software
+
+Before you start, make sure to have the following tools and libraries installed on your system.
+
+* **Git**: https://www.sourcetreeapp.com/ or https://community.chocolatey.org/packages/git
+* **Visual Studio 2022**: https://visualstudio.microsoft.com/vs/
+  * Workloads: **Desktop development with C++**
+    * Individual components:
+      * **Windows 11 SDK (latest)**
+      * **C++ MFC for latest v143 build tools (x86 & x64)**
+      * **C++ ATL for latest v143 build tools (x86 & x64)**
+* **Microsoft DirectX SDK (June 2010)**: https://www.microsoft.com/en-us/download/details.aspx?id=6812
+* **CMake**: https://cmake.org/ or https://community.chocolatey.org/packages/cmake
+
+## Get the Ryzom Core Repository
+
+Open a command line terminal, and browse to a directory where you want to build your project. Clone the Ryzom Core repository from GitHub into a `ryzomcore` subdirectory.
+
+```bash
+git clone https://github.com/ryzom/ryzomcore.git
+```
+
+## Generate build project with CMake
+
+Create a build directory under the ryzomcore repository folder and navigate to it:
+
+bash
+Copy code
+mkdir build
+cd build
+Run CMake with the project folder, tools, samples, and Assimp set to ON, and MFC, Qt, Ryzom, NeLNS, and Snowballs set to OFF. Replace the paths in the CMAKE_PREFIX_PATH option with the appropriate paths for your system.
+
+bash
+Copy code
+cmake -G "Visual Studio 16 2019" -A x64 -DWITH_PERSONAL=ON -DWITH_NEL_TOOLS=ON -DWITH_NEL_SAMPLES=ON -DWITH_ASSIMP=ON -DWITH_NEL_TESTS=OFF -DWITH_MFC=OFF -DWITH_QT=OFF -DWITH_RYZOM=OFF -DWITH_NELNS=OFF -DWITH_SNOWBALLS=OFF -DWITH_EXTERNAL=OFF -DWITH_STATIC_LIBXML2=OFF "-DCMAKE_PREFIX_PATH=C:\2019q2_external_v142_x64\zlib;C:\2019q2_external_v142_x64\openssl;C:\2019q2_external_v142_x64\curl;C:\2019q2_external_v142_x64\libjpeg;C:\2019q2_external_v142_x64\libpng;C:\2019q2_external_v142_x64\libxml2;C:\2019q2_external_v142_x64\freetype;C:\2019q2_external_v142_x64\squish;C:\2019q2_external_v142_x64\ogg;C:\2019q2_external_v142_x64\vorbis;C:\2019q2_external_v142_x64\ffmpeg;C:\2019q2_external_v142_x64\openal-soft;C:\2019q2_external_v142_x64\lua;C:\2019q2_external_v142_x64\luabind;C:\2019q2_external_v142_x64\ffmpeg;C:\2019q2_external_v142_x64\mariadb-connector-c;C:\2019q2_external_v142_x64\assimp;C:\2019q2_external_v142_x64\qt5;C:\2019q2_external_v142_x64\boost" ..
+Build the Project
+Open the RyzomCore.sln file in the **build
