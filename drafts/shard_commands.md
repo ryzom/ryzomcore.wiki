@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T23:34:17.324Z
+date: 2023-03-24T23:34:47.984Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -123,6 +123,7 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 |createNamedItemInBag|DEV:SGM:|Create a named item and put it in the player's bag|
 |createFullArmorSet|DEV:SGM:GM:EM:|Create and equip a player with a chosen full armor set, specifying the race (fyros/matis/zorai/tryker), type (light/medium/heavy) and quality|
 
+
 |Command|Privileges|Description|
 |:----|:----|:----|
 |delPosFlag|DEV:SGM:GM:EM:|Delete a position flag|
@@ -152,6 +153,7 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 |loadFromPDR|DEV:SGM:|Load a character from a binary PDR file|
 |loadFromXML|DEV:SGM:|Load a character from an XML file|
 
+
 |Command|Privileges|Description|
 |:----|:----|:----|
 |logXpGain|DEV:SGM:GM:|Toggle whether to log xp gain infos for the specified player on or off|
@@ -170,6 +172,7 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 |renamePlayer|DEV:SGM:GM:EM:|Rename a player|
 |renamePlayerForEvent|DEV:SGM:EM:EG:|Temporarily rename a player for an event|
 
+
 |Command|Privileges|Description|
 |:----|:----|:----|
 |resetPowerFlags|DEV:SGM:GM:|Reset the ineffective aura and power flags for a character|
@@ -185,6 +188,7 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 |setGuildLeader|DEV:SGM:GM:EM:|Set the leader of a guild|
 |setGuildMemberGrade|DEV:SGM:GM:EM:|Set the grade of a guild member|
 |setGuildMessage|N/A|Set the guild message of the day|
+
 
 |Command|Privileges|Description|
 |:----|:----|:----|
@@ -202,6 +206,7 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 |teamInvite|N/A|Send a team invite to a player character|
 |teleport|DEV:SGM:GM:VG:SG:G:OBSERVER:EM:EG:|Teleport the CSR in front of a player|
 |tpPosFlag|DEV:SGM:GM:VG:SG:G:EM:EG:|Teleport a player to a position flag|
+
 
 |Command|Privileges|Description|
 |:----|:----|:----|
@@ -224,6 +229,7 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 |characterMissionDump|DEV:SGM:GM:|Dump the mission list for a character|
 |removeMission|DEV:SGM:GM:|Remove a mission from a character|
 |addMission|DEV:SGM:GM:|Add a mission to a character|
+
 
 |Command|Privileges|Description|
 |:----|:----|:----|
