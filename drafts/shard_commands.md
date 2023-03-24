@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T22:59:18.622Z
+date: 2023-03-24T23:02:10.780Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -63,12 +63,12 @@ The required privileges for each command can be adjusted in `code/ryzom/server/d
 
 | Command | Arguments | Privileges | Description |
 | --- | --- | --- | --- |
-|eventCreateNpcGroup| `<player eid> <nbBots> <sheet> [<dispersionRadius=10m>] [<spawnBots=true>] [<orientation=random|self|-360..360>] [<name>] [<x>] [<y>] [client_sheet] [inVIllage?inOutpost?inStable?inAtys?]` |:DEV:SGM:GM:EM:|Create a group of non-playable characters (NPCs)|
+|eventCreateNpcGroup| `<player eid> <nbBots> <sheet>`<br>`[<dispersionRadius=10m>] [<spawnBots=true>] [<orientation=random|self|-360..360>]`<br>`[<name>] [<x>] [<y>] [client_sheet]`<br>`[inVIllage?inOutpost?inStable?inAtys?]` |:DEV:SGM:GM:EM:|Create a group of non-playable characters (NPCs)|
 |eventNpcGroupScript| `<bot eid> <script>` |:DEV:SGM:GM:EM:|Execute a script on an NPC group for an event|
 |eventSetBotName| `<bot eid> <name>` |:DEV:SGM:GM:EM:|Set the name of a bot|
 |eventSetBotScale| `<bot eid> <scale in %>` |:DEV:SGM:GM:EM:|Set the scale of a bot|
 |eventSetNpcGroupAggroRange| `<bot eid> <range>` |:DEV:SGM:GM:EM:|Set the range within which a NPC group becomes aggressive towards players or other entities|
-|eventSetFaunaBotAggroRange| `<bot eid> <not hungry range> [<hungry range> [<hunting range>]]` |:DEV:SGM:GM:EM:|Set the aggro ranges for different states of hunger of a fauna creature|
+|eventSetFaunaBotAggroRange| `<bot eid> <not hungry range>`<br>`[<hungry range> [<hunting range>]]` |:DEV:SGM:GM:EM:|Set the aggro ranges for different states of hunger of a fauna creature|
 |eventResetFaunaBotAggroRange| `<bot eid>` |:DEV:SGM:GM:EM:|Reset the aggro range of a fauna creature to its default values|
 |eventSetBotCanAggro| `<bot eid> <can aggro>` |:DEV:SGM:GM:EM:|Define whether a creature can take aggro for another entity|
 |eventSetItemCustomText| `<eId> <inventory> <slot in inventory> <text>` |:DEV:SGM:GM:EM:|Set the custom text of an item; for scroll-like items, it is the text displayed in the help window|
