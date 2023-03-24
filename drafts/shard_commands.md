@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T23:03:57.742Z
+date: 2023-03-24T23:07:11.437Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -30,10 +30,10 @@ The required privileges for each command can be adjusted in `code/ryzom/server/d
 ## Inventory and Items
 - createItemInBag, createItemInInv, createItemInTmpInv, createNamedItemInBag, createFullArmorSet, setItemSapLoad
 
-| Command | Arguments | Privileges | Description |
-| --- | --- | --- | --- |
-|eventSetItemCustomText| `<eId> <inventory> <slot in inventory> <text>` |:DEV:SGM:GM:EM:|Set the custom text of an item; for scroll-like items, it is the text displayed in the help window|
-|eventResetItemCustomText| `<eId> <inventory> <slot in inventory>` |:DEV:SGM:GM:EM:|Reset the custom text of an item to an empty string|
+| Command | Target | Arguments | Privileges | Description |
+| --- | --- | --- | --- | --- |
+|eventSetItemCustomText| player | `<inventory> <slot in inventory> <text>` |:DEV:SGM:GM:EM:|Set the custom text of an item; for scroll-like items, it is the text displayed in the help window|
+|eventResetItemCustomText| player | `<inventory> <slot in inventory>` |:DEV:SGM:GM:EM:|Reset the custom text of an item to an empty string|
 
 ## Skills and Abilities
 - learnAllBricks, learnAllForagePhrases, learnAllPhrases, learnBrick, unlearnBrick, learnPhrase, setSkillsToMaxValue, addSkillPoints, addXPToSkill
@@ -66,21 +66,21 @@ The required privileges for each command can be adjusted in `code/ryzom/server/d
 # Event Management
 - displayForageRM, displayInfosOnTarget, dodge, execPhrase, executeSabrinaPhrase, parry, resurrected, saveToPDR, saveToXML, setPosFlag
 
-| Command | Arguments | Privileges | Description |
-| --- | --- | --- | --- |
-|eventCreateNpcGroup| `<player eid> <nbBots> <sheet>`<br>`[<dispersionRadius=10m>] [<spawnBots=true>]`<br>` [<orientation=random|self|-360..360>]`<br>`[<name>] [<x>] [<y>] [client_sheet]`<br>`[inVIllage?inOutpost?inStable?inAtys?]` |:DEV:SGM:GM:EM:|Create a group of non-playable characters (NPCs)|
-|eventNpcGroupScript| `<bot eid> <script>` |:DEV:SGM:GM:EM:|Execute a script on an NPC group for an event|
-|eventSetBotName| `<bot eid> <name>` |:DEV:SGM:GM:EM:|Set the name of a bot|
-|eventSetBotScale| `<bot eid> <scale in %>` |:DEV:SGM:GM:EM:|Set the scale of a bot|
-|eventSetNpcGroupAggroRange| `<bot eid> <range>` |:DEV:SGM:GM:EM:|Set the range within which a NPC group becomes aggressive towards players or other entities|
-|eventSetFaunaBotAggroRange| `<bot eid> <not hungry range>`<br>`[<hungry range> [<hunting range>]]` |:DEV:SGM:GM:EM:|Set the aggro ranges for different states of hunger of a fauna creature|
-|eventResetFaunaBotAggroRange| `<bot eid>` |:DEV:SGM:GM:EM:|Reset the aggro range of a fauna creature to its default values|
-|eventSetBotCanAggro| `<bot eid> <can aggro>` |:DEV:SGM:GM:EM:|Define whether a creature can take aggro for another entity|
-|eventSetBotSheet| `<bot eid> <sheet id>` |:DEV:SGM:GM:EM:|Change the sheet of a bot|
-|eventSetBotFaction| `<bot eid> <faction>|default` |:DEV:SGM:GM:EM:|Change the faction of a bot|
-|eventSetBotFameByKill| `<bot eid> <fame>|default` |:DEV:SGM:GM:EM:|Change the amount of fame earned for the bot's faction when it is killed|
-|eventSetBotURL| `<bot eid> [<url>]` |:DEV:SGM:GM:EM:|Set the URL of a bot|
-|eventSetBotURLName| `<bot eid> <name>` |:DEV:SGM:GM:EM:|Set the name of the URL of a bot|
+| Command | Target | Arguments | Privileges | Description |
+| --- | --- | --- | --- | --- |
+|eventCreateNpcGroup | *N/A* | `<nbBots> <sheet>`<br>`[<dispersionRadius=10m>] [<spawnBots=true>]`<br>` [<orientation=random|self|-360..360>]`<br>`[<name>] [<x>] [<y>] [client_sheet]`<br>`[inVIllage?inOutpost?inStable?inAtys?]` |:DEV:SGM:GM:EM:|Create a group of non-playable characters (NPCs)|
+|eventNpcGroupScript | bot | `<script>` |:DEV:SGM:GM:EM:|Execute a script on an NPC group for an event|
+|eventSetBotName| bot | `<name>` |:DEV:SGM:GM:EM:|Set the name of a bot|
+|eventSetBotScale| bot | `<scale in %>` |:DEV:SGM:GM:EM:|Set the scale of a bot|
+|eventSetNpcGroupAggroRange| bot | `<range>` |:DEV:SGM:GM:EM:|Set the range within which a NPC group becomes aggressive towards players or other entities|
+|eventSetFaunaBotAggroRange| bot | `<not hungry range>`<br>`[<hungry range> [<hunting range>]]` |:DEV:SGM:GM:EM:|Set the aggro ranges for different states of hunger of a fauna creature|
+|eventResetFaunaBotAggroRange| bot | *N/A* |:DEV:SGM:GM:EM:|Reset the aggro range of a fauna creature to its default values|
+|eventSetBotCanAggro| bot | `<can aggro>` |:DEV:SGM:GM:EM:|Define whether a creature can take aggro for another entity|
+|eventSetBotSheet| bot | `<sheet id>` |:DEV:SGM:GM:EM:|Change the sheet of a bot|
+|eventSetBotFaction| bot | `<faction>|default` |:DEV:SGM:GM:EM:|Change the faction of a bot|
+|eventSetBotFameByKill| bot | `<fame>|default` |:DEV:SGM:GM:EM:|Change the amount of fame earned for the bot's faction when it is killed|
+|eventSetBotURL| bot | `[<url>]` |:DEV:SGM:GM:EM:|Set the URL of a bot|
+|eventSetBotURLName| bot | `<name>` |:DEV:SGM:GM:EM:|Set the name of the URL of a bot|
 
 # Outpost Management
 - outpostBanGuild, outpostBanPlayer, outpostUnbanGuild, outpostUnbanPlayer
