@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T23:12:06.618Z
+date: 2023-03-24T23:15:16.794Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -95,7 +95,7 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 
 | Command | Target | Arguments | Privileges | Description |
 | --- | --- | --- | --- | --- |
-|dssTarget | player | `[<cmd>]` | *N/A* |ask DSS to perform a GM action on the player's target|
+| dssTarget | player | `[<cmd>]` | *N/A* | Ask the DSS (Dynamic Scenario Service) to perform a DM action on the player's target |
 
 # To be sorted
 
