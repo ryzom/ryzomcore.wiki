@@ -2,7 +2,7 @@
 title: Create a Hello World sample application
 description: An introduction to NeL programming
 published: true
-date: 2023-03-24T09:45:52.942Z
+date: 2023-03-24T09:46:23.334Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T02:32:57.317Z
@@ -10,7 +10,7 @@ dateCreated: 2022-03-07T02:32:57.317Z
 
 A very minimal client example can be created that will print the text *"Hello, World!"* in the upper left of the screen.
 
-This tutorial assumes you've already succeeded in [building the NeL source code](..).
+This tutorial assumes you've already succeeded in [building the NeL source code](../).
 
 # Create a new CMake project
 
@@ -130,4 +130,4 @@ Run the **hello_world** executable. It will open a new window with *"Hello, Worl
 # What's next
 
 * [Fork NeL on GitHub](https://github.com/ryzom/ryzomcore/issues), create your own working branch, and write your own game, or [play the Snowballs demo game](./snowballs)!
-* Find more tutorials and reference guides under each NeL library section in the [NeL documentation](..).
+* Find more tutorials and reference guides under each NeL library section in the [NeL documentation](../).
