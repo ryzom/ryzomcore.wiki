@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T02:28:32.134Z
+date: 2023-03-24T02:42:04.583Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -398,7 +398,7 @@ SCR2RE -d-> SCR2REM
 - SCAM = Medium Armor
 - SCAS = Shield/Buckler
 
-**Advanced Tier: Armor Pieces (See Bolded)**
+*.: Advanced Tier: Armor Pieces (See Bolded)*
 - SCA***B**: Boots
 - SCA***G**: Gloves
 - SCAH**H**: Helmet (Heavy Armor Only)
@@ -408,15 +408,49 @@ SCR2RE -d-> SCR2REM
 
 \*Can apply to any armor.
 
-**Advanced Tier: Other**
+*.: Advanced Tier: Other*
 - SCASB: Buckler
 - SCASS: Large Shields
 
 **Jewel Craft (SCJ)**
+- SCJA: Anklet
+- SCJB: Bracelet
+- SCJD: Diadem
+- SCJE: Earring
+- SCJP: Pendant
+- SCJR: Ring
 
 **Melee Craft (SCM)**
+- SCM1: 1 Handed Melee
+- SCM2: 2 Handed Melee
+- SCMC: Close Combat Melee
+
+*.:Advanced Tiers*
+- SCM1A: 1H Axe
+- SCM1D: Dagger\*
+- SCM1M: 1H Mace
+- SCM1P: Spear
+- SCM1S: 1H Sword
+- SCM1T: Staff
+- SCM2A: 2H Axe
+- SCM2M: 2H Mace
+- SCM2P: Pike
+- SCM2S: 2H Sword
+- SCMCA: Amps\*\*
+
+\*Daggers utilize 1H crafted instead of Close Combat, unlike their fight tree.
+\*\* "Advanced Magic Amplifier Crafting" in game.
 
 **Range Craft (SCR)**
+- SCR1: 1H Range
+- SCR2: 2H Range
+
+*.:Advanced Tiers*
+- SCR1P: Pistol\*
+- SCR2A: Autolauncher
+- SCR2L: Launcher
+- SCR2R: Rifle\*
+\*Both pistol and rifle trees also include bowpistol and bowrifle, respectively.
 
 ### Fight
 
