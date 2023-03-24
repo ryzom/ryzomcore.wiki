@@ -2,7 +2,7 @@
 title: Compile NeL using Visual Studio on Windows
 description: 
 published: true
-date: 2023-03-24T09:23:25.922Z
+date: 2023-03-24T09:25:58.498Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:07:33.495Z
@@ -11,6 +11,8 @@ dateCreated: 2022-03-10T07:07:33.495Z
 This guide covers the process of compiling the **NeL engine** using Visual Studio 2019 or later on **Windows**. The steps below will help you set up the environment, clone the repository, and build the project.
 
 ## 3rd Party Libraries
+
+Download and extract the external 3rd party libraries package.
 
 <!-- Synchronize with https://wiki.ryzom.dev/e/en/development/quickstart_windows -->
 
@@ -21,7 +23,7 @@ This guide covers the process of compiling the **NeL engine** using Visual Studi
 
 ## Install Required Software
 
-Before you start, make sure to have the following tools and libraries installed on your system.
+Make sure to have the following tools and SDKs installed on your system.
 
 <!-- Synchronize partially with https://wiki.ryzom.dev/e/en/development/quickstart_windows -->
 
