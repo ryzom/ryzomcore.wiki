@@ -1,8 +1,8 @@
 ---
-title: Set up a personal NeL project
+title: Set up a new personal NeL project
 description: 
 published: true
-date: 2023-03-24T10:20:14.746Z
+date: 2023-03-24T10:22:09.114Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-24T10:12:17.136Z
