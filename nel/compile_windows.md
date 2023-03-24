@@ -2,7 +2,7 @@
 title: Compile NeL using Visual Studio on Windows
 description: 
 published: true
-date: 2023-03-24T09:18:04.187Z
+date: 2023-03-24T09:19:06.094Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:07:33.495Z
@@ -12,6 +12,8 @@ This guide covers the process of compiling the **NeL engine** using Visual Studi
 
 ## 3rd Party Libraries
 
+<!-- Synchronize with https://wiki.ryzom.dev/e/en/development/quickstart_windows -->
+
 * **Source**: *(Optional)* https://cdn.ryzom.dev/core/2022q2_external_v143_x64_src.7z *(1.29 GiB)*
   * Extract to **C:\\2022q2_external_v143_x64_src**
 * **Binaries and Debug Symbols**: https://cdn.ryzom.dev/core/2022q2_external_v143_x64.7z *(1.31 GiB)*
@@ -20,6 +22,8 @@ This guide covers the process of compiling the **NeL engine** using Visual Studi
 ## Install Required Software
 
 Before you start, make sure to have the following tools and libraries installed on your system.
+
+<!-- Synchronize partially with https://wiki.ryzom.dev/e/en/development/quickstart_windows -->
 
 * **Git**: https://www.sourcetreeapp.com/ or https://community.chocolatey.org/packages/git
 * **Visual Studio 2022**: https://visualstudio.microsoft.com/vs/
