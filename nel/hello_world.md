@@ -2,7 +2,7 @@
 title: Create a Hello World sample application
 description: An introduction to NeL programming
 published: true
-date: 2023-03-24T09:54:57.073Z
+date: 2023-03-24T10:00:32.388Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T02:32:57.317Z
@@ -96,6 +96,10 @@ int main(int argc, char *argv[])
 }
 ```
 
+This source files sets up the application singleton context for NeL, and prepares an empty game class to get started.
+
+## Reconfigure and build
+
 From the build folder, using your command line terminal, reconfigure CMake with the additional `-DWITH_PERSONAL=ON` build setting. This will regenerate the build projects.
 
 ```
@@ -104,7 +108,26 @@ cmake -DWITH_PERSONAL=ON ..
 
 Or use the CMake GUI to add the option.
 
-<!-- TODO: Add screenshot here -->
+<!-- TODO: Add very cropped screenshot here -->
+
+### Windows
+
+Open the **RyzomCore.sln** file in the **build** folder. Right click on the "**My Game**" project, click on **Set as Startup Project**. Then right click again, and open the **Properties** panel. Under the **Debugging** header, open the **\<Edit\>** window for the **Environment** option, and fill in the directories containing the binaries from the externals package. Then push **OK** and save the project. This way the executable will find all the libraries without having to copy them manually.
+
+```bat
+PATH=C:\2022q2_external_v143_x64\zlib\bin;C:\2022q2_external_v143_x64\curl\bin;C:\2022q2_external_v143_x64\openssl\bin;C:\2022q2_external_v143_x64\libjpeg\bin;C:\2022q2_external_v143_x64\libpng\bin;C:\2022q2_external_v143_x64\libxml2\bin;C:\2022q2_external_v143_x64\freetype\bin;C:\2022q2_external_v143_x64\ogg\bin;C:\2022q2_external_v143_x64\vorbis\bin;C:\2022q2_external_v143_x64\openal-soft\bin;C:\2022q2_external_v143_x64\lua\bin;C:\2022q2_external_v143_x64\luabind\bin;C:\2022q2_external_v143_x64\mariadb-connector-c\bin;C:\2022q2_external_v143_x64\assimp\bin;C:\2022q2_external_v143_x64\ffmpeg\bin;C:\2022q2_external_v143_x64\gles\bin;C:\2022q2_external_v143_x64\msquic\bin;C:\2022q2_external_v143_x64\protobuf\bin;C:\2022q2_external_v143_x64\squish\bin;C:\2022q2_external_v143_x64\qt5\bin;C:\2022q2_external_v143_x64\qt5\plugins;%PATH%
+QT_PLUGIN_PATH=C:\2022q2_external_v143_x64\qt5\plugins
+```
+
+Switch to the **Debug** build target, and hit the **Build Solution** button to build your project.
+
+### Linux
+
+Just run Ninja to build your project.
+
+```bash
+ninja
+```
 
 <!-- Previous tutorial goes here -->
 
