@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T22:15:06.249Z
+date: 2023-03-24T22:59:18.622Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -61,23 +61,23 @@ The required privileges for each command can be adjusted in `code/ryzom/server/d
 # Event Management
 - displayForageRM, displayInfosOnTarget, dodge, execPhrase, executeSabrinaPhrase, parry, resurrected, root, saveToPDR, saveToXML, setPosFlag, unroot
 
-|Command|Privileges|Description|
-|--- |--- |--- |
-|eventCreateNpcGroup|DEV:SGM:GM:EM:|Create a npc group|
-|eventNpcGroupScript|DEV:SGM:GM:EM:|Execute a script on an event npc group|
-|eventSetBotName|DEV:SGM:GM:EM:|Set the name of a bot|
-|eventSetBotScale|DEV:SGM:GM:EM:|Set the scale of a bot|
-|eventSetNpcGroupAggroRange|DEV:SGM:GM:EM:|Set the aggro range of a NPC group|
-|eventSetFaunaBotAggroRange|DEV:SGM:GM:EM:|Set the aggro ranges (not hungry, hungry and hunting) of a fauna creature|
-|eventResetFaunaBotAggroRange|DEV:SGM:GM:EM:|Reset the aggro range of a fauna creature to sheet values|
-|eventSetBotCanAggro|DEV:SGM:GM:EM:|Define if a creature can take aggro for another entity|
-|eventSetItemCustomText|DEV:SGM:GM:EM:|Set the custom text of an item. For scroll-like items it's the text displayed in the help window.|
-|eventResetItemCustomText|DEV:SGM:GM:EM:|Reset the custom text of an item to an empty string.|
-|eventSetBotSheet|DEV:SGM:GM:EM:|Changes the sheet of a bot: <.creature sheet>|
-|eventSetBotFaction|DEV:SGM:GM:EM:|Changes the faction of a bot: `<faction name>`|
-|eventSetBotFameByKill|DEV:SGM:GM:EM:|Changes the amount of fame earned for bot faction when killing it: `<fame value>`|
-|eventSetBotURL|DEV:SGM:GM:EM:|Set the url of a bot|
-|eventSetBotURLName|DEV:SGM:GM:EM:|Set the url name of a bot|
+| Command | Arguments | Privileges | Description |
+| --- | --- | --- | --- |
+|eventCreateNpcGroup| `<player eid> <nbBots> <sheet> [<dispersionRadius=10m>] [<spawnBots=true>] [<orientation=random|self|-360..360>] [<name>] [<x>] [<y>] [client_sheet] [inVIllage?inOutpost?inStable?inAtys?]` |:DEV:SGM:GM:EM:|Create a group of non-playable characters (NPCs)|
+|eventNpcGroupScript| `<bot eid> <script>` |:DEV:SGM:GM:EM:|Execute a script on an NPC group for an event|
+|eventSetBotName| `<bot eid> <name>` |:DEV:SGM:GM:EM:|Set the name of a bot|
+|eventSetBotScale| `<bot eid> <scale in %>` |:DEV:SGM:GM:EM:|Set the scale of a bot|
+|eventSetNpcGroupAggroRange| `<bot eid> <range>` |:DEV:SGM:GM:EM:|Set the range within which a NPC group becomes aggressive towards players or other entities|
+|eventSetFaunaBotAggroRange| `<bot eid> <not hungry range> [<hungry range> [<hunting range>]]` |:DEV:SGM:GM:EM:|Set the aggro ranges for different states of hunger of a fauna creature|
+|eventResetFaunaBotAggroRange| `<bot eid>` |:DEV:SGM:GM:EM:|Reset the aggro range of a fauna creature to its default values|
+|eventSetBotCanAggro| `<bot eid> <can aggro>` |:DEV:SGM:GM:EM:|Define whether a creature can take aggro for another entity|
+|eventSetItemCustomText| `<eId> <inventory> <slot in inventory> <text>` |:DEV:SGM:GM:EM:|Set the custom text of an item; for scroll-like items, it is the text displayed in the help window|
+|eventResetItemCustomText| `<eId> <inventory> <slot in inventory>` |:DEV:SGM:GM:EM:|Reset the custom text of an item to an empty string|
+|eventSetBotSheet| `<bot eid> <sheet id>` |:DEV:SGM:GM:EM:|Change the sheet of a bot|
+|eventSetBotFaction| `<bot eid> <faction>|default` |:DEV:SGM:GM:EM:|Change the faction of a bot|
+|eventSetBotFameByKill| `<bot eid> <fame>|default` |:DEV:SGM:GM:EM:|Change the amount of fame earned for the bot's faction when it is killed|
+|eventSetBotURL| `<bot eid> [<url>]` |:DEV:SGM:GM:EM:|Set the URL of a bot|
+|eventSetBotURLName| `<bot eid> <name>` |:DEV:SGM:GM:EM:|Set the name of the URL of a bot|
 
 # Outpost Management
 - outpostBanGuild, outpostBanPlayer, outpostUnbanGuild, outpostUnbanPlayer
