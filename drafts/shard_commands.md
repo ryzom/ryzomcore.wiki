@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T21:59:03.249Z
+date: 2023-03-24T22:01:52.925Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -20,6 +20,27 @@ If you want to grant full developer privileges to your account, you can do so by
 ```sql
 UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 ```
+
+<!--
+
+Here are some suggested headings to split the table into multiple tables for easier navigation: 
+1. **Player and Guild Management** 
+- addGuildMember, addGuildXp, addSkillPoints, addXPToSkill, changeHairCut, changeMode, changeVar, checkTargetSP, clearEventFaction, clearFriendsList, clearGuildMessage, clearIgnoreList, clearIsFriendOfList, createItemInBag, createItemInInv, createItemInTmpInv, createNamedItemInBag, createFullArmorSet, getEventFaction, giveRespawnPoint, guildInvite, guildMOTD, ignoreTells, infos, killMob, learnAllBricks, learnAllForagePhrases, learnAllPhrases, learnBrick, unlearnBrick, learnPhrase, listGuildMembers, renameGuild, renamePlayer, renamePlayerForEvent, resetPowerFlags, setEventFaction, setGMGuild, setGuildChargePoint, setGuildDescription, setGuildLeader, setGuildMemberGrade, setGuildMessage, setItemSapLoad, setPvPTag, setSkillsToMaxValue, showCSR, showFBT, startEvent, stopEvent, targetInfos, teamInvite, updateGuildMembersList, validateRespawnPoint, setPvpClan, summonPet, allowSummonPet, addFactionAttackableToTarget, savePlayerActiveChar, reloadPlayer 
+2. **Teleportation and Positioning** 
+- addPosFlag, delPosFlag, dismiss, listPosFlags, loadFromPDR, loadFromXML, lPosFlags, teleport, tpPosFlag, farTPPush, farTPReturn 
+3. **Chat and Communication** 
+- broadcast, mute, muteUniverse, motd, universe, unmute, unmuteUniverse 
+4. **Missions and Quests** 
+- failMission, forceTargetToDie, monitorMissions, progressMission, stopMonitorMissions, forceMissionProgress, characterMissionDump, removeMission, addMission 
+5. **Event Management** 
+- displayForageRM, displayInfosOnTarget, dodge, execPhrase, executeSabrinaPhrase, parry, resurrected, root, saveToPDR, saveToXML, setPosFlag, unroot 
+6. **Outpost Management** 
+- outpostBanGuild, outpostBanPlayer, outpostUnbanGuild, outpostUnbanPlayer 
+7. **NPC and Shop Management** 
+- displayShopSelector
+
+
+-->
 
 # Commands (to be sorted)
 
