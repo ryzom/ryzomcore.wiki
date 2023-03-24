@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T23:02:10.780Z
+date: 2023-03-24T23:02:42.112Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -63,7 +63,7 @@ The required privileges for each command can be adjusted in `code/ryzom/server/d
 
 | Command | Arguments | Privileges | Description |
 | --- | --- | --- | --- |
-|eventCreateNpcGroup| `<player eid> <nbBots> <sheet>`<br>`[<dispersionRadius=10m>] [<spawnBots=true>] [<orientation=random|self|-360..360>]`<br>`[<name>] [<x>] [<y>] [client_sheet]`<br>`[inVIllage?inOutpost?inStable?inAtys?]` |:DEV:SGM:GM:EM:|Create a group of non-playable characters (NPCs)|
+|eventCreateNpcGroup| `<player eid> <nbBots> <sheet>`<br>`[<dispersionRadius=10m>] [<spawnBots=true>]`<br>` [<orientation=random|self|-360..360>]`<br>`[<name>] [<x>] [<y>] [client_sheet]`<br>`[inVIllage?inOutpost?inStable?inAtys?]` |:DEV:SGM:GM:EM:|Create a group of non-playable characters (NPCs)|
 |eventNpcGroupScript| `<bot eid> <script>` |:DEV:SGM:GM:EM:|Execute a script on an NPC group for an event|
 |eventSetBotName| `<bot eid> <name>` |:DEV:SGM:GM:EM:|Set the name of a bot|
 |eventSetBotScale| `<bot eid> <scale in %>` |:DEV:SGM:GM:EM:|Set the scale of a bot|
