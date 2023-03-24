@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T23:16:05.945Z
+date: 2023-03-24T23:18:23.745Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -100,28 +100,32 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 # To be sorted
 
 |Command|Privileges|Description|
-|--- |--- |--- |
-|addGuildMember|DEV:SGM:GM:EM:|Add a new member to a guild: `<guild name> <member name>`|
-|addGuildXp|DEV:SGM:GM:EM:|Add xp to a guild: `<guild name> <xp (positive or negative)>`|
-|addPetAnimal|DEV:SGM:GM:EM:|Add pet animal to character: `<PetTicket>`|
-|addPosFlag|DEV:SGM:GM:EM:|Add a new position flag: `<flag name>`|
-|addSkillPoints|DEV:SGM:GM:EM:|Add skill points of given type (Fight=0, Magic=1, Craft=2, Harvest=3): <SP type [0..3]> `<nb SP>`|
-|addXPToSkill|DEV:SGM:GM:EM:|Gain experience in the given skill: `<xp> <skill> [<count>]`|
-|broadcast|DEV:SGM:GM:EM:VG:|Broadcast a message: `[repeat=<num repeat> or during=<time in seconds>] [every=<delay in secondes>] <message>`|
-|changeHairCut|DEV:SGM:GM:EM:|Change the haircut of a player: `<sheet name>`|
-|changeMode|DEV:SGM:GM:|Change mode of a player: `<mode>`|
-|changeVar|DEV:SGM:GM:|Change a variable of a player: `<var> <val>`|
-|checkTargetSP|DEV:SGM:GM:|Check target player skill points|
-|clearEventFaction|DEV:SGM:GM:|Clear the event faction of player: `<player name>`|
+|:----|:----|:----|
+|addGuildMember|DEV:SGM:GM:EM:|Add a new member to a guild|
+|addGuildXp|DEV:SGM:GM:EM:|Add XP to a guild|
+|addPetAnimal|DEV:SGM:GM:EM:|Add a pet animal to a character|
+|addPosFlag|DEV:SGM:GM:EM:|Add a new position flag|
+|addSkillPoints|DEV:SGM:GM:EM:|Add skill points of given type (Fight=0, Magic=1, Craft=2, Harvest=3) to a player|
+|addXPToSkill|DEV:SGM:GM:EM:|Gain experience in the given skill|
+|broadcast|DEV:SGM:GM:EM:VG:|Broadcast a message to all players|
+|changeHairCut|DEV:SGM:GM:EM:|Change the haircut of a player|
+|changeMode|DEV:SGM:GM:|Change the mode of a player|
+|changeVar|DEV:SGM:GM:|Change a variable of a player|
+|checkTargetSP|DEV:SGM:GM:|Check the skill points of a player|
+|clearEventFaction|DEV:SGM:GM:|Clear the event faction of a player|
 |clearFriendsList|DEV:SGM:GM:|Clear the friend list of a player|
 |clearGuildMessage|N/A|Clear the guild message of the day|
 |clearIgnoreList|DEV:SGM:GM:|Clear the ignore list of a player|
 |clearIsFriendOfList|DEV:SGM:GM:|Clear the "is friend of" list of a player|
-|createItemInBag|DEV:SGM:GM:EM:|Create an item and put it in the player bag: `<sheetId>/<sheetName> <quantity> <quality>`|
-|createItemInInv|DEV:|Create an item and put it in the given player inventory: `<invId> <sheetId>/<sheetName> <quantity> <quality>`|
-|createItemInTmpInv|DEV:SGM:GM:EM:|Create an item and put it in the player temp inventory: `<sheetId>/<sheetName> <quantity> <quality>`|
-|createNamedItemInBag|DEV:SGM:|Create a named item and put it in the player bag: `<item name> [<quantity>]`|
-|createFullArmorSet|DEV:SGM:GM:EM:|Create and equip player with chosen full armor set: `<race (fyros/matis/zorai/tryker)> <type (light/medium/heavy)> <quality>`|
+|createItemInBag|DEV:SGM:GM:EM:|Create an item and put it in the player's bag|
+|createItemInInv|DEV:|Create an item and put it in the given player's inventory|
+|createItemInTmpInv|DEV:SGM:GM:EM:|Create an item and put it in the player's temporary inventory|
+|createNamedItemInBag|DEV:SGM:|Create a named item and put it in the player's bag|
+|createFullArmorSet|DEV:SGM:GM:EM:|Create and equip a player with a chosen full armor set, specifying the race (fyros/matis/zorai/tryker), type (light/medium/heavy) and quality|
+
+
+|Command|Privileges|Description|
+|--- |--- |--- |
 |delPosFlag|DEV:SGM:GM:EM:|Delete a position flag: `<flag name>`|
 |dismiss|DEV:SGM:GM:VG:SG:EM:EG:|Teleport a player back to its former position (before last call to summonPlayer): `<player name>`|
 |displayForageRM|DEV:SGM:GM:EM:|Display forageable raw materials near by or at the exact position of a player: `<exactPos=1> <extendedInfo=0>`|
