@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T23:36:11.244Z
+date: 2023-03-24T23:36:32.832Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -230,7 +230,7 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 |removeMission|DEV:SGM:GM:|Remove a mission from a character|
 |addMission|DEV:SGM:GM:|Add a mission to a character|
 
-<!-- The following are variables, but they really work the same as commands, just the parameter is optional and will change the variable if set. -->
+<!-- The following are variables, but they really work the same as commands, just the parameter is optional and will change the variable if set. Just organize them along with the commands so they're easier to find where they're needed. -->
 
 |Variable|Privileges|Description|
 |:----|:----|:----|
