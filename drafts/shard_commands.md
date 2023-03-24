@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T23:07:11.437Z
+date: 2023-03-24T23:08:41.093Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -90,9 +90,9 @@ The required privileges for each command can be adjusted in `code/ryzom/server/d
 
 # Ryzom Ring
 
-|Command|Privileges|Description|
-|--- |--- |--- |
-|dssTarget|N/A|ask DSS to perform a GM action on the player's target|
+|Command | Target | Arguments |Privileges|Description|
+|--- |--- | --- | --- |
+|dssTarget | player | `[<cmd>]` | *N/A* |ask DSS to perform a GM action on the player's target|
 
 # To be sorted
 
