@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T22:01:52.925Z
+date: 2023-03-24T22:03:44.678Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -39,6 +39,77 @@ Here are some suggested headings to split the table into multiple tables for eas
 7. **NPC and Shop Management** 
 - displayShopSelector
 
+Certainly! Here's a revised version with Player and Guild Management split into more categories: 
+1. Player Management
+- Character Information
+- Inventory and Items
+- Skills and Abilities
+- Teleportation and Movement
+- Muting and Unmuting 
+2. Guild Management
+- Guild Information
+- Guild Members
+- Guild Settings and Configuration
+
+Here are the commands organized under the revised categories: 
+1. Player Management 
+- Character Information
+- infos
+- targetInfos
+- displayInfosOnTarget
+- checkTargetSP
+- monitorMissions
+- stopMonitorMissions
+- characterMissionDump
+- logXpGain 
+- Inventory and Items
+- createItemInBag
+- createItemInInv
+- createItemInTmpInv
+- createNamedItemInBag
+- createFullArmorSet
+- setItemSapLoad 
+- Skills and Abilities
+- learnAllBricks
+- learnAllForagePhrases
+- learnAllPhrases
+- learnBrick
+- unlearnBrick
+- learnPhrase
+- setSkillsToMaxValue
+- addSkillPoints
+- addXPToSkill 
+- Teleportation and Movement
+- teleport
+- tpPosFlag
+- summon
+- dismiss
+- root
+- unroot 
+- Muting and Unmuting
+- mute
+- unmute
+- muteUniverse
+- unmuteUniverse
+- ignoreTells 
+2. Guild Management 
+- Guild Information
+- listGuildMembers
+- getEventFaction 
+- Guild Members
+- addGuildMember
+- setGuildLeader
+- setGuildMemberGrade
+- guildInvite
+- updateGuildMembersList 
+- Guild Settings and Configuration
+- renameGuild
+- setGuildDescription
+- setGuildMessage
+- clearGuildMessage
+- guildMOTD
+- setGuildChargePoint
+- addGuildXp
 
 -->
 
