@@ -2,37 +2,101 @@
 title: Create a Hello World sample application
 description: An introduction to NeL programming
 published: true
-date: 2023-03-24T09:47:20.081Z
+date: 2023-03-24T09:54:57.073Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T02:32:57.317Z
 ---
 
+<!-- The overall goal of this tutorial is as follows. We'll add an initial stub main.cpp to the personal project folder that just includes NLMISC::CApplicationContext, and then configure the CMake with the project folder, tools, and samples enabled. Disable MFC, Qt, Ryzom, NeLNS, and Snowballs. Then explain step by step how to set up the NL3D driver to open up a blank window, and have a basic game loop stub, with some basic initialization and release mechanism. At the end show the complete source code of what should've been created by following the tutorial. -->
+
 A very minimal client example can be created that will print the text *"Hello, World!"* in the upper left of the screen.
+
+We will guide you through setting up a personal NeL project, creating an initial main.cpp file, configuring CMake, and initializing the NeL driver to open up a blank window with a basic game loop. After that, you will learn how to create a simple text renderer, render the text, and position it on the screen.
 
 This tutorial assumes you've already succeeded in [building the NeL source code](./).
 
-# Create a new CMake project
+# Project Setup
+
+## Create your personal CMake project
 
 Create a new **CMakeLists.txt** file in the **personal** folder of the code repository. This file contains the settings used to generate the application executable.
 
-## CMakeLists.txt
+```cmake
+FILE(GLOB SRCS *.cpp)
+FILE(GLOB HDRS *.h)
+FILE(GLOB RECS *.rc)
 
+SOURCE_GROUP("" FILES ${SRCS} ${HDRS} ${RECS})
+ADD_EXECUTABLE(my_game ${SRCS} ${HDRS} ${RECS})
+
+TARGET_LINK_LIBRARIES(my_game nelmisc nel3d nelsound)
+NL_DEFAULT_PROPS(my_game "My Game")
+NL_ADD_RUNTIME_FLAGS(my_game)
+
+INSTALL(TARGETS my_game RUNTIME DESTINATION ${NL_BIN_PREFIX} COMPONENT personal)
 ```
-TODO: Write CMake file here
+
+## Add a main source code file
+
+Inside the same folder, create a new file named `main.cpp`. This file will serve as the entry point for your project.
+
+```cpp
+#include <nel/misc/types_nl.h>
+#include <nel/misc/app_context.h>
+#include <nel/misc/debug.h>
+
+using namespace std;
+using namespace NLMISC;
+
+// Main game class
+class CMyGame
+{
+public:
+	CMyGame();
+	~CMyGame();
+	void run();
+
+private:
+	// ...
+};
+
+// Initialize game resources
+CMyGame::CMyGame()
+{
+	// Initialize the NeL driver, and other required components here
+	// ...
+}
+
+// Release game resources
+CMyGame::~CMyGame()
+{
+	// Release resources here
+	// ...
+}
+
+// Main loop
+void CMyGame::run()
+{
+	// Implement the main loop here
+	// ...
+}
+
+// Main function
+int main(int argc, char *argv[])
+{
+	// Create the application context
+	CApplicationContext applicationContext;
+
+	// Run the game
+	CMyGame myGame;
+	myGame.run();
+
+	return EXIT_SUCCESS;
+}
 ```
 
-<!-- The program expects to be run from the Snowballs bin directory (it needs a font from the data directory, as well as a bunch of DLLs.)
-
-Using Windows, create a console application in Visual Studio and conform to the helloworld.cpp code below. It is worth noting that if you create a windows app rather than a console app, you will have a number of problems with multiple defined symbols during linking. Make sure that run time type identification is turned on in your build settings.
-
-On Unix systems, you can easily compile the code below with a command similar to this (assuming nel-config is within your $PATH, and pointing to a properly installed NeL):
-
-```
-g++ `nel-config --libs` `nel-config --cflags` helloworld.cpp -o helloworld
-``` -->
-
-From the build folder, using your console terminal, reconfigure CMake with the additional `-DWITH_PERSONAL=ON` build setting.
+From the build folder, using your command line terminal, reconfigure CMake with the additional `-DWITH_PERSONAL=ON` build setting. This will regenerate the build projects.
 
 ```
 cmake -DWITH_PERSONAL=ON ..
@@ -40,92 +104,19 @@ cmake -DWITH_PERSONAL=ON ..
 
 Or use the CMake GUI to add the option.
 
-> TODO: Add image here
-{.is-danger}
+<!-- TODO: Add screenshot here -->
 
-# Add a new C++ source file
-
-Create the following new **hello_world.cpp** source code file in the same folder.
-
-> TODO: Describe what this source file does here
-{.is-danger}
-
-## hello_world.cpp
-
-```
-#include <nel/misc/types_nl.h>
-
-#include <nel/3d/u_driver.h>
-#include <nel/3d/u_text_context.h>
-
-using namespace std;
-using namespace NLMISC;
-using namespace NL3D;
-
-// The 3d driver
-UDriver *Driver = NULL;
-// This variable is used to display text on the screen
-UTextContext *TextContext = NULL;
-// true if you want to exit the main loop
-bool  NeedExit = false;
-
-int main(int argc, char **argv)
-{
-    // Create a driver
-    Driver = UDriver::createDriver();
-    nlassert(Driver);
-
-    // Create the window with config file values
-    Driver->setDisplay(UDriver::CMode(640, 480, 32));
-
-    // Create a Text context for later text rendering
-    TextContext = Driver->createTextContext("data/n019003l.pfb");
-    nlassert(TextContext);
-
-    while ((!NeedExit) && Driver->isActive())
-    {
-        // Clear all buffers
-        Driver->clearBuffers(CRGBA (0, 0, 0));
-
-        // Display a text on the screen
-        TextContext->setHotSpot(UTextContext::TopLeft);
-        TextContext->setColor(CRGBA(255, 255, 255, 255));
-        TextContext->setFontSize(14);
-        TextContext->printfAt(0.01f, 0.99f, "Hello, World!");
-
-        // Swap 3d buffers
-        Driver->swapBuffers();
-
-        // Pump user input messages
-        Driver->EventServer.pump();
-
-        // Manage the keyboard
-        if (Driver->AsyncListener.isKeyDown(KeySHIFT)
-            && Driver->AsyncListener.isKeyDown(KeyESCAPE))
-        {
-            // Shift Escape -> quit
-            NeedExit = true;
-        }
-    }
-}
-```
-
-Regenerate the build projects using CMake from your console terminal, or by clicking **Generate** in the CMake GUI.
-
-```
-cmake ..
-```
+<!-- Previous tutorial goes here -->
 
 # Build and run the project
 
-Open the build project using Visual Studio on Windows and build the solution, or simply run `make` on Linux.
+Open the build project using Visual Studio on Windows and build the solution, or simply run `ninja` on Linux.
 
 Add the **data/n019003l.pfb** font file [from the Snowballs data](https://cdn.ryzom.dev/pub/assets/snowballs-data-20030801.zip) into a new **data** folder in the same folder that holds the **nel_hello_world** executable.
 
-Run the **hello_world** executable. It will open a new window with *"Hello, World!"* printed in the upper left of the screen. You can close it using **SHIFT+ESC**.
+Run the **my_game** executable. It will open a new window with *"Hello, World!"* printed in the upper left of the screen. You can close it using **SHIFT+ESC**.
 
-> TODO: Add screenshot here
-{.is-danger}
+<!-- TODO: Add screenshot here -->
 
 # What's next
 
