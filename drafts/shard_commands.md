@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T02:04:30.548Z
+date: 2023-03-24T02:28:32.134Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -98,6 +98,15 @@ Change a variable of a player: `changeVar <var> <val>`
 * Modifier
 
 ## Skills
+Each skill is listed internally as a shorthand abbreviation. Below are graphs that depict each skill tree to their fullest extent.
+
+**Abbreviation Schema**
+Each abbreviation starts with the letter "S." This simply means "skill."
+
+There are three common suffix that a skill can have. These are "A" for advanced, "E" for expert, or "M" for master. i.e. SCAHBEM  for (**S**kill) **C**rafting **A**rmor **H**eavy **B**oots (**E**xpert) **M**aster.
+
+As you may have noticed, despite being the master skill, which is the final tier, it still contains the expert tag. This is required to maintain proper progression of skill trees. However, not every skill has an "advanced" suffix (like the example shown above), but all trees eventually have an "expert" and "master" tag.
+
 ### Craft
 @startuml
 !pragma layout smetana
@@ -382,6 +391,32 @@ SCR2 -d-> SCR2R
 SCR2R -d-> SCR2RE
 SCR2RE -d-> SCR2REM
 @enduml
+
+**Armor Craft (SCA)**
+- SCAH = Heavy Armor
+- SCAL = Light Armor
+- SCAM = Medium Armor
+- SCAS = Shield/Buckler
+
+**Advanced Tier: Armor Pieces (See Bolded)**
+- SCA***B**: Boots
+- SCA***G**: Gloves
+- SCAH**H**: Helmet (Heavy Armor Only)
+- SCA***P**: Pants
+- SCA***S**: Sleeves
+- SCA***V**: Vest
+
+\*Can apply to any armor.
+
+**Advanced Tier: Other**
+- SCASB: Buckler
+- SCASS: Large Shields
+
+**Jewel Craft (SCJ)**
+
+**Melee Craft (SCM)**
+
+**Range Craft (SCR)**
 
 ### Fight
 
