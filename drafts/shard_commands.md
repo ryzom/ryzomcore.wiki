@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T23:09:18.388Z
+date: 2023-03-24T23:10:46.859Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -22,6 +22,8 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 ```
 
 The required privileges for each command can be adjusted in `code/ryzom/server/data_shard/egs/client_commands_privileges.txt`.
+
+Command implementation can be found under `code/ryzom/server/src/entities_game_service/admin.cpp`.
 
 # Player Management
 ## Character Information
