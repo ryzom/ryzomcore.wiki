@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T00:54:18.703Z
+date: 2023-03-24T01:58:47.165Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -99,143 +99,289 @@ Change a variable of a player: `changeVar <var> <val>`
 
 ## Skills
 ### Craft
-- SC
-- SCA
-- SCAH
-- SCAHB
-- SCAHBE
-- SCAHBEM
-- SCAHG
-- SCAHGE
-- SCAHGEM
-- SCAHH
-- SCAHHE
-- SCAHHEM
-- SCAHP
-- SCAHPE
-- SCAHPEM
-- SCAHS
-- SCAHSE
-- SCAHSEM
-- SCAHV
-- SCAHVE
-- SCAHVEM
-- SCAL
-- SCALB
-- SCALBE
-- SCALBEM
-- SCALG
-- SCALGE
-- SCALGEM
-- SCALP
-- SCALPE
-- SCALPEM
-- SCALS
-- SCALSE
-- SCALSEM
-- SCALV
-- SCALVE
-- SCALVEM
-- SCAM
-- SCAMB
-- SCAMBE
-- SCAMBEM
-- SCAMG
-- SCAMGE
-- SCAMGEM
-- SCAMP
-- SCAMPE
-- SCAMPEM
-- SCAMS
-- SCAMSE
-- SCAMSEM
-- SCAMV
-- SCAMVE
-- SCAMVEM
-- SCAS
-- SCASB
-- SCASBE
-- SCASBEM
-- SCASS
-- SCASSE
-- SCASSEM
-- SCJ
-- SCJA
-- SCJAA
-- SCJAAE
-- SCJAAEM
-- SCJB
-- SCJBA
-- SCJBAE
-- SCJBAEM
-- SCJD
-- SCJDA
-- SCJDAE
-- SCJDAEM
-- SCJE
-- SCJEA
-- SCJEAE
-- SCJEAEM
-- SCJP
-- SCJPA
-- SCJPAE
-- SCJPAEM
-- SCJR
-- SCJRA
-- SCJRAE
-- SCJRAEM
-- SCM
-- SCM1
-- SCM1A
-- SCM1AE
-- SCM1AEM
-- SCM1D
-- SCM1DE
-- SCM1DEM
-- SCM1M
-- SCM1ME
-- SCM1MEM
-- SCM1P
-- SCM1PE
-- SCM1PEM
-- SCM1S
-- SCM1SE
-- SCM1SEM
-- SCM1T
-- SCM1TE
-- SCM1TEM
-- SCM2
-- SCM2A
-- SCM2AE
-- SCM2AEM
-- SCM2M
-- SCM2ME
-- SCM2MEM
-- SCM2P
-- SCM2PE
-- SCM2PEM
-- SCM2S
-- SCM2SE
-- SCM2SEM
-- SCMC
-- SCMCA
-- SCMCAE
-- SCMCAEM
-- SCR
-- SCR1
-- SCR1P
-- SCR1PE
-- SCR1PEM
-- SCR2
-- SCR2A
-- SCR2AE
-- SCR2AEM
-- SCR2L
-- SCR2LE
-- SCR2LEM
-- SCR2R
-- SCR2RE
-- SCR2REM
+@startuml
+!pragma layout smetana
+
+label SC
+label "SCA (Armor)"
+label SCAH
+label SCAHB
+label SCAHBE
+label SCAHBEM
+label SCAHG
+label SCAHGE
+label SCAHGEM
+label SCAHH
+label SCAHHE
+label SCAHHEM
+label SCAHP
+label SCAHPE
+label SCAHPEM
+label SCAHS
+label SCAHSE
+label SCAHSEM
+label SCAHV
+label SCAHVE
+label SCAHVEM
+label SCAL
+label SCALB
+label SCALBE
+label SCALBEM
+label SCALG
+label SCALGE
+label SCALGEM
+label SCALP
+label SCALPE
+label SCALPEM
+label SCALS
+label SCALSE
+label SCALSEM
+label SCALV
+label SCALVE
+label SCALVEM
+label SCAM
+label SCAMB
+label SCAMBE
+label SCAMBEM
+label SCAMG
+label SCAMGE
+label SCAMGEM
+label SCAMP
+label SCAMPE
+label SCAMPEM
+label SCAMS
+label SCAMSE
+label SCAMSEM
+label SCAMV
+label SCAMVE
+label SCAMVEM
+label SCAS
+label SCASB
+label SCASBE
+label SCASBEM
+label SCASS
+label SCASSE
+label SCASSEM
+
+label "SCJ (Jewels)"
+label SCJA
+label SCJAA
+label SCJAAE
+label SCJAAEM
+label SCJB
+label SCJBA
+label SCJBAE
+label SCJBAEM
+label SCJD
+label SCJDA
+label SCJDAE
+label SCJDAEM
+label SCJE
+label SCJEA
+label SCJEAE
+label SCJEAEM
+label SCJP
+label SCJPA
+label SCJPAE
+label SCJPAEM
+label SCJR
+label SCJRA
+label SCJRAE
+label SCJRAEM
+
+label "SCM (Melee)"
+label SCM1
+label SCM1A
+label SCM1AE
+label SCM1AEM
+label SCM1D
+label SCM1DE
+label SCM1DEM
+label SCM1M
+label SCM1ME
+label SCM1MEM
+label SCM1P
+label SCM1PE
+label SCM1PEM
+label SCM1S
+label SCM1SE
+label SCM1SEM
+label SCM1T
+label SCM1TE
+label SCM1TEM
+label SCM2
+label SCM2A
+label SCM2AE
+label SCM2AEM
+label SCM2M
+label SCM2ME
+label SCM2MEM
+label SCM2P
+label SCM2PE
+label SCM2PEM
+label SCM2S
+label SCM2SE
+label SCM2SEM
+label SCMC
+label SCMCA
+label SCMCAE
+label SCMCAEM
+
+label "SCR (Range)"
+label SCR1
+label SCR1P
+label SCR1PE
+label SCR1PEM
+label SCR2
+label SCR2A
+label SCR2AE
+label SCR2AEM
+label SCR2L
+label SCR2LE
+label SCR2LEM
+label SCR2R
+label SCR2RE
+label SCR2REM
+SC -d-> "SCA (Armor)"
+SC -d-> "SCJ (Jewels)"
+SC -d-> "SCM (Melee)"
+SC -d-> "SCR (Range)"
+"SCA (Armor)" -d-> SCAH
+SCAH -d-> SCAHB
+SCAHB -d-> SCAHBE
+SCAHBE -d-> SCAHBEM
+SCAH -d-> SCAHG
+SCAHG -d-> SCAHGE
+SCAHGE -d-> SCAHGEM
+SCAH -d-> SCAHH
+SCAHH -d-> SCAHHE
+SCAHHE -d-> SCAHHEM
+SCAH -d-> SCAHP
+SCAHP -d-> SCAHPE
+SCAHPE -d-> SCAHPEM
+SCAH -d-> SCAHS
+SCAHS -d-> SCAHSE
+SCAHSE -d-> SCAHSEM
+SCAH -d-> SCAHV
+SCAHV -d-> SCAHVE
+SCAHVE -d-> SCAHVEM
+"SCA (Armor)" -----d-> SCAL
+SCAL -d-> SCALB
+SCALB -d-> SCALBE
+SCALBE -d-> SCALBEM
+SCAL -d-> SCALG
+SCALG -d-> SCALGE
+SCALGE -d-> SCALGEM
+SCAL -d-> SCALP
+SCALP -d-> SCALPE
+SCALPE -d-> SCALPEM
+SCAL -d-> SCALS
+SCALS -d-> SCALSE
+SCALSE -d-> SCALSEM
+SCAL -d-> SCALV
+SCALV -d-> SCALVE
+SCALVE -d-> SCALVEM
+"SCA (Armor)" -----d-> SCAM
+SCAM -d-> SCAMB
+SCAMB -d-> SCAMBE
+SCAMBE -d-> SCAMBEM
+SCAM -d-> SCAMG
+SCAMG -d-> SCAMGE
+SCAMGE -d-> SCAMGEM
+SCAM -d-> SCAMP
+SCAMP -d-> SCAMPE
+SCAMPE -d-> SCAMPEM
+SCAM -d-> SCAMS
+SCAMS -d-> SCAMSE
+SCAMSE -d-> SCAMSEM
+SCAM -d-> SCAMV
+SCAMV -d-> SCAMVE
+SCAMVE -d-> SCAMVEM
+"SCA (Armor)" -d-----> SCAS
+SCAS -d-> SCASB
+SCASB -d-> SCASBE
+SCASBE -d-> SCASBEM
+SCAS -d-> SCASS
+SCASS -d-> SCASSE
+SCASSE -d-> SCASSEM
+
+"SCJ (Jewels)" -d-> SCJA
+SCJA -d-> SCJAA
+SCJAA -d-> SCJAAE
+SCJAAE -d-> SCJAAEM
+"SCJ (Jewels)" -d-> SCJB
+SCJB -d-> SCJBA
+SCJBA -d-> SCJBAE
+SCJBAE -d-> SCJBAEM
+"SCJ (Jewels)" -d-> SCJD
+SCJD -d-> SCJDA
+SCJDA -d-> SCJDAE
+SCJDAE -d-> SCJDAEM
+"SCJ (Jewels)" -d-> SCJE
+SCJE -d-> SCJEA
+SCJEA -d-> SCJEAE
+SCJEAE -d-> SCJEAEM
+"SCJ (Jewels)" -d-> SCJP
+SCJP -d-> SCJPA
+SCJPA -d-> SCJPAE
+SCJPAE -d-> SCJPAEM
+"SCJ (Jewels)" -d-> SCJR
+SCJR -d-> SCJRA
+SCJRA -d-> SCJRAE
+SCJRAE -d-> SCJRAEM
+
+"SCM (Melee)" -----d-> SCM1
+SCM1 -d-> SCM1A
+SCM1A -d-> SCM1AE
+SCM1AE -d-> SCM1AEM
+SCM1 -d-> SCM1D
+SCM1D -d-> SCM1DE
+SCM1DE -d-> SCM1DEM
+SCM1 -d-> SCM1M
+SCM1M -d-> SCM1ME
+SCM1ME -d-> SCM1MEM
+SCM1 -d-> SCM1P
+SCM1P -d-> SCM1PE
+SCM1PE -d-> SCM1PEM
+SCM1 -d-> SCM1S
+SCM1S -d-> SCM1SE
+SCM1SE -d-> SCM1SEM
+SCM1 -d-> SCM1T
+SCM1T -d-> SCM1TE
+SCM1TE -d-> SCM1TEM
+"SCM (Melee)" -d-----> SCM2
+SCM2 -d-> SCM2A
+SCM2A -d-> SCM2AE
+SCM2AE -d-> SCM2AEM
+SCM2 -d-> SCM2M
+SCM2M -d-> SCM2ME
+SCM2ME -d-> SCM2MEM
+SCM2 -d-> SCM2P
+SCM2P -d-> SCM2PE
+SCM2PE -d-> SCM2PEM
+SCM2 -d-> SCM2S
+SCM2S -d-> SCM2SE
+SCM2SE -d-> SCM2SEM
+"SCM (Melee)" -d-> SCMC
+SCMC -d-> SCMCA
+SCMCA -d-> SCMCAE
+SCMCAE -d-> SCMCAEM
+
+"SCR (Range)" -d-> SCR1
+SCR1 -d-> SCR1P
+SCR1P -d-> SCR1PE
+SCR1PE -d-> SCR1PEM
+"SCR (Range)" -d-> SCR2
+SCR2 -d-> SCR2A
+SCR2A -d-> SCR2AE
+SCR2AE -d-> SCR2AEM
+SCR2 -d-> SCR2L
+SCR2L -d-> SCR2LE
+SCR2LE -d-> SCR2LEM
+SCR2 -d-> SCR2R
+SCR2R -d-> SCR2RE
+SCR2RE -d-> SCR2REM
+@enduml
 
 ### Fight
 
