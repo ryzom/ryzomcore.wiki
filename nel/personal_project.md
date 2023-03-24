@@ -2,7 +2,7 @@
 title: Set up a Personal Project
 description: 
 published: true
-date: 2023-03-24T10:13:08.145Z
+date: 2023-03-24T10:14:12.067Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-24T10:12:17.136Z
@@ -12,7 +12,7 @@ dateCreated: 2023-03-24T10:12:17.136Z
 
 A very minimal client example can be created that will print the text *"Hello, World!"* in the upper left of the screen.
 
-We will guide you through setting up a personal NeL project, creating an initial main.cpp file, configuring CMake, and initializing the NeL driver to open up a blank window with a basic game loop. After that, you will learn how to create a simple text renderer, render the text, and position it on the screen.
+In this series of tutorials, we will guide you through setting up a personal NeL project, creating an initial main.cpp file, configuring CMake, and initializing the NeL driver to open up a blank window with a basic game loop. After that, you will learn how to create a simple text renderer, render the text, and position it on the screen.
 
 This tutorial assumes you've already succeeded in [building the NeL source code](./).
 
