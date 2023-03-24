@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T21:47:16.324Z
+date: 2023-03-24T21:50:08.385Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -20,6 +20,13 @@ If you want to grant full developer privileges to your account, you can do so by
 ```sql
 UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 ```
+
+# Ryzom Ring Commands
+
+|Command|Privileges|Description|
+|--- |--- |--- |
+|dssTarget|N/A|ask DSS to perform a GM action on the player's target|
+
 
 # changeVar
 
