@@ -2,7 +2,7 @@
 title: Set up a Personal Project
 description: 
 published: true
-date: 2023-03-24T10:12:17.136Z
+date: 2023-03-24T10:13:08.145Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-24T10:12:17.136Z
@@ -131,3 +131,4 @@ ninja
 
 # What's next
 
+In the next part of this tutorial series, you will learn how to write a [main game loop](./main_game_loop).
