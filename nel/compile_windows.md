@@ -2,7 +2,7 @@
 title: Compile NeL using Visual Studio on Windows
 description: 
 published: true
-date: 2023-03-24T09:34:09.615Z
+date: 2023-03-24T09:36:06.701Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:07:33.495Z
@@ -73,4 +73,4 @@ Open the **RyzomCore.sln** file in the **build** folder. Switch to the **Debug**
 
 # Next Steps
 
-* [Create a Hello World sample application](hello_world)
+* [Create a Hello World sample application](./hello_world)
