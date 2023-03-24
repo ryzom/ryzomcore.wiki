@@ -2,11 +2,24 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T03:55:50.967Z
+date: 2023-03-24T21:47:16.324Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
 ---
+
+This reference guide contains a list of shard commands in Ryzom Core, along with their syntax, arguments, and usage for both players and administrators.
+
+To use the commands in-game, make sure your account is flagged with the appropriate privileges. You can then use the following chat commands depending on your target: 
+- On yourself: `/a <Command>` 
+- On your target: `/b <Command>` 
+- On someone else: `/c <TargetName> <Command>`
+
+If you want to grant full developer privileges to your account, you can do so by adding `:DEV:` to the `Privilege` column of your account in the `user` table of your `nel` database. Execute the following SQL query, replacing `UId=1` with your account's actual `UId` value in the database:
+
+```sql
+UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
+```
 
 # changeVar
 
