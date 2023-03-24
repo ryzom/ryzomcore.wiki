@@ -2,7 +2,7 @@
 title: NeL, the Nevrax Library
 description: Game Engine
 published: true
-date: 2023-03-24T10:14:38.930Z
+date: 2023-03-24T10:21:02.135Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:54:30.698Z
@@ -13,7 +13,7 @@ The Nevrax Library (NeL) is an open source game engine. It was originally develo
 # Getting Started
 
 * Compile NeL [using Visual Studio on Windows](compile_windows) or [using GCC on Linux](compile_linux)
-* [Set up a personal project](personal_project) and [write a main game loop](main_game_loop) to [create a Hello World sample application](hello_world)
+* [Set up a new personal project](new_project) and [write a main game loop](main_game_loop) to [create a Hello World sample application](hello_world)
 * [Play the Snowballs demo game](snowballs)
   
 # Documentation
