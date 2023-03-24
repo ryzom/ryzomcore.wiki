@@ -2,7 +2,7 @@
 title: Compile NeL using Visual Studio on Windows
 description: 
 published: true
-date: 2023-03-24T09:33:27.876Z
+date: 2023-03-24T09:33:48.563Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:07:33.495Z
@@ -12,7 +12,7 @@ This guide covers the process of compiling the **NeL engine** using Visual Studi
 
 # Prerequisites
 
-## 3rd Party Libraries
+## Download 3rd Party Libraries
 
 Download and extract the external 3rd party libraries package.
 
