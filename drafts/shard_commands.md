@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T21:55:29.967Z
+date: 2023-03-24T21:59:03.249Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -21,15 +21,7 @@ If you want to grant full developer privileges to your account, you can do so by
 UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 ```
 
-# Ryzom Ring Commands
-
-|Command|Privileges|Description|
-|--- |--- |--- |
-|dssTarget|N/A|ask DSS to perform a GM action on the player's target|
-
-# Commands
-
-## To be sorted
+# Commands (to be sorted)
 
 |Command|Privileges|Description|
 |--- |--- |--- |
@@ -142,7 +134,52 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 |removeMission|DEV:SGM:GM:|Remove a mission of a character|
 |addMission|DEV:SGM:GM:|add a mission to a character|
 
+# Event Commands
 
+|Command|Privileges|Description|
+|--- |--- |--- |
+|eventCreateNpcGroup|DEV:SGM:GM:EM:|Create a npc group|
+|eventNpcGroupScript|DEV:SGM:GM:EM:|Execute a script on an event npc group|
+|eventSetBotName|DEV:SGM:GM:EM:|Set the name of a bot|
+|eventSetBotScale|DEV:SGM:GM:EM:|Set the scale of a bot|
+|eventSetNpcGroupAggroRange|DEV:SGM:GM:EM:|Set the aggro range of a NPC group|
+|eventSetFaunaBotAggroRange|DEV:SGM:GM:EM:|Set the aggro ranges (not hungry, hungry and hunting) of a fauna creature|
+|eventResetFaunaBotAggroRange|DEV:SGM:GM:EM:|Reset the aggro range of a fauna creature to sheet values|
+|eventSetBotCanAggro|DEV:SGM:GM:EM:|Define if a creature can take aggro for another entity|
+|eventSetItemCustomText|DEV:SGM:GM:EM:|Set the custom text of an item. For scroll-like items it's the text displayed in the help window.|
+|eventResetItemCustomText|DEV:SGM:GM:EM:|Reset the custom text of an item to an empty string.|
+|eventSetBotSheet|DEV:SGM:GM:EM:|Changes the sheet of a bot: <.creature sheet>|
+|eventSetBotFaction|DEV:SGM:GM:EM:|Changes the faction of a bot: `<faction name>`|
+|eventSetBotFameByKill|DEV:SGM:GM:EM:|Changes the amount of fame earned for bot faction when killing it: `<fame value>`|
+|eventSetBotURL|DEV:SGM:GM:EM:|Set the url of a bot|
+|eventSetBotURLName|DEV:SGM:GM:EM:|Set the url name of a bot|
+
+# Ryzom Ring Commands
+
+|Command|Privileges|Description|
+|--- |--- |--- |
+|dssTarget|N/A|ask DSS to perform a GM action on the player's target|
+
+# Variables (to be sorted)
+
+|Command|Privileges|Description|
+|--- |--- |--- |
+|Aggro|DEV:SGM:GM:VG:SG:EM:EG:|Mobs can aggro a player?|
+|CreateCharacterStartSkillsValue|DEV:SGM:GM:EM:|Create character start skills, skill point and money|
+|FBT|DEV:SGM:GM:VG:EM:|Is a Focus Beta Tester?|
+|God|DEV:SGM:GM:EM:|God mode, invulnerability|
+|Invulnerable|DEV:SGM:GM:EM:|Invulnerable mode, invulnerability to all|
+|ShowFactionChannels|DEV:SGM:GM:VG:SG:G:|Show faction channel for moderation|
+|HP|DEV:SGM:GM:EM:|Hit points of a player|
+|MaxHP|DEV:SGM:GM:EM:|Max hit points of a bot|
+|Invisible|DEV:SGM:GM:VG:SG:EM:EG:|Invisibility of a player|
+|Money|DEV:SGM:GM:EM:|Money of a player|
+|Name|DEV:SGM:GM:EM:|Name of a player|
+|Position|DEV:SGM:GM:VG:PR:OBSERVER:EM:EG:|Position of a player (in meters) `<posx>,<posy>[,<posz>]] / <bot name> / <player name> / home`|
+|Priv|DEV:|User privilege|
+|PriviledgePVP|DEV:SGM:GM:EM:EG:|Turns PVP on/off on character (blame coder for typo)|
+|RyzomDate|DEV:SGM:GM:|Current ryzom date|
+|RyzomTime|DEV:SGM:GM:|Current ryzom time|
 
 # changeVar
 
