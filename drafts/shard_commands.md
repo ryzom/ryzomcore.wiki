@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T23:36:32.832Z
+date: 2023-03-24T23:38:48.795Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -141,7 +141,7 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 |guildMOTD|N/A|Set the guild message of the day (officer and higher-graded guild members only)|
 |ignoreTells|DEV:SGM:GM:VG:SG:EM:EG:|Ignore incoming tells|
 |infos|DEV:SGM:GM:VG:SG:G:EM:EG:|Give information about the character|
-|killMob|DEV:SGM:GM:EM:EG:|Kill a mob|
+|killMob|DEV:SGM:GM:EM:EG:|Kill the mob that is targeted by the targeted entity <!-- This command is a bit weird, it acts on the target's target --> |
 |learnAllBricks|DEV:SGM:GM:EM:|Learn all possible bricks for a player's skill values|
 |learnAllForagePhrases|DEV:SGM:GM:EM:|Learn all forage phrases starting at a specified index|
 |learnAllPhrases|DEV:SGM:GM:EM:|Learn all possible phrases for a player's skill values|
