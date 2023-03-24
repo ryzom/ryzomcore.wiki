@@ -2,7 +2,7 @@
 title: Create a Hello World sample application
 description: An introduction to NeL programming
 published: true
-date: 2023-03-24T10:03:44.873Z
+date: 2023-03-24T10:06:11.322Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T02:32:57.317Z
@@ -285,11 +285,11 @@ CMyGame::CMyGame()
 
 The window should now remain open until you close it manually.
 
-# Conclusion
+## Source code
 
-At this point, you should have set up a personal NeL project, configured CMake, initialized the NeL 3D driver, opened a blank window, and implemented a basic game loop. You can now build upon this foundation to create more advanced functionality, such as rendering text and 3D shapes, in subsequent parts of the tutorial.
+At this point, you should have set up a personal NeL project, configured CMake, initialized the NeL 3D driver, opened a blank window, and implemented a basic game loop. We will now build upon this foundation to set up the text renderer.
 
-Here's the complete source of the tutorial project at this point.
+Here's the complete source of the tutorial project so far.
 
 ```cpp
 #include <nel/misc/types_nl.h>
