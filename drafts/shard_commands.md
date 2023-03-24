@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T03:51:15.471Z
+date: 2023-03-24T03:55:50.967Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -98,7 +98,7 @@ Change a variable of a player: `changeVar <var> <val>`
 * Modifier
 
 ## Skills
-Each skill is listed internally as a shorthand abbreviation. Below are graphs that depict each skill tree to their fullest extent.
+Each skill is listed internally as a shorthand abbreviation. Below are graphs that depict each skill tree to their fullest extent. They are sorted in alphabetical order from left to right, with numeric characters taking priority.
 
 **Abbreviation Schema**
 Each abbreviation starts with the letter "S." This simply means "skill."
