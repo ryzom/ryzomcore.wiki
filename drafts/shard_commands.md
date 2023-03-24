@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T00:50:36.773Z
+date: 2023-03-24T00:54:18.703Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -239,7 +239,7 @@ Change a variable of a player: `changeVar <var> <val>`
 
 ### Fight
 
-@startum1
+@startuml
 !pragma layout smetana
 
 label SF
