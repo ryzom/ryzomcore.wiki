@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T22:03:44.678Z
+date: 2023-03-24T22:15:06.249Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -21,99 +21,77 @@ If you want to grant full developer privileges to your account, you can do so by
 UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 ```
 
-<!--
+The required privileges for each command can be adjusted in `code/ryzom/server/data_shard/egs/client_commands_privileges.txt`.
 
-Here are some suggested headings to split the table into multiple tables for easier navigation: 
-1. **Player and Guild Management** 
-- addGuildMember, addGuildXp, addSkillPoints, addXPToSkill, changeHairCut, changeMode, changeVar, checkTargetSP, clearEventFaction, clearFriendsList, clearGuildMessage, clearIgnoreList, clearIsFriendOfList, createItemInBag, createItemInInv, createItemInTmpInv, createNamedItemInBag, createFullArmorSet, getEventFaction, giveRespawnPoint, guildInvite, guildMOTD, ignoreTells, infos, killMob, learnAllBricks, learnAllForagePhrases, learnAllPhrases, learnBrick, unlearnBrick, learnPhrase, listGuildMembers, renameGuild, renamePlayer, renamePlayerForEvent, resetPowerFlags, setEventFaction, setGMGuild, setGuildChargePoint, setGuildDescription, setGuildLeader, setGuildMemberGrade, setGuildMessage, setItemSapLoad, setPvPTag, setSkillsToMaxValue, showCSR, showFBT, startEvent, stopEvent, targetInfos, teamInvite, updateGuildMembersList, validateRespawnPoint, setPvpClan, summonPet, allowSummonPet, addFactionAttackableToTarget, savePlayerActiveChar, reloadPlayer 
-2. **Teleportation and Positioning** 
-- addPosFlag, delPosFlag, dismiss, listPosFlags, loadFromPDR, loadFromXML, lPosFlags, teleport, tpPosFlag, farTPPush, farTPReturn 
-3. **Chat and Communication** 
-- broadcast, mute, muteUniverse, motd, universe, unmute, unmuteUniverse 
-4. **Missions and Quests** 
-- failMission, forceTargetToDie, monitorMissions, progressMission, stopMonitorMissions, forceMissionProgress, characterMissionDump, removeMission, addMission 
-5. **Event Management** 
-- displayForageRM, displayInfosOnTarget, dodge, execPhrase, executeSabrinaPhrase, parry, resurrected, root, saveToPDR, saveToXML, setPosFlag, unroot 
-6. **Outpost Management** 
-- outpostBanGuild, outpostBanPlayer, outpostUnbanGuild, outpostUnbanPlayer 
-7. **NPC and Shop Management** 
+# Player Management
+## Character Information
+- infos, targetInfos, displayInfosOnTarget, checkTargetSP, monitorMissions, stopMonitorMissions, characterMissionDump, logXpGain
+
+## Inventory and Items
+- createItemInBag, createItemInInv, createItemInTmpInv, createNamedItemInBag, createFullArmorSet, setItemSapLoad
+
+## Skills and Abilities
+- learnAllBricks, learnAllForagePhrases, learnAllPhrases, learnBrick, unlearnBrick, learnPhrase, setSkillsToMaxValue, addSkillPoints, addXPToSkill
+
+## Teleportation and Movement
+- teleport, tpPosFlag, summon, dismiss, root, unroot
+
+## Muting and Unmuting
+- mute, unmute, muteUniverse, unmuteUniverse, ignoreTells
+
+# Guild Management
+## Guild Information
+- listGuildMembers, getEventFaction
+
+## Guild Members
+- addGuildMember, setGuildLeader, setGuildMemberGrade, guildInvite, updateGuildMembersList
+
+## Guild Settings and Configuration
+- renameGuild, setGuildDescription, setGuildMessage, clearGuildMessage, guildMOTD, setGuildChargePoint, addGuildXp
+
+# Teleportation and Positioning
+- addPosFlag, delPosFlag, dismiss, listPosFlags, loadFromPDR, loadFromXML, lPosFlags, teleport, tpPosFlag, farTPPush, farTPReturn
+
+# Chat and Communication
+- broadcast, mute, muteUniverse, motd, universe, unmute, unmuteUniverse
+
+# Missions and Quests
+- failMission, forceTargetToDie, monitorMissions, progressMission, stopMonitorMissions, forceMissionProgress, characterMissionDump, removeMission, addMission
+
+# Event Management
+- displayForageRM, displayInfosOnTarget, dodge, execPhrase, executeSabrinaPhrase, parry, resurrected, root, saveToPDR, saveToXML, setPosFlag, unroot
+
+|Command|Privileges|Description|
+|--- |--- |--- |
+|eventCreateNpcGroup|DEV:SGM:GM:EM:|Create a npc group|
+|eventNpcGroupScript|DEV:SGM:GM:EM:|Execute a script on an event npc group|
+|eventSetBotName|DEV:SGM:GM:EM:|Set the name of a bot|
+|eventSetBotScale|DEV:SGM:GM:EM:|Set the scale of a bot|
+|eventSetNpcGroupAggroRange|DEV:SGM:GM:EM:|Set the aggro range of a NPC group|
+|eventSetFaunaBotAggroRange|DEV:SGM:GM:EM:|Set the aggro ranges (not hungry, hungry and hunting) of a fauna creature|
+|eventResetFaunaBotAggroRange|DEV:SGM:GM:EM:|Reset the aggro range of a fauna creature to sheet values|
+|eventSetBotCanAggro|DEV:SGM:GM:EM:|Define if a creature can take aggro for another entity|
+|eventSetItemCustomText|DEV:SGM:GM:EM:|Set the custom text of an item. For scroll-like items it's the text displayed in the help window.|
+|eventResetItemCustomText|DEV:SGM:GM:EM:|Reset the custom text of an item to an empty string.|
+|eventSetBotSheet|DEV:SGM:GM:EM:|Changes the sheet of a bot: <.creature sheet>|
+|eventSetBotFaction|DEV:SGM:GM:EM:|Changes the faction of a bot: `<faction name>`|
+|eventSetBotFameByKill|DEV:SGM:GM:EM:|Changes the amount of fame earned for bot faction when killing it: `<fame value>`|
+|eventSetBotURL|DEV:SGM:GM:EM:|Set the url of a bot|
+|eventSetBotURLName|DEV:SGM:GM:EM:|Set the url name of a bot|
+
+# Outpost Management
+- outpostBanGuild, outpostBanPlayer, outpostUnbanGuild, outpostUnbanPlayer
+
+# NPC and Shop Management
 - displayShopSelector
 
-Certainly! Here's a revised version with Player and Guild Management split into more categories: 
-1. Player Management
-- Character Information
-- Inventory and Items
-- Skills and Abilities
-- Teleportation and Movement
-- Muting and Unmuting 
-2. Guild Management
-- Guild Information
-- Guild Members
-- Guild Settings and Configuration
+# Ryzom Ring
 
-Here are the commands organized under the revised categories: 
-1. Player Management 
-- Character Information
-- infos
-- targetInfos
-- displayInfosOnTarget
-- checkTargetSP
-- monitorMissions
-- stopMonitorMissions
-- characterMissionDump
-- logXpGain 
-- Inventory and Items
-- createItemInBag
-- createItemInInv
-- createItemInTmpInv
-- createNamedItemInBag
-- createFullArmorSet
-- setItemSapLoad 
-- Skills and Abilities
-- learnAllBricks
-- learnAllForagePhrases
-- learnAllPhrases
-- learnBrick
-- unlearnBrick
-- learnPhrase
-- setSkillsToMaxValue
-- addSkillPoints
-- addXPToSkill 
-- Teleportation and Movement
-- teleport
-- tpPosFlag
-- summon
-- dismiss
-- root
-- unroot 
-- Muting and Unmuting
-- mute
-- unmute
-- muteUniverse
-- unmuteUniverse
-- ignoreTells 
-2. Guild Management 
-- Guild Information
-- listGuildMembers
-- getEventFaction 
-- Guild Members
-- addGuildMember
-- setGuildLeader
-- setGuildMemberGrade
-- guildInvite
-- updateGuildMembersList 
-- Guild Settings and Configuration
-- renameGuild
-- setGuildDescription
-- setGuildMessage
-- clearGuildMessage
-- guildMOTD
-- setGuildChargePoint
-- addGuildXp
+|Command|Privileges|Description|
+|--- |--- |--- |
+|dssTarget|N/A|ask DSS to perform a GM action on the player's target|
 
--->
-
-# Commands (to be sorted)
+# To be sorted
 
 |Command|Privileges|Description|
 |--- |--- |--- |
@@ -226,34 +204,6 @@ Here are the commands organized under the revised categories:
 |removeMission|DEV:SGM:GM:|Remove a mission of a character|
 |addMission|DEV:SGM:GM:|add a mission to a character|
 
-# Event Commands
-
-|Command|Privileges|Description|
-|--- |--- |--- |
-|eventCreateNpcGroup|DEV:SGM:GM:EM:|Create a npc group|
-|eventNpcGroupScript|DEV:SGM:GM:EM:|Execute a script on an event npc group|
-|eventSetBotName|DEV:SGM:GM:EM:|Set the name of a bot|
-|eventSetBotScale|DEV:SGM:GM:EM:|Set the scale of a bot|
-|eventSetNpcGroupAggroRange|DEV:SGM:GM:EM:|Set the aggro range of a NPC group|
-|eventSetFaunaBotAggroRange|DEV:SGM:GM:EM:|Set the aggro ranges (not hungry, hungry and hunting) of a fauna creature|
-|eventResetFaunaBotAggroRange|DEV:SGM:GM:EM:|Reset the aggro range of a fauna creature to sheet values|
-|eventSetBotCanAggro|DEV:SGM:GM:EM:|Define if a creature can take aggro for another entity|
-|eventSetItemCustomText|DEV:SGM:GM:EM:|Set the custom text of an item. For scroll-like items it's the text displayed in the help window.|
-|eventResetItemCustomText|DEV:SGM:GM:EM:|Reset the custom text of an item to an empty string.|
-|eventSetBotSheet|DEV:SGM:GM:EM:|Changes the sheet of a bot: <.creature sheet>|
-|eventSetBotFaction|DEV:SGM:GM:EM:|Changes the faction of a bot: `<faction name>`|
-|eventSetBotFameByKill|DEV:SGM:GM:EM:|Changes the amount of fame earned for bot faction when killing it: `<fame value>`|
-|eventSetBotURL|DEV:SGM:GM:EM:|Set the url of a bot|
-|eventSetBotURLName|DEV:SGM:GM:EM:|Set the url name of a bot|
-
-# Ryzom Ring Commands
-
-|Command|Privileges|Description|
-|--- |--- |--- |
-|dssTarget|N/A|ask DSS to perform a GM action on the player's target|
-
-# Variables (to be sorted)
-
 |Command|Privileges|Description|
 |--- |--- |--- |
 |Aggro|DEV:SGM:GM:VG:SG:EM:EG:|Mobs can aggro a player?|
@@ -272,6 +222,18 @@ Here are the commands organized under the revised categories:
 |PriviledgePVP|DEV:SGM:GM:EM:EG:|Turns PVP on/off on character (blame coder for typo)|
 |RyzomDate|DEV:SGM:GM:|Current ryzom date|
 |RyzomTime|DEV:SGM:GM:|Current ryzom time|
+
+---
+---
+---
+---
+
+MOVE THE FOLLOWING TO NEW PAGES SPECIFIC FOR PARAMETERS
+
+---
+---
+---
+---
 
 # changeVar
 
