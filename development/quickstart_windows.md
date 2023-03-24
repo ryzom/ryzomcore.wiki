@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2023-03-24T09:18:57.547Z
+date: 2023-03-24T09:19:08.346Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -41,7 +41,7 @@ Download the following three archives, and extract as specified.
 
 ## Optional
 
-<!-- Synchronize with https://wiki.ryzom.dev/e/en/nel/compile_windows -->
+<!-- Synchronize partially with https://wiki.ryzom.dev/e/en/nel/compile_windows -->
 
 * For updating and contributing to the code and asset repositories:
   * **Git**: https://www.sourcetreeapp.com/ or https://community.chocolatey.org/packages/git
