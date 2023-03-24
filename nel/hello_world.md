@@ -2,12 +2,13 @@
 title: Create a Hello World sample application
 description: An introduction to NeL programming
 published: true
-date: 2023-03-24T10:12:20.422Z
+date: 2023-03-24T10:13:42.471Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T02:32:57.317Z
 ---
 
+Bla bla goes here.
 
 # Basic game loop
 
