@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T23:34:47.984Z
+date: 2023-03-24T23:36:11.244Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -230,8 +230,9 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 |removeMission|DEV:SGM:GM:|Remove a mission from a character|
 |addMission|DEV:SGM:GM:|Add a mission to a character|
 
+<!-- The following are variables, but they really work the same as commands, just the parameter is optional and will change the variable if set. -->
 
-|Command|Privileges|Description|
+|Variable|Privileges|Description|
 |:----|:----|:----|
 |Aggro|DEV:SGM:GM:VG:SG:EM:EG:|Enable or disable mob aggro for a player|
 |CreateCharacterStartSkillsValue|DEV:SGM:GM:EM:|Get or set the starting skill values, skill points, and money for a character creation|
