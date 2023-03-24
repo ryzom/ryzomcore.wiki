@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-01T05:14:02.390Z
+date: 2023-03-24T00:40:02.367Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -239,53 +239,103 @@ Change a variable of a player: `changeVar <var> <val>`
 
 ### Fight
 
-- SF
-- SFM
-- SFM1
-- SFM1B
-- SFM1BM
-- SFM1BMM
-- SFM1BS
-- SFM1BSM
-- SFM1P
-- SFM1PS
-- SFM1PSM
-- SFM1S
-- SFM1SA
-- SFM1SAM
-- SFM1SS
-- SFM1SSM
-- SFM2
-- SFM2B
-- SFM2BM
-- SFM2BMM
-- SFM2P
-- SFM2PP
-- SFM2PPM
-- SFM2S
-- SFM2SA
-- SFM2SAM
-- SFM2SS
-- SFM2SSM
-- SFMC
-- SFMCA
-- SFMCAD
-- SFMCADM
-- SFMCAH
-- SFMCAHM
-- SFR
-- SFR1
-- SFR1A
-- SFR1AP
-- SFR1APM
-- SFR2
-- SFR2A
-- SFR2AA
-- SFR2AAM
-- SFR2AL
-- SFR2ALM
-- SFR2AR
-- SFR2ARM
+@startum1
+!pragma layout smetana
+
+label SF
+label SFM
+label SFM1
+label SFM1B
+label SFM1BM
+label SFM1BMM
+label SFM1BS
+label SFM1BSM
+label SFM1P
+label SFM1PS
+label SFM1PSM
+label SFM1S
+label SFM1SA
+label SFM1SAM
+label SFM1SS
+label SFM1SSM
+label SFM2
+label SFM2B
+label SFM2BM
+label SFM2BMM
+label SFM2P
+label SFM2PP
+label SFM2PPM
+label SFM2S
+label SFM2SA
+label SFM2SAM
+label SFM2SS
+label SFM2SSM
+label SFMC
+label SFMCA
+label SFMCAD
+label SFMCADM
+label SFMCAH
+label SFMCAHM
+label SFR
+label SFR1
+label SFR1A
+label SFR1AP
+label SFR1APM
+label SFR2
+label SFR2A
+label SFR2AA
+label SFR2AAM
+label SFR2AL
+label SFR2ALM
+label SFR2AR
+label SFR2ARM
+SF -d-> SFM
+SFM -d-> SFM1
+SFM1 -d-> SFM1B
+SFM1B -d-> SFM1BM
+SFM1BM -d-> SFM1BMM
+SFM1B -d-> SFM1BS
+SFM1BS -d-> SFM1BSM
+SFM1 -d-> SFM1P
+SFM1P -d-> SFM1PS
+SFM1PS -d-> SFM1PSM
+SFM1 -d-> SFM1S
+SFM1S -d-> SFM1SA
+SFM1SA -d-> SFM1SAM
+SFM1S -d-> SFM1SS
+SFM1S -d-> SFM1SSM
+SFM -d-> SFM2
+SFM2 -d-> SFM2B
+SFM2B -d-> SFM2BM
+SFM2BM -d-> SFM2BMM
+SFM2 -d-> SFM2P
+SFM2P -d-> SFM2PP
+SFM2PP -d-> SFM2PPM
+SFM2 -d-> SFM2S
+SFM2S -d-> SFM2SA
+SFM2SA -d-> SFM2SAM
+SFM2S -d-> SFM2SS
+SFM2SS -d-> SFM2SSM
+SFM -d-> SFMC
+SFMC -d-> SFMCA
+SFMCA -d-> SFMCAD
+SFMCAD -d-> SFMCADM
+SFMCA -d-> SFMCAH
+SFMCAH -d-> SFMCAHM
+SF -d-> SFR
+SFR -d-> SFR1
+SFR1 -d-> SFR1A
+SFR1A -d-> SFR1AP
+SFR1AP -d-> SFR1APM
+SFR -d-> SFR2
+SFR2 -d-> SFR2A
+SFR2A -d-> SFR2AA
+SFR2AA -d-> SFR2AAM
+SFR2A -d-> SFR2AL
+SFR2AL -d-> SFR2ALM
+SFR2A -d-> SFR2AR
+SFR2AR -d-> SFR2ARM
+@endum1
 
 ### Harvest
 
