@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T23:18:23.745Z
+date: 2023-03-24T23:34:17.324Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -123,115 +123,126 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 |createNamedItemInBag|DEV:SGM:|Create a named item and put it in the player's bag|
 |createFullArmorSet|DEV:SGM:GM:EM:|Create and equip a player with a chosen full armor set, specifying the race (fyros/matis/zorai/tryker), type (light/medium/heavy) and quality|
 
-
 |Command|Privileges|Description|
-|--- |--- |--- |
-|delPosFlag|DEV:SGM:GM:EM:|Delete a position flag: `<flag name>`|
-|dismiss|DEV:SGM:GM:VG:SG:EM:EG:|Teleport a player back to its former position (before last call to summonPlayer): `<player name>`|
-|displayForageRM|DEV:SGM:GM:EM:|Display forageable raw materials near by or at the exact position of a player: `<exactPos=1> <extendedInfo=0>`|
-|displayInfosOnTarget|DEV:SGM:GM:EM:|Display infos on entity target|
+|:----|:----|:----|
+|delPosFlag|DEV:SGM:GM:EM:|Delete a position flag|
+|dismiss|DEV:SGM:GM:VG:SG:EM:EG:|Teleport a player back to their former position (before the last call to summonPlayer)|
+|displayForageRM|DEV:SGM:GM:EM:|Display forageable raw materials near the player or at a specified position|
+|displayInfosOnTarget|DEV:SGM:GM:EM:|Display information about the entity target|
 |dodge|N/A|Set the defense mode to dodge|
-|execPhrase|DEV:SGM:GM:|Execute a phrase with given bricks: `<cyclic 0/1> [<brick ids>...]`|
-|executeSabrinaPhrase|DEV:SGM:GM:|Execute a sabrina phrase: `<cyclic 0/1> <phraseId>`|
-|failMission|DEV:SGM:GM:|Force mission failure: `<mission idx>`|
-|forceTargetToDie|DEV:SGM:GM:|Force entity target to die|
-|getEventFaction|DEV:SGM:GM:|Get the event faction of player: `<player name>`|
-|giveRespawnPoint|DEV:SGM:GM:|Give a respawn  point to a player: `<respawn point name>`|
-|guildInvite|N/A|Send a guild invite to a player character without distance constrainte|
-|guildMOTD|N/A|Set the guild message of the day, command effective only for officer and more graded guild members|
-|ignoreTells|DEV:SGM:GM:VG:SG:EM:EG:|Ignore incoming tell: `<0/false/1/true>`|
-|infos|DEV:SGM:GM:VG:SG:G:EM:EG:|Give info on character (GodMode, Invisible...)|
-|killMob|DEV:SGM:GM:EM:EG:|Kill a mob (/b killMob)|
-|learnAllBricks|DEV:SGM:GM:EM:|Specified player learns all possible bricks for his skill values|
-|learnAllForagePhrases|DEV:SGM:GM:EM:|Learn all forage phrases, begin at specified index: `<index>`|
-|learnAllPhrases|DEV:SGM:GM:EM:|Specified player learns all possible phrases for his skill values|
-|learnBrick|DEV:SGM:GM:EM:|Specified player learns given brick: `<brick sheet>`|
-|unlearnBrick|DEV:SGM:GM:EM:|Specified player unlearns given brick: `<brick sheet>`|
-|learnPhrase|DEV:SGM:GM:EM:|Specified player learns a phrase and set it at index knownPhraseIndex: `<phrase Sheet>`|
-|listGuildMembers|DEV:SGM:GM:EM:|Display guild members list: `<guild name>`|
-|listPosFlags|DEV:SGM:GM:VG:SG:G:EM:EG:|List position flags (long format): `[<radius in meters>]`|
-|loadFromPDR|DEV:SGM:|Load a character from a binary PDR file: `<file name>`|
-|loadFromXML|DEV:SGM:|Load a character from an XML file: `<file name>`|
-|logXpGain|DEV:SGM:GM:|Log or not xp gain infos for specified player: `<on/off>`|
-|lPosFlags|DEV:SGM:GM:VG:SG:G:EM:EG:|List position flags (short format): `[<radius in meters>]`|
-|monitorMissions|DEV:SGM:GM:|Monitor missions of the given player: `<player name>`|
-|motd|DEV:SGM:GM:VG:|Set the current message of the day: `<message to be displayed>`|
-|mute|DEV:SGM:GM:EM:VG:SG:|Mute a user: `<player name> <duration>`|
-|muteUniverse|DEV:SGM:GM:EM:VG:SG:|Mute the universe channel: `<duration>`|
-|outpostBanGuild|DEV:SGM:GM:EM:|Ban a guild for an outpost conflit: `<outpost_id> <guild_name> [<all/atk/def>]`|
-|outpostBanPlayer|DEV:SGM:GM:EM:|Ban a character for an outpost conflit: `<outpost_id> <eid> [<all/atk/def>]`|
-|outpostUnbanGuild|DEV:SGM:GM:EM:|Unban a guild for an outpost conflit: `<outpost_id> <guild_name> [<all/atk/def>]`|
-|outpostUnbanPlayer|DEV:SGM:GM:EM:|Unban a character for an outpost conflit: `<outpost_id> <eid> [<all/atk/def>]`|
-|parry|N/A|Set the defense mode to parry|
-|progressMission|DEV:SGM:GM:|Force mission progression: `<mission idx> [repeat]`|
-|renameGuild|DEV:SGM:GM:EM:|Rename a guild: `<guild name> <new guild name>`|
-|renamePlayer|:DEV:SGM:GM:EM:|Rename a player: `<player name> <new playerName>`|
-|renamePlayerForEvent|DEV:SGM:EM:EG:|Rename a player temporarily for an event: `<player name> <new playerName>`|
-|resetPowerFlags|DEV:SGM:GM:|Reset the ineffective aura and the power flags for given character|
-|respawnAfterDeath|N/A|Respawn after death at re-spawn point name, it must be valid (validated by PC and usable): `<Respawn idx>`|
-|resurrected|N/A|Another PC resurrect PC by giving some energy: `<Hp> <Sta> <Sap> <Focus>`|
-|root|DEV:SGM:GM:EM:VG:SG:|Root a player: `<player name> <time in seconds>`|
-|saveToPDR|DEV:SGM:|Save a character to a binary PDR file: `<file name>`|
-|saveToXML|DEV:SGM:|Save a character to an XML file: `<file name>`|
-|setEventFaction|DEV:SGM:GM:|Set the event faction of player: `<player name> <event faction>`|
-|setGMGuild|DEV:SGM:GM:|Set the current GM guild|
-|setGuildChargePoint|DEV:SGM:GM:EM:|Set the charge points of a guild: `<guild name> <points>`|
-|setGuildDescription|DEV:SGM:GM:EM:|Set a guild description: `<guild name> <new guild description>`|
-|setGuildLeader|DEV:SGM:GM:EM:|Set the leader of a guild: `<guild name> <member name>`|
-|setGuildMemberGrade|DEV:SGM:GM:EM:|Set the grade of a guild member: `<guild name> <member name> <grade = Member/Officer/HighOfficer/Leader>`|
-|setGuildMessage|N/A|Set the guild message of the day: `<message>`|
-|setItemSapLoad|DEV:SGM:GM:EM:|Set an item sap load: `<slot index in bag (starts at 0)> <float value>`|
-|setPosFlag|DEV:SGM:GM:EM|Set a position flag: `<flag name>`|
-|setPvPTag|N/A|Set player character PvP tag to true or false|
-|setSkillsToMaxValue|DEV:SGM:GM:EM:|Set player skills to max value|
-|showCSR|DEV:SGM:GM:VG:SG:G:EM:EG:|Show CSR title if the player is a CSR|
-|showFBT|DEV:SGM:GM:EM:|Show Focus Beta Tester title if the player is a FBT|
-|startEvent|DEV:SGM:GM:|Start an event with the given name: `<event name>`|
-|stopEvent|DEV:SGM:GM:EM:|Stop previous started event|
-|stopMonitorMissions|DEV:SGM:GM:|Stop monitoring missions of the given player|
-|summon|DEV:SGM:GM:VG:SG:EM:|Summon a player in front of the CSR: `<player name>`|
-|targetInfos|DEV:SGM:GM:EM:|Give infos on the target|
-|teamInvite|N/A|Send a team invite to a player character|
-|teleport|DEV:SGM:GM:VG:SG:G:OBSERVER:EM:EG:|Teleport the CSR in front of a player: `<player name>`|
-|tpPosFlag|DEV:SGM:GM:VG:SG:G:EM:EG:|Teleport a player to a position flag: `<flag name>`|
-|universe|DEV:SGM:GM:EM:|Chat in universe mode: `<boolean>`|
-|unmute|DEV:SGM:GM:EM:VG:SG:|Unmute a user: `<player name>`|
-|unmuteUniverse|DEV:SGM:GM:EM:VG:SG:|Unmute the universe channel|
-|unroot|DEV:SGM:GM:EM:VG:SG:|Stop rooting a player: `<player name>`|
-|updateGuildMembersList|DEV:SGM:GM:|update guild members list on members clients: `<guild name>`|
-|validateRespawnPoint|N/A|Validate re-spawn point: `<Re-spawn point idx>`|
-|setPvpClan|DEV:|choose a clan for pvp|
-|summonPet|N/A|player can summon it's pet one time only|
-|allowSummonPet|DEV:SGM:GM:|autorize player to summon it's pet one time per pet|
-|displayShopSelector|DEV:SGM:|display shop selector for a NPC|
-|addFactionAttackableToTarget|DEV:|add attackable possibility for player on target for specified faction|
-|forceMissionProgress|DEV:|force mission step progression (for debug purpose only)|
-|savePlayerActiveChar|DEV:SGM:|save immediatly a player active char, a specific filename can enter for backup a character in specific situation/context|
-|reloadPlayer|DEV:SGM:|set next filename used for loading a character (must be offline and log later) or relaod an online character to previous backup or with a specified filename.|
-|farTPPush|DEV:SGM:GM:VG:SG:|used to tp on a specific session|
-|farTPReturn|DEV:SGM:GM:VG:SG:|used to tp back to your previous session|
-|characterMissionDump|DEV:SGM:GM:|Dump mission list for a character|
-|removeMission|DEV:SGM:GM:|Remove a mission of a character|
-|addMission|DEV:SGM:GM:|add a mission to a character|
+|execPhrase|DEV:SGM:GM:|Execute a phrase with given bricks|
+|executeSabrinaPhrase|DEV:SGM:GM:|Execute a Sabrina phrase|
+|failMission|DEV:SGM:GM:|Force a mission to fail|
+|forceTargetToDie|DEV:SGM:GM:|Force the entity target to die|
+|getEventFaction|DEV:SGM:GM:|Get the event faction of a player|
+|giveRespawnPoint|DEV:SGM:GM:|Give a respawn point to a player|
+|guildInvite|N/A|Send a guild invite to a player character without distance constraint|
+|guildMOTD|N/A|Set the guild message of the day (officer and higher-graded guild members only)|
+|ignoreTells|DEV:SGM:GM:VG:SG:EM:EG:|Ignore incoming tells|
+|infos|DEV:SGM:GM:VG:SG:G:EM:EG:|Give information about the character|
+|killMob|DEV:SGM:GM:EM:EG:|Kill a mob|
+|learnAllBricks|DEV:SGM:GM:EM:|Learn all possible bricks for a player's skill values|
+|learnAllForagePhrases|DEV:SGM:GM:EM:|Learn all forage phrases starting at a specified index|
+|learnAllPhrases|DEV:SGM:GM:EM:|Learn all possible phrases for a player's skill values|
+|learnBrick|DEV:SGM:GM:EM:|Learn a given brick|
+|unlearnBrick|DEV:SGM:GM:EM:|Unlearn a given brick|
+|learnPhrase|DEV:SGM:GM:EM:|Learn a phrase and set it at the specified index knownPhraseIndex|
+|listGuildMembers|DEV:SGM:GM:EM:|Display a list of guild members|
+|listPosFlags|DEV:SGM:GM:VG:SG:G:EM:EG:|List position flags|
+|loadFromPDR|DEV:SGM:|Load a character from a binary PDR file|
+|loadFromXML|DEV:SGM:|Load a character from an XML file|
 
 |Command|Privileges|Description|
-|--- |--- |--- |
-|Aggro|DEV:SGM:GM:VG:SG:EM:EG:|Mobs can aggro a player?|
-|CreateCharacterStartSkillsValue|DEV:SGM:GM:EM:|Create character start skills, skill point and money|
-|FBT|DEV:SGM:GM:VG:EM:|Is a Focus Beta Tester?|
-|God|DEV:SGM:GM:EM:|God mode, invulnerability|
-|Invulnerable|DEV:SGM:GM:EM:|Invulnerable mode, invulnerability to all|
-|ShowFactionChannels|DEV:SGM:GM:VG:SG:G:|Show faction channel for moderation|
-|HP|DEV:SGM:GM:EM:|Hit points of a player|
-|MaxHP|DEV:SGM:GM:EM:|Max hit points of a bot|
-|Invisible|DEV:SGM:GM:VG:SG:EM:EG:|Invisibility of a player|
-|Money|DEV:SGM:GM:EM:|Money of a player|
-|Name|DEV:SGM:GM:EM:|Name of a player|
-|Position|DEV:SGM:GM:VG:PR:OBSERVER:EM:EG:|Position of a player (in meters) `<posx>,<posy>[,<posz>]] / <bot name> / <player name> / home`|
-|Priv|DEV:|User privilege|
-|PriviledgePVP|DEV:SGM:GM:EM:EG:|Turns PVP on/off on character (blame coder for typo)|
-|RyzomDate|DEV:SGM:GM:|Current ryzom date|
-|RyzomTime|DEV:SGM:GM:|Current ryzom time|
+|:----|:----|:----|
+|logXpGain|DEV:SGM:GM:|Toggle whether to log xp gain infos for the specified player on or off|
+|lPosFlags|DEV:SGM:GM:VG:SG:G:EM:EG:|List position flags in short format within an optional radius|
+|monitorMissions|DEV:SGM:GM:|Monitor missions of the given player|
+|motd|DEV:SGM:GM:VG:|Set the current message of the day|
+|mute|DEV:SGM:GM:EM:VG:SG:|Mute a user for a specified duration|
+|muteUniverse|DEV:SGM:GM:EM:VG:SG:|Mute the universe channel for a specified duration|
+|outpostBanGuild|DEV:SGM:GM:EM:|Ban a guild for an outpost conflict for a specific duration|
+|outpostBanPlayer|DEV:SGM:GM:EM:|Ban a character for an outpost conflict for a specific duration|
+|outpostUnbanGuild|DEV:SGM:GM:EM:|Unban a guild for an outpost conflict|
+|outpostUnbanPlayer|DEV:SGM:GM:EM:|Unban a character for an outpost conflict|
+|parry|N/A|Set the defense mode to parry|
+|progressMission|DEV:SGM:GM:|Force mission progression with an optional repeat count|
+|renameGuild|DEV:SGM:GM:EM:|Rename a guild|
+|renamePlayer|DEV:SGM:GM:EM:|Rename a player|
+|renamePlayerForEvent|DEV:SGM:EM:EG:|Temporarily rename a player for an event|
+
+|Command|Privileges|Description|
+|:----|:----|:----|
+|resetPowerFlags|DEV:SGM:GM:|Reset the ineffective aura and power flags for a character|
+|respawnAfterDeath|N/A|Respawn after death at a valid re-spawn point|
+|resurrected|N/A|Resurrect a player by giving them some energy|
+|root|DEV:SGM:GM:EM:VG:SG:|Root a player for a certain amount of time|
+|saveToPDR|DEV:SGM:|Save a character to a binary PDR file|
+|saveToXML|DEV:SGM:|Save a character to an XML file|
+|setEventFaction|DEV:SGM:GM:|Set the event faction of a player|
+|setGMGuild|DEV:SGM:GM:|Set the current GM guild|
+|setGuildChargePoint|DEV:SGM:GM:EM:|Set the charge points of a guild|
+|setGuildDescription|DEV:SGM:GM:EM:|Set the description of a guild|
+|setGuildLeader|DEV:SGM:GM:EM:|Set the leader of a guild|
+|setGuildMemberGrade|DEV:SGM:GM:EM:|Set the grade of a guild member|
+|setGuildMessage|N/A|Set the guild message of the day|
+
+|Command|Privileges|Description|
+|:----|:----|:----|
+|setItemSapLoad|DEV:SGM:GM:EM:|Set an item's sap load|
+|setPosFlag|DEV:SGM:GM:EM:|Set a position flag|
+|setPvPTag|N/A|Set a player character's PvP tag to true or false|
+|setSkillsToMaxValue|DEV:SGM:GM:EM:|Set a player's skills to their maximum value|
+|showCSR|DEV:SGM:GM:VG:SG:G:EM:EG:|Show the CSR title if the player is a CSR|
+|showFBT|DEV:SGM:GM:EM:|Show the Focus Beta Tester title if the player is an FBT|
+|startEvent|DEV:SGM:GM:|Start an event with the given name|
+|stopEvent|DEV:SGM:GM:EM:|Stop a previously started event|
+|stopMonitorMissions|DEV:SGM:GM:|Stop monitoring missions for the given player|
+|summon|DEV:SGM:GM:VG:SG:EM:|Summon a player in front of the CSR|
+|targetInfos|DEV:SGM:GM:EM:|Display information on the target|
+|teamInvite|N/A|Send a team invite to a player character|
+|teleport|DEV:SGM:GM:VG:SG:G:OBSERVER:EM:EG:|Teleport the CSR in front of a player|
+|tpPosFlag|DEV:SGM:GM:VG:SG:G:EM:EG:|Teleport a player to a position flag|
+
+|Command|Privileges|Description|
+|:----|:----|:----|
+|universe|DEV:SGM:GM:EM:|Enable or disable universe chat mode|
+|unmute|DEV:SGM:GM:EM:VG:SG:|Unmute a muted user|
+|unmuteUniverse|DEV:SGM:GM:EM:VG:SG:|Unmute the universe channel|
+|unroot|DEV:SGM:GM:EM:VG:SG:|Stop rooting a player|
+|updateGuildMembersList|DEV:SGM:GM:|Update the guild member list for members|
+|validateRespawnPoint|N/A|Validate a respawn point for a player|
+|setPvpClan|DEV:|Choose a clan for player versus player combat|
+|summonPet|N/A|Allow a player to summon their pet once|
+|allowSummonPet|DEV:SGM:GM:|Authorize a player to summon their pet once per pet|
+|displayShopSelector|DEV:SGM:|Display a shop selector for a non-playable character|
+|addFactionAttackableToTarget|DEV:|Add the possibility for a player to attack the target for a specified faction|
+|forceMissionProgress|DEV:|Force mission step progression (for debug purposes only)|
+|savePlayerActiveChar|DEV:SGM:|Save a player's active character with a specified filename for backup in a specific situation or context|
+|reloadPlayer|DEV:SGM:|Set the next filename used for loading a character (must be offline and logged in later) or reload an online character to a previous backup or with a specified filename|
+|farTPPush|DEV:SGM:GM:VG:SG:|Teleport to a specific session|
+|farTPReturn|DEV:SGM:GM:VG:SG:|Teleport back to the previous session|
+|characterMissionDump|DEV:SGM:GM:|Dump the mission list for a character|
+|removeMission|DEV:SGM:GM:|Remove a mission from a character|
+|addMission|DEV:SGM:GM:|Add a mission to a character|
+
+|Command|Privileges|Description|
+|:----|:----|:----|
+|Aggro|DEV:SGM:GM:VG:SG:EM:EG:|Enable or disable mob aggro for a player|
+|CreateCharacterStartSkillsValue|DEV:SGM:GM:EM:|Get or set the starting skill values, skill points, and money for a character creation|
+|FBT|DEV:SGM:GM:VG:EM:|Set or unset a player as a Focus Beta Tester|
+|God|DEV:SGM:GM:EM:|Enable or disable God mode, which makes a player invulnerable to normal attacks|
+|Invulnerable|DEV:SGM:GM:EM:|Enable or disable invulnerability to all attacks|
+|ShowFactionChannels|DEV:SGM:GM:VG:SG:G:|Get or set whether to show or hide faction channels for moderation|
+|HP|DEV:SGM:GM:EM:|Get or set the current hit points of a player|
+|MaxHP|DEV:SGM:GM:EM:|Get or set the maximum hit points of a bot|
+|Invisible|DEV:SGM:GM:VG:SG:EM:EG:|Get or set whether a player is invisible or visible to others|
+|Money|DEV:SGM:GM:EM:|Get or set the amount of money a player has|
+|Name|DEV:SGM:GM:EM:|Get or set the name of a player|
+|Position|DEV:SGM:GM:VG:PR:OBSERVER:EM:EG:|Get or set the position of a player or bot, or teleport a player to their home location|
+|Priv|DEV:|Get or set the privilege level of a user|
+|PriviledgePVP|DEV:SGM:GM:EM:EG:|Enable or disable PVP on a character|
+|RyzomDate|DEV:SGM:GM:|Get the current Ryzom date|
+|RyzomTime|DEV:SGM:GM:|Get the current Ryzom time.
 
 ---
 ---
