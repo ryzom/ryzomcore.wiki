@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2023-03-08T10:52:29.245Z
+date: 2023-03-24T09:16:36.668Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -27,7 +27,7 @@ Download the following three archives, and extract as specified.
 ## 3rd Party Libraries (Required)
 
 ### Precompiled using Visual Studio 2022
-* **Source**: https://cdn.ryzom.dev/core/2022q2_external_v143_x64_src.7z *(1.29 GiB)*
+* **Source**: *(Optional)* https://cdn.ryzom.dev/core/2022q2_external_v143_x64_src.7z *(1.29 GiB)*
   * Extract to **C:\\2022q2_external_v143_x64_src**
 * **Binaries and Debug Symbols**: https://cdn.ryzom.dev/core/2022q2_external_v143_x64.7z *(1.31 GiB)*
   * Extract to **C:\\2022q2_external_v143_x64**
