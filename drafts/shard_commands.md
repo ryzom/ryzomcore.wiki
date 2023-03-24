@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T03:29:00.809Z
+date: 2023-03-24T03:47:48.917Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -107,7 +107,7 @@ There are three common suffix that a skill can have. These are "A" for advanced,
 
 As you may have noticed, despite being the master skill, which is the final tier, it still contains the expert tag. This is required to maintain proper progression of skill trees. However, not every skill has an "advanced" suffix, instead being replaced by another descriptor such as "Boots," as shown in the above example. Regardless, all trees eventually have an "expert\*" and "master" tag.
 
-\*Except Close Combat and the Range trees within the Fight tree. They split at the expert tier instead of advanced.
+\*Except the Fight tree in general. They split at the advanced *and* the expert tier.
 
 ### Craft
 @startuml
@@ -556,18 +556,21 @@ SFR2AR -d-> SFR2ARM
 
 **Melee Fight (SFM)**
 - SFM1: 1H Melee
+- SFM2: 2H Melee
+- SFMC: Close Combat
+
+*.:Advanced Tier*
 - SFM1B: 1H Smashing
 - SFM1P: 1H Piercing
 - SFM1S: 1H Slashing
 
-- SFM2: 2H Melee
 - SFM2B: 2H Smashing
 - SFM2P: 2H Piercing
 - SFM2S: 2H Slashing
 
-- SFMC: Close Combat
+- SFMCA: Advanced Close Combat
 
-*.:Advanced Tier*
+*.:Expert Tier*
 - SFM1BM: 1H Mace
 - SFM1BS: Staff
 - SFM1PS: Spear
@@ -577,9 +580,6 @@ SFR2AR -d-> SFR2ARM
 - SFM2PP: Pike
 - SFM2SA: 2H Axe
 - SFM2SS: 2H Sword
-- SFMCA: Advanced Close Combat
-
-*.:Expert Tier*
 - SFMCAD: Daggers
 - SFMCAH: Hand to Hand
 
