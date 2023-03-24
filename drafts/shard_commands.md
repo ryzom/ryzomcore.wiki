@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-24T23:02:42.112Z
+date: 2023-03-24T23:03:57.742Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -29,6 +29,11 @@ The required privileges for each command can be adjusted in `code/ryzom/server/d
 
 ## Inventory and Items
 - createItemInBag, createItemInInv, createItemInTmpInv, createNamedItemInBag, createFullArmorSet, setItemSapLoad
+
+| Command | Arguments | Privileges | Description |
+| --- | --- | --- | --- |
+|eventSetItemCustomText| `<eId> <inventory> <slot in inventory> <text>` |:DEV:SGM:GM:EM:|Set the custom text of an item; for scroll-like items, it is the text displayed in the help window|
+|eventResetItemCustomText| `<eId> <inventory> <slot in inventory>` |:DEV:SGM:GM:EM:|Reset the custom text of an item to an empty string|
 
 ## Skills and Abilities
 - learnAllBricks, learnAllForagePhrases, learnAllPhrases, learnBrick, unlearnBrick, learnPhrase, setSkillsToMaxValue, addSkillPoints, addXPToSkill
@@ -59,7 +64,7 @@ The required privileges for each command can be adjusted in `code/ryzom/server/d
 - failMission, forceTargetToDie, monitorMissions, progressMission, stopMonitorMissions, forceMissionProgress, characterMissionDump, removeMission, addMission
 
 # Event Management
-- displayForageRM, displayInfosOnTarget, dodge, execPhrase, executeSabrinaPhrase, parry, resurrected, root, saveToPDR, saveToXML, setPosFlag, unroot
+- displayForageRM, displayInfosOnTarget, dodge, execPhrase, executeSabrinaPhrase, parry, resurrected, saveToPDR, saveToXML, setPosFlag
 
 | Command | Arguments | Privileges | Description |
 | --- | --- | --- | --- |
@@ -71,8 +76,6 @@ The required privileges for each command can be adjusted in `code/ryzom/server/d
 |eventSetFaunaBotAggroRange| `<bot eid> <not hungry range>`<br>`[<hungry range> [<hunting range>]]` |:DEV:SGM:GM:EM:|Set the aggro ranges for different states of hunger of a fauna creature|
 |eventResetFaunaBotAggroRange| `<bot eid>` |:DEV:SGM:GM:EM:|Reset the aggro range of a fauna creature to its default values|
 |eventSetBotCanAggro| `<bot eid> <can aggro>` |:DEV:SGM:GM:EM:|Define whether a creature can take aggro for another entity|
-|eventSetItemCustomText| `<eId> <inventory> <slot in inventory> <text>` |:DEV:SGM:GM:EM:|Set the custom text of an item; for scroll-like items, it is the text displayed in the help window|
-|eventResetItemCustomText| `<eId> <inventory> <slot in inventory>` |:DEV:SGM:GM:EM:|Reset the custom text of an item to an empty string|
 |eventSetBotSheet| `<bot eid> <sheet id>` |:DEV:SGM:GM:EM:|Change the sheet of a bot|
 |eventSetBotFaction| `<bot eid> <faction>|default` |:DEV:SGM:GM:EM:|Change the faction of a bot|
 |eventSetBotFameByKill| `<bot eid> <fame>|default` |:DEV:SGM:GM:EM:|Change the amount of fame earned for the bot's faction when it is killed|
