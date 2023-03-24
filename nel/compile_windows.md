@@ -2,13 +2,15 @@
 title: Compile NeL using Visual Studio on Windows
 description: 
 published: true
-date: 2023-03-24T09:31:52.359Z
+date: 2023-03-24T09:33:27.876Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:07:33.495Z
 ---
 
 This guide covers the process of compiling the **NeL engine** using Visual Studio 2019 or later on **Windows**. The steps below will help you set up the environment, clone the repository, and build the project.
+
+# Prerequisites
 
 ## 3rd Party Libraries
 
@@ -45,6 +47,8 @@ Open a command line terminal, and browse to a directory where you want to build 
 git clone https://github.com/ryzom/ryzomcore.git
 ```
 
+# Configuration
+
 ## Generate Build Project with CMake
 
 Create a build directory under the ryzomcore repository folder and navigate to it.
@@ -61,10 +65,12 @@ Run CMake with the project folder, tools, samples, and Assimp set to ON, and MFC
 cmake -G "Visual Studio 17 2022" -DWITH_NEL_TOOLS=ON -DWITH_NEL_SAMPLES=ON -DWITH_ASSIMP=ON -DWITH_NEL_TESTS=OFF -DWITH_MFC=OFF -DWITH_QT=OFF -DWITH_RYZOM=OFF -DWITH_NELNS=OFF -DWITH_SNOWBALLS=OFF -DWITH_EXTERNAL=OFF -DWITH_STATIC_LIBXML2=OFF "-DCMAKE_PREFIX_PATH=C:\2022q2_external_v143_x64\zlib;C:\2022q2_external_v143_x64\openssl;C:\2022q2_external_v143_x64\curl;C:\2022q2_external_v143_x64\libjpeg;C:\2022q2_external_v143_x64\libpng;C:\2022q2_external_v143_x64\libxml2;C:\2022q2_external_v143_x64\freetype;C:\2022q2_external_v143_x64\squish;C:\2022q2_external_v143_x64\ogg;C:\2022q2_external_v143_x64\vorbis;C:\2022q2_external_v143_x64\ffmpeg;C:\2022q2_external_v143_x64\openal-soft;C:\2022q2_external_v143_x64\lua;C:\2022q2_external_v143_x64\luabind;C:\2022q2_external_v143_x64\ffmpeg;C:\2022q2_external_v143_x64\mariadb-connector-c;C:\2022q2_external_v143_x64\assimp;C:\2022q2_external_v143_x64\qt5;C:\2022q2_external_v143_x64\boost" ..
 ```
 
+# Build
+
 ## Build the Project
 
 Open the **RyzomCore.sln** file in the **build** folder. Switch to the **Debug** build target, and hit the **Build Solution** button to build your project. This might take a while!
 
-## Next Steps
+# Next Steps
 
 * [Create a Hello World sample application](hello_world)
