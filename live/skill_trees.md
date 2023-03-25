@@ -2,7 +2,7 @@
 title: Skill Trees
 description: 
 published: true
-date: 2023-03-25T02:21:20.321Z
+date: 2023-03-25T02:22:22.565Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-25T02:17:55.373Z
@@ -12,7 +12,7 @@ Each skill is listed internally as a shorthand abbreviation. Below are graphs th
 
 <!-- This documentation is in /live and not /gameplay because it describes the gameplay configuration for a Game Master audience. Future documentation under /gameplay should eventually describe how to modify the skill tree. -->
 
-**Abbreviation Schema**
+## Abbreviation Schema**
 Each abbreviation starts with the letter "S." This simply means "skill."
 
 There are three common suffix that a skill can have. These are "A" for advanced, "E" for expert, or "M" for master. i.e. SCAHBEM  for (**S**kill) **C**rafting **A**rmor **H**eavy **B**oots (**E**xpert) **M**aster.
@@ -21,7 +21,7 @@ As you may have noticed, despite being the master skill, which is the final tier
 
 \*Except the Fight tree in general. They split at the advanced *and* the expert tier and may have descriptive abbreviations instead of the common suffixes. i.e. SFM2SSM (**S**kill) **F**ight **M**elee **2**(Handed) **S**lashing **S**word **M**aster
 
-### Craft
+# Craft
 @startuml
 !pragma layout smetana
 
@@ -366,7 +366,7 @@ SCR2RE -d-> SCR2REM
 - SCR2R: Rifle\*
 \*Both pistol and rifle trees also include bowpistol and bowrifle, respectively.
 
-### Fight
+# Fight
 
 @startuml
 !pragma layout smetana
@@ -510,7 +510,7 @@ SFR2AR -d-> SFR2ARM
 - SFR2AR: Rifle\*
 \* Also includes Bowpistol and Bowrifle, respectively.
 
-### Harvest
+# Harvest
 
 @startuml
 !pragma layout smetana
@@ -568,7 +568,7 @@ SHFPAE -d-> SHFPAEM
 
 Trees do not split further.
 
-### Magic
+# Magic
 
 @startuml
 !pragma layout smetana
@@ -623,3 +623,7 @@ SMOEAE -d-> SMOEAEM
 Trees do not split further.
 
 <!-- Thanks and credits and magic internet points to Icaphacaon for editing this documentation. -->
+
+# See also
+
+* [Shard Commands](./shard_commands)
