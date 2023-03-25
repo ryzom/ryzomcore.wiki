@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-25T02:18:28.572Z
+date: 2023-03-25T02:35:24.931Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -24,7 +24,6 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 > The required privileges for each command can be adjusted in `code/ryzom/server/data_shard/egs/client_commands_privileges.txt`.
 > Command implementation can be found under `code/ryzom/server/src/entities_game_service/admin.cpp`.
 {.is-info}
-
 
 # Player Management
 ## Character Information
@@ -100,6 +99,9 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 | Command | Target | Arguments | Privileges | Description |
 | --- | --- | --- | --- | --- |
 | dssTarget | player | `[<cmd>]` | *N/A* | Ask the DSS (Dynamic Scenario Service) to perform an AM (Adventure Master) action on the player's target |
+
+> TODO: Sort, add target, and arguments. See `admin.cpp` for correct reference. The first argument as listed in the source code is the target (player, bot, ...).
+{.is-danger}
 
 # To be sorted
 
