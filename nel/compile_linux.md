@@ -2,7 +2,7 @@
 title: Compile NeL using GCC on Linux
 description: 
 published: true
-date: 2023-03-25T02:46:24.060Z
+date: 2023-03-25T02:47:56.804Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:08:48.686Z
@@ -70,10 +70,10 @@ mkdir build
 cd build
 ```
 
-Run CMake with the project folder, tools, samples, and Assimp set to ON, and MFC, Qt, Ryzom, NeLNS, and Snowballs set to OFF. Use Ninja as the generator.
+Run CMake with the project folder, tools, samples, Assimp, and static drivers set to ON, and MFC, Qt, Ryzom, NeLNS, and Snowballs set to OFF. Use Ninja as the generator.
 
 ```bash
-cmake -G "Ninja" -DWITH_NEL_TOOLS=ON -DWITH_NEL_SAMPLES=ON -DWITH_ASSIMP=ON -DWITH_NEL_TESTS=OFF -DWITH_MFC=OFF -DWITH_QT=OFF -DWITH_RYZOM=OFF -DWITH_NELNS=OFF -DWITH_SNOWBALLS=OFF -DWITH_EXTERNAL=OFF -DWITH_STATIC_LIBXML2=OFF ..
+cmake -G "Ninja" -DWITH_NEL_TOOLS=ON -DWITH_NEL_SAMPLES=ON -DWITH_ASSIMP=ON -DWITH_NEL_TESTS=OFF -DWITH_MFC=OFF -DWITH_QT=OFF -DWITH_RYZOM=OFF -DWITH_NELNS=OFF -DWITH_SNOWBALLS=OFF -DWITH_EXTERNAL=OFF -DWITH_STATIC_LIBXML2=OFF -DWITH_STATIC_CURL=OFF -DWITH_STATIC_DRIVERS=ON ..
 ```
 
 ## Build the Project
