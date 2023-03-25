@@ -2,7 +2,7 @@
 title: Player Variables
 description: 
 published: true
-date: 2023-03-25T02:14:17.879Z
+date: 2023-03-25T02:36:22.078Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-25T02:11:00.981Z
@@ -12,7 +12,7 @@ Player variables can be changed using the `changeVar` [shard command](./shard_co
 
 | Command | Target | Arguments | Privileges | Description |
 | --- | --- | --- | --- | --- |
-| changeVar | player | `<var> <val>` | :DEV:SGM:GM: | Change a [variable of a player](./player_variables) |
+| changeVar | player | `<var> <val>` | :DEV:SGM:GM: | Change a variable of a player |
 
 # Variables
 
