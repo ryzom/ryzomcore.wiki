@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-25T02:06:15.050Z
+date: 2023-03-25T02:07:50.158Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -29,6 +29,10 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 # Player Management
 ## Character Information
 - infos, targetInfos, displayInfosOnTarget, checkTargetSP, monitorMissions, stopMonitorMissions, characterMissionDump, logXpGain
+
+| Command | Target | Arguments | Privileges | Description |
+| --- | --- | --- | --- | --- |
+| changeVar | player | `<var> <val>` | :DEV:SGM:GM: | Change a [variable of a player](./player_variables) |
 
 ## Inventory and Items
 - createItemInBag, createItemInInv, createItemInTmpInv, createNamedItemInBag, createFullArmorSet, setItemSapLoad
@@ -110,7 +114,6 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 |broadcast|DEV:SGM:GM:EM:VG:|Broadcast a message to all players|
 |changeHairCut|DEV:SGM:GM:EM:|Change the haircut of a player|
 |changeMode|DEV:SGM:GM:|Change the mode of a player|
-|changeVar|DEV:SGM:GM:|Change a variable of a player|
 |checkTargetSP|DEV:SGM:GM:|Check the skill points of a player|
 |clearEventFaction|DEV:SGM:GM:|Clear the event faction of a player|
 |clearFriendsList|DEV:SGM:GM:|Clear the friend list of a player|
