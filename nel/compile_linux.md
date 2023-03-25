@@ -2,7 +2,7 @@
 title: Compile NeL using GCC on Linux
 description: 
 published: true
-date: 2023-03-25T04:02:21.155Z
+date: 2023-03-25T04:03:13.850Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:08:48.686Z
@@ -13,7 +13,7 @@ This guide covers the process of compiling the **NeL engine**  using **GCC**  an
 # Prerequisites
 ## Install Required Software and Libraries
 
-Make sure to have the following tools and libraries installed on your system.
+Make sure to have the following tools and libraries installed on your system. Open a command line terminal, and install the required packages.
 
 ### Ubuntu 20.04 LTS or Ubuntu 22.04 LTS
 
@@ -51,7 +51,7 @@ sudo mv quic_sal_stub.h /usr/include/quic_sal_stub.h
 
 ## Get the Ryzom Core Repository
 
-Open a command line terminal, and browse to a directory where you want to build your project. Clone the Ryzom Core repository from GitHub into a `ryzomcore` subdirectory.
+Browse to a directory where you want to build your project. Clone the Ryzom Core repository from GitHub into a `ryzomcore` subdirectory.
 
 ```bash
 git clone https://github.com/ryzom/ryzomcore.git
