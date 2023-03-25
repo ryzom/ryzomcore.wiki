@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-25T02:08:26.914Z
+date: 2023-03-25T02:11:35.861Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -254,6 +254,10 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 |RyzomDate|DEV:SGM:GM:|Get the current Ryzom date|
 |RyzomTime|DEV:SGM:GM:|Get the current Ryzom time.
 
+# See also
+
+* [Player Variables](./player_variables)
+
 ---
 ---
 ---
@@ -266,94 +270,7 @@ MOVE THE FOLLOWING TO NEW PAGES SPECIFIC FOR PARAMETERS
 ---
 ---
 
-# changeVar
 
-Change a variable of a player: `changeVar <var> <val>`
-
-## Variables
-
-* SpeedVariationModifier
-* MeleeAttackModifierOnSelf
-* MeleeAttackModifierOnEnemy
-* RangeAttackModifierOnSelf
-* AttackModifierOnSelf
-* RangeAttackModifierOnEnemy
-* MagicCastingModifierOnSelf
-* MagicCastingModifierOnEnemy
-* ChanceToFailStrategy
-* ChanceToFailSpell
-* ChanceToFailFaber
-* ChanceToFailHarvest
-* ChanceToFailTracking
-* MeleeAttackSlow
-* MeleeSlashingDamageArmor
-* MeleeBluntDamageArmor
-* MeleePiercingDamageArmor
-* MeleeDamageModifierFactor
-* RangeDamageModifierFactor
-* CreatureMeleeTakenDamageFactor
-* CreatureRangeTakenDamageFactor
-* CombatBrickLatencyMultiplier
-* MagicBrickLatencyMultiplier
-* ArmorQualityModifier
-* WeaponQualityModifier
-* ArmorAbsorbtionMultiplier
-
-### Example
-
-```
-/a changeVar SpeedVariationModifier 150
-```
-
-## Characteristics prefixes
-
-* Base
-* Max
-* Modifier
-* Current
-
-## Characteristics
-
-* Constitution _(HP max)_
-* Metabolism _(HP regen)_
-* Intelligence _(Sap max)_
-* Wisdom _(Sap regen)_
-* Strength _(Stamina max)_
-* WellBalanced _(Stamina regen)_
-* Dexterity _(Focus max)_
-* Will _(Focus regen)_
-
-### Example
-
-```
-/a changeVar BaseConstitution 1000
-```
-
-## Score prefixes
-
-* Base
-* Max
-* Modifier
-* Current
-
-## Scores
-
-* HitPoints
-* Stamina
-* Sap
-* Focus
-
-### Example
-
-```
-/a changeVar BaseHitPoints 100000
-```
-
-## Skill prefixes
-
-* Current
-* Base
-* Modifier
 
 ## Skills
 Each skill is listed internally as a shorthand abbreviation. Below are graphs that depict each skill tree to their fullest extent. They are sorted in alphabetical order from left to right, with numeric characters taking priority.
