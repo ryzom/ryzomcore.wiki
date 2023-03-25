@@ -2,13 +2,13 @@
 title: Compile NeL using GCC on Linux
 description: 
 published: true
-date: 2023-03-25T02:50:02.174Z
+date: 2023-03-25T02:50:26.910Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:08:48.686Z
 ---
 
-This guide covers the process of compiling the **NeL engine**  using **GCC**  and **Ninja**  on **Ubuntu 22.04 LTS** . The steps below will help you set up the environment, clone the repository, and build the project.
+This guide covers the process of compiling the **NeL engine**  using **GCC**  and **Ninja**  on **Ubuntu 20.04 LTS** or later. The steps below will help you set up the environment, clone the repository, and build the project.
 
 # Prerequisites
 ## Install Required Software and Libraries
