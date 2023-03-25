@@ -2,7 +2,7 @@
 title: Compile NeL using GCC on Linux
 description: 
 published: true
-date: 2023-03-25T02:49:28.242Z
+date: 2023-03-25T02:50:02.174Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:08:48.686Z
@@ -15,7 +15,7 @@ This guide covers the process of compiling the **NeL engine**  using **GCC**  an
 
 Make sure to have the following tools and libraries installed on your system.
 
-### Ubuntu 22.04 LTS
+### Ubuntu 20.04 LTS or Ubuntu 22.04 LTS
 
 <!-- Synchronize with azure-pipelines.yml, currently targeting Ubuntu 22.04 LTS -->
 
