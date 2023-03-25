@@ -2,7 +2,7 @@
 title: Compile NeL using GCC on Linux
 description: 
 published: true
-date: 2023-03-25T02:50:26.910Z
+date: 2023-03-25T02:51:59.230Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:08:48.686Z
@@ -25,21 +25,17 @@ sudo apt install software-properties-common
 wget -q https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb
 sudo dpkg -i packages-microsoft-prod.deb
 sudo apt update
-sudo apt install cmake build-essential ninja-build ccache \
-  bison autoconf automake \
-  libpng-dev \
-  libjpeg-dev \
-  libgif-dev libfreetype6-dev \
-  freeglut3-dev \
+sudo apt install build-essential \
+  cmake ninja-build ccache \
+  autoconf automake bison \
+  libpng-dev libjpeg-dev libgif-dev \
+  libfreetype6-dev freeglut3-dev \
   liblua5.2-dev libluabind-dev libcpptest-dev \
   libogg-dev libvorbis-dev libopenal-dev \
   libavcodec-dev libavformat-dev libavdevice-dev libswscale-dev libpostproc-dev \
-  libmysqlclient-dev \
-  libxml2-dev \
+  libmysqlclient-dev libxml2-dev \
   libcurl4-openssl-dev libssl-dev \
-  libsquish-dev \
-  liblzma-dev \
-  libgsf-1-dev \
+  libsquish-dev liblzma-dev libgsf-1-dev \
   qtbase5-dev qttools5-dev qttools5-dev-tools \
   libasound2-dev libgl1-mesa-dev libjack-dev libpulse-dev \
   libxrandr-dev libxrender-dev libxxf86vm-dev \
