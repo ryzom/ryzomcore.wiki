@@ -2,7 +2,7 @@
 title: Create a Hello World sample application
 description: An introduction to NeL programming
 published: true
-date: 2023-03-25T03:26:19.584Z
+date: 2023-03-25T03:26:55.690Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T02:32:57.317Z
@@ -242,7 +242,7 @@ int main(int argc, char *argv[])
 }
 ```
 
-At this point, you have successfully set up a text renderer and displayed a "Hello, World!" message on the screen.
+<!-- At this point, you have successfully set up a text renderer and displayed a "Hello, World!" message on the screen. -->
 
 <!-- You can now continue to build upon this foundation by exploring additional features of Ryzom Core and NeL, such as:
 
