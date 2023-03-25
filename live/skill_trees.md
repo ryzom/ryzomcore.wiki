@@ -2,7 +2,7 @@
 title: Skill Trees
 description: 
 published: true
-date: 2023-03-25T02:22:22.565Z
+date: 2023-03-25T02:24:47.608Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-25T02:17:55.373Z
@@ -12,7 +12,7 @@ Each skill is listed internally as a shorthand abbreviation. Below are graphs th
 
 <!-- This documentation is in /live and not /gameplay because it describes the gameplay configuration for a Game Master audience. Future documentation under /gameplay should eventually describe how to modify the skill tree. -->
 
-## Abbreviation Schema**
+## Abbreviation Schema
 Each abbreviation starts with the letter "S." This simply means "skill."
 
 There are three common suffix that a skill can have. These are "A" for advanced, "E" for expert, or "M" for master. i.e. SCAHBEM  for (**S**kill) **C**rafting **A**rmor **H**eavy **B**oots (**E**xpert) **M**aster.
@@ -306,13 +306,13 @@ SCR2R -d-> SCR2RE
 SCR2RE -d-> SCR2REM
 @enduml
 
-**Armor Craft (SCA)**
+## Armor Craft (SCA)
 - SCAH = Heavy Armor
 - SCAL = Light Armor
 - SCAM = Medium Armor
 - SCAS = Shield/Buckler
 
-*.: Advanced Tier: Armor Pieces (See Bolded)*
+### Advanced Tier: Armor Pieces (See Bolded)
 - SCA***B**: Boots
 - SCA***G**: Gloves
 - SCAH**H**: Helmet (Heavy Armor Only)
@@ -320,13 +320,13 @@ SCR2RE -d-> SCR2REM
 - SCA***S**: Sleeves
 - SCA***V**: Vest
 
-\*Can apply to any armor.
+**\***: Can apply to any armor.
 
-*.: Advanced Tier: Other*
+### Advanced Tier: Other
 - SCASB: Buckler
 - SCASS: Large Shields
 
-**Jewel Craft (SCJ)**
+## Jewel Craft (SCJ)
 - SCJA: Anklet
 - SCJB: Bracelet
 - SCJD: Diadem
@@ -334,14 +334,14 @@ SCR2RE -d-> SCR2REM
 - SCJP: Pendant
 - SCJR: Ring
 
-**Melee Craft (SCM)**
+## Melee Craft (SCM)
 - SCM1: 1 Handed Melee
 - SCM2: 2 Handed Melee
 - SCMC: Close Combat Melee
 
-*.:Advanced Tiers*
+### Advanced Tiers
 - SCM1A: 1H Axe
-- SCM1D: Dagger\*
+- SCM1D: Dagger (\*)
 - SCM1M: 1H Mace
 - SCM1P: Spear
 - SCM1S: 1H Sword
@@ -350,21 +350,22 @@ SCR2RE -d-> SCR2REM
 - SCM2M: 2H Mace
 - SCM2P: Pike
 - SCM2S: 2H Sword
-- SCMCA: Amps\*\*
+- SCMCA: Amps (\*\*)
 
-\*Daggers utilize 1H crafted instead of Close Combat, unlike their fight tree.
-\*\* "Advanced Magic Amplifier Crafting" in game.
+(\*) Daggers utilize 1H crafted instead of Close Combat, unlike their fight tree.
+(\*\*) *"Advanced Magic Amplifier Crafting"* in game.
 
-**Range Craft (SCR)**
+## Range Craft (SCR)
 - SCR1: 1H Range
 - SCR2: 2H Range
 
-*.:Advanced Tiers*
-- SCR1P: Pistol\*
+### Advanced Tiers
+- SCR1P: Pistol (\*)
 - SCR2A: Autolauncher
 - SCR2L: Launcher
-- SCR2R: Rifle\*
-\*Both pistol and rifle trees also include bowpistol and bowrifle, respectively.
+- SCR2R: Rifle (\*)
+
+(\*) Both pistol and rifle trees also include bowpistol and bowrifle, respectively.
 
 # Fight
 
