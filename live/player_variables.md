@@ -2,7 +2,7 @@
 title: Player Variables
 description: 
 published: true
-date: 2023-03-25T02:11:00.981Z
+date: 2023-03-25T02:12:46.917Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-25T02:11:00.981Z
@@ -11,7 +11,13 @@ dateCreated: 2023-03-25T02:11:00.981Z
 > TODO: Make nice tables with descriptions
 {.is-danger}
 
-## Variables
+Player variables can be changed using the `changeVar` [shard command](./shard_commands).
+
+| Command | Target | Arguments | Privileges | Description |
+| --- | --- | --- | --- | --- |
+| changeVar | player | `<var> <val>` | :DEV:SGM:GM: | Change a [variable of a player](./player_variables) |
+
+# Variables
 
 * SpeedVariationModifier
 * MeleeAttackModifierOnSelf
@@ -40,20 +46,20 @@ dateCreated: 2023-03-25T02:11:00.981Z
 * WeaponQualityModifier
 * ArmorAbsorbtionMultiplier
 
-### Example
+## Example
 
 ```
 /a changeVar SpeedVariationModifier 150
 ```
 
-## Characteristics prefixes
+# Characteristics prefixes
 
 * Base
 * Max
 * Modifier
 * Current
 
-## Characteristics
+# Characteristics
 
 * Constitution _(HP max)_
 * Metabolism _(HP regen)_
@@ -64,33 +70,33 @@ dateCreated: 2023-03-25T02:11:00.981Z
 * Dexterity _(Focus max)_
 * Will _(Focus regen)_
 
-### Example
+## Example
 
 ```
 /a changeVar BaseConstitution 1000
 ```
 
-## Score prefixes
+# Score prefixes
 
 * Base
 * Max
 * Modifier
 * Current
 
-## Scores
+# Scores
 
 * HitPoints
 * Stamina
 * Sap
 * Focus
 
-### Example
+## Example
 
 ```
 /a changeVar BaseHitPoints 100000
 ```
 
-## Skill prefixes
+# Skill prefixes
 
 * Current
 * Base
