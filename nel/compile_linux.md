@@ -2,7 +2,7 @@
 title: Compile NeL using GCC on Linux
 description: 
 published: true
-date: 2023-03-25T02:46:06.065Z
+date: 2023-03-25T02:46:24.060Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:08:48.686Z
@@ -20,7 +20,7 @@ Make sure to have the following tools and libraries installed on your system.
 
 ```bash
 sudo apt update
-sudo apt install -y software-properties-common
+sudo apt install software-properties-common
 wget -q https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb
 sudo dpkg -i packages-microsoft-prod.deb
 sudo apt update
