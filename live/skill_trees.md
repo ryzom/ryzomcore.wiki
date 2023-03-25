@@ -2,7 +2,7 @@
 title: Skill Trees
 description: 
 published: true
-date: 2023-03-25T02:24:47.608Z
+date: 2023-03-25T02:26:32.057Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-25T02:17:55.373Z
@@ -17,9 +17,9 @@ Each abbreviation starts with the letter "S." This simply means "skill."
 
 There are three common suffix that a skill can have. These are "A" for advanced, "E" for expert, or "M" for master. i.e. SCAHBEM  for (**S**kill) **C**rafting **A**rmor **H**eavy **B**oots (**E**xpert) **M**aster.
 
-As you may have noticed, despite being the master skill, which is the final tier, it still contains the expert tag. This is required to maintain proper progression of skill trees. However, not every skill has an "advanced" suffix, instead being replaced by another descriptor such as "Boots," as shown in the above example. Regardless, all trees eventually have an "expert\*" and "master" tag.
+As you may have noticed, despite being the master skill, which is the final tier, it still contains the expert tag. This is required to maintain proper progression of skill trees. However, not every skill has an "advanced" suffix, instead being replaced by another descriptor such as "Boots," as shown in the above example. Regardless, all trees eventually have an "expert"(\*) and "master" tag.
 
-\*Except the Fight tree in general. They split at the advanced *and* the expert tier and may have descriptive abbreviations instead of the common suffixes. i.e. SFM2SSM (**S**kill) **F**ight **M**elee **2**(Handed) **S**lashing **S**word **M**aster
+(\*) Except the Fight tree in general. They split at the advanced *and* the expert tier and may have descriptive abbreviations instead of the common suffixes. i.e. SFM2SSM (**S**kill) **F**ight **M**elee **2**(Handed) **S**lashing **S**word **M**aster
 
 # Craft
 @startuml
