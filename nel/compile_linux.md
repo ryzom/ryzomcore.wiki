@@ -2,7 +2,7 @@
 title: Compile NeL using GCC on Linux
 description: 
 published: true
-date: 2023-03-25T02:48:58.972Z
+date: 2023-03-25T02:49:28.242Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:08:48.686Z
@@ -87,4 +87,4 @@ ninja
 
 # What's next 
 
-- [Set up a new personal project](https://chat.openai.com/chat/new_project) and [write a main game loop](https://chat.openai.com/chat/main_game_loop) to [create a Hello World sample application](https://chat.openai.com/chat/hello_world)
+- [Set up a new personal project](./new_project) and [write a main game loop](./main_game_loop) to [create a Hello World sample application](./hello_world)
