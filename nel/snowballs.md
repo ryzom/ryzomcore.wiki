@@ -2,7 +2,7 @@
 title: Play the Snowballs demo game
 description: 
 published: true
-date: 2023-03-25T02:54:37.977Z
+date: 2023-03-25T02:59:06.731Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-11T10:20:40.311Z
@@ -25,3 +25,7 @@ Snowballs is the demo of a mini-game based on NeL. The action features several p
 
 > TODO
 {.is-danger}
+
+# See also
+
+* [List of all NeL tutorials](./tutorials)
