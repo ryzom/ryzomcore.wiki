@@ -2,7 +2,7 @@
 title: Write a main game loop
 description: 
 published: true
-date: 2023-03-25T03:35:04.243Z
+date: 2023-03-25T03:35:15.628Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-25T03:04:43.931Z
@@ -267,4 +267,4 @@ At this point, you should have set up a personal NeL project, configured CMake, 
 
 # What's next
 
-* Build upon this foundation to [./set up the text renderer](hello_world) to show *"Hello, World!"* on the screen.
+* Build upon this foundation to [set up the text renderer](./hello_world) to show *"Hello, World!"* on the screen.
