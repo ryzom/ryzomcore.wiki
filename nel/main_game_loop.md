@@ -2,13 +2,13 @@
 title: Write a main game loop
 description: 
 published: true
-date: 2023-03-25T03:04:43.931Z
+date: 2023-03-25T03:06:25.878Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-25T03:04:43.931Z
 ---
 
-Intro here.
+This tutorial explains how to set up the graphics driver, implement a basic game loop, and handle window events.
 
 # Game Loop
 
