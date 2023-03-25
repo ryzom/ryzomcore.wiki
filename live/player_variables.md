@@ -2,14 +2,11 @@
 title: Player Variables
 description: 
 published: true
-date: 2023-03-25T02:12:46.917Z
+date: 2023-03-25T02:14:17.879Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-25T02:11:00.981Z
 ---
-
-> TODO: Make nice tables with descriptions
-{.is-danger}
 
 Player variables can be changed using the `changeVar` [shard command](./shard_commands).
 
@@ -18,6 +15,9 @@ Player variables can be changed using the `changeVar` [shard command](./shard_co
 | changeVar | player | `<var> <val>` | :DEV:SGM:GM: | Change a [variable of a player](./player_variables) |
 
 # Variables
+
+> TODO: Make nice tables with descriptions
+{.is-danger}
 
 * SpeedVariationModifier
 * MeleeAttackModifierOnSelf
@@ -52,23 +52,24 @@ Player variables can be changed using the `changeVar` [shard command](./shard_co
 /a changeVar SpeedVariationModifier 150
 ```
 
-# Characteristics prefixes
+# Characteristics
 
+## Prefixes
 * Base
 * Max
 * Modifier
 * Current
 
-# Characteristics
+## Characteristics
 
-* Constitution _(HP max)_
-* Metabolism _(HP regen)_
-* Intelligence _(Sap max)_
-* Wisdom _(Sap regen)_
-* Strength _(Stamina max)_
-* WellBalanced _(Stamina regen)_
-* Dexterity _(Focus max)_
-* Will _(Focus regen)_
+* Constitution *(HP max)*
+* Metabolism *(HP regen)*
+* Intelligence *(Sap max)*
+* Wisdom *(Sap regen)*
+* Strength *(Stamina max)*
+* WellBalanced *(Stamina regen)*
+* Dexterity *(Focus max)*
+* Will *(Focus regen)*
 
 ## Example
 
@@ -76,14 +77,16 @@ Player variables can be changed using the `changeVar` [shard command](./shard_co
 /a changeVar BaseConstitution 1000
 ```
 
-# Score prefixes
+# Scores
+
+#@ Prefixes
 
 * Base
 * Max
 * Modifier
 * Current
 
-# Scores
+#@ Scores
 
 * HitPoints
 * Stamina
@@ -96,8 +99,13 @@ Player variables can be changed using the `changeVar` [shard command](./shard_co
 /a changeVar BaseHitPoints 100000
 ```
 
-# Skill prefixes
+# Skills
+
+## Prefixes
 
 * Current
 * Base
 * Modifier
+
+> TODO: Something is missing here?
+{.is-danger}
