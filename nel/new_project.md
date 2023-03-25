@@ -2,7 +2,7 @@
 title: Set up a new personal NeL project
 description: 
 published: true
-date: 2023-03-25T04:04:14.915Z
+date: 2023-03-25T04:04:21.746Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-24T10:12:17.136Z
@@ -131,4 +131,4 @@ ninja
 
 # What's next
 
-In the next part of this tutorial series, you will learn how to write a [main game loop](./main_game_loop).
+* In the next part of this tutorial series, you will learn how to write a [main game loop](./main_game_loop).
