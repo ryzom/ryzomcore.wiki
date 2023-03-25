@@ -2,7 +2,7 @@
 title: Skill Trees
 description: 
 published: true
-date: 2023-03-25T02:26:32.057Z
+date: 2023-03-25T02:27:31.312Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-25T02:17:55.373Z
@@ -467,12 +467,12 @@ SFR2A -d-> SFR2AR
 SFR2AR -d-> SFR2ARM
 @enduml
 
-**Melee Fight (SFM)**
+## Melee Fight (SFM)
 - SFM1: 1H Melee
 - SFM2: 2H Melee
 - SFMC: Close Combat
 
-*.:Advanced Tier*
+### Advanced Tier
 - SFM1B: 1H Smashing
 - SFM1P: 1H Piercing
 - SFM1S: 1H Slashing
@@ -483,7 +483,7 @@ SFR2AR -d-> SFR2ARM
 
 - SFMCA: Advanced Close Combat
 
-*.:Expert Tier*
+### Expert Tier
 - SFM1BM: 1H Mace
 - SFM1BS: Staff
 - SFM1PS: Spear
@@ -496,20 +496,21 @@ SFR2AR -d-> SFR2ARM
 - SFMCAD: Daggers
 - SFMCAH: Hand to Hand
 
-**Range Fight (SFR)**
+## Range Fight (SFR)
 - SFR1: 1H Ranged
 - SFR2: 2H Ranged
 
-*.:Advanced Tier*
+### Advanced Tier
 - SFR1A: Advanced 1H Ranged
 - SFR2A: Advanced 2H Ranged
 
-*.:Expert Tier*
-- SFR1AP: Pistol\*
+### Expert Tier
+- SFR1AP: Pistol (\*)
 - SFR2AA: Autolauncher
 - SFR2AL: Launcher
-- SFR2AR: Rifle\*
-\* Also includes Bowpistol and Bowrifle, respectively.
+- SFR2AR: Rifle (\*)
+
+(\*) Also includes Bowpistol and Bowrifle, respectively.
 
 # Harvest
 
@@ -560,7 +561,7 @@ SHFPA -d-> SHFPAE
 SHFPAE -d-> SHFPAEM
 @enduml
 
-**Foraging (SHF)**
+## Foraging (SHF)
 - SHFD: Desert
 - SHFF: Forest
 - SHFJ: Jungle
@@ -613,11 +614,11 @@ SMOEA -d-> SMOEAE
 SMOEAE -d-> SMOEAEM
 @enduml
 
-**Defensive Magic (SMD)**
+## Defensive Magic (SMD)
 - SMDA: Defensive Affliction
 - SMDH: Standard Healing Magic
 
-**Offensive Magic (SMO)**
+## Offensive Magic (SMO)
 - SMOA: Offensive Affliction
 - SMOE: Elemental Magic
 
