@@ -2,13 +2,13 @@
 title: Write a main game loop
 description: 
 published: true
-date: 2023-03-25T03:06:25.878Z
+date: 2023-03-25T03:33:55.372Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-25T03:04:43.931Z
 ---
 
-This tutorial explains how to set up the graphics driver, implement a basic game loop, and handle window events.
+We've just prepared [a new personal project](./new_project) that initializes the NeL application context. This tutorial explains how to set up the NeL 3D graphics driver, implement a basic game loop, and handle window events.
 
 # Game Loop
 
