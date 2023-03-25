@@ -2,7 +2,7 @@
 title: Compile NeL using GCC on Linux
 description: 
 published: true
-date: 2023-03-25T02:53:05.524Z
+date: 2023-03-25T04:02:21.155Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T07:08:48.686Z
@@ -32,7 +32,8 @@ sudo apt install build-essential \
   libfreetype6-dev freeglut3-dev \
   liblua5.2-dev libluabind-dev libcpptest-dev \
   libogg-dev libvorbis-dev libopenal-dev \
-  libavcodec-dev libavformat-dev libavdevice-dev libswscale-dev libpostproc-dev \
+  libavcodec-dev libavformat-dev libavdevice-dev \
+  libswscale-dev libpostproc-dev \
   libmysqlclient-dev libxml2-dev \
   libcurl4-openssl-dev libssl-dev \
   libsquish-dev liblzma-dev libgsf-1-dev libassimp-dev \
