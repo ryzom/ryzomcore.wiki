@@ -2,7 +2,7 @@
 title: Tutorials
 description: 
 published: true
-date: 2023-03-25T02:59:40.776Z
+date: 2023-03-25T03:00:07.665Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-25T02:58:44.272Z
@@ -21,7 +21,8 @@ dateCreated: 2023-03-25T02:58:44.272Z
 
 ## 3D Rendering
 
-<!-- There are tutorials already under the NeL documentation itself, link them here too. -->
+> TODO: There are (old) tutorials already under the NeL documentation itself, link them here too.
+{.is-danger}
 
 > TODO: Draw a triangle, set up a scene and load and render a shape instance, scene clusters for rendering, ...
 {.is-danger}
