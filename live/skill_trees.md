@@ -2,13 +2,15 @@
 title: Skill Trees
 description: 
 published: true
-date: 2023-03-25T02:17:55.373Z
+date: 2023-03-25T02:21:20.321Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-25T02:17:55.373Z
 ---
 
 Each skill is listed internally as a shorthand abbreviation. Below are graphs that depict each skill tree to their fullest extent. They are sorted in alphabetical order from left to right, with numeric characters taking priority.
+
+<!-- This documentation is in /live and not /gameplay because it describes the gameplay configuration for a Game Master audience. Future documentation under /gameplay should eventually describe how to modify the skill tree. -->
 
 **Abbreviation Schema**
 Each abbreviation starts with the letter "S." This simply means "skill."
