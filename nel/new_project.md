@@ -2,7 +2,7 @@
 title: Set up a new personal NeL project
 description: 
 published: true
-date: 2023-03-24T10:22:09.114Z
+date: 2023-03-25T04:04:14.915Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-24T10:12:17.136Z
@@ -123,7 +123,7 @@ Switch to the **Debug** build target, and hit the **Build Solution** button to b
 
 ### Linux
 
-Just run Ninja to build your project.
+Just run Ninja to build your new project.
 
 ```bash
 ninja
