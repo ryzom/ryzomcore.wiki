@@ -2,7 +2,7 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-25T02:35:24.931Z
+date: 2023-03-26T04:30:27.876Z
 tags: 
 editor: markdown
 dateCreated: 2020-04-16T06:28:26.363Z
@@ -40,6 +40,14 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 | --- | --- | --- | --- | --- |
 |eventSetItemCustomText| player | `<inventory> <slot in inventory> <text>` |:DEV:SGM:GM:EM:|Set the custom text of an item; for scroll-like items, it is the text displayed in the help window|
 |eventResetItemCustomText| player | `<inventory> <slot in inventory>` |:DEV:SGM:GM:EM:|Reset the custom text of an item to an empty string|
+| eventSetItemName | player | `<inventory> <slot in inventory> <literal> <name>` | TODO | Change an item name to a phrase or literal |
+
+### Parameters
+
+* `<inventory>` (`TInventory`): bag, pet_animal1, pet_animal2, pet_animal3, pet_animal4, guild, player_room
+* `<slot in inventory>` (`int`): 0 to ...
+* `<literal>` (`bool`): 1 or 0
+* `<name>` (`string`): Phrase name or a literal string, depending on `<literal>`
 
 ## Skills and Abilities
 - learnAllBricks, learnAllForagePhrases, learnAllPhrases, learnBrick, unlearnBrick, learnPhrase, setSkillsToMaxValue, addSkillPoints, addXPToSkill
