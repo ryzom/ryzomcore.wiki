@@ -2,7 +2,7 @@
 title: Set up a new personal NeL project
 description: 
 published: true
-date: 2023-05-21T15:42:18.093Z
+date: 2023-05-21T20:24:29.721Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-24T10:12:17.136Z
@@ -100,7 +100,7 @@ This source files sets up the application singleton context for NeL, and prepare
 
 ## Reconfigure and build
 
-From the build folder, using your command line terminal, reconfigure CMake with the additional `-DWITH_PERSONAL=ON` build setting. This will regenerate the build projects.
+From the **build** folder, using your command line terminal, reconfigure CMake with the additional `-DWITH_PERSONAL=ON` build setting. This will regenerate the build projects.
 
 ```
 cmake -DWITH_PERSONAL=ON ..
