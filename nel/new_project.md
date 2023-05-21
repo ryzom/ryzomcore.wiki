@@ -2,7 +2,7 @@
 title: Set up a new personal NeL project
 description: 
 published: true
-date: 2023-03-25T04:04:21.746Z
+date: 2023-05-21T15:42:18.093Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-24T10:12:17.136Z
@@ -20,7 +20,7 @@ This tutorial assumes you've already succeeded in building the NeL source code [
 
 ## Create your personal CMake project
 
-Create a new **CMakeLists.txt** file in the **personal** folder of the code repository. This file contains the settings used to generate the application executable.
+Create a new **CMakeLists.txt** file in the **personal** folder that you can find in the source code git repository. This file will contain the settings used to generate the application executable.
 
 ```cmake
 FILE(GLOB SRCS *.cpp)
