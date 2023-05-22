@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2023-03-22T01:53:31.191Z
+date: 2023-05-22T19:36:33.067Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -18,6 +18,7 @@ dateCreated: 2020-11-15T23:25:22.912Z
 * [Tutorial NeL Part 1](tutorial_nel_1)
 * [Tutorial NeL Part 2](tutorial_nel_2)
 * [Tutorial NeL Part 3](tutorial_nel_3)
+* [Spinning Cube](spinning_cube)
 
 # Documentation Notes
 * [Section Summaries](section_summaries)
