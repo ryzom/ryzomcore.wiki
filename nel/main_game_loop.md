@@ -2,7 +2,7 @@
 title: Write a main game loop
 description: 
 published: true
-date: 2023-05-22T21:59:32.327Z
+date: 2023-05-22T22:16:15.178Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-26T20:24:46.424Z
@@ -93,6 +93,7 @@ void CMyGame::run()
 		// Clear the screen
 		m_Driver->clearBuffers(NLMISC::CRGBA(0, 0, 128));
     
+		// Swap buffers
 		m_Driver->swapBuffers();
 	}
 }
@@ -247,6 +248,7 @@ void CMyGame::run()
 		// Clear the screen
 		m_Driver->clearBuffers(NLMISC::CRGBA(0, 0, 128));
     
+		// Swap buffers
 		m_Driver->swapBuffers();
 	}
 }
