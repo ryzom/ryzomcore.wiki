@@ -2,7 +2,7 @@
 title: Set up a new personal NeL project
 description: 
 published: true
-date: 2023-05-21T20:24:29.721Z
+date: 2023-05-22T21:38:05.624Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-24T10:12:17.136Z
@@ -20,7 +20,7 @@ This tutorial assumes you've already succeeded in building the NeL source code [
 
 ## Create your personal CMake project
 
-Create a new **CMakeLists.txt** file in the **personal** folder that you can find in the source code git repository. This file will contain the settings used to generate the application executable.
+Create a new `CMakeLists.txt` text file in the `ryzomcore/personal` folder. This file will contain the settings used to generate the application executable.
 
 ```cmake
 FILE(GLOB SRCS *.cpp)
@@ -39,7 +39,7 @@ INSTALL(TARGETS my_game RUNTIME DESTINATION ${NL_BIN_PREFIX} COMPONENT personal)
 
 ## Add a main source code file
 
-Inside the same folder, create a new file named `main.cpp`. This file will serve as the entry point for your project.
+Create a new `main.cpp` text file inside the same `ryzomcore/personal` folder. This file will serve as the code entry point for your "**My Game**" project.
 
 ```cpp
 #include <nel/misc/types_nl.h>
@@ -58,7 +58,8 @@ public:
 	void run();
 
 private:
-	// ...
+	// Graphics driver
+  // ...
 };
 
 // Initialize game resources
@@ -71,16 +72,19 @@ CMyGame::CMyGame()
 // Release game resources
 CMyGame::~CMyGame()
 {
-	// Release resources here
+	// Release the driver's resources
 	// ...
 }
 
 // Main loop
 void CMyGame::run()
 {
-	// Implement the main loop here
+	// Main game loop
 	// ...
 }
+
+// Handle events
+// ...
 
 // Main function
 int main(int argc, char *argv[])
@@ -100,7 +104,7 @@ This source files sets up the application singleton context for NeL, and prepare
 
 ## Reconfigure and build
 
-From the **build** folder, using your command line terminal, reconfigure CMake with the additional `-DWITH_PERSONAL=ON` build setting. This will regenerate the build projects.
+Reconfigure CMake with the `-DWITH_PERSONAL=ON` build setting, using your command line terminal from the `ryzomcore/build` folder. This will add a new "**My Game**" project (referenced from *ryzomcore/personal*) to `ryzomcore/build`, and regenerate the whole `ryzomcore/build/RyzomCore.sln` solution.
 
 ```
 cmake -DWITH_PERSONAL=ON ..
@@ -110,18 +114,24 @@ Or use the CMake GUI to add the option.
 
 <!-- TODO: Add very cropped screenshot here -->
 
-### Windows
+### Configuring the libraries on Windows
 
-Open the **RyzomCore.sln** file in the **build** folder. Right click on the "**My Game**" project, click on **Set as Startup Project**. Then right click again, and open the **Properties** panel. Under the **Debugging** header, open the **\<Edit\>** window for the **Environment** option, and fill in the directories containing the binaries from the externals package. Then push **OK** and save the project. This way the executable will find all the libraries without having to copy them manually.
+Open the `ryzomcore/build/RyzomCore.sln` solution, and set "**My Game**" as the startup project (right click the project title to open the menu, and select **Set as Startup Project**).
+Right click the "**My Game**" project again, select **Properties** to open the **My Game property window**.
+In this property window, select the **Debugging** header, and locate the **Environment** line.
+Open the **\<Edit...\>** window option by clicking in the blank value field, and fill the top text edit with the whole `PATH` text block from below (it's the path to the external packages's binaries):
 
 ```bat
 PATH=C:\2022q2_external_v143_x64\zlib\bin;C:\2022q2_external_v143_x64\curl\bin;C:\2022q2_external_v143_x64\openssl\bin;C:\2022q2_external_v143_x64\libjpeg\bin;C:\2022q2_external_v143_x64\libpng\bin;C:\2022q2_external_v143_x64\libxml2\bin;C:\2022q2_external_v143_x64\freetype\bin;C:\2022q2_external_v143_x64\ogg\bin;C:\2022q2_external_v143_x64\vorbis\bin;C:\2022q2_external_v143_x64\openal-soft\bin;C:\2022q2_external_v143_x64\lua\bin;C:\2022q2_external_v143_x64\luabind\bin;C:\2022q2_external_v143_x64\mariadb-connector-c\bin;C:\2022q2_external_v143_x64\assimp\bin;C:\2022q2_external_v143_x64\ffmpeg\bin;C:\2022q2_external_v143_x64\gles\bin;C:\2022q2_external_v143_x64\msquic\bin;C:\2022q2_external_v143_x64\protobuf\bin;C:\2022q2_external_v143_x64\squish\bin;C:\2022q2_external_v143_x64\qt5\bin;C:\2022q2_external_v143_x64\qt5\plugins;%PATH%
 QT_PLUGIN_PATH=C:\2022q2_external_v143_x64\qt5\plugins
 ```
 
-Switch to the **Debug** build target, and hit the **Build Solution** button to build your project.
+Press **OK** twice to close the modals, then save the "**My Game**" project.
+The external libraries are now fully referenced.
 
-### Linux
+Switch to the **Debug** build target, and hit the **Build Solution** button to build your "**My Game**" project.
+
+### Configuring the libraries on Linux
 
 Just run Ninja to build your new project.
 
