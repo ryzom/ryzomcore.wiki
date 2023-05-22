@@ -2,13 +2,13 @@
 title: Create a Hello World sample application
 description: An introduction to NeL programming
 published: true
-date: 2023-03-25T03:26:55.690Z
+date: 2023-05-22T22:14:29.605Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T02:32:57.317Z
 ---
 
-Now that we've set up our [new personal project](./new_project), and written [the main game loop](./main_game_loop), we're ready to add a NeL 3D text context and write *"Hello, World!"* in the top-left corner of the screen.
+Now that we've set up our [new personal project](./new_project), and written [the main game loop](./main_game_loop), we're ready to add a NeL 3D text context and write *"Hello, World!"* in the center of the screen.
 
 > TODO: This tutorial is pending developer review.
 {.is-danger}
@@ -26,13 +26,11 @@ Run the **my_game** executable. It will open a new window with *"Hello, World!"*
 
 ## Add necessary headers and member variables
 
-First, open the `main.cpp` file in your project folder and include the necessary headers:
+First, open the `main.cpp` file in your `ryzomcore/personal` project folder, and include the necessary headers:
 
 ```cpp
 #include <nel/3d/u_text_context.h>
 ```
-
-
 
 Then, add a member variable for the text renderer to the game class.
 
@@ -45,6 +43,7 @@ private:
   // Graphics driver
   NL3D::UDriver *m_Driver;
   NL3D::UTextContext *m_TextContext;
+  
   bool m_CloseWindow;
 };
 ```
@@ -58,10 +57,13 @@ In the constructor method, initialize the text renderer using the `createTextCon
 CMyGame::CMyGame()
     : m_CloseWindow(false)
 {
+	// Initialize the NeL driver, and other required components here
+
+	// Create the graphics driver
   // ...
   
   // Initialize the text renderer
-  m_TextContext = m_Driver->createTextContext(NLMISC::toString("font.pfb"));
+  m_TextContext = m_Driver->createTextContext("../../ryzom/tools/leveldesign/master/n019003l.pfb"); // Note: This file path is relative to the `ryzomcore/build/bin` directory
   if (!m_TextContext)
   {
     nlerror("Failed to create text renderer");
@@ -69,13 +71,15 @@ CMyGame::CMyGame()
   }
   m_TextContext->setFontSize(24);
   
+  // Add event listeners
   // ...
 }
 ```
 
+Here, the `createTextContext()` function takes a single parameter, which is the font file to use for rendering text. You should replace *"../../ryzom/tools/leveldesign/master/n019003l.pfb"* with the path to your desired font file.
+The `setFontSize()` method sets the font size for the text renderer.
 
 
-Here, the `createTextContext()` function takes a single parameter, which is the font file to use for rendering text. You should replace "font.pfb" with the path to your desired font file. The `setFontSize()` method sets the font size for the text renderer.
 ## Release the text renderer
 
 In the destructor, release the text renderer.
@@ -83,9 +87,10 @@ In the destructor, release the text renderer.
 ```cpp
 CMyGame::~CMyGame()
 {
-  // Release resources and delete the text renderer
-  m_TextContext->release();
-  
+	// Delete the text renderer
+	m_Driver->deleteTextContext(m_TextContext);
+
+	// Release the driver's resources
   // ...
 }
 ```
@@ -101,6 +106,7 @@ void CMyGame::run()
   // Main game loop
   while (m_Driver->isActive() && !m_CloseWindow)
   {
+		// Update window messages
     // ...
 
     // Clear the screen
@@ -112,7 +118,7 @@ void CMyGame::run()
     m_TextContext->printfAt(0.5f, 0.5f, "Hello, World!");
 
     // Swap buffers
-    m_Driver->swapBuffers();
+    // ...
   }
 }
 ```
@@ -130,9 +136,11 @@ Here is the complete source code for the tutorial project:
 ```cpp
 #include <nel/misc/types_nl.h>
 #include <nel/misc/app_context.h>
-#include <nel/misc/event_listener.h>
 #include <nel/misc/debug.h>
 #include <nel/3d/u_driver.h>
+#include <nel/misc/event_listener.h>
+#include <nel/3d/u_text_context.h>
+#include <nel/misc/path.h>
 
 using namespace std;
 using namespace NLMISC;
@@ -151,6 +159,7 @@ private:
 	// Graphics driver
 	NL3D::UDriver *m_Driver;
 	NL3D::UTextContext *m_TextContext;
+
 	bool m_CloseWindow;
 };
 
@@ -158,6 +167,8 @@ private:
 CMyGame::CMyGame()
 	: m_CloseWindow(false)
 {
+	// Initialize the NeL driver, and other required components here
+
 	// Create the graphics driver
 	m_Driver = NL3D::UDriver::createDriver();
 	if (!m_Driver)
@@ -165,6 +176,15 @@ CMyGame::CMyGame()
 		nlerror("Failed to create driver");
 		return;
 	}
+
+	// Initialize the text renderer
+	m_TextContext = m_Driver->createTextContext("../../ryzom/tools/leveldesign/master/n019003l.pfb"); // Note: This file path is relative to the `ryzomcore/build/bin` directory
+	if (!m_TextContext)
+	{
+		nlerror("Failed to create text renderer");
+		return;
+	}
+	m_TextContext->setFontSize(24);
 
 	// Add event listeners
 	m_Driver->EventServer.addListener(EventCloseWindowId, this);
@@ -174,24 +194,15 @@ CMyGame::CMyGame()
 
 	// Set the window title
 	m_Driver->setWindowTitle(ucstring("My Game"));
-
-	// Initialize the text renderer
-	m_TextContext = m_Driver->createTextContext(NLMISC::toString("font.pfb"));
-	if (!m_TextContext)
-	{
-		nlerror("Failed to create text renderer");
-		return;
-	}
-	m_TextContext->setFontSize(24);
 }
 
 // Release game resources
 CMyGame::~CMyGame()
 {
-	// Release resources and delete the text renderer
-	m_TextContext->release();
+	// Delete the text renderer
+	m_Driver->deleteTextContext(m_TextContext);
 
-	// Release resources and delete the driver
+	// Release the driver's resources
 	m_Driver->release();
 	delete m_Driver;
 }
@@ -221,7 +232,7 @@ void CMyGame::run()
 // Handle events
 void CMyGame::operator()(const CEvent &event)
 {
-	// Handle events
+	// Handle event
 	if (event == EventCloseWindowId)
 	{
 		m_CloseWindow = true;
