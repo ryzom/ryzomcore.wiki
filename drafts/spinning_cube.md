@@ -2,7 +2,7 @@
 title: Spinning Cube
 description: 
 published: true
-date: 2023-05-23T00:57:11.545Z
+date: 2023-05-23T00:58:28.552Z
 tags: 
 editor: markdown
 dateCreated: 2023-05-22T19:38:21.350Z
@@ -157,3 +157,39 @@ void CMyGame::run()
 Now, you should be able to compile and run your project. You will see a cube that spins around its Y-axis. If you encounter any issues, please ensure that the resources are correctly located and that the paths in the code match your directory structure.
 
 In the next tutorial, we will introduce how to load and animate more complex 3D models.
+
+---
+---
+---
+
+# Shape Bank
+
+The Shape Bank in NeL is essentially a repository that holds various geometric shapes used in the scene or game. These shapes could be any objects in your game world, from characters and props to environmental elements like trees and buildings. NeL supports various types of shapes, including basic shapes like spheres and cubes, and complex shapes like meshes and skeletons.
+
+When you are developing a game or scene in NeL, you would typically load shapes from files stored on disk. This process can be time-consuming, especially when you have a large number of shapes or very complex shapes. To optimize this process, NeL uses a mechanism called a Shape Bank.
+
+The Shape Bank is responsible for managing shapes in your application. Instead of loading a shape from disk every time it is needed, shapes are loaded once and stored in the Shape Bank. Then, whenever that shape is needed, it is retrieved from the Shape Bank. This significantly reduces the time taken to load shapes, leading to smoother gameplay and rendering.
+
+Furthermore, the Shape Bank also handles freeing up memory when a shape is no longer needed. When a shape is removed from the scene, the Shape Bank automatically takes care of releasing the memory resources associated with that shape. This efficient management of memory resources is crucial in a game or graphics application where performance is of utmost importance.
+
+In the code snippet provided earlier, we used the `loadShape` function to load a cube shape from a file and add it to the Shape Bank:
+
+```cpp
+// Load the cube shape
+if (!m_ShapeBank->add("cube.shape"))
+{
+	nlerror("Failed to load cube.shape");
+}
+```
+
+In this example, "cube.shape" is the name of the shape file. The `add` function attempts to load the shape and add it to the Shape Bank. If the shape is already in the Shape Bank, the `add` function simply returns `true` and does nothing. If the shape is not in the Shape Bank, the `add` function loads the shape from the file and adds it to the Shape Bank, returning `true` if successful or `false` otherwise.
+
+After loading the shape, we can use it in our application as many times as we want, without incurring the performance cost of loading the shape from disk each time:
+
+```cpp
+m_Cube = m_Scene->createInstance("cube.shape");
+```
+
+In this line, the `createInstance` function retrieves the cube shape from the Shape Bank and creates a new instance of it in the scene.
+
+By making use of the Shape Bank, you can greatly enhance the performance and responsiveness of your NeL applications.
