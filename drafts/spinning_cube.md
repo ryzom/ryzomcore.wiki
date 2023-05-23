@@ -2,7 +2,7 @@
 title: Spinning Cube
 description: 
 published: true
-date: 2023-05-23T00:55:51.367Z
+date: 2023-05-23T00:57:11.545Z
 tags: 
 editor: markdown
 dateCreated: 2023-05-22T19:38:21.350Z
@@ -116,31 +116,42 @@ Finally, we update the cube's position and rotation in the `run()` method:
 ```cpp
 void CMyGame::run()
 {
-	// ...
+    // ...
 
-	// Calculate elapsed time since last frame
-	NLMISC::TTime currentTime = NLMISC::CTime::getLocalTime();
-	float deltaTime = (float)((currentTime - m_LastFrameTime) * 0.001);
-	m_LastFrameTime = currentTime;
+    // Calculate elapsed time since last frame
+    NLMISC::TTime currentTime = NLMISC::CTime::getLocalTime();
+    float deltaTime = (float)((currentTime - m_LastFrameTime) * 0.001);
+    m_LastFrameTime = currentTime;
 
-	// Calculate rotation amount
-	float rotationAmount = deltaTime * 90.0f; // Rotate 90 degrees per second
+    // Calculate rotation amount
+    float rotationAmount = deltaTime * 90.0f; // Rotate 90 degrees per second
 
-	// Update the cube's position and rotation
-	NLMISC::CMatrix matrix = m_Cube.getModelMatrix();
-	matrix.rotateY(rotationAmount * (NLMISC::Pi / 180.0f)); // Pi / 180 converts degrees to radians
-	m_Cube.setModelMatrix(matrix);
+    // Update the cube's position and rotation
+    NLMISC::CMatrix matrix = m_Cube.getMatrix();
+    matrix.rotateY(rotationAmount * (NLMISC::Pi / 180.0f)); // Pi / 180 converts degrees to radians
+    m_Cube.setMatrix(matrix);
 
-	// Clear the screen
-	m_Driver->clearBuffers(NLMISC::CRGBA(0, 0, 0, 0));
+    // Clear the screen
+    m_Driver->clearBuffers(NLMISC::CRGBA(0, 0, 0, 0));
 
-	// Render the scene
-	m_Driver->beginScene(); // <- this is wrong
-	m_Cube.render(); // <- this is wrong
-	m_Driver->endScene(); // <- this is wrong
+    // Update the scene
+    m_Scene->animate(currentTime);
 
-	// ...
+    // Begin scene render
+    m_Driver->beginScene();
+
+    // Render the scene
+    m_Scene->render();
+
+    // End scene render
+    m_Driver->endScene();
+
+    // Swap buffers
+    m_Driver->swapBuffers();
+
+    // ...
 }
+
 ```
 
 Now, you should be able to compile and run your project. You will see a cube that spins around its Y-axis. If you encounter any issues, please ensure that the resources are correctly located and that the paths in the code match your directory structure.
