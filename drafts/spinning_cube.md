@@ -2,7 +2,7 @@
 title: Spinning Cube
 description: 
 published: true
-date: 2023-05-23T00:55:18.421Z
+date: 2023-05-23T00:55:33.438Z
 tags: 
 editor: markdown
 dateCreated: 2023-05-22T19:38:21.350Z
@@ -136,7 +136,7 @@ void CMyGame::run()
 
 	// Render the scene
 	m_Driver->beginScene();
-	m_Cube.render();
+	m_Cube.render(); // <- this is wrong
 	m_Driver->endScene();
 
 	// ...
