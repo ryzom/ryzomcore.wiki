@@ -2,7 +2,7 @@
 title: Write a main game loop
 description: 
 published: true
-date: 2023-05-27T22:04:27.827Z
+date: 2023-05-27T22:08:50.893Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-26T20:24:46.424Z
@@ -131,7 +131,7 @@ void CDriver::operator()(const NLMISC::CEvent &event)
 ```
 
 ```cpp
-void CMyGame::run()
+void CDriver::run()
 {
 	// Main driver loop
 	while (m_Driver->isActive() && !m_CloseWindow)
@@ -144,13 +144,13 @@ void CMyGame::run()
 Initialize the flag, and register the listener to handle the window close event.
 
 ```cpp
-CMyGame::CMyGame()
+CDriver::CDriver()
     : m_CloseWindow(false)
 {
 	// ...
 
 	// Add event listeners
-	m_Driver->EventServer.addListener(EventCloseWindowId, this);
+	m_Driver->EventServer.addListener(NLMISC::EventCloseWindowId, this);
 
 	// Initialize the window
 	// ...
@@ -164,39 +164,29 @@ The window should now remain open until you close it manually.
 Here's the complete source of the tutorial project so far.
 
 ```cpp
-#include <nel/misc/types_nl.h>
-#include <nel/misc/app_context.h>
-#include <nel/misc/event_listener.h>
-#include <nel/misc/debug.h>
+// Driver container class
 #include <nel/3d/u_driver.h>
-
-using namespace std;
-using namespace NLMISC;
-
-// Main game class
-class CMyGame : public IEventListener
+class CDriver : public NLMISC::IEventListener
 {
 public:
-	CMyGame();
-	~CMyGame();
+	CDriver();
+	~CDriver();
 	void run();
 
-	virtual void operator()(const CEvent &event) NL_OVERRIDE;
+	virtual void operator()(const NLMISC::CEvent &event) NL_OVERRIDE;
 
 private:
-	// Graphics driver
-	NL3D::UDriver *m_Driver;
-
 	bool m_CloseWindow;
+
+protected:
+	NL3D::UDriver *m_Driver; // The graphic driver
 };
 
 // Initialize game resources
-CMyGame::CMyGame()
-    : m_CloseWindow(false)
+CDriver::CDriver()
+	: m_CloseWindow(false)
 {
-	// Initialize the NeL driver, and other required components here
-
-	// Create the graphics driver
+	// Initialize the graphics driver
 	m_Driver = NL3D::UDriver::createDriver();
 	if (!m_Driver)
 	{
@@ -205,7 +195,7 @@ CMyGame::CMyGame()
 	}
 
 	// Add event listeners
-	m_Driver->EventServer.addListener(EventCloseWindowId, this);
+	m_Driver->EventServer.addListener(NLMISC::EventCloseWindowId, this);
 
 	// Initialize the window
 	m_Driver->setDisplay(NL3D::UDriver::CMode(800, 600, 32));
@@ -215,7 +205,7 @@ CMyGame::CMyGame()
 }
 
 // Release game resources
-CMyGame::~CMyGame()
+CDriver::~CDriver()
 {
 	// Release the driver's resources
 	m_Driver->release();
@@ -223,9 +213,9 @@ CMyGame::~CMyGame()
 }
 
 // Main loop
-void CMyGame::run()
+void CDriver::run()
 {
-	// Main game loop
+	// Main driver loop
 	while (m_Driver->isActive() && !m_CloseWindow)
 	{
 		// Update window messages
@@ -233,20 +223,18 @@ void CMyGame::run()
 
 		// Clear the screen
 		m_Driver->clearBuffers(NLMISC::CRGBA(0, 0, 128));
-    
+
 		// Swap buffers
 		m_Driver->swapBuffers();
 	}
 }
 
 // Handle events
-void CMyGame::operator()(const CEvent &event)
+void CDriver::operator()(const NLMISC::CEvent &event)
 {
 	// Handle event
-	if (event == EventCloseWindowId)
-	{
+	if (event == NLMISC::EventCloseWindowId)
 		m_CloseWindow = true;
-	}
 }
 
 // Main function
@@ -255,8 +243,10 @@ int main(int argc, char *argv[])
 	// Create the application context
 	CApplicationContext applicationContext;
 
+	// Defining the game
+	CDriver myGame;
+
 	// Run the game
-	CMyGame myGame;
 	myGame.run();
 
 	return EXIT_SUCCESS;
