@@ -2,16 +2,13 @@
 title: Create a Hello World sample application
 description: An introduction to NeL programming
 published: true
-date: 2023-05-22T22:14:29.605Z
+date: 2023-05-27T22:30:17.675Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T02:32:57.317Z
 ---
 
 Now that we've set up our [new personal project](./new_project), and written [the main game loop](./main_game_loop), we're ready to add a NeL 3D text context and write *"Hello, World!"* in the center of the screen.
-
-> TODO: This tutorial is pending developer review.
-{.is-danger}
 
 <!-- 
 # Build and run the project
@@ -26,25 +23,19 @@ Run the **my_game** executable. It will open a new window with *"Hello, World!"*
 
 ## Add necessary headers and member variables
 
-First, open the `main.cpp` file in your `ryzomcore/personal` project folder, and include the necessary headers:
+First, open the `main.cpp` file in your `ryzomcore/personal` project folder, and create a new class including the necessary headers and a member variable for the text renderer, inheriting from **CDriver**:
 
-```cpp
-#include <nel/3d/u_text_context.h>
-```
-
-Then, add a member variable for the text renderer to the game class.
-
-```cpp
-class CMyGame : public IEventListener
+```cpp#include <nel/3d/u_text_context.h>
+class CTextMyGame : public CDriver
 {
 public:
-  // ...
+	CTextMyGame();
+	~CTextMyGame();
+
+	void gameLoop();
+
 private:
-  // Graphics driver
-  NL3D::UDriver *m_Driver;
-  NL3D::UTextContext *m_TextContext;
-  
-  bool m_CloseWindow;
+	NL3D::UTextContext *m_TextContext; // The text context
 };
 ```
 
@@ -54,25 +45,17 @@ private:
 In the constructor method, initialize the text renderer using the `createTextContext()` method of the `NL3D::UDriver` class.
 
 ```cpp
-CMyGame::CMyGame()
-    : m_CloseWindow(false)
+CTextMyGame::CTextMyGame()
+	: CDriver()
 {
-	// Initialize the NeL driver, and other required components here
-
-	// Create the graphics driver
-  // ...
-  
-  // Initialize the text renderer
-  m_TextContext = m_Driver->createTextContext("../../ryzom/tools/leveldesign/master/n019003l.pfb"); // Note: This file path is relative to the `ryzomcore/build/bin` directory
-  if (!m_TextContext)
-  {
-    nlerror("Failed to create text renderer");
-    return;
-  }
-  m_TextContext->setFontSize(24);
-  
-  // Add event listeners
-  // ...
+	// Initialize the text renderer
+	m_TextContext = m_Driver->createTextContext("../../ryzom/tools/leveldesign/master/n019003l.pfb"); // Note: This file path is relative to the `ryzomcore/build/bin` directory
+	if (!m_TextContext)
+	{
+		nlerror("Failed to create text renderer");
+		return;
+	}
+	m_TextContext->setFontSize(24);
 }
 ```
 
@@ -85,91 +68,114 @@ The `setFontSize()` method sets the font size for the text renderer.
 In the destructor, release the text renderer.
 
 ```cpp
-CMyGame::~CMyGame()
+CTextMyGame::~CTextMyGame()
 {
 	// Delete the text renderer
 	m_Driver->deleteTextContext(m_TextContext);
-
-	// Release the driver's resources
-  // ...
 }
 ```
 
+## Add a gameLoop to CDriver
+
+In CDriver, add a public virtual `gameLoop` abstract member. This is what the driver will have to actually do:
+```cpp
+class CDriver : public NLMISC::IEventListener
+{
+public:
+	CDriver();
+	~CDriver();
+	void run();
+
+	virtual void gameLoop() abstract;
+  //...
+ }
+```
+
+## Call the gameLoop
+
+In the `run()` method of **CDriver**, add a call to `gameLoop()`:
+```cpp
+void CDriver::run()
+{
+	// Main driver loop
+	while (m_Driver->isActive() && !m_CloseWindow)
+	{
+		//...
+		m_Driver->clearBuffers(NLMISC::CRGBA(0, 0, 128));
+
+		// Actual gameLoop call
+		gameLoop();
+
+		// Swap buffers
+		m_Driver->swapBuffers();
+	}
+}
+```
 
 ## Render the text
 
-In the `run()` method, update the text renderer and display the "Hello, World!" message on the screen.
+Add the `gameLoop()` method to **CTextMyGame**. It will update the text renderer and display the "Hello, World!" message on the screen.
 
 ```cpp
-void CMyGame::run()
+void CTextMyGame::gameLoop()
 {
-  // Main game loop
-  while (m_Driver->isActive() && !m_CloseWindow)
-  {
-		// Update window messages
-    // ...
-
-    // Clear the screen
-    m_Driver->clearBuffers(NLMISC::CRGBA(0, 0, 128));
-
-    // Update the text renderer
-    m_TextContext->setHotSpot(NL3D::UTextContext::MiddleMiddle);
-    m_TextContext->setColor(NLMISC::CRGBA(255, 255, 255));
-    m_TextContext->printfAt(0.5f, 0.5f, "Hello, World!");
-
-    // Swap buffers
-    // ...
-  }
+	// Update the text renderer
+	m_TextContext->setHotSpot(NL3D::UTextContext::MiddleMiddle);
+	m_TextContext->setColor(NLMISC::CRGBA(255, 255, 255));
+	m_TextContext->printfAt(0.5f, 0.5f, "Hello, World!");
 }
 ```
 
-
-
 Here, the `setHotSpot()` method defines the anchor point for the text, and the `setColor()` method sets the color of the text. The `printfAt()` method renders the text on the screen at the specified x and y coordinates. In this case, the coordinates are (0.5, 0.5), which corresponds to the center of the screen.
+
 ## Test the application
 
+In the `main()` method, change the type of `mygame` to **CTextMyGame**:
+```cpp
+int main(int argc, char *argv[])
+{
+	//...
+	// Defining the game
+	CTextMyGame myGame;
+
+	// Run the game
+	myGame.run();
+
+	return EXIT_SUCCESS;
+}
+```
+
 Compile and run your project. You should see the "Hello, World!" message displayed in the center of the screen.
+
 ## Complete source code
 
 Here is the complete source code for the tutorial project:
 
 ```cpp
-#include <nel/misc/types_nl.h>
-#include <nel/misc/app_context.h>
-#include <nel/misc/debug.h>
+// Driver container class
 #include <nel/3d/u_driver.h>
-#include <nel/misc/event_listener.h>
-#include <nel/3d/u_text_context.h>
-#include <nel/misc/path.h>
-
-using namespace std;
-using namespace NLMISC;
-
-// Main game class
-class CMyGame : public IEventListener
+class CDriver : public NLMISC::IEventListener
 {
 public:
-	CMyGame();
-	~CMyGame();
+	CDriver();
+	~CDriver();
 	void run();
 
-	virtual void operator()(const CEvent &event) NL_OVERRIDE;
+	virtual void gameLoop() abstract;
+	virtual void operator()(const NLMISC::CEvent &event) NL_OVERRIDE;
 
 private:
-	// Graphics driver
-	NL3D::UDriver *m_Driver;
-	NL3D::UTextContext *m_TextContext;
-
 	bool m_CloseWindow;
+
+protected:
+	NL3D::UDriver *m_Driver; // The graphic driver
 };
 
 // Initialize game resources
-CMyGame::CMyGame()
+CDriver::CDriver()
 	: m_CloseWindow(false)
 {
-	// Initialize the NeL driver, and other required components here
-
-	// Create the graphics driver
+	// Initialize the graphics driver
 	m_Driver = NL3D::UDriver::createDriver();
 	if (!m_Driver)
 	{
@@ -177,17 +183,8 @@ CMyGame::CMyGame()
 		return;
 	}
 
-	// Initialize the text renderer
-	m_TextContext = m_Driver->createTextContext("../../ryzom/tools/leveldesign/master/n019003l.pfb"); // Note: This file path is relative to the `ryzomcore/build/bin` directory
-	if (!m_TextContext)
-	{
-		nlerror("Failed to create text renderer");
-		return;
-	}
-	m_TextContext->setFontSize(24);
-
 	// Add event listeners
-	m_Driver->EventServer.addListener(EventCloseWindowId, this);
+	m_Driver->EventServer.addListener(NLMISC::EventCloseWindowId, this);
 
 	// Initialize the window
 	m_Driver->setDisplay(NL3D::UDriver::CMode(800, 600, 32));
@@ -197,20 +194,17 @@ CMyGame::CMyGame()
 }
 
 // Release game resources
-CMyGame::~CMyGame()
+CDriver::~CDriver()
 {
-	// Delete the text renderer
-	m_Driver->deleteTextContext(m_TextContext);
-
 	// Release the driver's resources
 	m_Driver->release();
 	delete m_Driver;
 }
 
 // Main loop
-void CMyGame::run()
+void CDriver::run()
 {
-	// Main game loop
+	// Main driver loop
 	while (m_Driver->isActive() && !m_CloseWindow)
 	{
 		// Update window messages
@@ -219,10 +213,8 @@ void CMyGame::run()
 		// Clear the screen
 		m_Driver->clearBuffers(NLMISC::CRGBA(0, 0, 128));
 
-		// Update the text renderer
-		m_TextContext->setHotSpot(NL3D::UTextContext::MiddleMiddle);
-		m_TextContext->setColor(NLMISC::CRGBA(255, 255, 255));
-		m_TextContext->printfAt(0.5f, 0.5f, "Hello, World!");
+		// Actual gameLoop call
+		gameLoop();
 
 		// Swap buffers
 		m_Driver->swapBuffers();
@@ -230,23 +222,63 @@ void CMyGame::run()
 }
 
 // Handle events
-void CMyGame::operator()(const CEvent &event)
+void CDriver::operator()(const NLMISC::CEvent &event)
 {
 	// Handle event
-	if (event == EventCloseWindowId)
-	{
+	if (event == NLMISC::EventCloseWindowId)
 		m_CloseWindow = true;
+}
+
+#include <nel/3d/u_text_context.h>
+class CTextMyGame : public CDriver
+{
+public:
+	CTextMyGame();
+	~CTextMyGame();
+
+	void gameLoop();
+
+private:
+	NL3D::UTextContext *m_TextContext; // The text context
+};
+
+CTextMyGame::CTextMyGame()
+	: CDriver()
+{
+	// Initialize the text renderer
+	m_TextContext = m_Driver->createTextContext("../../ryzom/tools/leveldesign/master/n019003l.pfb"); // Note: This file path is relative to the `ryzomcore/build/bin` directory
+	if (!m_TextContext)
+	{
+		nlerror("Failed to create text renderer");
+		return;
 	}
+	m_TextContext->setFontSize(24);
+}
+
+CTextMyGame::~CTextMyGame()
+{
+	// Delete the text renderer
+	m_Driver->deleteTextContext(m_TextContext);
+}
+
+void CTextMyGame::gameLoop()
+{
+	// Update the text renderer
+	m_TextContext->setHotSpot(NL3D::UTextContext::MiddleMiddle);
+	m_TextContext->setColor(NLMISC::CRGBA(255, 255, 255));
+	m_TextContext->printfAt(0.5f, 0.5f, "Hello, World!");
 }
 
 // Main function
 int main(int argc, char *argv[])
 {
 	// Create the application context
-	CApplicationContext applicationContext;
+	NLMISC::CApplicationContext applicationContext;
+
+	// Defining the game
+	CTextMyGame myGame;
 
 	// Run the game
-	CMyGame myGame;
 	myGame.run();
 
 	return EXIT_SUCCESS;
