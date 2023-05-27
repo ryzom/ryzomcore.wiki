@@ -2,7 +2,7 @@
 title: Set up a new personal NeL project
 description: 
 published: true
-date: 2023-05-22T21:38:05.624Z
+date: 2023-05-27T21:52:49.471Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-24T10:12:17.136Z
@@ -28,11 +28,11 @@ FILE(GLOB HDRS *.h)
 FILE(GLOB RECS *.rc)
 
 SOURCE_GROUP("" FILES ${SRCS} ${HDRS} ${RECS})
-ADD_EXECUTABLE(my_game ${SRCS} ${HDRS} ${RECS})
+ADD_EXECUTABLE(tutorial_game ${SRCS} ${HDRS} ${RECS})
 
-TARGET_LINK_LIBRARIES(my_game nelmisc nel3d nelsound)
-NL_DEFAULT_PROPS(my_game "My Game")
-NL_ADD_RUNTIME_FLAGS(my_game)
+TARGET_LINK_LIBRARIES(tutorial_game nelmisc nel3d nelsound)
+NL_DEFAULT_PROPS(tutorial_game "Tutorial Game")
+NL_ADD_RUNTIME_FLAGS(tutorial_game)
 
 INSTALL(TARGETS my_game RUNTIME DESTINATION ${NL_BIN_PREFIX} COMPONENT personal)
 ```
@@ -42,45 +42,34 @@ INSTALL(TARGETS my_game RUNTIME DESTINATION ${NL_BIN_PREFIX} COMPONENT personal)
 Create a new `main.cpp` text file inside the same `ryzomcore/personal` folder. This file will serve as the code entry point for your "**My Game**" project.
 
 ```cpp
-#include <nel/misc/types_nl.h>
-#include <nel/misc/app_context.h>
-#include <nel/misc/debug.h>
-
-using namespace std;
-using namespace NLMISC;
-
-// Main game class
-class CMyGame
+// Driver container class
+class CDriver
 {
 public:
-	CMyGame();
-	~CMyGame();
+	CDriver();
+	~CDriver();
 	void run();
 
 private:
-	// Graphics driver
-  // ...
+  // The graphic driver
 };
 
 // Initialize game resources
-CMyGame::CMyGame()
+CDriver::CDriver()
 {
-	// Initialize the NeL driver, and other required components here
-	// ...
+	// Initialize the graphics driver
 }
 
 // Release game resources
-CMyGame::~CMyGame()
+CDriver::~CDriver()
 {
 	// Release the driver's resources
-	// ...
 }
 
 // Main loop
-void CMyGame::run()
+void CDriver::run()
 {
 	// Main game loop
-	// ...
 }
 
 // Handle events
@@ -92,8 +81,10 @@ int main(int argc, char *argv[])
 	// Create the application context
 	CApplicationContext applicationContext;
 
+	// Defining the game
+	CDriver myGame;
+  
 	// Run the game
-	CMyGame myGame;
 	myGame.run();
 
 	return EXIT_SUCCESS;
@@ -104,7 +95,7 @@ This source files sets up the application singleton context for NeL, and prepare
 
 ## Reconfigure and build
 
-Reconfigure CMake with the `-DWITH_PERSONAL=ON` build setting, using your command line terminal from the `ryzomcore/build` folder. This will add a new "**My Game**" project (referenced from *ryzomcore/personal*) to `ryzomcore/build`, and regenerate the whole `ryzomcore/build/RyzomCore.sln` solution.
+Reconfigure CMake with the `-DWITH_PERSONAL=ON` build setting, using your command line terminal from the `ryzomcore/build` folder. This will add a new "**Tutorial Game**" project (referenced from *ryzomcore/personal*) to `ryzomcore/build`, and regenerate the whole `ryzomcore/build/RyzomCore.sln` solution.
 
 ```
 cmake -DWITH_PERSONAL=ON ..
@@ -116,8 +107,8 @@ Or use the CMake GUI to add the option.
 
 ### Configuring the libraries on Windows
 
-Open the `ryzomcore/build/RyzomCore.sln` solution, and set "**My Game**" as the startup project (right click the project title to open the menu, and select **Set as Startup Project**).
-Right click the "**My Game**" project again, select **Properties** to open the **My Game property window**.
+Open the `ryzomcore/build/RyzomCore.sln` solution, and set "**Tutorial Game**" as the startup project (right click the project title to open the menu, and select **Set as Startup Project**).
+Right click the "**Tutorial Game**" project again, select **Properties** to open the **Tutorial Game property window**.
 In this property window, select the **Debugging** header, and locate the **Environment** line.
 Open the **\<Edit...\>** window option by clicking in the blank value field, and fill the top text edit with the whole `PATH` text block from below (it's the path to the external packages's binaries):
 
@@ -126,10 +117,10 @@ PATH=C:\2022q2_external_v143_x64\zlib\bin;C:\2022q2_external_v143_x64\curl\bin;C
 QT_PLUGIN_PATH=C:\2022q2_external_v143_x64\qt5\plugins
 ```
 
-Press **OK** twice to close the modals, then save the "**My Game**" project.
+Press **OK** twice to close the modals, then save the "**Tutorial Game**" project.
 The external libraries are now fully referenced.
 
-Switch to the **Debug** build target, and hit the **Build Solution** button to build your "**My Game**" project.
+Switch to the **Debug** build target, and hit the **Build Solution** button to build your "**Tutorial Game**" project.
 
 ### Configuring the libraries on Linux
 
