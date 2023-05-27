@@ -2,7 +2,7 @@
 title: Set up a new personal NeL project
 description: 
 published: true
-date: 2023-05-27T21:52:49.471Z
+date: 2023-05-27T22:10:01.222Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-24T10:12:17.136Z
@@ -50,7 +50,7 @@ public:
 	~CDriver();
 	void run();
 
-private:
+protected:
   // The graphic driver
 };
 
@@ -69,7 +69,7 @@ CDriver::~CDriver()
 // Main loop
 void CDriver::run()
 {
-	// Main game loop
+	// Main driver loop
 }
 
 // Handle events
