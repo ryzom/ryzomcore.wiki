@@ -2,7 +2,7 @@
 title: Create a Hello World sample application
 description: An introduction to NeL programming
 published: true
-date: 2023-05-27T22:30:17.675Z
+date: 2023-05-27T23:18:50.627Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T02:32:57.317Z
@@ -30,7 +30,6 @@ class CTextMyGame : public CDriver
 {
 public:
 	CTextMyGame();
-	~CTextMyGame();
 
 	void gameLoop();
 
@@ -65,15 +64,7 @@ The `setFontSize()` method sets the font size for the text renderer.
 
 ## Release the text renderer
 
-In the destructor, release the text renderer.
-
-```cpp
-CTextMyGame::~CTextMyGame()
-{
-	// Delete the text renderer
-	m_Driver->deleteTextContext(m_TextContext);
-}
-```
+The text renderer is taken care of by `m_Driver->release()`, so there's no point in a destructor releasing the text renderer.
 
 ## Add a gameLoop to CDriver
 
@@ -234,7 +225,6 @@ class CTextMyGame : public CDriver
 {
 public:
 	CTextMyGame();
-	~CTextMyGame();
 
 	void gameLoop();
 
@@ -253,12 +243,6 @@ CTextMyGame::CTextMyGame()
 		return;
 	}
 	m_TextContext->setFontSize(24);
-}
-
-CTextMyGame::~CTextMyGame()
-{
-	// Delete the text renderer
-	m_Driver->deleteTextContext(m_TextContext);
 }
 
 void CTextMyGame::gameLoop()
