@@ -2,7 +2,7 @@
 title: Write a main game loop
 description: 
 published: true
-date: 2023-05-22T22:16:15.178Z
+date: 2023-05-27T22:04:27.827Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-26T20:24:46.424Z
@@ -14,26 +14,20 @@ We've just prepared [a new personal project](./new_project) that initializes the
 
 ## Set up the graphics driver
 
-Open the `main.cpp` file in your `ryzomcore/personal` folder, and include the necessary headers:
-
-```cpp
-#include <nel/3d/u_driver.h>
-```
-
-Add a member variable for the NL3D driver to the game class.
+Open the `main.cpp` file in your `ryzomcore/personal` folder, to include the necessary headers and add a member variable for the NL3D driver to the game class:
 
 ```cpp
 // Main game class
-class CMyGame
+#include <nel/3d/u_driver.h>
+class CDriver
 {
 public:
-	CMyGame();
-	~CMyGame();
+	CDriver();
+	~CDriver();
 	void run();
 
-private:
-  // Graphics driver
-  NL3D::UDriver *m_Driver;
+protected:
+  NL3D::UDriver *m_Driver; // The graphic driver
 };
 ```
 
@@ -44,11 +38,9 @@ To initialize the graphics driver, use the `createDriver()` method of the `NL3D:
 Then initialize the window using the `setDisplay()` method of the driver. You can pass in a `NL3D::UDriver::CMode` object to specify the dimensions and color depth of the window. You can also set the window title using the `setWindowTitle()` method of the driver.
 
 ```cpp
-CMyGame::CMyGame()
+CDriver::CDriver()
 {
-	// Initialize the NeL driver, and other required components here
-  
-	// Create the graphics driver
+	// Initialize the graphics driver
 	m_Driver = NL3D::UDriver::createDriver();
 	if (!m_Driver)
 	{
@@ -67,7 +59,7 @@ CMyGame::CMyGame()
 In the destructor, release any resources used.
 
 ```cpp
-CMyGame::~CMyGame()
+CDriver::~CDriver()
 {
 	// Release the driver's resources
 	m_Driver->release();
@@ -82,9 +74,9 @@ This loop should repeat until the window is closed or the application is exited.
 Use the `clearBuffers()` method of the driver to clear the screen with a specified color, and `swapBuffers()` to display the updated screen.
 
 ```cpp
-void CMyGame::run()
+void CDriver::run()
 {
-	// Main game loop
+	// Main driver loop
 	while (m_Driver->isActive())
 	{
 		// Update window messages
@@ -104,29 +96,25 @@ Now, compile and run your project. When running your project, you should see a b
 ## Handle window events
 
 To make the window close, you must register a listener for the relevant window event.
-Include the event listener header, and modify the game class to inherit from `IEventListener`.
+Modify the game class to inherit from `NLMISC::IEventListener`.
 You'll also need a variable in your class to flag when the window is being closed.
 The `release()` call on the driver will define the behaviour when you ask the window to close.
 
 ```cpp
-#include <nel/misc/event_listener.h>
-```
-
-```cpp
-class CMyGame : public IEventListener
+class CDriver : public NLMISC::IEventListener
 {
 public:
-	CMyGame();
-	~CMyGame();
+	CDriver();
+	~CDriver();
 	void run();
 
-	virtual void operator()(const CEvent &event) NL_OVERRIDE;
+	virtual void operator()(const NLMISC::CEvent &event) NL_OVERRIDE;
 
 private:
-	// Graphics driver
-	NL3D::UDriver *m_Driver;
-  
 	bool m_CloseWindow;
+
+protected:
+	NL3D::UDriver *m_Driver; // The graphic driver
 };
 ```
 
@@ -134,20 +122,18 @@ Implement the event handler for the window close message, and update the main lo
 
 ```cpp
 // Handle events
-void CMyGame::operator()(const CEvent &event)
+void CDriver::operator()(const NLMISC::CEvent &event)
 {
 	// Handle event
-	if (event == EventCloseWindowId)
-	{
+	if (event == NLMISC::EventCloseWindowId)
 		m_CloseWindow = true;
-	}
 }
 ```
 
 ```cpp
 void CMyGame::run()
 {
-	// Main game loop
+	// Main driver loop
 	while (m_Driver->isActive() && !m_CloseWindow)
 	{
 		// ...
