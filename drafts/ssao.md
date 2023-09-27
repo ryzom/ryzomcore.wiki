@@ -2,7 +2,7 @@
 title: Notes on SSAO
 description: 
 published: true
-date: 2023-09-27T05:01:27.160Z
+date: 2023-09-27T05:08:47.983Z
 tags: 
 editor: markdown
 dateCreated: 2023-09-27T04:46:17.751Z
@@ -11,6 +11,7 @@ dateCreated: 2023-09-27T04:46:17.751Z
 ## References
 
 https://learnopengl.com/Advanced-Lighting/SSAO
+https://developer.nvidia.com/rendering-technologies/horizon-based-ambient-occlusion-plus
 
 ## Notes
 
@@ -19,7 +20,12 @@ could do SSAO in ryzom with a depth prepass (materials need to have a pass for t
 
 SSAO should only affect ambient lighting (most prominent at night time), so it does not affect the current lightmaps which only affect diffuse lighting. currently ambient lighting is entirely flat
 
-### Visual issues
+### Foliage
+
+SSAO generally doesn't affect shapes with alpha (alpha test is fine though)
+ground foliage (veget) is using alpha, affect or just ignore? don't want glowing vegetation... ignore during depth pass and just render with whatever is in the occlusion map?
+
+### Visual asset issues
 
 AO is hand painted into some tiling textures and into some vertex color channels of some meshes! These need to be identified and re-done. (Maybe a flag to disable vertex color if AO is on? And a map switch that checks AO?)
 
