@@ -2,7 +2,7 @@
 title: Notes on SSAO
 description: 
 published: true
-date: 2023-09-27T05:08:47.983Z
+date: 2023-09-27T05:09:32.509Z
 tags: 
 editor: markdown
 dateCreated: 2023-09-27T04:46:17.751Z
@@ -23,7 +23,7 @@ SSAO should only affect ambient lighting (most prominent at night time), so it d
 ### Foliage
 
 SSAO generally doesn't affect shapes with alpha (alpha test is fine though)
-ground foliage (veget) is using alpha, affect or just ignore? don't want glowing vegetation... ignore during depth pass and just render with whatever is in the occlusion map?
+ground foliage (veget) is using alpha, affect or just ignore? don't want glowing vegetation... ignore during depth pass and just render with whatever is in the occlusion map? should be fine, implies the lighting on the vegetation is a bit translucent!
 
 ### Visual asset issues
 
