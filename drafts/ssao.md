@@ -2,7 +2,7 @@
 title: Notes on SSAO
 description: 
 published: true
-date: 2023-09-27T04:51:44.435Z
+date: 2023-09-27T04:54:12.518Z
 tags: 
 editor: markdown
 dateCreated: 2023-09-27T04:46:17.751Z
@@ -16,6 +16,20 @@ could do SSAO in ryzom with a depth prepass (materials need to have a pass for t
 SSAO should only affect ambient lighting (most prominent at night time), so it does not affect the current lightmaps which only affect diffuse lighting. currently ambient lighting is entirely flat
 
 ### Unit testing
+
+Check if the package of unit test meshes is useful, maybe only for particle systems.
+
+Need to test all common material types and shaders with some fun test meshes.
+- Landscape (fancy alpha)
+- Rendering 2D quads
+- FXAA effect
+- Bloom effect
+- Alpha
+- Alpha test
+- Vegetation on landscape (how does SSAO affect landscape vegetation? not?) (foliage)
+- Particle systems
+- Wind tree
+- Tree center normal
 
 Software rendering.
 
