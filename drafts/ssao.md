@@ -2,7 +2,7 @@
 title: Notes on SSAO
 description: 
 published: true
-date: 2023-09-27T05:11:26.570Z
+date: 2023-09-27T05:13:04.107Z
 tags: 
 editor: markdown
 dateCreated: 2023-09-27T04:46:17.751Z
@@ -45,7 +45,7 @@ Need to test all common material types and shaders with some fun test meshes.
 - Wind tree
 - Tree center normal
 
-Software rendering.
+#### Software rendering
 
 * D3D9 on Windows using WARP?
 * OpenGL on Linux using Mesa3D's llvmpipe or softpipe?
