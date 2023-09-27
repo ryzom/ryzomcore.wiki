@@ -2,7 +2,7 @@
 title: Notes on SSAO
 description: 
 published: true
-date: 2023-09-27T05:13:04.107Z
+date: 2023-09-27T05:20:35.978Z
 tags: 
 editor: markdown
 dateCreated: 2023-09-27T04:46:17.751Z
@@ -49,3 +49,7 @@ Need to test all common material types and shaders with some fun test meshes.
 
 * D3D9 on Windows using WARP?
 * OpenGL on Linux using Mesa3D's llvmpipe or softpipe?
+
+#### Tracing
+
+Add detailed tracing in the graphics drivers that can be enabled as a compiler switch that logs all function calls and outputs an encoded bitfield and enums of all graphics states along with it. Implement a viewer tool to see the trace alongside all states.
