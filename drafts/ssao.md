@@ -2,7 +2,7 @@
 title: Notes on SSAO
 description: 
 published: true
-date: 2023-09-27T05:10:53.259Z
+date: 2023-09-27T05:11:26.570Z
 tags: 
 editor: markdown
 dateCreated: 2023-09-27T04:46:17.751Z
@@ -27,7 +27,7 @@ ground foliage (veget) is using alpha, affect or just ignore? don't want glowing
 
 ### Visual asset issues
 
-AO is **hand painted into some tiling textures and into vertex color channels** of some meshes! These **need to be identified and re-done**. (Maybe a flag to disable vertex color if AO is on? And a map switch that checks AO?)
+AO is **hand painted into some tiling textures that touch the ground and maybe into vertex color channels** of some meshes! These **need to be identified and re-done**. (Maybe a flag to disable vertex color if AO is on? And a map switch that checks AO?)
 
 ### Unit testing
 
