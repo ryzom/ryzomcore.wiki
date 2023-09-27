@@ -2,7 +2,7 @@
 title: Notes on SSAO
 description: 
 published: true
-date: 2023-09-27T04:57:00.413Z
+date: 2023-09-27T04:57:35.765Z
 tags: 
 editor: markdown
 dateCreated: 2023-09-27T04:46:17.751Z
@@ -17,7 +17,7 @@ SSAO should only affect ambient lighting (most prominent at night time), so it d
 
 ### Visual issues
 
-AO is hand painted into some tiling textures and into some vertex color channels of some meshes! These need to be identified and re-done.
+AO is hand painted into some tiling textures and into some vertex color channels of some meshes! These need to be identified and re-done. (Maybe a flag to disable vertex color if AO is on? And a map switch that checks AO?)
 
 ### Unit testing
 
