@@ -2,11 +2,15 @@
 title: Notes on SSAO
 description: 
 published: true
-date: 2023-09-27T04:57:35.765Z
+date: 2023-09-27T05:01:27.160Z
 tags: 
 editor: markdown
 dateCreated: 2023-09-27T04:46:17.751Z
 ---
+
+## References
+
+https://learnopengl.com/Advanced-Lighting/SSAO
 
 ## Notes
 
