@@ -2,7 +2,7 @@
 title: Notes on SSAO
 description: 
 published: true
-date: 2023-09-27T05:09:32.509Z
+date: 2023-09-27T05:10:53.259Z
 tags: 
 editor: markdown
 dateCreated: 2023-09-27T04:46:17.751Z
@@ -23,11 +23,11 @@ SSAO should only affect ambient lighting (most prominent at night time), so it d
 ### Foliage
 
 SSAO generally doesn't affect shapes with alpha (alpha test is fine though)
-ground foliage (veget) is using alpha, affect or just ignore? don't want glowing vegetation... ignore during depth pass and just render with whatever is in the occlusion map? should be fine, implies the lighting on the vegetation is a bit translucent!
+ground foliage (veget) is using alpha, affect or just ignore? don't want glowing vegetation... **ignore during depth pass and just render with whatever is in the occlusion map**? should be fine, implies the lighting on the vegetation is a bit translucent!
 
 ### Visual asset issues
 
-AO is hand painted into some tiling textures and into some vertex color channels of some meshes! These need to be identified and re-done. (Maybe a flag to disable vertex color if AO is on? And a map switch that checks AO?)
+AO is **hand painted into some tiling textures and into vertex color channels** of some meshes! These **need to be identified and re-done**. (Maybe a flag to disable vertex color if AO is on? And a map switch that checks AO?)
 
 ### Unit testing
 
