@@ -2,7 +2,7 @@
 title: Graphics
 description: 
 published: true
-date: 2023-03-01T05:12:03.077Z
+date: 2023-10-14T18:26:48.819Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:42:26.934Z
@@ -37,6 +37,8 @@ Using the NeL Material plugin, several special effects such as cube map reflecti
 To use other 3D modeling software, such as Blender, you do **not** need any additional plugins. Files from Blender can be *directly exported* by the Assimp-based mesh export tool included in the build pipeline, as part of the automated export processes.
 
 At the moment this does not allow you to take advantage of any NeL specific features. Animation exporting is currently not supported yet. Stand-alone utilities to take advantage of NeL features, without relying on any particular 3D modeling software, are pending.
+
+Some people converted the assets to [iqm](https://bitbucket.org/ccxvii/ryzom-assets/src/master/) and [blend](https://sourceforge.net/projects/ryzomblend/) files, but these assets are not verified by the ryzom core community.
 
 <!-- Todo: Document how to enable assimp tooling in the pipeline -->
 <!-- Todo: Link to NeL 3D tool documentation -->
