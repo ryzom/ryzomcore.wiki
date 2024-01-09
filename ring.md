@@ -2,7 +2,7 @@
 title: Ryzom Ring (R²)
 description: 
 published: true
-date: 2024-01-09T20:02:29.874Z
+date: 2024-01-09T20:09:54.911Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T09:44:56.768Z
@@ -58,6 +58,46 @@ Content Creation Ethics: Scenarios must adhere to the ethical and community stan
 Technical Considerations: Players should be mindful of the potential impact complex scenarios may have on game performance.
 Conclusion
 The Ring Scenario Editor in Ryzom Core serves as a powerful tool for community engagement and creative expression. It allows players to transcend traditional gameplay roles, offering them a platform to become architects of their own in-game experiences in various games developed using Ryzom Core.
+-->
+
+<!--
+Copy paste from GTP-3.5 with some style mixing.
+
+Ring Scenario Editor in Ryzom Core: Unleash Your Creativity in MMOs
+
+Introduction
+
+The Ring Scenario Editor within Ryzom Core is a unique feature that empowers players in Ryzom Core-based games to not only immerse themselves in the game world but also actively contribute to its narrative and structure. It is a creative tool that turns players into Adventure Masters ("AMs"), allowing them to craft their own adventures and shape the game world according to their vision.
+
+Capabilities
+
+Scenario Design: With the Ring Scenario Editor (R²), players can create a wide range of scenarios, from intricate storylines to simple quests. This includes setting objectives, crafting narratives, and designing unique gameplay experiences that others can enjoy.
+
+Environmental Customization: The editor provides a suite of tools for players to modify landscapes, place objects, and customize game environments to suit the scenarios they are creating.
+
+NPC Integration: R² allows players to seamlessly add and script Non-Player Characters (NPCs), enabling them to define behaviors, dialogues, and roles for these characters, enhancing the depth of their scenarios.
+
+Dynamic Triggers: The editor includes mechanisms for creating event triggers and logic patterns, enabling scenarios to react to players' actions in real-time, creating dynamic and immersive experiences.
+
+Usage and Accessibility
+
+Access: Integrated within Ryzom Core, the Ring Scenario Editor is available to players of any game built on this engine, offering a consistent and accessible toolset.
+
+User Interface: Designed for ease of use, the editor features an intuitive interface with user-friendly tools like drag-and-drop functionality, ensuring that both newcomers and seasoned game designers can utilize its capabilities.
+
+Learning Resources: For newcomers, various resources such as tutorials and community forums are recommended to help them get started and make the most of the editor.
+
+Sharing and Collaboration: Players have the opportunity to share their created scenarios with the community, fostering a sense of community and collaborative creativity among players. The adventures crafted by one player can become the next big thing enjoyed by others.
+
+Guidelines and Constraints
+
+Content Creation Ethics: While the Ring Scenario Editor provides a vast creative space, it is essential for scenarios to adhere to the ethical and community standards set by the respective game built on Ryzom Core. This ensures a positive and respectful environment for all players.
+
+Technical Considerations: Players should be mindful of the potential impact that complex scenarios may have on game performance, striking a balance between creativity and optimization.
+
+Conclusion
+
+The Ring Scenario Editor in Ryzom Core is not just a feature; it is a gateway to endless possibilities in the world of MMO game creation. It transforms players into creators, giving them the tools to shape their own adventures, design their own worlds, and share them with others in the vibrant Ryzom Core community. So, why limit yourself to just playing when you can become the architect of your own in-game experiences? Step into the world of Ryzom Core, wield the Ring, and start crafting adventures that resonate with your vision and creativity.
 -->
 
 ## Tutorials
