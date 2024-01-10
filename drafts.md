@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2023-09-27T04:44:35.266Z
+date: 2024-01-10T00:42:31.150Z
 tags: 
 editor: markdown
 dateCreated: 2020-11-15T23:25:22.912Z
@@ -22,6 +22,9 @@ dateCreated: 2020-11-15T23:25:22.912Z
 
 # Documentation Notes
 * [Section Summaries](section_summaries)
+
+# Useful
+* [Visual Studio Settings](vs_settings): Settings to make your Visual Studio sane
 
 # Working Drafts
 
