@@ -2,10 +2,10 @@
 title: Get Bot Eid
 description: 
 published: true
-date: 2023-03-12T20:01:52.309Z
+date: 2023-03-16T23:06:57.187Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T20:01:49.122Z
+dateCreated: 2023-03-16T22:23:28.163Z
 ---
 
 # getBotEid

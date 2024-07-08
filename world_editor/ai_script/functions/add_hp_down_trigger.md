@@ -2,10 +2,10 @@
 title: Add HP Down Trigger
 description: 
 published: true
-date: 2023-03-12T14:04:40.301Z
+date: 2023-03-16T23:04:48.097Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T14:04:37.134Z
+dateCreated: 2023-03-16T22:20:45.349Z
 ---
 
 # addHpDownTrigger

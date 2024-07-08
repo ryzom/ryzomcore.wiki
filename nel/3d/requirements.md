@@ -2,7 +2,7 @@
 title: Requirements
 description: 
 published: true
-date: 2023-03-01T05:19:57.688Z
+date: 2023-03-16T23:01:07.595Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-10T11:46:27.655Z

@@ -2,10 +2,10 @@
 title: Set Timer T3
 description: 
 published: true
-date: 2023-03-11T23:56:45.236Z
+date: 2023-03-16T23:14:37.963Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-11T23:56:42.042Z
+dateCreated: 2023-03-16T22:33:21.626Z
 ---
 
 See [Set Timer T0-3](./set_timer_t0).

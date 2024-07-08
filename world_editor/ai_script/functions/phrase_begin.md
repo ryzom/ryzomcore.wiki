@@ -2,10 +2,10 @@
 title: Phrase Begin
 description: 
 published: true
-date: 2023-03-12T19:14:29.199Z
+date: 2023-03-16T23:09:04.416Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T19:14:26.346Z
+dateCreated: 2023-03-16T22:26:14.558Z
 ---
 
 # phraseBegin

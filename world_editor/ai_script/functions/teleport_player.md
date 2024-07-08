@@ -2,10 +2,10 @@
 title: Teleport Player
 description: 
 published: true
-date: 2023-03-12T17:09:00.056Z
+date: 2023-03-16T23:12:40.773Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T17:04:36.396Z
+dateCreated: 2023-03-16T22:30:50.541Z
 ---
 
 # teleportPlayer

@@ -2,10 +2,10 @@
 title: Deactivate Easter Egg
 description: 
 published: true
-date: 2023-03-13T13:32:59.638Z
+date: 2023-03-16T23:05:57.845Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T13:32:59.638Z
+dateCreated: 2023-03-16T22:22:13.860Z
 ---
 
 # deactivateEasterEgg

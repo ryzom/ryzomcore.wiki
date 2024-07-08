@@ -2,10 +2,10 @@
 title: NPC Say
 description: 
 published: true
-date: 2023-03-12T23:09:30.173Z
+date: 2023-03-16T23:09:00.743Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T23:09:26.876Z
+dateCreated: 2023-03-16T22:26:10.519Z
 ---
 
 # npcSay

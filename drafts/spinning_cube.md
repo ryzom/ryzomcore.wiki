@@ -2,7 +2,7 @@
 title: Spinning Cube
 description: 
 published: true
-date: 2023-05-23T00:58:28.552Z
+date: 2023-05-23T00:58:32.648Z
 tags: 
 editor: markdown
 dateCreated: 2023-05-22T19:38:21.350Z

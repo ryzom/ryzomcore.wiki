@@ -2,10 +2,10 @@
 title: Data Get Var
 description: 
 published: true
-date: 2023-03-14T02:55:39.060Z
+date: 2023-03-16T23:05:49.102Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-14T02:55:39.060Z
+dateCreated: 2023-03-16T22:22:02.337Z
 ---
 
 # dataGetVar

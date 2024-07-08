@@ -2,10 +2,10 @@
 title: Stand Up
 description: 
 published: true
-date: 2023-03-12T20:21:01.193Z
+date: 2023-03-16T23:12:02.041Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T20:20:44.003Z
+dateCreated: 2023-03-16T22:29:59.236Z
 ---
 
 # standUp

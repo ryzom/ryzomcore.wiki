@@ -2,7 +2,7 @@
 title: Ryzom Core Client Reference
 description: A programming reference for the Ryzom Core game client, providing essential information for developers working on client-side components and functionality.
 published: true
-date: 2023-03-18T00:56:14.230Z
+date: 2023-03-18T00:56:19.402Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T03:04:33.835Z

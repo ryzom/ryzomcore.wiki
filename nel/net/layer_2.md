@@ -2,7 +2,7 @@
 title: Layer 2
 description: Serialized Data Management
 published: true
-date: 2023-03-01T05:18:01.626Z
+date: 2023-03-16T22:59:24.758Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T03:37:09.863Z

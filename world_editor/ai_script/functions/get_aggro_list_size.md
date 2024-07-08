@@ -2,10 +2,10 @@
 title: Get Aggro List Size
 description: 
 published: true
-date: 2023-03-13T13:54:25.069Z
+date: 2023-03-16T23:06:53.477Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T13:54:25.069Z
+dateCreated: 2023-03-16T22:23:24.000Z
 ---
 
 # getAggroListSize

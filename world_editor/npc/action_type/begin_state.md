@@ -2,10 +2,10 @@
 title: Begin State
 description: 
 published: true
-date: 2023-03-12T01:17:13.935Z
+date: 2023-03-16T23:13:23.261Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-11T14:02:18.407Z
+dateCreated: 2023-03-16T22:31:43.867Z
 ---
 
 # begin_state

@@ -2,10 +2,10 @@
 title: Is Alived
 description: 
 published: true
-date: 2023-03-14T02:43:21.528Z
+date: 2023-03-16T23:08:17.952Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-14T02:29:15.538Z
+dateCreated: 2023-03-16T22:25:15.477Z
 ---
 
 # isAlived and isGroupAlived

@@ -2,12 +2,11 @@
 title: Entity Type Bugs
 description: 
 published: true
-date: 2023-03-01T05:20:11.694Z
+date: 2023-03-16T23:01:21.195Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-11T00:10:50.688Z
 ---
-
 
 ```
 [10:06] <Kaetemi> i don't think this line can ever be true

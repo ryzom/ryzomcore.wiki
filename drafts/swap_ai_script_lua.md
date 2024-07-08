@@ -2,10 +2,10 @@
 title: Swap out AI script for Lua
 description: 
 published: true
-date: 2023-03-15T00:02:58.966Z
+date: 2023-03-16T23:04:18.941Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-14T23:55:26.888Z
+dateCreated: 2023-03-16T22:02:24.637Z
 ---
 
 Some notes on swapping out AI script for Lua

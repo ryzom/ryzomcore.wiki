@@ -2,10 +2,10 @@
 title: Add Bot Chat
 description: 
 published: true
-date: 2023-03-13T03:11:12.189Z
+date: 2023-03-16T23:04:41.932Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T03:11:08.989Z
+dateCreated: 2023-03-16T22:20:37.336Z
 ---
 
 # addBotChat

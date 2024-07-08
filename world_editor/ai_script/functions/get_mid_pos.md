@@ -2,10 +2,10 @@
 title: Get Mid Pos
 description: 
 published: true
-date: 2023-03-12T23:59:42.017Z
+date: 2023-03-16T23:07:20.909Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T23:59:39.163Z
+dateCreated: 2023-03-16T22:24:01.750Z
 ---
 
 # getMidPos

@@ -2,10 +2,10 @@
 title: Set NeL Variable
 description: 
 published: true
-date: 2023-03-12T23:46:13.945Z
+date: 2023-03-16T23:11:10.777Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T23:46:09.627Z
+dateCreated: 2023-03-16T22:28:53.762Z
 ---
 
 # setNelVar

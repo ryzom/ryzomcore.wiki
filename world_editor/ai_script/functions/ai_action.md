@@ -2,10 +2,10 @@
 title: AI Action
 description: 
 published: true
-date: 2023-03-13T03:06:05.923Z
+date: 2023-03-16T23:05:03.476Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T03:06:02.693Z
+dateCreated: 2023-03-16T22:21:04.613Z
 ---
 
 # aiAction

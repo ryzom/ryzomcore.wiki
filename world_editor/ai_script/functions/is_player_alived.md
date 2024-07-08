@@ -2,10 +2,10 @@
 title: Is Player Alived
 description: 
 published: true
-date: 2023-03-12T15:39:37.172Z
+date: 2023-03-16T23:08:30.014Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T15:39:33.679Z
+dateCreated: 2023-03-16T22:25:31.255Z
 ---
 
 # isPlayerAlived

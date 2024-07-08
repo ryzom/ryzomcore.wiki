@@ -2,10 +2,10 @@
 title: Get Current Speaker EId
 description: 
 published: true
-date: 2023-03-14T13:55:03.288Z
+date: 2023-03-16T23:07:12.053Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T23:38:47.263Z
+dateCreated: 2023-03-16T22:23:49.034Z
 ---
 
 # getCurrentSpeakerEid

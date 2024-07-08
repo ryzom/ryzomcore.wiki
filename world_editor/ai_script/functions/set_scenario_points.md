@@ -2,10 +2,10 @@
 title: Set Scenario Points
 description: 
 published: true
-date: 2023-03-12T22:17:47.536Z
+date: 2023-03-16T23:11:26.166Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T22:17:44.064Z
+dateCreated: 2023-03-16T22:29:13.334Z
 ---
 
 # setScenarioPoints

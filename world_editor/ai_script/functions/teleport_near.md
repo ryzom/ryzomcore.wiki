@@ -2,10 +2,10 @@
 title: Teleport Near
 description: 
 published: true
-date: 2023-03-12T22:42:49.356Z
+date: 2023-03-16T23:12:37.967Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T16:07:12.272Z
+dateCreated: 2023-03-16T22:30:46.500Z
 ---
 
 # teleportNear

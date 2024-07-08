@@ -2,10 +2,10 @@
 title: Stop Moving
 description: 
 published: true
-date: 2023-03-13T00:23:18.668Z
+date: 2023-03-16T23:12:14.029Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T00:23:14.011Z
+dateCreated: 2023-03-16T22:30:15.104Z
 ---
 
 # stopMoving

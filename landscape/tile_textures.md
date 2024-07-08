@@ -2,7 +2,7 @@
 title: How to create textures for the tile bank
 description: 
 published: true
-date: 2023-03-01T05:21:11.804Z
+date: 2023-03-16T23:02:11.248Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T03:26:35.352Z

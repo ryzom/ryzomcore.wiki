@@ -2,10 +2,10 @@
 title: Get Current Player EId
 description: 
 published: true
-date: 2023-03-14T13:53:50.222Z
+date: 2023-03-16T23:07:08.999Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T00:52:56.500Z
+dateCreated: 2023-03-16T22:23:44.266Z
 ---
 
 # getCurrentPlayerEid

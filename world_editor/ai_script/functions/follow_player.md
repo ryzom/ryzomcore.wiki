@@ -2,10 +2,10 @@
 title: Follow Player
 description: 
 published: true
-date: 2023-03-12T18:00:54.816Z
+date: 2023-03-16T23:06:47.154Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T17:59:33.897Z
+dateCreated: 2023-03-16T22:23:16.255Z
 ---
 
 # followPlayer

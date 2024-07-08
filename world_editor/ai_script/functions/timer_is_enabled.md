@@ -2,10 +2,10 @@
 title: Timer Is Enabled
 description: 
 published: true
-date: 2023-03-12T22:58:50.137Z
+date: 2023-03-16T23:12:50.096Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T22:58:47.260Z
+dateCreated: 2023-03-16T22:31:01.109Z
 ---
 
 # timerIsEnabled

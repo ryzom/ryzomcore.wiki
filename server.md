@@ -2,7 +2,7 @@
 title: NeL and Ryzom Core Server Reference
 description: In-depth programming reference for NeL, NeLNS, and Ryzom Core services, covering setup, management, and utilization for development, with instructions on service implementation.
 published: true
-date: 2023-03-18T00:57:11.754Z
+date: 2023-03-18T00:57:16.605Z
 tags: 
 editor: markdown
 dateCreated: 2019-12-13T00:40:41.205Z

@@ -2,10 +2,10 @@
 title: Destroy Named Entity
 description: 
 published: true
-date: 2023-03-12T12:41:27.146Z
+date: 2023-03-16T23:06:21.871Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T12:02:17.910Z
+dateCreated: 2023-03-16T22:22:44.234Z
 ---
 
 # destroyNamedEntity

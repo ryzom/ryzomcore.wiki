@@ -2,10 +2,10 @@
 title: Tanh
 description: 
 published: true
-date: 2023-03-13T15:49:33.894Z
+date: 2023-03-16T23:12:35.187Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T15:49:33.894Z
+dateCreated: 2023-03-16T22:30:42.860Z
 ---
 
 # tanh

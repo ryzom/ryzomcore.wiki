@@ -2,10 +2,10 @@
 title: Delete Named Entity Listener
 description: 
 published: true
-date: 2023-03-12T16:50:07.989Z
+date: 2023-03-16T23:06:07.293Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T16:50:05.052Z
+dateCreated: 2023-03-16T22:22:25.513Z
 ---
 
 # delNamedEntityListener

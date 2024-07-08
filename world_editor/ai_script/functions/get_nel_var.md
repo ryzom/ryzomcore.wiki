@@ -2,10 +2,10 @@
 title: Get NeL Variable
 description: 
 published: true
-date: 2023-03-13T00:41:47.912Z
+date: 2023-03-16T23:07:36.043Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T00:41:44.488Z
+dateCreated: 2023-03-16T22:24:22.342Z
 ---
 
 # getNelVar

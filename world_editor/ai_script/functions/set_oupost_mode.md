@@ -2,10 +2,10 @@
 title: Set Oupost Mode
 description: 
 published: true
-date: 2023-03-14T03:48:58.751Z
+date: 2023-03-16T23:11:13.888Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-14T03:48:58.751Z
+dateCreated: 2023-03-16T22:28:57.759Z
 ---
 
 # setOupostMode

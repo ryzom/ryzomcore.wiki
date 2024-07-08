@@ -2,10 +2,10 @@
 title: Shard Commands
 description: 
 published: true
-date: 2023-03-26T04:30:27.876Z
+date: 2023-03-26T20:24:27.147Z
 tags: 
 editor: markdown
-dateCreated: 2020-04-16T06:28:26.363Z
+dateCreated: 2023-03-26T20:24:23.317Z
 ---
 
 This reference guide contains a list of shard commands in Ryzom Core, along with their syntax, arguments, and usage for both players and administrators.

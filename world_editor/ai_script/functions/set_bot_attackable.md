@@ -2,10 +2,10 @@
 title: Set Bot Attackable
 description: 
 published: true
-date: 2023-03-12T17:08:36.566Z
+date: 2023-03-16T23:10:09.819Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T17:08:33.420Z
+dateCreated: 2023-03-16T22:27:36.019Z
 ---
 
 # setBotAttackable

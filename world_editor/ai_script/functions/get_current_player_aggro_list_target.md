@@ -2,10 +2,10 @@
 title: Get Current Player Aggro List Target
 description: 
 published: true
-date: 2023-03-13T13:26:14.315Z
+date: 2023-03-16T23:07:06.130Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T13:26:14.315Z
+dateCreated: 2023-03-16T22:23:40.221Z
 ---
 
 # getCurrentPlayerAggroListTarget

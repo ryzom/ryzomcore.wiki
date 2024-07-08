@@ -2,7 +2,7 @@
 title: Section Summaries
 description: 
 published: true
-date: 2023-03-18T00:26:32.420Z
+date: 2023-03-18T00:26:37.431Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T00:26:32.420Z

@@ -2,10 +2,10 @@
 title: Rename
 description: 
 published: true
-date: 2023-03-12T22:55:47.871Z
+date: 2023-03-16T23:09:42.327Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T22:55:44.931Z
+dateCreated: 2023-03-16T22:27:01.674Z
 ---
 
 # rename

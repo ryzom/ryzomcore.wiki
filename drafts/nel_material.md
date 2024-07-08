@@ -2,7 +2,7 @@
 title: NeL Material
 description: 
 published: true
-date: 2023-03-22T02:06:13.025Z
+date: 2023-03-22T02:06:17.959Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-11T00:18:16.674Z

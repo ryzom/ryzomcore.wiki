@@ -2,10 +2,10 @@
 title: Substring
 description: 
 published: true
-date: 2023-03-12T23:35:38.683Z
+date: 2023-03-16T23:12:22.988Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T23:35:35.518Z
+dateCreated: 2023-03-16T22:30:26.743Z
 ---
 
 # substr

@@ -2,10 +2,10 @@
 title: Delete HP Down Trigger
 description: 
 published: true
-date: 2023-03-12T15:01:37.000Z
+date: 2023-03-16T23:06:00.915Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T15:01:31.081Z
+dateCreated: 2023-03-16T22:22:17.545Z
 ---
 
 # delHpDownTrigger

@@ -2,10 +2,10 @@
 title: Clamp
 description: 
 published: true
-date: 2023-03-12T12:45:57.684Z
+date: 2023-03-16T23:05:22.343Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T11:21:02.502Z
+dateCreated: 2023-03-16T22:21:27.404Z
 ---
 
 # clamp

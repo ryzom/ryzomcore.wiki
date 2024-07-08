@@ -2,10 +2,10 @@
 title: Set Faction Attackable Above
 description: 
 published: true
-date: 2023-03-12T19:03:01.481Z
+date: 2023-03-16T23:10:34.917Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T19:02:58.582Z
+dateCreated: 2023-03-16T22:28:06.204Z
 ---
 
 # setFactionAttackableAbove

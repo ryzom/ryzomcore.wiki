@@ -2,10 +2,10 @@
 title: Sinh
 description: 
 published: true
-date: 2023-03-12T22:41:29.502Z
+date: 2023-03-16T23:11:46.984Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T22:20:01.469Z
+dateCreated: 2023-03-16T22:29:40.821Z
 ---
 
 # sinh

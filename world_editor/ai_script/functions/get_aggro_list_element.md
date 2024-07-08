@@ -2,10 +2,10 @@
 title: Get Aggro List Element
 description: 
 published: true
-date: 2023-03-13T13:45:07.053Z
+date: 2023-03-16T23:06:50.112Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T13:45:07.053Z
+dateCreated: 2023-03-16T22:23:20.081Z
 ---
 
 # getAggroListElement

@@ -2,7 +2,7 @@
 title: Development Setup
 description: A comprehensive guide to setting up Ryzom Core for development, encompassing platform-specific build instructions, localhost shard configuration, debugging methodologies, and troubleshooting resources.
 published: true
-date: 2023-03-18T00:57:42.285Z
+date: 2023-03-18T00:57:46.751Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T08:35:39.392Z

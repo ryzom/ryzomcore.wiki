@@ -2,10 +2,10 @@
 title: Abs
 description: 
 published: true
-date: 2023-03-12T18:17:55.749Z
+date: 2023-03-16T23:04:32.248Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T18:17:52.613Z
+dateCreated: 2023-03-16T22:20:25.697Z
 ---
 
 # abs

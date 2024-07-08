@@ -2,10 +2,10 @@
 title: Clear Bot Chat
 description: 
 published: true
-date: 2023-03-13T03:27:20.043Z
+date: 2023-03-16T23:05:27.987Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T03:27:16.703Z
+dateCreated: 2023-03-16T22:21:34.715Z
 ---
 
 # clearBotChat

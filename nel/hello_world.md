@@ -2,7 +2,7 @@
 title: Create a Hello World sample application
 description: An introduction to NeL programming
 published: true
-date: 2023-05-27T23:18:50.627Z
+date: 2023-05-27T23:18:54.325Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T02:32:57.317Z

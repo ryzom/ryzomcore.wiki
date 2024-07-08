@@ -2,10 +2,10 @@
 title: Trigger Event 0-9
 description: 
 published: true
-date: 2023-03-12T01:59:56.854Z
+date: 2023-03-16T23:14:49.921Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T00:55:18.850Z
+dateCreated: 2023-03-16T22:33:37.458Z
 ---
 
 # trigger_event_0

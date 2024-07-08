@@ -2,10 +2,10 @@
 title: Set Group Aggro List Target
 description: 
 published: true
-date: 2023-03-13T15:43:42.300Z
+date: 2023-03-16T23:10:47.255Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T15:43:11.253Z
+dateCreated: 2023-03-16T22:28:21.685Z
 ---
 
 # setGroupAggroListTarget

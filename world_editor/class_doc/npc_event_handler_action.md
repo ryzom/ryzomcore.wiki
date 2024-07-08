@@ -2,10 +2,10 @@
 title: NPC Event Handler Action
 description: 
 published: true
-date: 2023-03-12T01:58:52.149Z
+date: 2023-03-16T23:13:16.934Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-11T13:59:37.577Z
+dateCreated: 2023-03-16T22:31:36.083Z
 ---
 
 # npc\_event\_handler\_action

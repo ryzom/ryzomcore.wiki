@@ -2,10 +2,10 @@
 title: Pow
 description: 
 published: true
-date: 2023-03-14T03:19:21.050Z
+date: 2023-03-16T23:09:26.900Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-14T03:19:21.050Z
+dateCreated: 2023-03-16T22:26:41.121Z
 ---
 
 # pow

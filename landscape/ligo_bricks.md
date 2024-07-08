@@ -2,7 +2,7 @@
 title: Introduction to Ligo bricks
 description: 
 published: true
-date: 2023-03-01T05:22:10.860Z
+date: 2023-03-16T23:03:00.957Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-16T08:40:26.786Z

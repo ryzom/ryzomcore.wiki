@@ -2,10 +2,10 @@
 title: Add Persistent Profile Parameter
 description: 
 published: true
-date: 2023-03-13T16:05:08.827Z
+date: 2023-03-16T23:04:57.348Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T16:05:08.827Z
+dateCreated: 2023-03-16T22:20:57.255Z
 ---
 
 # addPersistentProfileParameter

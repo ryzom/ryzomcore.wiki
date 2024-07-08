@@ -2,7 +2,7 @@
 title: PHP Errors
 description: 
 published: true
-date: 2023-03-01T04:56:24.806Z
+date: 2023-03-16T22:42:43.081Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T12:04:36.962Z

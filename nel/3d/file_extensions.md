@@ -2,7 +2,7 @@
 title: File extensions
 description: 
 published: true
-date: 2023-03-01T05:21:38.871Z
+date: 2023-03-16T23:02:33.365Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T22:32:18.689Z

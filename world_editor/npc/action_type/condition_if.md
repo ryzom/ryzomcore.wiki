@@ -2,10 +2,10 @@
 title: Condition If
 description: 
 published: true
-date: 2023-03-12T01:07:05.447Z
+date: 2023-03-16T23:13:29.114Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-11T14:06:35.351Z
+dateCreated: 2023-03-16T22:31:52.006Z
 ---
 
 # condition\_if

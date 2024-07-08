@@ -2,10 +2,10 @@
 title: Facing
 description: 
 published: true
-date: 2023-03-12T14:17:13.965Z
+date: 2023-03-16T23:06:41.144Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T14:12:53.959Z
+dateCreated: 2023-03-16T22:23:08.383Z
 ---
 
 # facing

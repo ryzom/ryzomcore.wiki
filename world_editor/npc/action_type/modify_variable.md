@@ -2,10 +2,10 @@
 title: Modify Variable
 description: 
 published: true
-date: 2023-03-12T01:09:00.666Z
+date: 2023-03-16T23:13:44.117Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-11T15:39:30.481Z
+dateCreated: 2023-03-16T22:32:12.240Z
 ---
 
 # modify\_variable

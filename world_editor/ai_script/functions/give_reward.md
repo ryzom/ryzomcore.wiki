@@ -2,10 +2,10 @@
 title: Give Reward
 description: 
 published: true
-date: 2023-03-12T22:42:39.160Z
+date: 2023-03-16T23:08:09.152Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T22:10:41.257Z
+dateCreated: 2023-03-16T22:25:04.230Z
 ---
 
 # giveReward

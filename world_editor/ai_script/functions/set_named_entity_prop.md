@@ -2,10 +2,10 @@
 title: Set Named Entity Prop
 description: 
 published: true
-date: 2023-03-12T12:39:50.349Z
+date: 2023-03-16T23:11:08.029Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T11:24:04.223Z
+dateCreated: 2023-03-16T22:28:49.676Z
 ---
 
 # setNamedEntityProp and setNamedEntityPropCb

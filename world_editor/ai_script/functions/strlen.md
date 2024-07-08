@@ -2,10 +2,10 @@
 title: Strlen
 description: 
 published: true
-date: 2023-03-14T03:42:54.610Z
+date: 2023-03-16T23:12:17.031Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-14T03:42:54.610Z
+dateCreated: 2023-03-16T22:30:18.910Z
 ---
 
 # strlen

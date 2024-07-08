@@ -2,7 +2,7 @@
 title: Write a main game loop
 description: 
 published: true
-date: 2023-05-27T22:08:50.893Z
+date: 2023-05-27T22:08:54.646Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-26T20:24:46.424Z

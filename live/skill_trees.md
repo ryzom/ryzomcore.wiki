@@ -2,10 +2,10 @@
 title: Skill Trees
 description: 
 published: true
-date: 2023-03-25T02:27:46.485Z
+date: 2023-03-26T20:24:33.036Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-25T02:17:55.373Z
+dateCreated: 2020-04-16T06:28:26.363Z
 ---
 
 Each skill is listed internally as a shorthand abbreviation. Below are graphs that depict each skill tree to their fullest extent. They are sorted in alphabetical order from left to right, with numeric characters taking priority.

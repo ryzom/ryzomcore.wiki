@@ -2,10 +2,10 @@
 title: Set Manager Aggro List Target
 description: 
 published: true
-date: 2023-03-13T15:59:40.513Z
+date: 2023-03-16T23:10:58.822Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T15:58:50.964Z
+dateCreated: 2023-03-16T22:28:38.478Z
 ---
 
 # setManagerAggroListTarget

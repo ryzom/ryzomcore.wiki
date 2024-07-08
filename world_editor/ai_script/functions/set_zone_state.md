@@ -2,10 +2,10 @@
 title: Set Zone State
 description: 
 published: true
-date: 2023-03-13T01:49:25.827Z
+date: 2023-03-16T23:11:40.680Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T01:47:23.368Z
+dateCreated: 2023-03-16T22:29:33.260Z
 ---
 
 # setZoneState

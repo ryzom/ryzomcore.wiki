@@ -2,10 +2,10 @@
 title: Set Flags on Dyn Zones
 description: 
 published: true
-date: 2023-03-12T01:46:18.093Z
+date: 2023-03-16T23:14:19.841Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-11T23:04:53.815Z
+dateCreated: 2023-03-16T22:32:58.562Z
 ---
 
 # set_flags_on_dyn_zones

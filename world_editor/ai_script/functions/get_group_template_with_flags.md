@@ -2,10 +2,10 @@
 title: Get Group Template With Flags
 description: 
 published: true
-date: 2023-03-12T20:58:54.092Z
+date: 2023-03-16T23:07:18.109Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T20:58:51.044Z
+dateCreated: 2023-03-16T22:23:57.403Z
 ---
 
 # getGroupTemplateWithFlags

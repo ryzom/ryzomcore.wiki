@@ -2,10 +2,10 @@
 title: Set HP Level
 description: 
 published: true
-date: 2023-03-14T14:48:47.363Z
+date: 2023-03-16T23:10:52.815Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T01:25:31.911Z
+dateCreated: 2023-03-16T22:28:30.148Z
 ---
 
 # setHPLevel

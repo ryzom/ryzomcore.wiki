@@ -2,10 +2,10 @@
 title: Set Simple Phrase
 description: 
 published: true
-date: 2023-03-13T02:28:53.747Z
+date: 2023-03-16T23:11:32.014Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T02:28:34.530Z
+dateCreated: 2023-03-16T22:29:22.154Z
 ---
 
 # setSimplePhrase

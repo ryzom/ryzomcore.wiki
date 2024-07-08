@@ -2,10 +2,10 @@
 title: Atan
 description: 
 published: true
-date: 2023-03-13T13:48:32.138Z
+date: 2023-03-16T23:05:13.010Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T13:48:32.138Z
+dateCreated: 2023-03-16T22:21:15.888Z
 ---
 
 # atan

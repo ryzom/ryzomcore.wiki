@@ -2,10 +2,10 @@
 title: Sqrt
 description: 
 published: true
-date: 2023-03-13T16:57:33.221Z
+date: 2023-03-16T23:11:58.875Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T16:57:33.221Z
+dateCreated: 2023-03-16T22:29:55.654Z
 ---
 
 # sqrt

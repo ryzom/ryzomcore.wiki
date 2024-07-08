@@ -2,10 +2,10 @@
 title: Set Max HP
 description: 
 published: true
-date: 2023-03-14T02:59:36.783Z
+date: 2023-03-16T23:11:02.079Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-14T02:59:36.783Z
+dateCreated: 2023-03-16T22:28:42.211Z
 ---
 
 # setMaxHP

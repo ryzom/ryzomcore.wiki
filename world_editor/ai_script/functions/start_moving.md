@@ -2,10 +2,10 @@
 title: Start Moving
 description: 
 published: true
-date: 2023-03-12T17:25:59.551Z
+date: 2023-03-16T23:12:05.059Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T17:25:56.470Z
+dateCreated: 2023-03-16T22:30:03.279Z
 ---
 
 # startMoving

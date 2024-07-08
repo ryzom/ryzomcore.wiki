@@ -2,10 +2,10 @@
 title: Set Event
 description: 
 published: true
-date: 2023-03-12T20:52:16.080Z
+date: 2023-03-16T23:10:32.017Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T20:52:13.129Z
+dateCreated: 2023-03-16T22:28:02.117Z
 ---
 
 # setEvent

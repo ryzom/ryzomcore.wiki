@@ -2,10 +2,10 @@
 title: Punctual State
 description: 
 published: true
-date: 2023-03-12T01:19:52.481Z
+date: 2023-03-16T23:13:58.861Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-11T17:53:40.743Z
+dateCreated: 2023-03-16T22:32:32.399Z
 ---
 
 # punctual_state

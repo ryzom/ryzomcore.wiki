@@ -2,10 +2,10 @@
 title: Code
 description: 
 published: true
-date: 2023-03-14T14:22:03.609Z
+date: 2023-03-16T23:13:26.167Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-11T10:46:13.681Z
+dateCreated: 2023-03-16T22:31:48.181Z
 ---
 
 # code

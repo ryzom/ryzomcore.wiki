@@ -2,10 +2,10 @@
 title: Get Event Param
 description: 
 published: true
-date: 2023-03-12T21:11:37.688Z
+date: 2023-03-16T23:07:15.399Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T21:11:34.603Z
+dateCreated: 2023-03-16T22:23:53.009Z
 ---
 
 # getEventParam

@@ -2,10 +2,10 @@
 title: Get State Name
 description: 
 published: true
-date: 2023-03-13T00:11:55.494Z
+date: 2023-03-16T23:08:00.100Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T00:11:15.134Z
+dateCreated: 2023-03-16T22:24:53.082Z
 ---
 
 # getStateName

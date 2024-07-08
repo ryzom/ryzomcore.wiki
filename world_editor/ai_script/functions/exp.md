@@ -2,10 +2,10 @@
 title: Exp
 description: 
 published: true
-date: 2023-03-14T02:46:24.217Z
+date: 2023-03-16T23:06:38.058Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-14T02:46:24.217Z
+dateCreated: 2023-03-16T22:23:04.337Z
 ---
 
 # exp

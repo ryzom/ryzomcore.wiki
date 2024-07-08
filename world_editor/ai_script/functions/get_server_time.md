@@ -2,10 +2,10 @@
 title: Get Server Time
 description: 
 published: true
-date: 2023-03-12T15:31:02.046Z
+date: 2023-03-16T23:07:53.799Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T15:29:44.344Z
+dateCreated: 2023-03-16T22:24:45.562Z
 ---
 
 # getServerTime

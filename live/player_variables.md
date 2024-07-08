@@ -2,10 +2,10 @@
 title: Player Variables
 description: 
 published: true
-date: 2023-03-25T02:36:22.078Z
+date: 2023-03-26T20:24:21.580Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-25T02:11:00.981Z
+dateCreated: 2023-03-26T20:24:17.779Z
 ---
 
 Player variables can be changed using the `changeVar` [shard command](./shard_commands).

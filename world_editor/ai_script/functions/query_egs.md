@@ -2,10 +2,10 @@
 title: Query EGS
 description: 
 published: true
-date: 2023-03-13T03:02:07.296Z
+date: 2023-03-16T23:09:30.131Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T02:39:10.627Z
+dateCreated: 2023-03-16T22:26:44.857Z
 ---
 
 # queryEgs

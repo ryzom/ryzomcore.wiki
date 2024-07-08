@@ -2,10 +2,10 @@
 title: Data Set Var
 description: 
 published: true
-date: 2023-03-14T03:27:16.554Z
+date: 2023-03-16T23:05:54.946Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-14T03:27:16.554Z
+dateCreated: 2023-03-16T22:22:10.171Z
 ---
 
 # dataSetVar

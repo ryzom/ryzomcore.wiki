@@ -2,10 +2,10 @@
 title: Set Player Attackable
 description: 
 published: true
-date: 2023-03-12T16:57:43.137Z
+date: 2023-03-16T23:11:16.749Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T16:57:40.100Z
+dateCreated: 2023-03-16T22:29:01.728Z
 ---
 
 # setPlayerAttackable

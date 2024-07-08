@@ -2,10 +2,10 @@
 title: Talk To
 description: 
 published: true
-date: 2023-03-12T16:13:09.628Z
+date: 2023-03-16T23:12:29.235Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T16:13:05.904Z
+dateCreated: 2023-03-16T22:30:34.974Z
 ---
 
 # talkTo

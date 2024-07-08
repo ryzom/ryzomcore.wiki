@@ -2,10 +2,10 @@
 title: Set Mode
 description: 
 published: true
-date: 2023-03-12T19:17:11.250Z
+date: 2023-03-16T23:11:05.017Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T19:17:08.256Z
+dateCreated: 2023-03-16T22:28:46.002Z
 ---
 
 # setMode

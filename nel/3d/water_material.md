@@ -2,7 +2,7 @@
 title: Water Shader Effects
 description: Simple Lightweight Water Shader Effects  for use in Realtime Interactive 3D Environments
 published: true
-date: 2023-03-01T05:22:46.058Z
+date: 2023-03-16T23:03:33.220Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-16T10:34:51.728Z

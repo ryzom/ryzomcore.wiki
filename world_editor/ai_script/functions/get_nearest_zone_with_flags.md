@@ -2,10 +2,10 @@
 title: Get Nearest Zone With Flags
 description: 
 published: true
-date: 2023-03-12T21:51:03.452Z
+date: 2023-03-16T23:07:29.996Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T21:49:10.558Z
+dateCreated: 2023-03-16T22:24:14.244Z
 ---
 
 # getNearestZoneWithFlags and getNearestZoneWithFlagsStrict

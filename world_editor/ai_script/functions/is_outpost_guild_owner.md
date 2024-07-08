@@ -2,10 +2,10 @@
 title: Is Outpost Guild Owner
 description: 
 published: true
-date: 2023-03-14T03:26:29.325Z
+date: 2023-03-16T23:08:24.336Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-14T03:23:17.904Z
+dateCreated: 2023-03-16T22:25:23.224Z
 ---
 
 # isOutpostGuildOwner

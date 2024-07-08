@@ -2,10 +2,10 @@
 title: Set Bot HP Scale by Alias
 description: 
 published: true
-date: 2023-03-14T14:50:52.970Z
+date: 2023-03-16T23:10:12.931Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-14T03:34:09.707Z
+dateCreated: 2023-03-16T22:27:39.564Z
 ---
 
 # setBotHPScaleByAlias

@@ -2,10 +2,10 @@
 title: Set Can Aggro
 description: 
 published: true
-date: 2023-03-12T15:15:25.579Z
+date: 2023-03-16T23:10:16.371Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T15:15:22.079Z
+dateCreated: 2023-03-16T22:27:43.240Z
 ---
 
 # setCanAggro

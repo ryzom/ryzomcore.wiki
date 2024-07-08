@@ -2,10 +2,10 @@
 title: Add Named Entity Listener
 description: 
 published: true
-date: 2023-03-12T16:42:17.153Z
+date: 2023-03-16T23:04:54.268Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T16:42:13.941Z
+dateCreated: 2023-03-16T22:20:53.312Z
 ---
 
 # addNamedEntityListener

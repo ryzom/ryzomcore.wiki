@@ -2,10 +2,10 @@
 title: Move To Zone
 description: 
 published: true
-date: 2023-03-12T23:56:25.561Z
+date: 2023-03-16T23:08:45.234Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T23:56:22.229Z
+dateCreated: 2023-03-16T22:25:50.672Z
 ---
 
 # moveToZone

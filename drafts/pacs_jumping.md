@@ -2,7 +2,7 @@
 title: PACS Jumping
 description: A model for implementing jumping ingame using PACS that emphasises gameplay over realistic physics
 published: true
-date: 2023-03-01T05:19:30.715Z
+date: 2023-03-16T23:00:39.348Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-08T22:42:38.778Z

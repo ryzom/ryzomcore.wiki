@@ -2,12 +2,11 @@
 title: NeL Descriptions
 description: 
 published: true
-date: 2023-03-01T05:16:19.079Z
+date: 2023-03-16T22:58:00.228Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-07T00:38:17.566Z
 ---
-
 
 Future plans
 ============

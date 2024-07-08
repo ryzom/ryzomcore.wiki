@@ -2,10 +2,10 @@
 title: Delete HP Up Trigger
 description: 
 published: true
-date: 2023-03-12T13:36:52.234Z
+date: 2023-03-16T23:06:04.282Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T13:36:47.216Z
+dateCreated: 2023-03-16T22:22:21.385Z
 ---
 
 # delHpUpTrigger

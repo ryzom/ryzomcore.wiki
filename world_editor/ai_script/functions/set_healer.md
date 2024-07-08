@@ -2,10 +2,10 @@
 title: Set Healer
 description: 
 published: true
-date: 2023-03-12T23:31:23.664Z
+date: 2023-03-16T23:10:49.828Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T23:31:20.602Z
+dateCreated: 2023-03-16T22:28:25.847Z
 ---
 
 # setHealer

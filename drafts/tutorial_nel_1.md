@@ -2,7 +2,7 @@
 title: Tutorial NeL Part 1
 description: 
 published: true
-date: 2023-03-20T19:15:03.525Z
+date: 2023-03-20T19:15:08.633Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-18T01:59:31.723Z

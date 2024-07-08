@@ -2,10 +2,10 @@
 title: Is Bot Alived
 description: 
 published: true
-date: 2023-03-13T04:06:31.372Z
+date: 2023-03-16T23:08:21.007Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T04:06:28.175Z
+dateCreated: 2023-03-16T22:25:19.545Z
 ---
 
 # isBotAlived

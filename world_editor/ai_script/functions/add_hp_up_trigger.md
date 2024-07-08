@@ -2,10 +2,10 @@
 title: Add HP Up Trigger
 description: 
 published: true
-date: 2023-03-12T13:36:49.269Z
+date: 2023-03-16T23:04:50.828Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T13:10:42.525Z
+dateCreated: 2023-03-16T22:20:49.101Z
 ---
 
 # addHpUpTrigger

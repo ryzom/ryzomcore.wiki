@@ -2,15 +2,11 @@
 title: Wiki
 description: Organizing the wiki
 published: true
-date: 2023-03-01T05:15:06.148Z
+date: 2023-03-16T22:57:01.866Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-15T16:43:42.617Z
 ---
-
-
-
-
 
 The project covers the deployment and management of the server cluster. A basic user account rights system is included. User account management, billing, and customer support systems are not covered by Ryzom Core, and are up to the user to implement.
 

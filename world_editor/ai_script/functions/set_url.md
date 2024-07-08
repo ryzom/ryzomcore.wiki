@@ -2,10 +2,10 @@
 title: Set URL
 description: 
 published: true
-date: 2023-03-12T13:54:50.848Z
+date: 2023-03-16T23:11:37.776Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T13:54:25.498Z
+dateCreated: 2023-03-16T22:29:29.437Z
 ---
 
 # setUrl

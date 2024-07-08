@@ -2,10 +2,10 @@
 title: Set Dyn Energy
 description: 
 published: true
-date: 2023-03-12T12:38:23.865Z
+date: 2023-03-16T23:10:29.095Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T10:03:20.965Z
+dateCreated: 2023-03-16T22:27:58.648Z
 ---
 
 # setDynEnergy

@@ -2,7 +2,7 @@
 title: Set up a new personal NeL project
 description: 
 published: true
-date: 2023-05-27T22:10:01.222Z
+date: 2023-05-27T22:10:05.291Z
 tags: 
 editor: markdown
 dateCreated: 2023-03-24T10:12:17.136Z

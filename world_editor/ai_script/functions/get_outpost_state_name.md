@@ -2,10 +2,10 @@
 title: Get Outpost State Name
 description: 
 published: true
-date: 2023-03-13T17:02:29.744Z
+date: 2023-03-16T23:07:39.255Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T17:02:11.969Z
+dateCreated: 2023-03-16T22:24:26.263Z
 ---
 
 # getOutpostStateName

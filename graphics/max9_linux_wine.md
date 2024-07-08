@@ -2,7 +2,7 @@
 title: 3ds Max 9 on Linux using Wine
 description: 
 published: true
-date: 2023-03-01T04:57:10.899Z
+date: 2023-03-16T22:43:22.994Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:32:01.574Z

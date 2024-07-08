@@ -2,7 +2,7 @@
 title: Rendering the billboard LOD for vegetation
 description: 
 published: true
-date: 2023-03-01T05:14:46.943Z
+date: 2023-03-16T22:56:46.928Z
 tags: 
 editor: markdown
 dateCreated: 2021-05-24T05:49:12.573Z

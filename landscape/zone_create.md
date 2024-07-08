@@ -2,7 +2,7 @@
 title: How to create a NeL zone
 description: 
 published: true
-date: 2023-03-01T05:20:52.020Z
+date: 2023-03-16T23:01:55.421Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T01:55:40.821Z

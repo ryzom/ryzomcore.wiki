@@ -2,7 +2,7 @@
 title: Overview of Primitives
 description: 
 published: true
-date: 2023-03-01T05:23:01.739Z
+date: 2023-03-16T23:03:44.883Z
 tags: primitives, worldeditor
 editor: markdown
 dateCreated: 2022-04-10T06:30:32.448Z

@@ -2,7 +2,7 @@
 title: R² An Introduction
 description: 
 published: true
-date: 2023-03-01T05:12:34.102Z
+date: 2023-03-16T22:54:56.345Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-27T05:35:12.786Z

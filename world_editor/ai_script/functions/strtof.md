@@ -2,10 +2,10 @@
 title: String to Float
 description: 
 published: true
-date: 2023-03-12T12:43:46.465Z
+date: 2023-03-16T23:12:20.091Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T11:52:01.201Z
+dateCreated: 2023-03-16T22:30:22.736Z
 ---
 
 # strtof

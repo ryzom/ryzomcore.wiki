@@ -2,7 +2,7 @@
 title: Cluster and Portal Systems
 description: A complete solution for clipping indoor scenes using clusters and portals
 published: true
-date: 2023-03-01T05:21:34.907Z
+date: 2023-03-16T23:02:29.952Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-13T22:28:42.962Z

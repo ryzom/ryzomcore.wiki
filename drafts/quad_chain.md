@@ -2,7 +2,7 @@
 title: Quad Chain
 description: 
 published: true
-date: 2023-03-01T05:22:39.646Z
+date: 2023-03-16T23:03:26.423Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-16T10:34:43.920Z

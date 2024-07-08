@@ -2,10 +2,10 @@
 title: Asin
 description: 
 published: true
-date: 2023-03-12T22:07:59.526Z
+date: 2023-03-16T23:05:10.121Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T22:07:56.694Z
+dateCreated: 2023-03-16T22:21:11.898Z
 ---
 
 # asin

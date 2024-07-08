@@ -2,10 +2,10 @@
 title: Send Message
 description: 
 published: true
-date: 2023-03-12T01:48:51.366Z
+date: 2023-03-16T23:14:13.885Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-11T22:15:06.874Z
+dateCreated: 2023-03-16T22:32:51.237Z
 ---
 
 # send_message

@@ -2,10 +2,10 @@
 title: Is Outpost Tribe Owner
 description: 
 published: true
-date: 2023-03-14T02:49:41.754Z
+date: 2023-03-16T23:08:27.031Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-14T02:49:41.754Z
+dateCreated: 2023-03-16T22:25:27.002Z
 ---
 
 # isOutpostTribeOwner

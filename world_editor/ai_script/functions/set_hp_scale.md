@@ -2,10 +2,10 @@
 title: Set HP Scale
 description: 
 published: true
-date: 2023-03-14T14:47:54.437Z
+date: 2023-03-16T23:10:55.832Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-14T14:44:46.212Z
+dateCreated: 2023-03-16T22:28:34.633Z
 ---
 
 # setHPScale

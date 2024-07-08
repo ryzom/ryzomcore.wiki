@@ -2,10 +2,10 @@
 title: Load File
 description: 
 published: true
-date: 2023-03-13T01:13:14.999Z
+date: 2023-03-16T23:08:33.202Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-13T01:13:11.785Z
+dateCreated: 2023-03-16T22:25:34.978Z
 ---
 
 # loadFile

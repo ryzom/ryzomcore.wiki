@@ -2,10 +2,10 @@
 title: Get Ryzom Date
 description: 
 published: true
-date: 2023-03-12T17:01:23.039Z
+date: 2023-03-16T23:07:47.824Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T17:01:19.453Z
+dateCreated: 2023-03-16T22:24:37.655Z
 ---
 
 # getRyzomDate

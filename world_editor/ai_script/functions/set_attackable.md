@@ -2,10 +2,10 @@
 title: Set Attackable
 description: 
 published: true
-date: 2023-03-12T16:34:49.088Z
+date: 2023-03-16T23:10:04.169Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T16:34:45.733Z
+dateCreated: 2023-03-16T22:27:28.918Z
 ---
 
 # setAttackable

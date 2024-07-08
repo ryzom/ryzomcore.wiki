@@ -2,7 +2,7 @@
 title: Anatomy of a tree
 description: 
 published: true
-date: 2023-03-01T05:20:45.727Z
+date: 2023-03-16T23:01:49.033Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-12T10:43:57.533Z

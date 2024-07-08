@@ -2,10 +2,10 @@
 title: Copy Dyn Energy
 description: 
 published: true
-date: 2023-03-12T12:39:11.271Z
+date: 2023-03-16T23:05:37.045Z
 tags: 
 editor: markdown
-dateCreated: 2023-03-12T09:49:11.953Z
+dateCreated: 2023-03-16T22:21:47.316Z
 ---
 
 # copyDynEnergy
