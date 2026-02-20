@@ -1,6 +1,6 @@
 # nelvp Assembly Vertex Program Language
 
-nelvp is a cross-platform assembly language for vertex programs in the NeL 3D engine. The `CVPParser` class parses nelvp source text into an internal representation that drivers translate to hardware-specific formats: ARB\_vertex\_program for OpenGL, vs\_1\_1 for Direct3D, or EXT\_vertex\_shader for legacy ATI hardware. A future nelvp-to-GLSL converter will target the OpenGL 3.3+ driver as well (see *Interoperability with GL3*); until then, programs targeting GL3 must provide a native GLSL 330 source via `IProgram::glsl330v`.
+nelvp is a cross-platform assembly language for vertex programs in the NeL 3D engine. The `CVPParser` class parses nelvp source text into an internal representation that drivers translate to hardware-specific formats: ARB\_vertex\_program for OpenGL, vs\_1\_1 for Direct3D, or EXT\_vertex\_shader for legacy ATI hardware. The OpenGL 3.3+ driver includes a nelvp-to-GLSL converter (`driver_opengl3_nelvp.cpp`) that translates nelvp programs to GLSL 330 at compile time, packing all 96 constant registers into a UBO (see *GLSL 330 Translation and GL3 Interoperability*).
 
 nelvp is based on the ARB\_vertex\_program / NV\_vertex\_program instruction set.
 
@@ -896,6 +896,100 @@ The nelvp `o[FOGC]` output is passed through at location 5 if the program writes
 | Back-face colors | **No** | `o[BFC0]`/`o[BFC1]` not supported on GL3. |
 | Tangent (slot 7) | **N/A** | Not exposed in nelvp; nelvp programs use texcoord registers for tangent-space data. |
 | Per-pixel lighting (ecPos, vertexColor) | **N/A** | Not available through nelvp; not supported on legacy drivers either. |
+
+### nelvp/GLSL Porting Pitfalls
+
+This section documents non-obvious issues encountered when converting nelvp programs to GLSL 330 for the GL3 driver. These affect both the automated converter and anyone hand-porting nelvp programs to GLSL.
+
+#### ModelView Matrix and the Basis Change
+
+The old OpenGL driver applied the NeL→GL basis change (`changeBasis`: X→X, Y→-Z, Z→Y) inside `setupViewMatrix`, baking it into `_ViewMtx`. As a result, `_ModelViewMatrix = _ViewMtx * model` was already in GL eye space (Y up, Z back).
+
+The GL3 driver keeps the basis change in a separate `_ChangeBasis` matrix and does **not** bake it into `_ViewMtx`. This means `_ModelViewMatrix` stays in NeL world space (X right, Y forward, Z up). The basis change is only applied explicitly when constructing projection-related matrices:
+
+| Matrix | Old GL driver | GL3 driver |
+|--------|--------------|-----------|
+| ModelView | `changeBasis * view * model` (GL eye space) | `view * model` (NeL space) |
+| Projection | `_GLProjMat` (raw) | `_GLProjMat * _ChangeBasis` |
+| MVP | `_GLProjMat * _ModelViewMatrix` | `_GLProjMat * _ChangeBasis * _ModelViewMatrix` |
+
+For regular GLSL programs this is transparent — MVP produces the same clip-space result either way. But nelvp programs that use ModelView separately (for eye-space lighting, normal transformation, fog direction, etc.) will get values in the wrong coordinate system if ModelView is passed without the basis change.
+
+The converter handles this by prepending `_ChangeBasis` to ModelView in the nelvp `setUniformMatrix` path, and stripping it from Projection (since ModelView already includes it):
+
+```
+nelvp ModelView    = _ChangeBasis * _ModelViewMatrix
+nelvp Projection   = _GLProjMat                    (no basis; MV has it)
+nelvp MVP          = _GLProjMat * _ChangeBasis * _ModelViewMatrix  (same as GLSL path)
+```
+
+**Symptom if missed:** The geometry appears mostly clipped out or invisible, with only edges from the back side visible. Depth and face winding are computed along the wrong axis.
+
+#### Matrix Storage: Row-Major Constant Registers vs Column-Major CMatrix
+
+nelvp programs transform positions with four consecutive `DP4` instructions:
+
+```
+DP4 o[HPOS].x, c[0], R4;    # dot(row0, pos)
+DP4 o[HPOS].y, c[1], R4;    # dot(row1, pos)
+DP4 o[HPOS].z, c[2], R4;    # dot(row2, pos)
+DP4 o[HPOS].w, c[3], R4;    # dot(row3, pos)
+```
+
+Each constant register `c[i]` holds one **row** of the matrix. But `CMatrix` is column-major: `M[0..3]` is the first column, not the first row. If a CMatrix is stored directly into the constant UBO, the DP4 instructions will dot against columns instead of rows, producing a transposed transform.
+
+The old GL driver transposes the matrix before storing it to ARB VP constant registers (line 304 of `driver_opengl_uniform.cpp`). The GL3 converter does the same: `mat.transpose()` before writing to the UBO.
+
+Note that the ecPos synthesis epilogue in the converter uses `mat4(c[96], c[97], c[98], c[99])` to construct a GLSL matrix from the internal ModelView slots. GLSL `mat4(col0, col1, col2, col3)` constructs from **columns**, which matches CMatrix's column-major storage directly — so the ModelView written for ecPos is NOT transposed.
+
+**Symptom if missed:** Geometry is wildly distorted — a spinning plane instead of the expected shape, with stretching toward infinity.
+
+#### EXP/EXPP Is Not a Simple exp2() Broadcast
+
+The `EXP`/`EXPP` instruction produces **four different values** per component:
+
+```
+dest.x = exp2(floor(src));     // 2^(integer part)
+dest.y = fract(src);           // fractional part
+dest.z = exp2(src);            // actual exponential
+dest.w = 1.0;
+```
+
+This is frequently exploited: `.y` gives `fract()` for wrapping angles into [0,1), `.x` gives the integer power for range reduction. The Taylor series cosine approximation in the wobble example (and in vegetation wind animation) relies on extracting `.y` from `EXP` to wrap angles before computing the polynomial.
+
+A naive GLSL translation that broadcasts `exp2(src)` to all components will produce correct `.z` values but wrong `.y` values, causing unbounded inputs to any subsequent polynomial or LUT indexing.
+
+The same applies to `LOG`, which produces `(floor(log2(|src|)), |src|/2^floor(log2(|src|)), log2(|src|), 1.0)`.
+
+**Symptom if missed:** Geometry stretches to infinity as Taylor series or LUT inputs grow without bounds instead of being wrapped.
+
+#### Write Mask Width Must Match Source Dimensions in GLSL
+
+In nelvp, a 4-component source swizzle is valid regardless of the destination write mask width:
+
+```
+MUL R0.x, R0.xxxx, c[12].zzzz;    # valid nelvp: scalar dest, 4-component sources
+```
+
+In GLSL, this is an implicit narrowing error — you cannot assign a `vec4` expression to a single `float` component. The source swizzle must be truncated to match the write mask width:
+
+```glsl
+R0.x = R0.x * c[12].z;    // correct GLSL: scalar sources for scalar dest
+```
+
+For component-wise instructions (MOV, ADD, MUL, MAD, MIN, MAX), the converter truncates source swizzles to the number of components in the write mask.
+
+For comparison instructions (SLT, SGE), single-component masks use scalar comparison with a ternary (`(a < b) ? 1.0 : 0.0`), while multi-component masks use GLSL's `lessThan`/`greaterThanEqual` with a vector cast.
+
+For instructions with fixed per-component semantics (DST, LIT, EXP, LOG), the converter computes the full vec4 result into a temporary, then extracts through the write mask.
+
+#### Constant Register UBO Layout
+
+All 96 nelvp constant registers are packed into a single UBO as a `vec4 c[100]` array (std140 layout). Indices 0--95 correspond to `c[0]`--`c[95]`. Indices 96--99 are reserved for the internal ModelView matrix used by the ecPos synthesis epilogue.
+
+The UBO is bound to `UBBindingVertexProgram` (GL binding point `NL_USER_VERTEX_PROGRAM_BINDING`). The `setUniform*` family of functions intercepts writes when an nelvp-converted program is active: the `index` parameter is treated as a constant register index, and the value is written to the UBO at byte offset `index * 16` instead of calling `glProgramUniform*`.
+
+The `getUniformIndex` override returns the register index directly for names matching `"constant0"` through `"constant95"`, since the UBO members are not individually queryable via `glGetUniformLocation`.
 
 ## Cross-Platform Compatibility Guidelines
 
