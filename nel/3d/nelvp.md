@@ -125,7 +125,7 @@ The 16-slot output bank has the same 8+8 structure as the input bank: slots 0--7
 
 Syntax: `o[HPOS]`, `o[COL0]`, `o[TEX3]`, etc.
 
-Of the 15 named outputs, two (`o[HPOS]` and `o[PSIZ]`) become GLSL built-in outputs (`gl_Position` and `gl_PointSize`) rather than interpolated varyings. The remaining 13 (11 without back-face colors) are user varyings that the nelvp→GLSL converter emits at locations matching their hardware slot indices.
+Of the 15 named outputs, two (`o[HPOS]` and `o[PSIZ]`) become GLSL built-in outputs (`gl_Position` and `gl_PointSize`) rather than interpolated varyings. The remaining 13 (11 without back-face colors) are user varyings that the nelvp→GLSL converter remaps to the GL3 builtin pixel program's varying locations (see *GLSL 330 Translation and GL3 Interoperability*).
 
 ### Constant Registers (c[...])
 
@@ -778,7 +778,7 @@ dest.w = 1.0;
 
 ## GLSL 330 Translation and GL3 Interoperability
 
-The OpenGL 3.3+ driver does not execute nelvp assembly. Instead, the nelvp→GLSL converter translates nelvp programs into GLSL 330 vertex shaders. This section documents how nelvp registers map to GLSL constructs, the varying layout used by converted programs, and the resulting limitations relative to the GL3 builtin vertex program.
+The nelvp→GLSL converter translates nelvp programs into GLSL 330 vertex shaders for the OpenGL 3.3+ driver. This section documents how nelvp registers map to GLSL constructs, the varying layout used by converted programs, and the resulting limitations relative to the GL3 builtin vertex program.
 
 ### Input Attributes
 
@@ -802,19 +802,19 @@ The one oddity is slot 7. In nelvp it is `IEmpty`, readable but carrying no conv
 
 ### Output Varyings
 
-Output register mapping is where the nelvp model and the GL3 builtin VP diverge. The converter uses a **slot-based** layout: each nelvp output register is emitted as a GLSL varying at a location equal to its hardware slot index. Two outputs become GLSL built-ins instead of varyings.
+The converter remaps nelvp output registers to match the GL3 builtin pixel program's varying layout. Rather than emitting each varying at its nelvp hardware slot index, the converter maps outputs to the locations the builtin PP expects, so that converted programs can pair with the builtin mega PP directly. Two outputs become GLSL built-ins instead of varyings.
 
 | nelvp output | HW Slot | GLSL output | Notes |
 |--------------|---------|-------------|-------|
 | `o[HPOS]` | 0 | `gl_Position` | Built-in; no varying location consumed. |
-| `o[COL0]` | 1 | `layout(location = 1) out vec4 oColor0;` | Primary color. |
-| `o[COL1]` | 2 | `layout(location = 2) out vec4 oColor1;` | Secondary color. |
+| `o[COL0]` | 1 | `layout(location = 3) smooth out vec4 diffuseColor;` | Remapped from slot 1 to builtin PP's diffuse location. |
+| `o[COL1]` | 2 | `layout(location = 4) smooth out vec4 specularColor;` | Remapped from slot 2 to builtin PP's specular location. |
 | `o[BFC0]` | 3 | *(not emitted)* | Not supported on GL3. |
 | `o[BFC1]` | 4 | *(not emitted)* | Not supported on GL3. |
-| `o[FOGC]` | 5 | `layout(location = 5) out vec4 oFog;` | Only x component meaningful. |
+| `o[FOGC]` | 5 | `layout(location = 5) smooth out vec4 fog;` | Only x component meaningful. Matches builtin PP. |
 | `o[PSIZ]` | 6 | `gl_PointSize` | Built-in; no varying location consumed. |
 | *(none)* | 7 | *(not accessible from nelvp)* | Slot 7 is never written by nelvp programs. |
-| `o[TEX0]`--`o[TEX7]` | 8--15 | `layout(location = 8..15) out vec4 oTexCoordN;` | Direct 1:1 mapping. |
+| `o[TEX0]`--`o[TEX7]` | 8--15 | `layout(location = 8..15) smooth out vec4 texCoordN;` | Direct 1:1 mapping. Matches builtin PP. |
 
 A converted nelvp program's GLSL preamble looks like:
 
@@ -824,53 +824,53 @@ A converted nelvp program's GLSL preamble looks like:
 
 out gl_PerVertex { vec4 gl_Position; float gl_PointSize; };
 
-layout(location = 1) smooth out vec4 oColor0;      // o[COL0]
-layout(location = 2) smooth out vec4 oColor1;      // o[COL1]
-layout(location = 5) smooth out vec4 oFog;          // o[FOGC]
-layout(location = 8) smooth out vec4 oTexCoord0;    // o[TEX0]
-layout(location = 9) smooth out vec4 oTexCoord1;    // o[TEX1]
+layout(location = 3) smooth out vec4 diffuseColor;   // o[COL0]
+layout(location = 4) smooth out vec4 specularColor;   // o[COL1]
+layout(location = 5) smooth out vec4 fog;              // o[FOGC]
+layout(location = 8) smooth out vec4 texCoord0;        // o[TEX0]
+layout(location = 9) smooth out vec4 texCoord1;        // o[TEX1]
 // ... etc., only for outputs actually written by the program
 ```
 
 ### Pixel Program Pairing
 
-Because the converted VP's varying layout is slot-based (matching the nelvp hardware model), a converted nelvp vertex program **requires a matching pixel program** that reads varyings at the same locations. It cannot be paired with the GL3 builtin pixel program, which expects a different layout (see below).
+Because the converter remaps nelvp outputs to the builtin PP's varying locations, a converted nelvp vertex program can be paired directly with the GL3 builtin mega pixel program for all standard rendering modes (unlit, vertex-lit, lightmapped, textured).
 
-In practice, nelvp vertex programs in NeL are always paired with application-specific pixel programs (either nelvp pixel shaders translated similarly, or hand-written GLSL fragment shaders). The converter must produce or reference a compatible fragment shader that declares matching `in` varyings at the same locations.
+nelvp vertex programs that need custom fragment processing (such as the tangent-space per-pixel lighting example below) are paired with application-specific pixel programs, which must declare matching `in` varyings at the same locations.
 
 ### Differences from the GL3 Builtin VP Varying Layout
 
-The GL3 builtin VP uses a different varying layout that is **incompatible** with the nelvp slot-based layout. The builtin VP computes lighting in the vertex shader and outputs semantic results (lit diffuse, lit specular, eye-space position, raw vertex color) rather than passing through raw register values. Its layout reuses slots 0--4 for computed varyings:
+The GL3 builtin VP uses a different varying layout from the nelvp hardware slot assignments. The builtin VP computes lighting in the vertex shader and outputs semantic results (lit diffuse, lit specular, eye-space position, raw vertex color) rather than passing through raw register values. The converter bridges this gap by remapping nelvp outputs to the builtin PP's expected locations. The following table shows the underlying difference:
 
-| Location | GL3 builtin VP varying | nelvp output at same slot |
-|----------|------------------------|---------------------------|
-| 0 | `ecPos` (eye-space position, for fog and PPL) | `o[HPOS]` → `gl_Position` (not a varying) |
-| 1 | `vertexColor` (raw vertex color for PPL modulation) | `o[COL0]` (primary color) |
-| 2 | `normal` (world-space normal) | `o[COL1]` (secondary color) |
-| 3 | `diffuseColor` (lit diffuse result) | `o[BFC0]` (back-face color; not supported) |
-| 4 | `specularColor` (lit specular result) | `o[BFC1]` (back-face color; not supported) |
-| 5 | `fog` | `o[FOGC]` (matches) |
-| 6 | `paletteSkin` | `o[PSIZ]` → `gl_PointSize` (not a varying) |
-| 7 | `tangent` (world-space) | *(not exposed in nelvp)* |
-| 8--15 | `texCoord0`--`texCoord7` | `o[TEX0]`--`o[TEX7]` (matches) |
+| Location | GL3 builtin VP varying | nelvp output (original slot) | Converter mapping |
+|----------|------------------------|------------------------------|-------------------|
+| 0 | `ecPos` (eye-space position, for fog and PPL) | `o[HPOS]` → `gl_Position` (slot 0) | *(not a varying in either system)* |
+| 1 | `vertexColor` (raw vertex color for PPL modulation) | `o[COL0]` (primary color, slot 1) | Remapped to location 3 |
+| 2 | `normal` (world-space normal) | `o[COL1]` (secondary color, slot 2) | Remapped to location 4 |
+| 3 | `diffuseColor` (lit diffuse result) | `o[BFC0]` (back-face; not supported) | ← receives `o[COL0]` |
+| 4 | `specularColor` (lit specular result) | `o[BFC1]` (back-face; not supported) | ← receives `o[COL1]` |
+| 5 | `fog` | `o[FOGC]` (slot 5) | Direct match |
+| 6 | `paletteSkin` | `o[PSIZ]` → `gl_PointSize` (slot 6) | *(not a varying in either system)* |
+| 7 | `tangent` (world-space) | *(not exposed in nelvp)* | Not emitted |
+| 8--15 | `texCoord0`--`texCoord7` | `o[TEX0]`--`o[TEX7]` | Direct match |
 
 Locations 5 and 8--15 are compatible between the two systems. Locations 0--4, 6, and 7 are not.
 
-### Unsupported Builtin Features
+### Builtin Features Not Available Through nelvp
 
-Because of the output layout mismatch, converted nelvp programs **do not support** the following GL3 builtin features:
+The nelvp output model predates certain GL3 builtin features. While the converter handles the varying layout, the following features are not available through converted nelvp programs:
 
-1. **Builtin per-pixel lighting.** The builtin pixel program's PPL mode reads `ecPos` (location 0) for lighting calculations and `vertexColor` (location 1) for the raw unlit vertex color, allowing it to separate material color from lighting. The nelvp output model has no equivalent of these varyings: `o[COL0]` at slot 1 carries the final (typically pre-lit or unlit) primary color, and there is no eye-space position output. A nelvp program that needs per-pixel lighting must implement it entirely within its own VP/PP pair.
+1. **Per-pixel lighting.** The builtin PP's PPL mode reads `ecPos` (location 0) and `vertexColor` (location 1) to separate material color from lighting. The nelvp model has no equivalent outputs: `o[COL0]` carries the final (typically pre-lit or unlit) color, and there is no eye-space position output. Since the legacy ARB and D3D drivers do not support builtin PPL either, this is not a regression. nelvp programs that need per-pixel lighting implement it entirely within their own VP/PP pair (see the tangent-space example below).
 
-2. **Builtin normal mapping with tangents.** The builtin VP outputs a world-space tangent at location 7 for the builtin PP's normal mapping. The nelvp output model does not expose slot 7 at all. nelvp programs that perform tangent-space normal mapping (such as the per-pixel lighting example below) do so by transforming the light vector into tangent space in the VP and passing the result via texture coordinate registers, a self-contained approach that does not depend on a dedicated tangent varying.
+2. **Builtin tangent-space normal mapping.** The builtin VP outputs a world-space tangent at location 7 for the builtin PP's normal mapping. The nelvp model does not expose slot 7. nelvp programs that perform tangent-space normal mapping do so by transforming the light vector into tangent space in the VP and passing the result via texture coordinate registers, a self-contained approach that does not depend on a dedicated tangent varying.
 
 3. **Back-face colors.** `o[BFC0]` and `o[BFC1]` (hardware slots 3--4) are not supported on the GL3 driver. Programs using two-sided lighting via back-face color outputs must be rewritten.
 
-These limitations are inherent to the nelvp register model and cannot be resolved by the converter alone. Programs requiring these features must provide native GLSL 330 sources using `IProgram::glsl330v`.
+These are inherent to the nelvp register model's design era. Programs requiring these features must provide native GLSL 330 sources via `IProgram::glsl330v`.
 
 ### Fog Handling
 
-The nelvp model has an explicit fog output (`o[FOGC]`), while the GL3 builtin PP computes fog from eye-space position (`ecPos`). For converted nelvp programs paired with their own pixel programs, `o[FOGC]` is translated to a varying at location 5 and the matching fragment shader consumes it directly. If a converted nelvp program needs to work with fog but does not write `o[FOGC]`, the fragment shader must implement fog computation from some other output (e.g. a clip-space depth derived from `gl_Position`).
+The converter maps `o[FOGC]` to the `fog` varying at location 5, which the builtin PP reads directly. This matches the builtin VP's fog output at the same location. A nelvp program that writes `o[FOGC]` gets fog support automatically when paired with the builtin PP. A nelvp program that does not write `o[FOGC]` did not support fog on the legacy drivers either, so no fog output is expected.
 
 ### Summary: What Matches and What Doesn't
 
@@ -878,13 +878,12 @@ The nelvp model has an explicit fog output (`o[FOGC]`), while the GL3 builtin PP
 |--------|-------------|-------|
 | Input attributes (all 16 slots) | **Yes** | 1:1 mapping; location = slot index. |
 | Texture coordinate outputs (slots 8--15) | **Yes** | 1:1 mapping for both nelvp and builtin VP. |
-| Fog output (slot 5) | **Mostly** | Same slot, but nelvp is explicit while builtin is computed from ecPos. |
-| Color outputs (slots 1--2) | **No** | nelvp uses slots 1--2 for COL0/COL1; builtin uses slots 1--2 for vertexColor/normal and puts lit colors at slots 3--4. |
+| Fog output (slot 5) | **Yes** | `o[FOGC]` maps to builtin PP's `fog` at location 5. |
+| Color outputs | **Yes** | Converter remaps `o[COL0]` → `diffuseColor` (location 3), `o[COL1]` → `specularColor` (location 4). |
 | Position/point size | **Yes** | Both map to `gl_Position` / `gl_PointSize`. |
-| Back-face colors (slots 3--4) | **No** | Not supported on GL3 at all. |
-| Tangent (slot 7) | **No** | Not exposed in nelvp. |
-| Eye-space position (slot 0 in builtin) | **No** | No nelvp equivalent; slot 0 is HPOS → `gl_Position`. |
-| Vertex color for PPL (slot 1 in builtin) | **No** | nelvp uses slot 1 for COL0, not raw vertex color. |
+| Back-face colors | **No** | `o[BFC0]`/`o[BFC1]` not supported on GL3. |
+| Tangent (slot 7) | **N/A** | Not exposed in nelvp; nelvp programs use texcoord registers for tangent-space data. |
+| Per-pixel lighting (ecPos, vertexColor) | **N/A** | Not available through nelvp; not supported on legacy drivers either. |
 
 ## Cross-Platform Compatibility Guidelines
 
