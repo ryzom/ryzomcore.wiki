@@ -740,6 +740,99 @@ dest.w = 1.0;
 - **RCP/RSQ**: Input of 0.0 produces +Infinity (not NaN). Input of 1.0 produces exactly 1.0. RSQ takes absolute value of input, so negative values are valid.
 - **BFC0/BFC1**: Back-face color outputs are not supported on all hardware.
 
+## Interoperability with GL3 Builtin/Mega VP (GLSL 330)
+
+The OpenGL 3.3+ driver does not support nelvp assembly. It uses generated GLSL vertex programs instead (the "builtin VP" or "mega VP"). When porting a nelvp program to GLSL 330 for the GL3 driver, the register mappings are mostly -- but not entirely -- aligned. This section documents the correspondences and the differences.
+
+### Input Attributes
+
+The GL3 driver assigns GLSL `layout(location = N)` based on the `TAttribOffset` enum (defined in `driver_opengl3_program.h`). The nelvp input register indices match these locations exactly, with one exception at index 7:
+
+| nelvp | Index | GL3 TAttribOffset | GLSL name | Notes |
+|-------|-------|-------------------|-----------|-------|
+| `v[OPOS]` | 0 | Position | `vposition` | Match |
+| `v[WGHT]` | 1 | Weight | `vweight` | Match |
+| `v[NRML]` | 2 | Normal | `vnormal` | Match |
+| `v[COL0]` | 3 | PrimaryColor | `vprimaryColor` | Match (0.0--1.0 float) |
+| `v[COL1]` | 4 | SecondaryColor | `vsecondaryColor` | Match |
+| `v[FOGC]` | 5 | Fog | `vfog` | Match |
+| `v[6]` | 6 | PaletteSkin | `vpaletteSkin` | Match |
+| `v[7]` | 7 | **Tangent** | `vtangent` | **Differs**: nelvp has `IEmpty` (reserved), GL3 uses this for tangent |
+| `v[TEX0]`--`v[TEX7]` | 8--15 | TexCoord0--7 | `vtexCoord0`--`vtexCoord7` | Match |
+
+When writing a GLSL 330 replacement for a nelvp program, declare inputs as:
+
+```glsl
+layout(location = 0) in vec4 vposition;   // v[0] / v[OPOS]
+layout(location = 2) in vec4 vnormal;     // v[2] / v[NRML]
+layout(location = 8) in vec4 vtexCoord0;  // v[8] / v[TEX0]
+// etc. -- location = nelvp index
+```
+
+### Output Varyings
+
+The output register mapping is where the two systems diverge most. The GL3 builtin VP does not output simple per-register varyings like nelvp. Instead, it computes lighting in the VP and passes the results as semantic varyings. The pixel program expects specific names at specific locations.
+
+| nelvp output | GL3 varying | Location | Relationship |
+|--------------|-------------|----------|--------------|
+| `o[HPOS]` | `gl_Position` | (built-in) | Direct equivalent. |
+| `o[COL0]` | `diffuseColor` | 3 | The builtin VP computes `diffuseColor` from lighting + material. A user VP replacing the builtin must output `diffuseColor` at location 3 for the builtin PP to consume it. |
+| `o[COL1]` | `specularColor` | 4 | Specular is computed in the VP and added post-texture in the PP. Output at location 4. |
+| -- | `vertexColor` | 1 | **No nelvp equivalent.** The mega VP passes the raw vertex primary color via this varying for per-pixel lighting modulation. Only present when `fogOrPpl` is active. |
+| -- | `ecPos` | 0 | **No nelvp equivalent.** Eye/world-space position, used by the PP for fog, per-pixel lighting, and clip planes. Only present when `fogOrPpl` is active. |
+| `o[FOGC]` | (computed in PP) | -- | The GL3 PP computes fog from `ecPos`, not from a dedicated fog varying. There is no direct `o[FOGC]` equivalent; instead, output `ecPos` and let the PP handle fog. |
+| `o[PSIZ]` | `gl_PointSize` | (built-in) | Direct equivalent. |
+| `o[TEX0]`--`o[TEX7]` | `texCoord0`--`texCoord7` | 8--15 | **Direct match.** Locations 8--15 correspond to both nelvp `o[TEX0]`--`o[TEX7]` and GL3 `texCoord0`--`texCoord7`. |
+| `o[BFC0]`, `o[BFC1]` | -- | -- | No GL3 equivalent. Back-face colors are not supported in the GL3 driver. |
+
+### Varying Location Reuse Scheme
+
+The GL3 driver has only 16 varying locations (0--15, the GL 3.3 minimum). It reuses slots that are never occupied by VB-passthrough varyings for computed varyings:
+
+| Location | VB varying (if present) | Reused as |
+|----------|------------------------|-----------|
+| 0 | *(Position -- never output)* | `ecPos` (eye/world-space position) |
+| 1 | *(Weight -- never output)* | `vertexColor` (raw vertex color for PPL) |
+| 2 | `normal` | `normal` (world-space, same slot) |
+| 3 | *(PrimaryColor -- always skipped)* | `diffuseColor` (lit diffuse result) |
+| 4 | *(SecondaryColor -- always skipped)* | `specularColor` (lit specular result) |
+| 5 | `fog` | `fog` (passthrough if present) |
+| 6 | `paletteSkin` | `paletteSkin` (passthrough if present) |
+| 7 | `tangent` | `tangent` (world-space tangent) |
+| 8--15 | `texCoord0`--`texCoord7` | `texCoord0`--`texCoord7` |
+
+A GLSL 330 user VP that needs to work with the builtin pixel program should output at minimum:
+
+```glsl
+#version 330
+#extension GL_ARB_separate_shader_objects : enable
+
+out gl_PerVertex { vec4 gl_Position; };
+
+// Required for builtin PP:
+layout(location = 3) smooth out vec4 diffuseColor;    // replaces o[COL0]
+layout(location = 4) smooth out vec4 specularColor;   // replaces o[COL1]
+
+// If fogOrPpl variant:
+layout(location = 0) smooth out vec4 ecPos;           // no nelvp equivalent
+layout(location = 1) smooth out vec4 vertexColor;     // no nelvp equivalent
+
+// Texture coordinates (same locations as nelvp):
+layout(location = 8) smooth out vec4 texCoord0;       // == o[TEX0]
+```
+
+### Key Differences Summary
+
+1. **Index 7**: nelvp reserves it (`IEmpty`); GL3 uses it for tangent. Not a practical issue since nelvp programs never read `v[7]`.
+
+2. **Color outputs are computed, not passed through**: The builtin VP computes lighting and outputs `diffuseColor`/`specularColor`. A nelvp program that simply passes `v[COL0]` to `o[COL0]` becomes a GLSL program that assigns `vprimaryColor` to `diffuseColor`. But if the builtin PP expects lit colors (which it does by default), a passthrough VP must still set `diffuseColor` correctly.
+
+3. **Fog is implicit in GL3**: The nelvp model has an explicit `o[FOGC]` output. The GL3 model computes fog in the pixel program from `ecPos`. A GLSL replacement must output `ecPos` instead of `o[FOGC]`.
+
+4. **`vertexColor` has no nelvp equivalent**: This varying carries the raw (unlit) vertex primary color for per-pixel lighting modulation. nelvp programs don't need this because the legacy drivers handle PPL differently.
+
+5. **Texture coordinate locations match exactly**: `o[TEX0]`--`o[TEX7]` at locations 8--15 are the same in both systems. This is the easiest part of porting.
+
 ## Cross-Platform Compatibility Guidelines
 
 To write nelvp programs that work on both the OpenGL and Direct3D drivers:
