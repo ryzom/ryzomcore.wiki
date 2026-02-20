@@ -1,6 +1,6 @@
 # nelvp Assembly Vertex Program Language
 
-nelvp is a cross-platform assembly language for vertex programs in the NeL 3D engine. The `CVPParser` class parses nelvp source text into an internal representation that drivers translate to hardware-specific formats: ARB\_vertex\_program for OpenGL, vs\_1\_1 for Direct3D, or GLSL 330 for OpenGL 3.3+.
+nelvp is a cross-platform assembly language for vertex programs in the NeL 3D engine. The `CVPParser` class parses nelvp source text into an internal representation that drivers translate to hardware-specific formats: ARB\_vertex\_program for OpenGL, vs\_1\_1 for Direct3D, or EXT\_vertex\_shader for legacy ATI hardware. The OpenGL 3.3+ driver does not support nelvp; programs targeting it must provide a native GLSL 330 source instead (see `IProgram::glsl330v`).
 
 nelvp is based on the ARB\_vertex\_program / NV\_vertex\_program instruction set.
 
@@ -206,11 +206,538 @@ Writing to constant registers (`c[...]`) or input registers (`v[...]`) is never 
 
 Source operands can be: temporary registers, constant registers, or input registers. Output registers and the address register (except as part of `c[A0.x + offset]`) cannot be used as sources.
 
+## Instruction Reference: Semantics, Special Cases, and GLSL Porting
+
+This section documents the precise mathematical behavior of each nelvp instruction, its backend mappings, edge-case handling, and equivalent GLSL code for porting.
+
+**Backend mapping key:**
+- **ARB** = ARB\_vertex\_program assembly (legacy OpenGL driver)
+- **D3D** = vs\_1\_1 assembly (Direct3D driver)
+- **EXT** = EXT\_vertex\_shader GL calls (legacy ATI path)
+
+In the GLSL examples below, `src` refers to a `vec4` source value (after swizzle and negation are applied), and `dest` is the `vec4` destination. Write masks are handled separately by only assigning to the masked components.
+
+---
+
+### MOV -- Move
+
+**Semantics:**
+
+```
+dest = src
+```
+
+**Backends:** ARB `MOV`, D3D `mov`.
+
+**Special cases:** None. Straightforward component-wise copy.
+
+**GLSL:**
+
+```glsl
+dest = src;
+```
+
+---
+
+### ARL -- Address Register Load
+
+**Semantics:**
+
+```
+A0.x = floor(src.s)      // s = the scalar component selected by swizzle
+```
+
+**Backends:** ARB `ARL`, D3D `mov` (D3D uses `mov` for address register loads; the driver rewrites `ARL` to `mov`).
+
+**Special cases:** The result is always the floor (round toward negative infinity). The loaded value is used as an integer index for `c[A0.x + offset]` constant access. Reads outside the valid constant range (0--95) return `(0, 0, 0, 0)`.
+
+**GLSL:**
+
+```glsl
+int A0x = int(floor(src.x));   // assuming .x swizzle
+// Then use A0x as: c[A0x + offset]
+```
+
+---
+
+### ADD -- Add
+
+**Semantics:**
+
+```
+dest.c = src1.c + src2.c      // for each component c in {x, y, z, w}
+```
+
+**Backends:** ARB `ADD`, D3D `add`.
+
+**Special cases:** Standard IEEE-754 float addition. `(+Inf) + (-Inf) = NaN`.
+
+**GLSL:**
+
+```glsl
+dest = src1 + src2;
+```
+
+---
+
+### MUL -- Multiply
+
+**Semantics:**
+
+```
+dest.c = src1.c * src2.c      // for each component c
+```
+
+**Backends:** ARB `MUL`, D3D `mul`.
+
+**Special cases:** Standard IEEE-754 float multiplication. `0.0 * Inf = NaN` (not guaranteed to be 0).
+
+**GLSL:**
+
+```glsl
+dest = src1 * src2;
+```
+
+---
+
+### MAD -- Multiply-Add
+
+**Semantics:**
+
+```
+dest.c = src1.c * src2.c + src3.c    // for each component c
+```
+
+**Backends:** ARB `MAD`, D3D `mad`.
+
+**Special cases:** Same as MUL followed by ADD. No fused multiply-add guarantee (intermediate rounding may occur).
+
+**GLSL:**
+
+```glsl
+dest = src1 * src2 + src3;
+// or: dest = fma(src1, src2, src3);  // if fused precision is desired
+```
+
+---
+
+### DP3 -- 3-Component Dot Product
+
+**Semantics:**
+
+```
+float t = src1.x * src2.x + src1.y * src2.y + src1.z * src2.z;
+dest.x = dest.y = dest.z = dest.w = t;    // replicated to all components
+```
+
+**Backends:** ARB `DP3`, D3D `dp3`.
+
+**Special cases:** The w components of the sources are ignored. The scalar result is replicated to all four destination components (write mask selects which are actually written).
+
+**GLSL:**
+
+```glsl
+dest = vec4(dot(src1.xyz, src2.xyz));
+```
+
+---
+
+### DP4 -- 4-Component Dot Product
+
+**Semantics:**
+
+```
+float t = src1.x * src2.x + src1.y * src2.y + src1.z * src2.z + src1.w * src2.w;
+dest.x = dest.y = dest.z = dest.w = t;    // replicated
+```
+
+**Backends:** ARB `DP4`, D3D `dp4`.
+
+**Special cases:** Scalar result replicated to all four components.
+
+**GLSL:**
+
+```glsl
+dest = vec4(dot(src1, src2));
+```
+
+---
+
+### DST -- Distance Vector
+
+**Semantics:**
+
+```
+dest.x = 1.0;
+dest.y = src1.y * src2.y;
+dest.z = src1.z;
+dest.w = src2.w;
+```
+
+**Backends:** ARB `DST`, D3D `dst`.
+
+**Special cases:** None beyond normal float arithmetic. The instruction is designed to be used with `src1 = (_, d*d, d*d, _)` and `src2 = (_, 1/d, _, 1/d)`, producing `(1, d, d*d, 1/d)` for distance attenuation polynomial evaluation via a subsequent `DP4` against attenuation coefficients.
+
+**GLSL:**
+
+```glsl
+dest = vec4(1.0, src1.y * src2.y, src1.z, src2.w);
+```
+
+---
+
+### MIN -- Minimum
+
+**Semantics:**
+
+```
+dest.c = min(src1.c, src2.c)      // for each component c
+```
+
+**Backends:** ARB `MIN`, D3D `min`.
+
+**Special cases:** NaN behavior is implementation-dependent; GLSL `min` may propagate or suppress NaN depending on the GPU.
+
+**GLSL:**
+
+```glsl
+dest = min(src1, src2);
+```
+
+---
+
+### MAX -- Maximum
+
+**Semantics:**
+
+```
+dest.c = max(src1.c, src2.c)      // for each component c
+```
+
+**Backends:** ARB `MAX`, D3D `max`.
+
+**Special cases:** Same NaN caveat as MIN.
+
+**GLSL:**
+
+```glsl
+dest = max(src1, src2);
+```
+
+---
+
+### SLT -- Set on Less Than
+
+**Semantics:**
+
+```
+dest.c = (src1.c < src2.c) ? 1.0 : 0.0    // for each component c
+```
+
+**Backends:** ARB `SLT`, D3D `slt`.
+
+**Special cases:** If either operand is NaN, the comparison returns false (0.0) on D3D. ARB behavior with NaN is undefined.
+
+**GLSL:**
+
+```glsl
+dest = vec4(lessThan(src1, src2));
+// or component-wise:
+dest.x = (src1.x < src2.x) ? 1.0 : 0.0;
+dest.y = (src1.y < src2.y) ? 1.0 : 0.0;
+dest.z = (src1.z < src2.z) ? 1.0 : 0.0;
+dest.w = (src1.w < src2.w) ? 1.0 : 0.0;
+// or using step (note reversed argument order):
+dest = vec4(1.0) - step(src2, src1);
+```
+
+---
+
+### SGE -- Set on Greater or Equal
+
+**Semantics:**
+
+```
+dest.c = (src1.c >= src2.c) ? 1.0 : 0.0    // for each component c
+```
+
+**Backends:** ARB `SGE`, D3D `sge`.
+
+**Special cases:** Same NaN caveat as SLT.
+
+**GLSL:**
+
+```glsl
+dest = vec4(greaterThanEqual(src1, src2));
+// or component-wise:
+dest.x = (src1.x >= src2.x) ? 1.0 : 0.0;
+// ...
+// or using step:
+dest = step(src2, src1);
+```
+
+---
+
+### RCP -- Reciprocal
+
+**Semantics:**
+
+```
+float s = src.s;     // scalar component selected by swizzle
+float t;
+if (s == 1.0)  t = 1.0;        // exactly 1.0, no rounding error
+else if (s == 0.0)  t = +Inf;   // positive infinity
+else  t = 1.0 / s;
+dest.x = dest.y = dest.z = dest.w = t;    // replicated
+```
+
+**Backends:** ARB `RCP`, D3D `rcp`.
+
+**Special cases:**
+- **Input 0.0** produces **+Infinity** (not NaN, not an error).
+- **Input 1.0** produces **exactly 1.0** (guaranteed, no rounding).
+- **Input +Infinity** produces **0.0**.
+- Precision: at least 1.0/2^22 absolute error over the range (1.0, 2.0).
+
+**GLSL:**
+
+```glsl
+// Direct translation (GLSL division handles 0→Inf on most GPUs):
+dest = vec4(1.0 / src.x);
+
+// Note: GLSL does not guarantee 1.0/1.0 == exactly 1.0 the way
+// ARB_vertex_program does, but in practice modern GPUs honor this.
+```
+
+---
+
+### RSQ -- Reciprocal Square Root
+
+**Semantics:**
+
+```
+float s = abs(src.s);    // absolute value of scalar component
+float t;
+if (s == 1.0)  t = 1.0;         // exactly 1.0
+else if (s == 0.0)  t = +Inf;    // positive infinity
+else  t = 1.0 / sqrt(s);
+dest.x = dest.y = dest.z = dest.w = t;    // replicated
+```
+
+**Backends:** ARB `RSQ`, D3D `rsq`.
+
+**Special cases:**
+- **The absolute value is taken first** -- negative inputs do not produce NaN.
+- **Input 0.0** produces **+Infinity**.
+- **Input 1.0** produces **exactly 1.0**.
+- **Input +Infinity** produces **0.0**.
+- Precision: at least 1.0/2^22 absolute error over (1.0, 4.0).
+
+**GLSL:**
+
+```glsl
+dest = vec4(inversesqrt(abs(src.x)));
+
+// Caution: GLSL inversesqrt(0.0) is undefined behavior per the spec,
+// though most GPUs return +Inf.  GLSL inversesqrt does NOT take
+// the absolute value automatically -- you must use abs() explicitly
+// to match the nelvp/ARB behavior with negative inputs.
+```
+
+---
+
+### EXP / EXPP -- Exponential Base 2 (Partial Precision)
+
+**Semantics (vs\_1\_1 / ARB\_vertex\_program):**
+
+```
+float s = src.s;           // scalar component
+dest.x = pow(2.0, floor(s));    // 2 raised to the integer part
+dest.y = s - floor(s);          // fractional part (== fract(s))
+dest.z = pow(2.0, s);           // 2^s, approximate (~10-bit precision)
+dest.w = 1.0;
+```
+
+**Backends:** ARB `EXP`, D3D `expp`.
+
+**Special cases:**
+- **Multi-component output**: each component has a different meaning. This is a key porting concern -- it is NOT a simple `exp2()`.
+- The `.z` component is the actual exponential but only at partial precision (~10 bits, i.e. 2^-11 maximum relative error).
+- The `.x` and `.y` components together reconstruct the value: `dest.x * exp2(dest.y) ≈ exp2(s)`.
+
+**Cross-platform divergence:** In D3D vs\_2\_0+, `expp` changes behavior and replicates `2^s` to all four components. The multi-component behavior only applies to vs\_1\_1.
+
+**Typical usage in nelvp:** The fractional part (`.y`) is commonly used for LUT indexing -- `EXP R0.y, R0.x;` extracts `fract(R0.x)` into `R0.y` (as seen in the vegetation wind animation example).
+
+**GLSL (full multi-component equivalent):**
+
+```glsl
+float s = src.x;   // scalar swizzle
+dest.x = exp2(floor(s));
+dest.y = fract(s);            // == s - floor(s)
+dest.z = exp2(s);             // full precision in GLSL
+dest.w = 1.0;
+```
+
+**GLSL (if only using `.y` for fract, as is common):**
+
+```glsl
+dest.y = fract(src.x);
+```
+
+**GLSL (if only using `.z` for exp2):**
+
+```glsl
+dest.z = exp2(src.x);
+```
+
+---
+
+### LOG -- Logarithm Base 2 (Partial Precision)
+
+**Semantics (ARB\_vertex\_program):**
+
+```
+float s = abs(src.s);       // absolute value of scalar component
+if (s != 0.0) {
+    float e = floor(log2(s));
+    dest.x = e;                        // exponent (integer part of log2)
+    dest.y = s / exp2(e);              // mantissa, in range [1.0, 2.0)
+    dest.z = log2(s);                  // approximate log2 (~10-bit precision)
+    dest.w = 1.0;
+} else {
+    dest.x = -Inf;
+    dest.y = 1.0;                      // implementation-dependent
+    dest.z = -Inf;
+    dest.w = 1.0;
+}
+```
+
+**Backends:** ARB `LOG`, D3D `log`.
+
+**Special cases:**
+- **Absolute value is taken first** -- negative inputs do not produce NaN.
+- **Input 0.0** produces **-Infinity** in dest.x and dest.z.
+- Multi-component output, like EXP.
+
+**Cross-platform divergence:** The D3D `log` instruction (full precision, 10 instruction slots) replicates `log2(abs(src))` to **all four** components -- it does NOT produce the multi-component (exponent, mantissa, log2, 1.0) split. The nelvp header warns: *"You can only expect to have `dest.z = log2(abs(src.w))`"* across all backends.
+
+**GLSL (full multi-component equivalent, matching ARB):**
+
+```glsl
+float s = abs(src.x);       // scalar swizzle, absolute value
+if (s != 0.0) {
+    float e = floor(log2(s));
+    dest.x = e;
+    dest.y = s / exp2(e);   // == s * exp2(-e)
+    dest.z = log2(s);
+    dest.w = 1.0;
+} else {
+    dest = vec4(-1.0 / 0.0, 1.0, -1.0 / 0.0, 1.0);  // -Inf
+}
+```
+
+**GLSL (portable -- only dest.z is reliable across backends):**
+
+```glsl
+dest.z = log2(abs(src.x));
+```
+
+---
+
+### LIT -- Lighting Coefficients
+
+**Semantics:**
+
+```
+// Input: src.x = N·L (diffuse dot product)
+//        src.y = N·H (specular dot product)
+//        src.z = (ignored)
+//        src.w = specular exponent
+
+dest.x = 1.0;                    // ambient term
+dest.w = 1.0;                    // constant
+
+float power = clamp(src.w, -128.0 + epsilon, 128.0 - epsilon);
+
+if (src.x > 0.0) {
+    dest.y = src.x;              // diffuse term
+    if (src.y > 0.0)
+        dest.z = pow(src.y, power);    // specular term
+    else
+        dest.z = 0.0;
+} else {
+    dest.y = 0.0;
+    dest.z = 0.0;
+}
+```
+
+**Backends:** ARB `LIT`, D3D `lit`.
+
+**Special cases:**
+- **Exponent clamping:** D3D clamps to [-127.9961, +127.9961] (8.8 fixed-point range). ARB clamps to approximately [-128, +128]. EXT\_vertex\_shader may not clamp at all.
+- **Diffuse gate:** The specular term (`dest.z`) is forced to 0.0 whenever `src.x <= 0.0`, regardless of `src.y`. This models the physical constraint that a surface facing away from the light has no specular highlight.
+- **Specular dot clamped:** `src.y` is effectively `max(src.y, 0.0)` before the `pow()`.
+- **dest.z with pow(0, 0):** When both `src.y` and `power` are 0, the result is implementation-dependent (could be 1.0 per IEEE `pow` or 0.0 per clamping).
+- **Precision:** The specular `pow()` is allowed to be computed as `exp2(power * log2(src.y))`, introducing reduced precision (~8-bit color accuracy).
+
+**GLSL:**
+
+```glsl
+float NdotL = src.x;
+float NdotH = src.y;
+float power = clamp(src.w, -128.0, 128.0);
+
+dest.x = 1.0;
+dest.y = max(NdotL, 0.0);
+dest.z = (NdotL > 0.0) ? pow(max(NdotH, 0.0), power) : 0.0;
+dest.w = 1.0;
+```
+
+---
+
+### Output Register Special Cases
+
+| Output | Notes |
+|--------|-------|
+| `o[HPOS]` | Must be written by every program. Undergoes perspective division and viewport transform after the vertex program. |
+| `o[COL0]`, `o[COL1]` | Clamped to [0, 1] after the vertex program by the rasterizer. |
+| `o[BFC0]`, `o[BFC1]` | Not supported on all hardware. Used for two-sided lighting. |
+| `o[FOGC]` | Only the x component is used. D3D driver strips write masks on this register. |
+| `o[PSIZ]` | Only the x component is used. |
+
+---
+
+## Backend Translation Summary
+
+| nelvp | ARB assembly | D3D vs\_1\_1 | Operands | Scalar input | Replicated output |
+|-------|-------------|-------------|----------|--------------|-------------------|
+| `MOV` | `MOV` | `mov` | 1 | no | no |
+| `ARL` | `ARL` | `mov` | 1 | yes | -- (writes A0.x) |
+| `ADD` | `ADD` | `add` | 2 | no | no |
+| `MUL` | `MUL` | `mul` | 2 | no | no |
+| `MAD` | `MAD` | `mad` | 3 | no | no |
+| `DP3` | `DP3` | `dp3` | 2 | no | yes |
+| `DP4` | `DP4` | `dp4` | 2 | no | yes |
+| `DST` | `DST` | `dst` | 2 | no | no (per-component) |
+| `MIN` | `MIN` | `min` | 2 | no | no |
+| `MAX` | `MAX` | `max` | 2 | no | no |
+| `SLT` | `SLT` | `slt` | 2 | no | no |
+| `SGE` | `SGE` | `sge` | 2 | no | no |
+| `RCP` | `RCP` | `rcp` | 1 | yes | yes |
+| `RSQ` | `RSQ` | `rsq` | 1 | yes | yes |
+| `EXP`/`EXPP` | `EXP` | `expp` | 1 | yes | no (4 different outputs) |
+| `LOG` | `LOG` | `log` | 1 | yes | *divergent* (see above) |
+| `LIT` | `LIT` | `lit` | 1 | no | no (4 different outputs) |
+
+---
+
 ## Implementation-Dependent Behavior
 
-- **LOG**: Only `dest.z = log2(abs(src.w))` is guaranteed across all implementations. Other components are implementation-dependent.
-- **LIT**: May or may not clamp the specular exponent to [-128, 128], depending on the driver and hardware path.
-- **EXP/EXPP**: Partial precision; suitable for animation LUTs but not high-precision work.
+- **LOG**: Only `dest.z = log2(abs(src))` is guaranteed across all implementations. The ARB backend produces multi-component output (exponent, mantissa, log2, 1.0); the D3D backend replicates log2 to all four components.
+- **EXP/EXPP**: Multi-component output (integer power, fract, exp2, 1.0) in ARB and D3D vs\_1\_1. D3D vs\_2\_0+ replicates exp2 to all components instead.
+- **LIT**: Specular exponent clamping range varies: D3D clamps to ~[-128, +128], ARB similarly, EXT\_vertex\_shader may not clamp. Precision of the specular pow() is reduced (~8-bit color accuracy).
+- **RCP/RSQ**: Input of 0.0 produces +Infinity (not NaN). Input of 1.0 produces exactly 1.0. RSQ takes absolute value of input, so negative values are valid.
 - **BFC0/BFC1**: Back-face color outputs are not supported on all hardware.
 
 ## Cross-Platform Compatibility Guidelines
