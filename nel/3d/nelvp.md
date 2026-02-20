@@ -811,10 +811,12 @@ The converter remaps nelvp output registers to match the GL3 builtin pixel progr
 | `o[COL1]` | 2 | `layout(location = 4) smooth out vec4 specularColor;` | Remapped from slot 2 to builtin PP's specular location. |
 | `o[BFC0]` | 3 | *(not emitted)* | Not supported on GL3. |
 | `o[BFC1]` | 4 | *(not emitted)* | Not supported on GL3. |
-| `o[FOGC]` | 5 | `layout(location = 5) smooth out vec4 fog;` | Only x component meaningful. Matches builtin PP. |
+| `o[FOGC]` | 5 | `layout(location = 5) smooth out vec4 fog;` | Passed through if written. Not consumed by builtin PP; see *Fog Handling*. |
 | `o[PSIZ]` | 6 | `gl_PointSize` | Built-in; no varying location consumed. |
 | *(none)* | 7 | *(not accessible from nelvp)* | Slot 7 is never written by nelvp programs. |
 | `o[TEX0]`--`o[TEX7]` | 8--15 | `layout(location = 8..15) smooth out vec4 texCoordN;` | Direct 1:1 mapping. Matches builtin PP. |
+
+In addition to the nelvp outputs, the converter synthesizes an eye-space position varying (`ecPos`) at location 0. After the translated program body, the converter appends `ecPos = inverseProjection * gl_Position`, deriving eye-space position from the final clip-space output. This correctly reflects any position modifications the VP made (wind displacement, skinning, etc.). The inverse projection matrix is provided by the driver via the camera uniform buffer.
 
 A converted nelvp program's GLSL preamble looks like:
 
@@ -824,12 +826,16 @@ A converted nelvp program's GLSL preamble looks like:
 
 out gl_PerVertex { vec4 gl_Position; float gl_PointSize; };
 
-layout(location = 3) smooth out vec4 diffuseColor;   // o[COL0]
-layout(location = 4) smooth out vec4 specularColor;   // o[COL1]
-layout(location = 5) smooth out vec4 fog;              // o[FOGC]
+layout(location = 0) smooth out vec4 ecPos;            // synthesized for fog
+layout(location = 3) smooth out vec4 diffuseColor;     // o[COL0]
+layout(location = 4) smooth out vec4 specularColor;    // o[COL1]
+layout(location = 5) smooth out vec4 fog;              // o[FOGC], if written
 layout(location = 8) smooth out vec4 texCoord0;        // o[TEX0]
 layout(location = 9) smooth out vec4 texCoord1;        // o[TEX1]
 // ... etc., only for outputs actually written by the program
+
+// Converter epilogue (appended after translated instructions):
+// ecPos = inverseProjection * gl_Position;
 ```
 
 ### Pixel Program Pairing
@@ -844,17 +850,17 @@ The GL3 builtin VP uses a different varying layout from the nelvp hardware slot 
 
 | Location | GL3 builtin VP varying | nelvp output (original slot) | Converter mapping |
 |----------|------------------------|------------------------------|-------------------|
-| 0 | `ecPos` (eye-space position, for fog and PPL) | `o[HPOS]` → `gl_Position` (slot 0) | *(not a varying in either system)* |
+| 0 | `ecPos` (eye-space position, for fog and PPL) | `o[HPOS]` → `gl_Position` (slot 0) | Synthesized: `inverseProjection * gl_Position` |
 | 1 | `vertexColor` (raw vertex color for PPL modulation) | `o[COL0]` (primary color, slot 1) | Remapped to location 3 |
 | 2 | `normal` (world-space normal) | `o[COL1]` (secondary color, slot 2) | Remapped to location 4 |
 | 3 | `diffuseColor` (lit diffuse result) | `o[BFC0]` (back-face; not supported) | ← receives `o[COL0]` |
 | 4 | `specularColor` (lit specular result) | `o[BFC1]` (back-face; not supported) | ← receives `o[COL1]` |
-| 5 | `fog` | `o[FOGC]` (slot 5) | Direct match |
+| 5 | *(not used by builtin PP)* | `o[FOGC]` (slot 5) | Passed through; builtin PP computes fog from ecPos |
 | 6 | `paletteSkin` | `o[PSIZ]` → `gl_PointSize` (slot 6) | *(not a varying in either system)* |
 | 7 | `tangent` (world-space) | *(not exposed in nelvp)* | Not emitted |
 | 8--15 | `texCoord0`--`texCoord7` | `o[TEX0]`--`o[TEX7]` | Direct match |
 
-Locations 5 and 8--15 are compatible between the two systems. Locations 0--4, 6, and 7 are not.
+The converter bridges the layout gap at locations 0--5 by remapping nelvp outputs and synthesizing `ecPos`. Locations 8--15 match directly.
 
 ### Builtin Features Not Available Through nelvp
 
@@ -870,7 +876,11 @@ These are inherent to the nelvp register model's design era. Programs requiring 
 
 ### Fog Handling
 
-The converter maps `o[FOGC]` to the `fog` varying at location 5, which the builtin PP reads directly. This matches the builtin VP's fog output at the same location. A nelvp program that writes `o[FOGC]` gets fog support automatically when paired with the builtin PP. A nelvp program that does not write `o[FOGC]` did not support fog on the legacy drivers either, so no fog output is expected.
+The builtin PP computes fog from `ecPos` (eye-space position, location 0), not from a fog varying. The converter provides this by appending `ecPos = inverseProjection * gl_Position` after the translated program body. This derives eye-space position from the VP's final clip-space output, correctly capturing any position modifications the program made (wind displacement, skinning, etc.). The inverse projection matrix is supplied by the driver via the camera uniform buffer.
+
+The fog equation (linear, exponential, or exponential squared), fog parameters (start, end, density), and fog color are applied by the builtin PP using uniforms from the same buffer. No fog-specific logic is needed in the converted VP.
+
+The nelvp `o[FOGC]` output is passed through at location 5 if the program writes it, but is not consumed by the builtin PP. On the legacy ARB and D3D drivers, `o[FOGC]` fed the fixed-function fog pipeline; the GL3 builtin PP replaces this with the `ecPos`-based computation.
 
 ### Summary: What Matches and What Doesn't
 
@@ -878,7 +888,7 @@ The converter maps `o[FOGC]` to the `fog` varying at location 5, which the built
 |--------|-------------|-------|
 | Input attributes (all 16 slots) | **Yes** | 1:1 mapping; location = slot index. |
 | Texture coordinate outputs (slots 8--15) | **Yes** | 1:1 mapping for both nelvp and builtin VP. |
-| Fog output (slot 5) | **Yes** | `o[FOGC]` maps to builtin PP's `fog` at location 5. |
+| Fog | **Yes** | Converter synthesizes `ecPos` from `gl_Position`; builtin PP computes fog from it. `o[FOGC]` passed through but not consumed. |
 | Color outputs | **Yes** | Converter remaps `o[COL0]` → `diffuseColor` (location 3), `o[COL1]` → `specularColor` (location 4). |
 | Position/point size | **Yes** | Both map to `gl_Position` / `gl_PointSize`. |
 | Back-face colors | **No** | `o[BFC0]`/`o[BFC1]` not supported on GL3. |
