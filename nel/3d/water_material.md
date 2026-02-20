@@ -65,7 +65,7 @@ And this is the one used with OpenGL using NV Vertex Program 1.0:
       DP4 o[HPOS].y, c[1], v[0];
       DP4 o[HPOS].z, c[2], v[0];
       DP4 o[HPOS].w, c[3], v[0];
-      DP4 o[FOGC], c[4], v[0]; #setup fog
+      DP4 o[FOGC].x, c[4], v[0]; #setup fog
       MUL R3, v[0], c[5]; #compute bump 0 uv's
       ADD o[TEX0], R3, c[6];
       MUL R3, v[0], c[7]; #compute bump 1 uv's
@@ -99,19 +99,19 @@ as opposed to the OpenGL implemenation which requires it to be written out compl
 
 In reality, the m4x4 operation of Direct3D's vertex program language is really just a shorthand for the actual 4 dot products that will appear in the assembled bytecode. And as the comment clearly describes, this line, or these four lines, are pretty much all that's needed to transform a vertex to its final position on screen.
 
-The v\[0\] parameter references the first vector in the vertex buffer, which in this case is the vertex position. The total number of allowed vertex vector input registers is fixed at 12 for all vertex shader versions from 1.0 up to 3.0.
+The v\[0\] parameter references the first vector in the vertex buffer, which in this case is the vertex position. The total number of allowed vertex vector input registers is fixed at 16 for all vertex shader versions from 1.0 up to 3.0.
 
 The world view projection matrix is placed in the constant vector registers by the engine's C++ code, and makes use of the 4 registers from c\[0\] to c\[3\]. The constant registers are set once before the vertex program is executed, and cannot be changed by the vertex program itself. There are 96 constant registers available in vertex profile 1.x, and at least 256 guaranteed from version 2.0 and upwards (allowing up to 64 matrices to be set). Some graphics cards may support more, and this can be checked by calling the relevant functions of the graphics api.
 
 The result is written into the output register o\[HPOS\] which contains the 4-component position information, and is eventually sent to the pixel program.
 
-In the next line of the vertex program, the fog value is calculated. The fog register a special case, as it is one of the only output registers of the vertex program to holed only 1 floating point value, as opposed to the other output registers which hold 4 floating point values. Like all other registers, the usage of this register works the same in both OpenGL and Direct3D.
+In the next line of the vertex program, the fog value is calculated. The fog register is a special case, as it is one of the only output registers of the vertex program to hold only 1 floating point value, as opposed to the other output registers which hold 4 floating point values. Like all other registers, the usage of this register works the same in both OpenGL and Direct3D.
 
 ```plaintext
       DP4 o[FOGC], c[4], v[0]; #setup fog
 ```
 
-The c\[4\] constant register is set by the engine and contains a row from the world view projection matrix. The dot product of this with the position of the vertex returns the fog intensity. This value cannot be used in the fragment program, but is applied by the fixed pipeline afterwards. In vertex profile 3.0 this output register no longer exists, as all the output registers have been collapsed into 12 general purpose output registers.
+The c\[4\] constant register is set by the engine and contains a fog coefficient vector derived from the modelview matrix. The dot product of this with the position of the vertex returns the fog coordinate (eye-space depth). On legacy hardware, this value is consumed by the fixed pipeline to apply the fog equation; on ARB-capable hardware, the fragment program can read `fragment.fogcoord` directly. In vertex profile 3.0 this output register no longer exists, as all the output registers have been collapsed into 12 general purpose output registers.
 
 The two lines which follow calculate the uv coordinates of the bump map providing the smaller details. This uses a temporary register R3 for it's intermediate calculations.
 
@@ -131,7 +131,7 @@ For the large scale detail bump map, the same calculation is used.
 
 Here the scale is in c\[7\] and the offset is in c\[8\]. The uv coordinate is written into the o\[TEX1\] texture coordinate output registers, of which there are 8 in all vertex profiles up to 2.0, and which are part of the 12 general purpose output registers of vertex profile 3.0.
 
-The environment map's texture coordinates make use of the c\[9\] constant register which is set up by the engine to contain only the observer height, with the other values zeroed out. First the difference between the height of the observer and the position of the vertex in the water is calculated, and placed in the temporary register R0. The dot product of this value with itself is placed in R1, the inverse square root of this value is taken using the RSQ instruction, and multiplied with the negative position of the vertex that was located in R0.
+The environment map's texture coordinates make use of the c\[9\] constant register which is set up by the engine to contain the height of the observer above the water surface, with the other values zeroed out. First the difference between the height of the observer and the position of the vertex in the water is calculated, and placed in the temporary register R0. The dot product of this value with itself is placed in R1, the inverse square root of this value is taken using the RSQ instruction, and multiplied with the negative position of the vertex that was located in R0.
 
 ```plaintext
       ADD R0, c[9], -v[0]; #r1 = eye - vertex
