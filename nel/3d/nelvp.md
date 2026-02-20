@@ -78,8 +78,8 @@ R0  R1  R2  R3  R4  R5  R6  R7  R8  R9  R10  R11
 | 0 | `OPOS` | Object-space position |
 | 1 | `WGHT` | Blend weight |
 | 2 | `NRML` | Normal |
-| 3 | `COL0` | Primary color |
-| 4 | `COL1` | Secondary color |
+| 3 | `COL0` | Primary color (0.0--1.0 float; byte colors in the VB are converted by hardware) |
+| 4 | `COL1` | Secondary color (0.0--1.0 float; same conversion) |
 | 5 | `FOGC` | Fog coordinate |
 | 6 | -- | Palette skin (no named alias; use `v[6]`) |
 | 7 | -- | Reserved/empty (no named alias; use `v[7]`) |
@@ -679,7 +679,7 @@ if (src.x > 0.0) {
 - **Diffuse gate:** The specular term (`dest.z`) is forced to 0.0 whenever `src.x <= 0.0`, regardless of `src.y`. This models the physical constraint that a surface facing away from the light has no specular highlight.
 - **Specular dot clamped:** `src.y` is effectively `max(src.y, 0.0)` before the `pow()`.
 - **dest.z with pow(0, 0):** When both `src.y` and `power` are 0, the result is implementation-dependent (could be 1.0 per IEEE `pow` or 0.0 per clamping).
-- **Precision:** The specular `pow()` is allowed to be computed as `exp2(power * log2(src.y))`, introducing reduced precision (~8-bit color accuracy).
+- **Precision:** The specular `pow()` is allowed to be computed as `exp2(power * log2(src.y))`, introducing reduced precision (roughly one bit of error per 8-bit color channel -- i.e. the result may be off by ~1/256 in the 0.0--1.0 range).
 
 **GLSL:**
 
@@ -701,7 +701,7 @@ dest.w = 1.0;
 | Output | Notes |
 |--------|-------|
 | `o[HPOS]` | Must be written by every program. Undergoes perspective division and viewport transform after the vertex program. |
-| `o[COL0]`, `o[COL1]` | Clamped to [0, 1] after the vertex program by the rasterizer. |
+| `o[COL0]`, `o[COL1]` | Float values, unclamped inside the VP. The rasterizer clamps to [0, 1] after interpolation, before the fragment stage. Write 0.0--1.0, not 0--255. |
 | `o[BFC0]`, `o[BFC1]` | Not supported on all hardware. Used for two-sided lighting. |
 | `o[FOGC]` | Only the x component is used. D3D driver strips write masks on this register. |
 | `o[PSIZ]` | Only the x component is used. |
