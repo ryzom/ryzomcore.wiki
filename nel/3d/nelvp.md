@@ -698,13 +698,15 @@ dest.w = 1.0;
 
 ### Output Register Special Cases
 
-| Output | Notes |
-|--------|-------|
-| `o[HPOS]` | Must be written by every program. Undergoes perspective division and viewport transform after the vertex program. |
-| `o[COL0]`, `o[COL1]` | Float values, unclamped inside the VP. The rasterizer clamps to [0, 1] after interpolation, before the fragment stage. Write 0.0--1.0, not 0--255. |
-| `o[BFC0]`, `o[BFC1]` | Not supported on all hardware. Used for two-sided lighting. |
-| `o[FOGC]` | Only the x component is used. D3D driver strips write masks on this register. |
-| `o[PSIZ]` | Only the x component is used. |
+| Output | HW slot | Notes |
+|--------|---------|-------|
+| `o[HPOS]` | 0 | Must be written by every program. Undergoes perspective division and viewport transform after the vertex program. |
+| `o[COL0]`, `o[COL1]` | 1, 2 | Float values, unclamped inside the VP. The rasterizer clamps to [0, 1] after interpolation, before the fragment stage. Write 0.0--1.0, not 0--255. |
+| `o[BFC0]`, `o[BFC1]` | 3, 4 | Not supported on all hardware. Used for two-sided lighting. |
+| `o[FOGC]` | 5 | Only the x component is used. D3D driver strips write masks on this register. |
+| `o[PSIZ]` | 6 | Only the x component is used. |
+| *(reserved)* | 7 | Not exposed in nelvp/ARB/D3D. The GL3 driver uses this slot for `tangent`. |
+| `o[TEX0]`--`o[TEX7]` | 8--15 | General-purpose vec4 outputs. In nelvp programs, often used to carry tangent-space vectors, lookup coordinates, or other per-vertex data to the fragment stage. |
 
 ---
 
@@ -801,6 +803,10 @@ The GL3 driver has only 16 varying locations (0--15, the GL 3.3 minimum). It reu
 | 7 | `tangent` | `tangent` (world-space tangent) |
 | 8--15 | `texCoord0`--`texCoord7` | `texCoord0`--`texCoord7` |
 
+The nelvp/ARB/D3D model exposes only 15 named output registers, but the underlying hardware likely has 16 output slots matching the 16 input slots. Slot 7 is reserved on both sides: the input side has `IEmpty` at `v[7]`, and the output side simply has no named register between `o[PSIZ]` (slot 6) and `o[TEX0]` (slot 8). The nelvp output enum numbers them 0--14 sequentially, hiding the gap. The GL3 driver fills slot 7 with `tangent` on both input and output.
+
+Of the 15 named outputs, two (`o[HPOS]` and `o[PSIZ]`) become GLSL built-ins (`gl_Position`, `gl_PointSize`) rather than interpolated varyings, leaving 13 actual varyings (11 without back-face colors). The GL3 driver's 16 varying locations use the two remaining "extra" slots (0 and 1) for `ecPos` and `vertexColor`.
+
 A GLSL 330 user VP that needs to work with the builtin pixel program should output at minimum:
 
 ```glsl
@@ -823,7 +829,7 @@ layout(location = 8) smooth out vec4 texCoord0;       // == o[TEX0]
 
 ### Key Differences Summary
 
-1. **Index 7**: nelvp reserves it (`IEmpty`); GL3 uses it for tangent. Not a practical issue since nelvp programs never read `v[7]`.
+1. **Hardware slot 7**: Reserved on both input and output. The input side exposes it as `v[7]` / `IEmpty` (readable but unused); the output side simply has no named register at that slot -- the nelvp output enum numbers outputs 0--14 sequentially, hiding the gap between `o[PSIZ]` (hw slot 6) and `o[TEX0]` (hw slot 8). The GL3 driver fills slot 7 with `tangent` on both sides. In the nelvp/ARB/D3D model, tangent data was packed into texture coordinate registers instead.
 
 2. **Color outputs are computed, not passed through**: The builtin VP computes lighting and outputs `diffuseColor`/`specularColor`. A nelvp program that simply passes `v[COL0]` to `o[COL0]` becomes a GLSL program that assigns `vprimaryColor` to `diffuseColor`. But if the builtin PP expects lit colors (which it does by default), a passthrough VP must still set `diffuseColor` correctly.
 
