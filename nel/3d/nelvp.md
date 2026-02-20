@@ -65,6 +65,8 @@ All instructions operate on 4-component (xyzw) vectors unless noted as scalar.
 
 12 read/write registers for intermediate calculations. A temporary register must be written before it can be read; the parser tracks which components have been written per register and will reject a program that reads an uninitialized component.
 
+**Important:** The parser checks initialization based on the *register name*, not the instruction's mathematical behavior. For example, `DP3 R0.w, R1, R1;` reads `R1` with the default `.xyzw` swizzle, so the parser requires all four components of `R1` to have been written — even though `DP3` only uses `.xyz` mathematically. To avoid this, either write all components early (e.g. `DP3 R1, ...;` with no write mask to initialize all four at once) or use an explicit `.xyz` swizzle if the instruction supports it (but note that 3-component swizzles are not valid in nelvp; only 1 or 4 components are accepted). The practical solution is to use one maskless write to initialize the full register before narrower writes refine individual components.
+
 ```
 R0  R1  R2  R3  R4  R5  R6  R7  R8  R9  R10  R11
 ```
@@ -993,6 +995,74 @@ DP4 o[HPOS].x, c[0], R5;
 DP4 o[HPOS].y, c[1], R5;
 DP4 o[HPOS].z, c[2], R5;
 DP4 o[HPOS].w, c[3], R5;
+END
+```
+
+### Wobble Morphing with Two-Light Shading
+
+From `nel/samples/3d/nelvp/main.cpp`. Displaces sphere vertices along their normals using a two-wave cosine wobble (8th-order Taylor series with `EXP` for `fract()` extraction), then computes Blinn-Phong lighting for two colored point lights in eye space using `LIT`. Demonstrates the full vertex transform pipeline with `setUniformMatrix` for MVP/MV/normal matrices.
+
+```
+!!VP1.0
+# --- Wave 1: spatial pattern = pos.x + pos.y + pos.z ---
+DP3 R0.x, v[OPOS], c[15].zzzz;       # sum position components
+MAD R0.x, R0.x, c[12].w, c[12].x;    # * phase_scale + time
+MUL R0.x, R0.x, c[12].z;             # * frequency
+# Wrap angle to [-Pi, Pi] via fract()
+MUL R0.x, R0.x, c[14].y;             # / (2*Pi)
+EXP R1, R0.x;                         # R1.y = fract
+MAD R0.x, R1.y, c[14].x, -c[14].z;   # fract * 2*Pi - Pi
+# cos(x) via 8th-order Taylor series
+MUL R1.x, R0.x, R0.x;                # x^2
+MUL R1.y, R1.x, R1.x;               # x^4
+MUL R1.z, R1.y, R1.x;               # x^6
+MUL R1.w, R1.z, R1.x;               # x^8
+MAD R0.y, R1.x, c[13].y, c[13].x;   # 1 - x^2/2
+MAD R0.y, R1.y, c[13].z, R0.y;       # + x^4/24
+MAD R0.y, R1.z, c[13].w, R0.y;       # - x^6/720
+MAD R0.y, R1.w, c[14].w, R0.y;       # + x^8/40320
+# (Wave 2 omitted for brevity -- uses pos.x - pos.z spatial pattern
+#  and a different frequency for temporal decoherence)
+# ...
+# Combine waves and displace along normal
+MAD R0.y, R0.z, c[15].y, R0.y;       # cos1 + 0.5*cos2
+MUL R0.y, R0.y, c[12].y;             # * amplitude
+MOV R4, v[OPOS];
+MOV R3, v[NRML];
+MAD R4.xyz, R3, R0.y, R4;            # displace xyz, preserve w=1
+# Transform to clip space
+DP4 o[HPOS].x, c[0], R4;
+DP4 o[HPOS].y, c[1], R4;
+DP4 o[HPOS].z, c[2], R4;
+DP4 o[HPOS].w, c[3], R4;
+# Eye-space normal (note: maskless DP3 initializes all 4 components)
+DP3 R6, c[8], R3;
+DP3 R6.y, c[9], R3;
+DP3 R6.z, c[10], R3;
+DP3 R6.w, R6, R6;
+RSQ R6.w, R6.w;
+MUL R6.xyz, R6, R6.w;
+# Blinn-Phong per light (using LIT for diffuse+specular)
+# L = normalize(lightPos - eyePos)
+ADD R7, c[16], -R5;
+DP3 R7.w, R7, R7;
+RSQ R7.w, R7.w;
+MUL R7.xyz, R7, R7.w;
+DP3 R8, R6, R7;                       # NdotL (all components for LIT)
+MAX R8.x, R8.x, c[15].x;
+# H = normalize(L + V)
+ADD R10, R7, R9;
+DP3 R10.w, R10, R10;
+RSQ R10.w, R10.w;
+MUL R10.xyz, R10, R10.w;
+DP3 R8.y, R6, R10;                    # NdotH
+MOV R8.w, c[23].x;                    # specular power
+LIT R11, R8;                           # (1, diff, spec, 1)
+MOV R0, c[22];                         # ambient
+MAD R0.xyz, R11.y, c[17], R0;         # += diffuse
+MAD R0.xyz, R11.z, c[18], R0;         # += specular
+# (Light 1 follows same pattern...)
+MOV o[COL0], R0;
 END
 ```
 
