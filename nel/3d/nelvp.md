@@ -158,13 +158,16 @@ D3D8 used a completely different, densely packed numbering that had no such gap:
 | 6 | Specular | *(no mapping)* |
 | 7 | **TexCoord0** | *(no mapping)* |
 | 8 | TexCoord1 | **TexCoord0** |
-| ... | ... | ... |
+| 9 | TexCoord2 | TexCoord1 |
+| 10 | TexCoord3 | TexCoord2 |
+| 11 | TexCoord4 | TexCoord3 |
+| 12 | TexCoord5 | TexCoord4 |
+| 13 | TexCoord6 | TexCoord5 |
 | 14 | TexCoord7 | TexCoord6 |
 | 15 | Position2 | TexCoord7 |
+| 16 | Normal2 | *(beyond 16 slots)* |
 
-D3D8 packed texcoords starting at slot 7 with no gap, and even defined `D3DVSDE_POSITION2 = 15` and `D3DVSDE_NORMAL2 = 16` for vertex tweening -- exceeding the 16-register hardware limit entirely. The `D3DVSDE_*` values are fixed-function semantic identifiers, not hardware register indices; with programmable shaders, the application's vertex declaration explicitly maps elements to v0--v15. NVIDIA's NV/ARB layout, by contrast, **is** the hardware register layout (16 slots, 8+8 bank split). NeL's nelvp follows the NVIDIA/ARB layout, and the D3D driver remaps register indices when translating nelvp to vs\_1\_1 assembly.
-
-The NV2A (Xbox, a modified NV20) shows a [different output register assignment](https://xboxdevwiki.net/NV2A/Vertex_Shader) with back-face colors at slots 7--8 and texcoords starting at 9, reflecting its 4-texture-unit configuration. The desktop NV20 with 8 texture units likely used the clean 8+8 split for outputs as well.
+The `D3DVSDE_*` values are fixed-function semantic identifiers, not hardware register indices. D3D8 packed texcoords starting at slot 7 with no gap, and defined `D3DVSDE_POSITION2 = 15` and `D3DVSDE_NORMAL2 = 16` for vertex tweening -- exceeding the 16-register hardware limit entirely. With programmable shaders, the application's vertex declaration explicitly maps elements to v0--v15. NVIDIA's NV/ARB layout, by contrast, **is** the hardware register layout (16 slots, 8+8 bank split). NeL's nelvp follows the NVIDIA/ARB layout, and the D3D driver remaps register indices when translating nelvp to vs\_1\_1 assembly.
 
 The GL3 driver's `TAttribOffset` enum reclaims the empty slots: slot 6 is used by NeL for PaletteSkin (blend indices), and slot 7 is assigned to tangent -- filling in the hardware gaps that NVIDIA's original design left open.
 
