@@ -1,6 +1,6 @@
 # nelvp Assembly Vertex Program Language
 
-nelvp is a cross-platform assembly language for vertex programs in the NeL 3D engine. The `CVPParser` class parses nelvp source text into an internal representation that drivers translate to hardware-specific formats: ARB\_vertex\_program for OpenGL, vs\_1\_1 for Direct3D, or EXT\_vertex\_shader for legacy ATI hardware. The OpenGL 3.3+ driver does not support nelvp; programs targeting it must provide a native GLSL 330 source instead (see `IProgram::glsl330v`).
+nelvp is a cross-platform assembly language for vertex programs in the NeL 3D engine. The `CVPParser` class parses nelvp source text into an internal representation that drivers translate to hardware-specific formats: ARB\_vertex\_program for OpenGL, vs\_1\_1 for Direct3D, or EXT\_vertex\_shader for legacy ATI hardware. A future nelvp-to-GLSL converter will target the OpenGL 3.3+ driver as well (see *Interoperability with GL3*); until then, programs targeting GL3 must provide a native GLSL 330 source via `IProgram::glsl330v`.
 
 nelvp is based on the ARB\_vertex\_program / NV\_vertex\_program instruction set.
 
@@ -71,45 +71,61 @@ R0  R1  R2  R3  R4  R5  R6  R7  R8  R9  R10  R11
 
 ### Input Registers (v[...])
 
-16 read-only registers carrying vertex attributes. Can be addressed by index or by name.
+16 read-only registers carrying vertex attributes, accessed by hardware slot index. Each slot corresponds to a fixed vertex buffer attribute and maps directly to a GLSL `layout(location = N)` attribute in the GL3 driver.
 
-| Index | Name | Attribute |
-|-------|------|-----------|
-| 0 | `OPOS` | Object-space position |
-| 1 | `WGHT` | Blend weight |
-| 2 | `NRML` | Normal |
-| 3 | `COL0` | Primary color (0.0--1.0 float; byte colors in the VB are converted by hardware) |
-| 4 | `COL1` | Secondary color (0.0--1.0 float; same conversion) |
-| 5 | `FOGC` | Fog coordinate |
-| 6 | -- | Palette skin (no named alias; use `v[6]`) |
-| 7 | -- | Reserved/empty (no named alias; use `v[7]`) |
-| 8 | `TEX0` | Texture coordinate 0 |
-| 9 | `TEX1` | Texture coordinate 1 |
-| 10 | `TEX2` | Texture coordinate 2 |
-| 11 | `TEX3` | Texture coordinate 3 |
-| 12 | `TEX4` | Texture coordinate 4 |
-| 13 | `TEX5` | Texture coordinate 5 |
-| 14 | `TEX6` | Texture coordinate 6 |
-| 15 | `TEX7` | Texture coordinate 7 |
+Input registers are addressed by slot number, not by semantic. The named aliases (`OPOS`, `NRML`, etc.) are syntactic conveniences that resolve to fixed indices at parse time -- `v[OPOS]` is identical to `v[0]`, `v[TEX0]` is identical to `v[8]`, and so on. The hardware does not distinguish between "position" and "slot 0"; it simply reads from whichever slot the vertex declaration has populated.
+
+| Slot | Name | Attribute | GLSL 330 attribute |
+|------|------|-----------|--------------------|
+| 0 | `OPOS` | Object-space position | `layout(location = 0) in vec4 vposition` |
+| 1 | `WGHT` | Blend weight | `layout(location = 1) in vec4 vweight` |
+| 2 | `NRML` | Normal | `layout(location = 2) in vec4 vnormal` |
+| 3 | `COL0` | Primary color (0.0--1.0 float; byte colors in the VB are converted by hardware) | `layout(location = 3) in vec4 vprimaryColor` |
+| 4 | `COL1` | Secondary color (0.0--1.0 float; same conversion) | `layout(location = 4) in vec4 vsecondaryColor` |
+| 5 | `FOGC` | Fog coordinate | `layout(location = 5) in vec4 vfog` |
+| 6 | -- | Palette skin (no named alias; use `v[6]`) | `layout(location = 6) in vec4 vpaletteSkin` |
+| 7 | -- | Reserved/empty in nelvp (no named alias; use `v[7]`). The GL3 driver assigns this slot to tangent. | `layout(location = 7) in vec4 vtangent` |
+| 8 | `TEX0` | Texture coordinate 0 | `layout(location = 8) in vec4 vtexCoord0` |
+| 9 | `TEX1` | Texture coordinate 1 | `layout(location = 9) in vec4 vtexCoord1` |
+| 10 | `TEX2` | Texture coordinate 2 | `layout(location = 10) in vec4 vtexCoord2` |
+| 11 | `TEX3` | Texture coordinate 3 | `layout(location = 11) in vec4 vtexCoord3` |
+| 12 | `TEX4` | Texture coordinate 4 | `layout(location = 12) in vec4 vtexCoord4` |
+| 13 | `TEX5` | Texture coordinate 5 | `layout(location = 13) in vec4 vtexCoord5` |
+| 14 | `TEX6` | Texture coordinate 6 | `layout(location = 14) in vec4 vtexCoord6` |
+| 15 | `TEX7` | Texture coordinate 7 | `layout(location = 15) in vec4 vtexCoord7` |
 
 Syntax: `v[0]`, `v[15]`, `v[OPOS]`, `v[TEX0]`, etc.
 
+The input slot assignments are identical between nelvp and the GL3 `TAttribOffset` enum, with the single exception of slot 7: nelvp leaves it as a reserved gap (`IEmpty`), while the GL3 driver assigns it to tangent data. A nelvp program can read `v[7]`, but the slot carries no conventional attribute in the legacy drivers. See the historical note below for why slots 6 and 7 exist as gaps.
+
 ### Output Registers (o[...])
 
-Write-only registers for vertex program results. Must be addressed by name only.
+Write-only registers for vertex program results. Although output registers are addressed by semantic name (`o[HPOS]`, `o[COL0]`, etc.), each name maps to a fixed hardware slot. The semantic names are not dynamically bound -- they are fixed aliases for slot indices, just like the input register names. The distinction from input registers is purely syntactic: output registers *must* be addressed by name (the parser does not accept `o[0]`), whereas input registers accept both forms.
 
-| Name | Output |
-|------|--------|
-| `HPOS` | Clip-space (homogeneous) position |
-| `COL0` | Primary color |
-| `COL1` | Secondary color |
-| `BFC0` | Back-face primary color (not supported on all implementations) |
-| `BFC1` | Back-face secondary color (not supported on all implementations) |
-| `FOGC` | Fog coordinate |
-| `PSIZ` | Point size |
-| `TEX0` -- `TEX7` | Texture coordinates 0--7 |
+The 16-slot output bank has the same 8+8 structure as the input bank: slots 0--7 hold position, colors, fog, and point size; slots 8--15 hold texture coordinates. Slot 7 is not exposed in nelvp (nor in ARB\_vertex\_program or D3D vs\_1\_1), creating a gap. The nelvp output enum numbers its 15 named registers 0--14 sequentially, hiding this gap; the hardware slot column below shows the actual slot indices.
+
+| Name | HW Slot | Output | Notes |
+|------|---------|--------|-------|
+| `HPOS` | 0 | Clip-space (homogeneous) position | Must be written by every program. Undergoes perspective division and viewport transform after the VP. Maps to `gl_Position` in GLSL. |
+| `COL0` | 1 | Primary color | Float values, unclamped inside the VP. The rasterizer clamps to [0, 1] after interpolation. |
+| `COL1` | 2 | Secondary color | Same clamping behavior as COL0. |
+| `BFC0` | 3 | Back-face primary color | Not supported on all implementations. Used for two-sided lighting. |
+| `BFC1` | 4 | Back-face secondary color | Not supported on all implementations. |
+| `FOGC` | 5 | Fog coordinate | Only the x component is used. D3D driver strips write masks on this register. |
+| `PSIZ` | 6 | Point size | Only the x component is used. Maps to `gl_PointSize` in GLSL. |
+| *(none)* | 7 | *(not exposed)* | Reserved in nelvp/ARB/D3D. The GL3 builtin VP uses this slot for tangent. |
+| `TEX0` | 8 | Texture coordinate 0 | General-purpose vec4 output. |
+| `TEX1` | 9 | Texture coordinate 1 | |
+| `TEX2` | 10 | Texture coordinate 2 | |
+| `TEX3` | 11 | Texture coordinate 3 | |
+| `TEX4` | 12 | Texture coordinate 4 | |
+| `TEX5` | 13 | Texture coordinate 5 | |
+| `TEX6` | 14 | Texture coordinate 6 | |
+| `TEX7` | 15 | Texture coordinate 7 | |
 
 Syntax: `o[HPOS]`, `o[COL0]`, `o[TEX3]`, etc.
+
+Of the 15 named outputs, two (`o[HPOS]` and `o[PSIZ]`) become GLSL built-in outputs (`gl_Position` and `gl_PointSize`) rather than interpolated varyings. The remaining 13 (11 without back-face colors) are user varyings that the nelvp→GLSL converter emits at locations matching their hardware slot indices.
 
 ### Constant Registers (c[...])
 
@@ -122,6 +138,35 @@ Indexed access via the address register: `c[A0.x]`, `c[A0.x + 16]`, `c[A0.x - 8]
 ### Address Register (A0.x)
 
 A single scalar register used for dynamic indexing into the constant register file. It can only be loaded with the `ARL` instruction and can only be read as part of a constant register index expression (`c[A0.x + offset]`).
+
+### Historical Note: The 16-Slot Register Bank and Slots 6--7
+
+The nelvp/ARB register layout has 16 input slots and 16 output slots, but two input slots (6--7) have no conventional attribute mapping, one output slot (7) is not exposed, and the nelvp output enum hides the gap by numbering its 15 named registers sequentially. The reason is a hardware design choice by NVIDIA.
+
+NVIDIA's NV\_vertex\_program extension (GeForce 3 / NV20, 2001) aligned the 8 texture coordinates to the **upper half** of the 16-register bank: slots 8--15 for both inputs and outputs. This gives a clean 8+8 hardware partition. The lower bank (0--7) holds position, colors, fog, point size, and similar per-vertex attributes -- but only 6 of those slots (0--5) had well-defined uses, leaving slots 6 and 7 as gaps.
+
+D3D8 used a completely different, densely packed numbering that had no such gap:
+
+| Slot | D3D8 (`D3DVSDE_*`) | NV/ARB |
+|------|---------------------|--------|
+| 0 | Position | Position |
+| 1 | BlendWeight | Weight |
+| 2 | BlendIndices | Normal |
+| 3 | Normal | PrimaryColor |
+| 4 | PSize | SecondaryColor |
+| 5 | Diffuse | FogCoord |
+| 6 | Specular | *(no mapping)* |
+| 7 | **TexCoord0** | *(no mapping)* |
+| 8 | TexCoord1 | **TexCoord0** |
+| ... | ... | ... |
+| 14 | TexCoord7 | TexCoord6 |
+| 15 | Position2 | TexCoord7 |
+
+D3D8 packed texcoords starting at slot 7 with no gap, and even defined `D3DVSDE_POSITION2 = 15` and `D3DVSDE_NORMAL2 = 16` for vertex tweening -- exceeding the 16-register hardware limit entirely. The `D3DVSDE_*` values are fixed-function semantic identifiers, not hardware register indices; with programmable shaders, the application's vertex declaration explicitly maps elements to v0--v15. NVIDIA's NV/ARB layout, by contrast, **is** the hardware register layout (16 slots, 8+8 bank split). NeL's nelvp follows the NVIDIA/ARB layout, and the D3D driver remaps register indices when translating nelvp to vs\_1\_1 assembly.
+
+The NV2A (Xbox, a modified NV20) shows a [different output register assignment](https://xboxdevwiki.net/NV2A/Vertex_Shader) with back-face colors at slots 7--8 and texcoords starting at 9, reflecting its 4-texture-unit configuration. The desktop NV20 with 8 texture units likely used the clean 8+8 split for outputs as well.
+
+The GL3 driver's `TAttribOffset` enum reclaims the empty slots: slot 6 is used by NeL for PaletteSkin (blend indices), and slot 7 is assigned to tangent -- filling in the hardware gaps that NVIDIA's original design left open.
 
 ## Operand Syntax
 
@@ -696,20 +741,6 @@ dest.w = 1.0;
 
 ---
 
-### Output Register Special Cases
-
-| Output | HW slot | Notes |
-|--------|---------|-------|
-| `o[HPOS]` | 0 | Must be written by every program. Undergoes perspective division and viewport transform after the vertex program. |
-| `o[COL0]`, `o[COL1]` | 1, 2 | Float values, unclamped inside the VP. The rasterizer clamps to [0, 1] after interpolation, before the fragment stage. Write 0.0--1.0, not 0--255. |
-| `o[BFC0]`, `o[BFC1]` | 3, 4 | Not supported on all hardware. Used for two-sided lighting. |
-| `o[FOGC]` | 5 | Only the x component is used. D3D driver strips write masks on this register. |
-| `o[PSIZ]` | 6 | Only the x component is used. |
-| *(reserved)* | 7 | Not exposed in nelvp/ARB/D3D. The GL3 driver uses this slot for `tangent`. |
-| `o[TEX0]`--`o[TEX7]` | 8--15 | General-purpose vec4 outputs. In nelvp programs, often used to carry tangent-space vectors, lookup coordinates, or other per-vertex data to the fragment stage. |
-
----
-
 ## Backend Translation Summary
 
 | nelvp | ARB assembly | D3D vs\_1\_1 | Operands | Scalar input | Replicated output |
@@ -742,106 +773,119 @@ dest.w = 1.0;
 - **RCP/RSQ**: Input of 0.0 produces +Infinity (not NaN). Input of 1.0 produces exactly 1.0. RSQ takes absolute value of input, so negative values are valid.
 - **BFC0/BFC1**: Back-face color outputs are not supported on all hardware.
 
-## Interoperability with GL3 Builtin/Mega VP (GLSL 330)
+## GLSL 330 Translation and GL3 Interoperability
 
-The OpenGL 3.3+ driver does not support nelvp assembly. It uses generated GLSL vertex programs instead (the "builtin VP" or "mega VP"). When porting a nelvp program to GLSL 330 for the GL3 driver, the register mappings are mostly -- but not entirely -- aligned. This section documents the correspondences and the differences.
+The OpenGL 3.3+ driver does not execute nelvp assembly. Instead, the nelvp→GLSL converter translates nelvp programs into GLSL 330 vertex shaders. This section documents how nelvp registers map to GLSL constructs, the varying layout used by converted programs, and the resulting limitations relative to the GL3 builtin vertex program.
 
 ### Input Attributes
 
-The GL3 driver assigns GLSL `layout(location = N)` based on the `TAttribOffset` enum (defined in `driver_opengl3_program.h`). The nelvp input register indices match these locations exactly, with one exception at index 7:
+Input register mapping is straightforward: each nelvp slot index becomes a GLSL `layout(location = N)` attribute at the same index. The hardware slot is the location; the semantic names are irrelevant.
 
-| nelvp | Index | GL3 TAttribOffset | GLSL name | Notes |
-|-------|-------|-------------------|-----------|-------|
-| `v[OPOS]` | 0 | Position | `vposition` | Match |
-| `v[WGHT]` | 1 | Weight | `vweight` | Match |
-| `v[NRML]` | 2 | Normal | `vnormal` | Match |
-| `v[COL0]` | 3 | PrimaryColor | `vprimaryColor` | Match (0.0--1.0 float) |
-| `v[COL1]` | 4 | SecondaryColor | `vsecondaryColor` | Match |
-| `v[FOGC]` | 5 | Fog | `vfog` | Match |
-| `v[6]` | 6 | PaletteSkin | `vpaletteSkin` | Match |
-| `v[7]` | 7 | **Tangent** | `vtangent` | **Differs**: nelvp has `IEmpty` (reserved), GL3 uses this for tangent |
-| `v[TEX0]`--`v[TEX7]` | 8--15 | TexCoord0--7 | `vtexCoord0`--`vtexCoord7` | Match |
+| nelvp | Slot | GLSL declaration | Notes |
+|-------|------|------------------|-------|
+| `v[OPOS]` / `v[0]` | 0 | `layout(location = 0) in vec4 vposition;` | |
+| `v[WGHT]` / `v[1]` | 1 | `layout(location = 1) in vec4 vweight;` | |
+| `v[NRML]` / `v[2]` | 2 | `layout(location = 2) in vec4 vnormal;` | |
+| `v[COL0]` / `v[3]` | 3 | `layout(location = 3) in vec4 vprimaryColor;` | 0.0--1.0 float |
+| `v[COL1]` / `v[4]` | 4 | `layout(location = 4) in vec4 vsecondaryColor;` | |
+| `v[FOGC]` / `v[5]` | 5 | `layout(location = 5) in vec4 vfog;` | |
+| `v[6]` | 6 | `layout(location = 6) in vec4 vpaletteSkin;` | |
+| `v[7]` | 7 | `layout(location = 7) in vec4 vtangent;` | Reserved/`IEmpty` in nelvp; tangent in GL3 |
+| `v[TEX0]`--`v[TEX7]` | 8--15 | `layout(location = 8..15) in vec4 vtexCoordN;` | |
 
-When writing a GLSL 330 replacement for a nelvp program, declare inputs as:
+These assignments are shared with the GL3 `TAttribOffset` enum and the GL3 builtin VP. There is no conflict on the input side: all vertex programs (nelvp-converted and builtin) read from the same attribute locations.
 
-```glsl
-layout(location = 0) in vec4 vposition;   // v[0] / v[OPOS]
-layout(location = 2) in vec4 vnormal;     // v[2] / v[NRML]
-layout(location = 8) in vec4 vtexCoord0;  // v[8] / v[TEX0]
-// etc. -- location = nelvp index
-```
+The one oddity is slot 7. In nelvp it is `IEmpty` -- readable but carrying no conventional data. The GL3 driver assigns tangent data to slot 7 via `TAttribOffset`. A nelvp program that reads `v[7]` will receive tangent data on the GL3 driver, which may or may not be what the original program expected; in practice, no existing nelvp program reads `v[7]`.
 
 ### Output Varyings
 
-The output register mapping is where the two systems diverge most. The GL3 builtin VP does not output simple per-register varyings like nelvp. Instead, it computes lighting in the VP and passes the results as semantic varyings. The pixel program expects specific names at specific locations.
+Output register mapping is where the nelvp model and the GL3 builtin VP diverge. The converter uses a **slot-based** layout: each nelvp output register is emitted as a GLSL varying at a location equal to its hardware slot index. Two outputs become GLSL built-ins instead of varyings.
 
-| nelvp output | GL3 varying | Location | Relationship |
-|--------------|-------------|----------|--------------|
-| `o[HPOS]` | `gl_Position` | (built-in) | Direct equivalent. |
-| `o[COL0]` | `diffuseColor` | 3 | The builtin VP computes `diffuseColor` from lighting + material. A user VP replacing the builtin must output `diffuseColor` at location 3 for the builtin PP to consume it. |
-| `o[COL1]` | `specularColor` | 4 | Specular is computed in the VP and added post-texture in the PP. Output at location 4. |
-| -- | `vertexColor` | 1 | **No nelvp equivalent.** The mega VP passes the raw vertex primary color via this varying for per-pixel lighting modulation. Only present when `fogOrPpl` is active. |
-| -- | `ecPos` | 0 | **No nelvp equivalent.** Eye/world-space position, used by the PP for fog, per-pixel lighting, and clip planes. Only present when `fogOrPpl` is active. |
-| `o[FOGC]` | (computed in PP) | -- | The GL3 PP computes fog from `ecPos`, not from a dedicated fog varying. There is no direct `o[FOGC]` equivalent; instead, output `ecPos` and let the PP handle fog. |
-| `o[PSIZ]` | `gl_PointSize` | (built-in) | Direct equivalent. |
-| `o[TEX0]`--`o[TEX7]` | `texCoord0`--`texCoord7` | 8--15 | **Direct match.** Locations 8--15 correspond to both nelvp `o[TEX0]`--`o[TEX7]` and GL3 `texCoord0`--`texCoord7`. |
-| `o[BFC0]`, `o[BFC1]` | -- | -- | No GL3 equivalent. Back-face colors are not supported in the GL3 driver. |
+| nelvp output | HW Slot | GLSL output | Notes |
+|--------------|---------|-------------|-------|
+| `o[HPOS]` | 0 | `gl_Position` | Built-in; no varying location consumed. |
+| `o[COL0]` | 1 | `layout(location = 1) out vec4 oColor0;` | Primary color. |
+| `o[COL1]` | 2 | `layout(location = 2) out vec4 oColor1;` | Secondary color. |
+| `o[BFC0]` | 3 | *(not emitted)* | Not supported on GL3. |
+| `o[BFC1]` | 4 | *(not emitted)* | Not supported on GL3. |
+| `o[FOGC]` | 5 | `layout(location = 5) out vec4 oFog;` | Only x component meaningful. |
+| `o[PSIZ]` | 6 | `gl_PointSize` | Built-in; no varying location consumed. |
+| *(none)* | 7 | *(not accessible from nelvp)* | Slot 7 is never written by nelvp programs. |
+| `o[TEX0]`--`o[TEX7]` | 8--15 | `layout(location = 8..15) out vec4 oTexCoordN;` | Direct 1:1 mapping. |
 
-### Varying Location Reuse Scheme
-
-The GL3 driver has only 16 varying locations (0--15, the GL 3.3 minimum). It reuses slots that are never occupied by VB-passthrough varyings for computed varyings:
-
-| Location | VB varying (if present) | Reused as |
-|----------|------------------------|-----------|
-| 0 | *(Position -- never output)* | `ecPos` (eye/world-space position) |
-| 1 | *(Weight -- never output)* | `vertexColor` (raw vertex color for PPL) |
-| 2 | `normal` | `normal` (world-space, same slot) |
-| 3 | *(PrimaryColor -- always skipped)* | `diffuseColor` (lit diffuse result) |
-| 4 | *(SecondaryColor -- always skipped)* | `specularColor` (lit specular result) |
-| 5 | `fog` | `fog` (passthrough if present) |
-| 6 | `paletteSkin` | `paletteSkin` (passthrough if present) |
-| 7 | `tangent` | `tangent` (world-space tangent) |
-| 8--15 | `texCoord0`--`texCoord7` | `texCoord0`--`texCoord7` |
-
-The nelvp/ARB/D3D model exposes only 15 named output registers, but the underlying hardware likely has 16 output slots matching the 16 input slots. Slot 7 is reserved on both sides: the input side has `IEmpty` at `v[7]`, and the output side simply has no named register between `o[PSIZ]` (slot 6) and `o[TEX0]` (slot 8). The nelvp output enum numbers them 0--14 sequentially, hiding the gap. The GL3 driver fills slot 7 with `tangent` on both input and output.
-
-Of the 15 named outputs, two (`o[HPOS]` and `o[PSIZ]`) become GLSL built-ins (`gl_Position`, `gl_PointSize`) rather than interpolated varyings, leaving 13 actual varyings (11 without back-face colors). The GL3 driver's 16 varying locations use the two remaining "extra" slots (0 and 1) for `ecPos` and `vertexColor`.
-
-A GLSL 330 user VP that needs to work with the builtin pixel program should output at minimum:
+A converted nelvp program's GLSL preamble looks like:
 
 ```glsl
 #version 330
 #extension GL_ARB_separate_shader_objects : enable
 
-out gl_PerVertex { vec4 gl_Position; };
+out gl_PerVertex { vec4 gl_Position; float gl_PointSize; };
 
-// Required for builtin PP:
-layout(location = 3) smooth out vec4 diffuseColor;    // replaces o[COL0]
-layout(location = 4) smooth out vec4 specularColor;   // replaces o[COL1]
-
-// If fogOrPpl variant:
-layout(location = 0) smooth out vec4 ecPos;           // no nelvp equivalent
-layout(location = 1) smooth out vec4 vertexColor;     // no nelvp equivalent
-
-// Texture coordinates (same locations as nelvp):
-layout(location = 8) smooth out vec4 texCoord0;       // == o[TEX0]
+layout(location = 1) smooth out vec4 oColor0;      // o[COL0]
+layout(location = 2) smooth out vec4 oColor1;      // o[COL1]
+layout(location = 5) smooth out vec4 oFog;          // o[FOGC]
+layout(location = 8) smooth out vec4 oTexCoord0;    // o[TEX0]
+layout(location = 9) smooth out vec4 oTexCoord1;    // o[TEX1]
+// ... etc., only for outputs actually written by the program
 ```
 
-### Key Differences Summary
+### Pixel Program Pairing
 
-1. **Hardware slot 7**: Reserved on both input and output. The input side exposes it as `v[7]` / `IEmpty` (readable but unused); the output side simply has no named register at that slot -- the nelvp output enum numbers outputs 0--14 sequentially, hiding the gap between `o[PSIZ]` (hw slot 6) and `o[TEX0]` (hw slot 8). The GL3 driver fills slot 7 with `tangent` on both sides. In the nelvp/ARB/D3D model, tangent data was packed into texture coordinate registers instead.
+Because the converted VP's varying layout is slot-based (matching the nelvp hardware model), a converted nelvp vertex program **requires a matching pixel program** that reads varyings at the same locations. It cannot be paired with the GL3 builtin pixel program, which expects a different layout (see below).
 
-2. **Color outputs are computed, not passed through**: The builtin VP computes lighting and outputs `diffuseColor`/`specularColor`. A nelvp program that simply passes `v[COL0]` to `o[COL0]` becomes a GLSL program that assigns `vprimaryColor` to `diffuseColor`. But if the builtin PP expects lit colors (which it does by default), a passthrough VP must still set `diffuseColor` correctly.
+In practice, nelvp vertex programs in NeL are always paired with application-specific pixel programs (either nelvp pixel shaders translated similarly, or hand-written GLSL fragment shaders). The converter must produce or reference a compatible fragment shader that declares matching `in` varyings at the same locations.
 
-3. **Fog is implicit in GL3**: The nelvp model has an explicit `o[FOGC]` output. The GL3 model computes fog in the pixel program from `ecPos`. A GLSL replacement must output `ecPos` instead of `o[FOGC]`.
+### Differences from the GL3 Builtin VP Varying Layout
 
-4. **`vertexColor` has no nelvp equivalent**: This varying carries the raw (unlit) vertex primary color for per-pixel lighting modulation. nelvp programs don't need this because the legacy drivers handle PPL differently.
+The GL3 builtin VP uses a different varying layout that is **incompatible** with the nelvp slot-based layout. The builtin VP computes lighting in the vertex shader and outputs semantic results (lit diffuse, lit specular, eye-space position, raw vertex color) rather than passing through raw register values. Its layout reuses slots 0--4 for computed varyings:
 
-5. **Texture coordinate locations match exactly**: `o[TEX0]`--`o[TEX7]` at locations 8--15 are the same in both systems. This is the easiest part of porting.
+| Location | GL3 builtin VP varying | nelvp output at same slot |
+|----------|------------------------|---------------------------|
+| 0 | `ecPos` (eye-space position, for fog and PPL) | `o[HPOS]` → `gl_Position` (not a varying) |
+| 1 | `vertexColor` (raw vertex color for PPL modulation) | `o[COL0]` (primary color) |
+| 2 | `normal` (world-space normal) | `o[COL1]` (secondary color) |
+| 3 | `diffuseColor` (lit diffuse result) | `o[BFC0]` (back-face color; not supported) |
+| 4 | `specularColor` (lit specular result) | `o[BFC1]` (back-face color; not supported) |
+| 5 | `fog` | `o[FOGC]` (matches) |
+| 6 | `paletteSkin` | `o[PSIZ]` → `gl_PointSize` (not a varying) |
+| 7 | `tangent` (world-space) | *(not exposed in nelvp)* |
+| 8--15 | `texCoord0`--`texCoord7` | `o[TEX0]`--`o[TEX7]` (matches) |
+
+Locations 5 and 8--15 are compatible between the two systems. Locations 0--4, 6, and 7 are not.
+
+### Unsupported Builtin Features
+
+Because of the output layout mismatch, converted nelvp programs **do not support** the following GL3 builtin features:
+
+1. **Builtin per-pixel lighting.** The builtin pixel program's PPL mode reads `ecPos` (location 0) for lighting calculations and `vertexColor` (location 1) for the raw unlit vertex color, allowing it to separate material color from lighting. The nelvp output model has no equivalent of these varyings -- `o[COL0]` at slot 1 carries the final (typically pre-lit or unlit) primary color, and there is no eye-space position output. A nelvp program that needs per-pixel lighting must implement it entirely within its own VP/PP pair.
+
+2. **Builtin normal mapping with tangents.** The builtin VP outputs a world-space tangent at location 7 for the builtin PP's normal mapping. The nelvp output model does not expose slot 7 at all. nelvp programs that perform tangent-space normal mapping (such as the per-pixel lighting example below) do so by transforming the light vector into tangent space in the VP and passing the result via texture coordinate registers -- a self-contained approach that does not depend on a dedicated tangent varying.
+
+3. **Back-face colors.** `o[BFC0]` and `o[BFC1]` (hardware slots 3--4) are not supported on the GL3 driver. Programs using two-sided lighting via back-face color outputs must be rewritten.
+
+These limitations are inherent to the nelvp register model and cannot be resolved by the converter alone. Programs requiring these features must provide native GLSL 330 sources using `IProgram::glsl330v`.
+
+### Fog Handling
+
+The nelvp model has an explicit fog output (`o[FOGC]`), while the GL3 builtin PP computes fog from eye-space position (`ecPos`). For converted nelvp programs paired with their own pixel programs, `o[FOGC]` is translated to a varying at location 5 and the matching fragment shader consumes it directly. If a converted nelvp program needs to work with fog but does not write `o[FOGC]`, the fragment shader must implement fog computation from some other output (e.g. a clip-space depth derived from `gl_Position`).
+
+### Summary: What Matches and What Doesn't
+
+| Aspect | Compatible? | Notes |
+|--------|-------------|-------|
+| Input attributes (all 16 slots) | **Yes** | 1:1 mapping; location = slot index. |
+| Texture coordinate outputs (slots 8--15) | **Yes** | 1:1 mapping for both nelvp and builtin VP. |
+| Fog output (slot 5) | **Mostly** | Same slot, but nelvp is explicit while builtin is computed from ecPos. |
+| Color outputs (slots 1--2) | **No** | nelvp uses slots 1--2 for COL0/COL1; builtin uses slots 1--2 for vertexColor/normal and puts lit colors at slots 3--4. |
+| Position/point size | **Yes** | Both map to `gl_Position` / `gl_PointSize`. |
+| Back-face colors (slots 3--4) | **No** | Not supported on GL3 at all. |
+| Tangent (slot 7) | **No** | Not exposed in nelvp. |
+| Eye-space position (slot 0 in builtin) | **No** | No nelvp equivalent; slot 0 is HPOS → `gl_Position`. |
+| Vertex color for PPL (slot 1 in builtin) | **No** | nelvp uses slot 1 for COL0, not raw vertex color. |
 
 ## Cross-Platform Compatibility Guidelines
 
-To write nelvp programs that work on both the OpenGL and Direct3D drivers:
+To write nelvp programs that work on all drivers (legacy OpenGL, Direct3D, and GL3 via the converter):
 
 1. Use indexed syntax for input registers: `v[0]`, not `v0`.
 2. Use indexed syntax for constants: `c[0]`, not `c0`.
@@ -850,8 +894,11 @@ To write nelvp programs that work on both the OpenGL and Direct3D drivers:
 5. Terminate every instruction with `;`.
 6. Use `ARL` (not `MOV`) to load the address register.
 7. Do not use `NOP` or macros.
+8. Do not rely on `o[BFC0]` or `o[BFC1]` -- these are unsupported on many backends including GL3.
+9. Do not read `v[7]` unless you know it carries valid data (it is `IEmpty` in the nelvp model but tangent in GL3).
+10. For `LOG` and `EXP`/`EXPP`, only rely on the `.z` component being consistent across backends.
 
-The Direct3D driver automatically rewrites the syntax at load time (e.g. `v[0]` -> `v0`, `ARL` -> `MOV`).
+The Direct3D driver automatically rewrites the syntax at load time (e.g. `v[0]` -> `v0`, `ARL` -> `MOV`). The nelvp→GLSL converter handles all register and instruction translation to GLSL 330.
 
 ## Examples
 
@@ -878,7 +925,7 @@ END
 
 ### Per-Pixel Lighting (Tangent Space)
 
-From `meshvp_per_pixel_light.cpp`. Computes the bitangent from the normal and tangent, transforms the light direction into tangent space for per-pixel normal mapping.
+From `meshvp_per_pixel_light.cpp`. Computes the bitangent from the normal and tangent, transforms the light direction into tangent space for per-pixel normal mapping. Note that this program carries the tangent-space light vector in texture coordinate registers (`o[TEX0]`), not via a dedicated tangent varying -- this is the nelvp idiom for tangent-space operations, and it works identically across all backends including the GL3 converter.
 
 ```
 !!VP1.0
