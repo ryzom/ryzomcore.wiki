@@ -61,7 +61,7 @@ All instructions operate on 4-component (xyzw) vectors unless noted as scalar.
 
 ## Registers
 
-### Temporary Registers (R0 -- R11)
+### Temporary Registers (R0--R11)
 
 12 read/write registers for intermediate calculations. A temporary register must be written before it can be read; the parser tracks which components have been written per register and will reject a program that reads an uninitialized component.
 
@@ -73,7 +73,7 @@ R0  R1  R2  R3  R4  R5  R6  R7  R8  R9  R10  R11
 
 16 read-only registers carrying vertex attributes, accessed by hardware slot index. Each slot corresponds to a fixed vertex buffer attribute and maps directly to a GLSL `layout(location = N)` attribute in the GL3 driver.
 
-Input registers are addressed by slot number, not by semantic. The named aliases (`OPOS`, `NRML`, etc.) are syntactic conveniences that resolve to fixed indices at parse time -- `v[OPOS]` is identical to `v[0]`, `v[TEX0]` is identical to `v[8]`, and so on. The hardware does not distinguish between "position" and "slot 0"; it simply reads from whichever slot the vertex declaration has populated.
+Input registers are addressed by slot number, not by semantic. The named aliases (`OPOS`, `NRML`, etc.) are syntactic conveniences that resolve to fixed indices at parse time: `v[OPOS]` is identical to `v[0]`, `v[TEX0]` is identical to `v[8]`, and so on. The hardware does not distinguish between "position" and "slot 0"; it simply reads from whichever slot the vertex declaration has populated.
 
 | Slot | Name | Attribute | GLSL 330 attribute |
 |------|------|-----------|--------------------|
@@ -100,7 +100,7 @@ The input slot assignments are identical between nelvp and the GL3 `TAttribOffse
 
 ### Output Registers (o[...])
 
-Write-only registers for vertex program results. Although output registers are addressed by semantic name (`o[HPOS]`, `o[COL0]`, etc.), each name maps to a fixed hardware slot. The semantic names are not dynamically bound -- they are fixed aliases for slot indices, just like the input register names. The distinction from input registers is purely syntactic: output registers *must* be addressed by name (the parser does not accept `o[0]`), whereas input registers accept both forms.
+Write-only registers for vertex program results. Although output registers are addressed by semantic name (`o[HPOS]`, `o[COL0]`, etc.), each name maps to a fixed hardware slot. The semantic names are not dynamically bound; they are fixed aliases for slot indices, just like the input register names. The distinction from input registers is purely syntactic: output registers *must* be addressed by name (the parser does not accept `o[0]`), whereas input registers accept both forms.
 
 The 16-slot output bank has the same 8+8 structure as the input bank: slots 0--7 hold position, colors, fog, and point size; slots 8--15 hold texture coordinates. Slot 7 is not exposed in nelvp (nor in ARB\_vertex\_program or D3D vs\_1\_1), creating a gap. The nelvp output enum numbers its 15 named registers 0--14 sequentially, hiding this gap; the hardware slot column below shows the actual slot indices.
 
@@ -143,7 +143,7 @@ A single scalar register used for dynamic indexing into the constant register fi
 
 The nelvp/ARB register layout has 16 input slots and 16 output slots, but two input slots (6--7) have no conventional attribute mapping, one output slot (7) is not exposed, and the nelvp output enum hides the gap by numbering its 15 named registers sequentially. The reason is a hardware design choice by NVIDIA.
 
-NVIDIA's NV\_vertex\_program extension (GeForce 3 / NV20, 2001) aligned the 8 texture coordinates to the **upper half** of the 16-register bank: slots 8--15 for both inputs and outputs. This gives a clean 8+8 hardware partition. The lower bank (0--7) holds position, colors, fog, point size, and similar per-vertex attributes -- but only 6 of those slots (0--5) had well-defined uses, leaving slots 6 and 7 as gaps.
+NVIDIA's NV\_vertex\_program extension (GeForce 3 / NV20, 2001) aligned the 8 texture coordinates to the **upper half** of the 16-register bank: slots 8--15 for both inputs and outputs. This gives a clean 8+8 hardware partition. The lower bank (0--7) holds position, colors, fog, point size, and similar per-vertex attributes, but only 6 of those slots (0--5) had well-defined uses, leaving slots 6 and 7 as gaps.
 
 D3D8 used a completely different, densely packed numbering that had no such gap:
 
@@ -167,9 +167,9 @@ D3D8 used a completely different, densely packed numbering that had no such gap:
 | 15 | Position2 | TexCoord7 |
 | 16 | Normal2 | *(beyond 16 slots)* |
 
-The `D3DVSDE_*` values are fixed-function semantic identifiers, not hardware register indices. D3D8 packed texcoords starting at slot 7 with no gap, and defined `D3DVSDE_POSITION2 = 15` and `D3DVSDE_NORMAL2 = 16` for vertex tweening -- exceeding the 16-register hardware limit entirely. With programmable shaders, the application's vertex declaration explicitly maps elements to v0--v15. NVIDIA's NV/ARB layout, by contrast, **is** the hardware register layout (16 slots, 8+8 bank split). NeL's nelvp follows the NVIDIA/ARB layout, and the D3D driver remaps register indices when translating nelvp to vs\_1\_1 assembly.
+The `D3DVSDE_*` values are fixed-function semantic identifiers, not hardware register indices. D3D8 packed texcoords starting at slot 7 with no gap, and defined `D3DVSDE_POSITION2 = 15` and `D3DVSDE_NORMAL2 = 16` for vertex tweening, exceeding the 16-register hardware limit entirely. With programmable shaders, the application's vertex declaration explicitly maps elements to v0--v15. NVIDIA's NV/ARB layout, by contrast, **is** the hardware register layout (16 slots, 8+8 bank split). NeL's nelvp follows the NVIDIA/ARB layout, and the D3D driver remaps register indices when translating nelvp to vs\_1\_1 assembly.
 
-The GL3 driver's `TAttribOffset` enum reclaims the empty slots: slot 6 is used by NeL for PaletteSkin (blend indices), and slot 7 is assigned to tangent -- filling in the hardware gaps that NVIDIA's original design left open.
+The GL3 driver's `TAttribOffset` enum reclaims the empty slots: slot 6 is used by NeL for PaletteSkin (blend indices), and slot 7 is assigned to tangent, filling in the hardware gaps that NVIDIA's original design left open.
 
 ## Operand Syntax
 
@@ -191,9 +191,9 @@ ADD R2, -R0, R1;    # valid: R2 = -R0 + R1
 
 A swizzle reorders or replicates components of a source operand. Append `.` followed by **exactly 1 or exactly 4** component letters (`x`, `y`, `z`, `w`). Two or three letters are not accepted.
 
-- **1 letter** -- scalar broadcast: `.x` means `.xxxx`, `.w` means `.wwww`, etc.
-- **4 letters** -- arbitrary reorder: `.yzxw`, `.xxzz`, etc.
-- **No suffix** -- identity swizzle (`.xyzw`).
+- **1 letter**: scalar broadcast: `.x` means `.xxxx`, `.w` means `.wwww`, etc.
+- **4 letters**: arbitrary reorder: `.yzxw`, `.xxzz`, etc.
+- **No suffix**: identity swizzle (`.xyzw`).
 
 Instructions that require a scalar source (`ARL`, `RCP`, `RSQ`, `EXP`/`EXPP`, `LOG`) enforce that the swizzle is scalar (all four components the same).
 
@@ -207,7 +207,7 @@ c[4].w      # broadcast w
 
 A write mask selects which components of the destination are updated. Append `.` followed by **1 to 4** component letters (`x`, `y`, `z`, `w`), in order, with no duplicates.
 
-- **No suffix** -- writes all four components (`.xyzw`).
+- **No suffix**: writes all four components (`.xyzw`).
 
 ```
 o[HPOS].x       # write x only
@@ -245,8 +245,8 @@ ADD R1, c[0], R0;
 
 ### Destination Register Types
 
-- `MOV`, `MUL`, `ADD`, `MAD`, `DP3`, `DP4`, `DST`, `LIT`, `MIN`, `MAX`, `SLT`, `SGE`, `RSQ`, `EXP`/`EXPP`, `LOG`, `RCP` -- destination must be a temporary register (`R0`--`R11`) or an output register (`o[...]`).
-- `ARL` -- destination must be `A0.x`.
+- `MOV`, `MUL`, `ADD`, `MAD`, `DP3`, `DP4`, `DST`, `LIT`, `MIN`, `MAX`, `SLT`, `SGE`, `RSQ`, `EXP`/`EXPP`, `LOG`, `RCP`: destination must be a temporary register (`R0`--`R11`) or an output register (`o[...]`).
+- `ARL`: destination must be `A0.x`.
 
 Writing to constant registers (`c[...]`) or input registers (`v[...]`) is never allowed.
 
@@ -575,7 +575,7 @@ dest.x = dest.y = dest.z = dest.w = t;    // replicated
 **Backends:** ARB `RSQ`, D3D `rsq`.
 
 **Special cases:**
-- **The absolute value is taken first** -- negative inputs do not produce NaN.
+- **The absolute value is taken first**: negative inputs do not produce NaN.
 - **Input 0.0** produces **+Infinity**.
 - **Input 1.0** produces **exactly 1.0**.
 - **Input +Infinity** produces **0.0**.
@@ -609,13 +609,13 @@ dest.w = 1.0;
 **Backends:** ARB `EXP`, D3D `expp`.
 
 **Special cases:**
-- **Multi-component output**: each component has a different meaning. This is a key porting concern -- it is NOT a simple `exp2()`.
+- **Multi-component output**: each component has a different meaning. This is a key porting concern: it is NOT a simple `exp2()`.
 - The `.z` component is the actual exponential but only at partial precision (~10 bits, i.e. 2^-11 maximum relative error).
 - The `.x` and `.y` components together reconstruct the value: `dest.x * exp2(dest.y) ≈ exp2(s)`.
 
 **Cross-platform divergence:** In D3D vs\_2\_0+, `expp` changes behavior and replicates `2^s` to all four components. The multi-component behavior only applies to vs\_1\_1.
 
-**Typical usage in nelvp:** The fractional part (`.y`) is commonly used for LUT indexing -- `EXP R0.y, R0.x;` extracts `fract(R0.x)` into `R0.y` (as seen in the vegetation wind animation example).
+**Typical usage in nelvp:** The fractional part (`.y`) is commonly used for LUT indexing: `EXP R0.y, R0.x;` extracts `fract(R0.x)` into `R0.y` (as seen in the vegetation wind animation example).
 
 **GLSL (full multi-component equivalent):**
 
@@ -664,11 +664,11 @@ if (s != 0.0) {
 **Backends:** ARB `LOG`, D3D `log`.
 
 **Special cases:**
-- **Absolute value is taken first** -- negative inputs do not produce NaN.
+- **Absolute value is taken first**: negative inputs do not produce NaN.
 - **Input 0.0** produces **-Infinity** in dest.x and dest.z.
 - Multi-component output, like EXP.
 
-**Cross-platform divergence:** The D3D `log` instruction (full precision, 10 instruction slots) replicates `log2(abs(src))` to **all four** components -- it does NOT produce the multi-component (exponent, mantissa, log2, 1.0) split. The nelvp header warns: *"You can only expect to have `dest.z = log2(abs(src.w))`"* across all backends.
+**Cross-platform divergence:** The D3D `log` instruction (full precision, 10 instruction slots) replicates `log2(abs(src))` to **all four** components: it does NOT produce the multi-component (exponent, mantissa, log2, 1.0) split. The nelvp header warns: *"You can only expect to have `dest.z = log2(abs(src.w))`"* across all backends.
 
 **GLSL (full multi-component equivalent, matching ARB):**
 
@@ -685,7 +685,7 @@ if (s != 0.0) {
 }
 ```
 
-**GLSL (portable -- only dest.z is reliable across backends):**
+**GLSL (portable; only dest.z is reliable across backends):**
 
 ```glsl
 dest.z = log2(abs(src.x));
@@ -727,7 +727,7 @@ if (src.x > 0.0) {
 - **Diffuse gate:** The specular term (`dest.z`) is forced to 0.0 whenever `src.x <= 0.0`, regardless of `src.y`. This models the physical constraint that a surface facing away from the light has no specular highlight.
 - **Specular dot clamped:** `src.y` is effectively `max(src.y, 0.0)` before the `pow()`.
 - **dest.z with pow(0, 0):** When both `src.y` and `power` are 0, the result is implementation-dependent (could be 1.0 per IEEE `pow` or 0.0 per clamping).
-- **Precision:** The specular `pow()` is allowed to be computed as `exp2(power * log2(src.y))`, introducing reduced precision (roughly one bit of error per 8-bit color channel -- i.e. the result may be off by ~1/256 in the 0.0--1.0 range).
+- **Precision:** The specular `pow()` is allowed to be computed as `exp2(power * log2(src.y))`, introducing reduced precision (roughly one bit of error per 8-bit color channel; i.e. the result may be off by ~1/256 in the 0.0--1.0 range).
 
 **GLSL:**
 
@@ -798,7 +798,7 @@ Input register mapping is straightforward: each nelvp slot index becomes a GLSL 
 
 These assignments are shared with the GL3 `TAttribOffset` enum and the GL3 builtin VP. There is no conflict on the input side: all vertex programs (nelvp-converted and builtin) read from the same attribute locations.
 
-The one oddity is slot 7. In nelvp it is `IEmpty` -- readable but carrying no conventional data. The GL3 driver assigns tangent data to slot 7 via `TAttribOffset`. A nelvp program that reads `v[7]` will receive tangent data on the GL3 driver, which may or may not be what the original program expected; in practice, no existing nelvp program reads `v[7]`.
+The one oddity is slot 7. In nelvp it is `IEmpty`, readable but carrying no conventional data. The GL3 driver assigns tangent data to slot 7 via `TAttribOffset`. A nelvp program that reads `v[7]` will receive tangent data on the GL3 driver, which may or may not be what the original program expected; in practice, no existing nelvp program reads `v[7]`.
 
 ### Output Varyings
 
@@ -860,9 +860,9 @@ Locations 5 and 8--15 are compatible between the two systems. Locations 0--4, 6,
 
 Because of the output layout mismatch, converted nelvp programs **do not support** the following GL3 builtin features:
 
-1. **Builtin per-pixel lighting.** The builtin pixel program's PPL mode reads `ecPos` (location 0) for lighting calculations and `vertexColor` (location 1) for the raw unlit vertex color, allowing it to separate material color from lighting. The nelvp output model has no equivalent of these varyings -- `o[COL0]` at slot 1 carries the final (typically pre-lit or unlit) primary color, and there is no eye-space position output. A nelvp program that needs per-pixel lighting must implement it entirely within its own VP/PP pair.
+1. **Builtin per-pixel lighting.** The builtin pixel program's PPL mode reads `ecPos` (location 0) for lighting calculations and `vertexColor` (location 1) for the raw unlit vertex color, allowing it to separate material color from lighting. The nelvp output model has no equivalent of these varyings: `o[COL0]` at slot 1 carries the final (typically pre-lit or unlit) primary color, and there is no eye-space position output. A nelvp program that needs per-pixel lighting must implement it entirely within its own VP/PP pair.
 
-2. **Builtin normal mapping with tangents.** The builtin VP outputs a world-space tangent at location 7 for the builtin PP's normal mapping. The nelvp output model does not expose slot 7 at all. nelvp programs that perform tangent-space normal mapping (such as the per-pixel lighting example below) do so by transforming the light vector into tangent space in the VP and passing the result via texture coordinate registers -- a self-contained approach that does not depend on a dedicated tangent varying.
+2. **Builtin normal mapping with tangents.** The builtin VP outputs a world-space tangent at location 7 for the builtin PP's normal mapping. The nelvp output model does not expose slot 7 at all. nelvp programs that perform tangent-space normal mapping (such as the per-pixel lighting example below) do so by transforming the light vector into tangent space in the VP and passing the result via texture coordinate registers, a self-contained approach that does not depend on a dedicated tangent varying.
 
 3. **Back-face colors.** `o[BFC0]` and `o[BFC1]` (hardware slots 3--4) are not supported on the GL3 driver. Programs using two-sided lighting via back-face color outputs must be rewritten.
 
@@ -897,7 +897,7 @@ To write nelvp programs that work on all drivers (legacy OpenGL, Direct3D, and G
 5. Terminate every instruction with `;`.
 6. Use `ARL` (not `MOV`) to load the address register.
 7. Do not use `NOP` or macros.
-8. Do not rely on `o[BFC0]` or `o[BFC1]` -- these are unsupported on many backends including GL3.
+8. Do not rely on `o[BFC0]` or `o[BFC1]`; these are unsupported on many backends including GL3.
 9. Do not read `v[7]` unless you know it carries valid data (it is `IEmpty` in the nelvp model but tangent in GL3).
 10. For `LOG` and `EXP`/`EXPP`, only rely on the `.z` component being consistent across backends.
 
@@ -928,7 +928,7 @@ END
 
 ### Per-Pixel Lighting (Tangent Space)
 
-From `meshvp_per_pixel_light.cpp`. Computes the bitangent from the normal and tangent, transforms the light direction into tangent space for per-pixel normal mapping. Note that this program carries the tangent-space light vector in texture coordinate registers (`o[TEX0]`), not via a dedicated tangent varying -- this is the nelvp idiom for tangent-space operations, and it works identically across all backends including the GL3 converter.
+From `meshvp_per_pixel_light.cpp`. Computes the bitangent from the normal and tangent, transforms the light direction into tangent space for per-pixel normal mapping. Note that this program carries the tangent-space light vector in texture coordinate registers (`o[TEX0]`), not via a dedicated tangent varying; this is the nelvp idiom for tangent-space operations, and it works identically across all backends including the GL3 converter.
 
 ```
 !!VP1.0
