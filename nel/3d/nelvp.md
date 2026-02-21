@@ -1,6 +1,6 @@
 # nelvp Assembly Vertex Program Language
 
-nelvp is a cross-platform assembly language for vertex programs in the NeL 3D engine. The `CVPParser` class parses nelvp source text into an internal representation that drivers translate to hardware-specific formats: ARB\_vertex\_program for OpenGL, vs\_1\_1 for Direct3D, or EXT\_vertex\_shader for legacy ATI hardware. The OpenGL 3.3+ driver includes a nelvp-to-GLSL converter (`driver_opengl3_nelvp.cpp`) that translates nelvp programs to GLSL 330 at compile time, packing all 96 constant registers into a UBO (see *GLSL 330 Translation and GL3 Interoperability*).
+nelvp is a cross-platform assembly language for vertex programs in the NeL 3D engine. The `CVPParser` class parses nelvp source text into an internal representation that drivers translate to hardware-specific formats: ARB\_vertex\_program for OpenGL, vs\_1\_1 for Direct3D, or EXT\_vertex\_shader for legacy ATI hardware. The OpenGL 3.3+ driver includes a nelvp-to-GLSL converter (`driver_opengl3_nelvp.cpp`) that translates nelvp programs to GLSL 330 at compile time, packing the used constant registers into a per-VP UBO (see *GLSL 330 Translation and GL3 Interoperability*).
 
 nelvp is based on the ARB\_vertex\_program / NV\_vertex\_program instruction set.
 
@@ -818,7 +818,7 @@ The converter remaps nelvp output registers to match the GL3 builtin pixel progr
 | *(none)* | 7 | *(not accessible from nelvp)* | Slot 7 is never written by nelvp programs. |
 | `o[TEX0]`--`o[TEX7]` | 8--15 | `layout(location = 8..15) smooth out vec4 texCoordN;` | Direct 1:1 mapping. Matches builtin PP. |
 
-In addition to the nelvp outputs, the converter synthesizes a NeL-space position varying (`ecPos`) at location 0. After the translated program body, the converter appends `ecPos = mat4(c[96], c[97], c[98], c[99]) * gl_Position`, deriving NeL-space position from the final clip-space output. This correctly reflects any position modifications the VP made (wind displacement, skinning, geomorphing, etc.). The matrix `inv(Projection * ChangeBasis)` is written to c[96..99] by the driver before each draw call (see *Constant Register UBO Layout*).
+In addition to the nelvp outputs, the converter synthesizes a NeL-space position varying (`ecPos`) at location 0. After the translated program body, the converter appends `ecPos = inverseProjectionBasis * gl_Position`, deriving NeL-space position from the final clip-space output. This correctly reflects any position modifications the VP made (wind displacement, skinning, geomorphing, etc.). The `inverseProjectionBasis` matrix (`inv(Projection * ChangeBasis)`) is a field in the `NlCamera` UBO, computed by the driver in `stageCameraUBO()` whenever the projection or view matrix changes (see *Camera UBO and ecPos Synthesis*).
 
 A converted nelvp program's GLSL preamble looks like:
 
@@ -837,7 +837,7 @@ layout(location = 9) smooth out vec4 texCoord1;        // o[TEX1]
 // ... etc., only for outputs actually written by the program
 
 // Converter epilogue (appended after translated instructions):
-// ecPos = mat4(c[96], c[97], c[98], c[99]) * gl_Position;
+// ecPos = inverseProjectionBasis * gl_Position;
 ```
 
 ### Pixel Program Pairing
@@ -852,7 +852,7 @@ The GL3 builtin VP uses a different varying layout from the nelvp hardware slot 
 
 | Location | GL3 builtin VP varying | nelvp output (original slot) | Converter mapping |
 |----------|------------------------|------------------------------|-------------------|
-| 0 | `ecPos` (NeL-space position, for fog and PPL) | `o[HPOS]` → `gl_Position` (slot 0) | Synthesized: `inv(P*CB) * gl_Position` via c[96..99] |
+| 0 | `ecPos` (NeL-space position, for fog and PPL) | `o[HPOS]` → `gl_Position` (slot 0) | Synthesized: `inverseProjectionBasis * gl_Position` via camera UBO |
 | 1 | `vertexColor` (raw vertex color for PPL modulation) | `o[COL0]` (primary color, slot 1) | Remapped to location 3 |
 | 2 | `normal` (world-space normal) | `o[COL1]` (secondary color, slot 2) | Remapped to location 4 |
 | 3 | `diffuseColor` (lit diffuse result) | `o[BFC0]` (back-face; not supported) | ← receives `o[COL0]` |
@@ -878,7 +878,7 @@ These are inherent to the nelvp register model's design era. Programs requiring 
 
 ### Fog Handling
 
-The builtin PP computes fog from `ecPos` (NeL-space position, location 0), not from a fog varying. The converter provides this by appending `ecPos = mat4(c[96], c[97], c[98], c[99]) * gl_Position` after the translated program body. This derives NeL-space position from the VP's final clip-space output, correctly capturing any position modifications the program made (wind displacement, skinning, geomorphing, etc.). The matrix `inv(_GLProjMat * _ChangeBasis)` is written to c[96..99] by the driver before each draw call via `flushNelvpUserVP()`.
+The builtin PP computes fog from `ecPos` (NeL-space position, location 0), not from a fog varying. The converter provides this by appending `ecPos = inverseProjectionBasis * gl_Position` after the translated program body. This derives NeL-space position from the VP's final clip-space output, correctly capturing any position modifications the program made (wind displacement, skinning, geomorphing, etc.). The `inverseProjectionBasis` matrix (`inv(_GLProjMat * _ChangeBasis)`) is a field in the `NlCamera` UBO, computed by the driver in `stageCameraUBO()` whenever the projection or view matrix changes. The converted program declares `UsesCameraUBO = true`, so the camera UBO header is automatically prepended during compilation.
 
 The ecPos must be in **NeL space** (not GL eye space). The builtin PP fog function uses `abs(ecPos.y / ecPos.w)` as the forward depth, relying on NeL's Y-forward convention. Using `inv(_GLProjMat)` alone would produce GL eye space (Y = up), causing fog to be computed along the vertical axis instead of the forward axis — resulting in no visible fog.
 
@@ -944,7 +944,7 @@ Each constant register `c[i]` holds one **row** of the matrix. But `CMatrix` is 
 
 The old GL driver transposes the matrix before storing it to ARB VP constant registers (line 304 of `driver_opengl_uniform.cpp`). The GL3 converter does the same: `mat.transpose()` before writing to the UBO.
 
-Note that the ecPos synthesis epilogue uses `mat4(c[96], c[97], c[98], c[99])` to construct a GLSL matrix from the `inv(Projection * ChangeBasis)` slots. GLSL `mat4(col0, col1, col2, col3)` constructs from **columns**, which matches CMatrix's column-major storage directly — so the matrix written for ecPos is NOT transposed. Only matrices written for user nelvp consumption (where DP4 reads rows from consecutive registers) are transposed.
+Note that the `inverseProjectionBasis` field in the camera UBO is stored in CMatrix's native column-major order (via `memcpy` from `CMatrix::get()`), matching GLSL's column-major `mat4` storage directly — so it is NOT transposed. Only matrices written to the nelvp constant register UBO for user consumption (where DP4 reads rows from consecutive registers) are transposed.
 
 **Symptom if missed:** Geometry is wildly distorted — a spinning plane instead of the expected shape, with stretching toward infinity.
 
@@ -989,9 +989,19 @@ For instructions with fixed per-component semantics (DST, LIT, EXP, LOG), the co
 
 #### Constant Register UBO Layout
 
-All 96 nelvp constant registers are packed into a single UBO as a `vec4 c[100]` array (std140 layout). Indices 0--95 correspond to `c[0]`--`c[95]`. Indices 96--99 are reserved for the `inv(Projection * ChangeBasis)` matrix used by the ecPos synthesis epilogue — these are written by the driver in `flushNelvpUserVP()` before each draw call and should not be set by user code.
+The nelvp constant registers are packed into a per-VP UBO as a `vec4 c[N]` array (std140 layout, UBO block name `NlNelvpConstants`), where N is the number of registers actually needed by the program. The UBO size is determined by `NelvpRegisterCount` in `CProgramFeatures`, which is set by one of two mechanisms:
 
-The UBO is bound to `UBBindingVertexProgram` (GL binding point `NL_USER_VERTEX_PROGRAM_BINDING`). The `setUniform*` family of functions intercepts writes when an nelvp-converted program is active: the `index` parameter is treated as a constant register index, and the value is written to the UBO at byte offset `index * 16` instead of calling `glProgramUniform*`.
+1. **Auto-detection** (default): The converter scans every parsed instruction and tracks the highest constant register index referenced. Direct references like `c[42]` set the count to at least 43. **Indexed access** (`c[A0.x + offset]`) conservatively assumes the full 96 registers, since `A0.x` could address any register at runtime. The result is rounded up to a multiple of 4 for std140 alignment, with a minimum of 4.
+
+2. **Explicit override**: The nelvp source can pre-set `source->Features.NelvpRegisterCount` before compilation. For example, `meshvp_wind_tree.cpp` sets it to 40 (covering c[0..23] base + c[24..38] lighting), reducing the UBO from 1536 bytes to 640 bytes. This is useful when the auto-detector would over-allocate (e.g. due to indexed access that only touches a known subrange).
+
+The UBO is bound to `UBBindingVertexProgram` (GL binding point `NL_USER_VERTEX_PROGRAM_BINDING`, binding 4). The `setUniform*` family of functions intercepts writes when an nelvp-converted program is active: the `index` parameter is treated as a constant register index, and the value is written to the UBO at byte offset `index * 16` instead of calling `glProgramUniform*`.
+
+#### Camera UBO and ecPos Synthesis
+
+The `inverseProjectionBasis` matrix used by the ecPos synthesis epilogue is **not** stored in the nelvp constant register UBO. Instead, it is a field in the `NlCamera` UBO (binding point 0), shared by all programs that declare `UsesCameraUBO = true`. The converter sets this flag on all nelvp-converted programs, and the camera UBO header is automatically prepended to the generated GLSL source during compilation.
+
+The driver computes `inverseProjectionBasis = inv(_GLProjMat * _ChangeBasis)` in `stageCameraUBO()` whenever the projection matrix, view matrix, or frustum changes. The camera UBO is uploaded to the GPU in `uploadCameraUBO()`, called from `setupUniforms()` when any active program uses it. This design avoids wasting nelvp constant register space on the inverse projection matrix and ensures the matrix is always in sync with the current camera state without requiring per-VP updates.
 
 The `getUniformIndex` override supports two name resolution mechanisms:
 
