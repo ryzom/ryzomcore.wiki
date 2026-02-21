@@ -818,7 +818,7 @@ The converter remaps nelvp output registers to match the GL3 builtin pixel progr
 | *(none)* | 7 | *(not accessible from nelvp)* | Slot 7 is never written by nelvp programs. |
 | `o[TEX0]`--`o[TEX7]` | 8--15 | `layout(location = 8..15) smooth out vec4 texCoordN;` | Direct 1:1 mapping. Matches builtin PP. |
 
-In addition to the nelvp outputs, the converter synthesizes a NeL-space position varying (`ecPos`) at location 0. After the translated program body, the converter appends `ecPos = inverseProjectionBasis * gl_Position`, deriving NeL-space position from the final clip-space output. This correctly reflects any position modifications the VP made (wind displacement, skinning, geomorphing, etc.). The `inverseProjectionBasis` matrix (`inv(Projection * ChangeBasis)`) is a field in the `NlCamera` UBO, computed by the driver in `stageCameraUBO()` whenever the projection or view matrix changes (see *Camera UBO and ecPos Synthesis*).
+In addition to the nelvp outputs, the converter synthesizes an eye-space position varying (`ecPos`) at location 0. After the translated program body, the converter appends `ecPos = inverseProjectionBasis * gl_Position`, deriving NeL-space eye position from the final clip-space output. This correctly reflects any position modifications the VP made (wind displacement, skinning, geomorphing, etc.). The `inverseProjectionBasis` matrix (`inv(Projection * ChangeBasis)`) is a field in the `NlCamera` UBO, computed by the driver in `stageCameraUBO()` whenever the projection or view matrix changes (see *Camera UBO and ecPos Synthesis*).
 
 A converted nelvp program's GLSL preamble looks like:
 
@@ -828,7 +828,7 @@ A converted nelvp program's GLSL preamble looks like:
 
 out gl_PerVertex { vec4 gl_Position; float gl_PointSize; };
 
-layout(location = 0) smooth out vec4 ecPos;            // synthesized for fog
+layout(location = 0) smooth out vec4 ecPos;            // synthesized eye-space position for fog
 layout(location = 3) smooth out vec4 diffuseColor;     // o[COL0]
 layout(location = 4) smooth out vec4 specularColor;    // o[COL1]
 layout(location = 5) smooth out vec4 fog;              // o[FOGC], if written
@@ -848,16 +848,16 @@ nelvp vertex programs that need custom fragment processing (such as the tangent-
 
 ### Differences from the GL3 Builtin VP Varying Layout
 
-The GL3 builtin VP uses a different varying layout from the nelvp hardware slot assignments. The builtin VP computes lighting in the vertex shader and outputs semantic results (lit diffuse, lit specular, eye-space position, raw vertex color) rather than passing through raw register values. The converter bridges this gap by remapping nelvp outputs to the builtin PP's expected locations. The following table shows the underlying difference:
+The GL3 builtin VP uses a different varying layout from the nelvp hardware slot assignments. The builtin VP computes lighting in the vertex shader and outputs semantic results (lit diffuse, lit specular, eye-space position, world-space position, raw vertex color) rather than passing through raw register values. The converter bridges this gap by remapping nelvp outputs to the builtin PP's expected locations. The following table shows the underlying difference:
 
 | Location | GL3 builtin VP varying | nelvp output (original slot) | Converter mapping |
 |----------|------------------------|------------------------------|-------------------|
-| 0 | `ecPos` (NeL-space position, for fog and PPL) | `o[HPOS]` → `gl_Position` (slot 0) | Synthesized: `inverseProjectionBasis * gl_Position` via camera UBO |
+| 0 | `ecPos` (eye-space position, for fog and clip planes) | `o[HPOS]` → `gl_Position` (slot 0) | Synthesized: `inverseProjectionBasis * gl_Position` via camera UBO |
 | 1 | `vertexColor` (raw vertex color for PPL modulation) | `o[COL0]` (primary color, slot 1) | Remapped to location 3 |
 | 2 | `normal` (world-space normal) | `o[COL1]` (secondary color, slot 2) | Remapped to location 4 |
 | 3 | `diffuseColor` (lit diffuse result) | `o[BFC0]` (back-face; not supported) | ← receives `o[COL0]` |
 | 4 | `specularColor` (lit specular result) | `o[BFC1]` (back-face; not supported) | ← receives `o[COL1]` |
-| 5 | *(not used by builtin PP)* | `o[FOGC]` (slot 5) | Passed through; builtin PP computes fog from ecPos |
+| 5 | `worldPos` (world-space position, for PPL) | `o[FOGC]` (slot 5) | Passed through as `fog`; builtin PP computes fog from ecPos, PPL from worldPos |
 | 6 | `paletteSkin` | `o[PSIZ]` → `gl_PointSize` (slot 6) | *(not a varying in either system)* |
 | 7 | `tangent` (world-space) | *(not exposed in nelvp)* | Not emitted |
 | 8--15 | `texCoord0`--`texCoord7` | `o[TEX0]`--`o[TEX7]` | Direct match |
@@ -868,7 +868,7 @@ The converter bridges the layout gap at locations 0--5 by remapping nelvp output
 
 The nelvp output model predates certain GL3 builtin features. While the converter handles the varying layout, the following features are not available through converted nelvp programs:
 
-1. **Per-pixel lighting.** The builtin PP's PPL mode reads `ecPos` (location 0) and `vertexColor` (location 1) to separate material color from lighting. The nelvp model has no equivalent outputs: `o[COL0]` carries the final (typically pre-lit or unlit) color, and there is no eye-space position output. Since the legacy ARB and D3D drivers do not support builtin PPL either, this is not a regression. nelvp programs that need per-pixel lighting implement it entirely within their own VP/PP pair (see the tangent-space example below).
+1. **Per-pixel lighting.** The builtin PP's PPL mode reads `worldPos` (location 5, world-space position), `normal` (location 2), and `vertexColor` (location 1) for per-pixel Blinn-Phong lighting. The nelvp model has no equivalent outputs: `o[COL0]` carries the final (typically pre-lit or unlit) color, and there is no world-space position output. Since the legacy ARB and D3D drivers do not support builtin PPL either, this is not a regression. nelvp programs that need per-pixel lighting implement it entirely within their own VP/PP pair (see the tangent-space example below).
 
 2. **Builtin tangent-space normal mapping.** The builtin VP outputs a world-space tangent at location 7 for the builtin PP's normal mapping. The nelvp model does not expose slot 7. nelvp programs that perform tangent-space normal mapping do so by transforming the light vector into tangent space in the VP and passing the result via texture coordinate registers, a self-contained approach that does not depend on a dedicated tangent varying.
 
@@ -878,15 +878,15 @@ These are inherent to the nelvp register model's design era. Programs requiring 
 
 ### Fog Handling
 
-The builtin PP computes fog from `ecPos` (NeL-space position, location 0), not from a fog varying. The converter provides this by appending `ecPos = inverseProjectionBasis * gl_Position` after the translated program body. This derives NeL-space position from the VP's final clip-space output, correctly capturing any position modifications the program made (wind displacement, skinning, geomorphing, etc.). The `inverseProjectionBasis` matrix (`inv(_GLProjMat * _ChangeBasis)`) is a field in the `NlCamera` UBO, computed by the driver in `stageCameraUBO()` whenever the projection or view matrix changes. The converted program declares `UsesCameraUBO = true`, so the camera UBO header is automatically prepended during compilation.
+The builtin PP computes fog from `ecPos` (eye-space position, location 0), not from a fog varying. The builtin VP always outputs `ecPos = modelView * vposition` (eye-space). For nelvp-converted programs, the converter synthesizes `ecPos` by appending `ecPos = inverseProjectionBasis * gl_Position` after the translated program body. This derives NeL-space eye position from the VP's final clip-space output, correctly capturing any position modifications the VP made (wind displacement, skinning, geomorphing, etc.). The `inverseProjectionBasis` matrix (`inv(_GLProjMat * _ChangeBasis)`) is a field in the `NlCamera` UBO, computed by the driver in `stageCameraUBO()` whenever the projection or view matrix changes. The converted program declares `UsesCameraUBO = true`, so the camera UBO header is automatically prepended during compilation.
 
-The ecPos must be in **NeL space** (not GL eye space). The builtin PP fog function uses `abs(ecPos.y / ecPos.w)` as the forward depth, relying on NeL's Y-forward convention. Using `inv(_GLProjMat)` alone would produce GL eye space (Y = up), causing fog to be computed along the vertical axis instead of the forward axis — resulting in no visible fog.
+The ecPos must be in **NeL eye space** (not GL eye space). The builtin PP fog function uses `abs(ecPos.y / ecPos.w)` as the forward depth, relying on NeL's Y-forward convention. Using `inv(_GLProjMat)` alone would produce GL eye space (Y = up), causing fog to be computed along the vertical axis instead of the forward axis — resulting in no visible fog.
 
-This approach is also critical for correctness with VP-modified positions: using `ModelView * v[0]` (the raw input position) would be wrong for programs that modify the position (landscape geomorphing, vegetation wind, etc.), and would also fail with the `_PZBCameraPos` precision trick since `v[0]` hasn't been adjusted. By deriving ecPos from `gl_Position` (the final clip-space result), the converter sidesteps both issues.
+Deriving ecPos from `gl_Position` (the final clip-space result) is critical for correctness with VP-modified positions: using `ModelView * v[0]` (the raw input position) would be wrong for programs that modify the position (landscape geomorphing, vegetation wind, etc.), and would also fail with the `_PZBCameraPos` precision trick since `v[0]` hasn't been adjusted.
 
 The fog equation (linear, exponential, or exponential squared), fog parameters (start, end, density), and fog color are applied by the builtin PP using uniforms from the same buffer. No fog-specific logic is needed in the converted VP.
 
-The nelvp `o[FOGC]` output is passed through at location 5 if the program writes it, but is not consumed by the builtin PP. On the legacy ARB and D3D drivers, `o[FOGC]` fed the fixed-function fog pipeline; the GL3 builtin PP replaces this with the `ecPos`-based computation.
+The nelvp `o[FOGC]` output is passed through at location 5 if the program writes it, but is not consumed by the builtin PP. On the legacy ARB and D3D drivers, `o[FOGC]` fed the fixed-function fog pipeline; the GL3 builtin PP replaces this with the `ecPos`-based computation. Note that the builtin VP uses location 5 for `worldPos` (world-space position for PPL), but there is no conflict: nelvp programs are never paired with PPL-enabled pixel programs, so the fog pass-through and worldPos varying are in mutually exclusive shader variants.
 
 ### Summary: What Matches and What Doesn't
 
@@ -899,7 +899,7 @@ The nelvp `o[FOGC]` output is passed through at location 5 if the program writes
 | Position/point size | **Yes** | Both map to `gl_Position` / `gl_PointSize`. |
 | Back-face colors | **No** | `o[BFC0]`/`o[BFC1]` not supported on GL3. |
 | Tangent (slot 7) | **N/A** | Not exposed in nelvp; nelvp programs use texcoord registers for tangent-space data. |
-| Per-pixel lighting (ecPos, vertexColor) | **N/A** | Not available through nelvp; not supported on legacy drivers either. |
+| Per-pixel lighting (worldPos, vertexColor) | **N/A** | Not available through nelvp; not supported on legacy drivers either. |
 
 ### nelvp/GLSL Porting Pitfalls
 
