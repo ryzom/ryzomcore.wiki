@@ -818,7 +818,7 @@ The converter remaps nelvp output registers to match the GL3 builtin pixel progr
 | *(none)* | 7 | *(not accessible from nelvp)* | Slot 7 is never written by nelvp programs. |
 | `o[TEX0]`--`o[TEX7]` | 8--15 | `layout(location = 8..15) smooth out vec4 texCoordN;` | Direct 1:1 mapping. Matches builtin PP. |
 
-In addition to the nelvp outputs, the converter synthesizes an eye-space position varying (`ecPos`) at location 0. After the translated program body, the converter appends `ecPos = inverseProjection * gl_Position`, deriving eye-space position from the final clip-space output. This correctly reflects any position modifications the VP made (wind displacement, skinning, etc.). The inverse projection matrix is provided by the driver via the camera uniform buffer.
+In addition to the nelvp outputs, the converter synthesizes an eye-space position varying (`ecPos`) at location 0. After the translated program body, the converter appends `ecPos = mat4(c[96], c[97], c[98], c[99]) * gl_Position`, deriving eye-space position from the final clip-space output. This correctly reflects any position modifications the VP made (wind displacement, skinning, geomorphing, etc.). The inverse projection matrix is written to c[96..99] by the driver before each draw call (see *Constant Register UBO Layout*).
 
 A converted nelvp program's GLSL preamble looks like:
 
@@ -837,7 +837,7 @@ layout(location = 9) smooth out vec4 texCoord1;        // o[TEX1]
 // ... etc., only for outputs actually written by the program
 
 // Converter epilogue (appended after translated instructions):
-// ecPos = inverseProjection * gl_Position;
+// ecPos = mat4(c[96], c[97], c[98], c[99]) * gl_Position;
 ```
 
 ### Pixel Program Pairing
@@ -852,7 +852,7 @@ The GL3 builtin VP uses a different varying layout from the nelvp hardware slot 
 
 | Location | GL3 builtin VP varying | nelvp output (original slot) | Converter mapping |
 |----------|------------------------|------------------------------|-------------------|
-| 0 | `ecPos` (eye-space position, for fog and PPL) | `o[HPOS]` → `gl_Position` (slot 0) | Synthesized: `inverseProjection * gl_Position` |
+| 0 | `ecPos` (eye-space position, for fog and PPL) | `o[HPOS]` → `gl_Position` (slot 0) | Synthesized: `mat4(c[96..99]) * gl_Position` |
 | 1 | `vertexColor` (raw vertex color for PPL modulation) | `o[COL0]` (primary color, slot 1) | Remapped to location 3 |
 | 2 | `normal` (world-space normal) | `o[COL1]` (secondary color, slot 2) | Remapped to location 4 |
 | 3 | `diffuseColor` (lit diffuse result) | `o[BFC0]` (back-face; not supported) | ← receives `o[COL0]` |
@@ -878,7 +878,9 @@ These are inherent to the nelvp register model's design era. Programs requiring 
 
 ### Fog Handling
 
-The builtin PP computes fog from `ecPos` (eye-space position, location 0), not from a fog varying. The converter provides this by appending `ecPos = inverseProjection * gl_Position` after the translated program body. This derives eye-space position from the VP's final clip-space output, correctly capturing any position modifications the program made (wind displacement, skinning, etc.). The inverse projection matrix is supplied by the driver via the camera uniform buffer.
+The builtin PP computes fog from `ecPos` (eye-space position, location 0), not from a fog varying. The converter provides this by appending `ecPos = mat4(c[96], c[97], c[98], c[99]) * gl_Position` after the translated program body. This derives eye-space position from the VP's final clip-space output, correctly capturing any position modifications the program made (wind displacement, skinning, geomorphing, etc.). The inverse projection matrix is written to c[96..99] by the driver before each draw call via `flushNelvpUserVP()`.
+
+This approach is critical for correctness: using `ModelView * v[0]` (the raw input position) would be wrong for programs that modify the position (landscape geomorphing, vegetation wind, etc.), and would also fail with the `_PZBCameraPos` precision trick since `v[0]` hasn't been adjusted. By deriving ecPos from `gl_Position` (the final clip-space result), the converter sidesteps both issues.
 
 The fog equation (linear, exponential, or exponential squared), fog parameters (start, end, density), and fog color are applied by the builtin PP using uniforms from the same buffer. No fog-specific logic is needed in the converted VP.
 
@@ -940,7 +942,7 @@ Each constant register `c[i]` holds one **row** of the matrix. But `CMatrix` is 
 
 The old GL driver transposes the matrix before storing it to ARB VP constant registers (line 304 of `driver_opengl_uniform.cpp`). The GL3 converter does the same: `mat.transpose()` before writing to the UBO.
 
-Note that the ecPos synthesis epilogue in the converter uses `mat4(c[96], c[97], c[98], c[99])` to construct a GLSL matrix from the internal ModelView slots. GLSL `mat4(col0, col1, col2, col3)` constructs from **columns**, which matches CMatrix's column-major storage directly — so the ModelView written for ecPos is NOT transposed.
+Note that the ecPos synthesis epilogue uses `mat4(c[96], c[97], c[98], c[99])` to construct a GLSL matrix from the inverse projection slots. GLSL `mat4(col0, col1, col2, col3)` constructs from **columns**, which matches CMatrix's column-major storage directly — so the inverse projection written for ecPos is NOT transposed. Only matrices written for user nelvp consumption (where DP4 reads rows from consecutive registers) are transposed.
 
 **Symptom if missed:** Geometry is wildly distorted — a spinning plane instead of the expected shape, with stretching toward infinity.
 
@@ -985,11 +987,27 @@ For instructions with fixed per-component semantics (DST, LIT, EXP, LOG), the co
 
 #### Constant Register UBO Layout
 
-All 96 nelvp constant registers are packed into a single UBO as a `vec4 c[100]` array (std140 layout). Indices 0--95 correspond to `c[0]`--`c[95]`. Indices 96--99 are reserved for the internal ModelView matrix used by the ecPos synthesis epilogue.
+All 96 nelvp constant registers are packed into a single UBO as a `vec4 c[100]` array (std140 layout). Indices 0--95 correspond to `c[0]`--`c[95]`. Indices 96--99 are reserved for the inverse projection matrix used by the ecPos synthesis epilogue — these are written by the driver in `flushNelvpUserVP()` before each draw call and should not be set by user code.
 
 The UBO is bound to `UBBindingVertexProgram` (GL binding point `NL_USER_VERTEX_PROGRAM_BINDING`). The `setUniform*` family of functions intercepts writes when an nelvp-converted program is active: the `index` parameter is treated as a constant register index, and the value is written to the UBO at byte offset `index * 16` instead of calling `glProgramUniform*`.
 
-The `getUniformIndex` override returns the register index directly for names matching `"constant0"` through `"constant95"`, since the UBO members are not individually queryable via `glGetUniformLocation`.
+The `getUniformIndex` override supports two name resolution mechanisms:
+
+1. **ParamIndices** (checked first): nelvp sources can declare named parameter mappings (e.g., `"viewCenter" → 10`, `"fog" → 5`) via `CSource::ParamIndices`. The converter copies these from the nelvp source to the generated GLSL source, and the driver stores them on `CProgramDrvInfosGL3::NelvpParamIndices`. When `getUniformIndex("viewCenter")` is called, it returns `10` — the constant register index.
+
+2. **"constantN" names** (fallback): Returns the register index directly for names matching `"constant0"` through `"constant95"`, since the UBO members are not individually queryable via `glGetUniformLocation`.
+
+This two-tier lookup is critical for landscape, vegetation, water, and other engine systems that set uniforms by name rather than by raw register index. Without ParamIndices support, `getUniformIndex` returns `~0` for these names, causing assertion failures in `buildInfo()` and silent rendering failures.
+
+#### Per-Program Uniform State (`isUniformProgramState`)
+
+Each nelvp-converted vertex program has its **own UBO**. This means uniforms are per-program state — setting a uniform on one VP does not affect another VP's UBO, even if they share the same constant register layout.
+
+The GL3 driver returns `true` from `isUniformProgramState()` (unlike the legacy ARB VP and D3D drivers which return `false`). Engine code that manages multiple vertex programs must check this flag and set uniforms on each VP separately when it returns `true`.
+
+The landscape system is the primary consumer: it maintains separate VPs for near tiles (standard and lightmap variants), Far0, and Far1 LOD levels. When `isUniformProgramState()` is `false` (legacy drivers), setting uniforms on the Tile VP suffices — all VPs inherit the same driver state. When `true` (GL3), each VP's UBO must be populated independently.
+
+**Symptom if missed:** Far landscape disappears entirely (MVP matrix is zero → all geometry projects to origin). Near landscape lightmaps are missing (lightmap VP has empty UBO).
 
 ## Cross-Platform Compatibility Guidelines
 
