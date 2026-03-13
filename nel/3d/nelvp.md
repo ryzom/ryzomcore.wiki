@@ -109,7 +109,7 @@ The 16-slot output bank has the same 8+8 structure as the input bank: slots 0--7
 | Name | HW Slot | Output | Notes |
 |------|---------|--------|-------|
 | `HPOS` | 0 | Clip-space (homogeneous) position | Must be written by every program. Undergoes perspective division and viewport transform after the VP. Maps to `gl_Position` in GLSL. |
-| `COL0` | 1 | Primary color | Float values, unclamped inside the VP. The rasterizer clamps to [0, 1] after interpolation. |
+| `COL0` | 1 | Primary color | Float values, unclamped inside the VP. Clamped to [0, 1] on output before rasterization. The GL3 converter adds an explicit `clamp()` in the epilogue. |
 | `COL1` | 2 | Secondary color | Same clamping behavior as COL0. |
 | `BFC0` | 3 | Back-face primary color | Not supported on all implementations. Used for two-sided lighting. |
 | `BFC1` | 4 | Back-face secondary color | Not supported on all implementations. |
@@ -837,6 +837,8 @@ layout(location = 9) smooth out vec4 texCoord1;        // o[TEX1]
 // ... etc., only for outputs actually written by the program
 
 // Converter epilogue (appended after translated instructions):
+// diffuseColor = clamp(diffuseColor, 0.0, 1.0);   // ARB VP1.0 output clamping
+// specularColor = clamp(specularColor, 0.0, 1.0);  // (only if written)
 // ecPos = inverseProjectionBasis * gl_Position;
 ```
 
@@ -895,7 +897,7 @@ The nelvp `o[FOGC]` output is passed through at location 5 if the program writes
 | Input attributes (all 16 slots) | **Yes** | 1:1 mapping; location = slot index. |
 | Texture coordinate outputs (slots 8--15) | **Yes** | 1:1 mapping for both nelvp and builtin VP. |
 | Fog | **Yes** | Converter synthesizes `ecPos` from `gl_Position`; builtin PP computes fog from it. `o[FOGC]` passed through but not consumed. |
-| Color outputs | **Yes** | Converter remaps `o[COL0]` → `diffuseColor` (location 3), `o[COL1]` → `specularColor` (location 4). |
+| Color outputs | **Yes** | Converter remaps `o[COL0]` → `diffuseColor` (location 3), `o[COL1]` → `specularColor` (location 4). Clamped to [0, 1] in epilogue to match ARB VP1.0 output clamping. |
 | Position/point size | **Yes** | Both map to `gl_Position` / `gl_PointSize`. |
 | Back-face colors | **No** | `o[BFC0]`/`o[BFC1]` not supported on GL3. |
 | Tangent (slot 7) | **N/A** | Not exposed in nelvp; nelvp programs use texcoord registers for tangent-space data. |
@@ -1020,6 +1022,14 @@ The GL3 driver returns `true` from `isUniformProgramState()` (unlike the legacy 
 The landscape system is the primary consumer: it maintains separate VPs for near tiles (standard and lightmap variants), Far0, and Far1 LOD levels. When `isUniformProgramState()` is `false` (legacy drivers), setting uniforms on the Tile VP suffices — all VPs inherit the same driver state. When `true` (GL3), each VP's UBO must be populated independently.
 
 **Symptom if missed:** Far landscape disappears entirely (MVP matrix is zero → all geometry projects to origin). Near landscape lightmaps are missing (lightmap VP has empty UBO).
+
+#### Color Output Clamping
+
+ARB VP1.0 clamps color output registers (`o[COL0]`, `o[COL1]`, `o[BFC0]`, `o[BFC1]`) to [0, 1] on output, before rasterization. GLSL varyings have no such automatic clamping. The converter adds explicit `clamp(diffuseColor, 0.0, 1.0)` and `clamp(specularColor, 0.0, 1.0)` calls in the epilogue for any color outputs actually written by the program. BFC0/BFC1 are not supported in the converter.
+
+Programs that rely on unclamped intermediate values in color registers work correctly — the clamping is only applied to the final output, matching ARB VP1.0 semantics. Programs that intentionally produce out-of-range values (e.g., alpha > 1.0 for distance fade headroom) depend on this clamping to produce correct results when blended in the pixel program.
+
+**Symptom if missed:** Vegetation alpha-blend pass appears too opaque at close range — the distance-based alpha fade computation produces alpha > 1.0 near the camera, which legacy drivers clamp to 1.0 but unclamped GLSL passes through, inflating the final blended opacity.
 
 ## Cross-Platform Compatibility Guidelines
 
