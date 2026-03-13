@@ -23,10 +23,12 @@ Basic actions that control the flow of the action logic.
 | code | [Code](code) | Execute a block of AI script code |
 | condition\_if | [Condition If](condition_if) | Performs a conditional test on group variables and executes a sub-action if the condition is met |
 | condition\_if\_else | [Condition If Else](condition_if_else) | Performs a conditional test on a group variable and executes one of two sub-actions |
+| dynamic\_if | [Dynamic If](dynamic_if) | Evaluates an AI script expression and executes a sub-action based on the result *(not in World Editor dropdown)* |
 | modify\_variable | [Modify Variable](modify_variable) | Modify a variable in a group by performing arithmetic operations with other variables or constants |
 | multi\_actions | [Multi Actions](multi_actions) | Execute all child actions in sequence |
 | null\_action | [Null Action](null_action) | Does nothing, useful in combination with **random\_select** to create actions that are not always executed |
 | random\_select | [Random Select](random_select) | Executes one of its child actions at random |
+| switch\_actions | [Switch Actions](switch_actions) | Executes a child action selected by a variable value, like a switch/case *(not in World Editor dropdown)* |
 
 ## Behavioural State Flow
 
@@ -89,10 +91,10 @@ Some actions are specific to Ryzom gameplay implementation.
 | Action Type | Documentation | Description |
 | --- | --- | --- |
 | outpost\_giver\_ready | [Outpost Giver Ready](outpost_giver_ready) | Inform the outpost that one of the outpost mission giver groups is ready to spawn *(Deprecated)* |
-| outpost_send_squad_status | [Outpost Send Squad Status](outpost_send_squad_status) | --- |
-| outpost_report_squad_leader_death | [Outpost Report Squad Leader Death](outpost_report_squad_leader_death) | --- |
-| outpost_report_squad_death | [Outpost Report Squad Death](outpost_report_squad_death) | --- |
-| spawn_dyn_group | [Spawn Dyn Group](spawn_dyn_group) | *(Not for production use)* |
+| outpost\_send\_squad\_status | [Outpost Send Squad Status](outpost_send_squad_status) | Reports squad group status to the outpost manager *(internal, auto-inserted)* |
+| outpost\_report\_squad\_leader\_death | [Outpost Report Squad Leader Death](outpost_report_squad_leader_death) | Reports squad leader death to the outpost manager *(internal, auto-inserted)* |
+| outpost\_report\_squad\_death | [Outpost Report Squad Death](outpost_report_squad_death) | Reports squad elimination to the outpost manager *(internal, auto-inserted)* |
+| spawn\_dyn\_group | [Spawn Dyn Group](spawn_dyn_group) | Legacy dynamic group spawn *(not for production use, prefer AI script)* |
 
 # See also
 * [NPC Event Types](/world_editor/npc/event_type) - Events that trigger these actions
