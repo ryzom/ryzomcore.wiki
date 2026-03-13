@@ -351,6 +351,6 @@ int main(int argc, char *argv[])
 
 # What's next
 
-You now have a working scene graph with shapes, lights, and a camera. The next tutorials will cover animation playback, particle systems, and scene-graph point lights.
+You now have a working scene graph with shapes, lights, and a camera. In the next tutorial, you will learn how to [add dynamic point lights to a scene](./scene_lighting).
 
 * Have a look at the [complete list of NeL tutorials](./tutorials).

@@ -23,9 +23,9 @@ dateCreated: 2023-03-26T20:25:07.540Z
 * [Draw 3D primitives and control the camera](./spinning_cube)
 * [Textures and alpha blending](./textures_blending)
 * [Loading and rendering 3D shapes](./scene_shapes)
-
-> TODO: Lighting with point lights, animation playback, particle systems.
-{.is-danger}
+* [Scene lighting](./scene_lighting)
+* [Playing animations](./animation_playback)
+* [Particle systems](./particle_systems_tutorial)
 
 ## Game Infrastructure
 
