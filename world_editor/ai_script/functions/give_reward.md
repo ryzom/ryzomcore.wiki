@@ -10,7 +10,7 @@ dateCreated: 2023-03-16T22:25:04.230Z
 
 # giveReward
 
-The **giveReward** function sends a reward message to EGS for a player interacting with an NPC in a Ring scenario. EGS generates a reward item based on the scenario's session level and Ring Reward Points, and sends the appropriate text message to the player.
+The **giveReward** native AI script function sends a reward message to EGS for a player interacting with an NPC in a Ring scenario. EGS generates a reward item based on the scenario's session level and Ring Reward Points, and sends the appropriate text message to the player.
 
 > This function is specific to the Ryzom Ring scenario system. It requires the player and NPC entity IDs to be available in the event parameters (indices 0 and 1), which is the case when called from a `talkTo` interaction callback.
 {.is-info}

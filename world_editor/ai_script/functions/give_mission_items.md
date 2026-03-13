@@ -1,43 +1,75 @@
 ---
 title: Give Mission Items
-description: 
+description: Give mission items from an NPC to a player through a contextual menu
 published: true
-date: 2023-03-16T23:08:05.958Z
-tags: 
+date: 2026-03-14T00:00:00.000Z
+tags:
 editor: markdown
 dateCreated: 2023-03-16T22:25:00.061Z
 ---
 
 # giveMissionItems
 
-The **giveMissionItems** native AI script function allows a targeted NPC to give mission items to the targeting player.
+The **giveMissionItems** native AI script function adds a contextual menu entry to an NPC that allows a player to receive mission items from the NPC. When the player clicks the entry, the items are placed in their inventory and a user event is triggered on the callback group.
 
-A new entry will be added to the NPC contextual menu, allowing the player to receive the mission items from the NPC. Upon completion of the action, a user event with the ID `user_event_1` will be triggered on a specified NPC group, indicating that the player has received the mission items.
-
-> This function can only be called after the event "player\_target\_npc", and only works on an R2 shard for R2 plot items.
+> This function can only be called from a `player_target_npc` event handler. It only works on R2 shards for R2 plot items.
 {.is-warning}
 
 ## Syntax
 
 ```c
-()giveMissionItems(missionItems: s, missionText: s, groupToNotify: c) // giveMissionItems_ssc_
+()giveMissionItems(missionItems: s, missionText: s, groupToNotify: c)
 ```
 
 ## Arguments
 
-* **missionItems** *(string)*: The list of mission items to give, in the format "item1:qty1;item2:qty2;...".
-* **missionText** *(string)*: The text that will appear in the NPC contextual menu.
-* **groupToNotify** *(group)*: The NPC group that will receive the user event upon completion.
+* **missionItems** *(string)*: The items to give, in the format `"sheet_id:quantity;sheet_id:quantity;..."`. Example: `"reward_item.sitem:1"`
+* **missionText** *(string)*: The text that will appear in the NPC's contextual menu entry.
+* **groupToNotify** *(context)*: The NPC group that will receive user events when the items are given.
 
-## Examples
+## Item Format
 
-```c
-(@groupToNotify)group_name.context();
-()giveMissionItems("toto.sitem:2;tata.sitem:1;titi.sitem:3", "Mission text", @groupToNotify);
+Same format as [receiveMissionItems](/world_editor/ai_script/functions/receive_mission_items): semicolon-separated entries of `sheet_id:quantity`.
+
+```
+sheet_id_1:quantity_1;sheet_id_2:quantity_2
 ```
 
-This example code sets up the NPC contextual menu to give the player the mission items "toto.sitem:2", "tata.sitem:1", and "titi.sitem:3". Upon completion of the action, a user event will be triggered on the NPC group specified for notification.
+## Callback User Events
 
-## Notes
+| Event | When |
+| --- | --- |
+| `user_event_1` | The player has **received** the items from the NPC |
 
-If the mission items do not exist or are not in the correct format, the player will not receive the items, and a warning message will be displayed in the log.
+Unlike `receiveMissionItems`, there is no check for inventory space or item availability — the menu entry is always shown. If the items cannot be given (invalid sheet IDs, etc.), a warning is logged.
+
+## How It Works
+
+1. The NPC turns to face the player
+2. A `CReceiveItemRequestMsg` is sent to EGS with the item list
+3. EGS presents the contextual menu entry to the player
+4. When the player clicks the entry, items are created in the player's inventory
+5. `user_event_1` is triggered on the callback group
+
+## Example
+
+```c
+// In a player_target_npc event handler:
+(@myGroup)context();
+()giveMissionItems("quest_reward.sitem:1;bonus_item.sitem:2", "Receive your reward", @myGroup);
+```
+
+Handle the completion:
+
+```c
+// user_event_1: player received the items
+()npcSay(0, "say", "Here you go! Use them wisely.");
+```
+
+## See also
+
+* [receiveMissionItems](/world_editor/ai_script/functions/receive_mission_items) - Request items from a player (reverse direction)
+* [talkTo](/world_editor/ai_script/functions/talk_to) - Simple talk interaction without items
+* [giveReward](/world_editor/ai_script/functions/give_reward) - Give a Ring scenario reward (auto-generated from points)
+
+**Source:** `ryzom/server/src/ai_service/nf_grp_npc.cpp` (giveMissionItems_ssc_)
