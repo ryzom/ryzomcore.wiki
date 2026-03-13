@@ -12,13 +12,10 @@ dateCreated: 2020-11-15T23:25:22.912Z
 {.is-info}
 
 # Documentation WIP
+* [Tutorial Roadmap](tutorial_roadmap): **Planned tutorials and their status**
 * [Building Game Data](building_game_data): How to use the gamedata build pipeline
 * [3D Tile Algorithm](3d_tile_algorithm)
 * [Shard Commands](shard_commands)
-* [Tutorial NeL Part 1](tutorial_nel_1)
-* [Tutorial NeL Part 2](tutorial_nel_2)
-* [Tutorial NeL Part 3](tutorial_nel_3)
-* [Spinning Cube](spinning_cube)
 
 # Documentation Notes
 * [Section Summaries](section_summaries)
