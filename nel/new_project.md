@@ -10,9 +10,7 @@ dateCreated: 2023-03-24T10:12:17.136Z
 
 <!-- The overall goal of this tutorial is as follows. We'll add an initial stub main.cpp to the personal project folder that just includes NLMISC::CApplicationContext, and then configure the CMake with the project folder, tools, and samples enabled. Disable MFC, Qt, Ryzom, NeLNS, and Snowballs. Then explain step by step how to set up the NL3D driver to open up a blank window, and have a basic game loop stub, with some basic initialization and release mechanism. At the end show the complete source code of what should've been created by following the tutorial. -->
 
-A very minimal game application can be created that will print the text "**Hello, World!**" in the upper left of the screen.
-
-In this series of tutorials, we will guide you through setting up a personal **NeL** project, creating an initial main.cpp file, configuring CMake, and initializing the NeL driver to open up a blank window with a basic game loop. After that, you will learn how to create a simple text renderer, render the text, and position it on the screen.
+In this tutorial, we will set up a personal **NeL** project by creating an initial main.cpp file and configuring CMake. This gives you an empty project skeleton that the following tutorials will build upon.
 
 This tutorial assumes you've already succeeded in building the NeL source code [using Visual Studio on Windows](./compile_windows) or [using GCC on Linux](./compile_linux).
 

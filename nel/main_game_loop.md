@@ -49,7 +49,7 @@ CMyGame::CMyGame()
 	// Initialize the NeL driver, and other required components here
   
 	// Create the graphics driver
-	m_Driver = NL3D::UDriver::createDriver();
+	m_Driver = NL3D::UDriver::createDriver(0, NL3D::UDriver::OpenGl3);
 	if (!m_Driver)
 	{
 		nlerror("Failed to create driver");
@@ -60,9 +60,11 @@ CMyGame::CMyGame()
 	m_Driver->setDisplay(NL3D::UDriver::CMode(800, 600, 32));
 
 	// Set the window title
-	m_Driver->setWindowTitle(ucstring("My Game"));
+	m_Driver->setWindowTitle("My Game");
 }
 ```
+
+The first argument to `createDriver()` is a window icon (0 for default), and the second selects the rendering backend. `OpenGl3` is the recommended choice for modern systems.
 
 In the destructor, release any resources used.
 
@@ -211,7 +213,7 @@ CMyGame::CMyGame()
 	// Initialize the NeL driver, and other required components here
 
 	// Create the graphics driver
-	m_Driver = NL3D::UDriver::createDriver();
+	m_Driver = NL3D::UDriver::createDriver(0, NL3D::UDriver::OpenGl3);
 	if (!m_Driver)
 	{
 		nlerror("Failed to create driver");
@@ -225,7 +227,7 @@ CMyGame::CMyGame()
 	m_Driver->setDisplay(NL3D::UDriver::CMode(800, 600, 32));
 
 	// Set the window title
-	m_Driver->setWindowTitle(ucstring("My Game"));
+	m_Driver->setWindowTitle("My Game");
 }
 
 // Release game resources

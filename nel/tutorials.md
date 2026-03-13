@@ -1,9 +1,9 @@
 ---
 title: Tutorials
-description: 
+description:
 published: true
-date: 2023-03-26T20:25:15.586Z
-tags: 
+date: 2026-03-14T00:00:00.000Z
+tags:
 editor: markdown
 dateCreated: 2023-03-26T20:25:07.540Z
 ---
@@ -12,36 +12,46 @@ dateCreated: 2023-03-26T20:25:07.540Z
 
 ## Getting Started
 
-* [Compile NeL using Visual Studio on Windows](./compile_windows) 
+* [Compile NeL using Visual Studio on Windows](./compile_windows)
 * [Compile NeL using GCC on Linux](./compile_linux)
 * [Set up a new personal project](./new_project)
 * [Write a main game loop](./main_game_loop)
 * [Create a Hello World sample application](./hello_world)
-* [Play the Snowballs demo game](./snowballs)
 
 ## 3D Rendering
 
-> TODO: There are (old) tutorials already under the NeL documentation itself, link them here too.
+* [Draw 3D primitives and control the camera](./spinning_cube)
+* [Textures and alpha blending](./textures_blending)
+* [Loading and rendering 3D shapes](./scene_shapes)
+
+> TODO: Lighting with point lights, animation playback, particle systems.
 {.is-danger}
 
-> TODO: Draw a triangle, set up a scene and load and render a shape instance, scene clusters for rendering, ...
-{.is-danger}
+## Game Infrastructure
 
-## Sound
-
-> TODO: Play positioned sound, music, scene clusters for sound, ...
+> TODO: Config files and search paths, Georges data sheets, serialization, console commands.
 {.is-danger}
 
 ## Networking
 
-
-## Physics
-
-> TODO: Using PACS, integrating PhysX with NeL, ...
+> TODO: Client/server chat, creating a service, networked game prototype.
 {.is-danger}
 
-## LIGO
+## Sound
 
+> TODO: Playing sounds, music and ambient sound.
+{.is-danger}
 
-## Georges
+## Collision
 
+> TODO: PACS basics, landscape collision.
+{.is-danger}
+
+## World Building
+
+> TODO: Landscape rendering, clusters and portals, Ligo bricks.
+{.is-danger}
+
+## See also
+
+* [Play the Snowballs demo game](./snowballs)
