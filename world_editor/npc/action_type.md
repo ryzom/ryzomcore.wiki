@@ -95,4 +95,5 @@ Some actions are specific to Ryzom gameplay implementation.
 | spawn_dyn_group | [Spawn Dyn Group](spawn_dyn_group) | *(Not for production use)* |
 
 # See also
+* [NPC Event Types](/world_editor/npc/event_type) - Events that trigger these actions
 * [NPC Event Handler Action](/world_editor/class_doc/npc_event_handler_action)
