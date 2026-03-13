@@ -18,3 +18,4 @@ dateCreated: 2023-03-16T22:20:12.847Z
 * [AI Script](/world_editor/ai_script)
 * [AI Script Function Reference](/world_editor/ai_script/functions)
 * [NPC Logic Action Types](/world_editor/npc/action_type)
+* [NPC Event Types](/world_editor/npc/event_type)
