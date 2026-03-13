@@ -184,6 +184,7 @@ In the World Editor, you can create AI script templates using the script_rep and
 
 * [Code Action Type](/world_editor/npc/action_type/code)
 * [AI Script Function Reference](/world_editor/ai_script/functions)
+* [Phrase System Guide](/world_editor/ai_script/phrase_system) - How to send parameterized translated messages
 * [NPC Event Types](/world_editor/npc/event_type)
 * [NPC Logic Action Types](/world_editor/npc/action_type)
 * [NPC Event Handler Action](/world_editor/class_doc/npc_event_handler_action)

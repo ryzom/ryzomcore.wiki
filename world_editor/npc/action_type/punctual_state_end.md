@@ -10,7 +10,7 @@ dateCreated: 2023-03-16T22:32:36.050Z
 
 # punctual_state_end
 
-The **punctual_state_end** action eactivates the current punctual state and returns to the previously suspended positional state.
+The **punctual_state_end** action deactivates the current punctual state and returns to the previously suspended positional state.
 
 *This action has no parameters.*
 
