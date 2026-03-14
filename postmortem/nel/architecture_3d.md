@@ -86,21 +86,21 @@ After separating the hardware access from the lowest level NeL layer through the
 ```mermaid
 graph LR
     subgraph CMOT
-        direction TB
-        T1[ITraversal]
-        T2[ITraversal]
-        Tn[ITraversal ...]
+        T1[ITraversal 1]
+        T2[ITraversal 2]
     end
+    O1[IObs 1,1]
+    O2[IObs 1,2]
+    O3[IObs 2,1]
+    O4[IObs 2,2]
     subgraph Models
-        direction TB
-        M1[IModel]
-        M2[IModel]
-        Mn[IModel ...]
+        M1[IModel 1]
+        M2[IModel 2]
     end
-    T1 --- O1[IObs] --- M1
-    T1 --- O2[IObs] --- M2
-    T2 --- O3[IObs] --- M1
-    T2 --- O4[IObs] --- M2
+    T1 --- O1 --- M1
+    T1 --- O2 --- M2
+    T2 --- O3 --- M1
+    T2 --- O4 --- M2
 ```
 
 *The heart of the 3D library: The MOT — Model, Observer, Traversal.*
@@ -138,21 +138,15 @@ Loading from the hard drive, on the other hand, occurs in a completely separate 
 
 ```mermaid
 graph LR
-    subgraph "Display Loop"
-        R[Render] --> TX[Transfer textures<br/>RAM → VRAM]
+    subgraph DisplayLoop[Display Loop]
+        R[Render] --> TX[Transfer textures to VRAM]
     end
-    subgraph "Loading Loop"
+    subgraph LoadingLoop[Loading Loop]
         D[Load from disk] --> RAM[Store in RAM]
     end
-    subgraph Memory
-        DISK[(Disk)]
-        RAMM[RAM]
-        VRAMM[VRAM]
-    end
-    D --> DISK
-    RAM --> RAMM
-    TX --> VRAMM
-    RAMM -.-> TX
+    DISK[(Disk)] --> D
+    RAM -.-> TX
+    TX --> VRAM[VRAM]
 ```
 
 *Multi-threaded architecture: two parallel loops — rendering (with incremental texture upload to VRAM) and background loading from disk.*

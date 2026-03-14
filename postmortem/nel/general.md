@@ -104,11 +104,11 @@ Here are 2 pictures, one of Everquest and one of Ryzom:
 
 **EverQuest**: You see a beach, the dunes are very square and not at all natural. The trees are all the same and not very detailed. The buildings in the distance are very simplistic.
 
-![everquest.jpg](/postmortem/nel/everquest.jpg)
+![EverQuest screenshot showing a beach with blocky dunes, identical low-detail trees, and simplistic buildings](/postmortem/nel/everquest.jpg)
 
 **Ryzom**: The terrain is much more curved, we have a much more distant vision, the buildings are complex and the characters very detailed.
 
-![ryzom.jpg](/postmortem/nel/ryzom.jpg)
+![Ryzom screenshot showing curved terrain, long view distance, complex buildings, and detailed characters](/postmortem/nel/ryzom.jpg)
 
 # Problems to be solved
 
@@ -330,15 +330,15 @@ The various research projects have led to very positive results on audio environ
 
 water rendering, 
 
-![water_rendering.png](/postmortem/nel/water_rendering.png)
+![Ryzom water rendering showing reflective lake surface with surrounding landscape](/postmortem/nel/water_rendering.png)
 
 optimization of indoor visualization, 
 
-![indoor_visualization.png](/postmortem/nel/indoor_visualization.png)
+![Ryzom indoor scene with detailed lighting, furniture, and portal-based visibility](/postmortem/nel/indoor_visualization.png)
 
 and sky rendering.
 
-![sky_rendering.png](/postmortem/nel/sky_rendering.png)
+![Ryzom sky rendering with clouds, atmospheric lighting, and horizon](/postmortem/nel/sky_rendering.png)
 
 # Bibliography
 
