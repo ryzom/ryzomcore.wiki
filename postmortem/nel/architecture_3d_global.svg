@@ -48,10 +48,10 @@
   <!-- Arrows: GL/DX down to OS -->
   <line x1="140" y1="300" x2="160" y2="330" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
   <line x1="340" y1="300" x2="320" y2="330" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <!-- Operating System (taller to contain Drivers 3D) -->
-  <rect x="50" y="330" width="380" height="65" class="box" fill="#e8dcd0"/>
+  <!-- Operating System -->
+  <rect x="50" y="330" width="380" height="50" class="box" fill="#e8dcd0"/>
   <text x="240" y="349" class="label">Operating System (Windows, Linux, ...)</text>
-  <!-- 3D Drivers (overlapping bottom of OS box) -->
+  <!-- 3D Drivers (straddling bottom edge of OS box) -->
   <rect x="185" y="365" width="110" height="30" class="box" fill="#f0e0d0"/>
   <text x="240" y="380" class="label">3D Drivers</text>
   <!-- Arrow: Drivers down to Hardware -->

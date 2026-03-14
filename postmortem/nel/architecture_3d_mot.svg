@@ -28,19 +28,19 @@
   <text x="360" y="130" class="label">ITrav</text>
 
   <!-- Arrow: IModel up to CMOT, 90-degree corner (up then right) -->
-  <line x1="45" y1="110" x2="45" y2="30" stroke="#444" stroke-width="1.5"/>
-  <line x1="45" y1="30" x2="165" y2="30" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <text x="38" y="18" class="num" text-anchor="end">1</text>
+  <line x1="55" y1="110" x2="55" y2="24" stroke="#444" stroke-width="1.5"/>
+  <line x1="55" y1="24" x2="165" y2="24" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="48" y="18" class="num" text-anchor="end">1</text>
 
-  <!-- Arrow: CMOT down to IModel, 90-degree corner (down then left) -->
-  <line x1="175" y1="50" x2="75" y2="50" stroke="#444" stroke-width="1.5"/>
-  <line x1="75" y1="50" x2="75" y2="110" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <text x="82" y="97" class="num" text-anchor="start">n</text>
+  <!-- Arrow: CMOT down to IModel, 90-degree corner (left then down) -->
+  <line x1="165" y1="40" x2="85" y2="40" stroke="#444" stroke-width="1.5"/>
+  <line x1="85" y1="40" x2="85" y2="110" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="92" y="97" class="num" text-anchor="start">n</text>
 
   <!-- Arrow: CMOT right side down to ITrav, 90-degree corner (right then down) -->
-  <line x1="265" y1="35" x2="380" y2="35" stroke="#444" stroke-width="1.5"/>
-  <line x1="380" y1="35" x2="380" y2="110" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <text x="390" y="97" class="num" text-anchor="start">n</text>
+  <line x1="265" y1="40" x2="345" y2="40" stroke="#444" stroke-width="1.5"/>
+  <line x1="345" y1="40" x2="345" y2="110" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="338" y="97" class="num" text-anchor="end">n</text>
 
   <!-- IModel to IObs: top arrow, IObs sends to IModel (arrow goes left) -->
   <line x1="165" y1="123" x2="120" y2="123" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
