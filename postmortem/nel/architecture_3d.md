@@ -73,7 +73,7 @@ What links a Model and a Traversal is an Observer. There are as many Observers a
 
 This is a lot of Observers to store for each Model — flexibility comes at this price. Indeed, if we decide to add a Traversal (a processing step, e.g. ray tracing), we don't need to rewrite all the models. This can be very useful if, for example, we want to create a plugin-based library. We could dynamically add either a new model by writing all the required observers (or only the relevant/desired ones) for the data processing, or proceed in reverse.
 
-![Diagram showing six traversals (Hierarchy, Clipping, Animation, Equalizer, Lighting, Render) connected through a central Observers hub to six model types (Camera, Light, Skeleton, Mesh, Landscape, Particle System)](/postmortem/nel/architecture_3d_traversals.svg)
+![Diagram showing six traversals (Hierarchy, Clipping, Animation, Equalizer, Lighting, Render) connected through a central Observers hub to nine model types (Camera, Light, Skeleton, Facets, Multi-Res, LOD, Landscape, Particle, Water)](/postmortem/nel/architecture_3d_traversals.svg)
 
 *All the main traversals and models of the NeL 3D engine.*
 
@@ -105,5 +105,7 @@ The architecture of the NeL 3D engine is flexible and extensible. Unfortunately,
 The NeL 3D library takes a step forward by bringing together cutting-edge technologies in the field of 3D processing — in rendering as well as in lighting and clipping.
 
 # 7. Resources
+
+## 2001
 
 4 people for 1 year. 10 different machines.
