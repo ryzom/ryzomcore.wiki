@@ -2,10 +2,10 @@
 title: Patch Mesh Plugin Specification (2000)
 description: Specification for the 3ds Max patch editing plugin used for Ryzom landscape authoring
 published: true
-date: 2026-03-14T00:00:00.000Z
-tags:
+date: 2026-03-14T14:48:09.744Z
+tags: 
 editor: markdown
-dateCreated: 2026-03-14T00:00:00.000Z
+dateCreated: 2026-03-14T14:44:59.249Z
 ---
 
 > Translated from "fr 2000 3d spec_plug_patch" — the specification for the custom 3ds Max EditPatch plugin modification used for Ryzom landscape authoring.
@@ -53,9 +53,9 @@ Here is an example simulated with EditMesh summarizing everything that will be p
 
 ![Multiple patches of different sizes (labeled "Patch de taille 1", "Patch de taille 1/2", "Patch de taille 1/4") correctly bound together using the new subdivision method, with dotted lines showing the minimum subdivision mesh](/postmortem/nel/spec_plug_patch_final_result.jpg)
 
-It will still be possible to bind two or four patches on one edge (not three).
+- It will still be possible to bind two or four patches on one edge (not three).
 
-The two (or four) bound points will be distributed uniformly along the edge.
+- The two (or four) bound points will be distributed uniformly along the edge.
 
 The dotted lines show the minimum subdivision generated to visualize the object (level 0 subdivision).
 
