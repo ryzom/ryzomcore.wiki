@@ -194,9 +194,9 @@ Finally, to avoid texture pop problems at the transitions between different Far 
 
 ### Results
 
-![Ryzom terrain with annotated Far Texture quality at different distances, showing arches and water with fine tile grain](/postmortem/nel/terrain_tile_result.png)
-
 The method allows having very fine grain when close to the patch, while allowing a great diversity of that same grain, which is not possible with the methods used in Halo for example.
+
+![Ryzom terrain with annotated Far Texture quality at different distances, showing arches and water with fine tile grain](/postmortem/nel/terrain_tile_result.png)
 
 Far Textures take only 4 MB of VRAM. Tile texture memory depends only on the artists' needs.
 
@@ -206,7 +206,7 @@ The tiling method was retained and functions satisfactorily. The grain in tile m
 
 ### Resources
 
-Lionel — 2 months. Cyril — 2 months.
+Lionel — 2 months, on a PC. Cyril — 2 months, on a PC.
 
 ## 2002
 
@@ -248,7 +248,7 @@ The research result is a success. The visual contribution is satisfying compared
 
 ### Resources
 
-Lionel — 2 months.
+Lionel — 2 months, on a PC.
 
 ### iv. Spatial Geomorphing and Vertex Shaders
 
@@ -258,17 +258,21 @@ Eliminate the visual artifacts of triangle popping that appear during splits and
 
 ### Method
 
-ROAM performs temporal geomorphing on split vertices — when a vertex is created, it interpolates over time from its initial to final position. Our method is more accurate because it calculates the geomorph based on the error metric. Since this depends partly on the camera-triangle distance, the geomorph is only really visible when the camera moves. The result is more stable and accurate.
+ROAM performs temporal geomorphing on split vertices. When a vertex is created by a split, it does not immediately take its true value (derived from the heightmap in the case of ROAM). It is interpolated between its initial value at the middle of the triangle and its final value. This interpolation is done as a function of time.
 
-The problem is that this method is more expensive — nearly all triangles must be tested. The solution was to use the new vertex shader functions of GeForce 3-class graphics cards. These are small programs executed per-vertex by the GPU. This research was quite complex because the error metric formula had to be encoded within vertex shader limitations.
+Our method is more accurate because it calculates the geomorph based on the error metric. Since this depends partly on the camera-triangle distance, the geomorph is only really visible when the camera moves. The result is more stable and accurate.
 
-Since the formula is complicated due to the tile/far texture transition, many attempts were made. One approach was to process most triangles outside the transition zone with vertex shaders and the transition zone with CPU, but precision differences between shader and non-shader paths caused discontinuities, forcing abandonment of this approach.
+The problem with this method is that it is more expensive — nearly all triangles must be tested to determine whether they need to be geomorphed or not. The solution was to use the new vertex shader functions of GeForce 3-class graphics cards. These are small programs executed per-vertex that the GPU handles itself. This research was quite complex because the error metric formula had to be encoded within vertex shader limitations.
 
-The final method uses vertex shaders for all triangles. The error metric calculations in the transition zone were modified (using the apex rather than the barycenter for distance calculation) to be implementable as vertex shaders.
+Since the formula is complicated due to the tile/Far Texture transition, many attempts were made. Among these, one approach was to process most triangles outside the transition zone with vertex shaders and the transition zone with the CPU. The problem is that the graphics card does not handle data in exactly the same way with and without vertex shaders. Discontinuities between triangles appeared and this method had to be abandoned.
+
+The final method uses vertex shaders for all triangles. The error metric calculations in the transition zone were modified, while keeping the original objectives, to be implementable as vertex shaders. In particular, rather than using the barycenter of the triangle to calculate its distance from the camera, the apex (the midpoint of the side opposite the right angle of the triangle) is now used.
 
 ### Results
 
-The vertex shader implementation provides a 50% gain on rendering time. On cards without vertex shader support (like the GeForce 2 GTS), terrain rendering takes 50% additional time as the CPU performs geomorphing.
+The vertex shader implementation provides a 50% gain on rendering time. Indeed, the 3D card then handles most of the work needed for geomorphing.
+
+As not all 3D cards support vertex shaders (like the GeForce 2 GTS), terrain rendering takes 50% additional time on these cards, as the geomorph is performed by the CPU.
 
 ### Conclusion
 
@@ -276,7 +280,7 @@ This technique is used in the final system. It clearly brings an advantage over 
 
 ### Resources
 
-Lionel — 2 months.
+Lionel — 2 months, on a PC.
 
 # 6. Progress Made
 
