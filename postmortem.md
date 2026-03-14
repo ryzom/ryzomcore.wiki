@@ -20,7 +20,7 @@ dateCreated: 2022-02-19T02:03:32.509Z
 * fr dossier 2002 / Projet NeL - 3D - Amélioration rendu terrain REVIEWED
 * fr dossier 2002 / Projet NeL - 3D - Génération de grandes étendues de terrain
 * fr dossier 2001 / projet_3d_terrain
-* fr 2000 3d tile_algorithm
+* [Tile Placement Algorithm (2000)](nel/tile_algorithm)
 * en 2001 3d tile_bank
 * [Patch Mesh Plugin Specification (2000)](nel/spec_plug_patch)
 
