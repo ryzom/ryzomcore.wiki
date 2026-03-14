@@ -2,10 +2,10 @@
 title: Sky Rendering (2002)
 description: Postmortem of the NeL sky rendering system — skydome, dynamic clouds, celestial objects, weather, and sun occlusion queries
 published: true
-date: 2026-03-15T00:00:00.000Z
-tags:
+date: 2026-03-14T18:12:27.723Z
+tags: 
 editor: markdown
-dateCreated: 2026-03-15T00:00:00.000Z
+dateCreated: 2026-03-14T18:03:52.995Z
 ---
 
 > Translated from "fr dossier 2002 / Projet NeL - 3D - Rendu ciel REVIEWED".
