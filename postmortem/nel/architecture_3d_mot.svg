@@ -30,7 +30,7 @@
   <!-- Arrow: IModel up to CMOT, 90-degree corner (up then right) -->
   <line x1="55" y1="110" x2="55" y2="24" stroke="#444" stroke-width="1.5"/>
   <line x1="55" y1="24" x2="165" y2="24" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <text x="48" y="18" class="num" text-anchor="end">1</text>
+  <text x="155" y="18" class="num" text-anchor="end">1</text>
 
   <!-- Arrow: CMOT down to IModel, 90-degree corner (left then down) -->
   <line x1="165" y1="40" x2="85" y2="40" stroke="#444" stroke-width="1.5"/>
