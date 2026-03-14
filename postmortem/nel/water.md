@@ -74,11 +74,9 @@ To build a suitable geometric mesh, we make the assumption that waves at the wat
 
 In order to apply the propagation equation over large surfaces, we consider that waves far from the observer are not visible. Consequently, the height table represents only the immediate surroundings of the observer, and it is shifted according to the observer's movements. The heights of regions leaving the field of view are lost.
 
-*Mesh generation in the model's coordinate frame.*
+![Raycasting diagram showing rays cast from the observer through a grid onto the water surface, with mesh generation in the model's coordinate frame](/postmortem/nel/water_raycasting.svg)
 
-![Raycasting diagram showing rays cast from the observer through a grid onto the water surface](/postmortem/nel/water_raycasting.png)
-
-*Use of raycasting.*
+*Use of raycasting. Mesh generation in the model's coordinate frame.*
 
 This technique also guarantees a number of triangles proportional to the area occupied by the surface on screen. After computing the mesh for a given viewpoint, a vertex program (an OpenGL technique allowing arbitrary geometric calculations on mesh vertices to be performed directly by the 3D card) is used to calculate the reflection vector in order to obtain the texture coordinates for the environment texture.
 
