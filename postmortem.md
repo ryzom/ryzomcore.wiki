@@ -21,7 +21,7 @@ dateCreated: 2025-07-30T20:15:52.477Z
 * fr dossier 2002 / Projet NeL - 3D - Génération de grandes étendues de terrain
 * fr dossier 2001 / projet_3d_terrain
 * [Tile Placement Algorithm (2000)](nel/tile_algorithm)
-* en 2001 3d tile_bank
+* [Tile Banks (2001)](/landscape/tile_bank)
 * [Patch Mesh Plugin Specification (2000)](nel/spec_plug_patch)
 
 ### Water

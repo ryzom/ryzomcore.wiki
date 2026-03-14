@@ -12,7 +12,7 @@ A NeL tile bank is a binary file in which is stored bitmap filenames that are us
 
 Here is an overview of the tile bank:
 
-![tile_bank_html_70d0f5c5.png](/nel/tile_bank_html_70d0f5c5.png)
+![Tile bank structure: tilesets containing 128x128 and 256x256 bitmaps with diffuse, additive, and alpha channels](/nel/tile_bank_overview.png)
 
 # Tileset
 
@@ -35,11 +35,11 @@ Transition textures are used to make smooth tileset changes. To do this, we have
 
 Transition textures are bitmaps of 128x128 pixel with a third channel: an alpha channel. This channel is a grayscale bitmap. It is used to make the transition like this:
 
-![tile_bank_html_m2b842ebd.png](/nel/tile_bank_html_m2b842ebd.png)
+![Transition tile layers: grass tile, alpha mask, dirt tile, and the blended result](/nel/tile_bank_transition_layers.png)
 
 Here is the transitions set:
 
-![tile_bank_html_7f255931.jpg](/nel/tile_bank_html_7f255931.jpg)
+![All 48 transition alpha bitmaps arranged in a grid, orange is alpha 255 and black is alpha 0](/nel/tile_bank_48_transitions.jpg)
 
 This is the 48 alpha bitmaps you need to build your bank.
 
@@ -47,7 +47,7 @@ Orange pixels are alpha=255 and black pixels are alpha=0.
 
 In fact, you only need to draw 12 alpha bitmaps to fill this bank. The others are computed with a rotation. Here is the 12 alpha bitmaps you really need:
 
-![tile_bank_html_m637dd59a.jpg](/nel/tile_bank_html_m637dd59a.jpg)
+![The 12 unique alpha bitmaps needed, the remaining 36 are computed by rotation](/nel/tile_bank_12_transitions.jpg)
 
 The batchload function of tile_edit.exe load all the alpha transitions in one shot. To use the batchload function, the alpha bitmaps must have a name like wood_alpha00.tga, wood_alpha01.tga. The number of a transition tile is given by its position in the previous set. The first (left, top) is number 00, and so on, first to the right then to the bottom.
 
@@ -63,6 +63,6 @@ Each time you add a bitmap in tile_edit.exe, by drag and drop or with the “add
 * 256x256 bitmaps must have two times the 128x128 pixel column at left and right.
 * Two transitions with the same kind of border must have same pixel border. For exemple, check the transition n°0 right border and transition n°1 left border. They have the same type. So, the right pixel column of transition n°0 must be the same than the left pixel column of transition n°1.
 
-![tile_bank_html_3160d7fa.gif](/nel/tile_bank_html_3160d7fa.gif)
+![128x128 and 256x256 bitmap UV border rules showing duplicated edge pixels for bilinear filtering](/nel/tile_bank_uv_borders.gif)
 
 You can see in the above picture a 128x128 bitmap with its U and V pixel borders and a 256x256 bitmap with the double U and V pixel border.
