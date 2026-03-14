@@ -1,5 +1,5 @@
 ---
-title: Terrain Rendering (2001)
+title: Terrain Rendering (2001-2002)
 description: Postmortem of the NeL terrain rendering system — Bezier patch tessellation, tiling, noise displacement, and vertex shader geomorphing
 published: true
 date: 2026-03-14T00:00:00.000Z
@@ -8,7 +8,7 @@ editor: markdown
 dateCreated: 2026-03-14T00:00:00.000Z
 ---
 
-> Translated from "fr dossier 2001 / projet_3d_terrain" — the terrain rendering postmortem, covering the development of the Bezier patch tessellation system, tile texturing, noise displacement, and vertex shader geomorphing.
+> Translated from "fr dossier 2001 / projet_3d_terrain" and "fr dossier 2002 / Projet NeL - 3D - Amélioration rendu terrain REVIEWED". The 2002 version covers only the noise displacement and vertex shader work (sections iii and iv); the Bezier tessellation and tile texturing sections (i and ii) are from the 2001 version only.
 {.is-info}
 
 # 1. Introduction
@@ -99,7 +99,9 @@ In the case where an adaptive tessellation algorithm is chosen, the problems are
 
 # 5. Work Performed
 
-## i. Bezier Patch Tessellation
+## 2001
+
+### i. Bezier Patch Tessellation
 
 ### Goal
 
@@ -149,7 +151,7 @@ One disadvantage is tessellation memory size. Since the implicit heightmap struc
 
 Lionel — 4 months, on a PC.
 
-## ii. Tile Texturing and Far Textures
+### ii. Tile Texturing and Far Textures
 
 ### Goal
 
@@ -177,7 +179,9 @@ The grain in tile mode is ideal. However, some monotony is observed at great dis
 
 Lionel — 2 months. Cyril — 2 months.
 
-## iii. Noise Displacement Maps
+## 2002
+
+### iii. Noise Displacement Maps
 
 ### Goal
 
@@ -213,7 +217,7 @@ Most importantly, this system adds additional grain to the texture for patches 2
 
 Lionel — 2 months.
 
-## iv. Spatial Geomorphing and Vertex Shaders
+### iv. Spatial Geomorphing and Vertex Shaders
 
 ### Goal
 

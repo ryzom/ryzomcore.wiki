@@ -17,9 +17,8 @@ dateCreated: 2025-07-30T20:15:52.477Z
 * [Memory Usage Analysis (2000)](nel/memory_usage)
 
 ### Landscape
-* fr dossier 2002 / Projet NeL - 3D - Amélioration rendu terrain REVIEWED
+* [Terrain Rendering (2001-2002)](nel/terrain)
 * fr dossier 2002 / Projet NeL - 3D - Génération de grandes étendues de terrain
-* [Terrain Rendering (2001)](nel/terrain)
 * [Tile Placement Algorithm (2000)](nel/tile_algorithm)
 * [Tile Banks (2001)](/landscape/tile_bank)
 * [Patch Mesh Plugin Specification (2000)](nel/spec_plug_patch)
