@@ -2,7 +2,7 @@
 title: Missing Nevrax Docs
 description: 
 published: true
-date: 2023-03-16T22:57:31.107Z
+date: 2026-03-14T15:27:12.827Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-05T01:02:40.246Z
@@ -20,6 +20,9 @@ dateCreated: 2022-03-05T01:02:40.246Z
 
 # Articles
 http://www.gamasutra.com/view/feature/1421/propagation_of_visual_entity_.php
+- https://web.archive.org/web/20090509170822/http://www.gamasutra.com/view/feature/1421/propagation_of_visual_entity_.php?print=1
+- https://www.gamedeveloper.com/programming/propagation-of-visual-entity-properties-under-bandwidth-constraints
+
 https://web.archive.org/web/20050207195812/http://pc.ign.com/articles/522/522874p1.html
 
 # Magic Image Sources
