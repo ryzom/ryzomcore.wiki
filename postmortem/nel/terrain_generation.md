@@ -342,11 +342,7 @@ It is also necessary to find a method for having better control over the terrain
 
 All terrain bricks are converted to images. It is these images that will be manipulated in the editor, not the three-dimensional terrain.
 
-![A terrain brick seen from above showing cliff and grass transition](/postmortem/nel/terrain_gen_world_bricks_topdown_1.png)
-
-![A terrain brick seen from above showing sandy cliff edge](/postmortem/nel/terrain_gen_world_bricks_topdown_2.png)
-
-![A terrain brick seen from above showing desert plateau](/postmortem/nel/terrain_gen_world_bricks_topdown_3.png)
+![A terrain brick seen from above showing cliff and grass transition](/postmortem/nel/terrain_gen_world_bricks_topdown_1.png) ![A terrain brick seen from above showing sandy cliff edge](/postmortem/nel/terrain_gen_world_bricks_topdown_2.png) ![A terrain brick seen from above showing desert plateau](/postmortem/nel/terrain_gen_world_bricks_topdown_3.png)
 
 *Several bricks seen from above in two dimensions.*
 
@@ -371,6 +367,10 @@ Once the terrain is modeled in the two-dimensional editor, a tool generates the 
 ### Results
 
 This method was retained for production although it suffers from some drawbacks. The main problem comes from the fact that editing is done in two dimensions and it is difficult to properly perceive the overall terrain shape with a top-down view.
+
+### Conclusion
+
+This task allowed us to obtain the tool for building the large expanses of terrain needed for the game developed by Nevrax, Ryzom.
 
 ### Resources
 
