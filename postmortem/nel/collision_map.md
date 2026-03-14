@@ -84,11 +84,11 @@ Each node, associated with a sub-patch, represents an accessible zone. This rema
 
 Nuances must nevertheless be added to the accessible zone/obstacle model, since we introduced sensitivity to inclination, ceiling height, etc. Initially, we kept the raw subdivision when these parameters varied. For example, considering the inclination parameter in the following situation:
 
-<!-- Figure: patch subdivided into equal cells, colored green (less inclined) and orange (more inclined) separated by an inclination boundary curve, with node dots at each cell center — ODF shapes span multiple paragraph anchors, SVG reconstruction pending -->
+![Raw inclination subdivision with node dots at every cell center](/postmortem/nel/collision_map_svg_inclination_raw.svg)
 
 Using the fact that "those who can do more can do less," it suffices to keep the nodes corresponding to the less inclined zone, and to keep a global node on the more inclined zone, like this:
 
-<!-- Figure: refined subdivision — terminal nodes (filled) only for less-inclined cells, one non-terminal node (hollow) covering the entire more-inclined zone — ODF shapes span multiple paragraph anchors, SVG reconstruction pending -->
+![Refined subdivision with terminal and non-terminal nodes](/postmortem/nel/collision_map_svg_inclination_refined.svg)
 
 Note that the node corresponding to the more inclined zone extends over the entirety of the sub-patch. We defined a notion of terminal nodes and non-terminal nodes (for zones that can encompass other nodes). Thus, the deeper one descends in the sub-patch hierarchy, the less restrictive the inclination or height characteristics, but the smaller (in width) these zones become.
 
