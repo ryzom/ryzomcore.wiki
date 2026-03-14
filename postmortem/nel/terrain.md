@@ -99,6 +99,13 @@ In the case where an adaptive tessellation algorithm is chosen, the problems are
 
 # 5. Work Performed
 
+The following research tasks were performed:
+
+1. Geometry. ROAM-type tessellation on Bezier patches.
+2. Texturing. Tile principle, Far Texture.
+3. Geometry. Adding noise maps to add detail to Bezier patches.
+4. Geometry. Spatial geomorph and use of vertex programs.
+
 ## 2001
 
 ### i. Bezier Patch Tessellation
@@ -111,9 +118,11 @@ Render with as much detail as possible a terrain composed of complex structures,
 
 **Brute force triangle display**
 
-Initially, one research direction was to try rendering the terrain without a particular algorithm, i.e. brute force. Tests showed that the GeForce 2 GTS could display 16 million polygons per second using strip lists, AGP memory, and the latest OpenGL extensions (NVVertexArrayRange, NVFence). For a 10 ms computation time, one could thus have 160,000 possible polygons ahead. This equates to approximately displaying quads of 5x5 meters on average. This might be acceptable but the real problem lies in memory size. For a 4x4 km territory, approximately 50 MB would be needed just to store vertices. Since AGP memory is a restricted resource (approximately 16 MB), this solution is not feasible.
+Initially, one research direction was to try rendering the terrain without a particular algorithm, i.e. brute force. The primary advantage would have been that artists would have had complete freedom to render any complex structure. Tests showed that the GeForce 2 GTS could display 16 million polygons per second using strip lists, AGP memory, and the latest OpenGL extensions (NVVertexArrayRange, NVFence). For a 10 ms computation time, one could thus have 160,000 possible polygons ahead. This equates to approximately displaying quads of 5x5 meters on average. This might be acceptable but the real problem lies in memory size. For a 4x4 km territory, approximately 50 MB would be needed just to store vertices. Since AGP memory is a restricted resource (approximately 16 MB), this solution is not feasible.
 
-Grouping terrain into parcels (e.g. 80x80 m zones) for instancing was considered, but 3D card precision issues at parcel junctions (small screen-space holes) prevented this. CPU-side matrix transformation to avoid these holes would have required 26 ms of bandwidth just for vertex transfers, which is unacceptable.
+Grouping terrain into parcels (e.g. 80x80 m zones) for instancing was considered, which would have reduced the memory footprint. However, problems related to 3D card precision and the use of matrices to position instances prevented this technique. At parcel junctions, small holes appeared on screen due to the card's internal calculations.
+
+Another solution would have been to perform the matrix transformation (just a vector addition) on the CPU, precisely enough to avoid these holes. The parcel descriptions could then have been stored in RAM, copying only the needed instances to AGP each frame. This would have occupied only 4 MB of AGP memory. However, bandwidth was the problem here: at 150 MB/s, it would have taken 26 ms just to transfer these vertices (not counting the computation, which though light is significant for the number of vertices), which is unacceptable.
 
 The technical limitations and constraints of this method (maximum tessellation of 5x5 m, heavy instancing to avoid memory problems) led to its abandonment.
 
@@ -129,7 +138,7 @@ The idea of rectangular patches may seem odd (a 4-sided patch is a 4-sided patch
 
 ![Square and rectangular patch subdivision at levels 0, 1, and 2 showing how rectangular patches use a special tessellation pattern](/postmortem/nel/terrain_patch_subdiv.png)
 
-The Multiple Bind principle is used to refine geometry in certain places. 2 or 4 patches can be connected directly to a larger patch on one of its edges. The dotted lines show the actual tessellation used. To avoid holes between these connections, the larger patches are forced to subdivide enough for the tessellation to connect correctly.
+The Multiple Bind principle is used to refine geometry in certain places. 2 or 4 patches can be connected directly to a larger patch on one of its edges, as shown in the following figure. The dotted lines show the actual tessellation used. To avoid holes between these connections, the larger patches are forced to subdivide enough for the tessellation to connect correctly.
 
 ![Multiple patches of different sizes correctly bound together, with dotted lines showing tessellation](/postmortem/nel/terrain_multiple_bind.jpg)
 
@@ -169,19 +178,25 @@ Find a solution for varied textures with satisfying grain. Existing solutions do
 
 ### Method
 
-The final principle uses a tile system inspired by 2D top-down games. The terrain is divided into cells and each cell gets a particular fixed-size texture. An algorithm then automatically calculates transitions between different tile types.
+The final principle uses a tile system. The tile system principle is mainly inspired by 2D top-down games. The terrain is divided into cells and each cell gets a particular fixed-size texture. An algorithm then generally automatically calculates transitions between different tile types (e.g. for transitioning from dirt to grass).
 
-The challenge is that the terrain is not divided into fixed-size cells — the tessellation is variable. The solution combines global texture and tile techniques at the patch level. The artist defines a tile count per patch. Generally a tile is 2x2 m, so a 16x16 m patch has 8x8 tiles.
+In our case, the entire problem lies in the fact that the terrain is not divided into fixed-size cells. The tessellation is variable and this principle cannot be trivially applied.
 
-Since a patch at its lowest level has only 2 triangles, tiles cannot be applied directly. The solution uses Far Textures. Beyond a distance of ~50 m, the patch switches to a single coarse texture (32x32 pixels) representing the general tile appearance. Below this distance, tessellation is forced to the tile level (128 triangles for 8x8 tiles).
+The solution combines global texture and tile techniques at the patch level. The artist defines a tile count per patch. Generally a tile is 2x2 m, so a 16x16 m patch has 8x8 tiles (only powers of 2 are possible). It is through this that the artist specifies whether a patch is rectangular or not (a patch of 8x4 tiles is rectangular).
+
+Since a patch of 8x8 tiles at its lowest level is tessellated to only 2 triangles, it is not possible to apply tiles directly. The solution uses Far Textures. Beyond a certain camera distance, typically 50 meters, the patch switches to Far Texture mode. At that point, a single coarse texture (32x32 pixels) is applied representing the general tile appearance. Below this distance, tessellation is forced to the tile level, i.e. all triangles must be split to reach tile size (in our case the patch is defined with 8x8x2 = 128 triangles, as soon as it appears below 50 meters).
 
 The error metric formula for deciding splits and merges is therefore made more complex to integrate this parameter. Additionally, a special transition in the formula is applied over a distance of 20 meters to avoid additional pops.
 
-This system alone is not sufficient to limit memory problems — the Far Texture at full resolution would take 32 MB of VRAM. The solution is to repeat the detail degradation principle: the Far Texture degrades further at 200 m (16x16 pixels) and 400 m (8x8 pixels). Alpha blending transitions smooth the changes between levels and between tile/far modes.
+This system alone is not sufficient to limit memory problems. The Far Texture size is such that it would take 32 MB of VRAM. The solution is to repeat the detail degradation principle starting at 200 meters and again at 400 meters. At 200 meters, the Far Texture is defined with only 16x16 pixels for a patch of 8x8 tiles. At 400 meters, the Far Texture is defined with only 8x8 pixels for a patch of 8x8 tiles.
+
+Finally, to avoid texture pop problems at the transitions between different Far Texture levels and at the transition to tile mode, an alpha blending transition is performed.
 
 ### Results
 
 ![Ryzom tile texturing showing fine grain close-up with diverse terrain materials](/postmortem/nel/terrain_tile_result.jpg)
+
+The method allows having very fine grain when close to the patch, while allowing a great diversity of that same grain, which is not possible with the methods used in Halo for example.
 
 Far Textures take only 4 MB of VRAM. Tile texture memory depends only on the artists' needs.
 
@@ -217,13 +232,13 @@ Since noise maps may differ between adjacent tiles, the maps are interpolated wh
 
 The left image shows displacement maps \[Lee\] without correction — note the undesirable triangle intersection and "seam" effect. The right image shows the corrected result.
 
-![Before and after noise displacement: left shows triangle intersections and seam artifacts, right shows smooth corrected result](/postmortem/nel/terrain_noise_before_after.png)
+![Before and after noise displacement: left shows triangle intersections and seam artifacts, right shows smooth corrected result](/postmortem/nel/terrain_noise_before_after.jpg)
 
 Although smoothing on edges corrects the tessellation, patch discontinuity constraints impose a strong limitation on the maximum amplitude of the noise. Perturbations of approximately ±1 meter can be applied, allowing gullies or streams to be carved into a patch.
 
 Most importantly, this system adds additional grain to the texture for patches 200 meters or more away. As shown below, the Far Texture is less monotonous with noise. The left image has no lighting (to illustrate the difference), the right has lighting with noise.
 
-![Terrain without lighting showing monotone far texture (left) vs terrain with lighting where noise breaks the monotony (right)](/postmortem/nel/terrain_noise_texture.jpg)
+![Terrain without lighting showing monotone far texture (left) vs terrain with lighting where noise breaks the monotony (right)](/postmortem/nel/terrain_noise_texture.png)
 
 *Note the Bezier patch arch on the right side of this screenshot.*
 
