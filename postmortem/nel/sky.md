@@ -2,7 +2,7 @@
 title: Sky Rendering (2002)
 description: Postmortem of the NeL sky rendering system — skydome, dynamic clouds, celestial objects, weather, and sun occlusion queries
 published: true
-date: 2026-03-14T18:12:27.723Z
+date: 2026-03-14T18:21:29.139Z
 tags: 
 editor: markdown
 dateCreated: 2026-03-14T18:03:52.995Z
@@ -103,20 +103,38 @@ The skydome material uses 4 textures:
 - **Two textures for star rendering**: The first texture contains a star pattern that repeats multiple times over the skydome to maintain a certain fineness. To prevent the texture repetition from being visible, a macro mask texture is used to hide stars in certain regions of the dome, thus breaking the periodicity of the texture.
 - A **texture to represent the solar halo**. It has an appearance similar to the analytical results obtained in \[3\], but is created by an artist.
 
-```mermaid
-graph TD
-    A[Star Texture] --> M1(("*"))
-    B[Mask Texture] --> M1
-    M1 --> M2(("*"))
-    C[Star Visibility Constant] --> M2
-    M2 --> P1(("+"))
-    H[Horizon-Zenith Gradient] --> P1
-    E[Solar Halo] --> M3(("*"))
-    F[Sun Visibility] --> M3
-    M3 --> P2(("+"))
-    P1 --> P2
-    P2 --> L[Final Result]
-```
+@startuml
+skinparam rectangleBorderColor black
+skinparam rectangleBackgroundColor white
+skinparam componentBorderColor black
+skinparam componentBackgroundColor #eee
+
+rectangle "Star Texture" as A
+rectangle "Mask Texture" as B
+rectangle "Star Visibility\nConstant" as C
+rectangle "Horizon-Zenith\nGradient" as H
+rectangle "Solar Halo" as E
+rectangle "Sun Visibility" as F
+rectangle "**Final Result**" as L
+
+component "  *  " as M1
+component "  *  " as M2
+component "  +  " as P1
+component "  *  " as M3
+component "  +  " as P2
+
+A -down-> M1
+B -down-> M1
+M1 -down-> M2
+C -down-> M2
+M2 -down-> P1
+H -down-> P1
+E -down-> M3
+F -down-> M3
+P1 -down-> P2
+M3 -down-> P2
+P2 -down-> L
+@enduml
 
 *Fixed-function pipeline usage for skydome rendering.*
 
