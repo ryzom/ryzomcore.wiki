@@ -127,17 +127,50 @@ Both modes are currently broken:
 
 4. **No visible breakage**: Character and guild persistence continued working through the completely independent BS-based PDR save path (`CPlayerManager::savePlayerCharRecurs()` → `BsiGlobal`). The PDS delta logging and LAS queries silently stopped working.
 
+# Why PDS Matters
+
+The current BS/PDR persistence path works for saving and loading game state, but PDS provided capabilities that are lost without it:
+
+## Change History (Audit Trail)
+
+PDS tracks **individual column changes with timestamps**. Every time `CGuildPD::setMoney()` is called, that single update is logged with the tick it happened. This gives GMs the ability to answer questions like "when exactly did this guild lose 500,000 dappers?" or "what happened to this player's items between 3pm and 4pm?" With the current BS/PDR system, each save overwrites the previous file — there is no change history. External scripts (like PDSS's `daily_script.sh`) can archive snapshots to `IncrementalBackupDirectory`, but investigating a player complaint would require diffing two full binary blobs — if a matching snapshot even exists.
+
+## LAS Queries
+
+The [Log Analyser Service](/server#other-services) (LAS) was the consumer of PDS delta logs. It opens a web TCP socket and accepts queries from a web administration interface. Queries run in background threads and return paginated, filterable results. Available query commands:
+
+| Command | Description |
+| --- | --- |
+| `displayLogs [shard:]<dbId> <startdate> [enddate]` | Show all changes in a time range |
+| `searchEId [shard:]<dbId> <entityId> <startdate> [enddate]` | Find all changes involving a specific entity |
+| `searchEIds [shard:]<dbId> <eid> [eid...] - <startdate> [enddate]` | Search for multiple entities |
+| `searchString [shard:]<dbId> <string> <startdate> [enddate]` | Search for a string in change logs |
+| `searchValueByEId [shard:]<dbId> <entityId> <valuePath> <startdate> [enddate]` | Track a specific column value for an entity over time |
+| `displayDescription [shard:]<dbId>` | Show the database schema |
+| `displayTableDescription [shard:]<dbId> <tableName>` | Show a specific table's columns |
+
+Date format: `YYYY.MM.DD.hh.mm[.ss]` or relative like `-24h`, `-7d`, `+1h`.
+
+LAS loads the XML database description (generated alongside the delta logs) to decode column types and display human-readable output. Each shard has its own PDS log directory (configured via `PDRootDirectory`), so queries are per-shard. In the Nevrax deployment, LAS ran as master/slave pairs on the PD backup machines.
+
+## Incremental I/O
+
+With PDS, only changed columns are persisted each tick — not full character blobs. For a shard with thousands of simultaneous players, this is significantly less I/O than periodically re-serializing entire character states.
+
+## Structured Access for Analytics
+
+[PDSS](/server/pdss) currently scans full PDR character blobs for batch analytics, requiring deserialization of the entire character to extract any field. PDS column storage would enable more efficient targeted queries.
+
 # Restoring PDS
 
-To restore PDS functionality, the minimal fix would be to rewire the local logging path to use `BsiGlobal` (or `Bsi`) instead of the removed `_PDBsi`. This would restore the delta log files that LAS depends on, without needing to run the PDS server. The commented-out code in `pd_lib.cpp` lines 620-703 shows exactly what needs to be reconnected.
+To restore the delta log writing (for LAS queries), the minimal fix would be to rewire the local logging path in `pd_lib.cpp` (lines 620-703) to use `BsiGlobal` or the shard-dependent `Bsi` instead of the removed `_PDBsi`. Since BS is now domain-wide with per-shard subdirectories via `SaveFilesDirectory`, a dedicated PD backup pair is no longer needed — the logs would go through the same BS as everything else.
 
 Full restoration of the PDS server mode would additionally require:
 - Calling `usePDS()` from EGS/IOS init (possibly gated by a config variable)
-- Configuring a PDS service instance in the shard
-- Optionally restoring the dedicated PD Backup Service pair
+- Configuring a PDS service instance — this would need to be domain-level since BS storage is now unifier-wide, unlike the original per-shard PDS design
 
 # See also
 
 * [Server Reference](/server) — All shard services
-* [PDSS — PD Support Service](pdss) — Batch analytics that reads PDS/PDR data
+* [PDSS — PD Support Service](/server/pdss) — Batch analytics that reads PDS/PDR data
 * [Backup Service](/server#domain-unifier-services) — The BS-based persistence that replaced PDS in practice

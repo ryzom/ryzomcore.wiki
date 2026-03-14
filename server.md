@@ -83,7 +83,7 @@ Both roles use the same binary with different StartCommands and config. `DontUse
 | Service | Description |
 | --- | --- |
 | **MOS** — Monitor Service | Debug entity viewer. TCP server streaming entity positions from the mirror to external monitor clients for a real-time overhead view. MySQL login auth. |
-| **LAS** — Log Analyser Service | Log query engine. Runs analysis queries against PDS delta logs in background threads, returns paginated results. Configured with `PDRootDirectory` pointing at PDS backup data. In the original Nevrax deployment, ran as master/slave pairs with one LAS instance per shard. Currently non-functional since PDS is disabled. |
+| **LAS** — Log Analyser Service | Query engine for [PDS](pds) delta logs. Web TCP interface for searching entity changes by ID, date range, or string. Ran as master/slave pairs at Nevrax; currently non-functional since PDS is disabled. |
 | [**PDS** — Persistent Data Service](pds) | Typed column-store database for guilds, missions, and fame. Was running at Nevrax with a dedicated BS pair; broken during the Shard Unifier transition when `_PDBsi` was removed. Code-generated `*_pd.h` classes still run in EGS as in-memory data structures, but persistence now goes through the separate BS-based PDR save path. |
 | **EVS** — Entity View Service | Debug entity data viewer. Network interface to query entity information from the mirror. |
 | **GUS** — General Utilities Service | Generic module host. Empty service shell that loads modules via singleton registry. Short name configurable. |
