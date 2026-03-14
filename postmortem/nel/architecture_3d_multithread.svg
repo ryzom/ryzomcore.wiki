@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="440" viewBox="0 0 420 440">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="460" viewBox="0 0 400 460">
   <defs>
     <style>
       text { font-family: Arial, Helvetica, sans-serif; fill: #222; }
-      .box { stroke: #444; stroke-width: 1.5; }
-      .thickbox { stroke: #222; stroke-width: 2.5; }
+      .box { stroke: #444; stroke-width: 1.5; rx: 4; }
       .label { font-size: 14px; text-anchor: middle; dominant-baseline: central; }
       .smalllabel { font-size: 12px; text-anchor: middle; dominant-baseline: central; }
     </style>
@@ -16,57 +15,67 @@
   </defs>
 
   <!-- VRAM box at top -->
-  <rect x="70" y="15" width="120" height="40" class="box" fill="#fff"/>
-  <text x="130" y="35" class="label" font-weight="bold">VRAM</text>
+  <rect x="60" y="10" width="120" height="40" class="box" fill="#e8e0f0"/>
+  <text x="120" y="30" class="label" font-weight="bold">VRAM</text>
 
   <!-- Display Loop oval -->
-  <ellipse cx="130" cy="110" rx="90" ry="35" fill="#fff" stroke="#444" stroke-width="1.5"/>
-  <text x="130" y="104" class="label">Display</text>
-  <text x="130" y="122" class="label">Loop</text>
+  <ellipse cx="120" cy="105" rx="85" ry="35" fill="#d0dce8" stroke="#444" stroke-width="1.5"/>
+  <text x="120" y="99" class="label">Display</text>
+  <text x="120" y="117" class="label">Loop</text>
 
-  <!-- Arrow: Display Loop up to VRAM -->
-  <line x1="140" y1="75" x2="140" y2="55" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-
-  <!-- RAM box in middle, split into O | RAM | T -->
-  <rect x="55" y="175" width="150" height="40" class="box" fill="#fff"/>
-  <text x="80" y="195" class="smalllabel">O</text>
-  <line x1="100" y1="175" x2="100" y2="215" stroke="#444" stroke-width="1"/>
-  <text x="130" y="195" class="smalllabel">RAM</text>
-  <line x1="160" y1="175" x2="160" y2="215" stroke="#444" stroke-width="1"/>
-  <text x="180" y="195" class="smalllabel">T</text>
-
-  <!-- Arrow: Display Loop reads from O side of RAM -->
-  <line x1="80" y1="175" x2="100" y2="145" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <!-- Arrow: Display Loop reads from T side and uploads to VRAM -->
-  <line x1="180" y1="175" x2="160" y2="145" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- RAM box, split O | RAM | T -->
+  <rect x="45" y="180" width="150" height="40" class="box" fill="#f0f0f0"/>
+  <text x="72" y="200" class="smalllabel">O</text>
+  <line x1="95" y1="180" x2="95" y2="220" stroke="#444" stroke-width="1"/>
+  <text x="120" y="200" class="smalllabel">RAM</text>
+  <line x1="145" y1="180" x2="145" y2="220" stroke="#444" stroke-width="1"/>
+  <text x="168" y="200" class="smalllabel">T</text>
 
   <!-- Loading Loop oval -->
-  <ellipse cx="130" cy="280" rx="90" ry="35" fill="#fff" stroke="#444" stroke-width="1.5"/>
-  <text x="130" y="274" class="label">Loading</text>
-  <text x="130" y="292" class="label">Loop</text>
+  <ellipse cx="120" cy="290" rx="85" ry="35" fill="#d0e8d0" stroke="#444" stroke-width="1.5"/>
+  <text x="120" y="284" class="label">Loading</text>
+  <text x="120" y="302" class="label">Loop</text>
 
-  <!-- Arrows: Loading Loop up to RAM, RAM down to Loading Loop -->
-  <line x1="110" y1="245" x2="110" y2="215" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <line x1="150" y1="215" x2="150" y2="245" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- Disk box at bottom -->
+  <rect x="30" y="365" width="180" height="55" class="box" fill="#e8dcd0"/>
+  <text x="120" y="410" class="smalllabel">Hard Disk</text>
+  <rect x="40" y="370" width="75" height="30" class="box" fill="#fff"/>
+  <text x="78" y="385" class="smalllabel">Objects</text>
+  <rect x="125" y="370" width="75" height="30" class="box" fill="#fff"/>
+  <text x="163" y="385" class="smalllabel">Textures</text>
 
-  <!-- Disk box at bottom, split into Objects | Textures -->
-  <rect x="35" y="345" width="190" height="50" class="box" fill="#fff"/>
-  <text x="130" y="390" class="smalllabel">Hard Disk</text>
-  <rect x="45" y="350" width="80" height="30" class="box" fill="#fff"/>
-  <text x="85" y="365" class="smalllabel">Objects</text>
-  <rect x="135" y="350" width="80" height="30" class="box" fill="#fff"/>
-  <text x="175" y="365" class="smalllabel">Textures</text>
+  <!-- PATH: T column goes Disk(Textures) -> up through Loading Loop -> RAM(T) -> up through Display Loop -> VRAM -->
+  <!-- Disk up to loading loop entry -->
+  <line x1="155" y1="365" x2="155" y2="325" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- Through loading loop, bend right then up -->
+  <path d="M 155 325 L 160 290 L 155 255" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- Loading loop exit up to RAM(T) -->
+  <line x1="155" y1="255" x2="155" y2="220" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- RAM(T) up to display loop entry -->
+  <line x1="155" y1="180" x2="155" y2="140" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- Through display loop, bend right then up -->
+  <path d="M 155 140 L 160 105 L 150 70" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- Display loop exit up to VRAM -->
+  <line x1="150" y1="70" x2="145" y2="50" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
 
-  <!-- Arrows: Disk up to Loading Loop -->
-  <line x1="110" y1="345" x2="110" y2="315" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <line x1="150" y1="345" x2="150" y2="315" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- PATH: O column goes Disk(Objects) -> up through Loading Loop -> RAM(O) -> up to Display Loop (stops there, no VRAM) -->
+  <!-- Disk up to loading loop entry -->
+  <line x1="85" y1="365" x2="85" y2="325" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- Through loading loop, bend left then up -->
+  <path d="M 85 325 L 80 290 L 85 255" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- Loading loop exit up to RAM(O) -->
+  <line x1="85" y1="255" x2="85" y2="220" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- RAM(O) up to display loop -->
+  <line x1="85" y1="180" x2="85" y2="140" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- Through display loop, bend left then up (consumed by rendering, not uploaded to VRAM) -->
+  <path d="M 85 140 L 80 105 L 85 70" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
 
-  <!-- "2 parallel tasks" box on the right -->
-  <rect x="280" y="155" width="120" height="60" class="thickbox" fill="#fff"/>
-  <text x="340" y="175" class="label" font-weight="bold">2 parallel</text>
-  <text x="340" y="195" class="label" font-weight="bold">tasks</text>
+  <!-- "2 parallel tasks" box -->
+  <rect x="250" y="170" width="130" height="55" fill="#fff" stroke="#222" stroke-width="2.5" rx="4"/>
+  <text x="315" y="190" class="label" font-weight="bold">2 parallel</text>
+  <text x="315" y="210" class="label" font-weight="bold">tasks</text>
 
-  <!-- Thick arrows from "2 parallel tasks" to the two loops -->
-  <line x1="290" y1="155" x2="195" y2="110" stroke="#222" stroke-width="3" marker-end="url(#ahbig)"/>
-  <line x1="290" y1="215" x2="195" y2="275" stroke="#222" stroke-width="3" marker-end="url(#ahbig)"/>
+  <!-- Thick arrows pointing to the two loops -->
+  <line x1="265" y1="170" x2="180" y2="115" stroke="#222" stroke-width="3" marker-end="url(#ahbig)"/>
+  <line x1="265" y1="225" x2="180" y2="280" stroke="#222" stroke-width="3" marker-end="url(#ahbig)"/>
 </svg>
