@@ -27,7 +27,7 @@ Before examining the considered solutions, the 3D world representation must be i
 
 *An example with 4 edge-to-edge patches.*
 
-For greater modeling flexibility, patches can be rectangular and can have 1, 2, or 4 neighbors on each edge.
+For greater modeling flexibility, patches can be rectangular and can have 1, 2, or 4 neighbors on each edge. We can therefore construct a surface:
 
 ## 1.2. Considered Solutions
 
@@ -35,7 +35,7 @@ For greater modeling flexibility, patches can be rectangular and can have 1, 2, 
 
 We first studied the solution proposed by Joseph O'Rourke in *Computational Geometry in C*. Here we must examine the movement of a robot from point A to point B, on a plane cluttered with obstacles.
 
-The algorithm proposed by O'Rourke is to compute the visibility graph (including points A and B), and to find the shortest path from A to B.
+The algorithm proposed by O'Rourke is to compute the visibility graph (including points A and B), and to find the shortest path from A to B. In the previous case, we obtain the following result:
 
 Applied to the 3D problem, we use the *tessellation* of patches — the discretization of patches into triangles. It suffices to subdivide the patches into triangles, then compute the visibility graph between all triangle vertices.
 
@@ -67,17 +67,17 @@ This system has the advantage of being hierarchical (and thus easily analyzable)
 
 ![A terrain parcel in normal rendering](/postmortem/nel/collision_map_terrain_render.png)
 
-*A terrain parcel in normal rendering (left) and the same parcel showing the patch subdivision view (right).*
+*A terrain parcel in normal rendering (left) and the same parcel from the point of view of patch subdivision (right).*
 
 Each node, associated with a sub-patch, represents an accessible zone. This remains somewhat vague, as we have not yet specified what is meant by zone. We chose cylindrical zones, as this is the model best suited to a human morphology (we rejected the sphere, which induces too many degrees of freedom relative to walking on the ground). The nodes therefore carry cylinder height/width information. We added to this a surface inclination value (such that only creatures capable of climbing can scale vertical or even overhanging walls). Here, the cylinder width calculation is done directly by examining neighbors and "holes" in the surface. For storage reasons inherent to the AI part, these values are kept in a discretized form — the information is stored on 3 or 4 bits, rather than 32.
 
 #### 1.2.3.2. Model Refinement
 
-Nuances must be added to the accessible zone/obstacle model, since we introduced sensitivity to inclination, ceiling height, etc. Initially, we kept the raw subdivision when these parameters varied. For example, considering the inclination parameter:
+Nuances must nevertheless be added to the accessible zone/obstacle model, since we introduced sensitivity to inclination, ceiling height, etc. Initially, we kept the raw subdivision when these parameters varied. For example, considering the inclination parameter in the following situation:
 
-Using the principle that "those who can do more can do less," it suffices to keep the nodes corresponding to the less inclined zone, and to keep a global node on the more inclined zone. Note that the node corresponding to the more inclined zone extends over the entirety of the sub-patch.
+Using the fact that "those who can do more can do less," it suffices to keep the nodes corresponding to the less inclined zone, and to keep a global node on the more inclined zone, like this:
 
-We defined a notion of terminal nodes and non-terminal nodes (for zones that can encompass other nodes). Thus, the deeper one descends in the sub-patch hierarchy, the less restrictive the inclination or height characteristics, but the smaller (in width) these zones become.
+Note that the node corresponding to the more inclined zone extends over the entirety of the sub-patch. We defined a notion of terminal nodes and non-terminal nodes (for zones that can encompass other nodes). Thus, the deeper one descends in the sub-patch hierarchy, the less restrictive the inclination or height characteristics, but the smaller (in width) these zones become.
 
 #### 1.2.3.3. Cylinder Inclination Calculation
 
@@ -100,6 +100,8 @@ The cylinder width is calculated by recursively traversing neighboring patches, 
 Once the surface subdivision into sub-patches and node creation are complete, the algorithm links nodes to each other, taking advantage of the hierarchical structure of sub-patches. It would not be wise to link a node to all its neighbors (i.e. a node associated with a sub-patch p to all nodes associated with sub-patches neighboring p), as this would generate too many arcs, many of which would be redundant with an arc from a "parent" node. We therefore chose to link a node A to one of its neighbors B only if B is less restrictive (in terms of inclination and height) than A (still following the principle that "those who can do more can do less"). Note that arcs are always bidirectional to avoid sink zones, which one can enter but cannot exit.
 
 It appeared that during modeling, Bezier surfaces can interpenetrate — environment elements modeled as patches embed directly into the ground. The corresponding nodes must nevertheless be linked, to allow agents to pass the obstacle as a simple terrain feature. Thus, each patch with "holes" is marked, and a reference to the patches generating these "holes" is kept. It then suffices to link each sub-patch missing a neighbor on an edge to the best sub-patch generating the hole.
+
+The example below illustrates the results obtained. In the left figure, we observe that the sub-patch subdivision is interrupted due to the protrusion rising from the ground, and in the right figure, we can see that the links have been recomposed between the ground and the protrusion, at the level of the intersection:
 
 ![A terrain parcel traversed by a scenery element — green patches are horizontal, yellow are vertical, red are inverted](/postmortem/nel/collision_map_interpenetrating.png) ![The same parcel showing recomposed links between ground and protrusion](/postmortem/nel/collision_map_interpenetrating_links.png)
 
