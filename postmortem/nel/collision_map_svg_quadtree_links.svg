@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <style>
+    text { font-family: sans-serif; font-size: 11px; fill: #333; }
+    .accessible { fill: #CCFFCC; stroke: black; stroke-width: 0.8; }
+    .inaccessible { fill: #FFCC99; stroke: black; stroke-width: 0.8; }
+    .outline { fill: none; stroke: black; stroke-width: 1.5; }
+    .obstacle-curve { fill: none; stroke: #c00; stroke-width: 2; }
+    .link { stroke: #06c; stroke-width: 1.5; }
+    .node { fill: #000; }
+    .label { font-size: 11px; text-anchor: middle; }
+  </style>
+
+  <!-- Title -->
+  <text x="200" y="20" text-anchor="middle" font-size="13" font-weight="bold">Quadtree — graph node links</text>
+
+  <!-- Same subdivision as quadtree_subdiv -->
+  <!-- Top-left quadrant -->
+  <rect class="accessible" x="40" y="40" width="160" height="160"/>
+  <!-- Bottom-right quadrant -->
+  <rect class="accessible" x="200" y="200" width="160" height="160"/>
+  <!-- Top-right quadrant subdivided -->
+  <rect class="accessible" x="200" y="40" width="80" height="80"/>
+  <rect class="inaccessible" x="280" y="40" width="80" height="80"/>
+  <rect class="accessible" x="200" y="120" width="40" height="40"/>
+  <rect class="inaccessible" x="240" y="120" width="40" height="40"/>
+  <rect class="accessible" x="200" y="160" width="40" height="40"/>
+  <rect class="accessible" x="240" y="160" width="40" height="40"/>
+  <rect class="inaccessible" x="280" y="120" width="80" height="80"/>
+  <!-- Bottom-left quadrant subdivided -->
+  <rect class="accessible" x="40" y="200" width="80" height="80"/>
+  <rect class="accessible" x="120" y="200" width="40" height="40"/>
+  <rect class="inaccessible" x="160" y="200" width="40" height="40"/>
+  <rect class="accessible" x="120" y="240" width="40" height="40"/>
+  <rect class="accessible" x="160" y="240" width="40" height="40"/>
+  <rect class="accessible" x="40" y="280" width="80" height="80"/>
+  <rect class="accessible" x="120" y="280" width="80" height="80"/>
+
+  <!-- Obstacle curve -->
+  <path class="obstacle-curve" d="M360,50 C320,100 290,130 260,150 C230,170 190,210 175,225 C160,240 50,350 40,360"/>
+
+  <!-- Outer boundary -->
+  <rect class="outline" x="40" y="40" width="320" height="320"/>
+
+  <!-- Graph nodes (center of each accessible sub-patch) -->
+  <!-- TL large -->
+  <circle class="node" cx="120" cy="120" r="4"/>
+  <!-- TR top-left -->
+  <circle class="node" cx="240" cy="80" r="4"/>
+  <!-- TR bottom-left subdivided accessible cells -->
+  <circle class="node" cx="220" cy="140" r="3"/>
+  <circle class="node" cx="220" cy="180" r="3"/>
+  <circle class="node" cx="260" cy="180" r="3"/>
+  <!-- BL top-left -->
+  <circle class="node" cx="80" cy="240" r="4"/>
+  <!-- BL top-right subdivided -->
+  <circle class="node" cx="140" cy="220" r="3"/>
+  <circle class="node" cx="140" cy="260" r="3"/>
+  <circle class="node" cx="180" cy="260" r="3"/>
+  <!-- BL bottom-left -->
+  <circle class="node" cx="80" cy="320" r="4"/>
+  <!-- BL bottom-right -->
+  <circle class="node" cx="160" cy="320" r="4"/>
+  <!-- BR large -->
+  <circle class="node" cx="280" cy="280" r="4"/>
+
+  <!-- Links between adjacent accessible nodes -->
+  <!-- TL to TR top-left -->
+  <line class="link" x1="120" y1="120" x2="240" y2="80"/>
+  <!-- TL to TR fine cells -->
+  <line class="link" x1="120" y1="120" x2="220" y2="140"/>
+  <line class="link" x1="120" y1="120" x2="220" y2="180"/>
+  <!-- TL to BL top-left -->
+  <line class="link" x1="120" y1="120" x2="80" y2="240"/>
+  <!-- TL to BL fine cells -->
+  <line class="link" x1="120" y1="120" x2="140" y2="220"/>
+  <!-- TR top-left to TR fine -->
+  <line class="link" x1="240" y1="80" x2="220" y2="140"/>
+  <!-- TR fine cells among themselves -->
+  <line class="link" x1="220" y1="140" x2="220" y2="180"/>
+  <line class="link" x1="220" y1="180" x2="260" y2="180"/>
+  <!-- TR fine to BR -->
+  <line class="link" x1="260" y1="180" x2="280" y2="280"/>
+  <line class="link" x1="220" y1="180" x2="280" y2="280"/>
+  <!-- BL fine cells -->
+  <line class="link" x1="80" y1="240" x2="140" y2="220"/>
+  <line class="link" x1="140" y1="220" x2="140" y2="260"/>
+  <line class="link" x1="140" y1="260" x2="180" y2="260"/>
+  <!-- BL to BL bottom -->
+  <line class="link" x1="80" y1="240" x2="80" y2="320"/>
+  <line class="link" x1="80" y1="320" x2="160" y2="320"/>
+  <line class="link" x1="140" y1="260" x2="160" y2="320"/>
+  <!-- BL fine to BR -->
+  <line class="link" x1="180" y1="260" x2="280" y2="280"/>
+  <line class="link" x1="160" y1="320" x2="280" y2="280"/>
+</svg>

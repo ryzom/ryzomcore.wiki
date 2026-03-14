@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <style>
+    text { font-family: sans-serif; font-size: 12px; }
+    .obstacle { fill: #ddd; stroke: #444; stroke-width: 1.5; }
+    .point { font-size: 14px; font-weight: bold; fill: #000; }
+    .marker { font-size: 16px; font-weight: bold; fill: #c00; }
+  </style>
+
+  <!-- Title -->
+  <text x="240" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Obstacle plane with points A and B</text>
+
+  <!-- Background plane -->
+  <rect x="20" y="40" width="440" height="290" fill="#f8f8f8" stroke="#bbb" stroke-width="1"/>
+
+  <!-- Obstacle 1: pentagon-like shape (left) -->
+  <polygon class="obstacle" points="100,120 160,90 200,130 180,200 110,190"/>
+
+  <!-- Obstacle 2: complex polygon (right) -->
+  <polygon class="obstacle" points="270,100 340,80 380,110 370,170 390,220 340,260 280,240 260,180 250,140"/>
+
+  <!-- Point A (left side) -->
+  <circle cx="55" cy="180" r="5" fill="#000"/>
+  <text class="point" x="42" y="175">A</text>
+
+  <!-- Point B (right side) -->
+  <circle cx="430" cy="150" r="5" fill="#000"/>
+  <text class="point" x="435" y="148">B</text>
+
+  <!-- Obstacle vertex markers (X) -->
+  <text class="marker" x="95" y="124">x</text>
+  <text class="marker" x="155" y="94">x</text>
+  <text class="marker" x="195" y="134">x</text>
+  <text class="marker" x="175" y="204">x</text>
+  <text class="marker" x="105" y="194">x</text>
+
+  <text class="marker" x="265" y="104">x</text>
+  <text class="marker" x="335" y="84">x</text>
+  <text class="marker" x="375" y="114">x</text>
+  <text class="marker" x="365" y="174">x</text>
+  <text class="marker" x="385" y="224">x</text>
+  <text class="marker" x="335" y="264">x</text>
+  <text class="marker" x="275" y="244">x</text>
+  <text class="marker" x="255" y="184">x</text>
+  <text class="marker" x="245" y="144">x</text>
+</svg>
