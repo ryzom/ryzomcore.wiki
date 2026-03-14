@@ -29,17 +29,23 @@ Before examining the considered solutions, the 3D world representation must be i
 
 For greater modeling flexibility, patches can be rectangular and can have 1, 2, or 4 neighbors on each edge. We can therefore construct a surface:
 
+<!-- Figure: diagram showing how patches with 1, 2, or 4 neighbors on each edge can be assembled into a surface — embedded as an inline diagram in the original document, no image file available. -->
+
 ## 1.2. Considered Solutions
 
 ### 1.2.1. Visibility Graph
 
-We first studied the solution proposed by Joseph O'Rourke in *Computational Geometry in C*. Here we must examine the movement of a robot from point A to point B, on a plane cluttered with obstacles.
+We first studied the solution proposed by Joseph O'Rourke in *Computational Geometry in C*. Here we must examine the movement of a robot from point A to point B, on a plane cluttered with obstacles:
+
+<!-- Figure: diagram of a plane with obstacles and points A and B — embedded as an inline diagram in the original document, no image file available. -->
 
 The algorithm proposed by O'Rourke is to compute the visibility graph (including points A and B), and to find the shortest path from A to B. In the previous case, we obtain the following result:
 
+<!-- Figure: visibility graph showing the shortest path from A to B around obstacles — embedded as an inline diagram in the original document, no image file available. -->
+
 Applied to the 3D problem, we use the *tessellation* of patches — the discretization of patches into triangles. It suffices to subdivide the patches into triangles, then compute the visibility graph between all triangle vertices.
 
-![Visibility graph computed on a tessellated patch surface](/postmortem/nel/collision_map_visibility.png)
+<!-- Figure: tessellation of the previous 4-patch example into triangles — embedded as an inline diagram in the original document, no image file available. -->
 
 *The tessellation of the previous example.*
 
@@ -49,6 +55,8 @@ However, such a solution generates an enormous number of arcs (on the order of n
 
 Another simple approach consists of dividing the ground into a sheet of convex polygons, and performing a vertical extrusion such that the resulting prism is completely empty. The space has been discretized into prisms.
 
+![Prism discretization of the terrain surface](/postmortem/nel/collision_map_prisms.png)
+
 Here again, we had problems, on one hand due to surface folding (and thus overlapping prisms), and on the other hand due to prism positioning — the problem remains of knowing where to place prisms to reproduce the terrain configuration (surface meshing problem).
 
 ### 1.2.3. Hierarchical Patch Subdivision
@@ -57,15 +65,15 @@ Here again, we had problems, on one hand due to surface folding (and thus overla
 
 We therefore chose an intermediate method, making use of the terrain's patch structure. Each patch is subdivided according to a quadtree of sub-patches, each representing an accessible zone. If a zone is covered by an obstacle, then the patch subdivision follows the obstacle's contour (up to a certain precision).
 
+<!-- Figure: quadtree subdivision diagram showing accessible (green) and inaccessible (red) zones within a patch — embedded as an inline diagram in the original document, no image file available. -->
+
 Each terminal sub-patch is associated with a node in the graph, and it then suffices to connect this node with the nodes of neighboring terminal sub-patches.
 
-![Quadtree subdivision of patches into accessible sub-patches with graph nodes linked to neighbors](/postmortem/nel/collision_map_quadtree.png)
-
-*Quadtree subdivision of patches. Green zones are accessible, red zones are inaccessible. Terminal sub-patches become graph nodes linked to their neighbors.*
+<!-- Figure: graph node linking diagram showing terminal sub-patch nodes connected to their neighbors — embedded as an inline diagram in the original document, no image file available. -->
 
 This system has the advantage of being hierarchical (and thus easily analyzable), of generating detail only where necessary (cliff edges, rocks...), and of building upon the patch structure that is also used by the 3D engine. However, this method has the disadvantage of being less precise and of potentially blocking access to some accessible zones. Nevertheless, we judged this method interesting and sufficiently configurable (maximum depth of quadtrees) to be able to control the total number of nodes. This method also allows (as we will see later) taking into account terrain specificities such as ground inclination, maximum "ceiling" height, etc.
 
-![A terrain parcel in normal rendering](/postmortem/nel/collision_map_terrain_render.png)
+![A terrain parcel in normal rendering](/postmortem/nel/collision_map_terrain_render.png) ![The same parcel from the point of view of patch subdivision](/postmortem/nel/collision_map_terrain_subdiv.png)
 
 *A terrain parcel in normal rendering (left) and the same parcel from the point of view of patch subdivision (right).*
 
@@ -75,7 +83,11 @@ Each node, associated with a sub-patch, represents an accessible zone. This rema
 
 Nuances must nevertheless be added to the accessible zone/obstacle model, since we introduced sensitivity to inclination, ceiling height, etc. Initially, we kept the raw subdivision when these parameters varied. For example, considering the inclination parameter in the following situation:
 
+<!-- Figure: diagram showing raw quadtree subdivision with two zones of different inclination — embedded as an inline diagram in the original document, no image file available. -->
+
 Using the fact that "those who can do more can do less," it suffices to keep the nodes corresponding to the less inclined zone, and to keep a global node on the more inclined zone, like this:
+
+<!-- Figure: diagram showing refined subdivision with terminal nodes for the less inclined zone and a single non-terminal node covering the more inclined zone — embedded as an inline diagram in the original document, no image file available. -->
 
 Note that the node corresponding to the more inclined zone extends over the entirety of the sub-patch. We defined a notion of terminal nodes and non-terminal nodes (for zones that can encompass other nodes). Thus, the deeper one descends in the sub-patch hierarchy, the less restrictive the inclination or height characteristics, but the smaller (in width) these zones become.
 
@@ -134,4 +146,4 @@ For this purpose, we implemented a save system including the sub-patch hierarchy
 
 ![Graph computation example showing ground arcs in green/yellow/red, spatial arcs in violet, and ground-to-space arcs in blue](/postmortem/nel/collision_map_graph_arcs.png)
 
-*An example of graph computation. Green, yellow, and red arcs are ground arcs; violet arcs are spatial arcs; blue arcs link the ground to the airspace.*
+*An example of graph computation, the same parcel but seen from another angle. Green, yellow, and red arcs are ground arcs; violet arcs are spatial arcs; blue arcs link the ground to the airspace.*
