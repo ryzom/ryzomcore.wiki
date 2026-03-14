@@ -17,7 +17,7 @@ Nevrax specializes in the development of massively multiplayer online video game
 
 In 2001, Nevrax developed an innovative technology for representing terrain in three dimensions.
 
-![Terrain created with the technology developed by Nevrax](/postmortem/nel/terrain_gen_image1.png)
+![Terrain created with the technology developed by Nevrax](/postmortem/nel/terrain_gen_nevrax_terrain.png)
 
 *Terrain created with the technology developed by Nevrax.*
 
@@ -51,23 +51,23 @@ A massively multiplayer game also includes cities. It is necessary for the solut
 
 A commonly used method is to represent the terrain using a two-dimensional isometric view. The terrain is divided into equally sized cells.
 
-![The terrain editor of the game Starcraft](/postmortem/nel/terrain_gen_image2.png)
+![The terrain editor of the game Starcraft](/postmortem/nel/terrain_gen_starcraft_editor.png)
 
 *The terrain editor of the game Starcraft.*
 
 A set of terrain bricks is used to dress the grid. The bricks are arranged in sets, like 'plain', 'plateau', 'marsh', etc.
 
-![Brick set selector in Starcraft](/postmortem/nel/terrain_gen_image3.png)
+![Brick set selector in Starcraft](/postmortem/nel/terrain_gen_starcraft_brickset.png)
 
 *Brick set selector in Starcraft.*
 
 Once a brick set has been chosen, it is possible to 'paint' the terrain with the mouse. Each terrain cell is assigned a randomly chosen brick from the previously selected set. When the user clicks on the terrain grid, a brick is placed. If they move the mouse, bricks are placed along the path drawn by the mouse. A uniform expanse is obtained very quickly.
 
-![Painting terrain with bricks in Starcraft](/postmortem/nel/terrain_gen_image4.png)
+![Painting terrain with bricks in Starcraft](/postmortem/nel/terrain_gen_starcraft_painting.png)
 
 The user can then change brick sets and continue painting. The software automatically handles the transitions between the two brick sets. The brick sets are used to differentiate the heights of the game plateau. A large terrain is thus obtained, varied in form, by reusing a maximum of graphical material.
 
-![A finalized Starcraft terrain](/postmortem/nel/terrain_gen_image5.jpeg)
+![A finalized Starcraft terrain](/postmortem/nel/terrain_gen_starcraft_final.jpg)
 
 *A finalized Starcraft terrain.*
 
@@ -81,39 +81,39 @@ To be able to transition from brick set A to brick set B, it is necessary to bui
 
 The simplest method consists of building three types of transition bricks. With these three bricks, it is possible to transition from brick set A to brick set B in all circumstances. The disadvantage of this method is that it produces terrain with rounded and monotonous shapes.
 
-![The three basic transition bricks](/postmortem/nel/terrain_gen_image10.png)
+![The three basic transition bricks](/postmortem/nel/terrain_gen_3_transition_bricks.png)
 
 *The three basic transition bricks.*
 
-![The three basic bricks placed on terrain](/postmortem/nel/terrain_gen_image11.png)
+![The three basic bricks placed on terrain](/postmortem/nel/terrain_gen_3_transitions_placed.png)
 
 *The three basic bricks placed on terrain.*
 
 A more sophisticated method uses nine types of transitions. Instead of the border between brick sets being at 50% of the edge, it can now be at 33% or 66%. The terrain placement software will randomly choose 33% or 66% during placement. This triples the number of bricks needed to solve all cases, but terrain shape gains in diversity.
 
-![The nine basic bricks placed on terrain](/postmortem/nel/terrain_gen_image12.png)
+![The nine basic bricks placed on terrain](/postmortem/nel/terrain_gen_9_transitions_placed.png)
 
 *The nine basic transition bricks placed on terrain.*
 
-![The nine basic bricks placed on terrain, alternate view](/postmortem/nel/terrain_gen_image13.png)
+![The nine basic bricks placed on terrain, alternate view](/postmortem/nel/terrain_gen_9_transitions_alt.png)
 
 *The nine basic bricks placed on terrain.*
 
 This method has been successfully implemented in many games like Warcraft, Starcraft, Diablo, and also Ultima Online for online games. It allows building large game surfaces in record time. Unfortunately, this method generates two-dimensional terrain. Nevrax is looking for a method adapted to its three-dimensional terrain display technology.
 
-![Warcraft II](/postmortem/nel/terrain_gen_image14.png)
+![Warcraft II](/postmortem/nel/terrain_gen_warcraft2.png)
 
 *Warcraft II.*
 
-![Starcraft](/postmortem/nel/terrain_gen_image15.png)
+![Starcraft](/postmortem/nel/terrain_gen_starcraft_game.png)
 
 *Starcraft.*
 
-![Diablo 2](/postmortem/nel/terrain_gen_image16.png)
+![Diablo 2](/postmortem/nel/terrain_gen_diablo2.png)
 
 *Diablo 2.*
 
-![Ultima Online](/postmortem/nel/terrain_gen_image17.png)
+![Ultima Online](/postmortem/nel/terrain_gen_ultima_online.png)
 
 *Ultima Online.*
 
@@ -121,29 +121,29 @@ This method has been successfully implemented in many games like Warcraft, Starc
 
 Another popular method for modeling large terrain surfaces is the displacement texture. This method consists of drawing a large image whose pixel color indicates the desired terrain height. Modeling a landscape amounts to drawing its topology from above.
 
-![Image intensity affects terrain height](/postmortem/nel/terrain_gen_image18.png)
+![Image intensity affects terrain height](/postmortem/nel/terrain_gen_heightmap_intensity.png)
 
 *The intensity of a point in the image affects the height of the terrain.*
 
-![The terrain corresponding to the heightmap above](/postmortem/nel/terrain_gen_image19.png)
+![The terrain corresponding to the heightmap above](/postmortem/nel/terrain_gen_heightmap_terrain.png)
 
 *The terrain corresponding to the image above.*
 
 It is generally possible to specify the terrain texture to use based on position or altitude (grass, snow, desert, sea).
 
-![Editing texture based on altitude](/postmortem/nel/terrain_gen_image20.png)
+![Editing texture based on altitude](/postmortem/nel/terrain_gen_heightmap_altitude_texture.png)
 
 *Editing the texture based on altitude.*
 
 In the game, the display software generates a polygon grid around the player and deforms it in height using the displacement texture. The grid is adaptively subdivided at each movement using an algorithm of the type developed by Hoppe \[Hoppe1\].
 
-![Example of a deformed grid](/postmortem/nel/terrain_gen_image21.png)
+![Example of a deformed grid](/postmortem/nel/terrain_gen_heightmap_grid.png)
 
 *Example of a deformed grid.*
 
 It is also possible to randomly generate the displacement texture using fractal algorithms — the landscapes are then quasi-infinite in size, but terrain control becomes very difficult, which is problematic for a game since it is necessary to master the game space to place interactive elements.
 
-![Fractal terrain](/postmortem/nel/terrain_gen_image22.png)
+![Fractal terrain](/postmortem/nel/terrain_gen_fractal_terrain.png)
 
 *Fractal terrain.*
 
@@ -151,11 +151,11 @@ It is quick to build large amounts of three-dimensional terrain using displaceme
 
 This technique is used in many games, like Star Wars Galaxies and EverQuest 2.
 
-![Star Wars Galaxies](/postmortem/nel/terrain_gen_image23.png)
+![Star Wars Galaxies](/postmortem/nel/terrain_gen_swg.png)
 
 *Star Wars Galaxies.*
 
-![EverQuest 2](/postmortem/nel/terrain_gen_image24.png)
+![EverQuest 2](/postmortem/nel/terrain_gen_eq2.png)
 
 *EverQuest 2.*
 
@@ -190,11 +190,11 @@ Bricks in the same set must be geometrically compatible.
 
 The textures at the edges of bricks must be compatible to avoid visible color discontinuities between two bricks.
 
-![Example of two 3D bricks with color discontinuities](/postmortem/nel/terrain_gen_image25.jpeg)
+![Example of two 3D bricks with color discontinuities](/postmortem/nel/terrain_gen_3d_color_discontinuity.jpg)
 
 *Example of two 3D bricks with color discontinuities.*
 
-![Example of two 3D bricks without color discontinuities](/postmortem/nel/terrain_gen_image26.jpeg)
+![Example of two 3D bricks without color discontinuities](/postmortem/nel/terrain_gen_3d_color_continuous.jpg)
 
 *Example of two 3D bricks without color discontinuities.*
 
@@ -204,11 +204,11 @@ The first problem to solve is therefore finding a way to build bricks with such 
 
 Once placed side by side, the three-dimensional edges composing the bricks must have exactly the same structure so they can be joined without visible holes.
 
-![Example of 3D transition bricks with a bad geometric join](/postmortem/nel/terrain_gen_image27.png)
+![Example of 3D transition bricks with a bad geometric join](/postmortem/nel/terrain_gen_3d_bad_geom_join.png)
 
 *Example of 3D transition bricks with a bad geometric join.*
 
-![Example of 3D transition bricks with a good geometric join](/postmortem/nel/terrain_gen_image28.png)
+![Example of 3D transition bricks with a good geometric join](/postmortem/nel/terrain_gen_3d_good_geom_join.png)
 
 *Example of 3D transition bricks with a good geometric join.*
 
@@ -236,25 +236,25 @@ Develop a brick editor respecting the geometric constraints in three dimensions.
 
 To create a brick set, a template must first be modeled for the bricks of this set. The template will then be used to validate the color constraints.
 
-![A new template](/postmortem/nel/terrain_gen_image29.png)
+![A new template](/postmortem/nel/terrain_gen_editor_new_template.png)
 
 *A new template.*
 
 The user can display four ghost copies of the template that are placed around the original template. The ghost copies are references to the template, meaning they always have the same structure as the original template.
 
-![A template with ghost copies](/postmortem/nel/terrain_gen_image30.png)
+![A template with ghost copies](/postmortem/nel/terrain_gen_editor_ghost_copies.png)
 
 *A template with ghost copies.*
 
 The user then only needs to modify the template's color. Automatically, the references update and show the user the constraints to respect.
 
-![A brick with ghost copies in the painting tool](/postmortem/nel/terrain_gen_image31.png)
+![A brick with ghost copies in the painting tool](/postmortem/nel/terrain_gen_editor_paint_ghosts.png)
 
 *A brick with ghost copies in the painting tool.*
 
 The user can then create a first brick. The tool generates the brick by copying the brick set template. The user can modify it as desired. They can also paint it while checking with the template's ghost copies that the color constraints are respected.
 
-![Example of a finalized brick](/postmortem/nel/terrain_gen_image32.png)
+![Example of a finalized brick](/postmortem/nel/terrain_gen_editor_finalized_brick.png)
 
 *Example of a finalized brick.*
 
@@ -276,35 +276,35 @@ Develop a brick editor respecting the three-dimensional geometric constraints fo
 
 To create a transition brick set between two brick sets, a template must first be modeled for the nine bricks of this set. The templates will then be used to validate the color and geometry constraints. The tool generates nine basic zones.
 
-![Nine new transition bricks](/postmortem/nel/terrain_gen_image33.png)
+![Nine new transition bricks](/postmortem/nel/terrain_gen_transition_9_new.png)
 
 *Nine new transition bricks.*
 
 The user can quickly display one of the transition bricks, then display the four ghost copies of the respective templates that are placed around the selected brick's template.
 
-![Transition brick with ghost zones in initial position](/postmortem/nel/terrain_gen_image34.png)
+![Transition brick with ghost zones in initial position](/postmortem/nel/terrain_gen_transition_ghost_initial.png)
 
 *Transition brick with ghost zones in initial position.*
 
 The user must first model the transition edges. To do this, they move the points of the zone's grid. The templates placed around update automatically. The user can easily verify that the geometry respects the constraints.
 
-![Several steps in the creation of a transition brick](/postmortem/nel/terrain_gen_image35.png)
+![Several steps in the creation of a transition brick](/postmortem/nel/terrain_gen_transition_creation_steps.png)
 
 *Several steps in the creation of a transition brick.*
 
-![The finalized transition brick](/postmortem/nel/terrain_gen_image36.png)
+![The finalized transition brick](/postmortem/nel/terrain_gen_transition_finalized.png)
 
 *The finalized transition brick.*
 
 As in the previous task, the user can modify the zone's color.
 
-![The transition brick with two ghost copies in the painting tool](/postmortem/nel/terrain_gen_image37.png)
+![The transition brick with two ghost copies in the painting tool](/postmortem/nel/terrain_gen_transition_paint_ghosts.png)
 
 *The transition brick with two ghost copies in the painting tool.*
 
 The user can then create a first brick. The tool generates the brick by copying the brick set template. The user can modify it as desired.
 
-![A second "traversable" version of a transition brick](/postmortem/nel/terrain_gen_image38.png)
+![A second "traversable" version of a transition brick](/postmortem/nel/terrain_gen_transition_traversable.png)
 
 *A second "traversable" version of a transition brick.*
 
@@ -328,19 +328,19 @@ It is also necessary to find a method for having better control over the terrain
 
 All terrain bricks are converted to images. It is these images that will be manipulated in the editor, not the three-dimensional terrain.
 
-![Several bricks seen from above in 2D](/postmortem/nel/terrain_gen_image39.png)
+![Several bricks seen from above in 2D](/postmortem/nel/terrain_gen_world_bricks_topdown.png)
 
 *Several bricks seen from above in two dimensions.*
 
 Each brick is associated with a brick set name like 'set = plateau', 'set = canyon', 'set = valley' but also other parameters like 'generic = true/false', 'village = true/false', etc. The user selects the bricks they want to use by composing these expressions in a logical relation.
 
-![The brick selector](/postmortem/nel/terrain_gen_image40.png)
+![The brick selector](/postmortem/nel/terrain_gen_world_brick_selector.png)
 
 *The brick selector.*
 
 Then, when painting, bricks are randomly chosen from the subset selected.
 
-![Several bricks placed randomly](/postmortem/nel/terrain_gen_image41.png)
+![Several bricks placed randomly](/postmortem/nel/terrain_gen_world_random_placed.png)
 
 *Several bricks placed randomly.*
 
@@ -348,7 +348,7 @@ The user can also select the border type (33% or 66%) for each transition brick 
 
 Once the terrain is modeled in the two-dimensional editor, a tool generates the three-dimensional version displayable by the game software.
 
-![The generated 3D terrain from the 2D brick layout](/postmortem/nel/terrain_gen_image42.png)
+![The generated 3D terrain from the 2D brick layout](/postmortem/nel/terrain_gen_world_3d_result.png)
 
 ### Results
 
