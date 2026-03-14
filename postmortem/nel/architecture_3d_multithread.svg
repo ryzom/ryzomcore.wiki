@@ -1,67 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460" height="300" viewBox="0 0 460 300">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="440" viewBox="0 0 420 440">
   <defs>
     <style>
       text { font-family: Arial, Helvetica, sans-serif; fill: #222; }
-      .box { stroke: #444; stroke-width: 1.5; rx: 4; }
-      .line { stroke: #444; stroke-width: 1.5; }
-      .arrow { stroke: #444; stroke-width: 1.5; marker-end: url(#arrowhead); }
-      .dash { stroke: #888; stroke-width: 1.5; stroke-dasharray: 6,3; }
-      .header { font-size: 14px; text-anchor: middle; dominant-baseline: central; font-weight: bold; }
-      .label { font-size: 12px; text-anchor: middle; dominant-baseline: central; }
-      .small { font-size: 11px; text-anchor: middle; dominant-baseline: central; fill: #666; }
+      .box { stroke: #444; stroke-width: 1.5; }
+      .thickbox { stroke: #222; stroke-width: 2.5; }
+      .label { font-size: 14px; text-anchor: middle; dominant-baseline: central; }
+      .smalllabel { font-size: 12px; text-anchor: middle; dominant-baseline: central; }
     </style>
-    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
       <polygon points="0 0, 8 3, 0 6" fill="#444"/>
     </marker>
+    <marker id="ahbig" markerWidth="12" markerHeight="9" refX="12" refY="4.5" orient="auto">
+      <polygon points="0 0, 12 4.5, 0 9" fill="#222"/>
+    </marker>
   </defs>
-  <!-- Title -->
-  <text x="230" y="20" class="header">2 parallel tasks</text>
-  <!-- Display Loop box -->
-  <rect x="20" y="40" width="200" height="120" class="box" fill="#e8e0f0" stroke-dasharray="6,3"/>
-  <text x="120" y="58" class="header">Display Loop</text>
-  <!-- Render -->
-  <rect x="35" y="72" width="80" height="35" class="box" fill="#d0dce8"/>
-  <text x="75" y="90" class="label">Render</text>
-  <!-- Transfer textures -->
-  <rect x="125" y="72" width="80" height="35" class="box" fill="#d0dce8"/>
-  <text x="165" y="84" class="label">Transfer</text>
-  <text x="165" y="98" class="label">Textures</text>
-  <!-- Arrow render to transfer -->
-  <line x1="115" y1="90" x2="125" y2="90" class="arrow"/>
-  <!-- Circular arrow back -->
-  <path d="M 165 107 L 165 130 L 75 130 L 75 107" fill="none" class="arrow"/>
-  <!-- Loading Loop box -->
-  <rect x="240" y="40" width="200" height="120" class="box" fill="#e0f0e0" stroke-dasharray="6,3"/>
-  <text x="340" y="58" class="header">Loading Loop</text>
-  <!-- Load from disk -->
-  <rect x="255" y="72" width="80" height="35" class="box" fill="#d0e8d0"/>
-  <text x="295" y="84" class="label">Load from</text>
-  <text x="295" y="98" class="label">Disk</text>
-  <!-- Store in RAM -->
-  <rect x="345" y="72" width="80" height="35" class="box" fill="#d0e8d0"/>
-  <text x="385" y="84" class="label">Store in</text>
-  <text x="385" y="98" class="label">RAM</text>
-  <!-- Arrow load to store -->
-  <line x1="335" y1="90" x2="345" y2="90" class="arrow"/>
-  <!-- Circular arrow back -->
-  <path d="M 385 107 L 385 130 L 295 130 L 295 107" fill="none" class="arrow"/>
-  <!-- Memory boxes at bottom -->
-  <rect x="20" y="195" width="80" height="45" class="box" fill="#f0e8d8"/>
-  <text x="60" y="218" class="label">VRAM</text>
-  <rect x="130" y="195" width="80" height="45" class="box" fill="#f0e8d8"/>
-  <text x="170" y="218" class="label">RAM</text>
-  <rect x="240" y="195" width="80" height="45" class="box" fill="#f0e8d8"/>
-  <text x="280" y="218" class="label">Disk</text>
-  <!-- Arrows: Transfer -> VRAM -->
-  <line x1="145" y1="107" x2="60" y2="195" class="arrow"/>
-  <!-- Arrows: RAM -> Transfer (dashed = incremental) -->
-  <line x1="170" y1="195" x2="165" y2="107" class="dash"/>
-  <text x="195" y="160" class="small">incremental</text>
-  <!-- Arrows: Disk -> Load -->
-  <line x1="280" y1="195" x2="295" y2="107" class="arrow"/>
-  <!-- Arrows: Store -> RAM -->
-  <line x1="385" y1="107" x2="200" y2="195" class="arrow"/>
-  <!-- Caption -->
-  <text x="230" y="265" class="small">Textures are transferred from RAM to VRAM incrementally each frame.</text>
-  <text x="230" y="282" class="small">Data loads from disk in a separate thread without blocking rendering.</text>
+
+  <!-- VRAM box at top -->
+  <rect x="70" y="15" width="120" height="40" class="box" fill="#fff"/>
+  <text x="130" y="35" class="label" font-weight="bold">VRAM</text>
+
+  <!-- Display Loop oval -->
+  <ellipse cx="130" cy="110" rx="90" ry="35" fill="#fff" stroke="#444" stroke-width="1.5"/>
+  <text x="130" y="104" class="label">Display</text>
+  <text x="130" y="122" class="label">Loop</text>
+
+  <!-- Arrow: Display Loop up to VRAM -->
+  <line x1="140" y1="75" x2="140" y2="55" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- RAM box in middle, split into O | RAM | T -->
+  <rect x="55" y="175" width="150" height="40" class="box" fill="#fff"/>
+  <text x="80" y="195" class="smalllabel">O</text>
+  <line x1="100" y1="175" x2="100" y2="215" stroke="#444" stroke-width="1"/>
+  <text x="130" y="195" class="smalllabel">RAM</text>
+  <line x1="160" y1="175" x2="160" y2="215" stroke="#444" stroke-width="1"/>
+  <text x="180" y="195" class="smalllabel">T</text>
+
+  <!-- Arrow: Display Loop reads from O side of RAM -->
+  <line x1="80" y1="175" x2="100" y2="145" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- Arrow: Display Loop reads from T side and uploads to VRAM -->
+  <line x1="180" y1="175" x2="160" y2="145" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- Loading Loop oval -->
+  <ellipse cx="130" cy="280" rx="90" ry="35" fill="#fff" stroke="#444" stroke-width="1.5"/>
+  <text x="130" y="274" class="label">Loading</text>
+  <text x="130" y="292" class="label">Loop</text>
+
+  <!-- Arrows: Loading Loop up to RAM, RAM down to Loading Loop -->
+  <line x1="110" y1="245" x2="110" y2="215" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="150" y1="215" x2="150" y2="245" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- Disk box at bottom, split into Objects | Textures -->
+  <rect x="35" y="345" width="190" height="50" class="box" fill="#fff"/>
+  <text x="130" y="390" class="smalllabel">Hard Disk</text>
+  <rect x="45" y="350" width="80" height="30" class="box" fill="#fff"/>
+  <text x="85" y="365" class="smalllabel">Objects</text>
+  <rect x="135" y="350" width="80" height="30" class="box" fill="#fff"/>
+  <text x="175" y="365" class="smalllabel">Textures</text>
+
+  <!-- Arrows: Disk up to Loading Loop -->
+  <line x1="110" y1="345" x2="110" y2="315" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="150" y1="345" x2="150" y2="315" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- "2 parallel tasks" box on the right -->
+  <rect x="280" y="155" width="120" height="60" class="thickbox" fill="#fff"/>
+  <text x="340" y="175" class="label" font-weight="bold">2 parallel</text>
+  <text x="340" y="195" class="label" font-weight="bold">tasks</text>
+
+  <!-- Thick arrows from "2 parallel tasks" to the two loops -->
+  <line x1="290" y1="155" x2="195" y2="110" stroke="#222" stroke-width="3" marker-end="url(#ahbig)"/>
+  <line x1="290" y1="215" x2="195" y2="275" stroke="#222" stroke-width="3" marker-end="url(#ahbig)"/>
 </svg>

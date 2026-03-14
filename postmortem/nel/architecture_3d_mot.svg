@@ -1,44 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280">
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240">
   <defs>
     <style>
       text { font-family: Arial, Helvetica, sans-serif; fill: #222; }
-      .box { stroke: #444; stroke-width: 1.5; rx: 4; }
-      .line { stroke: #444; stroke-width: 1.5; }
-      .label { font-size: 14px; text-anchor: middle; dominant-baseline: central; font-weight: bold; }
-      .card { font-size: 12px; text-anchor: middle; dominant-baseline: central; }
-      .num { font-size: 13px; text-anchor: middle; dominant-baseline: central; fill: #666; font-style: italic; }
+      .box { stroke: #444; stroke-width: 1.5; }
+      .label { font-size: 15px; text-anchor: middle; dominant-baseline: central; font-weight: bold; }
+      .num { font-size: 14px; font-family: Arial, Helvetica, sans-serif; fill: #222; }
     </style>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#444"/>
+    </marker>
   </defs>
-  <!-- CMOT outer box -->
-  <rect x="10" y="10" width="400" height="260" class="box" fill="#f4f4f8" stroke-dasharray="6,3"/>
-  <text x="50" y="30" class="label">CMOT</text>
-  <!-- ITraversal box -->
-  <rect x="40" y="100" width="100" height="60" class="box" fill="#d0dce8"/>
-  <text x="90" y="130" class="label">ITraversal</text>
-  <!-- IObs box -->
-  <rect x="190" y="100" width="60" height="60" class="box" fill="#e8dcd0"/>
-  <text x="220" y="130" class="label">IObs</text>
-  <!-- IModel box -->
-  <rect x="300" y="100" width="90" height="60" class="box" fill="#d0e8d0"/>
-  <text x="345" y="130" class="label">IModel</text>
-  <!-- Lines connecting them -->
-  <line x1="140" y1="130" x2="190" y2="130" class="line"/>
-  <line x1="250" y1="130" x2="300" y2="130" class="line"/>
-  <!-- Cardinality labels: ITraversal 1 -- n IObs 1 -- 1 IModel -->
-  <!-- Left side: 1 to n -->
-  <text x="150" y="118" class="num">1</text>
-  <text x="180" y="118" class="num">n</text>
-  <!-- Right side: 1 to 1 -->
-  <text x="260" y="118" class="num">1</text>
-  <text x="290" y="118" class="num">1</text>
-  <!-- Bottom cardinalities -->
-  <!-- n Traversals to n Models via n*n Observers -->
-  <line x1="90" y1="160" x2="90" y2="210" class="line" stroke-dasharray="4,3"/>
-  <line x1="220" y1="160" x2="220" y2="210" class="line" stroke-dasharray="4,3"/>
-  <line x1="345" y1="160" x2="345" y2="210" class="line" stroke-dasharray="4,3"/>
-  <text x="90" y="230" class="num">1..n</text>
-  <text x="220" y="230" class="num">n x n</text>
-  <text x="345" y="230" class="num">1..n</text>
-  <!-- Explanation -->
-  <text x="210" y="260" class="card" fill="#666">Each Observer links one Traversal to one Model</text>
+
+  <!-- CMOT box, top center-right -->
+  <rect x="225" y="15" width="100" height="40" class="box" fill="#fff"/>
+  <text x="275" y="35" class="label">CMOT</text>
+
+  <!-- IModel box, left -->
+  <rect x="25" y="115" width="100" height="40" class="box" fill="#fff"/>
+  <text x="75" y="135" class="label">IModel</text>
+
+  <!-- IObs box, center -->
+  <rect x="175" y="115" width="100" height="40" class="box" fill="#fff"/>
+  <text x="225" y="135" class="label">IObs</text>
+
+  <!-- ITrav box, right -->
+  <rect x="325" y="115" width="100" height="40" class="box" fill="#fff"/>
+  <text x="375" y="135" class="label">ITrav</text>
+
+  <!-- CMOT down-left arrow to IModel area -->
+  <line x1="225" y1="45" x2="110" y2="115" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="208" y="28" class="num" text-anchor="end">1</text>
+  <text x="125" y="95" class="num" text-anchor="start">n</text>
+
+  <!-- CMOT down-right arrow to ITrav -->
+  <line x1="325" y1="45" x2="375" y2="115" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="340" y="72" class="num" text-anchor="start">1</text>
+  <text x="380" y="105" class="num" text-anchor="start">n</text>
+
+  <!-- IModel to IObs, top arrow going right -->
+  <line x1="125" y1="128" x2="175" y2="128" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="135" y="120" class="num" text-anchor="start">1</text>
+
+  <!-- IObs to IModel, bottom arrow going left -->
+  <line x1="175" y1="142" x2="125" y2="142" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="135" y="158" class="num" text-anchor="start">n</text>
+  <text x="170" y="158" class="num" text-anchor="end">1</text>
+
+  <!-- IObs to ITrav, top arrow going right -->
+  <line x1="275" y1="128" x2="325" y2="128" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="295" y="120" class="num" text-anchor="start">1</text>
+
+  <!-- ITrav to IObs, bottom arrow going left -->
+  <line x1="325" y1="142" x2="275" y2="142" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="295" y="158" class="num" text-anchor="start">n</text>
+
+  <!-- Caption -->
+  <text x="225" y="195" font-family="Arial, sans-serif" font-size="12" fill="#666" text-anchor="middle">Each Observer links one Traversal to one Model</text>
 </svg>
