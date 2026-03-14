@@ -104,14 +104,48 @@ The skydome material uses 4 textures:
 - A **texture to represent the solar halo**. It has an appearance similar to the analytical results obtained in \[3\], but is created by an artist.
 
 ```mermaid
-graph LR
-    A["Horizon-Zenith<br/>Gradient (1D)"] --> E["Modulate"]
-    B["Star Texture<br/>(tiled)"] --> F["Modulate"]
-    C["Star Mask<br/>(macro)"] --> F
-    F --> E
-    D["Solar Halo<br/>Texture"] --> G["Add"]
-    E --> G
-    G --> H["Final<br/>Skydome"]
+flowchart TD
+    subgraph inputs[" "]
+        direction LR
+        A[Star Texture]
+        B[Mask Texture]
+        C[Star Visibility Constant]
+    end
+
+    M1{{*}}
+
+    subgraph row3[" "]
+        direction LR
+        M2{{*}}
+        E[Solar Halo]
+        F[Sun Visibility]
+        H[Horizon-Zenith Gradient]
+    end
+
+    subgraph row4[" "]
+        direction LR
+        M3{{*}}
+        P1{{+}}
+    end
+
+    P2{{+}}
+    L[Final Result]
+
+    A --> M1
+    B --> M1
+    M1 --> M2
+    C --> M2
+    M2 --> P1
+    H --> P1
+    E --> M3
+    F --> M3
+    M3 --> P2
+    P1 --> P2
+    P2 --> L
+
+    style inputs fill:none,stroke:none
+    style row3 fill:none,stroke:none
+    style row4 fill:none,stroke:none
 ```
 
 *Fixed-function pipeline usage for skydome rendering.*
