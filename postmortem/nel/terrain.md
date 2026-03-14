@@ -194,7 +194,7 @@ Finally, to avoid texture pop problems at the transitions between different Far 
 
 ### Results
 
-![Ryzom tile texturing showing fine grain close-up with diverse terrain materials](/postmortem/nel/terrain_tile_result.jpg)
+![Ryzom terrain with annotated Far Texture quality at different distances, showing arches and water with fine tile grain](/postmortem/nel/terrain_tile_result.png)
 
 The method allows having very fine grain when close to the patch, while allowing a great diversity of that same grain, which is not possible with the methods used in Halo for example.
 
@@ -232,13 +232,13 @@ Since noise maps may differ between adjacent tiles, the maps are interpolated wh
 
 The left image shows displacement maps \[Lee\] without correction — note the undesirable triangle intersection and "seam" effect. The right image shows the corrected result.
 
-![Before and after noise displacement: left shows triangle intersections and seam artifacts, right shows smooth corrected result](/postmortem/nel/terrain_noise_before_after.jpg)
+![Before and after noise displacement: left shows jagged seam artifacts along patch edges, right shows smooth corrected result with debug stats](/postmortem/nel/terrain_noise_before_after.jpg)
 
 Although smoothing on edges corrects the tessellation, patch discontinuity constraints impose a strong limitation on the maximum amplitude of the noise. Perturbations of approximately ±1 meter can be applied, allowing gullies or streams to be carved into a patch.
 
 Most importantly, this system adds additional grain to the texture for patches 200 meters or more away. As shown below, the Far Texture is less monotonous with noise. The left image has no lighting (to illustrate the difference), the right has lighting with noise.
 
-![Terrain without lighting showing monotone far texture (left) vs terrain with lighting where noise breaks the monotony (right)](/postmortem/nel/terrain_noise_texture.png)
+![Unlit terrain with monotone Far Texture (left) vs lit terrain where noise displacement breaks the monotony of the Far Texture (right)](/postmortem/nel/terrain_noise_texture.jpg)
 
 *Note the Bezier patch arch on the right side of this screenshot.*
 
