@@ -2,7 +2,7 @@
 title: Sky Rendering (2002)
 description: Postmortem of the NeL sky rendering system — skydome, dynamic clouds, celestial objects, weather, and sun occlusion queries
 published: true
-date: 2026-03-14T18:23:10.968Z
+date: 2026-03-14T18:26:05.993Z
 tags: 
 editor: markdown
 dateCreated: 2026-03-14T18:03:52.995Z
@@ -106,29 +106,32 @@ The skydome material uses 4 textures:
 @startuml
 skinparam rectangleBorderColor black
 skinparam rectangleBackgroundColor white
-skinparam componentBorderColor black
-skinparam componentBackgroundColor #eee
 
-rectangle "Star Texture" as A
-rectangle "Mask Texture" as B
-rectangle "Star Visibility\nConstant" as C
-rectangle "Horizon-Zenith\nGradient" as H
 rectangle "Solar Halo" as E
 rectangle "Sun Visibility" as F
+rectangle "Star Texture" as A
+rectangle "Mask Texture" as B
+
+rectangle "  *  " as M3
+rectangle "  *  " as M1
+
+rectangle "Star Visibility\nConstant" as C
+
+rectangle "  *  " as M2
+
+rectangle "Horizon-Zenith\nGradient" as H
+
+rectangle "  +  " as P1
+rectangle "  +  " as P2
+
 rectangle "**Final Result**" as L
 
-component "  *  " as M1
-component "  *  " as M2
-component "  +  " as P1
-component "  *  " as M3
-component "  +  " as P2
-
+E -down-> M3
+F -down-> M3
 A -down-> M1
 B -down-> M1
 M1 -down-> M2
 C -down-> M2
-E -down-> M3
-F -down-> M3
 M2 -down-> P1
 H -down-> P1
 M3 -down-> P2
