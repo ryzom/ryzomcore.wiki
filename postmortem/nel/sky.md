@@ -2,7 +2,7 @@
 title: Sky Rendering (2002)
 description: Postmortem of the NeL sky rendering system — skydome, dynamic clouds, celestial objects, weather, and sun occlusion queries
 published: true
-date: 2026-03-14T18:21:29.139Z
+date: 2026-03-14T18:23:10.968Z
 tags: 
 editor: markdown
 dateCreated: 2026-03-14T18:03:52.995Z
@@ -127,12 +127,12 @@ A -down-> M1
 B -down-> M1
 M1 -down-> M2
 C -down-> M2
-M2 -down-> P1
-H -down-> P1
 E -down-> M3
 F -down-> M3
-P1 -down-> P2
+M2 -down-> P1
+H -down-> P1
 M3 -down-> P2
+P1 -down-> P2
 P2 -down-> L
 @enduml
 
