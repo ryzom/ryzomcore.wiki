@@ -272,6 +272,10 @@ The user can then create a first brick. The tool generates the brick by copying 
 
 This method gives good results. It is relatively easy to create new zones. It is very simple to duplicate a zone and specialize it. The graphical constraints are easy to respect because the tool guides the user throughout the brick creation process.
 
+### Conclusion
+
+This first task allowed us to model the basic bricks. Now the transition bricks need to be modeled.
+
 ### Resources
 
 This task occupied one programmer full-time for four weeks.
@@ -280,7 +284,7 @@ This task occupied one programmer full-time for four weeks.
 
 ### Goal
 
-Develop a brick editor respecting the three-dimensional geometric constraints for transitions between two brick sets. The geometric constraint is very strong here because it is not just a matter of texture alignment but also geometric alignment.
+Develop a brick editor respecting the three-dimensional geometric constraints for transitions between two brick sets. In two-dimensional isometric brick terrains, the brick editor is just a traditional drawing program. Here, the tool must be in a three-dimensional editor. The geometric constraint is very strong here because it is not just a matter of texture alignment but also geometric alignment.
 
 ### Method
 
