@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 -30 260 260" width="260" height="260">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 -30 260 260" width="520" height="520">
   <defs><clipPath id="pc"><rect x="0" y="0" width="193" height="193"/></clipPath></defs>
   <!-- a136: main patch (orange bg) 193x193 -->
   <rect x="0" y="0" width="193" height="193" fill="#fc9" stroke="#000" stroke-width="1.5"/>

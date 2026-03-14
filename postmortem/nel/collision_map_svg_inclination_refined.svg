@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 225 220" width="225" height="220">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 225 220" width="450" height="440">
   <!-- Inclination refined: green cells subdivided, orange is one solid chunk -->
   <!-- Solid orange for entire patch (non-terminal node) -->
   <rect x="0" y="0" width="193" height="193" fill="#fc9" stroke="#000" stroke-width="1.5"/>
