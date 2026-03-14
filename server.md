@@ -26,6 +26,7 @@ These run once for the entire domain (across all shards).
 | --- | --- | --- |
 | **LS** — Login Service | `nelns/login_service/` | Player authentication. Validates credentials against the web database and coordinates with WS to route players to their chosen shard. |
 | **SU** — Shard Unifier | `shard_unifier_service/` | Cross-shard coordination. Character name uniqueness, character transfers, far-teleport, unified chat routing, entity location tracking, guild names, mail forwarding, and Ring session management. Modules: `character_sync`, `entity_locator`, `chat_unifier`, `name_manager`, `ring_session_manager`. |
+| **BS** — Backup Service | `backup_service/` | Persistent file storage. Save, load, append, delete on behalf of all services across all shards. Character saves, guild data, AI persistent variables all go through BS to disk. Supports master/slave replication and a web interface. |
 
 # Per-Shard Services
 
@@ -37,17 +38,16 @@ Each shard runs one instance of each of these (except where noted).
 | --- | --- | --- |
 | **NS** — Naming Service | `ryzom_naming_service/` | Service registry and discovery. All services register on startup; peers look each other up by short name. Like DNS for live services. |
 | **TICKS** — Tick Service | `tick_service/` | Game loop clock. Sends synchronized tick events to all game services at ~100ms. All game state updates happen on tick boundaries. |
-| **BS** — Backup Service | `backup_service/` | Persistent file storage. Save, load, append, delete on behalf of all services. Character saves, guild data, AI persistent variables all go through BS to disk. Supports master/slave replication and a web interface. |
 | **WS** — Welcome Service | `ryzom_welcome_service/` | Shard entry point. Receives authenticated players from LS, checks availability and player limits, selects which FES to route to (load balancing), reports shard status. |
 
 ## Game World
 
 | Service | Source | Description |
 | --- | --- | --- |
-| **EGS** — Entities Game Service | `entities_game_service/` | Central game logic. Player characters, inventories, skills, combat, crafting, harvesting, missions, guilds, teams, outposts, PvP, fame, items, phrase/sabrina action system. The largest service. ([Reference](egs)) |
+| [**EGS** — Entities Game Service](egs) | `entities_game_service/` | Central game logic. Player characters, inventories, skills, combat, crafting, harvesting, missions, guilds, teams, outposts, PvP, fame, items, phrase/sabrina action system. The largest service. |
 | **AIS** — AI Service *(1+)* | `ai_service/` | NPC and creature behaviour. Typically one per continent. Loads World Editor primitives, spawns NPC groups and fauna, runs event/action state machines, executes [AI script](/world_editor/ai_script) bytecode, handles aggro, pathfinding, and movement. |
 | **GPMS** — Global Position Manager | `gpm_service/` | Entity position tracking and vision. Authoritative positions, movement validation, PACS cell assignment, vision delta computation (which entities each player can see). |
-| **FS** — Frontend Service *(1+)* | `frontend_service/` | Network gateway to clients. Clients are distributed across FES instances. Handles the UDP/QUIC protocol, decodes client actions (position, combat, chat), routes impulses to backend services, sends vision updates and database changes back. ([Reference](fes)) |
+| [**FS** — Frontend Service](fes) *(1+)* | `frontend_service/` | Network gateway to clients. Clients are distributed across FES instances. Handles the UDP/QUIC protocol, decodes client actions (position, combat, chat), routes impulses to backend services, sends vision updates and database changes back. |
 | **IOS** — Input Output Service | `input_output_service/` | Chat and localization. Routes all chat channels (say, shout, team, guild, region, universe), manages dynamic string translation (phrase resolution, parameter substitution, conditional clauses), bot name resolution. Hot-reloads translations via `reload`. |
 
 ## Ring (Ryzom Ring)
