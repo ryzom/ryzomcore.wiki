@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="830" height="520" viewBox="0 0 830 520">
-  <image xlink:href="/postmortem/nel/water_raycasting.png" x="0" y="0" width="830" height="470" />
-  <text x="720" y="50" font-family="serif" font-size="16" fill="black">Observateur</text>
-  <text x="415" y="500" font-family="serif" font-size="14" fill="black" text-anchor="middle">Génération du maillage dans le repère du modèle.</text>
+  <image xlink:href="water_raycasting.png" x="0" y="0" width="830" height="470" />
+  <text x="720" y="50" font-family="serif" font-size="16" fill="black">Observer</text>
+  <text x="415" y="500" font-family="serif" font-size="14" fill="black" text-anchor="middle">Mesh generation in the model's coordinate frame.</text>
 </svg>
