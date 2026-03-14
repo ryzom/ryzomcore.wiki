@@ -77,6 +77,15 @@ This is a lot of Observers to store for each Model — flexibility comes at this
 
 *All the main traversals and models of the NeL 3D engine.*
 
+The NeL 3D library consists of the following main traversals for rendering:
+
+- **Hierarchy**: Transform objects from object space to world space.
+- **Clipping**: Visibility acceleration and rejection of non-visible objects.
+- **Animation**: Remaining objects are animated.
+- **Equalizer**: Load balancing based on the machine's capability and the scene's complexity.
+- **Lighting**: Light the objects.
+- **Render**: Render the lit objects to screen (screen space transformation).
+
 ## Multi-Threaded Engine
 
 Even though multi-threading is not handled in the core of NeL3D, it is important to note that it is an integral part of the architecture. It was decided to perform data loading in parallel with rendering. Needless to say, texture processing was a thorny issue. The shared memory accessed by the low-level driver (OpenGL, DirectX, etc.) is not protected against task sharing. The transfer of textures from main memory to video memory (memory embedded on the graphics card) is therefore done gradually. At each render, a certain quantity is transferred (variable depending on the size and type of the bus — AGP, 2x, 4x, etc.)

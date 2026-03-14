@@ -57,8 +57,4 @@
   <line x1="110" y1="80" x2="120" y2="80" class="line"/>
   <line x1="110" y1="130" x2="120" y2="130" class="line"/>
   <line x1="110" y1="180" x2="120" y2="180" class="line"/>
-  <!-- Caption -->
-  <text x="230" y="230" class="cell" fill="#666" font-size="12">Each cell is an Observer linking one Traversal to one Model.</text>
-  <text x="230" y="250" class="cell" fill="#666" font-size="12">Adding a Traversal adds a column; adding a Model adds a row.</text>
-  <text x="230" y="270" class="cell" fill="#666" font-size="12">Neither requires rewriting existing code.</text>
 </svg>

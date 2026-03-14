@@ -44,31 +44,20 @@
   <rect x="125" y="370" width="75" height="30" class="box" fill="#fff"/>
   <text x="163" y="385" class="smalllabel">Textures</text>
 
-  <!-- PATH: T column goes Disk(Textures) -> up through Loading Loop -> RAM(T) -> up through Display Loop -> VRAM -->
-  <!-- Disk up to loading loop entry -->
-  <line x1="155" y1="365" x2="155" y2="325" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <!-- Through loading loop, bend right then up -->
-  <path d="M 155 325 L 160 290 L 155 255" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <!-- Loading loop exit up to RAM(T) -->
-  <line x1="155" y1="255" x2="155" y2="220" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <!-- RAM(T) up to display loop entry -->
-  <line x1="155" y1="180" x2="155" y2="140" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <!-- Through display loop, bend right then up -->
-  <path d="M 155 140 L 160 105 L 150 70" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <!-- Display loop exit up to VRAM -->
+  <!-- PATH T: Disk(Textures) up through Loading Loop, up to RAM(T), up through Display Loop, up to VRAM -->
+  <!-- Arrowhead only at the final destination: VRAM -->
+  <line x1="155" y1="365" x2="155" y2="325" stroke="#444" stroke-width="1.5"/>
+  <path d="M 155 325 L 160 290 L 155 255" fill="none" stroke="#444" stroke-width="1.5"/>
+  <line x1="155" y1="255" x2="155" y2="220" stroke="#444" stroke-width="1.5"/>
+  <line x1="155" y1="180" x2="155" y2="140" stroke="#444" stroke-width="1.5"/>
+  <path d="M 155 140 L 160 105 L 150 70" fill="none" stroke="#444" stroke-width="1.5"/>
   <line x1="150" y1="70" x2="145" y2="50" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
 
-  <!-- PATH: O column goes Disk(Objects) -> up through Loading Loop -> RAM(O) -> up to Display Loop (stops there, no VRAM) -->
-  <!-- Disk up to loading loop entry -->
-  <line x1="85" y1="365" x2="85" y2="325" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <!-- Through loading loop, bend left then up -->
-  <path d="M 85 325 L 80 290 L 85 255" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <!-- Loading loop exit up to RAM(O) -->
+  <!-- PATH O: Disk(Objects) up through Loading Loop, up to RAM(O). Stops there. -->
+  <!-- Arrowhead only at the final destination: RAM(O) -->
+  <line x1="85" y1="365" x2="85" y2="325" stroke="#444" stroke-width="1.5"/>
+  <path d="M 85 325 L 80 290 L 85 255" fill="none" stroke="#444" stroke-width="1.5"/>
   <line x1="85" y1="255" x2="85" y2="220" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <!-- RAM(O) up to display loop -->
-  <line x1="85" y1="180" x2="85" y2="140" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <!-- Through display loop, bend left then up (consumed by rendering, not uploaded to VRAM) -->
-  <path d="M 85 140 L 80 105 L 85 70" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
 
   <!-- "2 parallel tasks" box -->
   <rect x="250" y="170" width="130" height="55" fill="#fff" stroke="#222" stroke-width="2.5" rx="4"/>

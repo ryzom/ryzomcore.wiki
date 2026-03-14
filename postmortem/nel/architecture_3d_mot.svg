@@ -62,7 +62,4 @@
   <!-- ITrav to IObs: bottom arrow, ITrav sends to IObs (arrow goes left) -->
   <line x1="310" y1="137" x2="265" y2="137" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
   <text x="273" y="155" class="num" text-anchor="start">n</text>
-
-  <!-- Caption -->
-  <text x="210" y="195" font-family="Arial, sans-serif" font-size="12" fill="#666" text-anchor="middle">Each Observer links one Traversal to one Model</text>
 </svg>
