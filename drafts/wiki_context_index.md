@@ -296,6 +296,8 @@ postmortem/nel/terrain.md
 postmortem/nel/terrain_generation.md
 postmortem/nel/water.md
 postmortem/nel/sky.md
+postmortem/nel/collision_data.md
+postmortem/nel/collision_map.md
 nevrax.md
 opennel.md
 ryzomcore.md

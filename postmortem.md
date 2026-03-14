@@ -30,9 +30,9 @@ dateCreated: 2025-07-30T20:15:52.477Z
 * [Sky Rendering (2002)](nel/sky)
 
 ### Collision
-* fr 2001 3d collision_data
-* training / 2000 pacs collision map
-* training / 2001 pacs path finding 
+* [Collision Data Generation (2001)](nel/collision_data)
+* [PACS Collision Map (2000)](nel/collision_map)
+* training / 2001 pacs path finding
 
 ### Interior
 * fr dossier 2002 / Projet NeL - 3D - Visualisation interieur REVIEWED
