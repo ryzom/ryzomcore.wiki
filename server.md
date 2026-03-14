@@ -74,19 +74,19 @@ Each shard runs one instance of each of these (except where noted). A Ring shard
 | **PATCHMAN** | Server-side patch distribution. Deploys updated binaries and data to shard machines. See [Install Patchman](/production/install_patchman). |
 | **MOS** — Monitor Service | Debug entity viewer. TCP server streaming entity positions from the mirror to external monitor clients for a real-time overhead view. MySQL login auth. |
 | **LAS** — Log Analyser Service | Log query engine. Runs analysis queries in background threads, returns paginated results. |
-| **PDS** — Persistent Data Service | Structured persistent data storage. Manages typed PDR-format data with transactional updates for EGS character and guild saves. |
+| **PDS** — Persistent Data Service | Typed column-store database service. EGS and IOS connect via `CPDSLib` (in `pd_lib/`), send an XML schema, then stream row-level updates. PDS stores data in typed tables, tracks timestamped deltas, and coordinates with RBS for snapshots. In practice, `CPDSLib` defaults to local/standalone mode (`_UsePDS = false`) and saves via BS instead, so PDS does not run in production. The code-generated `*_pd.h` classes (guilds, missions, fame) still use the `pd_lib` API regardless. |
 | **EVS** — Entity View Service | Debug entity data viewer. Network interface to query entity information from the mirror. |
-| **PDSS** — PD Support Service | Module host for persistent data utilities and reference building. Short name configurable. |
+| **PDSS** — PD Support Service | Generic module host, functionally identical to GUS. Just a different default service name. Only loads the admin module. Not running in production. Short name configurable. |
 | **GUS** — General Utilities Service | Generic module host. Empty service shell that loads modules via singleton registry. Short name configurable. |
 
 # Not Used in Production
 
 | Service | Description |
 | --- | --- |
-| **AGS** | Test service for the old "action game service" prototype |
-| **AIDS** | Legacy AI data loading (merged into AIS) |
-| **SS** | Offline simulation for testing without a full shard |
-| **TTS** | Automated testing tool service |
+| **AGS** | Early (2002) test harness for spawning and moving NPC actors via GPMS/EGS. Precursor to what became AIS. Uses the pre-`CEntityId` `Sid` class. Commented out of the build. |
+| **AIDS** | AI data compiler/dispatcher. Parsed World Editor primitives into binary AI data and sent it to AIS instances via network messages. Designed for a split architecture where data compilation and runtime AI were separate services. Merged into AIS, which now loads primitives directly. |
+| **SS** | Ring load testing tool. Simulates multiple editors and clients connecting to Ring sessions. |
+| **TTS** | Combat balance testing tool (2002). Loads `.combat_test` sheets, spawns fake players via EGS, makes them fight using sabrina sentences, and writes detailed per-action statistics to `testSessionReport.txt`. Requires special EGS message handlers (`SPAWN_TEST_PLAYER`, `TEST_TOOL_ENGAGE_COMBAT`) that may no longer exist. Commented out of the build. |
 | **RBS** | Builds reference snapshots from persistent data |
 
 # See also
