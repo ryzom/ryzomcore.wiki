@@ -46,10 +46,10 @@
 
   <!-- PATH T: Disk to RAM(T), passing through loading loop with bend at center -->
   <line x1="155" y1="365" x2="160" y2="290" stroke="#444" stroke-width="1.5"/>
-  <line x1="160" y1="290" x2="155" y2="220" stroke="#444" stroke-width="1.5"/>
+  <line x1="160" y1="290" x2="155" y2="220" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
   <!-- RAM(T) to VRAM, passing through display loop with bend at center -->
-  <line x1="155" y1="180" x2="150" y2="105" stroke="#444" stroke-width="1.5"/>
-  <line x1="150" y1="105" x2="145" y2="50" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="155" y1="180" x2="145" y2="105" stroke="#444" stroke-width="1.5"/>
+  <line x1="145" y1="105" x2="145" y2="50" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
 
   <!-- PATH O: Disk to RAM(O), passing through loading loop with bend at center -->
   <line x1="85" y1="365" x2="80" y2="290" stroke="#444" stroke-width="1.5"/>
