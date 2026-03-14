@@ -22,11 +22,45 @@ This was used at Nevrax to generate daily player activity reports: active player
 
 ## Scan Scripts (`.pdss_css` files)
 
-Scan jobs are defined in script files with three types of directives:
+Scan jobs are defined in script files (under `scripts/`) with three types of directives:
 
-- **File list builders** — select which save files to scan (by glob pattern, file age, date range)
-- **Filters** — select which characters pass through (by skill level, guild membership, money, activity date, shard)
-- **Info extractors** — select which data to extract from matching characters (name, position, skills, play time, activity dates)
+- **`inputFileRule`** — select which save files to scan (FDC cache, file age, date range, largest file per account)
+- **`filter`** — select which characters pass through (by skill level, guild membership, money, shard)
+- **`infoExtractor`** — select which data to extract from matching characters (name, position, skills, play time, activity dates)
+
+Example — `filters_active.pdss_css`:
+```
+inputFileRule AddFilesFromFdcCache
+inputFileRule FileAge 0 14
+inputFileRule LargestFile
+```
+
+Example — `fields_active.pdss_css`:
+```
+infoExtractor Name
+infoExtractor Race
+infoExtractor Cult
+infoExtractor Position
+infoExtractor HighestSkills
+infoExtractor Money
+infoExtractor Sessions
+infoExtractor PlayTime
+infoExtractor ActivityDuration
+infoExtractor FirstActivityDate
+infoExtractor LastActivityDate
+infoExtractor ActiveMissions
+```
+
+Example — `filters_lvl1_inactive.pdss_css` (low-level players who quit):
+```
+inputFileRule AddFilesFromFdcCache
+inputFileRule Since 01/01/2007
+inputFileRule FileAge 7
+inputFileRule LargestFile
+
+filter BestSkill 1 1
+filter NoGuild
+```
 
 ## Job Execution
 
@@ -54,8 +88,12 @@ Each job produces:
 | `NoGuild` | | Characters not in any guild |
 | `Money` | `<min> [<max>]` | Characters with money in range |
 | `BestSkill` | `<min> [<max>]` | Characters whose best skill level is in range |
-| `FileAge` | `<days>` | Only files modified within N days |
-| `Since` | `<dd/mm/yyyy>` | Only files modified since a date |
+| `Shard` | `<shard_name>` | Characters on a specific shard |
+| `FileAge` | `<min_days> [<max_days>]` | Only files modified within a day range (used as `inputFileRule`) |
+| `Since` | `<dd/mm/yyyy>` | Only files modified since a date (used as `inputFileRule`) |
+| `Before` | `<dd/mm/yyyy>` | Only files modified before a date (used as `inputFileRule`) |
+| `LargestFile` | | When multiple saves exist per account, use only the largest (used as `inputFileRule`) |
+| `AddFilesFromFdcCache` | | Use the pre-cached file list (used as `inputFileRule`) |
 
 # Available Info Extractors
 
@@ -71,7 +109,11 @@ Each job produces:
 | `ActivityDuration` | `active_days` | Days between first and last connection |
 | `RecentPlayHistory` | history fields | Recent play session history |
 | `DeathPenalty` | penalty fields | Current death penalty state |
-| `BestSkill` | skill fields | Highest skill level and type |
+| `HighestSkills` | skill fields | Highest skill levels per branch |
+| `Race` | `race` | Character race |
+| `Cult` | `cult` | Character cult allegiance |
+| `Money` | `money` | Character money |
+| `ActiveMissions` | mission fields | Currently active missions |
 
 # File Description Cache (FDC)
 
@@ -110,7 +152,7 @@ ScriptDirectory = "../live/service_pd_support_service/scripts/";
 
 # Current Status
 
-PDSS is still built as part of the Ryzom Core server suite. The scanning code is functional and can read current PDR character saves. However, it is not part of the standard Ryzom Core 4 deployment and the `.pdss_css` script files from the Nevrax deployment are not included in the open-source release.
+PDSS is still built as part of the Ryzom Core server suite. The scanning code is functional and can read current PDR character saves. The original `.pdss_css` script files are included in the source tree under `ryzom/server/src/pd_support_service/scripts/`. PDSS is not part of the standard Ryzom Core 4 shard deployment but can be run standalone against any BS backup directory containing character saves.
 
 # See also
 
