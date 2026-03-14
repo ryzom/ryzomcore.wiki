@@ -10,7 +10,7 @@ dateCreated: 2019-12-13T00:40:41.205Z
 
 A Ryzom Core deployment consists of services at three scopes: **domain** (unifier) services shared across all shards, **shard** services that make up one game world, and **machine** services that run on every physical server. Services communicate via NeL's unified network (layer 5) and discover each other through the Naming Service. All services are built on `NLNET::IService`.
 
-Source code is under `ryzom/server/src/` (one subdirectory per service). The NS, WS, and RAS services are Ryzom-customized copies of the generic NeLNS services under `nelns/` (naming_service, welcome_service, admin_service). The Ryzom versions add configurable short/long names and game-specific functionality (e.g. player limits, FES load balancing, admin modules). AES is used directly from NeLNS. The NeLNS LS (login_service) is replaced by a login module inside SU, though WS can still connect to a standalone LS if configured.
+Source code is under `ryzom/server/src/` (one subdirectory per service). The NS and WS services are Ryzom-customized copies of the generic NeLNS services under `nelns/`. The NeLNS LS (login_service) is replaced by a login module inside SU, though WS can still connect to a standalone LS if configured. The NeLNS AS and AES binaries are replaced by the RAS binary (see [Administration](#administration)).
 
 # Setup
 
@@ -28,7 +28,6 @@ These run once for the entire domain, shared across all shards.
 | **BS** — Backup Service *(2+)* | Persistent file storage. Save, load, append, delete on behalf of all services across all shards. Character saves, guild data, AI persistent variables all go through BS to disk. Typically runs as a master (`bms_master`) plus a dedicated backup for logs (`backup_lgs`). Supports master/slave replication and a web interface. |
 | **LGS** — Logger Service *(1+)* | Structured event logging. Receives game events from all shards (combat, items, character actions) for later GM investigation. |
 | **MFS** — Mail Forum Service | In-game mail and guild forum backend. File-based per-player mail and per-guild forum storage, with a web interface for the client's embedded browser. |
-| **RAS** — Ryzom Admin Service | Runs as `AS`. Module-based service that loads admin and command executor modules. Acts as AS+AES combined when the NeLNS split isn't used. |
 
 # Per-Shard Services
 
@@ -64,30 +63,43 @@ Each shard runs one instance of each of these (except where noted). A Ring shard
 | Service | Scope | Description |
 | --- | --- | --- |
 | **MS** — Mirror Service | One per machine per shard | Shared-memory data synchronization. Provides a Structure-of-Arrays dataset in shared memory that local services read and write directly. Changes are mirrored to MS instances on other machines via network. Stores entity properties (position, HP, visual properties, etc.) and fame tables. |
-| **AES** — Admin Executor Service | One per machine per domain | Local machine manager. Launches, monitors, and kills services. Reports machine stats (CPU, memory, disk) to AS/RAS. AES itself does not appear in admin service listings since it is the process that manages all other services on the machine. |
+
+# Administration
+
+The NeLNS framework provides standalone **AS** (admin service) and **AES** (admin executor service) binaries. In Ryzom deployments, both are replaced by **RAS** (`ryzom_admin_service`) — a single binary deployed in two configurations via patchman templates:
+
+- **`ras`** — Runs once on the domain entry point machine. Registers as short name `AS`. Acts as the central admin interface: web administration, aggregates status from all `raes` instances, routes admin commands.
+- **`raes`** — Runs on each service machine. Same RAS binary launched with `--fulladminname=admin_executor_service --shortadminname=AES`. The StartCommands create the `AdminExecutorService` module (AES role: launches, monitors, and kills local services, reports machine stats), open an L3 server for local services to connect to, and connect up to the `ras` instance via L3 gateway. In patchman deployments, defined as `cmdLine none` (patchman manages its lifecycle); in Ryzom Core 4 without patchman, launched by a shell script wrapper that auto-detects ports from sibling service configs. Does not appear in admin service listings since it is the process managing all other services on the machine.
+
+Both roles use the same binary with different StartCommands and config. `DontUseAES=1` is set globally so no standalone NeLNS AES processes run.
+
+| Service | Description |
+| --- | --- |
+| **RAS** — Ryzom Admin Service | See above. Replaces both NeLNS AS and AES. |
+| **PATCHMAN** | Server-side patch distribution. Deploys updated binaries and data to shard machines. See [Install Patchman](/production/install_patchman). |
 
 # Other Services
 
 | Service | Description |
 | --- | --- |
-| **AS** — Admin Service | NeLNS central admin interface. Web administration, aggregates status from AES instances, routes admin commands. In Ryzom deployments this role is typically filled by RAS. |
-| **PATCHMAN** | Server-side patch distribution. Deploys updated binaries and data to shard machines. See [Install Patchman](/production/install_patchman). |
 | **MOS** — Monitor Service | Debug entity viewer. TCP server streaming entity positions from the mirror to external monitor clients for a real-time overhead view. MySQL login auth. |
-| **LAS** — Log Analyser Service | Log query engine. Runs analysis queries in background threads, returns paginated results. |
-| **PDS** — Persistent Data Service | Typed column-store database service. EGS and IOS connect via `CPDSLib` (in `pd_lib/`), send an XML schema, then stream row-level updates. PDS stores data in typed tables, tracks timestamped deltas, and coordinates with RBS for snapshots. In practice, `CPDSLib` defaults to local/standalone mode (`_UsePDS = false`) and saves via BS instead, so PDS does not run in production. The code-generated `*_pd.h` classes (guilds, missions, fame) still use the `pd_lib` API regardless. |
+| **LAS** — Log Analyser Service | Log query engine. Runs analysis queries against PDS delta logs in background threads, returns paginated results. Configured with `PDRootDirectory` pointing at PDS backup data. In the original Nevrax deployment, ran as master/slave pairs with one LAS instance per shard. Currently non-functional since PDS is disabled. |
+| **PDS** — Persistent Data Service | Typed column-store database service. EGS and IOS connect via `CPDSLib` (in `pd_lib/`), send an XML schema, then stream row-level updates. PDS stores data in typed tables, writes timestamped delta logs, and coordinates with RBS for snapshots. LAS queries these delta logs for GM investigation. Was **running in the original Nevrax production deployment** with its own dedicated BS master/slave pair (`PDBSHost`/`SlavePDBSHost`) and per-shard `PDRootDirectory` paths. The system was silently disabled at some point during operator transitions — `usePDS()` is never called in the current codebase, `_UsePDS` defaults to false, and the local file-writing fallback in `pd_lib.cpp` is entirely commented out. The code-generated `*_pd.h` classes (guilds, missions, fame) still run as in-memory data structures, but actual persistence now goes through the separate BS-based PDR save path in `CPlayerManager` and `CGuildManager`. No data loss occurs because the BS path works independently. |
 | **EVS** — Entity View Service | Debug entity data viewer. Network interface to query entity information from the mirror. |
-| **PDSS** — PD Support Service | Generic module host, functionally identical to GUS. Just a different default service name. Only loads the admin module. Not running in production. Short name configurable. |
 | **GUS** — General Utilities Service | Generic module host. Empty service shell that loads modules via singleton registry. Short name configurable. |
+| [**PDSS** — PD Support Service](pdss) | Batch analytics service. Scans character and guild PDR save files from BS backups and generates player activity statistics (active/inactive reports per shard). Configured with scheduled `DailyCommands` and `.pdss_css` scan scripts defining filters (skill level, activity date, guild) and info extractors (play time, session count, activity dates). Runs standalone (`DontUseNS=1; DontUseTS=1`). |
 
 # Not Used in Production
 
 | Service | Description |
 | --- | --- |
+| **AS** | NeLNS standalone admin service. Replaced by RAS in Ryzom deployments. |
+| **AES** | NeLNS standalone admin executor service. Replaced by RAS in `raes` configuration. |
 | **AGS** | Early (2002) test harness for spawning and moving NPC actors via GPMS/EGS. Precursor to what became AIS. Uses the pre-`CEntityId` `Sid` class. Commented out of the build. |
 | **AIDS** | AI data compiler/dispatcher. Parsed World Editor primitives into binary AI data and sent it to AIS instances via network messages. Designed for a split architecture where data compilation and runtime AI were separate services. Merged into AIS, which now loads primitives directly. |
 | **SS** | Ring load testing tool. Simulates multiple editors and clients connecting to Ring sessions. |
 | **TTS** | Combat balance testing tool (2002). Loads `.combat_test` sheets, spawns fake players via EGS, makes them fight using sabrina sentences, and writes detailed per-action statistics to `testSessionReport.txt`. Requires special EGS message handlers (`SPAWN_TEST_PLAYER`, `TEST_TOOL_ENGAGE_COMBAT`) that may no longer exist. Commented out of the build. |
-| **RBS** | Builds reference snapshots from persistent data |
+| **RBS** | Reference builder for PDS. Receives delta data from PDS and builds optimized reference snapshots. Was part of the live PDS infrastructure at Nevrax; non-functional since PDS was disabled. |
 
 # See also
 
