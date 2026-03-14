@@ -178,6 +178,8 @@ development/production_debug.md
 server/egs.md
 server/egs/items.md
 server/fes.md
+server/pds.md
+server/pdss.md
 ```
 
 ## Graphics
@@ -258,6 +260,7 @@ ring/letters/bandits.md
 ```
 world_editor/ai_script.md
 world_editor/ai_script/functions.md
+world_editor/ai_script/phrase_system.md
 world_editor/npc/action_type.md
 world_editor/npc/event_type.md
 world_editor/class_doc/npc_event_handler_action.md
