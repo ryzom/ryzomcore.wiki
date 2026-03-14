@@ -115,6 +115,8 @@ Initially, one research direction was to try rendering the terrain without a par
 
 Grouping terrain into parcels (e.g. 80x80 m zones) for instancing was considered, but 3D card precision issues at parcel junctions (small screen-space holes) prevented this. CPU-side matrix transformation to avoid these holes would have required 26 ms of bandwidth just for vertex transfers, which is unacceptable.
 
+The technical limitations and constraints of this method (maximum tessellation of 5x5 m, heavy instancing to avoid memory problems) led to its abandonment.
+
 **Bezier patches**
 
 The final method is based on the ROAM algorithm but uses Bezier patches \[Bézier\] rather than heightmaps. The principle is to describe the terrain from curved surfaces — specifically, square or rectangular Bezier quad patches. These patches define the coarsest possible tessellation. At the lowest level, a patch is drawn with just 2 triangles. A patch measures 16x16 m on average. As one approaches a patch, it tessellates progressively following a principle similar to ROAM. The difference is that for each created point, instead of looking up a height from the heightmap, the 3D point is calculated using the Bezier formula for patches.
@@ -131,7 +133,9 @@ The Multiple Bind principle is used to refine geometry in certain places. 2 or 4
 
 *Illustration of the Multiple Bind principle.*
 
-Finally, a notable innovation was made to the priority list system described in ROAM. Our algorithm improves performance by adding the quadrant principle. The direction space is divided into 32 quadrants (representing a solid angle of space). When processing a triangle, it is added to the priority list of the best quadrant. Each frame, the quadrant priority lists are shifted based on both the distance AND direction of camera movement. Thus, those whose quadrant direction is opposite to the camera direction are not shifted at all.
+Finally, a notable innovation was made to the priority list system described in ROAM. The purpose of the priority list in ROAM is to minimize the number of triangles that must be tested for splits or merges. The principle is to maintain an ordered list, inserting each triangle based on its distance to the next split. Each frame, the list is shifted based on camera movement. Only triangles that fall out of the list due to this shift are processed.
+
+The problem with this system is that it reduces a 3D function (the triangle's position relative to the camera) to a 1D function (distance). Thus, even if the camera moves away from a split point, the uniform shift of the list causes the triangle to be processed too early. Our algorithm improves performance by adding the quadrant principle. The direction space is divided into 32 quadrants (representing a solid angle of space). When processing a triangle, it is added to the priority list of the best quadrant. Each frame, the quadrant priority lists are shifted based on both the distance AND direction of camera movement. Thus, those whose quadrant direction is opposite to the camera direction are not shifted at all.
 
 ### Results
 
@@ -143,9 +147,13 @@ The geometry is compressed and takes on average 15 KB per zone (compared to the 
 
 The algorithm is performant and can display 20,000 real polygons in 10 ms. Up to 50 meters, triangles measure 2x2 m, giving very smooth terrain and avoiding the polygonal appearance. For a small additional cost, one can even subdivide further to display up to 50 cm x 50 cm precision on the nearest triangles.
 
-The priority list system divides the number of split tests by 2. Unfortunately, the system is not compatible with merge tests.
+The priority list system divides the number of split tests by 2. Unfortunately, the system is not compatible with merge tests, so the number of merge tests remains the same as ROAM. In theory, the number of split tests should have been even lower, but the complexity of the error metric calculation prevents the system from being used in certain cases.
 
 One disadvantage is tessellation memory size. Since the implicit heightmap structure cannot be used, real pointers and coordinates must be stored per face. The tessellation takes 10 times more RAM space than with ROAM.
+
+### Conclusion
+
+The Bezier Patch tessellation method was retained and functions satisfactorily.
 
 ### Resources
 
@@ -165,6 +173,8 @@ The challenge is that the terrain is not divided into fixed-size cells — the t
 
 Since a patch at its lowest level has only 2 triangles, tiles cannot be applied directly. The solution uses Far Textures. Beyond a distance of ~50 m, the patch switches to a single coarse texture (32x32 pixels) representing the general tile appearance. Below this distance, tessellation is forced to the tile level (128 triangles for 8x8 tiles).
 
+The error metric formula for deciding splits and merges is therefore made more complex to integrate this parameter. Additionally, a special transition in the formula is applied over a distance of 20 meters to avoid additional pops.
+
 To manage VRAM, the Far Texture degrades further at 200 m (16x16 pixels) and 400 m (8x8 pixels). Alpha blending transitions smooth the changes between levels and between tile/far modes.
 
 ### Results
@@ -173,7 +183,9 @@ To manage VRAM, the Far Texture degrades further at 200 m (16x16 pixels) and 400
 
 Far Textures take only 4 MB of VRAM. Tile texture memory depends only on the artists' needs.
 
-The grain in tile mode is ideal. However, some monotony is observed at great distances (above 200 m) due to the limited number of different tiles (VRAM limitation).
+### Conclusion
+
+The tiling method was retained and functions satisfactorily. The grain in tile mode is ideal. However, some monotony is observed at great distances (above 200 m) due to the limited number of different tiles (VRAM limitation) and the restricted colour palette visible at a distance.
 
 ### Resources
 
@@ -213,6 +225,10 @@ Most importantly, this system adds additional grain to the texture for patches 2
 
 *Note the Bezier patch arch on the right side of this screenshot.*
 
+### Conclusion
+
+The research result is a success. The visual contribution is satisfying compared to the small additional computation time required.
+
 ### Resources
 
 Lionel — 2 months.
@@ -236,6 +252,10 @@ The final method uses vertex shaders for all triangles. The error metric calcula
 ### Results
 
 The vertex shader implementation provides a 50% gain on rendering time. On cards without vertex shader support (like the GeForce 2 GTS), terrain rendering takes 50% additional time as the CPU performs geomorphing.
+
+### Conclusion
+
+This technique is used in the final system. It clearly brings an advantage over other methods, given the recent appearance of vertex shaders in 3D cards.
 
 ### Resources
 
