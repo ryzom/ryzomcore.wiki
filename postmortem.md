@@ -24,8 +24,7 @@ dateCreated: 2025-07-30T20:15:52.477Z
 * [Patch Mesh Plugin Specification (2000)](nel/spec_plug_patch)
 
 ### Water
-* fr dossier 2002 / Projet NeL - 3D - Rendu eau REVIEWED
-* fr dossier 2001 / projet_3d_eau_reviewed
+* [Water Surface Rendering (2001-2002)](nel/water)
 
 ### Sky
 * fr dossier 2002 / Projet NeL - 3D - Rendu ciel REVIEWED
