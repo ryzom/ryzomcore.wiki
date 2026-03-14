@@ -2,13 +2,13 @@
 title: Nevrax Postmortems
 description: 
 published: true
-date: 2026-03-14T14:48:51.251Z
+date: 2026-03-14T14:49:09.221Z
 tags: 
 editor: markdown
 dateCreated: 2025-07-30T20:15:52.477Z
 ---
 
-# NeL (2000-2002)
+# NeL
 * [General (2001-2002)](nel/general)
 
 ## 3D
