@@ -22,7 +22,7 @@ dateCreated: 2022-02-19T02:03:32.509Z
 * fr dossier 2001 / projet_3d_terrain
 * fr 2000 3d tile_algorithm
 * en 2001 3d tile_bank
-* fr 2000 3d spec_plug_patch
+* [Patch Mesh Plugin Specification (2000)](nel/spec_plug_patch)
 
 ### Water
 * fr dossier 2002 / Projet NeL - 3D - Rendu eau REVIEWED
