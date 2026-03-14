@@ -75,41 +75,25 @@ Creating the base bricks is not trivial. Each brick is a two-dimensional image. 
 
 Bricks are classified into sets. For each set, a series of generic bricks is generally drawn to serve as a background layer. In a second step, more specific bricks are added with details and objects.
 
-> TODO: image6.emf — "Different natures of bricks in Starcraft" (needs conversion from EMF to PNG)
-{.is-warning}
+![Rocky ground brick texture](/postmortem/nel/terrain_gen_brick_nature_rocky.png) ![Bark/tree brick texture](/postmortem/nel/terrain_gen_brick_nature_bark.png) ![Grass brick texture](/postmortem/nel/terrain_gen_brick_nature_grass.png) ![Dark stone/cave brick texture](/postmortem/nel/terrain_gen_brick_nature_cave.png)
+
+*Different natures of bricks in Starcraft.*
 
 Two bricks from the same set must be able to be placed side by side. Certain graphical constraints must be respected for the bricks to join correctly.
 
 To be able to transition from brick set A to brick set B, it is necessary to build a specific A→B transition brick set. There are several ways to build this transition set.
 
-> TODO: image7.emf — "The three basic transition bricks" diagram (needs conversion from EMF to PNG, may duplicate image10.png)
-{.is-warning}
-
 The simplest method consists of building three types of transition bricks. With these three bricks, it is possible to transition from brick set A to brick set B in all circumstances. The disadvantage of this method is that it produces terrain with rounded and monotonous shapes.
 
-![The three basic transition bricks](/postmortem/nel/terrain_gen_3_transition_bricks.png)
+![Corner transition brick](/postmortem/nel/terrain_gen_3_transition_bricks.png) ![Inverse corner transition brick](/postmortem/nel/terrain_gen_3_transitions_placed.png) ![Edge transition brick](/postmortem/nel/terrain_gen_9_transitions_placed.png)
 
 *The three basic transition bricks.*
 
-![The three basic bricks placed on terrain](/postmortem/nel/terrain_gen_3_transitions_placed.png)
+![The three basic transition bricks placed on a grid, showing zone A transitioning to zone B](/postmortem/nel/terrain_gen_9_transitions_alt.png)
 
 *The three basic bricks placed on terrain.*
 
-> TODO: image8.emf — "The nine basic transition bricks" diagram (needs conversion from EMF to PNG, may duplicate image12/13.png)
-{.is-warning}
-
 A more sophisticated method uses nine types of transitions. Instead of the border between brick sets being at 50% of the edge, it can now be at 33% or 66%. The terrain placement software will randomly choose 33% or 66% during placement. This triples the number of bricks needed to solve all cases, but terrain shape gains in diversity.
-
-![The nine basic bricks placed on terrain](/postmortem/nel/terrain_gen_9_transitions_placed.png)
-
-*The nine basic transition bricks placed on terrain.*
-
-![The nine basic bricks placed on terrain, alternate view](/postmortem/nel/terrain_gen_9_transitions_alt.png)
-
-*The nine basic bricks placed on terrain.*
-
-> TODO: image9.emf — "The nine basic transition bricks on terrain" diagram (needs conversion from EMF to PNG, may duplicate image12/13.png)
-{.is-warning}
 
 This method has been successfully implemented in many games like Warcraft, Starcraft, Diablo, and also Ultima Online for online games. It allows building large game surfaces in record time. Unfortunately, this method generates two-dimensional terrain. Nevrax is looking for a method adapted to its three-dimensional terrain display technology.
 
