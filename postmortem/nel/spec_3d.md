@@ -45,7 +45,7 @@ The adjacency rules are simple and strict. A patch of order N must be adjacent t
 - two patches of order N/2, or
 - four patches of order N/4
 
-![spec_3d_adjacency.png](/postmortem/nel/spec_3d_adjacency.png)
+![19 Bezier patches of different orders (1, 1/2, 1/4) demonstrating adjacency rules in a 3D viewport](/postmortem/nel/spec_3d_adjacency.jpg)
 
 *Illustration of patch adjacency rules. Here we have 19 patches of different orders.*
 
@@ -72,7 +72,7 @@ The subdivision geometry is calculated with the following considerations:
 
 It is possible to have apartments/caves embedded in the landscape with a "portal" system (like Quake). A portal is a (cubic) object embedded in the patch (position edited by the artist). It allows an apartment or cave to display over the landscape through this portal. To avoid problems, the sides of the cube must be covered with a door frame.
 
-![spec_3d_portal.png](/postmortem/nel/spec_3d_portal.png)
+![Portal cube (green face) embedded in landscape, covered by a door frame object (transparent red)](/postmortem/nel/spec_3d_portal.png)
 
 *The example above shows the portal (in green) covered by an object (in transparent red), which covers just its sides (the "door frame"). The interior is then visible through the green area.*
 
@@ -158,7 +158,7 @@ It is possible to paint the landscape color at the top of the tiles. This color 
 
 1500 tiles can be used at the same time. When changing location (territory, city, other), transition zones (with few tiles used in common) are needed between the two sets. This transition must follow the scheme below:
 
-![spec_3d_tileset_transition.png](/postmortem/nel/spec_3d_tileset_transition.png)
+![Tile set transition zones: green territory A and A' blending into red territory B' and B](/postmortem/nel/spec_3d_tileset_transition.png)
 
 - Zone A is at 100% of the tile set for territory A.
 - The column of A' zones (2 zones wide) is at 50% of the tile set for territory A.

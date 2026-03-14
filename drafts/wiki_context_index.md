@@ -287,6 +287,9 @@ extended/procedural_tribe_camp_layout.md
 ```
 postmortem.md
 postmortem/nel/general.md
+postmortem/nel/spec_3d.md
+postmortem/nel/memory_usage.md
+postmortem/nel/architecture_3d.md
 nevrax.md
 opennel.md
 ryzomcore.md
