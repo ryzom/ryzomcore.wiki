@@ -290,6 +290,8 @@ postmortem/nel/general.md
 postmortem/nel/spec_3d.md
 postmortem/nel/memory_usage.md
 postmortem/nel/architecture_3d.md
+postmortem/nel/spec_plug_patch.md
+postmortem/nel/tile_algorithm.md
 nevrax.md
 opennel.md
 ryzomcore.md
@@ -326,7 +328,6 @@ drafts/render_trav_vp.md
 drafts/wind_tree_vp.md
 drafts/glsl_programs.md
 drafts/gpu_program.md
-drafts/3d_tile_algorithm.md
 drafts/quick_start_v2.md
 drafts/pipeline_v4.md
 drafts/shader_tools.md

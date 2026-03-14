@@ -14,7 +14,6 @@ dateCreated: 2020-11-15T23:25:22.912Z
 # Documentation WIP
 * [Tutorial Roadmap](tutorial_roadmap): **Planned tutorials and their status**
 * [Building Game Data](building_game_data): How to use the gamedata build pipeline
-* [3D Tile Algorithm](3d_tile_algorithm)
 * [Shard Commands](shard_commands)
 
 # Documentation Notes
