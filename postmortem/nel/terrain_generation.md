@@ -194,11 +194,11 @@ Bricks in the same set must be geometrically compatible.
 
 The textures at the edges of bricks must be compatible to avoid visible color discontinuities between two bricks.
 
-![Example of two 3D bricks with color discontinuities](/postmortem/nel/terrain_gen_3d_color_discontinuity.jpg)
+![Example of two 3D bricks with color discontinuities](/postmortem/nel/terrain_gen_3d_color_discontinuity.png)
 
 *Example of two 3D bricks with color discontinuities.*
 
-![Example of two 3D bricks without color discontinuities](/postmortem/nel/terrain_gen_3d_color_continuous.jpg)
+![Example of two 3D bricks without color discontinuities](/postmortem/nel/terrain_gen_3d_color_continuous.png)
 
 *Example of two 3D bricks without color discontinuities.*
 
