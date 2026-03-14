@@ -2,13 +2,13 @@
 title: Memory Usage Analysis (2000)
 description: Memory budget calculations for the Ryzom 3D engine landscape system
 published: true
-date: 2026-03-14T00:00:00.000Z
-tags:
+date: 2026-03-14T18:43:55.340Z
+tags: 
 editor: markdown
-dateCreated: 2026-03-14T00:00:00.000Z
+dateCreated: 2026-03-14T04:19:42.140Z
 ---
 
-> Translated from "fr 2000 3d memory_usage" — memory budget calculations for the landscape system, referenced by the [3D Engine Specification](spec_3d).
+> Translated from "fr 2000 3d memory_usage" — memory budget calculations for the landscape system, referenced by the [3D Engine Specification](./spec_3d).
 {.is-info}
 
 # 1. Landscape
