@@ -72,6 +72,59 @@ In the current codebase, the delta log writing is broken (see [What Happened](#w
 
 Each character save overwrites the previous file — there is no change history.
 
+# Storage Model
+
+PDS uses a **reference + delta** storage model with no SQL database — all data is flat binary files on the filesystem (via BS).
+
+## In Memory
+
+`CTableBuffer` holds the live data as a hash map of row index → flat byte array (`CHashMap<TRowIndex, uint8*>`). Each row is a fixed-size byte buffer with a header (allocation/dirty flags, dirty timestamp, optional mapped key for keyed tables) followed by the column data packed at fixed offsets. This is a classic column-store laid out in row-major order.
+
+## Reference Files (`.dbref`)
+
+One file per table chunk, containing the full state of every row as flat binary. These are point-in-time snapshots. RBS (Reference Builder Service) builds new references by applying all accumulated deltas to the previous reference. The file format includes a header with base/end row indices, timestamp, and delta ID range.
+
+## Delta Files (`.pd_log`)
+
+Timestamped log files containing `CUpdateLog` entries — individual column changes with start/end timestamps. Each entry records which table, row, and column changed and what the new value is. These are the files that LAS queries for audit investigation. Written periodically (every `PDLogUpdate` seconds, default 5) by `pd_lib` — when it was working.
+
+## Schema Description (`description.xml`)
+
+The XML database description, generated from the `.pds` schemas and stored alongside the reference/delta files. Contains type definitions, table structures, column names and types. LAS loads this to decode binary column data into human-readable output.
+
+## Delta Compaction (RBS)
+
+Raw deltas accumulate quickly, so a three-tier compaction system keeps the storage manageable:
+
+1. `pd_lib` writes raw deltas every few seconds
+2. **RBS** (`pd_reference_builder/`) compacts fine-grained deltas into coarser ones (seconds → minutes → hours)
+3. **RBS** builds new references by applying accumulated hour/minute deltas to the previous reference, then prunes old deltas
+
+PDS sends two message types to RBS:
+
+- **`RB_GEN_DELTA`** — Merge fine-grained deltas into a coarser delta file (e.g. all second-level deltas for a minute period into one minute-level file). After merging, the finer-grained source files are deleted.
+- **`RB_GEN_REF`** — Build a new reference snapshot. Loads the previous `.dbref` files, applies all deltas in the specified timestamp range, writes new `.dbref` files. After success, deltas older than a configurable threshold are pruned.
+
+Tasks run in background threads, queued and executed one at a time. If the requesting PDS goes down, pending tasks are cancelled. RBS reports success or failure back to PDS via `RB_TASK_SUCCESS` / `RB_TASK_FAILED`.
+
+## File Layout
+
+```
+save_shard/<shard>/pds/
+├── description.xml          # Schema for decoding
+├── ref/
+│   ├── 0000_0000.dbref      # Reference snapshot for table 0, chunk 0
+│   ├── 0001_0000.dbref      # Reference snapshot for table 1, chunk 0
+│   └── ...
+├── seconds/                 # Raw deltas (written by pd_lib, compacted by RBS)
+│   └── ...
+├── minutes/                 # Compacted minute-level deltas
+│   └── ...
+└── hours/                   # Compacted hour-level deltas
+    ├── 2007.05.04.14.00_0000.pd_log
+    └── ...
+```
+
 # Architecture
 
 ## Client Library (`pd_lib/`)

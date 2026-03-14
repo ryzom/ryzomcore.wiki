@@ -99,7 +99,7 @@ Both roles use the same binary with different StartCommands and config. `DontUse
 | **AIDS** | AI data compiler/dispatcher. Parsed World Editor primitives into binary AI data and sent it to AIS instances via network messages. Designed for a split architecture where data compilation and runtime AI were separate services. Merged into AIS, which now loads primitives directly. |
 | **SS** | Ring load testing tool. Simulates multiple editors and clients connecting to Ring sessions. |
 | **TTS** | Combat balance testing tool (2002). Loads `.combat_test` sheets, spawns fake players via EGS, makes them fight using sabrina sentences, and writes detailed per-action statistics to `testSessionReport.txt`. Requires special EGS message handlers (`SPAWN_TEST_PLAYER`, `TEST_TOOL_ENGAGE_COMBAT`) that may no longer exist. Commented out of the build. |
-| **RBS** | Reference builder for PDS. Receives delta data from PDS and builds optimized reference snapshots. Was part of the live PDS infrastructure at Nevrax; non-functional since PDS was disabled. |
+| **RBS** | [PDS](/server/pds) delta compaction and reference builder. Compacts fine-grained deltas (seconds → minutes → hours) and builds new `.dbref` reference snapshots by applying accumulated deltas to the previous reference. Tasks run in background threads. Non-functional since PDS was disabled. |
 
 # See also
 
