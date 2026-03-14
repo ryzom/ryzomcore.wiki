@@ -89,11 +89,19 @@ The simplest method consists of building three types of transition bricks. With 
 
 *The three basic transition bricks.*
 
-![The three basic transition bricks placed on a grid, showing zone A transitioning to zone B](/postmortem/nel/terrain_gen_9_transitions_alt.png)
+![The three basic transition bricks placed on a grid, showing zone A transitioning to zone B](/postmortem/nel/terrain_gen_3bricks_on_grid.png)
 
 *The three basic bricks placed on terrain.*
 
 A more sophisticated method uses nine types of transitions. Instead of the border between brick sets being at 50% of the edge, it can now be at 33% or 66%. The terrain placement software will randomly choose 33% or 66% during placement. This triples the number of bricks needed to solve all cases, but terrain shape gains in diversity.
+
+![The nine transition bricks placed on terrain](/postmortem/nel/terrain_gen_9bricks_placed_1.png)
+
+*The nine basic bricks placed on terrain.*
+
+![The nine transition bricks placed on terrain, alternate view](/postmortem/nel/terrain_gen_9bricks_placed_2.png)
+
+*The nine basic bricks placed on terrain.*
 
 This method has been successfully implemented in many games like Warcraft, Starcraft, Diablo, and also Ultima Online for online games. It allows building large game surfaces in record time. Unfortunately, this method generates two-dimensional terrain. Nevrax is looking for a method adapted to its three-dimensional terrain display technology.
 
