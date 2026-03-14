@@ -2,13 +2,13 @@
 title: Tile Placement Algorithm (2000)
 description: Algorithm for placing tiles on 3D patches in the Ryzom landscape system
 published: true
-date: 2026-03-14T00:00:00.000Z
-tags:
+date: 2026-03-14T18:43:21.404Z
+tags: 
 editor: markdown
-dateCreated: 2026-03-14T00:00:00.000Z
+dateCreated: 2026-03-14T15:01:17.864Z
 ---
 
-> Translated from "fr 2000 3d tile_algorithm" — the algorithm used for placing and propagating tile textures across 3D patches in the Ryzom landscape system. This document is referenced by the [3D Engine Specification](spec_3d) and the [tile bank documentation](/landscape/tile_bank).
+> Translated from "fr 2000 3d tile_algorithm" — the algorithm used for placing and propagating tile textures across 3D patches in the Ryzom landscape system. This document is referenced by the [3D Engine Specification](./spec_3d) and the [tile bank documentation](/landscape/tile_bank).
 {.is-info}
 
 # Algorithm for Placing a Tile on 3D Patches
