@@ -293,6 +293,7 @@ postmortem/nel/architecture_3d.md
 postmortem/nel/spec_plug_patch.md
 postmortem/nel/tile_algorithm.md
 postmortem/nel/terrain.md
+postmortem/nel/terrain_generation.md
 nevrax.md
 opennel.md
 ryzomcore.md
