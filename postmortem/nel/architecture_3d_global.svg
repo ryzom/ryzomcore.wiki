@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="520" viewBox="0 0 480 520">
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #222; }
+      .box { stroke: #444; stroke-width: 1.5; rx: 4; }
+      .line { stroke: #444; stroke-width: 1.5; }
+      .label { font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+      .small { font-size: 11px; text-anchor: middle; dominant-baseline: central; fill: #555; }
+    </style>
+  </defs>
+  <!-- Application layer -->
+  <rect x="10" y="10" width="460" height="48" class="box" fill="#e8e0f0"/>
+  <text x="240" y="34" class="label">Interactive Application (Ryzom)</text>
+  <!-- Other libraries -->
+  <rect x="16" y="18" width="130" height="32" class="box" fill="#d8d0e8"/>
+  <text x="81" y="34" class="small">Other libraries</text>
+  <!-- NeL 3D Library -->
+  <rect x="50" y="70" width="380" height="36" class="box" fill="#d0dce8"/>
+  <text x="240" y="88" class="label">NeL 3D Library</text>
+  <!-- Interface label -->
+  <rect x="185" y="118" width="110" height="30" class="box" fill="#f0f0f0"/>
+  <text x="240" y="133" class="small">Interface</text>
+  <!-- Arrows from NeL 3D to drivers -->
+  <line x1="160" y1="106" x2="185" y2="118" class="line"/>
+  <line x1="320" y1="106" x2="295" y2="118" class="line"/>
+  <!-- NeL_Driver OpenGL -->
+  <rect x="60" y="160" width="160" height="70" class="box" fill="#d0e8d0"/>
+  <text x="140" y="188" class="label">NeL_Driver</text>
+  <text x="140" y="208" class="label">OpenGL</text>
+  <!-- NeL_Driver DirectX -->
+  <rect x="260" y="160" width="160" height="70" class="box" fill="#d0e8d0"/>
+  <text x="340" y="188" class="label">NeL_Driver</text>
+  <text x="340" y="208" class="label">DirectX</text>
+  <!-- Arrows down -->
+  <line x1="140" y1="230" x2="140" y2="250" class="line"/>
+  <line x1="340" y1="230" x2="340" y2="250" class="line"/>
+  <!-- OpenGL Library -->
+  <rect x="90" y="250" width="100" height="50" class="box" fill="#e0e8d0"/>
+  <text x="140" y="275" class="label">OpenGL</text>
+  <!-- DirectX Library -->
+  <rect x="290" y="250" width="100" height="50" class="box" fill="#e0e8d0"/>
+  <text x="340" y="275" class="label">DirectX</text>
+  <!-- Arrows to OS -->
+  <line x1="140" y1="300" x2="160" y2="330" class="line"/>
+  <line x1="340" y1="300" x2="320" y2="330" class="line"/>
+  <!-- Operating System -->
+  <rect x="50" y="330" width="380" height="38" class="box" fill="#e8dcd0"/>
+  <text x="240" y="349" class="label">Operating System (Windows, Linux, ...)</text>
+  <!-- 3D Drivers -->
+  <rect x="185" y="385" width="110" height="30" class="box" fill="#f0e0d0"/>
+  <text x="240" y="400" class="label">3D Drivers</text>
+  <line x1="240" y1="368" x2="240" y2="385" class="line"/>
+  <!-- Hardware -->
+  <rect x="145" y="430" width="190" height="50" class="box" fill="#e0d0d0"/>
+  <text x="240" y="455" class="label">3D Card Hardware</text>
+  <line x1="240" y1="415" x2="240" y2="430" class="line"/>
+</svg>

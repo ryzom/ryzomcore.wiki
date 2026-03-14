@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="380" viewBox="0 0 480 380">
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #222; }
+      .box { stroke: #444; stroke-width: 1.5; rx: 4; }
+      .line { stroke: #999; stroke-width: 1; }
+      .header { font-size: 14px; text-anchor: middle; dominant-baseline: central; font-weight: bold; }
+      .label { font-size: 12px; text-anchor: middle; dominant-baseline: central; }
+    </style>
+  </defs>
+  <!-- Column headers -->
+  <rect x="20" y="10" width="130" height="35" class="box" fill="#d0dce8"/>
+  <text x="85" y="28" class="header">TRAVERSAL</text>
+  <rect x="330" y="10" width="130" height="35" class="box" fill="#d0e8d0"/>
+  <text x="395" y="28" class="header">MODEL</text>
+  <!-- Center: All Observers -->
+  <ellipse cx="240" cy="190" rx="70" ry="40" fill="#e8dcd0" stroke="#444" stroke-width="1.5"/>
+  <text x="240" y="184" class="label">All</text>
+  <text x="240" y="200" class="label">Observers</text>
+  <!-- Traversals (left column) -->
+  <rect x="20" y="60" width="130" height="32" class="box" fill="#dde4ee"/>
+  <text x="85" y="76" class="label">Hierarchy</text>
+  <rect x="20" y="100" width="130" height="32" class="box" fill="#dde4ee"/>
+  <text x="85" y="116" class="label">Clipping</text>
+  <rect x="20" y="140" width="130" height="32" class="box" fill="#dde4ee"/>
+  <text x="85" y="156" class="label">Animation</text>
+  <rect x="20" y="180" width="130" height="32" class="box" fill="#dde4ee"/>
+  <text x="85" y="196" class="label">Equalizer</text>
+  <rect x="20" y="220" width="130" height="32" class="box" fill="#dde4ee"/>
+  <text x="85" y="236" class="label">Lighting</text>
+  <rect x="20" y="260" width="130" height="32" class="box" fill="#dde4ee"/>
+  <text x="85" y="276" class="label">Render</text>
+  <!-- Models (right column) -->
+  <rect x="330" y="60" width="130" height="32" class="box" fill="#ddeedd"/>
+  <text x="395" y="76" class="label">Camera</text>
+  <rect x="330" y="100" width="130" height="32" class="box" fill="#ddeedd"/>
+  <text x="395" y="116" class="label">Light</text>
+  <rect x="330" y="140" width="130" height="32" class="box" fill="#ddeedd"/>
+  <text x="395" y="156" class="label">Skeleton</text>
+  <rect x="330" y="180" width="130" height="32" class="box" fill="#ddeedd"/>
+  <text x="395" y="196" class="label">Mesh</text>
+  <rect x="330" y="220" width="130" height="32" class="box" fill="#ddeedd"/>
+  <text x="395" y="236" class="label">Landscape</text>
+  <rect x="330" y="260" width="130" height="32" class="box" fill="#ddeedd"/>
+  <text x="395" y="276" class="label">Particle System</text>
+  <!-- Lines from traversals to center oval -->
+  <line x1="150" y1="76" x2="172" y2="175" class="line"/>
+  <line x1="150" y1="116" x2="172" y2="180" class="line"/>
+  <line x1="150" y1="156" x2="172" y2="185" class="line"/>
+  <line x1="150" y1="196" x2="172" y2="190" class="line"/>
+  <line x1="150" y1="236" x2="172" y2="198" class="line"/>
+  <line x1="150" y1="276" x2="172" y2="205" class="line"/>
+  <!-- Lines from center oval to models -->
+  <line x1="308" y1="175" x2="330" y2="76" class="line"/>
+  <line x1="308" y1="180" x2="330" y2="116" class="line"/>
+  <line x1="308" y1="185" x2="330" y2="156" class="line"/>
+  <line x1="308" y1="190" x2="330" y2="196" class="line"/>
+  <line x1="308" y1="198" x2="330" y2="236" class="line"/>
+  <line x1="308" y1="205" x2="330" y2="276" class="line"/>
+  <!-- Caption -->
+  <text x="240" y="320" class="label" fill="#666">Each Traversal-Model pair has its own Observer.</text>
+  <text x="240" y="340" class="label" fill="#666">New traversals or models can be added independently.</text>
+</svg>

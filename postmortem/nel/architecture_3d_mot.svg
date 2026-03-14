@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280">
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #222; }
+      .box { stroke: #444; stroke-width: 1.5; rx: 4; }
+      .line { stroke: #444; stroke-width: 1.5; }
+      .label { font-size: 14px; text-anchor: middle; dominant-baseline: central; font-weight: bold; }
+      .card { font-size: 12px; text-anchor: middle; dominant-baseline: central; }
+      .num { font-size: 13px; text-anchor: middle; dominant-baseline: central; fill: #666; font-style: italic; }
+    </style>
+  </defs>
+  <!-- CMOT outer box -->
+  <rect x="10" y="10" width="400" height="260" class="box" fill="#f4f4f8" stroke-dasharray="6,3"/>
+  <text x="50" y="30" class="label">CMOT</text>
+  <!-- ITraversal box -->
+  <rect x="40" y="100" width="100" height="60" class="box" fill="#d0dce8"/>
+  <text x="90" y="130" class="label">ITraversal</text>
+  <!-- IObs box -->
+  <rect x="190" y="100" width="60" height="60" class="box" fill="#e8dcd0"/>
+  <text x="220" y="130" class="label">IObs</text>
+  <!-- IModel box -->
+  <rect x="300" y="100" width="90" height="60" class="box" fill="#d0e8d0"/>
+  <text x="345" y="130" class="label">IModel</text>
+  <!-- Lines connecting them -->
+  <line x1="140" y1="130" x2="190" y2="130" class="line"/>
+  <line x1="250" y1="130" x2="300" y2="130" class="line"/>
+  <!-- Cardinality labels: ITraversal 1 -- n IObs 1 -- 1 IModel -->
+  <!-- Left side: 1 to n -->
+  <text x="150" y="118" class="num">1</text>
+  <text x="180" y="118" class="num">n</text>
+  <!-- Right side: 1 to 1 -->
+  <text x="260" y="118" class="num">1</text>
+  <text x="290" y="118" class="num">1</text>
+  <!-- Bottom cardinalities -->
+  <!-- n Traversals to n Models via n*n Observers -->
+  <line x1="90" y1="160" x2="90" y2="210" class="line" stroke-dasharray="4,3"/>
+  <line x1="220" y1="160" x2="220" y2="210" class="line" stroke-dasharray="4,3"/>
+  <line x1="345" y1="160" x2="345" y2="210" class="line" stroke-dasharray="4,3"/>
+  <text x="90" y="230" class="num">1..n</text>
+  <text x="220" y="230" class="num">n x n</text>
+  <text x="345" y="230" class="num">1..n</text>
+  <!-- Explanation -->
+  <text x="210" y="260" class="card" fill="#666">Each Observer links one Traversal to one Model</text>
+</svg>
