@@ -30,11 +30,15 @@ EGS code → CGuildPD::setMoney() → CPDSLib::set() → message queue
 
 ```
 EGS code → CGuildPD::setMoney() → CPDSLib::set() → message queue
-    → queue silently cleared every 5 seconds (no persistence through this path)
+    → queue silently cleared every 5 seconds (no delta log written)
 
-Character/guild persistence goes through separate BS path:
-EGS → CPlayerManager::savePlayerCharRecurs() → CBackupMsgSaveFile → BS
+All persistence goes through the PDR/BS path:
+EGS → CPlayerManager::savePlayerCharRecurs() → PDR serialize → CBackupMsgSaveFile → BS
 ```
+
+The PD classes (fame, missions) are saved **through** PDR via proxy classes in `persistent_player_data.cpp` — e.g. `CFameContainerProxy` wraps `CFameContainerPD` and serializes it into the character's PDR file. Guilds are saved separately by `CGuildManager` as individual guild files through BS.
+
+PDS was never the primary save mechanism — it was an **additional** change-tracking layer on top. All data was always recoverable from the PDR saves; PDS added the history of individual column changes between saves.
 
 # Schema Definition (`.pds` files)
 
@@ -116,6 +120,24 @@ Key methods:
 Both modes are currently broken:
 - `usePDS()` is never called, so PDS mode is never activated
 - `_PDBsi` was removed during the Shard Unifier refactoring, so the local file-writing code was commented out
+
+# Incomplete Migration
+
+PDS appears to have been an intended replacement for the manual PDR serialization system, with the migration abandoned partway through.
+
+The PDS schema language (`.pds`) is significantly more expressive than the PDR `PERSISTENT_DATA` macros — it supports typed columns, primary keys, parent/child foreign key relationships, `onChange` callbacks, `onInit` blocks, class inheritance (`derived class`), and automatic container management. The `pd_parser` code generator produces complete C++ classes from these schemas. This is a full ORM, not a logging add-on.
+
+However, only **guilds, fame, and missions** were migrated to `.pds` schemas. Characters, items, inventories, skills, friends lists, pets, respawn points, and everything else player-related remained on the manual PDR path — the large `PERSISTENT_DATA` macro blocks in `persistent_player_data.cpp`.
+
+The proxy classes (`CFameContainerProxy`, etc.) that bridge PD objects back into PDR serialization are the clearest sign of an interrupted migration. If PDS was the intended sole persistence path, there would be no need to serialize PD objects into PDR — PDS would handle their persistence directly. The proxies exist because the PDR/BS save path was kept as the real persistence mechanism while PDS was still being rolled out.
+
+The likely intended plan was:
+1. Build PDS as the new structured persistence system
+2. Migrate data types to `.pds` schemas, starting with the most relational ones (guilds, fame, missions)
+3. Eventually move characters, items, inventories, and skills to `.pds`
+4. PDS becomes the sole persistence path, eliminating manual PDR serialization
+
+The migration stalled after step 2. The `pd_logs.pds` schema (commented out in `egs_pd.pds`) suggests structured logging through PDS was also planned but never completed.
 
 # What Happened
 
