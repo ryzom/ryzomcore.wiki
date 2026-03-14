@@ -17,14 +17,12 @@ The **dynamic_if** action evaluates an [AI script](/world_editor/ai_script) expr
 
 ## How it works
 
-The last parameter is treated as an AI script expression. It is wrapped in an `if` block and compiled to bytecode, then executed. The result is communicated back to the action via the [setConditionSuccess](/world_editor/ai_script/functions/set_condition_success) native function, which sets a static global flag. The action reads this flag to decide which sub-action to run.
+The last parameter is treated as an AI script expression. At load time, it is wrapped in an `if` block and compiled to bytecode. On each execution, the bytecode runs in the current group's context. The result is communicated back to the action via the [setConditionSuccess](/world_editor/ai_script/functions/set_condition_success) native function, which sets a static global flag. The action reads this flag to decide which sub-action to run.
 
 Internally, the expression is wrapped as:
 ```
 if (<expression>) { ()setConditionSuccess(1); } else { ()setConditionSuccess(0); }
 ```
-
-The wrapped code is **recompiled on every execution**, unlike other action types which compile once at primitive load time. For frequently triggered events, prefer using the [code](/world_editor/npc/action_type/code) action type with an `if` block instead, or use [condition_if](./condition_if) for simple variable comparisons.
 
 ## Parameter Syntax
 
