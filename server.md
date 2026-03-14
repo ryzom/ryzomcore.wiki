@@ -8,9 +8,9 @@ editor: markdown
 dateCreated: 2019-12-13T00:40:41.205Z
 ---
 
-A Ryzom Core shard is a set of cooperating services that together run one game world. Services communicate via NeL's unified network system (layer 5), discover each other through the Naming Service, and synchronize game state through the Mirror Service and Tick Service. All services are built on `NLNET::IService`.
+A Ryzom Core deployment consists of services at three scopes: **domain** services shared across all shards, **shard** services that make up one game world, and **machine** services that run on every physical server. Services communicate via NeL's unified network (layer 5) and discover each other through the Naming Service. All services are built on `NLNET::IService`.
 
-This page lists every service in the codebase with its short name, source location, and what it actually does.
+All source paths below are relative to `ryzom/server/src/` unless noted otherwise.
 
 # Setup
 
@@ -18,272 +18,80 @@ This page lists every service in the codebase with its short name, source locati
 * [Production Setup](/production) — Deploying on servers
 * [Service Layout](/production/service_layout) — Which services run where
 
-# How a Shard Fits Together
-
-```
-                     ┌──────────┐
-                     │    LS    │  Login Service (authenticates players)
-                     └────┬─────┘
-                          │
-                     ┌────▼─────┐
-     ┌───────────────│    WS    │  Welcome Service (routes to FES)
-     │               └──────────┘
-     │
-┌────▼─────┐    ┌──────────┐    ┌──────────┐
-│  FES (1) │◄──►│   GPMS   │◄──►│   EGS    │
-│  FES (2) │    │ positions │    │ gameplay │
-└────┬─────┘    └──────────┘    └────┬─────┘
-     │                               │
-     │          ┌──────────┐    ┌────▼─────┐
-     │          │   IOS    │◄──►│ AIS (1+) │
-     │          │chat/i18n │    │    AI    │
-     │          └──────────┘    └──────────┘
-     │
-     │  ┌──────────┐  ┌──────────┐  ┌──────────┐
-     └──│  TICKS   │  │    MS    │  │    BS    │
-        │  timing  │  │  mirror  │  │  backup  │
-        └──────────┘  └──────────┘  └──────────┘
-```
-
-All services register with **NS** (Naming Service). **MS** (Mirror Service) runs one per physical machine. **AES** runs one per machine for administration. **TICKS** drives the game loop clock. **BS** handles persistent file storage.
+# Domain Services
 
-# Core Shard Services
-
-These services are required for a functioning shard.
-
-## NS — Naming Service
-
-| | |
-| --- | --- |
-| **Short name** | `NS` |
-| **Source** | `ryzom/server/src/ryzom_naming_service/` (wraps `nelns/naming_service/`) |
-| **Purpose** | Service registry and discovery. All services connect to NS on startup and register their name and address. Other services look up peers by short name through NS. Like DNS, but for live services within a shard. |
-
-## TICKS — Tick Service
-
-| | |
-| --- | --- |
-| **Short name** | `TICKS` |
-| **Source** | `ryzom/server/src/tick_service/` |
-| **Purpose** | Drives the game loop clock. Sends synchronized tick events to all game services at a fixed rate (~100ms). All game state updates happen on tick boundaries to ensure consistency across services. |
+These run once for the entire domain (across all shards).
 
-## MS — Mirror Service
-
-| | |
-| --- | --- |
-| **Short name** | `MS` |
-| **Source** | `ryzom/server/src/mirror_service/` |
-| **Purpose** | Shared-memory data synchronization. One MS per physical machine. Provides a Structure-of-Arrays dataset in shared memory that local services (EGS, GPMS, AIS, IOS, FES) read and write directly. Changes are mirrored across machines via network. Stores entity properties (position, visual properties, HP, etc.), fame tables, and other per-entity data. |
+| Service | Source | Description |
+| --- | --- | --- |
+| **LS** — Login Service | `nelns/login_service/` | Player authentication. Validates credentials against the web database and coordinates with WS to route players to their chosen shard. |
+| **SU** — Shard Unifier | `shard_unifier_service/` | Cross-shard coordination. Character name uniqueness, character transfers, far-teleport, unified chat routing, entity location tracking, guild names, mail forwarding, and Ring session management. Modules: `character_sync`, `entity_locator`, `chat_unifier`, `name_manager`, `ring_session_manager`. |
 
-## BS — Backup Service
-
-| | |
-| --- | --- |
-| **Short name** | `BS` |
-| **Source** | `ryzom/server/src/backup_service/` |
-| **Purpose** | Persistent file storage for all shard data. Handles save, load, append, and delete operations on behalf of other services. Character saves, guild data, AI script persistent variables — everything goes through BS to disk. Supports master/slave replication. Also provides a Layer 3 callback server and web interface. |
+# Per-Shard Services
 
-# Gameplay Services
-
-These services implement the game world.
+Each shard runs one instance of each of these (except where noted).
 
-## EGS — Entities Game Service
+## Infrastructure
 
-| | |
-| --- | --- |
-| **Short name** | `EGS` |
-| **Source** | `ryzom/server/src/entities_game_service/` |
-| **Purpose** | The central game logic service. One per shard. Manages player characters, inventories, skills, combat resolution, crafting, harvesting, missions, guilds, teams, outposts, PvP, fame, item creation/destruction, player database properties, and the phrase/sabrina action system. Communicates with AIS for AI-related game events (like `send_message` actions). The largest and most complex service. |
+| Service | Source | Description |
+| --- | --- | --- |
+| **NS** — Naming Service | `ryzom_naming_service/` | Service registry and discovery. All services register on startup; peers look each other up by short name. Like DNS for live services. |
+| **TICKS** — Tick Service | `tick_service/` | Game loop clock. Sends synchronized tick events to all game services at ~100ms. All game state updates happen on tick boundaries. |
+| **BS** — Backup Service | `backup_service/` | Persistent file storage. Save, load, append, delete on behalf of all services. Character saves, guild data, AI persistent variables all go through BS to disk. Supports master/slave replication and a web interface. |
+| **WS** — Welcome Service | `ryzom_welcome_service/` | Shard entry point. Receives authenticated players from LS, checks availability and player limits, selects which FES to route to (load balancing), reports shard status. |
 
-* [EGS Reference](egs)
+## Game World
 
-## AIS — AI Service
+| Service | Source | Description |
+| --- | --- | --- |
+| **EGS** — Entities Game Service | `entities_game_service/` | Central game logic. Player characters, inventories, skills, combat, crafting, harvesting, missions, guilds, teams, outposts, PvP, fame, items, phrase/sabrina action system. The largest service. ([Reference](egs)) |
+| **AIS** — AI Service *(1+)* | `ai_service/` | NPC and creature behaviour. Typically one per continent. Loads World Editor primitives, spawns NPC groups and fauna, runs event/action state machines, executes [AI script](/world_editor/ai_script) bytecode, handles aggro, pathfinding, and movement. |
+| **GPMS** — Global Position Manager | `gpm_service/` | Entity position tracking and vision. Authoritative positions, movement validation, PACS cell assignment, vision delta computation (which entities each player can see). |
+| **FS** — Frontend Service *(1+)* | `frontend_service/` | Network gateway to clients. Clients are distributed across FES instances. Handles the UDP/QUIC protocol, decodes client actions (position, combat, chat), routes impulses to backend services, sends vision updates and database changes back. ([Reference](fes)) |
+| **IOS** — Input Output Service | `input_output_service/` | Chat and localization. Routes all chat channels (say, shout, team, guild, region, universe), manages dynamic string translation (phrase resolution, parameter substitution, conditional clauses), bot name resolution. Hot-reloads translations via `reload`. |
 
-| | |
-| --- | --- |
-| **Short name** | `AIS` |
-| **Source** | `ryzom/server/src/ai_service/` |
-| **Purpose** | Manages all NPC and creature behaviour. One or more per shard (typically one per continent). Loads World Editor primitives, spawns NPC groups and fauna, runs the event/action state machines, executes [AI script](/world_editor/ai_script) bytecode, handles aggro, pathfinding, movement, and NPC visual properties. Communicates with EGS for game events and combat. |
+## Ring (Ryzom Ring)
 
-## GPMS — Global Position Manager Service
+| Service | Source | Description |
+| --- | --- | --- |
+| **DSS** — Dynamic Scenario Service | `dynamic_scenario_service/` | Ring scenario management. Server edition and animation modules — scenario loading, act transitions, entity placement, Lua-to-AI-script translation, Adventure Master controls. |
+| **SBS** — Session Browser Server *(1+)* | `session_browser_server/` | Ring session browser. Runs alongside each FES. TCP interface for clients to browse, join, and manage Ring scenarios. |
 
-| | |
-| --- | --- |
-| **Short name** | `GPMS` |
-| **Source** | `ryzom/server/src/gpm_service/` |
-| **Purpose** | Entity position tracking and vision management. One per shard. Maintains the authoritative position of all entities, validates movement, computes PACS cell assignments, and determines which entities are visible to which players (vision delta system). Writes position and cell data to the mirror. |
+## Optional Shard Services
 
-## FES — Frontend Service
+| Service | Source | Description |
+| --- | --- | --- |
+| **MFS** — Mail Forum Service | `mail_forum_service/` | In-game mail and guild forum backend. File-based storage, web interface for the client's embedded browser. |
+| **MOS** — Monitor Service | `monitor_service/` | Debug entity viewer. TCP server streaming entity positions from the mirror to external monitor clients for a real-time overhead view. MySQL login auth. |
+| **LGS** — Logger Service | `logger_service/` | Structured event logging. Receives game events (combat, items, character actions) for later GM investigation. |
+| **LAS** — Log Analyser Service | `log_analyser_service/` | Log query engine. Runs analysis queries in background threads, returns paginated results. |
+| **PDS** — Persistent Data Service | `persistant_data_service/` | Structured persistent data storage. Manages typed PDR-format data with transactional updates for EGS character and guild saves. |
+| **EVS** — Entity View Service | `entity_view_service/` | Debug entity data viewer. Network interface to query entity information from the mirror. |
 
-| | |
-| --- | --- |
-| **Short name** | `FS` |
-| **Source** | `ryzom/server/src/frontend_service/` |
-| **Purpose** | Network gateway between clients and the shard. One or more per shard (clients are distributed across FES instances). Handles the UDP/QUIC connection protocol, decodes client action packets (position updates, combat actions, chat), routes them to backend services as impulse messages, and sends vision updates and database property changes back to clients. |
+# Per-Machine Services
 
-* [FES Reference](fes)
+| Service | Source | Scope | Description |
+| --- | --- | --- | --- |
+| **MS** — Mirror Service | `mirror_service/` | One per machine per shard | Shared-memory data synchronization. Provides a Structure-of-Arrays dataset in shared memory that local services read and write directly. Changes are mirrored to MS instances on other machines via network. Stores entity properties (position, HP, visual properties, etc.) and fame tables. |
+| **AES** — Admin Executor Service | `nelns/admin_executor_service/` | One per machine per domain | Local machine manager. Launches, monitors, and kills services. Reports machine stats (CPU, memory, disk) to AS. |
 
-## IOS — Input Output Service
+# Administration
 
-| | |
-| --- | --- |
-| **Short name** | `IOS` |
-| **Source** | `ryzom/server/src/input_output_service/` |
-| **Purpose** | Chat, localization, and string management. One per shard. Routes all chat messages (say, shout, team, guild, region, universe channels), manages the dynamic string system for server-side localized text (phrase resolution, parameter substitution, conditional clauses), and handles bot name resolution. Also processes the `reload` command to hot-reload translation files. |
+| Service | Source | Description |
+| --- | --- | --- |
+| **AS** — Admin Service | `nelns/admin_service/` | Central admin interface. Web administration, aggregates status from AES instances, routes admin commands. |
+| **RAS** — Ryzom Admin Service | `ryzom_admin_service/` | Extended admin host. Module-based service that loads admin and command executor modules. Acts as AS+AES combined when the NeLNS split isn't used. Short name configurable. |
+| **PATCHMAN** | `patchman_service/` | Server-side patch distribution. Deploys updated binaries and data to shard machines. See [Install Patchman](/production/install_patchman). |
+| **PDSS** — PD Support Service | `pd_support_service/` | Module host for persistent data utilities and reference building. Short name configurable. |
+| **GUS** — General Utilities Service | `general_utilities_service/` | Generic module host. Empty service shell that loads modules via singleton registry. Short name configurable. |
 
-# Connection Services
-
-These handle player authentication and shard access.
-
-## LS — Login Service
-
-| | |
-| --- | --- |
-| **Short name** | `LS` |
-| **Source** | `nelns/login_service/` |
-| **Purpose** | Player authentication. One globally (shared across all shards). Validates login credentials against the web database, manages user accounts, and coordinates with WS to route authenticated players to their chosen shard. |
-
-## WS — Welcome Service
-
-| | |
-| --- | --- |
-| **Short name** | `WS` |
-| **Source** | `ryzom/server/src/ryzom_welcome_service/` (wraps `nelns/welcome_service/`) |
-| **Purpose** | Shard entry point. One per shard. Receives authenticated players from LS, checks shard availability and player limits, selects which FES to route the player to (load balancing), and sends the FES address back to the client. Also reports shard online/offline status. |
-
-## SU — Shard Unifier Service
-
-| | |
-| --- | --- |
-| **Short name** | `SU` |
-| **Source** | `ryzom/server/src/shard_unifier_service/` |
-| **Purpose** | Cross-shard coordination. One globally. Handles character name uniqueness across shards, character transfers and far-teleport between shards, unified chat routing, entity location tracking, guild name management, mail forwarding, and Ring session management. Contains modules: `character_sync`, `entity_locator`, `chat_unifier`, `name_manager`, `ring_session_manager`. |
-
-# Administration Services
-
-## AS — Admin Service
-
-| | |
-| --- | --- |
-| **Short name** | `AS` |
-| **Source** | `nelns/admin_service/` |
-| **Purpose** | Central administration interface. One per shard. Provides the web administration interface, aggregates status from all AES instances, and routes admin commands to services. |
-
-## AES — Admin Executor Service
-
-| | |
-| --- | --- |
-| **Short name** | `AES` |
-| **Source** | `nelns/admin_executor_service/` |
-| **Purpose** | Local machine manager. One per physical server. Launches, monitors, and kills services on its machine. Reports machine-level stats (CPU, memory, disk) to AS. Executes admin commands on local services. |
-
-## RAS — Ryzom Admin Service
-
-| | |
-| --- | --- |
-| **Short name** | varies (configurable) |
-| **Source** | `ryzom/server/src/ryzom_admin_service/` |
-| **Purpose** | Extended administration host. Generic module-based service that loads admin and command executor modules. Acts as AS+AES combined in configurations where the NeLNS split isn't used. |
-
-# Ring Services
-
-## DSS — Dynamic Scenario Service
-
-| | |
-| --- | --- |
-| **Short name** | `DSS` |
-| **Source** | `ryzom/server/src/dynamic_scenario_service/` |
-| **Purpose** | Ryzom Ring scenario management. Runs the server edition and animation modules for Ring sessions — handles scenario loading, act transitions, entity placement, NPC scripting (Lua-to-AI-script translation), and Adventure Master controls. |
-
-## SBS — Session Browser Server
-
-| | |
-| --- | --- |
-| **Short name** | `SBS` |
-| **Source** | `ryzom/server/src/session_browser_server/` |
-| **Purpose** | Ring session browser. Runs alongside each FES. Provides the TCP interface for clients to browse, join, and manage Ring scenarios and sessions. |
-
-# Utility Services
-
-## MFS — Mail Forum Service
-
-| | |
-| --- | --- |
-| **Short name** | `MFS` |
-| **Source** | `ryzom/server/src/mail_forum_service/` |
-| **Purpose** | In-game mail and guild forum backend. Manages per-player mail storage and per-guild forum threads as files on disk. Provides a web interface for session-based mail/forum access from the client's embedded browser. |
-
-## MOS — Monitor Service
-
-| | |
-| --- | --- |
-| **Short name** | `MOS` |
-| **Source** | `ryzom/server/src/monitor_service/` |
-| **Purpose** | Debug/admin entity viewer. Opens a TCP callback server that external monitor clients connect to (with MySQL-based login authentication). Reads entity positions from the mirror and streams them to connected monitor clients for a real-time overhead view of the shard. |
-
-## LGS — Logger Service
-
-| | |
-| --- | --- |
-| **Short name** | `LGS` |
-| **Source** | `ryzom/server/src/logger_service/` |
-| **Purpose** | Structured event logging. Receives log events from game services (EGS combat logs, item transactions, character actions, etc.) and stores them for later analysis. Supports log queries for GM investigation. |
-
-## LAS — Log Analyser Service
-
-| | |
-| --- | --- |
-| **Short name** | `LAS` |
-| **Source** | `ryzom/server/src/log_analyser_service/` |
-| **Purpose** | Log query engine. Runs analysis queries against log files in background threads and returns paginated results. Used by GMs and administrators to search through game event history. |
-
-## PDS — Persistent Data Service
-
-| | |
-| --- | --- |
-| **Short name** | `PDS` |
-| **Source** | `ryzom/server/src/persistant_data_service/` |
-| **Purpose** | Structured persistent data storage with database abstraction. Manages typed persistent data (PDR format) with transactional updates. Provides the database backend for the persistent data system used by EGS for character and guild saves. |
-
-## PDSS — PD Support Service
-
-| | |
-| --- | --- |
-| **Short name** | varies (configurable) |
-| **Source** | `ryzom/server/src/pd_support_service/` |
-| **Purpose** | Generic module host for persistent data utilities. Loads admin and support modules for PD data management and reference building. |
-
-## PATCHMAN — Patchman Service
-
-| | |
-| --- | --- |
-| **Short name** | `PATCHMAN` |
-| **Source** | `ryzom/server/src/patchman_service/` |
-| **Purpose** | Server-side patch distribution. Manages deployment of updated service binaries and data files to shard machines. See [Install Patchman](/production/install_patchman) and [Deploy Server Patch](/production/deploy_server_patch). |
-
-## GUS — General Utilities Service
-
-| | |
-| --- | --- |
-| **Short name** | varies (configurable) |
-| **Source** | `ryzom/server/src/general_utilities_service/` |
-| **Purpose** | Generic module host service. An empty service shell that loads modules via the singleton registry. Used to run miscellaneous utility modules without creating a dedicated service executable. |
-
-## EVS — Entity View Service
-
-| | |
-| --- | --- |
-| **Short name** | `EVS` |
-| **Source** | `ryzom/server/src/entity_view_service/` |
-| **Purpose** | Debug tool for viewing entity data. Provides a network interface to query detailed entity information from the mirror for debugging and GM tools. |
-
-# Services Not Used in Production
+# Not Used in Production
 
 | Short name | Source | Description |
 | --- | --- | --- |
 | `AGS` | `ags_test/` | Test service for the old "action game service" prototype |
-| `AIDS` | `ai_data_service/` | Legacy AI data loading service (functionality merged into AIS) |
-| `SS` | `simulation_service/` | Offline simulation service for testing without a full shard |
+| `AIDS` | `ai_data_service/` | Legacy AI data loading (merged into AIS) |
+| `SS` | `simulation_service/` | Offline simulation for testing without a full shard |
 | `TTS` | `testing_tool_service/` | Automated testing tool service |
 | `RBS` | `pd_reference_builder/` | Builds reference snapshots from persistent data |
 
