@@ -230,6 +230,12 @@ The third problem to solve is finding a way to assemble bricks on the terrain wh
 
 # 7. Work Performed
 
+The following research tasks were performed:
+
+- Development of a 3D brick editor
+- Development of a transition brick editor
+- Development of a terrain editor for placing prefabricated bricks
+
 ## i. Development of a 3D Brick Editor
 
 ### Goal
@@ -292,7 +298,7 @@ The user can quickly display one of the transition bricks, then display the four
 
 The user must first model the transition edges. To do this, they move the points of the zone's grid. The templates placed around update automatically. The user can easily verify that the geometry respects the constraints.
 
-![Several steps in the creation of a transition brick](/postmortem/nel/terrain_gen_transition_creation_steps.png)
+![Steps in creating a transition brick - grid deformation](/postmortem/nel/terrain_gen_transition_creation_steps_1.png) ![Steps in creating a transition brick - further refinement](/postmortem/nel/terrain_gen_transition_creation_steps_2.png)
 
 *Several steps in the creation of a transition brick.*
 
