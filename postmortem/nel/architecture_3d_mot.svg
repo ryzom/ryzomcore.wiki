@@ -27,24 +27,20 @@
   <rect x="310" y="110" width="100" height="40" class="box" fill="#e8e0f0"/>
   <text x="360" y="130" class="label">ITrav</text>
 
-  <!-- Arrow: IModel up to CMOT left side, with 90-degree corner -->
-  <!-- Up from IModel, then right to CMOT bottom-left -->
-  <line x1="50" y1="110" x2="50" y2="35" stroke="#444" stroke-width="1.5"/>
-  <line x1="50" y1="35" x2="165" y2="35" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <text x="43" y="22" class="num" text-anchor="end">1</text>
+  <!-- Arrow: IModel up to CMOT, 90-degree corner (up then right) -->
+  <line x1="45" y1="110" x2="45" y2="30" stroke="#444" stroke-width="1.5"/>
+  <line x1="45" y1="30" x2="165" y2="30" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="38" y="18" class="num" text-anchor="end">1</text>
 
-  <!-- Arrow: CMOT right side down to ITrav, with 90-degree corner -->
-  <!-- Right from CMOT, then down to ITrav -->
+  <!-- Arrow: CMOT down to IModel, 90-degree corner (down then left) -->
+  <line x1="175" y1="50" x2="75" y2="50" stroke="#444" stroke-width="1.5"/>
+  <line x1="75" y1="50" x2="75" y2="110" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <text x="82" y="97" class="num" text-anchor="start">n</text>
+
+  <!-- Arrow: CMOT right side down to ITrav, 90-degree corner (right then down) -->
   <line x1="265" y1="35" x2="380" y2="35" stroke="#444" stroke-width="1.5"/>
   <line x1="380" y1="35" x2="380" y2="110" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
   <text x="390" y="97" class="num" text-anchor="start">n</text>
-
-  <!-- Arrow: CMOT down-left to IModel (diagonal) -->
-  <line x1="175" y1="50" x2="95" y2="110" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <text x="100" y="97" class="num" text-anchor="start">n</text>
-
-  <!-- Arrow: IObs up-right to CMOT (diagonal) -->
-  <line x1="250" y1="50" x2="335" y2="110" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
 
   <!-- IModel to IObs: top arrow, IObs sends to IModel (arrow goes left) -->
   <line x1="165" y1="123" x2="120" y2="123" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>

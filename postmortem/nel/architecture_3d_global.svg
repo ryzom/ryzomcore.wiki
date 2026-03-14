@@ -10,24 +10,24 @@
       <polygon points="0 0, 8 3, 0 6" fill="#444"/>
     </marker>
   </defs>
-  <!-- Application layer -->
-  <rect x="10" y="10" width="460" height="48" class="box" fill="#e8e0f0"/>
+  <!-- Application layer (taller to contain NeL 3D at bottom edge) -->
+  <rect x="10" y="10" width="460" height="75" class="box" fill="#e8e0f0"/>
   <text x="240" y="34" class="label">Interactive Application (Ryzom)</text>
   <!-- Other libraries -->
   <rect x="16" y="18" width="130" height="32" class="box" fill="#d8d0e8"/>
   <text x="81" y="34" class="small">Other libraries</text>
-  <!-- NeL 3D Library -->
-  <rect x="50" y="70" width="380" height="36" class="box" fill="#d0dce8"/>
-  <text x="240" y="88" class="label">NeL 3D Library</text>
+  <!-- NeL 3D Library (overlapping bottom of Application box) -->
+  <rect x="50" y="55" width="380" height="36" class="box" fill="#d0dce8"/>
+  <text x="240" y="73" class="label">NeL 3D Library</text>
   <!-- Interface label -->
-  <rect x="185" y="118" width="110" height="30" class="box" fill="#f0f0f0"/>
-  <text x="240" y="133" class="small">Interface</text>
-  <!-- Arrows from NeL 3D down to Interface -->
-  <line x1="160" y1="106" x2="185" y2="118" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <line x1="320" y1="106" x2="295" y2="118" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <rect x="185" y="103" width="110" height="30" class="box" fill="#f0f0f0"/>
+  <text x="240" y="118" class="small">Interface</text>
+  <!-- Lines from NeL 3D down to Interface (no arrowheads) -->
+  <line x1="160" y1="91" x2="185" y2="103" stroke="#444" stroke-width="1.5"/>
+  <line x1="320" y1="91" x2="295" y2="103" stroke="#444" stroke-width="1.5"/>
   <!-- Arrows from Interface down to Drivers -->
-  <line x1="210" y1="148" x2="155" y2="160" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <line x1="270" y1="148" x2="325" y2="160" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="210" y1="133" x2="155" y2="160" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="270" y1="133" x2="325" y2="160" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
   <!-- NeL_Driver OpenGL -->
   <rect x="60" y="160" width="160" height="70" class="box" fill="#d0e8d0"/>
   <text x="140" y="188" class="label">NeL_Driver</text>
@@ -48,17 +48,15 @@
   <!-- Arrows: GL/DX down to OS -->
   <line x1="140" y1="300" x2="160" y2="330" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
   <line x1="340" y1="300" x2="320" y2="330" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <!-- Operating System -->
-  <rect x="50" y="330" width="380" height="38" class="box" fill="#e8dcd0"/>
+  <!-- Operating System (taller to contain Drivers 3D) -->
+  <rect x="50" y="330" width="380" height="65" class="box" fill="#e8dcd0"/>
   <text x="240" y="349" class="label">Operating System (Windows, Linux, ...)</text>
-  <!-- Arrow: OS down to 3D Drivers -->
-  <line x1="240" y1="368" x2="240" y2="385" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
-  <!-- 3D Drivers -->
-  <rect x="185" y="385" width="110" height="30" class="box" fill="#f0e0d0"/>
-  <text x="240" y="400" class="label">3D Drivers</text>
+  <!-- 3D Drivers (overlapping bottom of OS box) -->
+  <rect x="185" y="365" width="110" height="30" class="box" fill="#f0e0d0"/>
+  <text x="240" y="380" class="label">3D Drivers</text>
   <!-- Arrow: Drivers down to Hardware -->
-  <line x1="240" y1="415" x2="240" y2="430" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="240" y1="395" x2="240" y2="415" stroke="#444" stroke-width="1.5" marker-end="url(#ah)"/>
   <!-- Hardware -->
-  <rect x="145" y="430" width="190" height="50" class="box" fill="#e0d0d0"/>
-  <text x="240" y="455" class="label">3D Card Hardware</text>
+  <rect x="145" y="415" width="190" height="50" class="box" fill="#e0d0d0"/>
+  <text x="240" y="440" class="label">3D Card Hardware</text>
 </svg>
