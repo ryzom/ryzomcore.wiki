@@ -67,7 +67,7 @@ Here is a summary of the research that was carried out in 2002 in each of these 
 
 #### Artificial intelligence
 
-- Research and development of a filing system for the multi-agent system.
+- Research and development of a classifier system for the multi-agent system.
 - Research and development of an operator management system for the multi-agent system.
 - Research and development of a new architecture that can handle the new constraints (RAID Engine).
 

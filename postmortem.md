@@ -12,10 +12,9 @@ dateCreated: 2022-02-19T02:03:32.509Z
 * [General](nel/general)
 
 ## 3D
-* fr dossier 2002 / Projet NeL - 3D - Architecture moteur REVIEWED
-* fr dossier 2001 / projet_3d_architecture_reviewed
-* fr 2000 3d spec_3d
-* fr 2000 3d memory_usage
+* [3D Library Architecture (2001-2002)](nel/architecture_3d)
+* [3D Engine Specification (2000)](nel/spec_3d)
+* [Memory Usage Analysis (2000)](nel/memory_usage)
 
 ### Landscape
 * fr dossier 2002 / Projet NeL - 3D - Amélioration rendu terrain REVIEWED
