@@ -152,7 +152,7 @@ ScriptDirectory = "../live/service_pd_support_service/scripts/";
 
 # Current Status
 
-PDSS is still built as part of the Ryzom Core server suite. The scanning code is functional and can read current PDR character saves. The original `.pdss_css` script files are included in the source tree under `ryzom/server/src/pd_support_service/scripts/`. PDSS is not part of the standard Ryzom Core 4 shard deployment but can be run standalone against any BS backup directory containing character saves.
+PDSS is built as part of the Ryzom Core server suite. The scanning code is functional and can read current PDR character saves. The original `.pdss_css` script files are included in the source tree under `ryzom/server/src/pd_support_service/scripts/`. PDSS is not part of the standard Ryzom Core 4 shard deployment but can be run standalone against any BS backup directory containing character saves.
 
 # See also
 

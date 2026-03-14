@@ -8,15 +8,15 @@ editor: markdown
 dateCreated: 2026-03-14T00:00:00.000Z
 ---
 
-The **Persistent Data Service** (PDS) was a typed column-store database and ORM system designed to be the structured persistence layer for Ryzom. It tracked individual column-level changes with timestamps, enabling audit trails and GM investigation queries. PDS was running in the original Nevrax production deployment but was broken as collateral damage during the Shard Unifier transition. Only part of the game data was ever migrated to it.
+The **Persistent Data Service** (PDS) is a typed column-store database and ORM system for structured game data persistence. It tracks individual column-level changes with timestamps, enabling audit trails and GM investigation queries via [LAS](#las--log-analyser-service). PDS ran in the original Nevrax production deployment but the delta logging pipeline was broken during the Shard Unifier transition and needs to be reconnected.
 
-# What PDS Was Meant to Be
+# Overview
 
-PDS was designed as a replacement for manual PDR serialization, not just an add-on logging layer. The `.pds` schema language is a full ORM: typed columns, primary keys, parent/child foreign key relationships, `onChange` callbacks, `onInit` blocks, class inheritance, and automatic container management. The `pd_parser` tool (`ryzom/tools/pd_parser/`) generates complete C++ classes from these schemas.
+PDS replaces manual PDR serialization with a code-generated ORM. The `.pds` schema language supports typed columns, primary keys, parent/child foreign key relationships, `onChange` callbacks, `onInit` blocks, class inheritance, and automatic container management. The `pd_parser` tool (`ryzom/tools/pd_parser/`) generates complete C++ classes from these schemas.
 
-However, the migration was never completed. Only **guilds, fame, and missions** got `.pds` schemas. Characters, items, inventories, skills, friends lists, pets, respawn points, and everything else player-related remained on the manual PDR path — the large `PERSISTENT_DATA` macro blocks in `persistent_player_data.cpp`. A commented-out `pd_logs.pds` in `egs_pd.pds` suggests structured logging was also planned but never implemented.
+So far, **guilds, fame, and missions** have been migrated to `.pds` schemas. Characters, items, inventories, skills, friends lists, pets, and respawn points still use the manual PDR path — the `PERSISTENT_DATA` macro blocks in `persistent_player_data.cpp`. A `pd_logs.pds` entry (commented out in `egs_pd.pds`) indicates structured logging through PDS is also planned.
 
-The proxy classes (`CFameContainerProxy`, etc.) that bridge PD objects back into PDR serialization are the clearest sign of the interrupted migration. If PDS was the sole persistence path, there would be no need to re-serialize PD objects into PDR. The proxies exist because the PDR/BS save path was kept as the working mechanism while PDS was being rolled out.
+The PD classes for guilds, fame, and missions are currently bridged back to PDR serialization via proxy classes (`CFameContainerProxy`, etc.) in `persistent_player_data.cpp`, so that the existing PDR/BS save path handles their persistence while PDS delta logging is offline.
 
 # How It Works
 
@@ -59,13 +59,13 @@ The `pd_parser` code generator produces `*_pd.h` and `*_pd.cpp` files from these
 | `mission.pds` | `CMissionPD`, `CMissionSoloPD`, `CMissionTeamPD`, `CMissionGuildPD`, `CMissionContainerPD`, step/compass/teleport/place/AI group classes | Active mission state |
 | `egs_pd.pds` | `EGSPD` namespace init/update | Top-level registration (19 classes total) |
 
-These classes are still used in the current EGS as in-memory data structures. The generated code compiles and runs — the class mappings in `egs_pd.cpp` match the `.pds` schemas exactly.
+These classes are used in the current EGS as in-memory data structures. The generated code compiles and runs — the class mappings in `egs_pd.cpp` match the `.pds` schemas exactly.
 
 ## Data Flow
 
-When PDS was active, every setter call (e.g. `CGuildPD::setMoney()`) queued a column update in `CPDSLib`. These updates were written as timestamped delta logs, which [LAS](#las-queries) could query for GM investigation.
+Every setter call (e.g. `CGuildPD::setMoney()`) queues a column update in `CPDSLib`. When the delta logging pipeline is connected, these updates are written as timestamped delta logs which [LAS](#las--log-analyser-service) can query for GM investigation.
 
-In the current codebase, the delta log writing is broken (see [What Happened](#what-happened)), so the update queue is silently cleared every 5 seconds. Actual persistence of the PD classes goes through PDR:
+Currently, the delta logging is disconnected (see [Current Status](#current-status)), so the update queue is cleared every 5 seconds without being written. Persistence of the PD classes goes through PDR instead:
 
 - **Fame and missions** are serialized into the character's PDR file via proxy classes in `persistent_player_data.cpp` (e.g. `CFameContainerProxy` wraps `CFameContainerPD`)
 - **Guilds** are saved separately by `CGuildManager` as individual files through BS
@@ -78,7 +78,7 @@ PDS uses a **reference + delta** storage model with no SQL database — all data
 
 ## In Memory
 
-`CTableBuffer` holds the live data as a hash map of row index → flat byte array (`CHashMap<TRowIndex, uint8*>`). Each row is a fixed-size byte buffer with a header (allocation/dirty flags, dirty timestamp, optional mapped key for keyed tables) followed by the column data packed at fixed offsets. This is a classic column-store laid out in row-major order.
+`CTableBuffer` holds the live data as a hash map of row index to flat byte array (`CHashMap<TRowIndex, uint8*>`). Each row is a fixed-size byte buffer with a header (allocation/dirty flags, dirty timestamp, optional mapped key for keyed tables) followed by the column data packed at fixed offsets.
 
 ## Reference Files (`.dbref`)
 
@@ -86,7 +86,7 @@ One file per table chunk, containing the full state of every row as flat binary.
 
 ## Delta Files (`.pd_log`)
 
-Timestamped log files containing `CUpdateLog` entries — individual column changes with start/end timestamps. Each entry records which table, row, and column changed and what the new value is. These are the files that LAS queries for audit investigation. Written periodically (every `PDLogUpdate` seconds, default 5) by `pd_lib` — when it was working.
+Timestamped log files containing `CUpdateLog` entries — individual column changes with start/end timestamps. Each entry records which table, row, and column changed and what the new value is. These are the files that LAS queries for audit investigation. Written periodically (every `PDLogUpdate` seconds, default 5) by `pd_lib`.
 
 ## Schema Description (`description.xml`)
 
@@ -129,20 +129,20 @@ save_shard/<shard>/pds/
 
 ## Client Library (`pd_lib/`)
 
-`CPDSLib` is linked into EGS and IOS. It was designed with two modes:
+`CPDSLib` is linked into EGS and IOS. It supports two modes:
 
 - **PDS mode** (`_UsePDS = true`) — Sends `PD_UPDATE` messages to the PDS server over the network
-- **Local mode** (`_UsePDS = false`) — Writes delta logs locally via `_PDBsi`, a dedicated backup interface to a separate PD Backup Service pair
+- **Local mode** (`_UsePDS = false`) — Writes delta logs locally via a backup service interface
 
 Key methods: `init(xmlDescription)`, `set(table, row, column, value)`, `allocateRow()` / `deallocateRow()`, `update()` (called each tick).
 
 ## PDS Server (`persistant_data_service/`)
 
-A complete, fully implemented service. Receives `PD_INIT` (schema registration), `PD_UPDATE` (row-level changes), and `PD_SHEETID_MAPPING` messages. Stores data in typed column buffers, writes timestamped delta files, and coordinates with RBS (Reference Builder Service) for optimized snapshots.
+Receives `PD_INIT` (schema registration), `PD_UPDATE` (row-level changes), and `PD_SHEETID_MAPPING` messages. Stores data in typed column buffers, writes timestamped delta files, and coordinates with RBS for snapshots.
 
 ## LAS — Log Analyser Service
 
-LAS was the consumer of PDS delta logs. It opens a web TCP socket for queries from the admin interface, runs them in background threads, and returns paginated, filterable results.
+LAS queries PDS delta logs. It opens a web TCP socket for queries from the admin interface, runs them in background threads, and returns paginated, filterable results.
 
 | Command | Description |
 | --- | --- |
@@ -156,33 +156,27 @@ LAS was the consumer of PDS delta logs. It opens a web TCP socket for queries fr
 
 Date format: `YYYY.MM.DD.hh.mm[.ss]` or relative like `-24h`, `-7d`, `+1h`.
 
-In the Nevrax deployment, LAS ran as master/slave pairs on the PD backup machines, with per-shard `PDRootDirectory` paths.
+At Nevrax, LAS ran as master/slave pairs on the PD backup machines, with per-shard `PDRootDirectory` paths.
 
-# What Happened
+# Current Status
 
-1. **Nevrax production**: PDS delta logging was active. `pd_lib` wrote delta logs through `_PDBsi`, a dedicated `CBackupServiceInterface` connected to a separate PD Backup Service pair (`PDBSHost`/`SlavePDBSHost` on dedicated machines). LAS queried these logs for GM investigation.
+The PDS delta logging pipeline is disconnected. During the Shard Unifier transition, the backup service interface was refactored and the dedicated PD backup interface (`_PDBsi`) was removed from `_backup_service_interface_singleton.cpp`, along with the `PDBSHost`/`SlavePDBSHost` config variables. This broke compilation of the delta-writing code in `pd_lib.cpp`, which was resolved by commenting it out (lines 620-703). The update queue is now silently cleared every 5 seconds.
 
-2. **Shard Unifier transition**: The backup service interface was refactored. `_PDBsi`, its `"PDBS"` service connection, and the `PDBSHost`/`SlavePDBSHost` config variables were all removed from `_backup_service_interface_singleton.cpp`. This broke compilation of all `pd_lib.cpp` code that referenced `PDBsi`.
+Character and guild persistence is unaffected — the PDR/BS save path works independently.
 
-3. **Quick fix**: Rather than rewiring the logging to the main BS, all file-writing code in `pd_lib.cpp` (lines 620-703) was commented out. The update queue is now silently cleared every 5 seconds with no persistence.
+# Benefits of Restoring PDS
 
-4. **No visible breakage**: Character and guild persistence continued working through the PDR/BS save path. The loss of PDS delta logging and LAS query capability went unnoticed because the audit trail was a secondary feature, not the primary save mechanism.
+- **Change history**: Every column update logged with a timestamp. GMs can answer "when exactly did this guild lose money?" or "what changed on this player's missions in the last hour?" Currently each save overwrites the previous file with no change history.
+- **LAS investigation**: Structured queries across delta logs by entity ID, time range, column path, or string search.
+- **Incremental I/O**: Only changed columns written each tick, rather than re-serializing entire character blobs periodically.
 
-# Why It Matters
+# Next Steps
 
-PDS provided capabilities that are lost without it:
+**Reconnect delta logging**: Rewire the commented-out logging code in `pd_lib.cpp` (lines 620-703) to use `BsiGlobal` or the shard-dependent `Bsi` instead of the removed `_PDBsi`. Since BS is now domain-wide with per-shard subdirectories via `SaveFilesDirectory`, a dedicated PD backup pair is no longer needed.
 
-- **Change history**: Every column update is logged with a timestamp. GMs can answer "when exactly did this guild lose money?" or "what changed on this player's missions in the last hour?" Without PDS, each save overwrites the previous file — there is no change history unless external scripts archive snapshots.
-- **LAS investigation**: Structured queries across delta logs by entity ID, time range, column path, or string search. Currently non-functional.
-- **Incremental I/O**: Only changed columns are written each tick, rather than re-serializing entire character blobs periodically.
+**Enable PDS server mode**: Call `usePDS()` from EGS/IOS init (gated by a config variable) and configure a PDS service instance at the domain level.
 
-# Restoring PDS
-
-**Minimal fix** (restore delta logging for LAS): Rewire the commented-out logging code in `pd_lib.cpp` (lines 620-703) to use `BsiGlobal` or the shard-dependent `Bsi` instead of the removed `_PDBsi`. Since BS is now domain-wide with per-shard subdirectories via `SaveFilesDirectory`, a dedicated PD backup pair is no longer needed.
-
-**Full restoration** (PDS server mode): Would additionally require calling `usePDS()` from EGS/IOS init (gated by a config variable) and configuring a PDS service instance at the domain level.
-
-**Completing the migration**: Moving characters, items, and inventories to `.pds` schemas would make PDS the comprehensive persistence and audit system it was designed to be. The `pd_parser` tool and schema language are ready — the work is in writing the `.pds` schemas and removing the manual `PERSISTENT_DATA` macro blocks.
+**Continue the migration**: Move characters, items, and inventories to `.pds` schemas. The `pd_parser` tool and schema language are ready — the work is in writing the `.pds` schemas and replacing the manual `PERSISTENT_DATA` macro blocks.
 
 # See also
 
