@@ -295,6 +295,7 @@ postmortem/nel/tile_algorithm.md
 postmortem/nel/terrain.md
 postmortem/nel/terrain_generation.md
 postmortem/nel/water.md
+postmortem/nel/sky.md
 nevrax.md
 opennel.md
 ryzomcore.md

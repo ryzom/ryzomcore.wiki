@@ -27,7 +27,7 @@ dateCreated: 2025-07-30T20:15:52.477Z
 * [Water Surface Rendering (2001-2002)](nel/water)
 
 ### Sky
-* fr dossier 2002 / Projet NeL - 3D - Rendu ciel REVIEWED
+* [Sky Rendering (2002)](nel/sky)
 
 ### Collision
 * fr 2001 3d collision_data
