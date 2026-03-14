@@ -10,7 +10,9 @@ dateCreated: 2023-03-16T22:21:42.809Z
 
 # context
 
-The **context** native AI script function returns a script context reference (`@` variable) for the current group or a named group. Context references are used to pass group references as parameters to other functions that need to target or notify a specific group.
+The **context** native AI script function returns a script context reference (`@` variable) for a group. This is needed when you must pass a group reference as a **parameter** to a native function that accepts a `c` (context) type argument.
+
+In AI script, you can already call functions on named groups directly using the dot syntax (e.g. `other_group.my_function()`). However, native functions that accept a group as a parameter — like `queryEgs`, `giveReward`, `newNpcChildGroup`, `talkTo`, etc. — require a `@` context variable. The `context()` function bridges this gap by converting a group reference into a storable, passable `@` variable.
 
 ## Syntax
 
@@ -22,9 +24,18 @@ The **context** native AI script function returns a script context reference (`@
 
 * **context** *(context)*: A reference to the group's state instance (`CStateInstance`), stored as a `@` prefixed variable.
 
-## How It Works
+## Named Groups vs Context Variables
 
-A context is simply a pointer to a group's `CStateInstance`. It can be passed to functions like `queryEgs`, `giveReward`, `newNpcChildGroup`, `talkTo`, `receiveMissionItems`, `giveMissionItems`, and others that accept a group context parameter.
+| Feature | Named group (e.g. `my_group`) | Context variable (e.g. `@grp`) |
+| --- | --- | --- |
+| Call script functions | `my_group.my_function();` | `@grp.my_function();` |
+| Pass as native function parameter | Not possible | `()queryEgs("Hp", $eid, @grp, 4, "msg");` |
+| Store in a variable | Not possible | `(@grp)my_group.context();` |
+| Reference current group | Use `caller` or `parent` keywords | `(@self)context();` |
+
+The reason bare group names can't be passed as parameters is a parser limitation: in the AI script grammar, a bare name like `my_group` in a parameter position is parsed as a **float variable read** (`TOKEN_NAME` → `PUSH_VAR_VAL`), not as a group reference. The group lookup (`PUSH_GROUP`) is only triggered by the dot syntax (`my_group.`), which is a separate grammar rule for method calls and property access. Only `@` prefixed names (`TOKEN_CTXNAME` → `PUSH_CTX_VAR_VAL`) produce a context type on the stack that native functions can accept.
+
+Note that writing `@my_group` directly does **not** work as a shorthand either — `@` variables are a separate namespace from group names. The `@` prefix reads from the group's local context variable table (`_CtxLogicVar`), which is only populated by explicit assignment. Group names are resolved through `findContext()`, which is only called from the dot syntax grammar rule. Hence `context()` is the only bridge between the two.
 
 ## Getting the Current Group's Context
 
