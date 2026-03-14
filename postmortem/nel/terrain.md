@@ -125,6 +125,8 @@ Apart from the split and merge principle on isosceles triangles which remains th
 
 For better editing comfort, triangular Bezier patches were considered, but continuity problems between patches appeared and led to abandoning this method. For more flexibility, two concepts were added: rectangular patches and the Multiple Bind principle (connecting smaller patches to one edge of a larger patch).
 
+The idea of rectangular patches may seem odd (a 4-sided patch is a 4-sided patch regardless of its size and shape) but it arises from the tile principle explained below. Furthermore, without special treatment the tessellation of a rectangular patch is less aesthetic because the triangles are no longer isosceles. For these reasons, the tessellation of rectangular patches is special as shown in the following figure. The difference lies in the level 1 tessellation. At level 2, the standard tessellation scheme resumes. Even thinner rectangular patches (e.g. with a 4:1 aspect ratio) can also be edited, and normal tessellation resumes at a yet higher level.
+
 ![Square and rectangular patch subdivision at levels 0, 1, and 2 showing how rectangular patches use a special tessellation pattern](/postmortem/nel/terrain_patch_subdiv.png)
 
 The Multiple Bind principle is used to refine geometry in certain places. 2 or 4 patches can be connected directly to a larger patch on one of its edges. The dotted lines show the actual tessellation used. To avoid holes between these connections, the larger patches are forced to subdivide enough for the tessellation to connect correctly.
@@ -175,7 +177,7 @@ Since a patch at its lowest level has only 2 triangles, tiles cannot be applied 
 
 The error metric formula for deciding splits and merges is therefore made more complex to integrate this parameter. Additionally, a special transition in the formula is applied over a distance of 20 meters to avoid additional pops.
 
-To manage VRAM, the Far Texture degrades further at 200 m (16x16 pixels) and 400 m (8x8 pixels). Alpha blending transitions smooth the changes between levels and between tile/far modes.
+This system alone is not sufficient to limit memory problems — the Far Texture at full resolution would take 32 MB of VRAM. The solution is to repeat the detail degradation principle: the Far Texture degrades further at 200 m (16x16 pixels) and 400 m (8x8 pixels). Alpha blending transitions smooth the changes between levels and between tile/far modes.
 
 ### Results
 
@@ -217,7 +219,7 @@ The left image shows displacement maps \[Lee\] without correction — note the u
 
 ![Before and after noise displacement: left shows triangle intersections and seam artifacts, right shows smooth corrected result](/postmortem/nel/terrain_noise_before_after.png)
 
-Perturbations of approximately ±1 meter can be applied, allowing gullies or streams to be carved into a patch.
+Although smoothing on edges corrects the tessellation, patch discontinuity constraints impose a strong limitation on the maximum amplitude of the noise. Perturbations of approximately ±1 meter can be applied, allowing gullies or streams to be carved into a patch.
 
 Most importantly, this system adds additional grain to the texture for patches 200 meters or more away. As shown below, the Far Texture is less monotonous with noise. The left image has no lighting (to illustrate the difference), the right has lighting with noise.
 
