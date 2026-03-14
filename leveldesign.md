@@ -12,7 +12,7 @@ Leveldesign in Ryzom Core covers the data and configuration that defines the gam
 
 # Data Sheets (Georges)
 
-All game data — creatures, items, weather, deposits, AI actions, and more — is defined in Georges XML data sheets. A sheet consists of a **type** (`.typ`) defining primitive values, a **definition** (`.dfn`) describing the structure, and a **form** (the sheet itself) containing the actual data. Sheets are edited with the Georges Editor and loaded at runtime via the form loader or as packed sheets for performance.
+All game data — creatures, items, weather, deposits, AI actions, and more — is defined in Georges XML data sheets. A sheet is a form file (e.g. `.creature`, `.sitem`, `.weather`) containing structured data that conforms to a schema. The schema is defined separately using **type** (`.typ`) files for primitive value constraints and **definition** (`.dfn`) files for the form structure. Sheets are edited with the Georges Editor and loaded at runtime via the form loader or as packed sheets for performance.
 
 * [Introduction to Georges Types, Definitions, and Forms](/nel/georges/dfn_typ_form)
 * [Reading sheets using the form loader](/nel/georges/form_loader)
