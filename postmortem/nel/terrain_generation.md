@@ -308,23 +308,23 @@ The user must first model the transition edges. To do this, they move the points
 
 As in the previous task, the user can modify the zone's color.
 
-![The transition brick with four ghost copies in the 3D editor](/postmortem/nel/terrain_gen_transition_ghost_3d.png)
-
-*Transition brick with ghost zones in the 3D editor.*
-
-![The transition brick painted, close view](/postmortem/nel/terrain_gen_transition_painted_close.png)
+![The transition brick with two ghost copies in the painting tool](/postmortem/nel/terrain_gen_transition_ghost_3d.png)
 
 *The transition brick with two ghost copies in the painting tool.*
 
-The user can then create a first brick. The tool generates the brick by copying the brick set template. The user can modify it as desired.
+The user can then create a first brick. The tool generates the brick by copying the brick set template. The user can modify it as desired. They can also paint it while checking with the template's ghost copies that the color constraints are respected.
 
-![A textured traversable transition brick](/postmortem/nel/terrain_gen_transition_traversable_painted.png)
+![A second traversable version of a transition brick](/postmortem/nel/terrain_gen_transition_painted_close.png)
 
 *A second "traversable" version of a transition brick.*
 
 ### Results
 
 This method gives good results. It is relatively easy to create new transition zones. It is very simple to duplicate a zone and specialize it. The graphical constraints are easy to respect because the tool guides the user throughout the brick creation process.
+
+### Conclusion
+
+This second task allowed us to model the transition bricks between two brick sets. Now that all bricks are modeled, we will focus on the terrain editor.
 
 ### Resources
 
