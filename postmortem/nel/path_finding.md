@@ -146,6 +146,8 @@ During my previous internship, I studied a particular solution based on patches.
 
 ![The original patch, divided by accessibility](/postmortem/nel/path_finding_svg_patch_orig.svg) ![The patch subdivided into quadtree cells](/postmortem/nel/path_finding_svg_patch_subdiv.svg)
 
+*Left: The original patch, divided by accessibility. The contour of the inaccessible zone is not easily representable algorithmically. Right: The patch subdivided into children, sub-children, etc. The contour is not perfectly preserved, and the error is clearly visible. However, we can always reduce the precision to obtain a compromise between graph size and acceptable error.*
+
 Once the patch is subdivided, each node is connected to its neighbors, as illustrated below:
 
 ![Subdivided patches with neighbor links between cell centers](/postmortem/nel/path_finding_svg_patch_links.svg)
@@ -184,19 +186,19 @@ The pathfinding algorithm from point A to point B in the world roughly proceeds 
 2. **Search** for a surface-to-surface path (A\* algorithm).
 3. **Determine** the crossing points between surfaces, then determine a path within a surface itself, seeking collisions with the borders.
 
-| ![The original surfaces](/postmortem/nel/path_finding_svg_surfaces_orig.svg) | ![The surface-to-surface path given by A\*](/postmortem/nel/path_finding_svg_surfaces_astar.svg) |
-|:---:|:---:|
-| *The original surfaces (gray ones are impassable).* | *The surface-to-surface path given by the A\* algorithm.* |
+![The original surfaces](/postmortem/nel/path_finding_svg_surfaces_orig.svg) ![The surface-to-surface path given by A\*](/postmortem/nel/path_finding_svg_surfaces_astar.svg)
 
-| ![The optimal path within surfaces](/postmortem/nel/path_finding_svg_surfaces_optimal.svg) | ![A wider, non-optimal path with safety margins](/postmortem/nel/path_finding_svg_surfaces_wide.svg) |
-|:---:|:---:|
-| *The optimal path, within surfaces, with optimal crossing points between surfaces.* | *A wider, non-optimal path, but with a safety margin on the left and right.* |
+*Left: The original surfaces (gray ones are impassable). Right: The surface-to-surface path given by the A\* algorithm.*
+
+![The optimal path within surfaces](/postmortem/nel/path_finding_svg_surfaces_optimal.svg) ![A wider, non-optimal path with safety margins](/postmortem/nel/path_finding_svg_surfaces_wide.svg)
+
+*Left: The optimal path, within surfaces, with optimal crossing points between surfaces. Right: A wider, non-optimal path, but with a safety margin on the left and right.*
 
 This approach does not guarantee that the path is optimal. It is possible to find examples where A\* gives poor results, due to the overly approximate heuristic. Likewise, choosing good crossing points between surfaces assumes being able to predict the optimal path in the next surface.
 
-| ![Simple configuration with A\* path](/postmortem/nel/path_finding_svg_surfaces_simple.svg) | ![Same configuration with alternative crossing points](/postmortem/nel/path_finding_svg_surfaces_simple_wide.svg) |
-|:---:|:---:|
-| *The original configuration, with the path given by A\*.* | *There are infinitely many crossing points between surfaces. One would need to set up an optimization problem, which is beyond the scope of this project and probably does not lend itself to a real-time application.* |
+![Simple configuration with A\* path](/postmortem/nel/path_finding_svg_surfaces_simple.svg) ![Same configuration with alternative crossing points](/postmortem/nel/path_finding_svg_surfaces_simple_wide.svg)
+
+*Left: The original configuration, with the path given by A\*. Right: There are infinitely many crossing points between surfaces. One would need to set up an optimization problem, which is beyond the scope of this project and probably does not lend itself to a real-time application.*
 
 The project was divided into 3 parts. The first phase consisted of researching the method, then evaluating the memory cost and developing the surface computation. The second phase corresponds to adapting the data for pathfinding (taking into account the zone division of the world). Then the third phase involved coding the pathfinding solution.
 
@@ -454,13 +456,17 @@ The algorithm is indeed O(n), where n is the number of points in the polygon. In
 
 Although we did not implement the desired optimal functionalities, we were able to test the search on relatively simple cases. Below, screenshots illustrate the results we obtain, observing the three phases of pathfinding separately:
 
-| ![The original terrain](/postmortem/nel/path_finding_result_terrain.jpg) | ![The A\* path through three surfaces](/postmortem/nel/path_finding_result_astar_path.jpg) |
-|:---:|:---:|
-| *The original terrain. Obstacles may block passage at the top of the image.* | *The path determined by A\* passes through three surfaces whose contours are visible. The path is refined within the three surfaces. The path correctly passes through the midpoints of borders between surfaces.* |
+![The original terrain](/postmortem/nel/path_finding_result_terrain.jpg)
+*The original terrain. Obstacles may block passage at the top of the image.*
 
-| ![Surface bypass example](/postmortem/nel/path_finding_result_contour_surface.jpg) | ![Border following after collision](/postmortem/nel/path_finding_result_contour_border.jpg) |
-|:---:|:---:|
-| *An example of surface bypass. The start and end points are both in the same surface. It is just necessary to avoid the central surface that prevents directly reaching the destination.* | *When it has detected the collision, the algorithm follows the border to the collision on the other side.* |
+![The A\* path through three surfaces](/postmortem/nel/path_finding_result_astar_path.jpg)
+*The path determined by A\* passes through three surfaces whose contours are visible. The path is refined within the three surfaces. The path correctly passes through the midpoints of borders between surfaces.*
+
+![Surface bypass example](/postmortem/nel/path_finding_result_contour_surface.jpg)
+*An example of surface bypass. The start and end points are both in the same surface. It is just necessary to avoid the central surface that prevents directly reaching the destination.*
+
+![Border following after collision](/postmortem/nel/path_finding_result_contour_border.jpg)
+*When it has detected the collision, the algorithm follows the border to the collision on the other side.*
 
 ![The same scene from a different angle](/postmortem/nel/path_finding_result_contour_3d.jpg)
 *The same scene seen from a different angle. The found path does not "stick" to the ground, because it is a 2D path. The height information is missing, as it is not provided since it is not directly used during object movement.*
