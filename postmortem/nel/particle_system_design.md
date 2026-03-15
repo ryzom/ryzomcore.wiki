@@ -31,7 +31,28 @@ dateCreated: 2026-03-16T00:00:00.000Z
 
 ## 2.1. Overview
 
-![Particle system pipeline overview showing the two main phases: motion (emission, forces, collisions) and rendering (particle display with attributes like color and size)](/postmortem/nel/particles_design_overview.svg)
+@startuml
+skinparam rectangleBorderColor black
+skinparam rectangleBackgroundColor white
+skinparam arrowColor black
+
+rectangle "System at T" as A
+rectangle "Particles emission" as B
+rectangle "Position integration and\ncollisions detection" as C
+rectangle "Forces computation" as D
+rectangle "Speed integration" as E
+rectangle "Attributes update" as F
+rectangle "Particles Rendering" as G
+rectangle "System at T+δT" as H
+
+A -down-> B
+B -down-> C
+C -down-> D
+D -down-> E
+E -down-> F
+F -down-> G
+G -down-> H
+@enduml
 
 ### 2.1.1. The Motion Part
 
