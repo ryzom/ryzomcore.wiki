@@ -2,10 +2,10 @@
 title: Polyverse
 description: About the maintainer and host of this wiki
 published: true
-date: 2026-03-15T00:00:00.000Z
-tags:
+date: 2026-03-15T02:09:38.432Z
+tags: 
 editor: markdown
-dateCreated: 2026-03-15T00:00:00.000Z
+dateCreated: 2026-03-15T01:58:33.379Z
 ---
 
 This wiki is hosted and maintained by [Polyverse](https://polyverse.dev), the company of **Jan Boon** ([Kaetemi](https://github.com/kaetemi)).
@@ -29,7 +29,7 @@ Outside of Ryzom Core, Polyverse works on several other projects.
 
 ## AI Chat Characters
 
-Polyverse builds AI characters that hang out in group chats. [**Ruri**](https://ruricatgirl.com) is a catgirl who lives on simulated Mars. [**Aoi**](https://top.gg/bot/aoi) is a cute anime girl you can invite to your Discord server to chat with you and your friends. They're both used to explore how memory, personality, and group dynamics work for AI in social settings. You can also [make your own AI friend](https://ruri.polyverse.dev) for your Discord server.
+Polyverse builds AI characters that hang out in group chats. [**Ruri**](https://ruricatgirl.com) is a catgirl who lives on simulated Mars. [**Aoi**](https://top.gg/bot/1274410272513200128) is a cute anime girl you can invite to your Discord server to chat with you and your friends. They're both used to explore how memory, personality, and group dynamics work for AI in social settings. You can also [make your own AI friend](https://ruri.polyverse.dev) for your Discord server.
 
 ## Embedded GPU & MCU Emulation
 
