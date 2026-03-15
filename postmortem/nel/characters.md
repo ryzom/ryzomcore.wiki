@@ -2,10 +2,10 @@
 title: Character Rendering (2001)
 description: Postmortem of the NeL character rendering system — MRM with midpoint collapse, LOD billboards, multi-part body interfaces, and HSL texture coloring
 published: true
-date: 2026-03-15T00:00:00.000Z
-tags:
+date: 2026-03-15T03:45:18.952Z
+tags: 
 editor: markdown
-dateCreated: 2026-03-15T00:00:00.000Z
+dateCreated: 2026-03-15T03:25:15.763Z
 ---
 
 > Translated from "fr dossier 2001 / projet_3d_personnage".
@@ -152,9 +152,9 @@ Thus, a mesh of three thousand polygons and three thousand points is compiled as
 ```
 Traditional MRM point list structure:
 
-┌──────────────────────────────────────────────────┐
+┌──────────────────────────────────────────────────────┐
 │           List of 3000 mesh points               │
-└──────────────────────────────────────────────────┘
+└──────────────────────────────────────────────────────┘
 ```
 
 *Point list structure of a traditional multi-resolution mesh.*
@@ -162,13 +162,13 @@ Traditional MRM point list structure:
 ```
 Our MRM point list structure:
 
-┌───────────┬───────────┬───────────┬───────────┐       ┌───────────┐
+┌────────────┬────────────┬────────────┬────────────┐       ┌─ ─ ─ ─ ─ ─┐
 │  Buffer   │   3000    │ N points  │ N points  │       │ N points  │
 │  of 300   │ points of │  of 2nd   │  of 3rd   │       │ of 10th   │
 │ temporary │   1st     │   LOD     │   LOD     │  ...  │   LOD     │
 │ points for│  mesh     │ not in    │ not in    │       │ not in    │
 │ geomorph  │           │ 1st mesh  │ 2nd mesh  │       │ 9th mesh  │
-└───────────┴───────────┴───────────┴───────────┘       └ ─ ─ ─ ─ ─┘
+└────────────┴────────────┴────────────┴────────────┘       └─ ─ ─ ─ ─ ─┘
 ```
 
 *Point list structure of our multi-resolution mesh.*
@@ -221,12 +221,12 @@ During display, each mesh representing a distant character adds the points of it
 ```
 Batched draw — all distant characters in one vertex buffer:
 
-┌───────────┐     ┌───────────┐     ┌───────────┐           ┌───────────┐
-│ Points of │     │ Points of │     │ Points of │           │ Points of │
-│  1st      │ ──▶ │  2nd      │ ──▶ │  3rd      │ ──▶ ... ──▶│  Nth      │
-│ character │     │ character │     │ character │           │ character │
-│  mesh     │     │  mesh     │     │  mesh     │           │  mesh     │
-└───────────┘     └───────────┘     └───────────┘           └───────────┘
+┌────────────┐     ┌────────────┐     ┌────────────┐            ┌────────────┐
+│ Points of │     │ Points of │     │ Points of │            │ Points of │
+│  1st      │ ──▶ │  2nd      │ ──▶ │  3rd     │ ──▶ ... ──▶│  Nth      │
+│ character │     │ character │     │ character │            │ character │
+│  mesh     │     │  mesh     │     │  mesh     │            │  mesh     │
+└────────────┘     └────────────┘     └────────────┘            └────────────┘
 ```
 
 Before developing this system, highly simplified meshes were drawn one by one, which was inefficient given the very low number of points they were composed of.
@@ -234,12 +234,12 @@ Before developing this system, highly simplified meshes were drawn one by one, w
 ```
 Old approach — one draw call per character:
 
-┌───────────┐  ┌───────────┐  ┌───────────┐  ┌───────────┐
+┌────────────┐  ┌────────────┐  ┌────────────┐  ┌────────────┐
 │ Points of │  │ Points of │  │ Points of │  │ Points of │
 │  1st      │  │  2nd      │  │  3rd      │  │  Nth      │
 │ character │  │ character │  │ character │  │ character │
 │  mesh     │  │  mesh     │  │  mesh     │  │  mesh     │
-└───────────┘  └───────────┘  └───────────┘  └───────────┘
+└────────────┘  └────────────┘  └────────────┘  └────────────┘
 ```
 
 With this system, all meshes of very distant characters are drawn simultaneously.
