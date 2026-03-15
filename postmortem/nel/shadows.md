@@ -2,13 +2,13 @@
 title: Dynamic Cast Shadows (2005)
 description: Postmortem of the NeL dynamic shadow system — soft shadow maps from animated characters with virtual light merging
 published: true
-date: 2026-03-15T00:00:00.000Z
-tags:
+date: 2026-03-15T20:56:27.673Z
+tags: 
 editor: markdown
-dateCreated: 2026-03-15T00:00:00.000Z
+dateCreated: 2026-03-15T02:54:32.669Z
 ---
 
-> Translated from "fr dossier 2002 / Projet NeL - 3D - Ombres portées dynamiques REVIEWED". Despite being filed under the 2002 dossier, this document was actually written in 2005, as evidenced by references to Doom 3 (2004) and World of Warcraft (2005).
+> Translated from "fr dossier 2002 / Projet NeL - 3D - Ombres portées dynamiques REVIEWED". Despite being filed under the 2002 dossier, this document was actually written in 2005, as evidenced by references to Doom 3 (2004) and World of Warcraft (2004).
 {.is-info}
 
 # 1. Introduction
