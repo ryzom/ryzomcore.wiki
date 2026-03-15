@@ -47,7 +47,7 @@ dateCreated: 2025-07-30T20:15:52.477Z
 
 ### Particle System
 * fr dossier 2001 / projet_3d_effet_particule_reviewed
-* en 2001 3d particle system technical design
+* [Particle System Technical Design (2001)](nel/particle_system_design)
 * training / 2001 3d particule system
 
 ## Network

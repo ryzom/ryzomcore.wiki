@@ -310,6 +310,7 @@ postmortem/nel/shadows.md
 postmortem/nel/characters.md
 postmortem/nel/animation.md
 postmortem/nel/linear_mesh_lod.md
+postmortem/nel/particle_system_design.md
 postmortem/nel/sound_postmortem.md
 postmortem/nel/sound_specification.md
 postmortem/nel/sound_clusters.md
