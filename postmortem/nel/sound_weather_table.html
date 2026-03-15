@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Table</title>
+<style>
+  .wt { border-collapse: collapse; font-size: 11px; font-family: 'Arial Narrow', 'Helvetica Neue Condensed', 'Roboto Condensed', Arial, sans-serif; }
+  .wt th, .wt td { border: 1px solid #999; padding: 2px 4px; text-align: center; white-space: nowrap; background: transparent; }
+  .cat { background: #FF9900 !important; font-weight: bold; border: 2px solid #333 !important; }
+  .wt thead th { background: #FF9900; color: #000; }
+  .wt .bh { background: #e0e0e0 !important; }
+  .wt .sh { background: #f0f0f0 !important; font-weight: normal; }
+  .wt thead th.empty {
+    background: transparent !important;
+    border: 1px solid #999;
+  }
+  .wt thead th.hdr,
+  .wt thead th.fx-t,
+  .wt thead th.fog-t {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+  .vert {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding: 8px 2px;
+    white-space: nowrap;
+    font-weight: bold;
+  }
+  .vert-sm {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding: 6px 2px;
+    white-space: nowrap;
+    font-size: 10px;
+  }
+  /* Row colors */
+  .wt tr.rlc > td { background: #CCFFFF; }
+  .wt tr.rc > td  { background: #00FFFF; }
+  .wt tr.rlg > td { background: #C0C0C0; }
+  .wt tr.rg > td  { background: #999999; }
+  .wt tr.rdg > td { background: #808080; }
+  .wt tr.rly > td { background: #FFFF99; }
+  .wt tr.roy > td { background: #FFCC00; }
+  .wt tr.ro > td  { background: #FF9900; }
+  /* Category always orange */
+  .wt tr.rlc > td.cat,
+  .wt tr.rc > td.cat,
+  .wt tr.rlg > td.cat,
+  .wt tr.rg > td.cat,
+  .wt tr.rdg > td.cat,
+  .wt tr.rly > td.cat,
+  .wt tr.roy > td.cat,
+  .wt tr.ro > td.cat,
+  .wt td.cat { background: #FF9900 !important; color: #000; border: 2px solid #333 !important; }
+  /* Biome X cells reset */
+  .wt tr.rlc > td.x,
+  .wt tr.rc > td.x,
+  .wt tr.rlg > td.x,
+  .wt tr.rg > td.x,
+  .wt tr.rdg > td.x,
+  .wt tr.rly > td.x,
+  .wt tr.roy > td.x,
+  .wt tr.ro > td.x,
+  .wt td.x { background: transparent !important; color: #000; }
+
+  /* === BORDER RULES === */
+  .wt thead th.hdr {
+    border: 2px solid #333;
+  }
+  .wt thead th.fx-t {
+    border: 2px solid #333;
+    border-bottom: none;
+  }
+  .wt thead th.fx-bl {
+    border: 2px solid #333;
+    border-top: none;
+    border-right: none;
+    font-weight: normal;
+  }
+  .wt thead th.fx-br {
+    border: 2px solid #333;
+    border-top: none;
+    border-left: none;
+    font-weight: normal;
+  }
+  .wt thead th.fog-t {
+    border: 2px solid #333;
+    border-bottom: none;
+  }
+  .wt thead th.fog-bl {
+    border: 2px solid #333;
+    border-top: none;
+    border-right: none;
+    font-weight: normal;
+  }
+  .wt thead th.fog-br {
+    border: 2px solid #333;
+    border-top: none;
+    border-left: none;
+    font-weight: normal;
+  }
+
+  /* Biome 5-column group borders */
+  .wt th.bl, .wt td.bl { border-left: 2px solid #333; }
+  .wt th.br, .wt td.br { border-right: 2px solid #333; }
+
+  /* Dark border below biome/season headers */
+  .wt thead th.bh,
+  .wt thead th.sh {
+    border-bottom: 2px solid #333;
+  }
+
+  /* Dark border across top of biome columns */
+  .wt th.bt { border-top: 2px solid #333; }
+
+  /* Category group separators */
+  .wt td.gs { border-top: 1.5px solid #333; }
+  .wt td.ge { border-bottom: 1.5px solid #333; }
+
+  /* Dark border across bottom of entire table */
+  .wt tr:last-child > td {
+    border-bottom: 2px solid #333;
+  }
+</style>
+</head>
+<body>
+
+<table class="wt">
+  <thead>
+    <tr>
+      <th colspan="10" class="empty">&nbsp;<br>&nbsp;<br>&nbsp;</th>
+      <th rowspan="3" class="bh bl bt"><span class="vert">zorai (jungle)</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">spring</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">summer</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">autumn</span></th>
+      <th rowspan="3" class="sh br bt"><span class="vert-sm">winter</span></th>
+      <th rowspan="3" class="bh bl bt"><span class="vert">matis (forest)</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">spring</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">summer</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">autumn</span></th>
+      <th rowspan="3" class="sh br bt"><span class="vert-sm">winter</span></th>
+      <th rowspan="3" class="bh bl bt"><span class="vert">lakeland</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">spring</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">summer</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">autumn</span></th>
+      <th rowspan="3" class="sh br bt"><span class="vert-sm">winter</span></th>
+      <th rowspan="3" class="bh bl bt"><span class="vert">prime roots</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">spring</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">summer</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">autumn</span></th>
+      <th rowspan="3" class="sh br bt"><span class="vert-sm">winter</span></th>
+      <th rowspan="3" class="bh bl bt"><span class="vert">desert</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">spring</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">summer</span></th>
+      <th rowspan="3" class="sh bt"><span class="vert-sm">autumn</span></th>
+      <th rowspan="3" class="sh br bt"><span class="vert-sm">winter</span></th>
+    </tr>
+    <tr>
+      <th rowspan="2" class="empty"></th>
+      <th rowspan="2" class="hdr">name</th>
+      <th rowspan="2" class="hdr">texture</th>
+      <th colspan="2" class="fx-t">fx</th>
+      <th colspan="2" class="fog-t">fog</th>
+      <th rowspan="2" class="hdr">wind</th>
+      <th rowspan="2" class="hdr">brightness</th>
+      <th rowspan="2" class="hdr">clouds</th>
+    </tr>
+    <tr>
+      <th class="fx-bl">weather</th>
+      <th class="fx-br">extra</th>
+      <th class="fog-bl">distance</th>
+      <th class="fog-br">color</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- ======================== FAIR WEATHER ======================== -->
+    <tr class="rlc">
+      <td class="cat gs" rowspan="4">fair weather</td>
+      <td class="gs">mist</td>
+      <td class="gs">1</td>
+      <td class="gs">none</td>
+      <td class="gs">none</td>
+      <td class="gs">near</td>
+      <td class="gs">white</td>
+      <td class="gs">none</td>
+      <td class="gs">1</td>
+      <td class="gs">none</td>
+      <td class="x bl gs">X</td><td class="x gs">x</td><td class="x gs">x</td><td class="x gs">x</td><td class="x br gs">x</td>
+      <td class="x bl gs">X</td><td class="x gs">x</td><td class="x gs">x</td><td class="x gs">x</td><td class="x br gs">x</td>
+      <td class="x bl gs">X</td><td class="x gs"></td><td class="x gs">x</td><td class="x gs"></td><td class="x br gs">x</td>
+      <td class="x bl gs">?</td><td class="x gs">?</td><td class="x gs">?</td><td class="x gs">?</td><td class="x br gs">?</td>
+      <td class="x bl gs">X</td><td class="x gs">x</td><td class="x gs">x</td><td class="x gs">x</td><td class="x br gs">x</td>
+    </tr>
+    <tr class="rlc">
+      <td>fair 1</td>
+      <td>1</td>
+      <td>none</td>
+      <td>none</td>
+      <td>far</td>
+      <td>bluish</td>
+      <td>none</td>
+      <td>1</td>
+      <td>none</td>
+      <td class="x bl">X</td><td class="x">x</td><td class="x">x</td><td class="x">x</td><td class="x br"></td>
+      <td class="x bl">X</td><td class="x">x</td><td class="x">x</td><td class="x">x</td><td class="x br"></td>
+      <td class="x bl">X</td><td class="x">x</td><td class="x">x</td><td class="x">x</td><td class="x br"></td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl">X</td><td class="x">x</td><td class="x"></td><td class="x">x</td><td class="x br"></td>
+    </tr>
+    <tr class="rlc">
+      <td>fair 2</td>
+      <td>1</td>
+      <td>none</td>
+      <td>none</td>
+      <td>far</td>
+      <td>bluish</td>
+      <td>none</td>
+      <td>1</td>
+      <td>few</td>
+      <td class="x bl">X</td><td class="x"></td><td class="x">x</td><td class="x"></td><td class="x br">x</td>
+      <td class="x bl">X</td><td class="x"></td><td class="x">x</td><td class="x"></td><td class="x br">x</td>
+      <td class="x bl">X</td><td class="x">x</td><td class="x">x</td><td class="x"></td><td class="x br">x</td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl">X</td><td class="x">x</td><td class="x">x</td><td class="x">x</td><td class="x br">x</td>
+    </tr>
+    <tr class="rc">
+      <td class="ge">fair 3</td>
+      <td class="ge">1</td>
+      <td class="ge">pollen</td>
+      <td class="ge">none</td>
+      <td class="ge">intermediate</td>
+      <td class="ge">yellow</td>
+      <td class="ge">none</td>
+      <td class="ge">1</td>
+      <td class="ge">none</td>
+      <td class="x bl ge">X</td><td class="x ge">x</td><td class="x ge">x</td><td class="x ge"></td><td class="x br ge"></td>
+      <td class="x bl ge">X</td><td class="x ge">x</td><td class="x ge">x</td><td class="x ge"></td><td class="x br ge"></td>
+      <td class="x bl ge">X</td><td class="x ge">x</td><td class="x ge">x</td><td class="x ge"></td><td class="x br ge"></td>
+      <td class="x bl ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x br ge"></td>
+      <td class="x bl ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x br ge"></td>
+    </tr>
+    <!-- ======================== CLOUDY ======================== -->
+    <tr class="rlg">
+      <td class="cat gs" rowspan="4">cloudy</td>
+      <td class="gs">clouds</td>
+      <td class="gs">2</td>
+      <td class="gs">none</td>
+      <td class="gs">none</td>
+      <td class="gs">intermediate</td>
+      <td class="gs">gray</td>
+      <td class="gs">light</td>
+      <td class="gs">0.9</td>
+      <td class="gs">medium</td>
+      <td class="x bl gs">X</td><td class="x gs">x</td><td class="x gs"></td><td class="x gs">x</td><td class="x br gs">x</td>
+      <td class="x bl gs">X</td><td class="x gs">x</td><td class="x gs"></td><td class="x gs">x</td><td class="x br gs">x</td>
+      <td class="x bl gs">X</td><td class="x gs">x</td><td class="x gs"></td><td class="x gs">x</td><td class="x br gs">x</td>
+      <td class="x bl gs"></td><td class="x gs"></td><td class="x gs"></td><td class="x gs"></td><td class="x br gs"></td>
+      <td class="x bl gs">X</td><td class="x gs">x</td><td class="x gs">x</td><td class="x gs">x</td><td class="x br gs">x</td>
+    </tr>
+    <tr class="rg">
+      <td>rain 1</td>
+      <td>2</td>
+      <td>drizzle</td>
+      <td>none</td>
+      <td>near</td>
+      <td>gray</td>
+      <td>light</td>
+      <td>0.8</td>
+      <td>medium</td>
+      <td class="x bl">X</td><td class="x">x</td><td class="x">x</td><td class="x">x</td><td class="x br">x</td>
+      <td class="x bl">X</td><td class="x">x</td><td class="x">x</td><td class="x">x</td><td class="x br">x</td>
+      <td class="x bl">X</td><td class="x">x</td><td class="x">x</td><td class="x">x</td><td class="x br">x</td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+    </tr>
+    <tr class="rg">
+      <td>rain 2</td>
+      <td>2</td>
+      <td>normal rain</td>
+      <td>none</td>
+      <td>very near</td>
+      <td>gray</td>
+      <td>light</td>
+      <td>0.7</td>
+      <td>medium</td>
+      <td class="x bl">X</td><td class="x"></td><td class="x">x</td><td class="x">x</td><td class="x br">x</td>
+      <td class="x bl">X</td><td class="x"></td><td class="x">x</td><td class="x">x</td><td class="x br">x</td>
+      <td class="x bl">X</td><td class="x">x</td><td class="x"></td><td class="x">x</td><td class="x br">x</td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+    </tr>
+    <tr class="rdg">
+      <td class="ge">snow 1</td>
+      <td class="ge">2</td>
+      <td class="ge">calm snow</td>
+      <td class="ge">none</td>
+      <td class="ge">near</td>
+      <td class="ge">light gray</td>
+      <td class="ge">light</td>
+      <td class="ge">0.7</td>
+      <td class="ge">medium</td>
+      <td class="x bl ge">X</td><td class="x ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x br ge">x</td>
+      <td class="x bl ge">X</td><td class="x ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x br ge">x</td>
+      <td class="x bl ge">X</td><td class="x ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x br ge">x</td>
+      <td class="x bl ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x br ge"></td>
+      <td class="x bl ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x br ge"></td>
+    </tr>
+    <!-- ======================== STORM ======================== -->
+    <tr class="rdg">
+      <td class="cat gs" rowspan="6">storm</td>
+      <td class="gs">thunder 1</td>
+      <td class="gs">3</td>
+      <td class="gs">heavy rain</td>
+      <td class="gs">lightning</td>
+      <td class="gs">very near</td>
+      <td class="gs">gray</td>
+      <td class="gs">strong</td>
+      <td class="gs">0.6</td>
+      <td class="gs">max</td>
+      <td class="x bl gs">X</td><td class="x gs"></td><td class="x gs">x</td><td class="x gs">x</td><td class="x br gs"></td>
+      <td class="x bl gs">X</td><td class="x gs"></td><td class="x gs">x</td><td class="x gs">x</td><td class="x br gs"></td>
+      <td class="x bl gs">X</td><td class="x gs"></td><td class="x gs">x</td><td class="x gs">x</td><td class="x br gs"></td>
+      <td class="x bl gs"></td><td class="x gs"></td><td class="x gs"></td><td class="x gs"></td><td class="x br gs"></td>
+      <td class="x bl gs"></td><td class="x gs"></td><td class="x gs"></td><td class="x gs"></td><td class="x br gs"></td>
+    </tr>
+    <tr class="rly">
+      <td>sap 1</td>
+      <td>3</td>
+      <td>runoff</td>
+      <td>sap lightning</td>
+      <td>normal</td>
+      <td>black</td>
+      <td>normal</td>
+      <td>1</td>
+      <td>none</td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl">?</td><td class="x">?</td><td class="x">?</td><td class="x">?</td><td class="x br">?</td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+    </tr>
+    <tr class="rly">
+      <td>sand 1</td>
+      <td>4</td>
+      <td>sand</td>
+      <td>none</td>
+      <td>very near</td>
+      <td>yellow</td>
+      <td>light</td>
+      <td>0.8</td>
+      <td>none</td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl">X</td><td class="x">x</td><td class="x">x</td><td class="x">x</td><td class="x br">x</td>
+    </tr>
+    <tr class="roy">
+      <td>sand 2</td>
+      <td>4</td>
+      <td>dense sand</td>
+      <td>none</td>
+      <td>very near</td>
+      <td>yellow</td>
+      <td>strong</td>
+      <td>0.8</td>
+      <td>none</td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl">X</td><td class="x">x</td><td class="x">x</td><td class="x">x</td><td class="x br">x</td>
+    </tr>
+    <tr class="ro">
+      <td>sand 3</td>
+      <td>4</td>
+      <td>very dense sand</td>
+      <td>none</td>
+      <td>very near</td>
+      <td>yellow</td>
+      <td>strong</td>
+      <td>0.7</td>
+      <td>none</td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br"></td>
+      <td class="x bl">X</td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x br">x</td>
+    </tr>
+    <tr class="rdg">
+      <td class="ge">snow 2</td>
+      <td class="ge">3</td>
+      <td class="ge">heavy snow</td>
+      <td class="ge">heavy snow</td>
+      <td class="ge">very near</td>
+      <td class="ge">light gray</td>
+      <td class="ge">strong</td>
+      <td class="ge"></td>
+      <td class="ge">max</td>
+      <td class="x bl ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x br ge"></td>
+      <td class="x bl ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x br ge"></td>
+      <td class="x bl ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x br ge"></td>
+      <td class="x bl ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x br ge"></td>
+      <td class="x bl ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x ge"></td><td class="x br ge"></td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

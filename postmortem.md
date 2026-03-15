@@ -54,7 +54,7 @@ dateCreated: 2025-07-30T20:15:52.477Z
 * fr 2002 net layers
 
 ## Sound
-* fr 2003 sound Sonorisation des effets météorologique
+* [Sound Design for Weather Effects (2003)](nel/sound_weather)
 * [Sound Design for Cluster Systems (2003)](nel/sound_clusters)
 * [NeL Sound Postmortem (2001)](nel/sound_postmortem)
 * fr 2001 sound sound_specification
