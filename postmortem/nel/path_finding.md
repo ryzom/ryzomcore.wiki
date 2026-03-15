@@ -153,6 +153,10 @@ The results obtained, although better than the other methods, are not satisfacto
 
 Nevertheless, the pathfinding system for flying entities (not discussed here) will be retained. It is based on the same principle, that is, dividing the space into hierarchical octrees.
 
+![The octree, represented by boxes](/postmortem/nel/path_finding_octree_boxes.png) ![The links between octree nodes](/postmortem/nel/path_finding_octree_links.png)
+
+These images are from the report of the previous (2nd year) internship.
+
 # 5. Solution Studied
 
 ## 5.1. General Principle
@@ -207,6 +211,8 @@ We based ourselves on the discretization of the terrain into triangular facets (
 
 The generated triangles are then linked to neighbors (within the patch and between neighboring patches), then the properties of each triangle are updated.
 
+![An example scene in the world (surfaces shown in different colors)](/postmortem/nel/path_finding_world_surfaces.jpg) ![The tessellation of the scene; each element is approximately a right triangle with ~50cm sides](/postmortem/nel/path_finding_world_tessellation.jpg)
+
 ### 5.3.1. Triangle Properties
 
 #### 5.3.1.1. Inclination and Orientation
@@ -215,7 +221,7 @@ The capabilities of entities directly determine the properties of surfaces, that
 
 We added another piece of information, the level, which is the number of surfaces below the current triangle. This will prevent surfaces from overlapping later, as illustrated below:
 
-![Self-overlapping surface](/postmortem/nel/path_finding_svg_surface_overlap.svg) ![Surface split into two non-overlapping layers](/postmortem/nel/path_finding_svg_surface_split.svg)
+![Self-overlapping surface](/postmortem/nel/path_finding_surface_overlap.png) ![Surface split into two non-overlapping layers](/postmortem/nel/path_finding_surface_split.png)
 
 #### 5.3.1.2. Level
 
@@ -234,6 +240,8 @@ To calculate the template, we raise a prism above the triangle and test intersec
 Once the triangle properties have been calculated, these surface elements must be grouped together according to their neighborhood. Here, we applied a "flood-fill" style filling algorithm. Starting from an element that has not been assigned to a surface, a new surface is created to which the current element is added, and we recursively traverse the neighbors that have the same properties and have not been assigned.
 
 ![Six-step flood-fill algorithm example](/postmortem/nel/path_finding_svg_surface_floodfill.svg)
+
+![Surfaces before simplification](/postmortem/nel/path_finding_surfaces_before_reduction.jpg) ![Surfaces after simplification — isolated triangles absorbed](/postmortem/nel/path_finding_surfaces_after_reduction.jpg)
 
 It happens, particularly on surface borders, that there are isolated triangles that do not provide additional information. Indeed, these triangles are often "wedged" inside a surface whose properties are more restrictive, thus isolating the triangle and making it inaccessible. We choose to simplify these cases by readjusting the properties of the isolated triangle.
 
@@ -254,6 +262,10 @@ The simplification algorithm eliminates points such that the surface covered by 
 ![Six-step border simplification algorithm](/postmortem/nel/path_finding_svg_border_simplification.svg)
 
 We did not, due to time constraints, evaluate the error as a function of the smoothing-threshold. Nevertheless, the results in practice prove satisfactory, and the reduction rate sometimes reaches 85% without obvious degradation of the borders.
+
+![A view of the landscape in the real-time 3D engine](/postmortem/nel/path_finding_landscape_view.jpg) ![The computed surfaces — red zones are walkable](/postmortem/nel/path_finding_surfaces_colored.jpg)
+
+![Surface borders before reduction](/postmortem/nel/path_finding_borders_before_reduction.jpg) ![Surface borders after reduction (86.9%!)](/postmortem/nel/path_finding_borders_after_reduction.jpg)
 
 ## 5.4. Data Adaptation
 
@@ -317,6 +329,10 @@ Here is the set of other defined classes, with a few words to explain their cont
 - **CTip**: these objects unify the endpoints of chains with each other, and allow establishing a graph between chains.
 - **CRetrieverBank**: this is a container of CLocalRetrievers, shared by several CGlobalRetrievers.
 
+### 5.4.5. UML Diagram
+
+![UML class diagram of the PACS retriever system](/postmortem/nel/path_finding_uml_diagram.png)
+
 ## 5.5. Pathfinding
 
 As we stated above, we restricted ourselves to pathfinding on horizontal, "walkable" surfaces, from any point A to any point B.
@@ -332,6 +348,10 @@ A\* is a shortest path search algorithm in a directed graph. It is based on Dijk
 The fundamental idea is to evaluate in priority the graph nodes that come closest to the solution to be found. In the case of physical pathfinding, a good indication is generally the straight-line distance to the solution. The node evaluation will naturally tend to approach geographically the destination point. This is indeed what we humans intuitively do when going to a given place.
 
 The cost calculation at each node is the same as for classic Dijkstra (that is, the sum of arc costs to reach this node). The heuristic value is, however, the sum of the current node cost and the estimated cost to reach the destination. For pathfinding, we generally use the straight-line distance, which gives good results. It has been demonstrated that an optimistic heuristic, that is, one that systematically underestimates the distance to travel, allows obtaining the shortest path in all cases (the most optimistic heuristic, which equals the current node cost, corresponds to basic Dijkstra).
+
+To illustrate the A\* principle, here is an example from a program distributed on the Internet. It is a 2D grid where each cell has a variable access cost (represented by different colors).
+
+![The initial grid — green is start, red is end, black cells are impassable](/postmortem/nel/path_finding_astar_grid_initial.jpg) ![Search in progress — solution tends toward destination](/postmortem/nel/path_finding_astar_grid_searching.jpg) ![Solution found — only promising nodes were evaluated](/postmortem/nel/path_finding_astar_grid_solution.jpg)
 
 In the context of this project, the graph is constituted by the surfaces and their links between them. We therefore chose to associate the barycenters (centroids) of the surfaces with the nodes, and to calculate the cost from one node to another as the distance between the associated barycenters. This approach is clearly not optimal, since it assumes moving from one surface center to another in a straight line (while we are not even assured that the center is effectively inside the surface). The cost and heuristic evaluation can be refined by taking into account the possible entry and exit points of the surfaces.
 
@@ -375,7 +395,13 @@ The algorithm is indeed O(n), where n is the number of points in the polygon. In
 
 ## 5.6. Method Results
 
-Although we did not implement the desired optimal functionalities, we were able to test the search on relatively simple cases. As we indicated previously, the primary objective of this project was to lay the foundations of pathfinding in the game universe. The method can be significantly improved by implementing the proposed modifications.
+Although we did not implement the desired optimal functionalities, we were able to test the search on relatively simple cases. Below, screenshots illustrate the results we obtain, observing the three phases of pathfinding separately:
+
+![The original terrain — obstacles may block passage at the top](/postmortem/nel/path_finding_result_terrain.jpg) ![The A\* path passes through three surfaces; the path goes through the midpoints of borders between surfaces](/postmortem/nel/path_finding_result_astar_path.jpg)
+
+![An example of surface bypass — start and end are in the same surface, just need to avoid the central impassable surface](/postmortem/nel/path_finding_result_contour_surface.jpg) ![When collision is detected, the algorithm follows the border to the other side](/postmortem/nel/path_finding_result_contour_border.jpg)
+
+![The same scene from a different angle — the path does not "stick" to the ground since it is a 2D path](/postmortem/nel/path_finding_result_contour_3d.jpg) As we indicated previously, the primary objective of this project was to lay the foundations of pathfinding in the game universe. The method can be significantly improved by implementing the proposed modifications.
 
 At present, the speed constraints have not yet been evaluated. It seems nevertheless that the execution speed is satisfactory (which is not surprising if one considers that we only perform simple list traversals, without nested loops).
 
