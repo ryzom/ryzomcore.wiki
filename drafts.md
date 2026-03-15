@@ -62,6 +62,7 @@ dateCreated: 2020-11-15T23:25:22.912Z
 * [Basic Architecture of the Ryzom Services](architecture_ryzom_services)
 * [NeL Shaders](nel_shaders)
 * [NeL Exporters](nel_exporters)
+* [Automate tile border padding](tile_border_automation): Let artists author at 127/254 and pad edges in the build pipeline
 * [Quad Chain](quad_chain)
 * [Character Animations](character_animations)
 * [Login Cookie Random Seed](login_cookie_rand_seed)

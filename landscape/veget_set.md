@@ -1,44 +1,90 @@
 ---
 title: Adding microvegetation sets
-description: 
+description: How to create and tune vegetation descriptor files for landscape tilesets
 published: true
 date: 2023-03-16T23:02:26.951Z
-tags: 
+tags:
 editor: markdown
 dateCreated: 2022-03-13T07:10:05.361Z
 ---
 
-# Create Texture/Shape
+Microvegetation (grass, small plants, bushes) is spawned procedurally on landscape tiles based on vegetation descriptor files (`.vegetdesc`). Each [tileset](/landscape/tile_bank) can reference one vegetation descriptor, which defines a list of `CVegetable` entries — each specifying a shape, density, scale, rotation, color, and rendering properties.
 
-One texture needs to be created which is shared by all the vegetation in the vegetable set. A simple quad or triangle shape can be created for each vegetation component. The vegetation texture is then UV mapped to the vegetation shape before exporting the shape file.  
+# Create texture and shape
+
+One texture is shared by all vegetation shapes in a vegetation set. A simple quad or triangle shape (`.veget` file) is created for each vegetation component. The vegetation texture is UV-mapped to the shape before exporting.
+
+Shape properties set in the exporter (3ds Max Node Properties) control the rendering mode:
+
+| Property | Effect |
+|----------|--------|
+| **Lighted** | Per-vertex dynamic lighting (requires normals). More expensive vertex shader. |
+| **PreComputeLighting** | Lighting is baked per instance at spawn time, cheaper than dynamic. Only used if Lighted is also set. |
+| **DoubleSided** | Renders both faces. Doubles fillrate cost. |
+| **AlphaBlend** | Alpha blending with Z-sorting for smooth appearance/disappearance. Only valid if `(!Lighted \|\| PreComputeLighting) && DoubleSided`. |
+| **BestSidedPreComputeLighting** | Uses `max(normal, -normal)` for precomputed lighting. Only valid with PreComputeLighting. |
+| **BendCenterMode** | Controls wind bending pivot: `BendCenterNull` (bend from origin) or `BendCenterZ` (bend from ground plane, good for comb-like vegetation). |
+
+Bend weight per vertex is read from vertex color R channel if vertex colors are present, otherwise from the vertex Z position.
 
 # Assembly
 
-Assemble the veget set using the object viewer.
+Assemble the vegetation set using the Object Viewer's vegetable editor. The result is saved as a `.vegetdesc` file and assigned to a tileset via the **Choose Veget** button in `tile_edit.exe`.
 
-## General Tuning  
+## Distance of creation
 
-* In Object Viewer, use for each vegetable the most appropriate Distance of creation. As you can guess, the farther, the slower. Choose according to the veget size for instance.
-* In Object Viewer, play with the density track bars. The trick is to have negative Abs Value, so you'll get kind of "block of micro-veget", and hence you will have sometimes nothing, and sometimes lot of vegetable. For example if you setup AbsValue= -10, and RandValue=20, the random-generated density will range from -10 to +10 (well, min/max would be more user friendly here....). Since negative density is clamped to 0, the half of time you will get Nothing, and the other half you will get density from 1 to 10 (Nb: density value means "number of instance per squared meter").
-* You can get more control with the MaxDensity track bar. If you want for example 50% of time blocks of 10 vegetables per squared meter, setup for instance Density.AbsValue=-1000, Density.RandValue= 2000, and MaxDensity= 10\. Understand? The "size of block" can hence be controlled with the "Frequency" trackbar.  
-  
+Each vegetable has a **distance type** controlling at what range it is created. There are 5 distance categories:
 
-## Polygon-Rate tuning:  
+| DistType | Range |
+|----------|-------|
+| 0 | 10 m |
+| 1 | 20 m |
+| 2 | 30 m |
+| 3 | 40 m |
+| 4 | 50 m |
 
-* According to the setup of the vegetable in Max, you may get performance hit doubled:
-* Avoid "Alpha Blend Off - Lighted Dynamic". Slow Vertex Shader for not so interesting feature (dynamic lighting, more accurate bending).
-* Alpha Blend On is approx Twice the cost of "Alpha Blend Off". But it has cool feature like smooth appearance and "Fade with distance". This implies that sometimes you can lower the "Distance of creation"
-* Other features are approx "free".
-* In Object viewer, "Num vegetable tri" info you get in the Vegetable dialog may help you controlling your setup.  
+Farther distances create more instances and cost more performance. Choose according to the vegetation size — small grass can use a short distance, while larger bushes may need a longer one. Alpha-blended vegetation fades out smoothly over a 10 m blend transition before the distance cutoff.
 
-## Fill-Rate tuning:  
+## Density tuning
 
-* It is obvious, but in Max, avoid using "Vegetable Double Sided" in the Node Properties dialog if you don't need it.
-* Nothing more special, but "test it yourself" and "don't make to .ig vegetable". Play with the general tuning may help.  
+Density is defined as the number of instances per square meter, using a `CNoiseValue` with `AbsValue` and `RandValue` parameters. The generated density at any point is `AbsValue + random(0, RandValue)`.
+
+The trick is to use a **negative AbsValue** to create clustered "blocks" of vegetation with gaps between them:
+
+- **Example:** `AbsValue = -10`, `RandValue = 20` produces a range of -10 to +10. Since negative density is clamped to 0, half the area has nothing, and the other half has density 1 to 10.
+- **MaxDensity** clamps the upper bound. For example, to get 50% chance of blocks with exactly 10 instances/m²: set `AbsValue = -1000`, `RandValue = 2000`, `MaxDensity = 10`. The noise frequency controls the "size of blocks".
+
+## Surface angle filtering
+
+Density can be modulated by surface normal angle, so vegetation only appears on appropriate terrain:
+
+| AngleType | Effect |
+|-----------|--------|
+| **AngleGround** | Maximum density when surface faces up (normal = Z). Density falls to 0 at the specified minimum angle. Default. |
+| **AngleCeiling** | Maximum density when surface faces down (normal = -Z). For cave ceilings. |
+| **AngleWall** | Maximum density at a specified angle range. For cliff-face vegetation. |
+
+## Render pass performance
+
+The engine uses 5 render passes for vegetation, listed from cheapest to most expensive:
+
+| Pass | Flags | Notes |
+|------|-------|-------|
+| Unlit | `!Lighted, !DoubleSided` | Cheapest. Good for small grass. |
+| Unlit 2-Sided | `!Lighted, DoubleSided` | ~2x fillrate of single-sided. |
+| Lighted | `Lighted, !DoubleSided` | Dynamic per-vertex lighting. More expensive vertex shader. |
+| Lighted 2-Sided | `Lighted, DoubleSided` | Most expensive non-blended pass. |
+| Unlit 2-Sided ZSort | `AlphaBlend, DoubleSided` | Alpha blended with Z-sorting. ~2x fillrate cost but enables smooth fade-in/out with distance. |
+
+**Performance tips:**
+- Avoid **Lighted without PreComputeLighting** (`Lighted = true, PreComputeLighting = false`). It uses a more expensive vertex shader for dynamic lighting, which is rarely worth it for small vegetation.
+- **Alpha Blend** costs roughly twice as much fillrate as opaque rendering, but enables smooth appearance transitions and distance fade. This can allow you to use a shorter distance of creation.
+- Avoid **DoubleSided** if you don't need it — it doubles fillrate.
+- Use the **Num vegetable tri** counter in the Object Viewer's vegetable dialog to monitor triangle counts as you tune your setup.
 
 # Add to tile bank
 
-Add the veget set into the tileset using tile editor.
+Assign the `.vegetdesc` file to a tileset using the **Choose Veget** button in the [tile bank manager](/landscape/tile_bank_create). Each tileset can have one vegetation descriptor. See [tile bank — vegetation](/landscape/tile_bank#vegetation) for details.
 
 # Credits
 
