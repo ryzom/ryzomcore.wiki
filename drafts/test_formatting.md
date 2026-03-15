@@ -2,7 +2,7 @@
 title: Untitled Page
 description: 
 published: true
-date: 2026-03-15T15:08:59.088Z
+date: 2026-03-15T15:09:27.028Z
 tags: 
 editor: markdown
 dateCreated: 2026-03-15T14:43:14.075Z
@@ -179,7 +179,7 @@ Your content here
       <th rowspan="2" class="hdr">texture</th>
       <th colspan="2" class="fx-t">fx</th>
       <th colspan="2" class="fog-t">fog</th>
-      <th rowspan="2" class="hdr">Vent</th>
+      <th rowspan="2" class="hdr">vent</th>
       <th rowspan="2" class="hdr">luminosité</th>
       <th rowspan="2" class="hdr">nuages</th>
     </tr>
