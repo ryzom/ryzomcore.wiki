@@ -12,9 +12,9 @@ For every type of terrain (like grass, stones, concrete) there are a number of d
 
 The diffuse textures are always 128x128 and 256x256. The borders must be identical: top/bottom edges must match and left/right edges must match. See [tile textures](/landscape/tile_textures) for the full border rules.
 
-Every tileset must have both 128x128 and 256x256 textures.
+Every tileset should have both 128x128 and 256x256 textures for best visual variety, though only 128x128 tiles are strictly required.
 
-The tile size's sole purpose is covering smaller or larger terrain areas, not for creating higher resolution parts on the same amount of terrain space (i.e. a large tile covers more space on the terrain than a small one).
+A 128x128 tile covers a 2x2 meter area. A 256x256 tile covers a 4x4 meter area (2x2 tiles). The pixel ratio stays the same — the large tile simply covers more terrain, not higher resolution on the same area.
 
 You should use at least 3-4 differently structured textures per type of terrain to avoid visual repetitiveness.
 
@@ -90,11 +90,11 @@ For 256x256 textures, save to a different file, then:
 4. Combine those layers and clear the interior, keeping only the border.
 5. You now have a matching 256x256 border and can put any content inside.
 
-See [tile textures — creating tile textures](/landscape/tile_textures#creating-tile-textures) for simpler approaches to creating tiles with correct borders.
+See [tile textures](/landscape/tile_textures#the-easy-approach) for simpler approaches to creating tiles with correct borders.
 
-# Displacement textures
+# Displacement maps
 
-Displacement textures are used alongside the diffuse tiles to add geometric micro-detail to the landscape surface. Each tileset has 16 displacement map slots. These are 32x32 grayscale images that work like heightmaps — the landscape geometry is deformed according to the displacement values.
+Displacement maps are used alongside the diffuse tiles to add geometric micro-detail to the landscape surface. Each tileset has 16 displacement map slots. These are 32x32 grayscale images that work like heightmaps — the landscape geometry is deformed according to the displacement values.
 
 For example, a gravel road texture could have a displacement map that simulates puddle holes or rough patches by actually deforming the terrain mesh.
 

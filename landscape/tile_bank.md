@@ -40,7 +40,7 @@ In the painter plugin, you can choose to paint 128x128 bitmaps or 256x256 bitmap
 
 All textures have two channels, each stored as a separate bitmap file: **diffuse** and **additive**. The additive channel is blended on top of the diffuse to add detail or lighting effects.
 
-> At build time, `.tga` or `.png` tile textures can be converted to `.dds` format using `CTileBank::makeAllExtensionDDS()` for faster runtime loading. This conversion applies to diffuse and additive channels (not alpha).
+> The tile editor (`tile_edit.exe`) only accepts uncompressed `.tga` files. At build time, tile textures can be converted to `.dds` format using `CTileBank::makeAllExtensionDDS()` for faster runtime loading. This conversion applies to diffuse and additive channels (not alpha).
 {.is-info}
 
 ## Transition textures
@@ -77,7 +77,7 @@ Each tile can be assigned to one or more of 12 **groups** (stored as a 12-bit fl
 
 ## Vegetation
 
-Each tileset can optionally reference a **vegetation descriptor file** (`CTileVegetableDesc`). This descriptor defines which vegetation shapes (grass, bushes, etc.) should be procedurally spawned on tiles of this material, organized by 5 distance categories. The vegetation file path is stored per tileset, and the actual descriptors are loaded separately via `CTileBank::loadTileVegetableDescs()` and registered with the `CVegetableManager`.
+Each tileset can optionally reference a **vegetation descriptor file** (`.vegetdesc`, loaded as `CTileVegetableDesc`). This descriptor defines which vegetation shapes (grass, bushes, etc.) should be procedurally spawned on tiles of this material, organized by 5 distance categories. The vegetation file path is stored per tileset, and the actual descriptors are loaded separately via `CTileBank::loadTileVegetableDescs()` and registered with the `CVegetableManager`.
 
 See [Vegetation Sets](/landscape/veget_set) for more details on creating vegetation data.
 

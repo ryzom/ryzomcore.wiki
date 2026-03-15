@@ -88,10 +88,10 @@ The simplest way to create correct tiles is to author at a smaller size and then
 3. For subsequent tiles in the same tileset, reuse the same 1-pixel border — only the inner 126x126 area varies between tiles.
 
 **256x256 tiles:**
-1. Take your 128x128 border and tile it 2x2 into a 256x256 canvas.
-2. Collapse the doubled middle edges to get a **255x255** image.
-3. Author your artwork in the center **253x253** area, keeping the outer 1-pixel border fixed.
-4. When done, duplicate the middle row and middle column back out to restore the 256x256 size. The outer border is already correct from step 1, and the middle seams are correctly doubled.
+1. Take your 128x128 border and tile it 2x2 into a 256x256 canvas. This gives you the correct outer border and doubled midline seams.
+2. Remove one of the two duplicated midline columns and one of the two duplicated midline rows to get a **254x254** working canvas. The outer 1-pixel border and the single midline pixel are fixed; the freely authorable area is two blocks of **126x126** on each axis (separated by the midline).
+3. Author your artwork inside these blocks, keeping the outer border and midline pixels fixed.
+4. When done, duplicate the midline row and midline column back out to restore the 256x256 size. The outer border is already correct from step 1, and the middle seams are correctly doubled.
 
 This approach makes border correctness trivial — you never need to retrofit borders onto finished artwork.
 
