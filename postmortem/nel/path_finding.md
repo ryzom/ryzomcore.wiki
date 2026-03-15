@@ -482,9 +482,9 @@ Finally, data generation times are met; the entirety of the zones is compiled in
 - O'Rourke J., *Computational Geometry In C*, second edition, Cambridge.
 - Robson R., *Using the STL*, second edition, Springer.
 - Stroustrup B., *The C++ Programming Language*, third edition, Cambridge Press.
-- Muller P.-A., Gaertner N., *Object Modeling with UML*, second edition, Eyrolles.
-- Heyes-Jones J., *A\* algorithm for programmers*
-- Patel A., *Game programming information*
+- Muller P.-A., Gaertner N., *Modélisation objet avec UML*, second edition, Eyrolles.
+- Heyes-Jones J., *A\* algorithm for programmers*, https://web.archive.org/web/20030620160704/http://www.geocities.com/SiliconValley/Lakes/4929/astar.html
+- Patel A., *Game programming information*, http://www-cs-students.stanford.edu/~amitp/gameprog.html
 
 # Credits
 
