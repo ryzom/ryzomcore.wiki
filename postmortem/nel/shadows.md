@@ -228,9 +228,10 @@ The results of this method are more than satisfactory. It offers coherent effect
 - As one approaches the street lamp, the shadow direction progressively changes to eventually take almost exclusively the *StreetLamp/Entity* direction.
 - Since the street lamp is a flickering light, its intensity and therefore its influence on the virtual light direction diminishes. Consequently, the direction changes slightly with the street lamp's flickering. What might appear as a bug turns out to be an interesting approximation, as the shadow then appears to be animated in correlation with the street lamp.
 
-![Ryzom night scene with shadow to the right, attenuated](/postmortem/nel/shadows_ryzom_night_left.jpg) ![Same scene with shadow to the north, stronger intensity](/postmortem/nel/shadows_ryzom_night_right.jpg)
-
-*Shadow to the right and attenuated in the left screenshot, shadow to the north and stronger in the right screenshot.*
+| | |
+|---|---|
+| ![Ryzom night scene with shadow to the right, attenuated](/postmortem/nel/shadows_ryzom_night_left.jpg) | ![Same scene with shadow to the north, stronger intensity](/postmortem/nel/shadows_ryzom_night_right.jpg) |
+| *Shadow to the right and attenuated.* | *Shadow to the north and stronger.* |
 
 ### Conclusion
 
@@ -244,12 +245,14 @@ In conclusion, the initial objectives were met. The strong memory and computatio
 
 We can compare the quality of our shadows with World of Warcraft (released in 2005). It uses the so-called *fake* circle technique beneath the character. Furthermore, World of Warcraft displays far fewer entities than us. By comparison, our shadows are much more realistic and coherent with the environment.
 
-![World of Warcraft with simple circular fake shadow beneath character](/postmortem/nel/shadows_wow_fake.jpg) ![Ryzom with shadow accurately representing the character's animation state](/postmortem/nel/shadows_ryzom_animated.jpg)
-
-*Simple circle on the left (WoW) versus shadow accurately representing the animation state on the right (Ryzom).*
+| | |
+|---|---|
+| ![World of Warcraft with simple circular fake shadow beneath character](/postmortem/nel/shadows_wow_fake.jpg) | ![Ryzom with shadow accurately representing the character's animation state](/postmortem/nel/shadows_ryzom_animated.jpg) |
+| *Simple fake circle (WoW).* | *Shadow representing the animation state (Ryzom).* |
 
 Star Wars Galaxies uses *Stenciled Shadow Volumes*, which as can be seen here generate shadows that are far too sharp. Furthermore, many players complain about having to disable these shadows because they are far too costly.
 
-![Star Wars Galaxies with overly sharp stencil shadow volumes](/postmortem/nel/shadows_swg_stencil.jpg) ![Ryzom with realistic soft shadows on terrain](/postmortem/nel/shadows_ryzom_soft.jpg)
-
-*Shadows too sharp on the left (Star Wars Galaxies) versus Soft Shadows on the right (Ryzom).*
+| | |
+|---|---|
+| ![Star Wars Galaxies with overly sharp stencil shadow volumes](/postmortem/nel/shadows_swg_stencil.jpg) | ![Ryzom with realistic soft shadows on terrain](/postmortem/nel/shadows_ryzom_soft.jpg) |
+| *Shadows too sharp (Star Wars Galaxies).* | *Soft Shadows (Ryzom).* |
