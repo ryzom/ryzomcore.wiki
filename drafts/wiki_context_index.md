@@ -147,6 +147,15 @@ nel/sound/adpcm_implementation_notes.md
 nel/gui/feature_flags.md
 ```
 
+### Web Library
+```
+nel/web.md
+nel/web/http_client.md
+nel/web/ssl_certificates.md
+nel/web/http_post_task.md
+nel/web/streamed_package_provider.md
+```
+
 ### Other NeL
 ```
 nel/coding_conventions.md

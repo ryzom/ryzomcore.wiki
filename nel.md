@@ -23,7 +23,7 @@ The Nevrax Library (NeL) is an open source game engine. It was originally develo
 
 * [NeL Misc](misc): General library handling system abstraction. Implements threading, file serialization, general utility classes specific to game development, and other common features.
 * [NeL Net](net): Network messaging library for distributed services.
-* [NeL Web](web): Web technologies utility library. HTTP, patch system, etc. <!-- plz someone S3 storage -->
+* [NeL Web](web): HTTP client, SSL certificates, and streamed package downloading.
 * [NeL 3D](3d): The 3D engine. Landscape, LOD, clusters, etc.
 * [NeL GUI](gui): In-game GUI system, with XML interface description and supporting texture atlas.
 * [NeL PACS](pacs): Graph-based 2.5D collision detection library.
