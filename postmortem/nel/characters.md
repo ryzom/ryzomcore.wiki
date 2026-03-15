@@ -343,7 +343,7 @@ Our character display technology allows us to use more detailed three-dimensiona
 
 | | |
 |---|---|
-| ![Dark Age of Camelot character](/postmortem/nel/characters_vs_daoc.jpg) | ![Ryzom character with higher detail](/postmortem/nel/characters_daoc_character.jpg) |
+| ![Dark Age of Camelot character](/postmortem/nel/characters_vs_daoc.jpg) | ![Ryzom character with higher detail](/postmortem/nel/characters_vs_ryzom.jpg) |
 | *Dark Age of Camelot (left).* | *Ryzom (right).* |
 
 We improved the real-time multi-resolution mesh technique.
