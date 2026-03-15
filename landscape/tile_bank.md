@@ -8,7 +8,7 @@ editor: markdown
 dateCreated: 2022-03-13T03:24:17.583Z
 ---
 
-A NeL tile bank is a binary file (`.bank` extension, identified by the `BANK` magic header) that stores bitmap filenames used to texture the landscape. It is managed with the tile editor tool (`tile_edit_qt` or the legacy `tile_edit.exe`) and loaded at runtime by `CTileBank::serial()`.
+A NeL tile bank is a binary file (`.bank` extension, identified by the `BANK` magic header) that stores bitmap filenames used to texture the landscape. It is managed with the tile editor tool (`tile_edit.exe`) and loaded at runtime by `CTileBank::serial()`.
 
 Here is an overview of the tile bank:
 
