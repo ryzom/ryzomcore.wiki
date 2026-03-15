@@ -35,8 +35,7 @@ dateCreated: 2025-07-30T20:15:52.477Z
 * [PACS Path Finding (2001)](nel/path_finding)
 
 ### Interior
-* fr dossier 2002 / Projet NeL - 3D - Visualisation interieur REVIEWED
-* fr dossier 2001 / projet_3d_interieur_reviewed
+* [Interior Visualization Optimization (2001-2002)](nel/interior)
 
 ### Shadows 
 * fr dossier 2002 / Projet NeL - 3D - Ombres portées dynamiques REVIEWED
