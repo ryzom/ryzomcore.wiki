@@ -55,6 +55,6 @@ dateCreated: 2025-07-30T20:15:52.477Z
 
 ## Sound
 * fr 2003 sound Sonorisation des effets météorologique
-* fr 2003 sound Sonorisation des systèmes de clusters
+* [Sound Design for Cluster Systems (2003)](nel/sound_clusters)
 * [NeL Sound Postmortem (2001)](nel/sound_postmortem)
 * fr 2001 sound sound_specification

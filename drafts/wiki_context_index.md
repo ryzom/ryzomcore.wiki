@@ -302,6 +302,7 @@ postmortem/nel/characters.md
 postmortem/nel/animation.md
 postmortem/nel/linear_mesh_lod.md
 postmortem/nel/sound_postmortem.md
+postmortem/nel/sound_clusters.md
 postmortem/nel/collision_data.md
 postmortem/nel/collision_map.md
 postmortem/nel/path_finding.md
