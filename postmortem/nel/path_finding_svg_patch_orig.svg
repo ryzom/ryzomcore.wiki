@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 -30 260 260" width="520" height="520">
-  <defs>
-    <clipPath id="patch"><rect x="0" y="0" width="193" height="193"/></clipPath>
-  </defs>
-  <!-- Main patch outline -->
-  <rect x="0" y="0" width="193" height="193" fill="#fc9" stroke="#000" stroke-width="1.5"/>
-  <!-- Green accessible zone: filled path from top-left, along top, down the curve, along bottom-left, back up -->
-  <path d="M 0,0 L 193,0 L 221.0,10.3 C 213.1,11.1 194.3,8.0 183.1,14.1 C 171.8,20.1 161.5,33.1 153.5,46.7 C 145.5,60.2 144.6,86.9 135.0,95.7 C 125.5,104.4 107.5,97.6 96.4,99.3 C 85.2,101.1 78.7,98.5 68.2,106.0 C 57.8,113.6 38.7,128.8 33.3,144.6 C 28.0,160.5 35.6,191.6 36.0,201.0 L 0,193 Z" fill="#cfc" clip-path="url(#patch)"/>
-  <!-- Obstacle boundary curve (thick black) -->
-  <path d="M 36.0,201.0 C 35.6,191.6 28.0,160.5 33.3,144.6 C 38.7,128.8 57.8,113.6 68.2,106.0 C 78.7,98.5 85.2,101.1 96.4,99.3 C 107.5,97.6 125.5,104.4 135.0,95.7 C 144.6,86.9 145.5,60.2 153.5,46.7 C 161.5,33.1 171.8,20.1 183.1,14.1 C 194.3,8.0 213.1,11.1 221.0,10.3" fill="none" stroke="#000" stroke-width="3"/>
-  <!-- Labels -->
-  <text x="20" y="-10" font-family="sans-serif" font-size="13" fill="#333">zone accessible</text>
-  <text x="60" y="145" font-family="sans-serif" font-size="13" fill="#333">zone inaccessible</text>
-</svg>
+﻿<svg width="224" height="240" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" overflow="hidden"><g transform="translate(-67 -4369)"><text font-family="Times New Roman,Times New Roman_MSFontService,sans-serif" font-weight="400" font-size="15" transform="translate(113.533 4388)">zone</text><text font-family="Times New Roman,Times New Roman_MSFontService,sans-serif" font-weight="400" font-size="15" transform="translate(144.88 4388)">accessible</text><rect x="67.5001" y="4405.5" width="193" height="193" stroke="#000000" stroke-miterlimit="8" fill="#FFCC99"/><text font-family="Times New Roman,Times New Roman_MSFontService,sans-serif" font-weight="400" font-size="15" transform="translate(136.933 4557)">zone</text><text font-family="Times New Roman,Times New Roman_MSFontService,sans-serif" font-weight="400" font-size="15" transform="translate(168.28 4557)">inaccessible</text><path d="M67.5001 4599.5 102.55 4599.5 100.022 4574.6 100.022 4553.97 111.994 4529.94 140.193 4508.51 165 4502.5 193.199 4505.04 206.9 4497.36 215.413 4469.85 223.992 4444.15 240.22 4426.13 255.65 4413.24 261.635 4412.38 262.5 4405.5 67.5001 4405.5 67.5001 4599.5Z" stroke="#000000" stroke-linejoin="round" stroke-miterlimit="10" fill="#CCFFCC" fill-rule="evenodd"/><path d="M103.617 4608.5C103.151 4598.75 95.5001 4566.51 100.889 4550.09 106.278 4533.67 125.572 4517.91 136.15 4510.1 146.728 4502.29 153.315 4504.96 164.558 4503.16 175.802 4501.36 193.965 4508.43 203.612 4499.35 213.258 4490.28 214.19 4462.64 222.307 4448.55 230.423 4434.47 240.802 4421.05 252.179 4414.77 263.555 4408.5 282.516 4411.7 290.5 4410.9" stroke="#000000" stroke-width="2.66667" stroke-linejoin="round" stroke-miterlimit="10" fill="none" fill-rule="evenodd"/></g></svg>
