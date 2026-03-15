@@ -63,6 +63,6 @@ Each time you add a bitmap in tile_edit.exe, by drag and drop or with the “add
 * 256x256 bitmaps must have two times the 128x128 pixel column at left and right.
 * Two transitions with the same kind of border must have same pixel border. For exemple, check the transition n°0 right border and transition n°1 left border. They have the same type. So, the right pixel column of transition n°0 must be the same than the left pixel column of transition n°1.
 
-![128x128 and 256x256 bitmap UV border rules showing duplicated edge pixels for bilinear filtering](/nel/tile_bank_uv_borders.gif)
+![128x128 and 256x256 bitmap UV border rules showing duplicated edge pixels for bilinear filtering](/nel/tile_bank_uv_borders.svg)
 
 You can see in the above picture a 128x128 bitmap with its U and V pixel borders and a 256x256 bitmap with the double U and V pixel border.
