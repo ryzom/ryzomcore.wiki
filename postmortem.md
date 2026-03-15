@@ -42,7 +42,7 @@ dateCreated: 2025-07-30T20:15:52.477Z
 
 ### Characters
 * [Character Rendering (2001)](nel/characters)
-* en 2001 3d animation
+* [Animation System (2001)](nel/animation)
 * fr 2000 3d linear_mesh_loding
 
 ### Particle System
