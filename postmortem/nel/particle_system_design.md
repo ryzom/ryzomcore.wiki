@@ -149,6 +149,9 @@ The possibility to apply a texture can be useful in some cases. The use of EMBM 
 
 - **Lightning** — They face the user and are generated in a texture.
 
+> ...TO COMPLETE...
+{.is-danger}
+
 ### 3.2.2. Light Receiving
 
 We may want some particles to receive light, for example, smoke particles. It doesn't mean a thing for all kinds of particle (for example, all particles that are additively blended). So, any particle deriver should tell whether it is relevant for it to receive light. If this is the case, light receiving can be activated.
@@ -229,7 +232,7 @@ At the end of the process, we've got:
 
 **(1)** $\quad \vec{x}(t+\Delta t) = \vec{x}(t) + \Delta t \times \vec{v}(t)$
 
-**(2)** $\quad \vec{v}(t+\Delta t) = \vec{v}(t) + \frac{\Delta t}{m} \sum \vec{F}$
+**(2)** $\quad \vec{v}(t+\Delta t) = \vec{v}(t) + \frac{\Delta t}{m} \sum{\vec{F}}$
 
 (1) is true when no collision occurs.
 
