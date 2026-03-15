@@ -300,6 +300,7 @@ postmortem/nel/interior.md
 postmortem/nel/shadows.md
 postmortem/nel/characters.md
 postmortem/nel/animation.md
+postmortem/nel/linear_mesh_lod.md
 postmortem/nel/collision_data.md
 postmortem/nel/collision_map.md
 postmortem/nel/path_finding.md
