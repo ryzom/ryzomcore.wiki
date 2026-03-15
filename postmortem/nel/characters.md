@@ -352,7 +352,7 @@ We provide a solution to the graphical overload problem when a large number of p
 
 | | |
 |---|---|
-| ![Dark Age of Camelot crowd scene](/postmortem/nel/characters_crowd_daoc.jpg) | ![Ryzom crowd scene with better performance](/postmortem/nel/characters_crowd_ryzom.jpg) |
+| ![Ryzom crowd scene demonstrating many characters on screen](/postmortem/nel/characters_crowd_ryzom_1.jpg) | ![Ryzom crowd scene with MRM-reduced characters](/postmortem/nel/characters_crowd_ryzom_2.jpg) |
 
 We propose new techniques for character customization at the clothing and color level.
 
