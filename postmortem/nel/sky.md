@@ -1,5 +1,5 @@
 ---
-title: Sky Rendering (2002)
+title: Sky Rendering (2005)
 description: Postmortem of the NeL sky rendering system — skydome, dynamic clouds, celestial objects, weather, and sun occlusion queries
 published: true
 date: 2026-03-14T18:26:05.993Z

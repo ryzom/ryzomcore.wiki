@@ -18,7 +18,7 @@ dateCreated: 2025-07-30T20:15:52.477Z
 
 ### Landscape
 * [Terrain Rendering (2001-2002)](nel/terrain)
-* [Large-Scale Terrain Generation (2002)](nel/terrain_generation)
+* [Large-Scale Terrain Generation (2005)](nel/terrain_generation)
 * [Tile Placement Algorithm (2000)](nel/tile_algorithm)
 * [Tile Banks (2001)](/landscape/tile_bank)
 * [Patch Mesh Plugin Specification (2000)](nel/spec_plug_patch)
@@ -27,7 +27,7 @@ dateCreated: 2025-07-30T20:15:52.477Z
 * [Water Surface Rendering (2001-2002)](nel/water)
 
 ### Sky
-* [Sky Rendering (2002)](nel/sky)
+* [Sky Rendering (2005)](nel/sky)
 
 ### Collision
 * [Collision Data Generation (2001)](nel/collision_data)
@@ -37,8 +37,8 @@ dateCreated: 2025-07-30T20:15:52.477Z
 ### Interior
 * [Interior Visualization Optimization (2001-2002)](nel/interior)
 
-### Shadows 
-* fr dossier 2002 / Projet NeL - 3D - Ombres portées dynamiques REVIEWED
+### Shadows
+* [Dynamic Cast Shadows (2005)](nel/shadows)
 
 ### Characters
 * fr dossier 2001 / projet_3d_personnage

@@ -1,5 +1,5 @@
 ---
-title: Large-Scale Terrain Generation (2002)
+title: Large-Scale Terrain Generation (2005)
 description: Research into generating large expanses of 3D terrain using a brick-based system
 published: true
 date: 2026-03-14T00:00:00.000Z
