@@ -57,4 +57,4 @@ dateCreated: 2025-07-30T20:15:52.477Z
 * [Sound Design for Weather Effects (2003)](nel/sound_weather)
 * [Sound Design for Cluster Systems (2003)](nel/sound_clusters)
 * [NeL Sound Postmortem (2001)](nel/sound_postmortem)
-* fr 2001 sound sound_specification
+* [NeL Sound Specification (2001)](nel/sound_specification)
