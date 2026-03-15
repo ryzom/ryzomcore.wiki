@@ -87,4 +87,4 @@ To contribute to this Wiki, and to Ryzom Core, just sign up through [GitHub](htt
 
 # Notice
 
-Documentation on this site is available under both [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) and the [GNU FDL 1.3](https://www.gnu.org/licenses/fdl-1.3.en.html), unless otherwise specified by the source material. This Wiki is currently hosted at **[wiki.ryzom.dev](https://wiki.ryzom.dev)** and is stored on the [Ryzom Core Git Repository](https://github.com/ryzom/ryzomcore/wiki).
+Documentation on this site is available under both [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) and the [GNU FDL 1.3](https://www.gnu.org/licenses/fdl-1.3.en.html), unless otherwise specified by the source material. This Wiki is hosted by [Polyverse](polyverse) at **[wiki.ryzom.dev](https://wiki.ryzom.dev)** and is stored on the [Ryzom Core Git Repository](https://github.com/ryzom/ryzomcore/wiki).
