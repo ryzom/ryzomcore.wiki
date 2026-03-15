@@ -298,6 +298,7 @@ postmortem/nel/water.md
 postmortem/nel/sky.md
 postmortem/nel/collision_data.md
 postmortem/nel/collision_map.md
+postmortem/nel/path_finding.md
 nevrax.md
 opennel.md
 ryzomcore.md

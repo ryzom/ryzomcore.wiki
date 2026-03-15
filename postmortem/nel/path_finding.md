@@ -75,7 +75,9 @@ The object of this project is the creation of a system allowing pathfinding of t
 
 To move an entity in a simple way, a series of control points (waypoints) is needed. However, to avoid potential problems due to encounters between entities, a "safety corridor" must be provided in which we are assured of not colliding with the scenery.
 
-![Trajectories with collision](/postmortem/nel/path_finding_svg_waypoint_collision.svg) ![Trajectories without collision](/postmortem/nel/path_finding_svg_waypoint_nocollision.svg)
+| ![Trajectories with collision](/postmortem/nel/path_finding_svg_waypoint_collision.svg) | ![Trajectories without collision](/postmortem/nel/path_finding_svg_waypoint_nocollision.svg) |
+|:---:|:---:|
+| *Trajectories with collision* | *Trajectories without collision* |
 
 The path will therefore include, in addition to waypoints, a safety corridor definition, as illustrated in the following figure:
 
@@ -106,10 +108,11 @@ This method is presented in Joseph O'Rourke's book, *Computational Geometry in C
 Obstacles are assumed to be polygonal. The vertices of these polygons constitute the nodes of the graph, to which we add the start and end points of the path. We connect nodes pairwise if the associated points can see each other directly, without crossing an obstacle, as illustrated in the following figures:
 
 ![The initial figure with 2 polygonal obstacles and points A and B](/postmortem/nel/path_finding_svg_obstacles.svg)
-
-Each vertex is represented by a node in the graph, and the arcs connect nodes "that see each other mutually". The weight of each arc is the direct distance between the associated points.
+*The initial figure, with 2 polygonal obstacles (gray), and the start and end points A and B.*
 
 ![Visibility graph edges connecting mutually visible vertices](/postmortem/nel/path_finding_svg_obstacle_relations.svg)
+
+Each vertex is represented by a node in the graph, and the arcs connect nodes "that see each other mutually". The weight of each arc is the direct distance between the associated points.
 
 By applying Dijkstra's algorithm, we obtain the following solution:
 
@@ -153,7 +156,9 @@ The results obtained, although better than the other methods, are not satisfacto
 
 Nevertheless, the pathfinding system for flying entities (not discussed here) will be retained. It is based on the same principle, that is, dividing the space into hierarchical octrees.
 
-![The octree, represented by boxes](/postmortem/nel/path_finding_octree_boxes.png) ![The links between octree nodes](/postmortem/nel/path_finding_octree_links.png)
+| ![The octree, represented by boxes](/postmortem/nel/path_finding_octree_boxes.png) | ![The links between octree nodes](/postmortem/nel/path_finding_octree_links.png) |
+|:---:|:---:|
+| *The octree, represented by boxes* | *The links between the octree nodes* |
 
 These images are from the report of the previous (2nd year) internship.
 
@@ -179,15 +184,19 @@ The pathfinding algorithm from point A to point B in the world roughly proceeds 
 2. **Search** for a surface-to-surface path (A\* algorithm).
 3. **Determine** the crossing points between surfaces, then determine a path within a surface itself, seeking collisions with the borders.
 
-![The original surfaces (gray ones are impassable)](/postmortem/nel/path_finding_svg_surfaces_orig.svg) ![The surface-to-surface path given by A\*](/postmortem/nel/path_finding_svg_surfaces_astar.svg)
+| ![The original surfaces](/postmortem/nel/path_finding_svg_surfaces_orig.svg) | ![The surface-to-surface path given by A\*](/postmortem/nel/path_finding_svg_surfaces_astar.svg) |
+|:---:|:---:|
+| *The original surfaces (gray ones are impassable).* | *The surface-to-surface path given by the A\* algorithm.* |
 
-![The optimal path within surfaces](/postmortem/nel/path_finding_svg_surfaces_optimal.svg) ![A wider, non-optimal path with safety margins](/postmortem/nel/path_finding_svg_surfaces_wide.svg)
+| ![The optimal path within surfaces](/postmortem/nel/path_finding_svg_surfaces_optimal.svg) | ![A wider, non-optimal path with safety margins](/postmortem/nel/path_finding_svg_surfaces_wide.svg) |
+|:---:|:---:|
+| *The optimal path, within surfaces, with optimal crossing points between surfaces.* | *A wider, non-optimal path, but with a safety margin on the left and right.* |
 
 This approach does not guarantee that the path is optimal. It is possible to find examples where A\* gives poor results, due to the overly approximate heuristic. Likewise, choosing good crossing points between surfaces assumes being able to predict the optimal path in the next surface.
 
-![Simple configuration with A\* path](/postmortem/nel/path_finding_svg_surfaces_simple.svg) ![Same configuration with wider path showing alternative crossing points](/postmortem/nel/path_finding_svg_surfaces_simple_wide.svg)
-
-There are infinitely many possible crossing points between surfaces. One would need to set up an optimization problem, which is beyond the scope of this project and probably does not lend itself to a real-time application.
+| ![Simple configuration with A\* path](/postmortem/nel/path_finding_svg_surfaces_simple.svg) | ![Same configuration with alternative crossing points](/postmortem/nel/path_finding_svg_surfaces_simple_wide.svg) |
+|:---:|:---:|
+| *The original configuration, with the path given by A\*.* | *There are infinitely many crossing points between surfaces. One would need to set up an optimization problem, which is beyond the scope of this project and probably does not lend itself to a real-time application.* |
 
 The project was divided into 3 parts. The first phase consisted of researching the method, then evaluating the memory cost and developing the surface computation. The second phase corresponds to adapting the data for pathfinding (taking into account the zone division of the world). Then the third phase involved coding the pathfinding solution.
 
@@ -205,13 +214,35 @@ Changes in the definition of system features caused delays at the end of the pro
 | Milestone 2 | May 11, 2001 | 6 weeks | First software version running on the server, with non-optimal or incoherent data. |
 | Milestone 3 | June 2001 | 6 weeks | Integrated and functional pathfinding system. Data generator meeting the set constraints. |
 
+### 5.2.2. Actual Schedule
+
+| Week | Planned | Actual |
+| --- | --- | --- |
+| 5/3 -- 9/3 | | Installation of work environment. Writing of the document stating the pathfinding problem. |
+| 12/3 -- 16/3 | Evaluation of the surface solution cost | Coding and evaluation: tessellation generation, element links, surface computation, surface border generation. |
+| 19/3 -- 23/3 | Discussion on the API to deliver to AI, implementing a trivial solution. Evaluation of the solution. | API fixed in a first version. Evaluation on a portion of terrain and validation of estimates. |
+| 26/3 -- 30/3 | | Implementation of entity models. Re-evaluation of the terrain. |
+| 2/4 -- 6/4 | Level computation per surface | Implemented. Assembly of surfaces between zones. |
+| 9/4 -- 13/4 | Definition of the border data structure and construction. Assembly of surfaces across an entire territory. | Border structure and computation started. Surface assembly completed. Problem reassessed from the perspective of brick-based terrain construction. |
+| 16/4 -- 20/4 | Graph computation per model | Not done, due to system reassessment. Adaptation of zone computation by brick. |
+| 23/4 -- 27/4 | Switch to oriented borders. Start of A\* graph creation. | Oriented borders completed. A\* graph started. Quadtree computation per surface. |
+| 30/4 -- 4/5 | Finish A\* graph. Inter-zone connection. A\* search started. | A\* graph completed. Connection realized. A\* search not done (delay on the connection). |
+| 7/5 -- 11/5 | A\* search | A\* search started. CGlobalRetriever creation. Local/global position retrieving completed. Report writing. |
+| 14/5 -- 18/5 | Surface bypass | Not done (delay from previous weeks). A\* completed, tested on simple examples. Project documentation. Report. |
+| 21/5 -- 25/5 | Surface bypass | Problem decomposed into 2 sub-problems. Start of movement within a surface. Report. |
+| 28/5 -- 1/6 | Pathfinding improvement. Movement within surfaces. | Surface data improved (coherence). Movement implementation in progress. |
+| 4/6 -- 8/6 | Movement within surfaces. Links between surfaces. | Trajectory computation within surfaces finished. Links between surfaces addressed. Report. |
+| 11/6 -- 15/6 | Links between surfaces. Functional pathfinding. | Links completed. Pathfinding functional, to be tested. Report completed. |
+
 ## 5.3. Surface Computation
 
 We based ourselves on the discretization of the terrain into triangular facets (tessellation) as the support for surfaces. Each Bezier patch is subdivided so that the tessellation points are approximately 50cm apart from each other.
 
 The generated triangles are then linked to neighbors (within the patch and between neighboring patches), then the properties of each triangle are updated.
 
-![An example scene in the world (surfaces shown in different colors)](/postmortem/nel/path_finding_world_surfaces.jpg) ![The tessellation of the scene; each element is approximately a right triangle with ~50cm sides](/postmortem/nel/path_finding_world_tessellation.jpg)
+| ![An example scene in the world](/postmortem/nel/path_finding_world_surfaces.jpg) | ![The tessellation of the scene](/postmortem/nel/path_finding_world_tessellation.jpg) |
+|:---:|:---:|
+| *An example scene in the world (surfaces are shown in different colors).* | *The tessellation of the previous scene. Each element is approximately a right triangle with ~50cm sides.* |
 
 ### 5.3.1. Triangle Properties
 
@@ -221,7 +252,9 @@ The capabilities of entities directly determine the properties of surfaces, that
 
 We added another piece of information, the level, which is the number of surfaces below the current triangle. This will prevent surfaces from overlapping later, as illustrated below:
 
-![Self-overlapping surface](/postmortem/nel/path_finding_surface_overlap.png) ![Surface split into two non-overlapping layers](/postmortem/nel/path_finding_surface_split.png)
+| ![Self-overlapping surface](/postmortem/nel/path_finding_surface_overlap.png) | ![Surface split into two non-overlapping layers](/postmortem/nel/path_finding_surface_split.png) |
+|:---:|:---:|
+| *The surface overlaps itself. There exists a 2D point for which we cannot decide which elevation to associate.* | *The surface has been split into 2. There is no more overlap, and knowing which surface we are on, we can decide the elevation of the point.* |
 
 #### 5.3.1.2. Level
 
@@ -229,21 +262,33 @@ The level of a triangle is calculated by casting a ray vertically from the cente
 
 #### 5.3.1.3. Size
 
-Finally, we calculated, per triangle, what is the largest entity that this triangle can support. The templates are also discretized and ordered by height and width.
+Finally, we calculated, per triangle, what is the largest entity that this triangle can support. The templates are also discretized and ordered by height and width. For the tests, we chose 4 typical values:
+
+| Model | Diameter | Height |
+| --- | --- | --- |
+| 0 | 1m | 0.5m |
+| 1 | 2m | 1m |
+| 2 | 4m | 2m |
+| 3 | 8m | 4m |
 
 To calculate the template, we raise a prism above the triangle and test intersections with other elements of the zone. Elements are pre-selected to accelerate the calculation (as for the level calculation). The largest prism without intersection directly gives the largest supported template.
 
-![The original triangle](/postmortem/nel/path_finding_svg_triangle_orig.svg) ![After expansion by the given radius](/postmortem/nel/path_finding_svg_triangle_expanded.svg) ![The final prism, after elevation](/postmortem/nel/path_finding_svg_triangle_prism.svg)
+| ![The original triangle](/postmortem/nel/path_finding_svg_triangle_orig.svg) | ![After expansion by the given radius](/postmortem/nel/path_finding_svg_triangle_expanded.svg) | ![The final prism, after elevation](/postmortem/nel/path_finding_svg_triangle_prism.svg) |
+|:---:|:---:|:---:|
+| *The original triangle* | *After expansion by the given radius* | *The final prism, after elevation.* |
 
 ### 5.3.2. Surface Generation
 
 Once the triangle properties have been calculated, these surface elements must be grouped together according to their neighborhood. Here, we applied a "flood-fill" style filling algorithm. Starting from an element that has not been assigned to a surface, a new surface is created to which the current element is added, and we recursively traverse the neighbors that have the same properties and have not been assigned.
 
 ![Six-step flood-fill algorithm example](/postmortem/nel/path_finding_svg_surface_floodfill.svg)
+*Above, an example of the flood-fill algorithm in operation.*
 
-![Surfaces before simplification](/postmortem/nel/path_finding_surfaces_before_reduction.jpg) ![Surfaces after simplification — isolated triangles absorbed](/postmortem/nel/path_finding_surfaces_after_reduction.jpg)
+It happens, particularly on surface borders, that there are isolated triangles that do not provide additional information. Indeed, these triangles are often "wedged" inside a surface whose properties are more restrictive, thus isolating the triangle and making it inaccessible. We choose to simplify these cases by readjusting the properties of the isolated triangle:
 
-It happens, particularly on surface borders, that there are isolated triangles that do not provide additional information. Indeed, these triangles are often "wedged" inside a surface whose properties are more restrictive, thus isolating the triangle and making it inaccessible. We choose to simplify these cases by readjusting the properties of the isolated triangle.
+| ![Surfaces before simplification](/postmortem/nel/path_finding_surfaces_before_reduction.jpg) | ![Surfaces after simplification](/postmortem/nel/path_finding_surfaces_after_reduction.jpg) |
+|:---:|:---:|
+| *Before surface simplification.* | *After simplification. Isolated triangles have been "absorbed".* |
 
 ### 5.3.3. Surface Border Tracing
 
@@ -257,15 +302,19 @@ To explain the example, the black segments are the identified edges, while the r
 
 At the end of the border generation pass, we observed that the algorithm generates many small aligned edges or small teeth that provide little information about the surface border (while occupying a lot of memory space). They need to be simplified. The reduction is lossy, eliminating points estimated to be superfluous.
 
-The simplification algorithm eliminates points such that the surface covered by the triangle formed by the point and its neighbors is less than a threshold value, the smoothing-threshold, starting with the smallest triangles.
+The simplification algorithm eliminates points such that the surface covered by the triangle formed by the point and its neighbors is less than a threshold value, the smoothing-threshold, starting with the smallest triangles. This gives, on an example:
 
 ![Six-step border simplification algorithm](/postmortem/nel/path_finding_svg_border_simplification.svg)
 
 We did not, due to time constraints, evaluate the error as a function of the smoothing-threshold. Nevertheless, the results in practice prove satisfactory, and the reduction rate sometimes reaches 85% without obvious degradation of the borders.
 
-![A view of the landscape in the real-time 3D engine](/postmortem/nel/path_finding_landscape_view.jpg) ![The computed surfaces — red zones are walkable](/postmortem/nel/path_finding_surfaces_colored.jpg)
+| ![A view of the landscape in the real-time 3D engine](/postmortem/nel/path_finding_landscape_view.jpg) | ![The computed surfaces](/postmortem/nel/path_finding_surfaces_colored.jpg) |
+|:---:|:---:|
+| *A view of the landscape in the real-time 3D engine.* | *The computed surfaces. In red, the zones on which it is possible to walk (other colors are not representative).* |
 
-![Surface borders before reduction](/postmortem/nel/path_finding_borders_before_reduction.jpg) ![Surface borders after reduction (86.9%!)](/postmortem/nel/path_finding_borders_after_reduction.jpg)
+| ![Surface borders before reduction](/postmortem/nel/path_finding_borders_before_reduction.jpg) | ![Surface borders after reduction](/postmortem/nel/path_finding_borders_after_reduction.jpg) |
+|:---:|:---:|
+| *Surfaces before reduction.* | *Surfaces after reduction (86.9%!)* |
 
 ## 5.4. Data Adaptation
 
@@ -285,7 +334,9 @@ In practice, the implemented algorithm is slightly different but equivalent (it 
 
 We therefore store borders as sequences of sub-borders sorted by x. A forward marker is associated with each sub-border to indicate whether it should be traversed from beginning to end or in reverse to describe the parent chain from beginning to end.
 
-![A chain before splitting](/postmortem/nel/path_finding_svg_chain_unsplit.svg) ![After splitting into sub-chains](/postmortem/nel/path_finding_svg_chain_subchains.svg)
+| ![A chain before splitting](/postmortem/nel/path_finding_svg_chain_unsplit.svg) | ![After splitting into sub-chains](/postmortem/nel/path_finding_svg_chain_subchains.svg) |
+|:---:|:---:|
+| *A chain before splitting.* | *After splitting into sub-chains.* |
 
 Once the surfaces likely to contain the given point are found (these surfaces overlap), the choice of the correct surface is made by the average value contained in the quadtree associated with each of the surfaces (the smallest distance designates the best surface).
 
@@ -351,11 +402,17 @@ The cost calculation at each node is the same as for classic Dijkstra (that is, 
 
 To illustrate the A\* principle, here is an example from a program distributed on the Internet. It is a 2D grid where each cell has a variable access cost (represented by different colors).
 
-![The initial grid — green is start, red is end, black cells are impassable](/postmortem/nel/path_finding_astar_grid_initial.jpg) ![Search in progress — solution tends toward destination](/postmortem/nel/path_finding_astar_grid_searching.jpg) ![Solution found — only promising nodes were evaluated](/postmortem/nel/path_finding_astar_grid_solution.jpg)
+| ![The initial grid](/postmortem/nel/path_finding_astar_grid_initial.jpg) | ![Search in progress](/postmortem/nel/path_finding_astar_grid_searching.jpg) |
+|:---:|:---:|
+| *The initial grid, before computing the solution. The green cell is the start point, and the red one the end point. Gray cells are harder to access. Black cells are impassable.* | *Pathfinding in progress. We can observe that the solution tends to move geographically toward the end point. The number in each cell is the cost to move to that cell.* |
+
+![Solution found](/postmortem/nel/path_finding_astar_grid_solution.jpg)
+*The solution has been found. Not all nodes were evaluated, only those likely in the heuristic sense to yield a better solution. This application is from the website http://www.ccg.leeds.ac.uk/james/aStar.*
 
 In the context of this project, the graph is constituted by the surfaces and their links between them. We therefore chose to associate the barycenters (centroids) of the surfaces with the nodes, and to calculate the cost from one node to another as the distance between the associated barycenters. This approach is clearly not optimal, since it assumes moving from one surface center to another in a straight line (while we are not even assured that the center is effectively inside the surface). The cost and heuristic evaluation can be refined by taking into account the possible entry and exit points of the surfaces.
 
 ![A\* cost evaluation via surface centroids](/postmortem/nel/path_finding_svg_astar_cost.svg)
+*An illustration of the cost evaluation in A\*. In solid lines, the current calculation method, based on surface centers. In dotted lines, a refinement of the method based on surface entry and exit points. This improvement could also link to the next part of the algorithm, the calculation of crossing points between surfaces.*
 
 The main difficulty in implementing the algorithm lies in the block division of the graph. Since the nodes are stored in the CLocalRetrievers, their position is expressed in the local frame of the zone, and one must always take care to convert it to the global frame.
 
@@ -397,11 +454,16 @@ The algorithm is indeed O(n), where n is the number of points in the polygon. In
 
 Although we did not implement the desired optimal functionalities, we were able to test the search on relatively simple cases. Below, screenshots illustrate the results we obtain, observing the three phases of pathfinding separately:
 
-![The original terrain — obstacles may block passage at the top](/postmortem/nel/path_finding_result_terrain.jpg) ![The A\* path passes through three surfaces; the path goes through the midpoints of borders between surfaces](/postmortem/nel/path_finding_result_astar_path.jpg)
+| ![The original terrain](/postmortem/nel/path_finding_result_terrain.jpg) | ![The A\* path through three surfaces](/postmortem/nel/path_finding_result_astar_path.jpg) |
+|:---:|:---:|
+| *The original terrain. Obstacles may block passage at the top of the image.* | *The path determined by A\* passes through three surfaces whose contours are visible. The path is refined within the three surfaces. The path correctly passes through the midpoints of borders between surfaces.* |
 
-![An example of surface bypass — start and end are in the same surface, just need to avoid the central impassable surface](/postmortem/nel/path_finding_result_contour_surface.jpg) ![When collision is detected, the algorithm follows the border to the other side](/postmortem/nel/path_finding_result_contour_border.jpg)
+| ![Surface bypass example](/postmortem/nel/path_finding_result_contour_surface.jpg) | ![Border following after collision](/postmortem/nel/path_finding_result_contour_border.jpg) |
+|:---:|:---:|
+| *An example of surface bypass. The start and end points are both in the same surface. It is just necessary to avoid the central surface that prevents directly reaching the destination.* | *When it has detected the collision, the algorithm follows the border to the collision on the other side.* |
 
-![The same scene from a different angle — the path does not "stick" to the ground since it is a 2D path](/postmortem/nel/path_finding_result_contour_3d.jpg) As we indicated previously, the primary objective of this project was to lay the foundations of pathfinding in the game universe. The method can be significantly improved by implementing the proposed modifications.
+![The same scene from a different angle](/postmortem/nel/path_finding_result_contour_3d.jpg)
+*The same scene seen from a different angle. The found path does not "stick" to the ground, because it is a 2D path. The height information is missing, as it is not provided since it is not directly used during object movement.*
 
 At present, the speed constraints have not yet been evaluated. It seems nevertheless that the execution speed is satisfactory (which is not surprising if one considers that we only perform simple list traversals, without nested loops).
 
