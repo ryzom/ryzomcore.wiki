@@ -149,6 +149,30 @@ The algorithm we use to precompile mesh simplification also proposes creating ne
 
 Thus, a mesh of three thousand polygons and three thousand points is compiled as follows: the mesh is duplicated into ten copies. Each new copy has three hundred fewer points than its predecessor. A point array is created with, at the head, three hundred temporary points followed by the three thousand points of the first mesh, followed by new points involved in composing the second mesh, followed by new points for the third mesh, etc.
 
+```
+Traditional MRM point list structure:
+
+┌──────────────────────────────────────────────────┐
+│           List of 3000 mesh points               │
+└──────────────────────────────────────────────────┘
+```
+
+*Point list structure of a traditional multi-resolution mesh.*
+
+```
+Our MRM point list structure:
+
+┌───────────┬───────────┬───────────┬───────────┐       ┌───────────┐
+│  Buffer   │   3000    │ N points  │ N points  │       │ N points  │
+│  of 300   │ points of │  of 2nd   │  of 3rd   │       │ of 10th   │
+│ temporary │   1st     │   LOD     │   LOD     │  ...  │   LOD     │
+│ points for│  mesh     │ not in    │ not in    │       │ not in    │
+│ geomorph  │           │ 1st mesh  │ 2nd mesh  │       │ 9th mesh  │
+└───────────┴───────────┴───────────┴───────────┘       └ ─ ─ ─ ─ ─┘
+```
+
+*Point list structure of our multi-resolution mesh.*
+
 So that transitions between two meshes of resolution N and N+1 are performed smoothly (without jumps or jitter), a geomorphing technique was added to the original algorithm. It consists of displaying the mesh at level N using a buffer of three hundred points for the points that will be modified at level N+1. At each display, the point buffer is recalculated to progressively bring the buffer points toward their final position at level N+1. Once this stage is reached, it is possible to display level N+1 without any visible jitter or jumps.
 
 **Skeleton deformation**
@@ -194,7 +218,29 @@ For this system, meshes representing characters with very few polygons (less tha
 
 During display, each mesh representing a distant character adds the points of its pre-deformed mesh to the global point list of distant characters. Once all meshes representing distant characters have added their points, all these meshes are drawn at once, which significantly increases display performance.
 
+```
+Batched draw — all distant characters in one vertex buffer:
+
+┌───────────┐     ┌───────────┐     ┌───────────┐           ┌───────────┐
+│ Points of │     │ Points of │     │ Points of │           │ Points of │
+│  1st      │ ──▶ │  2nd      │ ──▶ │  3rd      │ ──▶ ... ──▶│  Nth      │
+│ character │     │ character │     │ character │           │ character │
+│  mesh     │     │  mesh     │     │  mesh     │           │  mesh     │
+└───────────┘     └───────────┘     └───────────┘           └───────────┘
+```
+
 Before developing this system, highly simplified meshes were drawn one by one, which was inefficient given the very low number of points they were composed of.
+
+```
+Old approach — one draw call per character:
+
+┌───────────┐  ┌───────────┐  ┌───────────┐  ┌───────────┐
+│ Points of │  │ Points of │  │ Points of │  │ Points of │
+│  1st      │  │  2nd      │  │  3rd      │  │  Nth      │
+│ character │  │ character │  │ character │  │ character │
+│  mesh     │  │  mesh     │  │  mesh     │  │  mesh     │
+└───────────┘  └───────────┘  └───────────┘  └───────────┘
+```
 
 With this system, all meshes of very distant characters are drawn simultaneously.
 
@@ -251,7 +297,9 @@ Yoyo — 1 month. Nicolas — 1 month.
 
 The texture coloring technique used by *Dark Age of Camelot* is a simple color multiplication on a black and white texture. This technique does not allow modifying part of the texture and therefore cannot modify the texture with multiple colors. It also does not preserve the contrast and hue nuances in the texture. Finally, it is difficult to produce black or white as a coloring. The advantage of this technique is that it is easily implementable by computer graphics cards.
 
-![Dark Age of Camelot coloring: black-and-white texture, times color, equals result](/postmortem/nel/characters_daoc_coloring_bw.jpg) ![](/postmortem/nel/characters_daoc_coloring_mask.jpg) ![](/postmortem/nel/characters_daoc_coloring_result.jpg)
+| | | | | |
+|:---:|:---:|:---:|:---:|:---:|
+| ![B&W texture](/postmortem/nel/characters_daoc_coloring_bw.jpg) | **x** | ![Color](/postmortem/nel/characters_daoc_coloring_mask.jpg) | **=** | ![Result](/postmortem/nel/characters_daoc_coloring_result.jpg) |
 
 *Coloring technique used in Dark Age of Camelot.*
 
@@ -259,13 +307,19 @@ A first technique close to the one explained above was initially tested. The goa
 
 The method that was then developed is as follows: multiple masks identify the texture zones to color. The texture is converted to the LHS (luminosity, hue, saturation) color space. For each texture zone, the algorithm evaluates the average hue used in that zone, then calculates the deviation from this hue for each pixel in the zone to be colored. Then, the user provides the algorithm with the desired hue and variations in contrast and luminosity to modify this texture zone. The algorithm adds the user-chosen hue to the hue deviation calculated previously across the entire zone to be colored. It also allows retouching color saturation, contrast, and overall texture luminosity.
 
-![Original texture, mask, and HSL-colored result](/postmortem/nel/characters_hsl_original.jpg) ![](/postmortem/nel/characters_hsl_mask.jpg) ![](/postmortem/nel/characters_hsl_result.jpg)
+| | | | | |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Original texture](/postmortem/nel/characters_hsl_original.jpg) | **MASQUE** | ![Mask](/postmortem/nel/characters_hsl_mask.jpg) | **=** | ![Masked result](/postmortem/nel/characters_hsl_result.jpg) |
 
 *The texture is first cut using a mask.*
 
+| | | | | |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Masked texture](/postmortem/nel/characters_hsl_result.jpg) | **REPLACE TINT** | ![Tint color](/postmortem/nel/characters_hsl_tint.jpg) | **=** | ![Tinted result](/postmortem/nel/characters_hsl_tinted.jpg) |
+
 *The hue is replaced by the new one, and corrections for color saturation, luminosity, and contrast are applied.*
 
-![Examples of colored textures showing various hue and saturation combinations](/postmortem/nel/characters_hsl_example1.jpg) ![](/postmortem/nel/characters_hsl_example2.jpg) ![](/postmortem/nel/characters_hsl_example3.jpg) ![](/postmortem/nel/characters_hsl_example4.jpg) ![](/postmortem/nel/characters_hsl_example5.jpg) ![](/postmortem/nel/characters_hsl_example6.jpg) ![](/postmortem/nel/characters_hsl_example7.jpg) ![](/postmortem/nel/characters_hsl_example8.jpg) ![](/postmortem/nel/characters_hsl_example9.jpg) ![](/postmortem/nel/characters_hsl_example10.jpg)
+![](/postmortem/nel/characters_hsl_sample1.jpg) ![](/postmortem/nel/characters_hsl_sample2.jpg) ![](/postmortem/nel/characters_hsl_sample3.jpg) ![](/postmortem/nel/characters_hsl_sample4.jpg) ![](/postmortem/nel/characters_hsl_sample5.jpg) ![](/postmortem/nel/characters_hsl_sample6.jpg) ![](/postmortem/nel/characters_hsl_sample7.jpg) ![](/postmortem/nel/characters_hsl_sample8.jpg)
 
 *Some examples of colored textures.*
 
