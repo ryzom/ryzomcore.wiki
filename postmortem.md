@@ -32,7 +32,7 @@ dateCreated: 2025-07-30T20:15:52.477Z
 ### Collision
 * [Collision Data Generation (2001)](nel/collision_data)
 * [PACS Collision Map (2000)](nel/collision_map)
-* training / 2001 pacs path finding
+* [PACS Path Finding (2001)](nel/path_finding)
 
 ### Interior
 * fr dossier 2002 / Projet NeL - 3D - Visualisation interieur REVIEWED
