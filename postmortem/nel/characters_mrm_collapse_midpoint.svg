@@ -1,0 +1,34 @@
+<svg width="220" height="350" xmlns="http://www.w3.org/2000/svg">
+  <!-- Full edge collapse with midpoint: two vertices merge into a new position. -->
+  <!-- Box representing sorted vertex list -->
+  <rect x="30" y="10" width="170" height="250" fill="white" stroke="black"/>
+  <!-- Level 1: both vertices present -->
+  <line x1="60" y1="50" x2="170" y2="50" stroke="black"/>
+  <rect x="55" y="45" width="10" height="10" fill="white" stroke="black"/>
+  <rect x="165" y="45" width="10" height="10" fill="white" stroke="black"/>
+  <text x="35" y="38" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="black">1</text>
+  <text x="178" y="38" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="black">2</text>
+  <!-- Level 2: basic collapse — vertex 2 onto vertex 1 -->
+  <line x1="60" y1="130" x2="170" y2="130" stroke="black"/>
+  <rect x="55" y="125" width="10" height="10" fill="white" stroke="black"/>
+  <text x="35" y="118" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="black">1</text>
+  <!-- Arrow left -->
+  <line x1="165" y1="123" x2="73" y2="123" stroke="black" stroke-width="1.5"/>
+  <polygon points="73,118 60,123 73,128" fill="black"/>
+  <!-- Level 3: basic collapse other direction — vertex 1 onto vertex 2 -->
+  <line x1="60" y1="210" x2="170" y2="210" stroke="black"/>
+  <rect x="165" y="205" width="10" height="10" fill="white" stroke="black"/>
+  <!-- Arrow right -->
+  <line x1="60" y1="203" x2="158" y2="203" stroke="black" stroke-width="1.5"/>
+  <polygon points="158,198 171,203 158,208" fill="black"/>
+  <text x="178" y="244" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="black">2</text>
+  <!-- Below box: midpoint merge — new vertex 3 at center -->
+  <line x1="60" y1="300" x2="170" y2="300" stroke="black"/>
+  <rect x="110" y="295" width="10" height="10" fill="white" stroke="black"/>
+  <text x="96" y="330" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="black">3</text>
+  <!-- Two arrows pointing inward to midpoint -->
+  <line x1="60" y1="310" x2="107" y2="310" stroke="black" stroke-width="1.5"/>
+  <polygon points="107,305 120,310 107,315" fill="black"/>
+  <line x1="170" y1="310" x2="123" y2="310" stroke="black" stroke-width="1.5"/>
+  <polygon points="123,305 110,310 123,315" fill="black"/>
+</svg>

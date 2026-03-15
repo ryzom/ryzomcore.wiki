@@ -41,7 +41,7 @@ dateCreated: 2025-07-30T20:15:52.477Z
 * [Dynamic Cast Shadows (2005)](nel/shadows)
 
 ### Characters
-* fr dossier 2001 / projet_3d_personnage
+* [Character Rendering (2001)](nel/characters)
 * en 2001 3d animation
 * fr 2000 3d linear_mesh_loding
 
