@@ -2,7 +2,7 @@
 title: Games
 description: Games created using NeL or the Ryzom Core
 published: true
-date: 2023-03-16T22:42:25.861Z
+date: 2026-05-21T14:05:08.707Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T11:56:41.916Z
@@ -43,7 +43,21 @@ Editor to create player-made scenarios in The Saga of Ryzom, released in 2006 by
 
 Included with the Ryzom Core source code, and live on the public Ryzom Core test servers.
 
-# Canceled or on hold
+# Active
+
+## Khaganat
+
+An MMORPG storytelling project.
+
+Web: https://khaganat.net/bienvenue/en:start
+
+## Polyverse
+
+MMORPG based primarily around the Ryzom Ring scenario editor, currently re-using assets from Tempest in the Aether. Developed by NeL community member *Kaetemi*, under his company Polyverse. Release on hold, while focusing on engine improvements, and AI integrations. Ryzom Core demo servers are provided by Polyverse.
+
+Web: https://www.polyverse.org and https://www.polyverse.dev
+
+# Canceled
 
 ## Talaus Online
 
@@ -66,9 +80,3 @@ Web: https://web.archive.org/web/20141217131317/http://ironicentertainment.org/
 A steampunk MMORPG. Developed by NeL community member *Botanic*. Canceled.
 
 Web: https://web.archive.org/web/20160305071842/http://tempestintheaether.org/
-
-## Polyverse
-
-MMORPG based primarily around the Ryzom Ring scenario editor, re-using assets from Tempest in the Aether. Developed by NeL community member *Kaetemi*. On hold.
-
-Web: https://www.polyverse.org
