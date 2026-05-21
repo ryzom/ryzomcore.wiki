@@ -2,7 +2,7 @@
 title: Try Ryzom Core
 description: 
 published: true
-date: 2026-05-21T13:43:11.465Z
+date: 2026-05-21T13:43:43.506Z
 tags: 
 editor: markdown
 dateCreated: 2021-09-28T09:28:50.906Z
@@ -19,6 +19,8 @@ An account on the Polyverse-hosted demo server is required to play.
 * **Account Management System**: https://core.ryzom.dev/ams/?page=register
 
 ## Download
+
+Client installers below are built and distributed by Polyverse.
 
 ### Windows 7 and higher (64-bit)
 
