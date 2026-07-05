@@ -160,7 +160,33 @@ The authoritative reference for export sequence, options, and outputs is the **`
 
 **Pilot done: `pipeline_max_export_skel` (2026-07-05).** `nel/tools/3d/pipeline_max_export_skel/main.cpp` produces `.skel` files from `.max` for the non-biped subset of the skeleton corpus (9 of 182 files: `ge_mission_*`, `fo_carnitree`, `pr_mo_phytopsy`, `tr_mo_electroalg`, `fy_mo_swarmplant`, `ju_mo_endrobouchea`, `ju_mo_sapenslaver`). Traverses Bip01 in scene-order, reads sub-controller default values from raw chunks (0x2503 CVector position, 0x2504 CQuat rotation, 0x2505 first-12B CVector scale — no new typed classes required), accumulates world matrices, emits `.skel` matching NeL's `CShapeStream + CSkeletonShape + CBoneBase v2`. **Structural correctness:** 9/9 produce identical size to `~/core4_data` reference, matching bone count/names/hierarchy and CMatrix state bits. **Byte-level match:** 61–96% (T3-epsilon float noise in InvBindPos rotation cells; not reproducible without replaying Max's exact arithmetic operation order). `--double` flag is available for depth-accumulated precision but doesn't help byte-match since Max is float throughout. Corpus tester (2026-07-05) confirms: 6/6 non-biped files with an available `~/core4_data/fauna_skeletons` reference produce size-identical `.skel` at avg **75.8% byte-match** (per-file `pipeline_max_corpus_test/skel_corpus.py --t3` bucket report). The 3 fauna files without local reference are held out until the reference data catches up.
 
-**Biped detection + degraded fallback (2026-07-05).** `looksLikeBipedFile()` in `pipeline_max_export_skel/main.cpp` scans the ClassDirectory3 for an entry named `"Biped Object"` — DllDirectory-based detection is a false positive because Max loads `biped.dlc` even when no biped exists in the scene. Biped files refuse to export by default (exit code 3) with a clear error pointing here; `--allow-biped-degraded` writes a `.skel` with correct hierarchy but identity local transforms (unusable for skinning) so the corpus driver can measure "at least the shape is right."
+**Biped detection + degraded fallback (2026-07-05).** `looksLikeBipedFile()` in `pipeline_max_export_skel/main.cpp` scans the ClassDirectory3 for any of the four confirmed Biped ClassIds (below). DllDirectory-based detection is a false positive because Max loads `biped.dlc` even when no biped exists in the scene; ClassId-based detection also survives the display-name rename (`BipSlave_Control` → `BipDriven_Control` in Max 2022). Biped files refuse to export by default (exit code 3) with a clear error; `--allow-biped-degraded` writes a `.skel` with correct hierarchy but identity local transforms (unusable for skinning) so the corpus driver can measure "at least the shape is right."
+
+**Confirmed Biped class identities** (Autodesk character-studio MAXScript reference, 3ds Max 2023):
+
+| Display name in .max | ClassId | SuperClassId | Role |
+| --- | --- | --- | --- |
+| `Biped` | `{0x9155, 0}` | `0x60` (Object) | The biped system root — holds structure params, figure-mode state, per-bone table |
+| `Vertical/Horizontal/Turn` | `{0x9156, 0}` | `0x9008` (ControlTransform) | COM/body controller attached to Bip01's transform track |
+| `BipSlave Control` (pre-2022) / `BipDriven Control` (2022+) | `{0x9154, 0}` | `0x9008` (ControlTransform) | Per-body-part TM controller; every non-COM biped bone has one as its `getReference(0)` |
+| `Biped SubAnim` | `{0x6b147369, 0x078c6b2a}` | `0x9003` (ControlFloat) | Sub-anim override; referenced as slot 2 of each `BipDriven Control` |
+| `Biped Object` | `{0x9125, 0}` | `0x10` (GeomObject) | Visual per-body-part geometry, attached as `getReference(1)` of each biped INode |
+
+Each `BipDriven Control`'s chunk 0x0200 (8 bytes = 2 uint32s) is `(bone_id, link_index)` per Autodesk's `biped.getIdLink(node)` return: `bone_id` selects the top-level limb (`#pelvis=12`, `#head=11`, `#footprints=16`, `#neck=17`, `#pony1=18`, `#lleg=5`/`Foot` at link 3, …), `link_index` the segment within it. The bone-id enum from the reference is documented at `biped.getNode` — table has ids 1–22 for the standard 22 limbs plus 101–110 for the six twist-node families. Empirically observed ids in the corpus reach up to 28, suggesting the internal biped extends the MaxScript table with a few unlabeled ids (likely tail sub-tracks or older layout indexing) — worth cataloguing in a future sweep.
+
+**Biped bone rotation/position inheritance is not INode-parent inheritance.** From the character-studio SDK docs, biped bones inherit differently from what the scene graph says:
+
+- **Rotation source:** base of spine, base of neck, upper arms, upper legs, feet → *COM*. Clavicle → *last spine link*. All others → their INode parent.
+- **Position source:** base of spine → *COM*. Clavicle → *last spine link*. Upper leg → *pelvis*. All others → their INode parent.
+
+That means the current `walkNode(bip01, -1, parentWorld, …)` in `pipeline_max_export_skel` — which just multiplies each node's local TM by its INode-parent's world TM — is structurally wrong for biped bones the moment the biped rig is non-trivial (e.g. clavicles skip a level of inheritance vs Max's INode chain). The right shape is:
+
+1. Walk the INode hierarchy for name/order (as today).
+2. For every biped bone (has a `BipDriven Control` as its TM controller), read chunk 0x0200 to identify `(bone_id, link_index)`.
+3. Look up the local transform for that `(id, link)` in the root `Biped` (0x9155) controller's per-bone table — the transforms Autodesk stores are what `INode::GetNodeTM(time)` returns in figure mode, and each is *already the world transform*; the .skel bind pose derives from that plus the biped inheritance rules above (used to reset the root and compute InvBindPos).
+4. `UnheritScale` on the .skel bone must be set to `true` for biped bones whose INode parent is also a biped bone (from `getNELUnHeritFatherScale` in `plugin_max/nel_mesh_lib/export_skinning.cpp`).
+
+The per-bone table lives in the root Biped controller across chunks 0x000b (80B), 0x000d (72B), 0x000f (232B, dual snapshot), 0x0010 (936B, dual snapshot) — decoding the (id, link) → transform mapping in 0x0010 is the actual open work.
 
 **Biped bind-pose extraction — status and next steps.** The bind pose for biped bones is procedurally derived by Max's biped SDK from the biped controller's internal state; the `.max` file stores the state (not the computed transforms), which lives across four unresolved chunks on the root `Biped` controller (superclass 0x60, ClassId (0x00009155, 0x00000000), DLL `biped.dlc`):
 - 0x000b (80 bytes) — uint32 header + 19 floats, includes a CVector + CQuat + partial matrix shape.
