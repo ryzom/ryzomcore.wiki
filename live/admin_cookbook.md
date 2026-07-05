@@ -12,7 +12,7 @@ Practical, tested recipes for playing and testing on a development shard, collec
 
 Everything here runs through the admin chat commands (`/a` on yourself, `/b` on your target, `/c <name>` on someone else) and requires the appropriate account privilege — see [Shard Commands](./shard_commands) for the privilege setup. On a private development shard, `:DEV:` yourself and go wild.
 
-> Commands were verified on Ryzom Core development shards around 2020–2021. Sheet IDs come from the live data set; a customized shard's data may differ.
+> Commands were verified on Ryzom Core development shards around 2020–2021. Sheet IDs come from the Ryzom Core data set; a customized shard's data may differ.
 {.is-info}
 
 # New character kickstart
