@@ -14,6 +14,8 @@ Legend: ✅ written · 🔨 planned · ⚠ has an engine/tooling side-quest that
 
 **Buildable today:** everything *not* marked 🧱 runs on assets that already work — procedural content generated in code, loose files from a `ryzomcore_graphics` checkout (`CPath` search paths + extension remapping, the pattern the water demo uses), or prebuilt Snowballs/Ryzom game data (landscape zones, collision banks, sound banks). No asset build pipeline or new load management is required for that subset. The 🧱 set is exactly: **A2, A3, A5** (TOML sidecar importer), **X1** (through its A2 dependency), and **W2** (web asset streaming).
 
+**Prebuilt data is a bootstrap, not the asset story.** Tutorials must not normalize skipping the build pipeline — relying on shipped data sets a pipeline-avoidance precedent, and it hard-blocks anything whose source assets only exist as 3ds Max files. The way out is the **headless `.max` export pipeline** (side-quest 5 below): the existing partial `.max` parser, extended until the 3ds Max dependency is eliminated from the export route entirely. Until that lands, prebuilt data is acceptable scaffolding; every tutorial that uses it should treat the data as a placeholder for assets built from source.
+
 # Conventions
 
 - **One or two new concepts per tutorial.** Complete, compilable code at the end of every page.
@@ -21,7 +23,7 @@ Legend: ✅ written · 🔨 planned · ⚠ has an engine/tooling side-quest that
 - **Header block on every page:** *Starts from · Assumes · Leads to*.
 - **Reference projects are zipped, not committed.** Each tutorial's finished project is archived as a downloadable zip (produced by the validation runs). The mini-game capstones are the exception: they live in the repo under `tutorials/<gamename>/` so they stay buildable and playable.
 - **WebGL is first-class.** Rendering tutorials are validated both native and as Emscripten builds (headless browser + SwiftShader harness). Full streamed-asset web builds are gated on the asset-loading work (see W2).
-- **Assets:** Ryzom assets (`ryzomcore_graphics`), procedural geometry built in code, and OpenGameArt (license noted per asset). Mesh export via the existing 3ds Max plugin, and — to be built during the implementation rounds — a Blender/OBJ route with a **TOML sidecar** carrying NeL material/properties metadata, matched to objects by instance name (human-readable, replacing the XML habit for this use case).
+- **Assets:** Ryzom assets (`ryzomcore_graphics`), procedural geometry built in code, and OpenGameArt (license noted per asset). Mesh export via the existing 3ds Max plugin, and — to be built during the implementation rounds — a Blender/OBJ route with a **TOML sidecar** carrying NeL material/properties metadata, matched to objects by instance name (human-readable, replacing the XML habit for this use case). Ryzom's own `.max` source assets are reached through the headless `.max` pipeline (side-quest 5) rather than by consuming prebuilt data.
 - **Validation:** the tree is designed to be walked by a fully autonomous agent session in topological order: unpack the parent zip → apply the tutorial's steps → compile → run → screenshot/assert → archive the zip → refresh the wiki page code. API drift, exporter gaps, and stale service setups get fixed as side-quests during the walk.
 
 # Trunk
@@ -78,7 +80,7 @@ Forks from the trunk *before* the 3D chain — these are windowless programs, an
 | A1 | Asset formats & data flow — .shape/.skel/.anim/.ps, search paths, BNP | D3 | I1 | 🔨 |
 | A2 | Static mesh from Blender/OBJ — **TOML sidecar** for NeL material/properties, matched by instance name | A1 | | 🔨 ⚠ 🧱 importer tooling to build |
 | A3 | NeL material properties in depth — specular, lightmaps, water flags, the sidecar schema | A2 | | 🔨 ⚠ 🧱 sidecar schema grows here |
-| A4 | The 3ds Max export route | A1 | | 🔨 reference alternative, plugin docs exist |
+| A4 | The `.max` export route | A1 | | 🔨 plugin docs exist; to be written against the headless `.max` pipeline (side-quest 5), with the 3ds Max plugin as the legacy reference |
 | A5 | Skeletons & animation export | A2 | D5 | 🔨 ⚠ 🧱 sidecar extension |
 | A6 | Authoring particle systems — Object Viewer / OVQT editor | D6 | | 🔨 |
 | A7 | Sourcing assets — Ryzom data, OpenGameArt, licensing | A1 | | 🔨 |
@@ -147,7 +149,10 @@ Work items expected to surface while an autonomous session walks the tree, track
 2. **nelns / Snowballs service refresh** (N4/X2): verify nelns against Ryzom's shard unifier MySQL handling; the Ryzom database setup is canonical; upgrade Snowballs' service usage where stale.
 3. **Web asset streaming** (W2): SNP hash-list downloads integrated with the Emscripten build, with proper pipelining over HTTP(S) — currently sequential-as-needed and slow for many small assets. Planned separately (asset loading review).
 4. **Exporter patch-ups** as tutorials exercise features the tools don't cover yet (the water material v15 additions set the precedent).
+5. **Headless `.max` export pipeline** — eliminate 3ds Max from the export route. The parser in `nel/tools/3d/pipeline_max` already handles the OLE compound container, the chunk storage layer, the DLL/class directories, and typed scene classes for the builtin, update1 (editable mesh), and epoly plugins — nodes, tri/poly/patch objects, standard and multi-materials, bitmap textures, param blocks 1/2, and the NeL AppData export properties. Its storage design is strict about fidelity: serialized data is parsed into typed form and written back so that unknown or untouched chunks remain byte-identical, which is what makes safe incremental extension possible. Missing is the back half — the export logic that `plugin_max/nel_mesh_lib` currently runs against the live 3ds Max SDK, re-targeted at the parsed scene. Validation is snapshot-based and exhaustive, and is itself well-suited to an autonomous session: the graphics source tree holds ~8,600 `.max` files, and the Ryzom Core data set is the exported reference — every source file must roundtrip cleanly through the parser (byte-identical rewrite), and pipeline output is diffed against the corresponding prebuilt reference data. Landing this unblocks every Max-export-dependent asset (and, in a later stage, the ligo/zone land export route), which is what retires the prebuilt-data scaffolding for good.
 
 # Writing order
 
 Branch-parallel, cheapest-payoff first: Infrastructure (I1–I4) and X0 → Sound S1/S3 and Network N1–N3 → Asset A1/A2 (tooling side-quest) → PACS P1–P3 → X1 → GUI G1/G3 → Landscape D10–D13 and P4 → N4 (nelns side-quest) → X2 → Water/RT D7–D9 and Web W1/W3 → W2 when the asset work lands.
+
+The headless `.max` pipeline (side-quest 5) runs in parallel with the whole schedule — its roundtrip/snapshot test suite is independent of any tutorial and can start immediately; tutorials that bootstrapped on prebuilt data get their assets re-sourced through the pipeline as it matures.
