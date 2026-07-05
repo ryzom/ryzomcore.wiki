@@ -14,5 +14,6 @@ Document everything for support staff here. Game Master guide.
 {.is-danger}
 
 * [Shard Commands](shard_commands)
+* [Admin Command Cookbook](admin_cookbook)
 * [Player Variables](player_variables)
 * [Skill Trees](skill_trees)

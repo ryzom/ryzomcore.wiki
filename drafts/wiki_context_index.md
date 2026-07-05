@@ -239,6 +239,7 @@ leveldesign/localization_system.md
 ## Live / Game Master
 ```
 live/shard_commands.md
+live/admin_cookbook.md
 live/player_variables.md
 live/skill_trees.md
 ```

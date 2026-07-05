@@ -10,7 +10,7 @@ dateCreated: 2026-07-05T00:00:00.000Z
 
 Any chat line starting with `/` is executed as a client command (`chat_window.cpp` hands the rest of the line to NeL's `ICommand::execute`). Commands are registered in the client with the `NLMISC_COMMAND` macro — around two hundred of them, mostly in `ryzom/client/src/commands.cpp`, with the chat and social ones in `interface_v3/people_interraction.cpp` and a few scattered near the systems they operate on.
 
-`/help` lists the available commands and `/help <command>` shows a command's usage — this is the built-in, always-up-to-date reference. The tables below are a curated orientation, not a replacement for it.
+`/help` lists the available commands and `/help <command>` shows a command's usage — this is the built-in, always-up-to-date reference. It also takes wildcards: `/help reload*` or `/help *ui` searches the command list by prefix or suffix. The tables below are a curated orientation, not a replacement for it.
 
 **Availability.** Three tiers:
 
@@ -58,7 +58,7 @@ A selection of the larger set, grouped by what they are for. Use `/help` in a de
 
 | Command | Purpose |
 | --- | --- |
-| `/shape <file>` | Spawn a shape in the scene; `/clearShape` removes them, `/setShapeX` `/setShapeY` `/setShapeZ` `/setShapeDir` move the last one |
+| `/shape <file>` | Spawn a shape in the scene — also takes particle systems (e.g. `/shape tr_fx_bigbird.ps`); `/clearShape` removes them, `/setShapeX` `/setShapeY` `/setShapeZ` `/setShapeDir` move the last one |
 | `/boxes [0\|1]` | Show selection/bounding boxes |
 | `/particle <fx>` | Spawn a particle FX |
 | `/playAnim <anim>` | Play an animation on the selection |
@@ -104,3 +104,4 @@ A selection of the larger set, grouped by what they are for. Use `/help` in a de
 * [Client Configuration](config) — startup configuration, including `AllowDebugCommands`
 * [Console commands and variables in NeL](/nel/misc/console_command) — the `ICommand` system these are built on
 * [Shard commands](/live/shard_commands) — the server-side admin command set behind `/a` `/b` `/c`
+* [Admin Command Cookbook](/live/admin_cookbook) — working `/a` recipes for development shards (items, fame, teleports, NPC spawning)
