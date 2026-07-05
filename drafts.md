@@ -12,7 +12,7 @@ dateCreated: 2025-07-30T20:15:11.746Z
 {.is-info}
 
 # Documentation WIP
-* [Tutorial Roadmap](tutorial_roadmap): **Planned tutorials and their status**
+* [Tutorial Tech Tree](tutorial_roadmap): **The complete planned tutorial dependency tree and status**
 * [Building Game Data](building_game_data): How to use the gamedata build pipeline
 * [Shard Commands](shard_commands)
 
