@@ -2,7 +2,7 @@
 title: Realtime Planar Water Reflections
 description: Architecture of the realtime planar reflection system for water surfaces — reflection manager, pass API, render targets, reflectivity model, and per-driver support
 published: true
-date: 2026-07-05T04:02:38.764Z
+date: 2026-07-05T04:03:09.316Z
 tags: 
 editor: markdown
 dateCreated: 2026-07-05T03:58:32.256Z
@@ -91,13 +91,13 @@ The same calculated reflectivity can also be applied **over the artist environme
 
 # Water surface rendering path
 
-The planar path is deliberately a minimal delta on the [existing water material](water_material):
+The planar path is deliberately a minimal delta on the [existing water material](./water_material):
 
 - **Per-vertex projected UVs:** the CPU water vertex writer projects each vertex of the water's screen-space grid through the reflection camera and writes the resulting texture coordinates (plus the Fresnel base in the third component) into `TexCoord0`. The vertex program variants simply pass them through — no per-pixel projective math is required, which is what keeps fixed-era shader profiles compatible. Per-pixel projective UVs are a possible later quality upgrade.
 - **Texture stage swap:** the reflection render target replaces the environment map at its texture stage; the EMBM du/dv perturbation from the bump maps applies on top unchanged, giving the reflection its water wobble.
 - **Fragment program variant:** one added variant axis computes the calculated reflectivity before the diffuse multiply; the shape's shore fade (diffuse map alpha) still modulates the result.
 
-The vertex program variants exist as [nelvp](nelvp) sources (converted per driver as usual) and as GLSL for the modern GL pipeline; the fragment program is maintained as a Cg source (`nel/src/3d/shaders/water_fp.cg`) compiled to `arbfp1` (classic GL) and `ps_2_0` (Direct3D 9), with the GLSL variant kept in parity by hand.
+The vertex program variants exist as [nelvp](./nelvp) sources (converted per driver as usual) and as GLSL for the modern GL pipeline; the fragment program is maintained as a Cg source (`nel/src/3d/shaders/water_fp.cg`) compiled to `arbfp1` (classic GL) and `ps_2_0` (Direct3D 9), with the GLSL variant kept in parity by hand.
 
 ## Per-driver support
 
