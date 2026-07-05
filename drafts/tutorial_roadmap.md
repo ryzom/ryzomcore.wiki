@@ -10,7 +10,9 @@ dateCreated: 2026-03-14T00:00:00.000Z
 
 The NeL tutorials form a **tech tree**: a dependency graph rather than a single sequence. Each tutorial names exactly one **starts-from** parent — the tutorial whose finished code is your starting point — plus any **assumes** parents whose concepts are referenced but not built upon. Completed tutorials are linked from [the tutorials index](/nel/tutorials); this page is the master plan and status tracker.
 
-Legend: ✅ written · 🔨 planned · ⚠ has an engine/tooling side-quest that must be resolved while writing it.
+Legend: ✅ written · 🔨 planned · ⚠ has an engine/tooling side-quest that must be resolved while writing it · 🧱 gated on the asset-tooling side-quests (cannot be built with what loads today).
+
+**Buildable today:** everything *not* marked 🧱 runs on assets that already work — procedural content generated in code, loose files from a `ryzomcore_graphics` checkout (`CPath` search paths + extension remapping, the pattern the water demo uses), or prebuilt Snowballs/Ryzom game data (landscape zones, collision banks, sound banks). No asset build pipeline or new load management is required for that subset. The 🧱 set is exactly: **A2, A3, A5** (TOML sidecar importer), **X1** (through its A2 dependency), and **W2** (web asset streaming).
 
 # Conventions
 
@@ -62,7 +64,7 @@ Forks from the trunk *before* the 3D chain — these are windowless programs, an
 | D8 | Water surfaces — runtime `CWaterShape`, envmap water | D3 | I1 | 🔨 ref: `nl_sample_water` procedural pools |
 | D9 | Planar reflections & replicated render passes — pass API, `IStereoDisplay` loop | D8 | D7 | 🔨 ref: `nl_sample_water` |
 | D10 | Instance groups & scenery — village/IG loading | D3 | I1 | 🔨 |
-| D11 | Landscape rendering — .zonel, tile banks | D3 | I1 | 🔨 |
+| D11 | Landscape rendering — .zonel, tile banks | D3 | I1 | 🔨 uses prebuilt Snowballs/Ryzom landscape data |
 | D12 | Vegetation & micro-vegetation | D11 | | 🔨 |
 | D13 | Clusters & portals — indoor culling | D10 | | 🔨 |
 | D14 | Character crowds & CLod impostors | D5 | | 🔨 optional |
@@ -73,10 +75,10 @@ Forks from the trunk *before* the 3D chain — these are windowless programs, an
 | Id | Tutorial | Starts from | Assumes | Status |
 | --- | --- | --- | --- | --- |
 | A1 | Asset formats & data flow — .shape/.skel/.anim/.ps, search paths, BNP | D3 | I1 | 🔨 |
-| A2 | Static mesh from Blender/OBJ — **TOML sidecar** for NeL material/properties, matched by instance name | A1 | | 🔨 ⚠ importer tooling to build |
-| A3 | NeL material properties in depth — specular, lightmaps, water flags, the sidecar schema | A2 | | 🔨 ⚠ sidecar schema grows here |
+| A2 | Static mesh from Blender/OBJ — **TOML sidecar** for NeL material/properties, matched by instance name | A1 | | 🔨 ⚠ 🧱 importer tooling to build |
+| A3 | NeL material properties in depth — specular, lightmaps, water flags, the sidecar schema | A2 | | 🔨 ⚠ 🧱 sidecar schema grows here |
 | A4 | The 3ds Max export route | A1 | | 🔨 reference alternative, plugin docs exist |
-| A5 | Skeletons & animation export | A2 | D5 | 🔨 ⚠ sidecar extension |
+| A5 | Skeletons & animation export | A2 | D5 | 🔨 ⚠ 🧱 sidecar extension |
 | A6 | Authoring particle systems — Object Viewer / OVQT editor | D6 | | 🔨 |
 | A7 | Sourcing assets — Ryzom data, OpenGameArt, licensing | A1 | | 🔨 |
 
@@ -84,7 +86,7 @@ Forks from the trunk *before* the 3D chain — these are windowless programs, an
 
 | Id | Tutorial | Starts from | Assumes | Status |
 | --- | --- | --- | --- | --- |
-| S1 | Playing sounds — `UAudioMixer`, sample banks, `USource` | T4 | I1 | 🔨 |
+| S1 | Playing sounds — `UAudioMixer`, sample banks, `USource` | T4 | I1 | 🔨 uses existing packed sound data |
 | S2 | 3D audio in the scene — positioning, listener | D3 | S1 | 🔨 |
 | S3 | Music & ambience — groups, volume controllers | S1 | | 🔨 |
 | S4 | Sound sheets & banks | S1 | I5, I6 | 🔨 |
@@ -106,7 +108,7 @@ Forks from the trunk *before* the 3D chain — these are windowless programs, an
 | P1 | PACS primitives — `UMoveContainer`, move & collide, headless | T4 | | 🔨 |
 | P2 | Collision in the scene — visualized primitives | D3 | P1 | 🔨 |
 | P3 | Character controller — walking, sliding, follow camera | P2 | D5 | 🔨 |
-| P4 | Landscape collision — .rbank/.gr, `UGlobalRetriever`, ground snap | P3 | D11 | 🔨 |
+| P4 | Landscape collision — .rbank/.gr, `UGlobalRetriever`, ground snap | P3 | D11 | 🔨 uses prebuilt collision banks |
 
 # GUI branch
 
@@ -121,7 +123,7 @@ Forks from the trunk *before* the 3D chain — these are windowless programs, an
 | Id | Tutorial | Starts from | Assumes | Status |
 | --- | --- | --- | --- | --- |
 | W1 | Building for the browser — toolchain, ports, preloaded data | D3 | | 🔨 |
-| W2 | Streamed web assets — SNP over HTTP(S) | W1 | I9 | 🔨 ⚠ **blocked on engine work**: SNP hash-list streaming is not integrated with the Emscripten build and isn't pipelined (slow for many small assets) — see the asset loading review |
+| W2 | Streamed web assets — SNP over HTTP(S) | W1 | I9 | 🔨 ⚠ 🧱 **blocked on engine work**: SNP hash-list streaming is not integrated with the Emscripten build and isn't pipelined (slow for many small assets) — see the asset loading review |
 | W3 | Publishing a browser demo — HTML shell, input caveats, control panels | W1 | | 🔨 ref: the water demo's panel pattern |
 
 # Capstones: playable mini games
@@ -131,7 +133,7 @@ Endpoints of the tree — real, playable games, committed in the repo under `tut
 | Id | Game | Starts from | Assumes | Notes |
 | --- | --- | --- | --- | --- |
 | X0 | **Paddle** — breakout/pong-class micro-game, procedural assets | D2 | I1, T4 | Early payoff checkpoint: loop, input, text, 2D draw. Cheap to validate. |
-| X1 | **Rolling ball** — MTP-Target / Monkey Ball class arcade game: ball on tilting course meshes, follow camera, checkpoints, timer | P2 | D4, S1, G3, A2, X0 | Levels exported through the Blender/TOML sidecar route (exercises A2/A3); procedural + OpenGameArt assets. Optional later round: multiplayer via N5, honoring the MTP-Target lineage. |
+| X1 | **Rolling ball** — MTP-Target / Monkey Ball class arcade game: ball on tilting course meshes, follow camera, checkpoints, timer | P2 | D4, S1, G3, A2, X0 | 🧱 Levels exported through the Blender/TOML sidecar route (exercises A2/A3); procedural + OpenGameArt assets. (Could start with fully procedural courses to decouple from A2 if the tooling lags.) Optional later round: multiplayer via N5, honoring the MTP-Target lineage. |
 | X2 | **Snowballs-class mini world** — third-person character on a landscape, snowball combat, multiplayer shard | P4 | D10, D13, N4, N5, S2, G3, A7 | Ryzom/Snowballs assets. **The nelns/shard-unifier/MySQL verification vehicle** (see N4). WebGL target once W2 lands. |
 
 Future candidate bucket (unscheduled): kart race on landscape, tower defense with particle weapons, fishing game on reflective water (D9 showcase).
