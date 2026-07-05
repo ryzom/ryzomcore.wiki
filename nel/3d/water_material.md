@@ -8,6 +8,9 @@ editor: markdown
 dateCreated: 2022-03-16T10:34:51.728Z
 ---
 
+> This page documents the original environment-mapped water shader. Water surfaces can now also reflect the actual scene in realtime; see [Realtime planar water reflections](water_planar_reflection).
+{.is-info}
+
 This document demonstrates the disassembly of the water shader effect that makes use of a technique known as Environment Mapped Bump Mapping.
 
 Level designer input:
