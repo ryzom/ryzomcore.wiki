@@ -178,7 +178,7 @@ PvP everywhere:
 | Zora (Zoraï) | `/a Position 8720,-2908` |
 | Zoraï player room | `/a Position 20363,-439` |
 | Zoraï role master room | `/a Position 20591,-442` |
-| Tears of the Cutes Mountain (TCM) | `/a Position 13284,-11665` |
+| The Corrupted Moor (TCM) | `/a Position 13284,-11665` |
 | Bridges | `/a Position 23522,-24634` |
 | Underspring | `/a Position 3321,-10612` |
 | Wastelands | `/a Position 2273,-14230` |
