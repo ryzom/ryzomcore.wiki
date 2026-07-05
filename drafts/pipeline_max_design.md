@@ -214,12 +214,12 @@ The per-bone table lives in the root Biped controller across chunks 0x000b (80B)
 
 | Metric | Reconstruction | First-order approx | Identity baseline |
 | --- | --- | --- | --- |
-| `dpos` exact+close (< 0.02) | **75.1%** (532+2484) | 67.3% | ~1.2% |
-| `drot` exact+close (< 0.02) | **55.6%** (1851+379) | 0% (all identity) | 0% |
-| Avg dpos error | 0.042 | 0.045 | ~0.16 |
-| Files size-matching ref | 28 | 0 | 0 |
+| `dpos` exact+close (< 0.02) | **78.2%** (647+2614 / 4171) | 67.3% | ~1.2% |
+| `drot` exact+close (< 0.02) | **63.3%** (2242+398 / 4171) | 0% (all identity) | 0% |
+| Avg dpos error | 0.039 | 0.045 | ~0.16 |
+| Files size-matching ref | 29 | 0 | 0 |
 
-No T1/T2 regression (still 168/169; the one fail is the pre-existing mixed-64/32-bit-header file), non-biped T3 unchanged (9/9), no crashes across all 169 biped files. `pipeline_max_corpus_test/skel_corpus.py` now reports `drot` accuracy alongside `dpos`.
+(Bone-count and percentages as of 2026-07-05 after the clavicle-position and finger/toe-nub decodes; see below.) No T1/T2 regression (still 168/169; the one fail is the pre-existing mixed-64/32-bit-header file), non-biped T3 unchanged (9/9), no crashes across the biped corpus — including the `*_fp.max` first-person-hand files, which previously aborted the whole process on an unregistered superclass (`0x1190`, "Depth of Field (mental ray)"); fixed by adding it to `CBuiltin::registerClasses` alongside the other ~40 unknown-superclass pass-throughs (`builtin.cpp`), same pattern as every other unimplemented superclass in the corpus. `pipeline_max_corpus_test/skel_corpus.py` now reports `drot` accuracy alongside `dpos`.
 
 **The decode — how it works.** Everything the reference exporter does reduces to one input: `node.GetNodeTM(time)`, the figure-mode *world* matrix per bone (see §10 buildSkeleton). Ground truth for it is the reference `.skel`'s `InvBindPos` inverted. The reconstruction rebuilds those world transforms:
 
@@ -247,14 +247,27 @@ No T1/T2 regression (still 168/169; the one fail is the pre-existing mixed-64/32
 
 **Clavicle position decoded (2026-07-05, commit `a5e3e848f`).** Clavicle attaches to the last spine link at a pure Z (side) offset stored in the arm-record header at **`0x0010[10]`** (exact on `fy_hom`/`fy_hof`, within the 0.02 "close" tolerance on `ma`/`tr`). Set `dpos = (0,0,±0x0010[10])` (mirror z for R). Corpus biped `dpos` 75.1% → **77.6%** exact+close.
 
-**Remaining biped work** — the rest needs the biped's *internal* math (figure construction / joint parameterization), not more chunk-reading. Confirmed this session:
+**Finger/toe end-effector nub ids catalogued and decoded (2026-07-05).** The "empirically observed IDs reach up to 28" note above is now resolved for the finger/toe case: scanning chunk 0x0200 across all 9 templates with a local reference (fy/tr/zo/ma male, fy/tr/zo/ca female, ca male) found four stable extension ids beyond the 22 MaxScript-documented groups, all end-effector marker dummies with no children (so the "aim at child" rule that gives straight-chain bones identity rotation doesn't apply to them):
+
+| Extension id | Role | Required local `drot` |
+| --- | --- | --- |
+| 22 | R finger-tip nub (link = which finger, 0-4) | `(0,0,-1,0)` (180° about Z) |
+| 23 | L finger-tip nub (link = which finger, 0-4) | identity — already exact via the default |
+| 24 | L Toe0-tip nub | `(0,0,-1,0)` (180° about Z) |
+| 25 | R Toe0-tip nub | identity — already exact via the default |
+
+Ids 26-29 were also observed (26 = Tail on `ca_hom`/`ca_hof`, 27 = a second head-attach dummy, 28 = Ponytail1 on a second attach point, 29 = a neck accessory dummy on `ca_hom`) but aren't decoded — no reference mismatch currently traces to them, so there's nothing to validate a decode against yet (see the "type only what you can prove" rule, §12.2). `pipeline_max_export_skel` now special-cases ids 22/24 to the constant 180°-about-Z local rotation; corpus `drot` exact+close rose **55.6% → 63.3%** (2242+398 of 4171) with no dpos/T1/T2 regression.
+
+**`UnheritScale` controller-flag reader: confirmed not exercised, deferred by design.** Checked every bone in the 6 non-biped corpus files that have a local reference: `UnheritScale` is `false` for all of them (never `true`). Building a controller-inheritance-flag reader (`INHERIT_SCL_X|Y|Z`, `Control::GetInheritanceFlags()`) would therefore be pure speculation with zero corpus signal to validate against — per §12.2 ("type only what you can prove"), left as the current default (`false` for non-biped bones) rather than guessed at.
+
+**4-link legs (HorseLink) generalized (2026-07-05).** The `link==2` Foot check is now `link == g_maxLegLink`, where `g_maxLegLink` is computed once per file by scanning every `BID_LLEG`/`BID_RLEG` bone's link index and taking the max (falling back to 2 if no leg bones are found at all). This is a strict generalization — byte-identical output on every 3-link rig in the corpus today (verified) — that also handles a hypothetical 4-link `legLinks=4` mount/horse rig correctly, should one enter the corpus later; no such rig exists today so this specific path stays unverified by a reference file.
+
+**Remaining biped work** — the rest needs the biped's *internal* math (figure construction / joint parameterization), not more chunk-reading:
 
 1. **Thigh / Toe0 positions are procedurally computed, not stored.** Thigh's pelvis-Z offset (`±0.084` male, `±0.091` female — a per-*body-type* constant, *not* derivable from that file's `pelvis.096c`, and *not* present as a clean float at any cross-template offset in any chunk, tested to 1.5e-3) and Toe0's ankle-attach Y offset are generated by the biped from its structure params (`ankleAttach`, `trianglePelvis`, body type, height). Reproducing needs the vendor's figure-construction algorithm. Currently straight-chain (~0.28 err for Thigh, 0.17 for Toe0 — the two biggest remaining `dpos` errors, 4 bones/file).
 2. **Clavicle / Hand rotations are 2-DOF figure params** (`getClavicleVals` `Point2`, wrist), stored as angles not quaternions. Across every Ryzom *humanoid* template the clavicle local `drot` is the *same constant* `(-0.633, 0.0, -0.774, 0.0)` (the un-adjusted figure default), Hand is a per-gender near-constant — but there is **no non-humanoid biped-with-arms in the corpus that has a reference `.skel`** (ge_mission_*/simple bipeds lack arms; ca_* are humanoid), so a decode/hardcode of these cannot be validated for generalization and would risk a silent regression on unseen rigs. Deferred until the angle→quaternion parameterization is understood (or a non-humanoid armed reference appears). Note: UpperArm/Forearm `InvBindPos` (world) are already correct via the decoded UpperArm rotation — only Clavicle's and Hand's *own* rotations, and the arm bones' default-track `drot`, are affected.
-3. **End-effector dummies** (finger/toe nubs, `name`, `Ponytail1_Second`) carry a consistent 180°-about-Z `drot` `(0,0,±1,0)`; **non-biped helper dummies** parented to biped bones (`cheveux_*`, weapon boxes) have non-standard rotation controllers (no `0x2504` TCB quat) so the PRS path reads position but not rotation. Both are small (~8 + ~4 bones/file), cosmetic, non-skinning-critical.
+3. **Non-biped helper dummies parented to biped bones** (`cheveux_*` hair markers — already exact; `box_arme`/`box_arme_gauche`/`Box_bouclier` weapon-attach dummies — small residual `drot` error 0.03-0.14, neither exact nor within the 0.02 close band; the root `name` tag marker — large mismatch, 1.414) use a plain `Position/Rotation/Scale` controller (ClassId `{0x2005,0}`, not `BipDriven`), so they already go through the generic non-biped PRS path (`getLocalTransform`) rather than needing biped-specific handling — the residual error is in that generic path (likely a rotation sub-controller shape `getLocalTransform` doesn't fully cover yet, e.g. non-TCB rotation types), not in biped reconstruction. Small (4 bones/file), cosmetic, non-skinning-critical; lower priority than the biped-specific items above.
 4. **Ponytail base / props / Footsteps** — non-trivial attach offset+rotation / ground-level Z. Lower priority.
-5. **4-link legs (HorseLink)** — `legLinks=4` rigs put Foot at link 3; generalize the `link==2` Foot check to "last leg link" (no such rig in the current biped corpus, so untested — the character bipeds are all 3-link).
-6. **`UnheritScale`** is `true` for all biped bones (per `getNELUnHeritFatherScale`); a controller-flag reader (`INHERIT_SCL_X|Y|Z`) would make it exact for non-biped-parent transitional nodes.
 
 # 11. Known defects and hazards (verified in source; fix or guard before building on the affected path)
 
@@ -271,6 +284,10 @@ No T1/T2 regression (still 168/169; the one fail is the pre-existing mixed-64/32
 - **~~`CTrackViewNode::parse` copy-paste on 0x0150 chunk check~~** (`if (m_Empty0150) nlassert(m_Empty0140->Value.empty())`) — now derefs `m_Empty0150->Value.empty()`. Latent nullptr crash if 0x0150 appears without 0x0140.
 - **~~`CStorageRaw::serial` + `CStorageValue<string>/<ucstring>::serial` + `CConfigScriptMetaString::serial` took `&Value[0]` on possibly-empty containers~~** — now guarded with `if (Value.empty()) return;` (or wrapped for the null-terminated case). `serialBuffer` no-ops on len 0 so it was benign; UB by the letter of the standard.
 - **~~`CSceneClassUnknownDesc::create` had no return statement after `nlassert(false)`~~** (scene_class_unknown.cpp:75) — added `return NULL;`. Path is unreachable (unknowns go through `createUnknown` on the superclass desc) but a release build would fall off the function end.
+
+**Fixed** (2026-07-05, biped corpus-completion session):
+
+- **~~Superclass `0x1190` ("Depth of Field (mental ray)") unregistered, `nlerror`-aborting the whole process~~** — every `*_fp.max` first-person-hand file in the corpus carries this superclass (a camera/render effect, irrelevant to skeleton export) and crashed `pipeline_max_export_skel` outright. Fixed the same way as every other unimplemented superclass observed in the corpus: added `CCameraEffectSuperClassDesc` (`CSuperClassDescUnknown<CReferenceTarget, 0x00001190>`) to `CBuiltin::registerClasses` (`builtin.cpp`) so it falls through to the standard pass-through unknown instead of erroring. No behavior change for any file that doesn't carry this superclass.
 
 **Open** (accepted, or need work beyond mechanical fix):
 
