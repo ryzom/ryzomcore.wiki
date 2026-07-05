@@ -2,17 +2,17 @@
 title: Admin Command Cookbook
 description: Working recipes for development shards — character kickstart, item spawning with real sheet IDs, fame, teleport coordinates, NPC spawning, and service-side tweaks
 published: true
-date: 2026-07-05T00:00:00.000Z
-tags:
+date: 2026-07-05T05:56:00.907Z
+tags: 
 editor: markdown
-dateCreated: 2026-07-05T00:00:00.000Z
+dateCreated: 2026-07-05T05:50:55.117Z
 ---
 
 Practical, tested recipes for playing and testing on a development shard, collected from actual use. Where [Shard Commands](./shard_commands) documents the admin command system exhaustively, this page is the cheat sheet: copy-paste lines that do something useful, with real sheet IDs and coordinates.
 
 Everything here runs through the admin chat commands (`/a` on yourself, `/b` on your target, `/c <name>` on someone else) and requires the appropriate account privilege — see [Shard Commands](./shard_commands) for the privilege setup. On a private development shard, `:DEV:` yourself and go wild.
 
-> Commands were verified on Ryzom Core development shards around 2020–2021. Sheet IDs come from the Ryzom Core data set; a customized shard's data may differ.
+> Sheet IDs come from the Ryzom Core data set; a customized shard's data may differ.
 {.is-info}
 
 # New character kickstart
