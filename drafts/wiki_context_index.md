@@ -344,6 +344,7 @@ These drafts contain useful technical notes or working designs.
 ```
 drafts/tutorial_roadmap.md
 drafts/pipeline_max_design.md
+drafts/nel_gltf_extras.md
 drafts/create_world_leveldesign.md
 drafts/architecture_ryzom_services.md
 drafts/building_game_data.md
