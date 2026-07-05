@@ -83,6 +83,7 @@ nel/3d/requirements.md
 nel/3d/shape_cache.md
 nel/3d/text_compute_render.md
 nel/3d/water_material.md
+nel/3d/water_planar_reflection.md
 ```
 
 ### Misc Library
@@ -219,6 +220,7 @@ landscape/collisions_create.md
 landscape/tree_anatomy.md
 landscape/lod_vegetations.md
 landscape/veget_set.md
+landscape/water_create.md
 ```
 
 ## Leveldesign

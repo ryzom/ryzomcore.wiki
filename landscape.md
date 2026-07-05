@@ -63,6 +63,12 @@ NeL offers several features specific to rendering trees, such as radial normals 
 
 For microvegetation, see the Tile Editor above.
 
+### Water
+
+Bodies of water are flat convex meshes carrying the NeL water material. They render with animated bump-mapped reflections — painted environment maps, or realtime planar reflections of the scene on capable hardware. <!-- Keep this brief. -->
+
+* [Creating water surfaces](water_create)
+
 # Ligo Brick Tools
 
 ## World Editor
