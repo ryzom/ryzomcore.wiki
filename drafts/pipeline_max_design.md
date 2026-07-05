@@ -172,7 +172,26 @@ The authoritative reference for export sequence, options, and outputs is the **`
 | `Biped SubAnim` | `{0x6b147369, 0x078c6b2a}` | `0x9003` (ControlFloat) | Sub-anim override; referenced as slot 2 of each `BipDriven Control` |
 | `Biped Object` | `{0x9125, 0}` | `0x10` (GeomObject) | Visual per-body-part geometry, attached as `getReference(1)` of each biped INode |
 
-Each `BipDriven Control`'s chunk 0x0200 (8 bytes = 2 uint32s) is `(bone_id, link_index)` per Autodesk's `biped.getIdLink(node)` return: `bone_id` selects the top-level limb (`#pelvis=12`, `#head=11`, `#footprints=16`, `#neck=17`, `#pony1=18`, `#lleg=5`/`Foot` at link 3, …), `link_index` the segment within it. The bone-id enum from the reference is documented at `biped.getNode` — table has ids 1–22 for the standard 22 limbs plus 101–110 for the six twist-node families. Empirically observed ids in the corpus reach up to 28, suggesting the internal biped extends the MaxScript table with a few unlabeled ids (likely tail sub-tracks or older layout indexing) — worth cataloguing in a future sweep.
+Each `BipDriven Control`'s chunk 0x0200 (8 bytes = 2 uint32s) is `(bone_id, link_index)` per Autodesk's `biped.getIdLink(node)` return. The MaxScript-facing IDs in the SDK docs are 1-based (1=`#larm` .. 22=`#prop3`); the *internal* IDs stored in 0x0200 are the same enum shifted to **0-based**. Confirmed by dumping each biped node's controller in `fy_hom_skel.max`:
+
+| Internal ID (0x0200) | MaxScript ID | Name | Observed bones |
+| --- | --- | --- | --- |
+| 0 | 1 | `#larm` | L Clavicle (link 0), L UpperArm (1), L Forearm (2), L Hand (3) |
+| 1 | 2 | `#rarm` | R Clavicle/UpperArm/Forearm/Hand |
+| 2 | 3 | `#lfingers` | L Finger0..L Finger42 |
+| 3 | 4 | `#rfingers` | R Finger0..R Finger42 |
+| 4 | 5 | `#lleg` | L Thigh, L Calf, L Foot |
+| 5 | 6 | `#rleg` | R Thigh, R Calf, R Foot |
+| 6 | 7 | `#ltoes` | L Toe0.. |
+| 7 | 8 | `#rtoes` | R Toe0.. |
+| 8 | 9 | `#spine` | Bip01 Spine, Spine1, Spine2 |
+| 10 | 11 | `#head` | Bip01 Head |
+| 11 | 12 | `#pelvis` | Bip01 Pelvis |
+| 15 | 16 | `#footprints` | Bip01 Footsteps |
+| 16 | 17 | `#neck` | Bip01 Neck |
+| 17 | 18 | `#pony1` | Bip01 Ponytail1/11/12 |
+
+Empirically observed IDs in the corpus reach up to 28, suggesting the internal biped has a few more IDs than the 22 documented (likely twist bones or extension ids); worth cataloguing in a full sweep when finger/toe reindexing gets addressed.
 
 **Biped bone rotation/position inheritance is not INode-parent inheritance.** From the character-studio SDK docs, biped bones inherit differently from what the scene graph says:
 
@@ -187,6 +206,23 @@ That means the current `walkNode(bip01, -1, parentWorld, …)` in `pipeline_max_
 4. `UnheritScale` on the .skel bone must be set to `true` for biped bones whose INode parent is also a biped bone (from `getNELUnHeritFatherScale` in `plugin_max/nel_mesh_lib/export_skinning.cpp`).
 
 The per-bone table lives in the root Biped controller across chunks 0x000b (80B), 0x000d (72B), 0x000f (232B, dual snapshot), 0x0010 (936B, dual snapshot) — decoding the (id, link) → transform mapping in 0x0010 is the actual open work.
+
+**First-order biped export (2026-07-05, `pipeline_max_export_skel` commit d6b8d79f8).** A first-order approximation is in tree: for biped bones, read node-level chunk 0x096c (28 bytes = CVector bone-dimensions + CQuat, identity) as the bone's own physical (length, width, depth), and derive local position via three rules:
+
+1. **Parent isn't a BipDriven biped bone** (parent is COM/V-H-T controller, or non-biped): `local_pos = (0, 0, 0)`. Correct for Bip01 Pelvis (INode parent is Bip01/COM), and for the transitional biped ↔ non-biped nodes.
+2. **Spine base** (BipDriven `(id=8, link=0)`): `local_pos = (self.096c.x, 0, 0)`. Approximates the "position from COM" rule since Pelvis ≈ COM in figure pose. Reference values suggest this is 3–10% off of the actual `dpos.x` (spec-dependent scale factor between Max's stored figure-length and the Nel-exported bone length — probably the biped-loader's global `figureScale`).
+3. **Straight-chain default**: `local_pos = (parent.096c.x, 0, 0)`. Correct for Spine1→Head, all finger sub-segments, Calf, Foot, Toe sub-segments, Ponytail sub-segments — everything the SDK's "other biped body parts inherit position from INode parent" rule applies to.
+
+Rotation is left identity; `UnheritScale=true` is set on all biped bones per `plugin_max/nel_mesh_lib/export_skinning.cpp::getNELUnHeritFatherScale`. Corpus accuracy against `~/core4_data/characters_skeletons` (55 files with a local reference, 4030 biped bones):
+
+| Metric | With this approx | Identity baseline |
+| --- | --- | --- |
+| Bones with `dpos` exact match (< 1e-5) | 538 (13.3%) | ~50 (root resets only) |
+| Bones with `dpos` close match (< 0.02) | 2176 (54.0%) | 0 |
+| Combined (exact + close) | **67.3%** | ~1.2% |
+| Avg dpos error (Euclidean units) | 0.045 | ~0.16 |
+
+Remaining chain-crossing gaps (the ~33% still far off): Clavicle attaches to *last spine link* with a Z (side) offset — needs biped rotation to project correctly; Upper Leg attaches to *pelvis* with a Z (side) offset; Ponytail1 and Ponytail2 attach to the head with an X/Y/Z offset that isn't a simple function of the parent length; Footsteps has a large Z offset representing ground level. All four cases plus rotations require decoding the root Biped's per-bone table.
 
 **Biped bind-pose extraction — status and next steps.** The bind pose for biped bones is procedurally derived by Max's biped SDK from the biped controller's internal state; the `.max` file stores the state (not the computed transforms), which lives across four unresolved chunks on the root `Biped` controller (superclass 0x60, ClassId (0x00009155, 0x00000000), DLL `biped.dlc`):
 - 0x000b (80 bytes) — uint32 header + 19 floats, includes a CVector + CQuat + partial matrix shape.
