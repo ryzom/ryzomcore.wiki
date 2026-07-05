@@ -2,13 +2,13 @@
 title: Admin Command Cookbook
 description: Working recipes for development shards — character kickstart, item spawning with real sheet IDs, fame, teleport coordinates, NPC spawning, and service-side tweaks
 published: true
-date: 2026-07-05T05:56:00.907Z
+date: 2026-07-05T05:59:19.188Z
 tags: 
 editor: markdown
 dateCreated: 2026-07-05T05:50:55.117Z
 ---
 
-Practical, tested recipes for playing and testing on a development shard, collected from actual use. Where [Shard Commands](./shard_commands) documents the admin command system exhaustively, this page is the cheat sheet: copy-paste lines that do something useful, with real sheet IDs and coordinates.
+Practical, tested recipes for playing and testing on a development shard. Where [Shard Commands](./shard_commands) documents the admin command system exhaustively, this page is the cheat sheet: copy-paste lines that do something useful, with real sheet IDs and coordinates.
 
 Everything here runs through the admin chat commands (`/a` on yourself, `/b` on your target, `/c <name>` on someone else) and requires the appropriate account privilege — see [Shard Commands](./shard_commands) for the privilege setup. On a private development shard, `:DEV:` yourself and go wild.
 
