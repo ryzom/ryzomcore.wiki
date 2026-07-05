@@ -56,7 +56,8 @@ The [NeL Material water properties](/landscape/water_create) get separate entrie
 
 | Asset | Role |
 | --- | --- |
-| Slots 1–4 (EnvDay/EnvNight/EnvDayUnder/EnvNightUnder) | **Fallback-tier reflection source only.** Regions with color baked into their envmaps (Prime Roots) get re-authored neutral sky maps — or simply point at the generic `waterenvmap` — since the current green envmaps would double-apply the color under the new model |
+| Slots 1–4 (EnvDay/EnvNight/EnvDayUnder/EnvNightUnder) | **Legacy-tier reflection source, unchanged** — keeps the tinted envmaps so the same asset still renders case 1 byte-identical |
+| **Untinted envmap day/night pair (new named fields)** | **New-composition fallback reflection source** (cases 3 and 5). Selection: untinted set when populated → generic `waterenvmap` → tinted set as last resort (degrades to the case-3 caveat only for un-updated assets). Named texmap params beyond the 8-slot grid — the slot grid is a UI convention, the exporter reads params by name |
 | Slots 5–6 (Bump/Displace) | Shared by all tiers, unchanged |
 | Slot 7 (ColorAlpha) | Keeps its legacy semantics for shapes that have not opted in |
 | Slot 8 (currently Unused) | **Body texture** (optional, perturbed) |
@@ -74,9 +75,9 @@ The composition follows the asset + mode pair; budget-swap pairs (2↔3, 4↔5) 
 | --- | --- | --- | --- | --- |
 | 1 | Legacy | normal | envmap (color-baked) | Legacy: envmap alpha × colormap tint — byte-identical, the compatibility guarantee |
 | 2 | Legacy | forced, admitted | planar RT | New composition (body params at defaults, calculated reflectivity) |
-| 3 | Legacy | forced, fallback | envmap as plain reflection source, alpha ignored | New composition, continuous with 2. NB: a legacy envmap's *baked* color still shows in the reflection here — unavoidable without asset changes, acceptable for a dev/testing mode |
+| 3 | Legacy | forced, fallback | untinted envmap when populated (else generic, else the tinted one), alpha ignored | New composition, continuous with 2. With only the tinted envmap available, its baked color shows in the reflection — acceptable for a dev/testing mode, fixed by populating the untinted field |
 | 4 | Planar water assets | admitted | planar RT | New composition (authored body color/density/texture) |
-| 5 | Planar water assets | fallback, or planar disabled/unsupported | neutral envmap, alpha ignored | New composition, continuous with 4 — clean because opted-in shapes ship neutral envmaps |
+| 5 | Planar water assets | fallback, or planar disabled/unsupported | untinted envmap fields, alpha ignored | New composition, continuous with 4 — clean because opted-in shapes populate the untinted pair |
 
 This extends the existing calculated-reflectivity selection (`artist flag || realtime-reflection flag || force`) from the alpha computation to the whole composition; case 1 engages nothing new without force or opt-in.
 
