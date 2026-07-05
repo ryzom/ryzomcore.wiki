@@ -17,7 +17,7 @@ Legend: ✅ written · 🔨 planned · ⚠ has an engine/tooling side-quest that
 # Conventions
 
 - **One or two new concepts per tutorial.** Complete, compilable code at the end of every page.
-- **Every tutorial includes a screenshot of the final state, at minimum.** Visual tutorials should also show intermediate states where a step visibly changes the output; console tutorials show the terminal output. The validation runs produce these automatically (headless capture), so they stay in sync with the code.
+- **Every tutorial includes a screenshot of the final state, at minimum.** Visual tutorials should also show intermediate states where a step visibly changes the output; console tutorials show the terminal output. The validation runs produce these automatically (headless capture), so they stay in sync with the code. Screenshots are cropped to the application render area only — capture the canvas element (or the client area of a native window), never the surrounding HTML page frame, padding, or window decorations.
 - **Header block on every page:** *Starts from · Assumes · Leads to*.
 - **Reference projects are zipped, not committed.** Each tutorial's finished project is archived as a downloadable zip (produced by the validation runs). The mini-game capstones are the exception: they live in the repo under `tutorials/<gamename>/` so they stay buildable and playable.
 - **WebGL is first-class.** Rendering tutorials are validated both native and as Emscripten builds (headless browser + SwiftShader harness). Full streamed-asset web builds are gated on the asset-loading work (see W2).
