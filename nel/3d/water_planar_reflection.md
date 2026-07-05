@@ -2,15 +2,15 @@
 title: Realtime Planar Water Reflections
 description: Architecture of the realtime planar reflection system for water surfaces — reflection manager, pass API, render targets, reflectivity model, and per-driver support
 published: true
-date: 2026-07-05T00:00:00.000Z
-tags:
+date: 2026-07-05T04:02:38.764Z
+tags: 
 editor: markdown
-dateCreated: 2026-07-05T00:00:00.000Z
+dateCreated: 2026-07-05T03:58:32.256Z
 ---
 
-NeL water surfaces can reflect the actual scene in realtime, as an alternative to the static [environment map reflection](water_material) they have used since the original implementation. The technique is classic planar reflection as popularized by Half-Life 2 era water: the scene is rendered a second time from a camera mirrored below the water plane into a render target, and the water surface samples that texture through its existing bump-perturbed reflection lookup. The system works on all driver families — OpenGL 3, OpenGL ES 3 / WebGL, Direct3D 9, and the classic OpenGL driver — and preserves the engine's existing non-linear (gamma-space) rendering pipeline and visual balance.
+NeL water surfaces can reflect the actual scene in realtime, as an alternative to the static [environment map reflection](./water_material) they have used since the original implementation. The technique is classic planar reflection as popularized by Half-Life 2 era water: the scene is rendered a second time from a camera mirrored below the water plane into a render target, and the water surface samples that texture through its existing bump-perturbed reflection lookup. The system works on all driver families — OpenGL 3, OpenGL ES 3 / WebGL, Direct3D 9, and the classic OpenGL driver — and preserves the engine's existing non-linear (gamma-space) rendering pipeline and visual balance.
 
-This page documents the runtime architecture for engine developers and for anyone building tooling that needs to render or preview water. For authoring water surfaces as an artist, see [Creating water surfaces](/landscape/water_create). For the original environment-mapped water shader that this system extends, see [Water shader effects](water_material) and the historical [water rendering postmortem](/postmortem/nel/water).
+This page documents the runtime architecture for engine developers and for anyone building tooling that needs to render or preview water. For authoring water surfaces as an artist, see [Creating water surfaces](/landscape/water_create). For the original environment-mapped water shader that this system extends, see [Water shader effects](./water_material) and the historical [water rendering postmortem](/postmortem/nel/water).
 
 # Overview
 
