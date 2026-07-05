@@ -96,6 +96,6 @@ Curated reference of the commonly tuned variables, by category. It is deliberate
 
 # See also
 
-* [Client Commands](commands) — several config-adjacent facilities are commands rather than variables
+* [Client Commands](./commands) — several config-adjacent facilities are commands rather than variables
 * [NeL config files](/nel/misc/config) — the underlying file format and API
 * [Console variables](/nel/misc/console_variable) — engine-level variables inspectable at runtime

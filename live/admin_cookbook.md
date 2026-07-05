@@ -8,9 +8,9 @@ editor: markdown
 dateCreated: 2026-07-05T00:00:00.000Z
 ---
 
-Practical, tested recipes for playing and testing on a development shard, collected from actual use. Where [Shard Commands](shard_commands) documents the admin command system exhaustively, this page is the cheat sheet: copy-paste lines that do something useful, with real sheet IDs and coordinates.
+Practical, tested recipes for playing and testing on a development shard, collected from actual use. Where [Shard Commands](./shard_commands) documents the admin command system exhaustively, this page is the cheat sheet: copy-paste lines that do something useful, with real sheet IDs and coordinates.
 
-Everything here runs through the admin chat commands (`/a` on yourself, `/b` on your target, `/c <name>` on someone else) and requires the appropriate account privilege — see [Shard Commands](shard_commands) for the privilege setup. On a private development shard, `:DEV:` yourself and go wild.
+Everything here runs through the admin chat commands (`/a` on yourself, `/b` on your target, `/c <name>` on someone else) and requires the appropriate account privilege — see [Shard Commands](./shard_commands) for the privilege setup. On a private development shard, `:DEV:` yourself and go wild.
 
 > Commands were verified on Ryzom Core development shards around 2020–2021. Sheet IDs come from the live data set; a customized shard's data may differ.
 {.is-info}
@@ -219,6 +219,6 @@ A few *dev-build* [client commands](/client/commands) that pair well with shard 
 
 # See also
 
-* [Shard Commands](shard_commands) — the systematic admin command reference and privilege setup
-* [Player Variables](player_variables) — the variables behind `changeVar`
+* [Shard Commands](./shard_commands) — the systematic admin command reference and privilege setup
+* [Player Variables](./player_variables) — the variables behind `changeVar`
 * [Client Commands](/client/commands) — the client-side command system

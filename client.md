@@ -16,17 +16,17 @@ This section is the reference for working with and on the client.
 
 The client is configured through `client.cfg` and `client_default.cfg`, read at startup and partially tunable live from the in-game configuration window.
 
-* [Client Configuration](client/config) — how the config system works (defaults, overrides, presets, the in-game config tool) and a reference of the commonly tuned variables
+* [Client Configuration](config) — how the config system works (defaults, overrides, presets, the in-game config tool) and a reference of the commonly tuned variables
 
 # Commands
 
 Anything typed in chat starting with `/` runs a client command. Around two hundred commands are built in, from player conveniences to development and debugging tools.
 
-* [Client Commands](client/commands) — the command mechanism and a categorized reference
+* [Client Commands](commands) — the command mechanism and a categorized reference
 
 # Source Code
 
-* [Client Source Code Map](client/source_map) — a subsystem-by-subsystem map of `ryzom/client/src/` for developers: startup flow, networking, entities, database, interface, rendering, collision, sound, and the NeL libraries each part builds on
+* [Client Source Code Map](source_map) — a subsystem-by-subsystem map of `ryzom/client/src/` for developers: startup flow, networking, entities, database, interface, rendering, collision, sound, and the NeL libraries each part builds on
 
 # Building and Debugging
 

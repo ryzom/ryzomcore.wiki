@@ -18,7 +18,7 @@ Any chat line starting with `/` is executed as a client command (`chat_window.cp
 - **Development commands** — the majority — are wrapped in `#if !FINAL_VERSION` and only exist in development builds. In the tables below they are marked *dev*.
 - **Admin commands** are not client commands at all: `/a`, `/b` and `/c` forward the rest of the line to the server, which checks the account's privilege before executing. The set of admin commands is server-side (see [shard commands](/live/shard_commands)).
 
-Separately from all of this, `AllowDebugCommands` in the [client configuration](config) exposes the `debug` category of interface actions and macros in retail builds; it does not affect the compiled command set.
+Separately from all of this, `AllowDebugCommands` in the [client configuration](./config) exposes the `debug` category of interface actions and macros in retail builds; it does not affect the compiled command set.
 
 # Player commands
 
@@ -101,7 +101,7 @@ A selection of the larger set, grouped by what they are for. Use `/help` in a de
 
 # See also
 
-* [Client Configuration](config) — startup configuration, including `AllowDebugCommands`
+* [Client Configuration](./config) — startup configuration, including `AllowDebugCommands`
 * [Console commands and variables in NeL](/nel/misc/console_command) — the `ICommand` system these are built on
 * [Shard commands](/live/shard_commands) — the server-side admin command set behind `/a` `/b` `/c`
 * [Admin Command Cookbook](/live/admin_cookbook) — working `/a` recipes for development shards (items, fame, teleports, NPC spawning)
