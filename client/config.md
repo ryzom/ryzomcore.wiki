@@ -80,6 +80,7 @@ Curated reference of the commonly tuned variables, by category. It is deliberate
 | Variable | Meaning |
 | --- | --- |
 | `SoundOn` | Master sound toggle |
+| `DriverSound` | Sound driver: `"Auto"`, `"OpenAL"`, `"XAudio2"`, `"FMod"`, `"DirectSound"` |
 | `MaxTrack` | Number of simultaneous audio tracks |
 | `SoundForceSoftwareBuffer` | Force software mixing |
 | `MusicVolume`, `SoundSFXVolume`, `SoundGameMusicVolume` | Volume levels |
@@ -88,8 +89,12 @@ Curated reference of the commonly tuned variables, by category. It is deliberate
 
 | Variable | Meaning |
 | --- | --- |
+| `StartupHost` | The login web server the client connects to (e.g. `"https://core.ryzom.dev"`) — this is the variable to change to point a client at a different shard; the login flow then supplies the shard list and patch location |
+| `StartupPage` | Login page path on that host (e.g. `"/login/r2_login.php"`) |
+| `Application` | `{ "<app name>", "<executable>", "<path>" }` — the application identifier sent at login and the client the patcher restarts |
 | `LanguageCode` | Interface language (`"en"`, `"fr"`, `"de"`, …) |
-| `PatchUrl`, `PatchWanted` | Patch server location and whether to patch |
+| `PatchWanted` | Whether the client patches itself at startup — set to `0` on developer builds, or the patcher will overwrite your locally built client and data |
+| `PatchUrl` | Manual patch server override — normally unnecessary, since the login server tells the client where to patch from |
 | `SaveConfig` | Write changed settings back to `client.cfg` on exit |
 | `AllowDebugCommands` | Expose the `debug` category of interface actions/macros in retail builds |
 | `MovieShooterMemory` | Memory budget for the movie shooter capture tool (0 = disabled) |
