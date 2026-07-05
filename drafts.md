@@ -2,10 +2,10 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2024-01-10T00:50:38.585Z
+date: 2026-07-05T04:38:04.251Z
 tags: 
 editor: markdown
-dateCreated: 2020-11-15T23:25:22.912Z
+dateCreated: 2025-07-30T20:15:11.746Z
 ---
 
 > This space is intended for anyone to share their drafts and ideas for things which could be implemented into NeL or Ryzom Core, as well as for incomplete documentation and working notes. There's no guarantee anything in this area will actually be made. The goal is to share, and improve on, ideas. Whether or not you're experienced with any particular aspect of game development, this is the place to turn your ideas into reality.
@@ -35,6 +35,7 @@ dateCreated: 2020-11-15T23:25:22.912Z
 
 # Developer Notes
 
+* [Linear rendering](linear_rendering)
 * [Swap out AI script for Lua](swap_ai_script_lua): Some notes on swapping out AI script for Lua
 * [Shader Generator](shader_generator): Some notes on SPIR-V generation instead of GLSL
 * [Missing Nevrax Documents](missing_docs): List of missing documentation that is known to exist
