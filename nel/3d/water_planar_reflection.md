@@ -26,7 +26,7 @@ Which surfaces are *eligible* is an artist decision: a per-shape flag exported f
 
 ## Plane selection
 
-Water models report their plane height and projected screen coverage while the scene traverses them. The manager groups surfaces by plane, ranks planes by on-screen area, and admits up to the budget set by `UScene::setMaxRealtimeWaterReflections()` (−1 unlimited, 0 disabled — the Ryzom client defaults to 1). Planes admitted the previous frame get a sticky area bonus (1.25×) so two similarly-sized lakes don't flip-flop the budget between them every frame. One reflection serves all surfaces on the same plane.
+Water models report their plane height and projected screen coverage while the scene traverses them. The manager groups surfaces by plane, ranks planes by on-screen area, and admits up to the budget set by `UScene::setMaxRealtimeWaterReflections()` (−1 unlimited, 0 disabled — the Ryzom client defaults to 3). Planes admitted the previous frame get a sticky area bonus (1.25×) so two similarly-sized lakes don't flip-flop the budget between them every frame. One reflection serves all surfaces on the same plane.
 
 ## The pass API
 
@@ -46,7 +46,7 @@ for (uint i = 0; i < numPasses; ++i)
 scene->endWaterReflectionPasses(); // safe with zero passes
 ```
 
-`beginWaterReflectionPass` binds and clears the render target, restricts rendering to the target's active sub-region, sets the scene camera to the mirrored camera and enables the water clip plane. `endWaterReflectionPasses` restores everything. `UWaterReflectionInfo` hands the caller the pass state (render target, reflected view matrix, off-center sub-frustum, active-region scale) for content it renders outside the scene — the Ryzom client uses it to mirror the sky and canopy scene cameras.
+`beginWaterReflectionPass` binds the render target (clearing it on its first pass of the frame), restricts rendering to the pass's tile, sets the scene camera to the mirrored camera and enables the water clip plane. `endWaterReflectionPasses` restores everything. `UWaterReflectionInfo` hands the caller the pass state (render target, reflected view matrix, off-center sub-frustum, and the tile's scale and bias — the active viewport is `(UBias, VBias, UScale, VScale)`) for content it renders outside the scene — the Ryzom client uses it to mirror the sky and canopy scene cameras.
 
 This design deliberately reuses the replicated-pass machinery built for stereo rendering (`IStereoDisplay`): a reflection pass is one more replication of the caller's render loop with a camera trick, exactly like a second eye. The client announces the pass count with `setSceneReflectionPasses()` and the stereo display emits reflection stages before the scene stages. Reflection passes always keep traversals (they are never the frame's last render), and shadow map *generation* is skipped inside them (projection still applies, so reflected receivers show the eye pass's shadows).
 
@@ -68,7 +68,8 @@ The rule distilled from integration: *a reflection pass may only borrow state th
 
 Defaults were established in the `planar_reflection` sample (see below) and chosen for reliability across desktop, WebGL and mobile:
 
-- **Fixed allocation** (`setWaterReflectionFixedSize`, default on): the target size derives from the window size once, and each frame's reflection renders into an *active sub-region* of it sized to the water's screen coverage. The published `UScale`/`VScale` map the lookup into that sub-region. This avoids per-frame render target reallocation stutter; dynamic allocation remains available.
+- **Fixed allocation** (`setWaterReflectionFixedSize`, default on): the target size derives from the window size once, and each frame's reflection renders into an *active sub-region* of it sized to the water's screen coverage. The published `UScale`/`VScale` (plus the tile origin `UBias`/`VBias`, below) map the lookup into that sub-region. This avoids per-frame render target reallocation stutter; dynamic allocation remains available.
+- **Tile packing** (`setWaterReflectionMaxTextures`, default −1 = as many textures as needed): in fixed allocation mode, the passes' active sub-regions are shelf-packed as tiles into shared textures — a typical water plane only needs a fraction of the window-derived allocation, so several planes fit in one texture, separated by cleared padding for the bump-wobble margin. Each texture is cleared once on its first pass of the frame; a texture only ever holds tiles of one eye. When the texture budget is full, tiles shrink to fit rather than dropping planes (they reflect at lower resolution), so the reflection budget can be raised without one render target allocation per plane. The Ryzom client exposes this as `MaxWaterReflectionTextures` (default 1 per eye).
 - **Power-of-two rounding rounds down** (`setWaterReflectionPow2`, default on): the largest power of two ≤ the derived size. Rounding up would explode memory on large screens; the sub-region addressing absorbs the density difference.
 - **Half resolution** (`setWaterReflectionHalfRes`, default on): reflections are perturbed by bump maps anyway; half res halves the overdraw cost and the wobble hides it.
 
