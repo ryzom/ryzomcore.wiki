@@ -183,6 +183,13 @@ development/lua_debug.md
 development/production_debug.md
 ```
 
+## Client
+```
+client/config.md
+client/commands.md
+client/source_map.md
+```
+
 ## Server
 ```
 server/egs.md
