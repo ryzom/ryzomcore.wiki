@@ -66,8 +66,8 @@ The defaults (0.15 / 0.85 / 2.0) were tuned in-game against the original Ryzom w
 
 # Previewing
 
-- The **Object Viewer** shows the environment-map path, including calculated reflectivity for flagged shapes — but not the realtime planar reflection itself, since the viewer's render loop does not drive reflection passes yet.
-- The **Ryzom client** renders the full feature. `MaxWaterReflections` in the client config (or the FX options slider) sets the budget; development builds can also set `ForceWaterReflections = 1;` to treat every water surface as flagged, which is the quickest way to evaluate a zone before re-exporting shapes.
+- The **Object Viewer** renders realtime reflections for flagged shapes with an unlimited budget, plus the calculated-reflectivity envmap path. *View → Force water reflections* treats every water surface as flagged, for checking shapes exported before the reflection settings existed. Note that a water shape viewed alone mostly reflects the background color — load it together with surrounding scenery shapes for a meaningful preview.
+- The **Ryzom client** renders the feature under real conditions. `MaxWaterReflections` in the client config (or the FX options slider) sets the budget; development builds can also set `ForceWaterReflections = 1;` to treat every water surface as flagged, which is the quickest way to evaluate a zone before re-exporting shapes.
 
 # Export notes
 
