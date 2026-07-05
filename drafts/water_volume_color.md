@@ -66,6 +66,20 @@ Engine: `CWaterShape` serial v8, NeL Material version 16, a fragment program var
 
 **Open question:** whether slots 7 and 8 coexist on opted-in shapes or slot 7 retires on the new path (leaning retire — its RGB migrates into the body texture where wanted; decide with the assets in view).
 
+# Render mode matrix
+
+The composition follows the asset + mode pair; budget-swap pairs (2↔3, 4↔5) keep identical body layer and reflectivity so tier changes stay visually continuous:
+
+| # | Assets | Mode | Reflection source | Coloring |
+| --- | --- | --- | --- | --- |
+| 1 | Legacy | normal | envmap (color-baked) | Legacy: envmap alpha × colormap tint — byte-identical, the compatibility guarantee |
+| 2 | Legacy | forced, admitted | planar RT | New composition (body params at defaults, calculated reflectivity) |
+| 3 | Legacy | forced, fallback | envmap as plain reflection source, alpha ignored | New composition, continuous with 2. NB: a legacy envmap's *baked* color still shows in the reflection here — unavoidable without asset changes, acceptable for a dev/testing mode |
+| 4 | Planar water assets | admitted | planar RT | New composition (authored body color/density/texture) |
+| 5 | Planar water assets | fallback, or planar disabled/unsupported | neutral envmap, alpha ignored | New composition, continuous with 4 — clean because opted-in shapes ship neutral envmaps |
+
+This extends the existing calculated-reflectivity selection (`artist flag || realtime-reflection flag || force`) from the alpha computation to the whole composition; case 1 engages nothing new without force or opt-in.
+
 # Alternatives considered
 
 - **Status quo (tint the reflection).** Wrong layer for the color; PR loses its green under planar reflections; alpha overloaded with two jobs. Rejected.
