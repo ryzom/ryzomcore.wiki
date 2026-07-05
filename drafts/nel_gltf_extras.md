@@ -76,6 +76,24 @@ if (haveTrans && haveRot && haveScl) {
 
 **All-or-nothing per triple:** if a writer emits only two of three translation components, the reader treats the whole triple as missing rather than mixing extras with decomposed values. Cleaner failure mode, avoids partial-noise cases.
 
+# Validation flag: `--no-nel-extras`
+
+`mesh_export` exposes a `--no-nel-extras` flag that makes the reader ignore every `nel_*` per-node key and reconstruct transforms via `Decompose(mTransformation)` even when the extras are present. This is the same code path an artist-authored glTF without our extras hits, so with the flag we can:
+
+- confirm the fallback is functionally correct (semantic content preserved end-to-end),
+- measure the fallback's byte-accuracy floor against our extras-based path,
+- catch regressions in the fallback that would otherwise be hidden by the extras always winning.
+
+On the 9-file non-biped skeleton corpus, A vs B parity is:
+
+| | with extras (default) | with `--no-nel-extras` |
+|---|---|---|
+| A-vs-B match | 100.0% on every file | 90.7% – 97.2% |
+
+The residual delta with the flag on is float noise in InvBindPos rotation cells from `Decompose`'s row-magnitude renormalisation of the 3×3 — same class of noise Max's own arithmetic produces in the reference outputs (T3-epsilon per pipeline_max_design §9). Semantic correctness — bone hierarchy, names, in-engine animation appearance — is unaffected.
+
+Use this flag in CI as a regression gate on the fallback path: it must always produce a valid `.skel`, and the byte-parity against the extras-based `.skel` should stay ≥90% on the corpus.
+
 # Conformance
 
 The current writer is `nel/tools/3d/pipeline_max_export_skel/main.cpp::writeGltf()`. The current reader is `nel/tools/3d/mesh_utils/assimp_skel.cpp::walkSkelNode()`. Both track this spec; a change to either without updating the other is a bug.
