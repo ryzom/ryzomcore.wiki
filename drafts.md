@@ -24,6 +24,7 @@ dateCreated: 2025-07-30T20:15:11.746Z
 
 # Working Drafts
 
+* [Water Volume Color](water_volume_color): Body color under the reflection, so colored water (Prime Roots sap) survives realtime planar reflections
 * [Procedural Tribe Camp Layout](/extended/procedural_tribe_camp_layout): Tribe camp layouting mechanism for implementing dynamic tribe behaviour.
 * [Landscape Generator](landscape_generator): NeL landscape surface generator with interesting terrain features
 * [New Roadmap](new_roadmap): **New Roadmap (for tooling, etc.)**
