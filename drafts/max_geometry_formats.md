@@ -26,8 +26,8 @@ dateCreated: 2026-07-06T12:44:41.047Z
 
 | This page | .max chunk ids as seen by `pipeline_max` | Current handling |
 | --- | --- | --- |
-| Part A (RPO object) | 0x08FD + PatchMesh/Mesh chunk streams on the RPO scene object | untyped — `CSceneClassUnknown` pass-through (plugin object class, not registered) |
-| Part B (Edit Patch modifier) | modifier + per-node local data | untyped pass-through |
+| Part A (RPO object) | 0x08FD + PatchMesh/Mesh chunk streams on the RPO scene object | **typed** — `NELPATCH::CRklPatchObject` (`pipeline_max/nelpatch/`) claims the known ids head-first and re-emits verbatim; `rpo_data.{h,cpp}` decodes the 0x08FD blob, the PatchMesh element containers (§A.5) and the Edit Patch vert mapper; Mesh cache ids ride raw (zero orphans over the 1201-file zone corpus) |
+| Part B (Edit Patch modifier) | modifier + per-node local data | modifier object untyped; the per-node local data (0x2500 slots → 0x2512 → 0x1000) is decoded and evaluated by `pipeline_max_export_zone` (final patch 0x1140, RPatchMesh 0x4001, vert mapper 0x1130 — §B.2/B.3), incl. the NeL Patch Painter variant (same shape, no mapper) |
 | Part C (Editable Poly stream) | 0x4039, 0x403A, {0x3003+0x3004}×n, 0x3002, 0x4038 | exactly the known-unknown sequence `EPOLY::CEditablePoly::parse` drains and re-emits verbatim (`epoly/editable_poly.cpp`) |
 | Part C `<PolyObject base data>` (MNMesh) | PolyObject ids 0x0906–0x090C (noted, unclaimed) + GeomObject 0x0900 and 0x08FE GeomBuffers (poly buffers: 0x0100 vertices / 0x010A edges / 0x011A faces) | typed serializers exist for the 0x08FE buffers but are compiled out (`PMBS_GEOM_BUFFERS_PARSE=0`); rides raw |
 | Part F (Editable Mesh stream) | 0x3001 (+0x2845/6/7), {0x3003+0x3004}×n, 0x3002, 0x4020–0x403B | the known-unknown sequence `UPDATE1::CEditableMesh::parse` drains (`update1/editable_mesh.cpp`) |
@@ -159,6 +159,28 @@ The original reader consumes `transitionType` **only when version == 4**, while 
 - **The original loader mis-reads its own v9 files**: it assigns `selLevel ← transitionType`'s bytes and leaves the final 4 bytes (the real `selLevel`) unconsumed — absorbed silently by chunk framing at `CloseChunk`. Both fields are UI state, so the bug is cosmetic in the original tool, but it means the original loader is **not** the authority on the trailer layout; the writer is.
 - Files written by genuinely old plugin builds (pre-v9 writers) may have shorter trailers than the current writer emits; the enclosing 0x08FD chunk length bounds the trailer either way.
 
+### A.5 PatchMesh chunk stream (CORPUS-VERIFIED decode, 2026-07-06)
+
+The `<PatchMesh>` stream that follows the 0x08FD chunk is a flat chunk list (Max core PatchMesh serializer). Ids observed across the whole zone corpus, all decoded by `NELPATCH::decodePatchMesh`:
+
+```
+0x0BD6/0x0BC2/0x0BD1/0x0BEA   int32 counts: verts / vecs / edges / patches
+0x0BE0 (× numVerts)   vertex container:  0x03E8 Point3 pos; 0x03FC int32 flags
+                       (bit 0 = PVERT_COPLANAR); 0x0406/0x0410/0x041A counted
+                       int32 lists (vectors / edges / patches attached)
+0x0BCC (× numVecs)    vector container:  0x03E8 Point3 pos; 0x03FC int32 flags;
+                       0x0410 int32 owner vert; 0x0406 counted int32 list
+0x0BD2 (× numEdges)   edge container:    0x03E8 int32×4 (v1, vec12, vec21, v2);
+                       0x03F2 counted int32 patch list
+0x0BF4 (× numPatches) patch container:   0x0424 int32 type (4 = quad); 0x03E8 int32
+                       numVerts; 0x03F2 int32 v[4]; 0x03FC int32 vec[8]; 0x0406
+                       int32 interior[4]; 0x0410 int32 smGroup; 0x041A int32 flags
+                       (bit 0 = PATCH_AUTO interiors); 0x042E int32 edge[4]
+0x0BB8, 0x0BB9, 0x0BFE, 0x0C12–0x0D7A, 0x3440   UI/aux state — preserved raw
+```
+
+The sub-chunk sets are uniform corpus-wide (count-verified against the 0x0BD6-family counts on parse). The `<Mesh>` stream after it (ids 0x0906–0x2398 family) is the cached triangulation — pass-through raw; the zone exporter never reads it.
+
 ---
 
 ## PART B — Edit Patch modifier (NeL variant)
@@ -223,7 +245,9 @@ int32       vecCount
 vecCount  × MapVertRecord      ← raw struct dump
 ```
 
-`MapVertRecord` is, by usage: `int32 currentIndex` (−1 = unmapped), `Point3 originalPos`, `Point3 delta`, `BOOL originalStored` — nominally 32 bytes with no padding, but **the on-disk size is compiler-defined and unversioned** (SOURCE-VERIFIED: written as a raw `sizeof(EPMapVert) * count` memory dump, both tables). Validate against chunk length: record size = (chunkLen − 8) / (vertCount + vecCount). The block's content is only semantically relevant for re-applying deltas against a changed base object; the stored final patch (0x1140/0x4001) is self-contained.
+`MapVertRecord` is the raw `EPMapVert` struct dump in **declaration order** (editpat.h; CORPUS-VERIFIED 2026-07-06 — an earlier revision of this page had the field order wrong): `BOOL originalStored`, `int32 vert` (the index in the FINAL patch this input point maps to; −1 = unmapped), `Point3 original`, `Point3 delta` — 32 bytes, no padding on the shipping compiler, but **the on-disk size is compiler-defined and unversioned** (SOURCE-VERIFIED: written as a raw `sizeof(EPMapVert) * count` memory dump, both tables). Validate against chunk length: record size = (chunkLen − 8) / (vertCount + vecCount). Record index = position in the modifier's INPUT patch; `vert` = index in the stored final patch.
+
+Apply semantics (`EPVertMapper::UpdateAndApplyDeltas`, np_ep_vert_mapper.cpp): a refresh pass first sets `original ← input[i]`, `originalStored ← TRUE` for **every** mapped record with `i` inside the input's counts; the apply pass then writes `final[vert] = original + delta` (i.e. input + delta) for records with `vert ≥ 0 && originalStored`. So the stored `original`/`originalStored` bytes only govern records **past the input's counts** (those write the zero point); stored `original` values are routinely stale garbage and must not be trusted. When the base object is unchanged since the file was saved, input + delta reproduces the stored final patch bit-exactly — the delta application is what makes the modifier robust against upstream edits, and replicating it (not copying the stored final) is what matches the reference exports (CORPUS-VERIFIED over the 1201-file zone corpus).
 
 ### B.4 Point-delta tables (undo-support structure)
 
