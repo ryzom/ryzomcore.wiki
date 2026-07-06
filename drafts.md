@@ -25,6 +25,7 @@ dateCreated: 2025-07-30T20:15:11.746Z
 # Working Drafts
 
 * [Pipeline Max Design](pipeline_max_design): Codified design of the headless `.max` parser/writer — storage lifecycle, roundtrip invariants, known defects, extension rules
+* [Trivia — The Karavan Ship Is a Biped](trivia_biped_ship): The ship's hover-wobble is a Character Studio walk cycle, and its hover height is the biped balance solver
 * [Water Volume Color](water_volume_color): Body color under the reflection, so colored water (Prime Roots sap) survives realtime planar reflections
 * [Procedural Tribe Camp Layout](/extended/procedural_tribe_camp_layout): Tribe camp layouting mechanism for implementing dynamic tribe behaviour.
 * [Landscape Generator](landscape_generator): NeL landscape surface generator with interesting terrain features
