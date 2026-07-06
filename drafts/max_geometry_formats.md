@@ -8,7 +8,7 @@ editor: markdown
 dateCreated: 2026-07-06T12:44:41.047Z
 ---
 
-# .MAX Geometry & Material Chunk Formats — Implementation Specification
+# .MAX Geometry & Material Chunk Formats — Format Reference
 
 **Scope:** the custom payloads stored by the following scene entities inside a 3ds Max scene file: the Ryzom/NeL patch object (RPO) and Edit Patch modifier; Editable Poly object; Poly Select modifier; Edit Poly modifier; Editable Mesh object; Edit Normals modifier; shared paint-selection payloads; and eight material/texture types. The outer `.max` compound-file container, the scene reference graph, ParamBlock/ParamBlock2 encoding, and `Mesh`, `PatchMesh`, `MNMesh`, `BitArray`, `Matrix3`, `Spline3D`, named-set-list, and wide-string encodings are **external formats** referenced but not defined here.
 
@@ -18,14 +18,9 @@ dateCreated: 2026-07-06T12:44:41.047Z
 
 **Where this comes from.** Parts A–B describe the serializers of the in-tree NeL plugin sources (`nel/tools/3d/plugin_max/nel_patch_lib/rpo.cpp` + `nel_patch_mesh.cpp`, `nel_patch_edit/np_epm_file.cpp` + `np_edit_patch_data.cpp` + `np_ep_vert_mapper.cpp`) and were re-verified against them line-by-line (2026-07-06); the corrections from that pass are folded in below and the affected statements are marked **SOURCE-VERIFIED**. Parts C–I describe the corresponding 3ds Max editable-object and material serializers of the same era; that code is **not** in this repository, so those parts carry the confidence of a careful source reading but no in-tree re-verification and no corpus validation yet — treat their unhedged claims as "per the original serializer source".
 
-**What this page is for.** It catalogues the *semantic payloads*: what the original plugins wrote and how their loaders consumed it. It is the reference map for the day these chunks get typed decoders in the headless pipeline (geometry for shape export; materials for milestone §12.5 (g) of [Pipeline Max Design](./pipeline_max_design)). It is **not** an implementation directive for how `pipeline_max` readers behave.
+**What this page is for.** It catalogues the on-disk payloads: field by field, what the bytes are. It is the reference map for the day these chunks get typed decoders in the headless pipeline (geometry for shape export; materials for milestone §12.5 (g) of [Pipeline Max Design](./pipeline_max_design)).
 
-**The implementation rules live in [Pipeline Max Design](./pipeline_max_design), and they override the reader guidance on this page wherever the two differ.** Where this page says the original loader "skips unknown IDs silently", "clamps", "defaults", "randomizes on load", or "rejects":
-
-- `pipeline_max` never skips or drops anything. Unknown chunks fall through to `CStorageRaw`/`CStorageContainer` and are re-emitted verbatim; a typed class that cannot make sense of its data calls `disown()` and degrades to raw pass-through for that one object (design doc §5) — it does not reject the file.
-- A typed reader must consume **every byte** and reproduce it exactly on write (the T2 corpus gate) — including values the original loader discards, clamps, or overwrites: the v9 noise byte, the bind-record cache fields, the duplicated `bindType`, always-zero reserved bytes, out-of-range values. Where this page says an exporter "may ignore" a field, that means ignore *semantically*; the bytes still roundtrip.
-- A chunk id in this catalogue gets a typed `pipeline_max` mapping only once the typed serializer reproduces every corpus instance byte-exactly (design doc §12.2, "type only what you can prove"). This page shortcuts the format archaeology, not the corpus gate.
-- The ORDERED/DISPATCH labels (§0.1) describe the *original loaders'* parse disciplines. They are evidence about which chunk orders and extensions can occur in real files and where the original writer's emission order is fixed; `pipeline_max` itself preserves whatever order the file actually has, always.
+**Implementation is governed by [Pipeline Max Design](./pipeline_max_design), not by this page.** Reader/writer directives from the original implementations have been deliberately edited out; original-loader behavior is mentioned only where it pins down a format fact — version variants, fixed vs. free chunk order, values that are load-time-derived rather than stored, fields whose stored value the original discards. Under our rules, everything stored roundtrips byte-exactly (the T2 gate), including semantically redundant data such as interpolation caches, reserved bytes, and duplicated fields; unknown chunks ride through raw; and a typed mapping only lands once it reproduces every corpus instance byte-exactly (design doc §12.2).
 
 **Where these streams sit in the `pipeline_max` object model today:**
 
@@ -46,12 +41,12 @@ dateCreated: 2026-07-06T12:44:41.047Z
 
 ### 0.1 Chunk streams
 
-All payloads live in a nestable tagged-chunk stream. Each chunk records a 16-bit ID and a byte length (framing is provided by the container; a reader can always determine a chunk's payload size and skip it). Chunks may nest. Chunk IDs are **scoped to their owning object type and nesting level** — identical numeric IDs recur with unrelated meanings; a reader must dispatch on (owner class, nesting context, ID), never on ID alone.
+All payloads live in a nestable tagged-chunk stream. Each chunk records a 16-bit ID and a byte length (framing is provided by the container; a reader can always determine a chunk's payload size and skip it). Chunks may nest. Chunk IDs are **scoped to their owning object type and nesting level** — identical numeric IDs recur with unrelated meanings; a chunk's meaning is determined by (owner class, nesting context, ID), never by ID alone.
 
 Two parser disciplines occur, and each stream below is labeled with one:
 
-- **ORDERED (peek-based):** chunks must appear in exactly the documented order; each is individually optional, but an unexpected ID terminates the current phase. Extending such a stream is only safe by appending trailing chunks.
-- **DISPATCH (switch-loop):** sibling chunks may appear in any order; unknown IDs are skipped silently. Safe to extend anywhere at that level.
+- **ORDERED:** files carry these chunks in exactly the documented order; each is individually optional (older files omit chunks that didn't exist yet), and the original loader stopped the phase at the first unexpected ID — so nothing else ever appears interleaved.
+- **DISPATCH:** sibling chunks may appear in any order, and ids outside the documented set can occur (the original loaders ignored ids they didn't know).
 
 ### 0.2 Primitive encodings
 
@@ -87,11 +82,11 @@ Chunk 0x08FD (2301) "validity":
                                        cached triangulation of the patch
 ```
 
-There are **two version fields**: the outer `rpoVersion` (a container/validity version, `RPO_SERIALIZE_VERSION = 0` — the only value ever written) and the blob's internal format version (1–9, §A.2). Reader rule (SOURCE-VERIFIED, `RPO::Load`): the original loader parses the blob only when `rpoVersion == 0`; for any other value it skips the remainder of chunk 2301 (chunk framing bounds it) and leaves the RPatchMesh state at defaults. The PatchMesh and Mesh streams follow unconditionally either way.
+There are **two version fields**: the outer `rpoVersion` (a validity gate, `RPO_SERIALIZE_VERSION = 0` — the only value ever written; the blob is meaningful only under it — SOURCE-VERIFIED, `RPO::Load`) and the blob's own internal format version (1–9, §A.2). The PatchMesh and Mesh streams follow unconditionally.
 
 ### A.2 RPatchMesh blob (raw sequential, versioned 1–9)
 
-Writers always emit the newest layout (v9). The original loader accepts 1–9 and returns `IO_ERROR` on anything else (SOURCE-VERIFIED, `RPatchMesh::Load`). For `pipeline_max` the equivalent of "reject" is per-object `disown()` to raw pass-through, per §0a.
+Files carry the layout of the plugin build that last saved them; the current writer emits v9. Versions 1–9 are the only ones that exist (SOURCE-VERIFIED, `RPatchMesh::Load`).
 
 **v9 layout:**
 
@@ -124,8 +119,8 @@ vertexCount × BindRecord:
     uint32  before, before2          ← rebuildable cache indices
     uint32  after,  after2           ←   "
     uint32  tangent                  ←   "
-    int32   bindType2                ← duplicate of bindType (written twice;
-                                       readers should read & discard)
+    int32   bindType2                ← duplicate of bindType (same value
+                                       written twice)
     uint32  primaryVertex            ← primary vertex of the bind group
 
 int32   tileTessLevel                ← rTess.TileTesselLevel (int)
@@ -140,7 +135,7 @@ int32   selLevel                     ← always written; see A.4
 
 **Bind type enum (SOURCE-VERIFIED, `nel_patch_mesh.h`):** `enum typeBind { BIND_25=0, BIND_75=1, BIND_50=2, BIND_SINGLE=3, BIND_COUNT, BIND_ALIGN=0xffffffff }`, i.e. bind fractions in order 25%, 75%, 50%, single. Width is that of a C `enum` (4 bytes; the `BIND_ALIGN` member forces it).
 
-Cache fields (`before/after/tangent`) are persisted but fully reconstructable from topology; an exporter may ignore them.
+Cache fields (`before/after/tangent`) are persisted but fully reconstructable from topology — semantically redundant.
 
 ### A.3 Version differences (reader requirements)
 
@@ -154,15 +149,15 @@ Cache fields (`before/after/tangent`) are persisted but fully reconstructable fr
 
 (SOURCE-VERIFIED: `selLevel` is read unconditionally for **every** version — it is not a v9 addition; `transitionType` is consumed only on the `version == 4` path. See A.4 for why the reader's trailer does not match the writer's.)
 
-Loads of pre-v9 files are non-deterministic in the original tool (tile noise is randomized at load); for *semantic* use a reader can pick any fixed noise, but a `pipeline_max` typed class preserves the stored byte (v9) exactly (§0a).
+Pre-v9 files store no noise byte at all; the original tool invents one randomly at load — tile displacement noise is simply not part of the format before v9.
 
 ### A.4 Trailer writer/reader mismatch (RESOLVED from source)
 
 The original reader consumes `transitionType` **only when version == 4**, while the writer emits it for **every** version (SOURCE-VERIFIED: `RPatchMesh::Save` writes tessLevel, modeTile, keepMapping, transitionType, selLevel unconditionally; `RPatchMesh::Load` reads transitionType only inside `if (nVersion == RPATCHMESH_SERIALIZE_VERSION_4)`). Consequences:
 
-- **Files as written by the current (v9) writer** carry both fields after `keepMapping`, in the order `transitionType`, `selLevel`. This is the layout to parse for byte-exact roundtrip.
+- **Files as written by the current (v9) writer** carry both fields after `keepMapping`, in the order `transitionType`, `selLevel`. This is the authoritative on-disk layout.
 - **The original loader mis-reads its own v9 files**: it assigns `selLevel ← transitionType`'s bytes and leaves the final 4 bytes (the real `selLevel`) unconsumed — absorbed silently by chunk framing at `CloseChunk`. Both fields are UI state, so the bug is cosmetic in the original tool, but it means the original loader is **not** the authority on the trailer layout; the writer is.
-- Files written by genuinely old plugin builds (pre-v9 writers) may have shorter trailers than the current writer emits; the enclosing 0x08FD chunk length bounds the read either way, and a reader should validate against it rather than assume.
+- Files written by genuinely old plugin builds (pre-v9 writers) may have shorter trailers than the current writer emits; the enclosing 0x08FD chunk length bounds the trailer either way.
 
 ---
 
@@ -179,7 +174,7 @@ Chunk ids and payloads in this part are SOURCE-VERIFIED against `nel_patch_edit/
 | 0x1010 | `BOOL` | display lattice |
 | 0x1020 | `BOOL` | display surface |
 | 0x1040 | `int32` meshSteps; `BOOL` adaptive (always 0, reserved) | viewport tessellation |
-| 0x10E0 | `int32` | render steps; readers clamp to 0..100 else use 5 |
+| 0x10E0 | `int32` | render steps (valid 0–100) |
 | 0x10F0 | `BOOL` | show interior edges |
 | 0x1090 / 0x10A0 / 0x10B0 | TessApprox (external SDK format) | view / production / displacement tessellation |
 | 0x2000 | tileMode; tileLevel; keepMapping (member-sized raw fields) | Ryzom tiling globals |
@@ -201,7 +196,7 @@ All wrapped in a single chunk `0x1000`; its children (DISPATCH):
 |---|---|
 | 0x1015 | `DWORD` flags |
 | 0x1020 | `int32` meshSteps; `BOOL` adaptive (0) |
-| 0x1150 | `int32` renderSteps (clamped as above) |
+| 0x1150 | `int32` renderSteps (valid 0–100) |
 | 0x1160 | `BOOL` showInterior |
 | 0x1070 / 0x1080 / 0x1090 | TessApprox view / prod / disp (external) |
 | 0x1030 | `BOOL` displaySurface; `BOOL` displayLattice |
@@ -228,7 +223,7 @@ int32       vecCount
 vecCount  × MapVertRecord      ← raw struct dump
 ```
 
-`MapVertRecord` is, by usage: `int32 currentIndex` (−1 = unmapped), `Point3 originalPos`, `Point3 delta`, `BOOL originalStored` — nominally 32 bytes with no padding, but **the on-disk size is compiler-defined and unversioned** (SOURCE-VERIFIED: written as a raw `sizeof(EPMapVert) * count` memory dump, both tables). Validate against chunk length: record size = (chunkLen − 8) / (vertCount + vecCount). This block only matters if you need to re-apply deltas against a changed base object; for straight export of the stored final patch it can be skipped.
+`MapVertRecord` is, by usage: `int32 currentIndex` (−1 = unmapped), `Point3 originalPos`, `Point3 delta`, `BOOL originalStored` — nominally 32 bytes with no padding, but **the on-disk size is compiler-defined and unversioned** (SOURCE-VERIFIED: written as a raw `sizeof(EPMapVert) * count` memory dump, both tables). Validate against chunk length: record size = (chunkLen − 8) / (vertCount + vecCount). The block's content is only semantically relevant for re-applying deltas against a changed base object; the stored final patch (0x1140/0x4001) is self-contained.
 
 ### B.4 Point-delta tables (undo-support structure)
 
@@ -261,11 +256,11 @@ Stream layout, exact order required:
 
 Rules:
 
-- Every chunk is optional (older files omit leading ones); order is mandatory. A 0x3003 not followed by 0x3004 ends named-set parsing.
+- Every chunk is optional (older files omit leading ones); order is fixed. Each 0x3003 is immediately followed by its 0x3004.
 - 0x3002 carries only a **count**; vertex controllers persist through the scene reference system, not this stream.
 - Subobject level values: 0 object, 1 vertex, 2 edge, 3 border, 4 face, 5 element (inferred; the four base values are confirmed via the fallback mapping below, border/element by parallel with §D — verify against a sample).
 - If 0x4038 is absent, derive level from the mesh's own stored level (object/vertex/edge/face; border and element are unrecoverable). If present, it is authoritative (border ⇒ mesh edge level, element ⇒ mesh face level).
-- Current selection bit-arrays are **not** stored; rebuild them from per-component selection flags inside the mesh.
+- Current selection bit-arrays are **not** stored; that information lives in the per-component selection flags inside the mesh.
 - The parameter block (soft selection, subdivision, cage colors, etc.) and point controllers are not in this stream.
 
 **`pipeline_max` correspondence:** this stream — same ids, same order — is exactly the known-unknown sequence `EPOLY::CEditablePoly::parse` (`epoly/editable_poly.cpp`) drains and re-emits verbatim, which corpus-corroborates the layout above. The `<PolyObject base data>` that follows appears in the same scene-object container as the noted-but-unclaimed PolyObject ids 0x0906–0x090C plus GeomObject 0x0900 and 0x08FE GeomBuffers, whose poly buffers (0x0100 vertices / 0x010A edges / 0x011A faces incl. material, smoothing, triangulation cuts) are the MNMesh payload this page defers to — typed serializers exist in `builtin/storage/geom_buffers.cpp` but are compiled out pending the corpus gate ([Pipeline Max Design §7](./pipeline_max_design)).
@@ -310,9 +305,9 @@ A name chunk must precede its ID chunk; the ID chunk is per-set optional (legacy
 | 0x2846 | named-set list, face level (only if non-empty) |
 | 0x2849 | paint-host payload (§H.2) — always present |
 
-Bit-array sizes are not stored against a mesh size; consumers resize to the incoming mesh preserving bits.
+Bit-array sizes are not tied to a stored mesh size and may differ from the current mesh's component counts.
 
-**Name/ID split:** set *names* live in the modifier stream, set *bit-arrays* live per node, joined by the `DWORD` ID — never by index or name. The two lists may drift (counts and order can differ); a reader must treat the union as truth with ID as the join key.
+**Name/ID split:** set *names* live in the modifier stream, set *bit-arrays* live per node, joined by the `DWORD` ID — never by index or name. The two lists may drift (counts and order can differ); the ID is the only valid join key.
 
 ---
 
@@ -346,7 +341,7 @@ The last four are present only when animated vertex transforms exist.
 | 0x0260 | `int32` — ID of the operation currently being edited |
 | 0x0268 | local data for that current operation |
 
-**Ordering rule:** the triple 0x0230 → 0x0234 → [0x0238] must be adjacent and in that order, repeated once per committed operation in application order. 0x0260 must precede 0x0268. Unknown operation IDs are fatal to the original loader (no fallback); an independent exporter should record and skip unknown ops gracefully instead.
+**Ordering rule:** the triple 0x0230 → 0x0234 → [0x0238] is adjacent and in that order, repeated once per committed operation in application order. 0x0260 precedes 0x0268. Unknown operation IDs are fatal to the original loader (no fallback), so files in the wild only carry the documented ops of their writing era.
 
 ### E.3 Operation payload (inside 0x0234 or a current-op equivalent)
 
@@ -360,7 +355,7 @@ One wrapper chunk `0x0600` ("basics"), plus optional per-type sibling chunks. In
 | 0x0430 | Matrix3 — mod-context TM |
 | 0x0440 | map-bit-array — preserve-map settings |
 
-Unknown parameter IDs abort the load in the original, except five reserved IDs that are skipped. An independent reader should skip-with-warning using the chunk length.
+Unknown parameter IDs abort the load in the original, except five reserved IDs that are skipped.
 
 Per-type sibling chunks next to 0x0600:
 
@@ -442,7 +437,7 @@ Reader notes:
 - If 0x4038 is absent, derive the level from the mesh's own level, mapping mesh-face-level to **polygon** (4), not face (3). If present, it is authoritative; face/polygon/element all map back to mesh face level.
 - Reference layout: version 0 (chunk absent) means per-vertex controllers start at reference 0 and everything shifts up by one to make room for a master controller; version 1 means reference 0 is the master controller and vertices follow. Only relevant if you consume animated vertices via the reference system.
 - Edge named-set bit-arrays are sized `numFaces × 3`, indexed `face*3 + side`. Vertex sets size `numVerts`, face sets `numFaces`.
-- The modern-pair loop tolerates a dangling 0x3003; the level index is not bounds-checked in the original (valid files use only 0–2).
+- The level index is 0–2 in valid files.
 
 **`pipeline_max` correspondence:** the sequence above — same ids, same order, including every 0x40xx trailer chunk through 0x403B — is exactly the known-unknown sequence `UPDATE1::CEditableMesh::parse` drains and re-emits verbatim, corpus-corroborating the layout. The `<TriObject base mesh data>` corresponds to the noted-but-unclaimed TriObject ids 0x0901–0x0904 plus GeomObject 0x0900 and 0x08FE GeomBuffers (tri buffers: 0x0914 vertices / 0x0912 `CGeomTriIndexInfo` faces incl. smoothing groups / 0x0916+0x0918 and 0x0938+0x0942 secondary pairs) — see [Pipeline Max Design §7](./pipeline_max_design).
 
@@ -466,7 +461,7 @@ Identity: Class ID (0x4AA52AE3, 0x35CA1CDE), object-space modifier. One referenc
 | 0x0200 | named-set list (external) — per-set bit-arrays keyed by DWORD ID |
 | 0x0240 | poly-mesh normal spec (external) — only for poly meshes |
 | 0x0250 | tri-mesh normal spec (external) — only for tri meshes; mutually exclusive with 0x0240 |
-| 0x0260 | `DWORD` flags — only bit 0x08 ("tri-mesh mode") is durable; bits 0x01/0x02/0x04 are transient undo markers that may appear and should be ignored |
+| 0x0260 | `DWORD` flags — only bit 0x08 ("tri-mesh mode") is durable; bits 0x01/0x02/0x04 are transient undo markers with no durable meaning |
 
 Cached meshes, validity intervals, and in-progress buffers are never persisted.
 
@@ -500,7 +495,7 @@ Each written only if its count > 0. Weights nominally 0..1. Writers emit exactly
 
 **Status in `pipeline_max`:** all material and texmap classes are currently untyped pass-through (the `builtin` material stubs — `CMtlBase`, `CMtl`, `CStdMat`, `CStdMat2`, `CTexmap`, `CBitmapTex`, … — are empty and unregistered). This part is the forward reference for [Pipeline Max Design §12.5](./pipeline_max_design) milestone (g); every mapping below still has to pass the §12.2 corpus gate before it counts as established. Note also that for NeL export most material properties of interest come from the NeL AppData entries (design doc §8) and the standard-material ParamBlock2s, not from these legacy chunks.
 
-Universal rule: chunk **0x4000** in every material/texmap wraps the shared material-base payload (name, G-buffer channel, base flags — external format). All loaders here are DISPATCH; unknown IDs skip silently (in the original loaders — see §0a for the `pipeline_max` discipline). Three payload kinds recur:
+Universal rule: chunk **0x4000** in every material/texmap wraps the shared material-base payload (name, G-buffer channel, base flags — external format). All streams here are DISPATCH (free sibling order). Three payload kinds recur:
 
 - **data** — carries bytes;
 - **presence-only** — empty; existence *is* the boolean;
@@ -513,7 +508,7 @@ Current files write **only** 0x4000; everything else lives in a ParamBlock2 (ext
 | ID | Kind | Meaning |
 |---|---|---|
 | 0x5002 | data `int32` | filter type |
-| 0x5003 | data `int32` | alpha source; clamp to {0 file, 2 rgb, 3 none}, fallback 0. **Note:** the ParamBlock2 layer re-encodes these as 0/1/2. |
+| 0x5003 | data `int32` | alpha source: {0 file, 2 rgb, 3 none}. **Note:** the ParamBlock2 layer re-encodes these as 0/1/2. |
 | 0x5004 | data wstring | legacy bitmap filename |
 | 0x5010 | data | bitmap-info block (external); start/end frame forced to "undefined" after read |
 | 0x5011 | data `TimeValue` | start time |
@@ -536,13 +531,13 @@ Any 0x50xx chunk ⇒ legacy file ⇒ values migrate into the param block after l
 |---|---|---|
 | 0x4000 | data | material base |
 | 0x5000 | data `ULONG` | flags |
-| 0x5004 | data `int32` | shading model; clamp, fallback Phong |
+| 0x5004 | data `int32` | shading model (enum; Phong default) |
 | 0x5300 | data `int32` | version (current 9) |
 | 0x5002 | data `ULONG` | per-map enable bitmask (bit i = map i on) |
 | 0x5400 | presence | dim-reflect = true |
 | 0x5100–0x510A | data `float32` | per-map amount (one chunk per map slot; written only when ≠ 1.0) |
 
-Files with version < 9 require migration (map-amount blending, soften level) — for asset extraction, reading the values as-is is usually sufficient.
+Files with version < 9 were migrated at load (map-amount blending, soften level); the stored values are the pre-migration ones.
 
 ### I.3 Standard material 2
 
