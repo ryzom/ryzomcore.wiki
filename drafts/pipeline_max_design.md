@@ -453,7 +453,7 @@ The Max 9 regeneration run from §10 happened: `biped_regen_max9.ms` (assembled 
 
 **Next regen iteration:** with the improved decode, `gen_biped_regen.py` can emit a v2 script whose `setTransform` inputs match the originals far more closely (v1 fed the pre-improvement decode); a v2 Max 9 run would give a cleaner GT set, exercise the two-biped kitin rigs (still skipped), and let the record-level diff against the originals discriminate the remaining open slots.
 
-# 10e. Swt export (2026-07-06)
+# 10f. Swt export (2026-07-06)
 
 `pipeline_max_export_swt` replicates `NelExportSkeletonWeight` (processes/swt): walk the scene nodes in container order (= the maxscript's `max select all` enumeration), skip hidden nodes (node flag chunk **0x0963** bit 0x40 — the swt maxscript unhides categories but never calls its own `unhidelayers`, and per-node hidden state survives `select all`), keep nodes whose `NEL3D_APPDATA_EXPORT_SWT` appdata is non-zero, and emit three `CSkeletonWeight` entries per node (`<name>.rotquat/.pos/.scale`, shared weight from `NEL3D_APPDATA_EXPORT_SWT_WEIGHT`). Gate: `pipeline_max_swt_corpus` ctest (swt_corpus.py — T1/T2 over the sources + T3 vs `~/characters/swt`). The single corpus source (`max_top.max`) reproduces the reference's 177 entries in order and bit-exact weights; the current .max additionally flags `box_arme`/`box_arme_gauche` (reference-era class, max file authoritative — documented as the harness's era allowance).
 
