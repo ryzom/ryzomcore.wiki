@@ -112,4 +112,4 @@ Under consideration but not implemented:
 - **Scene extras** for `nel_scene_version`, `nel_tag_time` — for the tag-file roundtrip protocol from `build_gamedata`.
 - **Deprecation path** if the standard glTF `KHR_*` extensions ever cover our needs (e.g., a glTF extension for non-uniform bone scale semantics). Extras are cheap to add and remove; extensions are conservative.
 
-See also: [Pipeline Max Design](pipeline_max_design) for the .max-side context, and `mesh_utils/scene_meta.h` for the JSON sidecar format currently used for non-transform NeL flags.
+See also: [Pipeline Max Design](./pipeline_max_design) for the .max-side context, and `mesh_utils/scene_meta.h` for the JSON sidecar format currently used for non-transform NeL flags.
