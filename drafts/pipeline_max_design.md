@@ -341,6 +341,27 @@ For the **animation-export phase** (future): the SDK reference documents the bip
 
 *Corpus status after the full session (2026-07-05):* T1/T2 **169/169 + 9/9**; biped size-match **169/169**, `dpos` 4386+4053/11120 exact+close (err 0.0401), `drot` 8368+413/11120 (err 0.1037), byte-match 69.0%; **non-biped bit-exact on all `dpos` and `drot` (222/222 each)**, byte-match 90.9% (rest is InvBindPos float noise). The `pipeline_max_skel_corpus` ctest gates T1/T2 and reports T3 over the exact `SkelSourceDirectories` workspace listing.
 
+# 10b. Animation controllers — typed key tables (2026-07-06, anim-export session)
+
+The keyframe animation controllers are typed scene classes now (`builtin/control_keyframer.{h,cpp}`, registered in `CBuiltin::registerClasses`): `CControlPosLinear` (0x2002), `CControlRotLinear` (0x2003), `CControlScaleLinear` (0x2004), `CControlFloatBezier` (0x2007), `CControlPosBezier` (0x2008), `CControlScaleBezier` (0x2010), `CControlPosTCB` (0x442312), `CControlRotTCB` (0x442313). A shared base (`CControlKeyFramerBase`) claims the controller's known chunks head-first in file order and stops at the first unrecognized id (so unknowns stay orphaned pass-through); all claimed chunks are re-emitted verbatim in original order, with the key table, default value and range additionally exposed through typed read accessors. Raw bytes stay authoritative — no authoring direction — so T2 byte-identity holds by construction. Gate status at landing: skel corpus T1/T2 169/169 + 9/9 unchanged (T3 numbers bit-identical to the pre-change baseline), all 75 anim-source targets pass T1+T2, 800-file random sample of the wide corpus clean.
+
+Common chunks on every keyframe controller, in file order: default value (0x2501 float / 0x2503 pos CVector / 0x2504 rot CQuat — stored in the INVERSE convention, see §10 "PRS-path defects" / 0x2505 scale CVector+CQuat 28B), 0x2500 (8B, unknown, zeros), 0x3002 (int, usually 0), **0x3003 = time range** (Max Interval, 2×sint32 ticks; sentinel 0x80000000 pairs = NEVER/FOREVER), 0x2532/0x2533/0x2534 (containers, unknown), **key table** (per-class, below), 0x3005 (int, 390 in the corpus).
+
+Key-table layouts (little-endian dwords; sizes verified to divide every instance across the 75 anim-source files and the corpus samples; ticks = 1/4800 s, 160/frame):
+
+| Controller | Key chunk | Bytes/key | Layout |
+| --- | --- | --- | --- |
+| Linear Position | 0x2513 | 20 | time, flags, val[3] |
+| Linear Rotation | 0x2514 | 24 | time, flags, ABSOLUTE quat x,y,z,w (NeL export negates w) |
+| Linear Scale | 0x2515 | 36 | time, flags, s[3], q[4] (Max ScaleValue) |
+| Bezier Float | 0x2525 | 28 | time, flags, val, intan, outtan, cache[2] |
+| Bezier Position | 0x2526 | 80 | time, flags, val[3], intan[3], outtan[3], cache[9] (in/out lengths ⅓ defaults, −1 sentinels) |
+| Bezier Scale | 0x2528 | 148 | time, flags, s[3], q[4], intan[3], outtan[3], cache[22] (tangent offsets provisional — all corpus instances carry zero tangents) |
+| TCB Position | 0x2521 | 64 | time, flags, val[3], tens, cont, bias, easeIn, easeOut, cache[6] |
+| TCB Rotation | 0x2522 | 92 | time, flags, cumulative ABSOLUTE quat[4], tens/cont/bias/easeIn/easeOut, RELATIVE angle-axis (axis[3] world-space + angle — what Max GetKey returns and the NeL exporter consumes, angle negated), cache[8] |
+
+Bezier key flags: tangent types at bits 7..9 (in) / 10..12 (out); out-type 2 = step (`CKeyBezier.Step`). Decode provenance: located by matching the stored floats bit-for-bit against direct pre-optimizer reference `.anim` exports (`~/characters/anim_export/ge_mission_eolienne_tr_idle.anim` for Bezier pos + TCB rot including the −0.0 tangent signs, `ge_mission_borne_teleport_kami_idle.anim` for Linear rot). Open: the controller ORT (out-of-range type → NeL `_LoopMode`) storage bit is not yet located — no anim in the non-biped target corpus has loop mode set, so nothing validates a decode yet (candidates: 0x2500, 0x3002).
+
 # 11. Known defects and hazards (verified in source; fix or guard before building on the affected path)
 
 **Fixed** (2026-07-05, biped roundtrip-coherency session — these two are why T2 jumped from 2/169 to 168/169 on the biped corpus):
