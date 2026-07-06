@@ -296,13 +296,24 @@ Also landed: **clavicle base rotation** = 180° about `(cos φ, 0, sin φ)`, `φ
 
 **COM V/H/T displacement decoded (2026-07-05, same session).** `0x006c[0..2]` is the COM node's current Vertical/Horizontal/Turn displacement relative to the *figure* COM, in the COM's local frame: `Bip01World = figureCom + ComRot·(d0, −d2, d1)` — verified **exact on every era-matched corpus file** (the z-component discriminated by tr_mo_kitifly/kitikil, the big cases by ca_spaceship's 1.28 shift). The Pelvis stays at the figure COM, so its local position is `−(d0, −d2, d1)` — pelvis `dpos` error went 2.69 → 0.001 over the era-matched set (only the scaled mektoub_selle variants remain).
 
-**Remaining biped work:**
+**Knee/elbow/horse-ankle hinges decoded (2026-07-06, from the character-studio SDK reference).** The SDK's `IBipMaster` confirmed the DOF model (`GetHingeVal` — knee/elbow 1-DOF; `GetHorseAnkleVal`; `GetClavicleVals` returning exactly two floats; the V/H/T key layouts matching the COM-displacement decode). The hinge figure values sit at the head of each side's pose-record half (halves = chunk floats / 2, per side L then R):
 
-1. **Knee/elbow/wrist, and the Footsteps Z** — the dominant remaining error (foot local drot 66.8×2, hand 64.6×2, calf 39.2×2, forearm 28.3×2, upperarm-local residual 37×2, footsteps dpos ~1.0/file on era-matched files): no stored hinge angles, hand/wrist quats, or footsteps heights exist anywhere in the biped chunks (exhaustive perm+sign quat scan; float hunts for the footsteps Z, e.g. spaceship's 7.72846, find nothing) — these are IK-solved by the figure construction (knee bend from the planted-foot constraint; footsteps sits at Bip01World.xy at the resulting ground level). The stored foot/upperarm world quats keep InvBindPos right for the *end* bones; only the intermediate locals and the ground level are off.
-2. **Clavicle second DOF** (residual after the φ model, up to 0.5 rad on monsters): not a stored scalar (regression over all header/record floats found nothing); the residual clusters per rig family and partially tracks accumulated spine bend, so it is likely also figure-computed. Hand rotation similarly (per-rig, not near-constant on monsters).
-3. **Toe/finger non-base link bend angles** (tr_mo_c03-family toes, drot 0.07–0.30): per-link angle source not yet located (not in the leg/arm struct records).
-4. **Small systematic chain-position residues** (~2–5 mm avg on tail.0/spine links/pony1.0/neck.0/finger bases across most files): likely a per-limb figure scale factor multiplying the record lengths that isn't applied yet.
-5. Anomalies: `tr_mo_kami_guide_4`'s L Toe0 180° flipped (position exact, single bone); a handful of L-toe-only position deviations (tr_mo_c01/kazoar/lightbird/yber, dp 0.01) suggesting one asymmetric-toe case the L-mirror rule misses; ~24 residual `name` markers on rigs where the marker isn't COM-parented.
+| Hinge | Slot | Local rotation |
+| --- | --- | --- |
+| Knee (calf, leg link 1) | `0x0069[0]` | `rotZ([0] − π)` (stored as interior angle) |
+| Horse ankle (leg link 2 on 4-link legs) | `0x0069[1]` | `rotZ([1])` (as-is) |
+| Elbow (forearm, arm link 2) | `0x006a[0]` | `rotZ([0] − π)` |
+
+Bit-exact across the era-matched corpus (calf/forearm/horse-link drot now 0.000 on humanoids, kami, mounts; the humanoid foot locals follow for free since foot world was already decoded). Known deviations: the kitin family's calf is off by a constant 5.00° and the asymmetric-edited bird rigs (`tr_mo_c01`/kazoar/lightbird/yber — the same 4 files as the L-toe position anomaly) have a 0.5° L-forearm deviation; both look like post-export figure edits. Also mapped: `0x0100` on the system object = the `SetNumLinks` table per keytrack (`[8]`=spine, `[9]`=tail, `[17]`=pony1, `[22]`=nFingers, …).
+
+**Remaining biped work (the figure-IK core — nothing left that is plainly stored):**
+
+1. **Free (non-IK-planted) foot orientation** (~30 monster rigs × 2: birds/crabs/kitin): `0x0069[28]` holds the foot world quat only for planted feet (world X̂ = straight down on every `stored28=Y` rig); free feet have pure-`rotZ` locals whose angle is not stored anywhere (exhaustive scan) — figure-computed. Same class: **clavicle second DOF** (the direction is not a pure function of arm record `[6]`/`[7]` — aim-at-derived-shoulder), **hand/wrist rotation**, and the **Footsteps Z / ground level** (`GetPelvisVal`-adjacent leg-drop computation; spaceship's 7.73 not stored).
+2. **Toe/finger non-base link bend angles** (tr_mo_c03-family toes, drot 0.07–0.30): per-link angle source not yet located.
+3. **Small systematic chain-position residues** (~2–5 mm avg on tail.0/spine links/pony1.0/neck.0/finger bases): likely a per-limb figure scale factor multiplying the record lengths.
+4. Anomalies: `tr_mo_kami_guide_4`'s L Toe0 180° flipped; ~24 residual `name` markers on rigs where the marker isn't COM-parented.
+
+For the **animation-export phase** (future): the SDK reference documents the biped key layouts (`IBipedKey` TCB params; `IBipedVertKey.z`/`IBipedHorzKey.x,y`/`IBipedTurnKey.q`; `IBipedBodyKey` IK pivots; footstep keys with `Matrix3` + duration) and the non-uniform-scale export protocol (`RemoveNonUniformScale` — biped node TMs carry non-uniform scale pre-2.1, object-offset post-2.1; removal corrupts Physique export so it must only be active for motion export). The Physique export interface (`IPhyRigidVertex`/`IPhyBlendedRigidVertex`, offset vectors in bone-local space) is the reference for the `.shape` skinning decode.
 
 *Corpus status after the full session (2026-07-05):* T1/T2 **169/169 + 9/9**; biped size-match **169/169**, `dpos` 4386+4053/11120 exact+close (err 0.0401), `drot` 8368+413/11120 (err 0.1037), byte-match 69.0%; **non-biped bit-exact on all `dpos` and `drot` (222/222 each)**, byte-match 90.9% (rest is InvBindPos float noise). The `pipeline_max_skel_corpus` ctest gates T1/T2 and reports T3 over the exact `SkelSourceDirectories` workspace listing.
 
