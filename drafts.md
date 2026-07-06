@@ -2,7 +2,7 @@
 title: Drawing Board
 description: Share, discuss, and improve on drafts and technical notes of your ideas and projects.
 published: true
-date: 2026-07-05T04:38:04.251Z
+date: 2026-07-06T12:42:32.137Z
 tags: 
 editor: markdown
 dateCreated: 2025-07-30T20:15:11.746Z
@@ -25,6 +25,7 @@ dateCreated: 2025-07-30T20:15:11.746Z
 # Working Drafts
 
 * [Pipeline Max Design](pipeline_max_design): Codified design of the headless `.max` parser/writer — storage lifecycle, roundtrip invariants, known defects, extension rules
+* [Max Geometry Formats](max_geometry_formats): NeL Patch Edit serialization format, etc
 * [Trivia — The Karavan Ship Is a Biped](trivia_biped_ship): The ship's hover-wobble is a Character Studio walk cycle, and its hover height is the biped balance solver
 * [Water Volume Color](water_volume_color): Body color under the reflection, so colored water (Prime Roots sap) survives realtime planar reflections
 * [Procedural Tribe Camp Layout](/extended/procedural_tribe_camp_layout): Tribe camp layouting mechanism for implementing dynamic tribe behaviour.
