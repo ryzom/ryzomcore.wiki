@@ -26,3 +26,4 @@ dateCreated: 2019-11-24T12:02:36.186Z
 # See also
 
 * [Visual C++ 2008 build environment on Linux using Wine](./vs2008_linux_wine) — building the max9/max2010/max2012 toolchain (VC++ 8.0/9.0) under Wine on Linux
+* [Building ryzomcore's 3ds Max plugin (PluginMax) under Wine](./vs2008_wine_pluginmax_build) — driving the real CMake build (`WITH_NEL_MAXPLUGIN`) end-to-end through that toolchain

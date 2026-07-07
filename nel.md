@@ -85,6 +85,7 @@ The NeL developers work closely with product development teams to ensure that th
 * [Windows Compatibility Targets](windows_compatibility_targets)
 * [3ds Max Plugin Compatibility](plugin_max_compatibility)
 * [Visual C++ 2008 build environment on Linux using Wine](vs2008_linux_wine)
+* [Building ryzomcore's 3ds Max plugin (PluginMax) under Wine](vs2008_wine_pluginmax_build)
 * [Bumping the NeL version](version_bump)
 
 # See Also

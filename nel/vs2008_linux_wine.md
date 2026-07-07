@@ -98,7 +98,8 @@ Expect `0x1.555556p-2` (the hex bit pattern of `1.0f/3.0f`).
 - **`/Z7`, never `/Zi`.** `/Zi` spawns `mspdbsrv.exe` (the PDB server process), which is unreliable under Wine and hangs builds. `/Z7` embeds the debug info in the object files and never starts it. For probe harnesses just omit debug info entirely.
 - **`LINK : fatal error LNK1101: incorrect MSPDB80.DLL version`.** Not actually a DLL version mismatch (verified: `cl.exe /c` alone always succeeds; the DLLs can be internally consistent and still hit this) — it's `link.exe`'s use of `mspdb80.dll` for its own PDB-based incremental-link/debug bookkeeping breaking under Wine. Triggered by `/DEBUG` on the link line, which `/Z7` (or `/Zi`) adds implicitly even though `/Z7` needs no separate `.pdb`. Fix: pass `/link /DEBUG:NONE /INCREMENTAL:NO` — `/INCREMENTAL:NO` alone is not sufficient, `/DEBUG:NONE` is the switch that actually matters. Confirmed harmless to the object code: the resulting `.exe` still runs and produces correct output, `/Z7`'s debug info stays embedded in the `.obj` regardless of what the linker does with `/DEBUG`.
 - **`/Fe:name.exe` (colon-attached output name) silently miscompiles the filename** — under this Wine setup it writes to a file literally named `:name.exe` (leading colon), not `name.exe`. Use the older no-colon form `/Fename.exe` instead; only the output-filename switch is affected.
-- **Case sensitivity.** Windows-authored sources `#include <WinDef.h>` with arbitrary casing; the SDK tree copied onto a case-sensitive filesystem will miss them. Keeping the trees inside the prefix's `drive_c` and letting Wine do the path lookup handles most of it; stubborn cases want `ciopfs`/`casefold` or a lowercase-normalized copy of the include dirs.
+- **`cl : Command line error D8004 : '/FI' requires an argument`.** `/FI<path>` (force-include, e.g. CMake's PCH mechanism) is stricter than `/Fo<path>`/`/I<path>` about a glued value starting with `/` — the `translate_args` wrapper below handles bare tokens but needs a glued-prefix case to also cover this one.
+- **Case sensitivity.** Windows-authored sources `#include <WinDef.h>` with arbitrary casing, and — worse — vendor SDK headers sometimes `#include` *each other* with inconsistent casing (two different casings of the same file defeat `#pragma once`'s file-identity tracking, silently double-processing the header — `C2011: class type redefinition` is the symptom). `ciopfs` (case-insensitive FUSE overlay) looked like the fix but turned out to be broken on a stock Ubuntu 24.04 box (doesn't list *any* subdirectory, even space-free ones, in an isolated test) — a lowercase-alias symlink farm across the SDK trees is the practical fix; see [Building ryzomcore's 3ds Max plugin (PluginMax) under Wine](./vs2008_wine_pluginmax_build) for the script.
 - **Response files and long command lines** work fine (`cl @args.rsp`); prefer them over heroic shell quoting of `\`-ridden paths.
 - **Parallelism**: `cl /MP` works, but each `cl` is a Wine process — for the small probe harnesses this page targets, plain serial compiles are simpler and fast enough.
 
@@ -130,22 +131,27 @@ export LIB="$VS\\VC\\lib;$VS\\VC\\atlmfc\\lib;$SDK\\Lib"
 export WINEPATH="$VS\\VC\\bin;$VS\\Common7\\IDE"
 export WINEDEBUG=-all
 
-# Translate bare absolute Unix-path arguments to Windows form. MSVC's cl.exe/
+# Translate absolute Unix-path arguments to Windows form. MSVC's cl.exe/
 # link.exe treat a leading '/' as a switch marker, so an absolute Unix path
 # passed as a standalone token (e.g. the bare source file CMake's ABI-check
-# passes) gets misparsed as an unrecognized switch. Paths glued after a
-# recognized prefix (/Fo<path>, /I<path>, ...) are unaffected since cl.exe
-# only inspects the leading characters of the token for its prefix, not any
-# '/' that appears deeper in — so only leading-slash *whole* tokens that
-# exist on disk need conversion.
+# passes) gets misparsed as an unrecognized switch. Paths glued directly
+# after most recognized prefixes (/Fo<path>, /I<path>, ...) are unaffected
+# since cl.exe only inspects the leading characters of the token for its
+# prefix, not any '/' that appears deeper in - but /FI (force-include) is
+# stricter and rejects a glued value that itself starts with '/' ("/FI
+# requires an argument", confirmed empirically against CMake's PCH command
+# line) - so glued-prefix forms need the same translation as bare tokens,
+# just with the short alpha prefix preserved and only the path part (from
+# the second '/' onward) converted.
 translate_args() {
 	ARGS=()
 	for a in "$@"; do
 		case "$a" in
 			/*)
 				if [ -e "$a" ]; then
-					w=$(winepath -w "$a" 2>/dev/null)
-					ARGS+=("$w")
+					ARGS+=("$(winepath -w "$a" 2>/dev/null)")
+				elif [[ "$a" =~ ^(/[A-Za-z]{1,4})(/.*)$ ]] && [ -e "${BASH_REMATCH[2]}" ]; then
+					ARGS+=("${BASH_REMATCH[1]}$(winepath -w "${BASH_REMATCH[2]}" 2>/dev/null)")
 				else
 					ARGS+=("$a")
 				fi
@@ -166,7 +172,28 @@ translate_args "$@"
 exec wine "C:\\Program Files\\Microsoft Visual Studio 9.0\\VC\\bin\\cl.exe" "${ARGS[@]}"
 ```
 
-`winecl-link`, `winecl-lib`, `winecl-mt`, `winecl-rc` follow the identical pattern, pointing at `link.exe`/`lib.exe`/`mt.exe`/`RC.Exe` respectively (`mt.exe`/`RC.Exe` live under the Windows SDK `Bin/`, not `VC/bin/`). `winecl-link` additionally appends `/DEBUG:NONE /INCREMENTAL:NO` (see Traps above) after `"${ARGS[@]}"`.
+```sh
+# winecl-link
+#!/bin/bash
+. "$(dirname "$0")/winecl-env"
+translate_args "$@"
+# CMake's own `cmake -E vs_link_exe --manifests` helper unconditionally
+# appends /MANIFEST:EMBED,ID=1 for MSVC+Ninja regardless of target MSVC
+# version - that syntax postdates VS2008's link.exe (LNK1117 syntax
+# error). Manifest embedding doesn't matter for these CLI tool/plugin
+# builds, so strip it rather than fight CMake's helper or touch the
+# project's own (deliberately version-general) linker flags.
+FILTERED=()
+for a in "${ARGS[@]}"; do
+	case "$a" in
+		/MANIFEST:EMBED*) ;;
+		*) FILTERED+=("$a") ;;
+	esac
+done
+exec wine "C:\\Program Files\\Microsoft Visual Studio 9.0\\VC\\bin\\link.exe" "${FILTERED[@]}" /MANIFEST:NO /DEBUG:NONE /INCREMENTAL:NO
+```
+
+`winecl-lib`, `winecl-mt`, `winecl-rc` follow `winecl-cc`'s simple pattern, pointing at `lib.exe`/`mt.exe`/`RC.Exe` respectively (`mt.exe`/`RC.Exe` live under the Windows SDK `Bin/`, not `VC/bin/`).
 
 No `xvfb-run` needed for any of these — only the initial `wineboot -i`/`winetricks` setup needs a virtual display; plain compiler/linker invocations run fine without one.
 
@@ -230,7 +257,10 @@ wine ./hello.exe
 
 CMake's compiler-ID detection (`The C compiler identification is MSVC 15.0.30729.1`) and ABI detection both work transparently through the wrapper — no special-casing needed there, since `try_compile`'s marker-string check just inspects the compiled object, and only actually *running* a cross-compiled binary would need `CMAKE_CROSSCOMPILING_EMULATOR` (not set up here, not needed for configure/build).
 
-**Pointing this at the real ryzomcore build** (not yet attempted, next step): `nel/tools/3d/CMakeLists.txt` gates `plugin_max` on `WIN32 AND WITH_3D AND MFC_FOUND AND WITH_NEL_MAXPLUGIN AND MAXSDK_FOUND` — `WIN32` comes for free from `CMAKE_SYSTEM_NAME Windows` above, `WITH_3D` defaults `ON`, but `WITH_TOOLS` and `WITH_NEL_MAXPLUGIN` (both default `OFF`, see `CMakeModules/nel.cmake`) need `-DWITH_TOOLS=ON -DWITH_NEL_MAXPLUGIN=ON` explicitly. `Find3dsMaxSDK.cmake` looks under `$ENV{PROGRAMFILES}/Autodesk/3ds Max 2010 SDK/maxsdk` and `FindCustomMFC.cmake` looks under `${VC_DIR}/atlmfc` — both need the corresponding env vars set (`PROGRAMFILES`, `VC_DIR`) matching the Windows-side paths, the same way `tool/quick_start/configure_toolchains.py`'s `EnvSet` does for a real Windows build.
+> `CMAKE_FIND_ROOT_PATH_MODE_LIBRARY`/`_INCLUDE` are set to `ONLY` above, which is fine for this trivial standalone-probe example (no `find_package` calls to trip it), but is a real trap for anything using `Find*.cmake` modules: with `CMAKE_FIND_ROOT_PATH` empty (never set here), `ONLY` mode makes `find_path`/`find_library` find **nothing at all**, even with correct explicit `HINTS` — it only engages during a genuine `project()`-driven cross-compile, not in a bare `cmake -P` test, which made it easy to miss at first. [Building the real ryzomcore PluginMax target](./vs2008_wine_pluginmax_build) uses `NEVER` for all three instead.
+{.is-warning}
+
+**Pointing this at the real ryzomcore build**: see [Building ryzomcore's 3ds Max plugin (PluginMax) under Wine](./vs2008_wine_pluginmax_build) — verified end-to-end, covers the additional environment variables, the `VC_DIR` shadow-directory trick `FindMSVC.cmake` needs, the case-insensitivity symlink farm the Max SDK/Windows SDK/externals need, the exact CMake flags matching `tool/quick_start/configure_targets.py`'s real `PluginMax` spec, and two genuine upstream `CMakeModules/FindWindowsSDK.cmake` bugs found along the way.
 
 ### Troubleshooting
 

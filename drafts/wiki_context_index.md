@@ -164,6 +164,7 @@ nel/code_compatibility_target.md
 nel/windows_compatibility_targets.md
 nel/plugin_max_compatibility.md
 nel/vs2008_linux_wine.md
+nel/vs2008_wine_pluginmax_build.md
 nel/version_bump.md
 nel/repository_history.md
 nel/games.md
