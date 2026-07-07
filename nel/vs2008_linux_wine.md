@@ -14,31 +14,44 @@ dateCreated: 2026-07-07T00:00:00.000Z
 > **Why this exists:** the `~/pipeline_export` reference outputs were produced by 3ds Max 2010, a VS2008 x86 build (see the provenance note in the pipeline_max design document, §10i). Reproducing the reference exporter's float arithmetic bit-for-bit therefore means VS2008 x86 codegen. This environment is for building small **kernel probe harnesses** (decompose/normal/vertex-path kernels compiled with the same compiler, run under Wine, outputs compared against the headless x64 exporters) and, if ever needed, the `plugin_max` binaries themselves.
 {.is-info}
 
+### Install Wine itself
+
+Ubuntu's own repos are enough — no WineHQ PPA required. `wine` pulls in both `wine64` and `wine32:i386` (i.e. 32-bit support) automatically:
+
+```sh
+sudo dpkg --add-architecture i386   # skip if `dpkg --print-foreign-architectures` already lists i386
+sudo apt update
+sudo apt install -y wine winetricks xvfb
+```
+
+`xvfb` is needed on any box with no `$DISPLAY` (plain ssh, CI, tty-only session) — some Wine/winetricks component installers try to open a window even when silenced, and hang without a virtual display to open it on.
+
+> **The default `~/.wine` prefix defaults to 64-bit on a 64-bit host**, and there is no in-place conversion afterward (only delete-and-redo). If `~/.wine` doesn't exist yet, make sure the *first* `wine`/`wineboot` invocation ever run on the box sets `WINEARCH=win32` explicitly, even if you only ever intend to use the dedicated `vs2008` prefix below — e.g.:
+> ```sh
+> WINEARCH=win32 WINEDLLOVERRIDES="mscoree,mshtml=" xvfb-run -a wineboot -i
+> ```
+> Verify with `grep '#arch' ~/.wine/system.reg` — should read `#arch=win32`.
+{.is-warning}
+
 ### Create the Wine prefix
 
-Same conventions as the [Max 9 page](/graphics/max9_linux_wine): a dedicated **32-bit** prefix under `~/.local/share/wineprefixes/`.
+Same conventions as the [Max 9 page](/graphics/max9_linux_wine): a dedicated **32-bit** prefix under `~/.local/share/wineprefixes/`. Unlike `~/.wine`, Wine will not create missing parent directories for a custom `WINEPREFIX` — create the directory yourself first, or the first command below fails with `chdir to ... No such file or directory`.
+
+**Headless / scripted setup** — winetricks' unattended mode makes the whole prefix reproducible from a script. Every command sets its own env vars inline (`VAR=val command`) rather than `export`, so nothing persists to the shell — repeat the `WINEARCH`/`WINEPREFIX` pair on every command that touches this prefix:
 
 ```sh
-WINEARCH=win32 WINEPREFIX=~/.local/share/wineprefixes/vs2008/ winecfg
-WINEARCH=win32 WINEPREFIX=~/.local/share/wineprefixes/vs2008/ winetricks
+mkdir -p ~/.local/share/wineprefixes/vs2008/
+WINEARCH=win32 WINEPREFIX=~/.local/share/wineprefixes/vs2008/ WINEDLLOVERRIDES="mscoree,mshtml=" xvfb-run -a wineboot -i
+WINEARCH=win32 WINEPREFIX=~/.local/share/wineprefixes/vs2008/ xvfb-run -a winetricks -q vcrun2008 msxml6
 ```
 
-In Winetricks, *Install a Windows DLL or component*:
+Verify with `grep '#arch' ~/.local/share/wineprefixes/vs2008/system.reg` (expect `#arch=win32`), and confirm `vcrun2008`/`msxml6` landed: `ls ~/.local/share/wineprefixes/vs2008/drive_c/windows/system32/{msvcr90,msxml6}.dll`.
 
-- vcrun2008 (the CRT the produced binaries and the toolchain itself expect)
-- msxml6 (some SDK tools want it; harmless to have)
+A wall of `err:ole:StdMarshalImpl_MarshalInterface`/`err:mscoree:LoadLibraryShim ... registry key for installroot` noise during `wineboot -i` and the `vcrun2008` install is expected and harmless — RPC/OLE services and .NET detection aren't available in a minimal headless prefix, and neither is needed here.
 
-The .NET components are only needed if you attempt the full installer (below) — the toolchain itself does not use .NET.
+**Interactive alternative** (needs a display): drop the `xvfb-run -a`/`-q`/`WINEDLLOVERRIDES` and run `winecfg`/`winetricks` directly; in Winetricks, *Install a Windows DLL or component* → check `vcrun2008` (the CRT the produced binaries and the toolchain itself expect) and `msxml6` (some SDK tools want it; harmless to have). The .NET components are only needed if you attempt the full installer (below) — the toolchain itself does not use .NET.
 
-**Headless / scripted setup** — winetricks' unattended mode makes the whole prefix reproducible from a script:
-
-```sh
-export WINEARCH=win32 WINEPREFIX=~/.local/share/wineprefixes/vs2008/
-WINEDLLOVERRIDES="mscoree,mshtml=" wineboot -i   # init the prefix, skip Mono/Gecko prompts
-winetricks -q vcrun2008 msxml6
-```
-
-On a machine with no display at all (CI, plain ssh), wrap the winetricks call in `xvfb-run -a` — some component installers open a window even when silenced. `vcrun2008`/`msxml6` are reliable unattended; the `dotnet35` verb (Route B only) is slow and flaky under `-q`, one more reason to prefer Route A.
+`vcrun2008`/`msxml6` are reliable unattended either way; the `dotnet35` verb (Route B only) is slow and flaky under `-q`, one more reason to prefer Route A.
 
 ### Getting the toolchain into the prefix
 
