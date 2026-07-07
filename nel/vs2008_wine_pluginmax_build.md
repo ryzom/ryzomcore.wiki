@@ -246,6 +246,31 @@ ENDIF()
 
 A third apparent blocker — `error C2719: formal parameter with __declspec(align('16')) won't be aligned` on `std::vector<CBone>` (VS2008's STL takes `resize()`'s fill value by value, which 32-bit MSVC can't do for an SSE-aligned type; confirmed even a bare default-constructed `std::vector<AlignedType>` member triggers it, no specific call site needed) — turned out **not** to be a bug at all: `tool/quick_start/configure_targets.py` already forces `-DWITH_SSE2=OFF -DWITH_SSE3=OFF` for any x86 target, which makes `NL_ALIGN_SSE2` a no-op and sidesteps the whole class of issue. The fix was matching that existing convention, not patching NeL's alignment macros or the vendor STL.
 
+### The pipeline_max tools (no plugin) — x87 reference build
+
+The same toolchain (all of the setup above: archives, symlink farm, `VC_DIR` shadow, environment variables, toolchain file) also builds the standalone `pipeline_max` export tools — the `.max`-processing reimplementation that runs the Max export pipeline *without* 3ds Max. This became possible once those tools stopped depending on libgsf (a Linux-only OLE reader) and got a native cross-platform OLE backend. Building them under VS2008 gives an **x87 / no-SSE2 reference** matching the Max 2010 that produced the corpus's reference exports, which is the instrument for chasing the remaining float-precision residual (see the design doc's *§2b VS2008 x87 reference build* for the porting details, the two latent bugs it surfaced — an empty-`std::list` dereference caught by MSVC's checked iterators, and a `SuperClassId` static-initialization-order fiasco — and the measured precision improvement).
+
+Use a **separate build dir** next to the plugin one (both are full NeL builds under Wine — keep them; a clean rebuild is ~500 objects). The configure differs from the plugin spec by turning the plugin *off* and the tools + 3D + native OLE *on*; no Max SDK is needed:
+
+```sh
+cmake -G Ninja \
+  -DCMAKE_TOOLCHAIN_FILE=~/.local/share/wineprefixes/vs2008-toolchain.cmake \
+  -DWITH_SSE2=OFF -DWITH_SSE3=OFF \
+  -DWITH_EXTERNAL=OFF -DWITH_STLPORT=OFF -DWITH_NEL_TESTS=OFF -DWITH_TESTING=OFF -DWITH_STATIC=ON \
+  -DWITH_FFMPEG=OFF -DWITH_MSQUIC=OFF -DWITH_QT=OFF -DWITH_QT5=OFF -DWITH_QT6=OFF \
+  -DWITH_STATIC_LIBXML2=OFF -DWITH_STATIC_CURL=OFF -DCURL_NO_CURL_CMAKE=ON \
+  -DFINAL_VERSION=ON -DWITH_LUA51=OFF -DWITH_LUA53=ON -DWITH_MFC=ON \
+  -DWITH_DRIVER_DIRECT3D=OFF -DWITH_DRIVER_DSOUND=OFF -DWITH_DRIVER_XAUDIO2=OFF \
+  -DWITH_DRIVER_OPENGL=ON -DWITH_DRIVER_OPENGL3=ON -DWITH_DRIVER_OPENAL=OFF \
+  -DWITH_RYZOM_CLIENT=OFF -DWITH_RYZOM_SERVER=OFF -DWITH_RYZOM_TOOLS=OFF -DWITH_ASSIMP=OFF \
+  -DWITH_NEL_SAMPLES=OFF -DWITH_SNOWBALLS=OFF -DWITH_NELNS=OFF -DWITH_RYZOM=OFF \
+  -DWITH_NEL_MAXPLUGIN=OFF -DWITH_NEL_TOOLS=ON -DWITH_3D=ON \
+  -DWITH_PIPELINE_NATIVE_OLE=ON -DWITH_LIBGSF=OFF \
+  /path/to/ryzomcore
+```
+
+Targets are `.exe` (`ninja pipeline_max_export_zone.exe`, `…_export_shape.exe`, `pipeline_max_corpus_test.exe`, …). **Running** an exe needs the release external DLLs (libxml2/jpeg62/libpng16/zlib/freetype/…) from `2019q4_external_v90_x86/*/bin/` on its search path (copy them next to the exe) and Windows-form path arguments (`winepath -w`); a thin per-tool wrapper that does both lets the x64 corpus drivers (`zone_corpus.py`, etc.) drive the VS2008 binaries via `--bin`.
+
 ### See also
 
 * [Visual C++ 2008 build environment on Linux using Wine](./vs2008_linux_wine) — the base toolchain setup this page extends
