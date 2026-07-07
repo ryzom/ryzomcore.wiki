@@ -30,6 +30,16 @@ In Winetricks, *Install a Windows DLL or component*:
 
 The .NET components are only needed if you attempt the full installer (below) — the toolchain itself does not use .NET.
 
+**Headless / scripted setup** — winetricks' unattended mode makes the whole prefix reproducible from a script:
+
+```sh
+export WINEARCH=win32 WINEPREFIX=~/.local/share/wineprefixes/vs2008/
+WINEDLLOVERRIDES="mscoree,mshtml=" wineboot -i   # init the prefix, skip Mono/Gecko prompts
+winetricks -q vcrun2008 msxml6
+```
+
+On a machine with no display at all (CI, plain ssh), wrap the winetricks call in `xvfb-run -a` — some component installers open a window even when silenced. `vcrun2008`/`msxml6` are reliable unattended; the `dotnet35` verb (Route B only) is slow and flaky under `-q`, one more reason to prefer Route A.
+
 ### Getting the toolchain into the prefix
 
 **Route A — copy an existing install (recommended, and the route this page assumes).** The compiler does not need registry state; a working install tree is enough. From the existing local VS2008 install, copy into the prefix's `drive_c`:
