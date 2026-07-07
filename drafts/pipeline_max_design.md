@@ -17,9 +17,9 @@ Everything below was verified against the actual source (every `.cpp` and `.h` i
 
 # 1. Scope and dependencies
 
-- **Reads and writes 3ds Max `.max` files** without 3ds Max. The container is an OLE2 compound document, accessed through **libgsf** (`gsf_infile_msole_*` / `gsf_outfile_msole_*`). NeL's `NLMISC::IStream` is bridged onto gsf streams by `CStorageStream` (storage_stream.h/.cpp) — a thin seek/read/write adapter.
+- **Reads and writes 3ds Max `.max` files** without 3ds Max. The container is an OLE2 / MS-CFB (Compound File Binary Format) document, accessed through the library's **own self-contained reader/writer** (`storage_ole.h/.cpp`, §2a) — cross-platform, deterministic, no third-party dependency. A **libgsf**-backed backend is retained behind a compile-time switch (`WITH_PIPELINE_NATIVE_OLE`, default ON) purely for cross-validation. Streams are surfaced as raw byte vectors by `CStorageOleIn`/`CStorageOleOut`; `CStorageStream` (storage_stream.h/.cpp) is a plain in-memory `NLMISC::IStream` over those bytes (seek/read for parsing, growable back-patchable write buffer for serialization).
 - Target versions: Max 3 through Max 2010. `typedefs.h` defines the version constants (`Version3` = 0x2004 … `Version2010` = 0x2012). The corpus in `ryzomcore_graphics` spans this whole range; the format is essentially stable across them, with per-version variations inside individual classes (e.g. `CSceneImpl` gains a 12th reference after Max 3).
-- Compressed `.max` files exist (`gsf_input_uncompress` is noted in a comment in storage_stream.h) and are **not handled**. If the corpus contains any, they must be detected and either supported or explicitly skipped with a count — not silently failed.
+- Compressed `.max` files exist and are **not handled** by either backend. If the corpus contains any, they must be detected and either supported or explicitly skipped with a count — not silently failed. (The native reader rejects a non-CFB header cleanly via `CStorageOleIn::open` returning false.)
 - `derived_object.*`, `wsm_derived_object.*`, `storage_file.*` are **empty stubs** (constructor/destructor only). Placeholders, no design in them.
 
 # 2. Anatomy of a .max file
@@ -35,9 +35,33 @@ An OLE compound document with these streams, all of which must be preserved on r
 | `Config` | `CConfig` — partially typed (0x20a0 entry table, 0x2180 ConfigScript with its recursive "meta container" value format); many leaf ids known only as unlabeled ints/strings |
 | `VideoPostQueue` | generic `CStorageContainer` (raw pass-through) |
 | `\05SummaryInformation`, `\05DocumentSummaryInformation` | raw byte blobs, copied verbatim |
-| OLE class id (16 bytes) | read via `gsf_infile_msole_get_class_id`, must be written back via `gsf_outfile_msole_set_class_id` |
+| OLE class id (16 bytes) | the root-storage CLSID; read via `CStorageOleIn::getClassId`, written back via `CStorageOleOut::setClassId` (§2a) |
 
-**The roundtrip unit is the stream, not the file.** libgsf will not reproduce Max's OLE sector layout, so whole-file byte comparison is meaningless; per-stream byte comparison is the invariant. The `Scene` stream's single top-level chunk id doubles as the **file version** (`CScene::version()` asserts exactly one chunk and returns its id).
+**The roundtrip unit is the stream, not the file.** Neither backend reproduces Max's exact OLE sector layout, so whole-file byte comparison is meaningless; per-stream byte comparison is the invariant. The `Scene` stream's single top-level chunk id doubles as the **file version** (`CScene::version()` asserts exactly one chunk and returns its id).
+
+# 2a. The OLE/CFB container backend — native + libgsf (2026-07-07)
+
+The container layer (the MS-CFB / OLE2 structured-storage envelope holding the streams above) has its own self-contained implementation, `storage_ole.h/.cpp` — **the default, and the only one built by default**. libgsf, which the 2012 code used, only builds sensibly on Linux and drags in glib/gobject; rolling our own makes the whole library cross-platform, dependency-free, and deterministic (identical output bytes on any host), which is the point.
+
+**The facade** (`storage_ole.h`) is backend-agnostic and byte-vector based; nothing above it knows which backend is compiled in:
+
+- `CStorageOleIn` — `open(path)`, `getClassId(uint8[16])`, `hasStream(name)`, `readStream(name, bytes)`, `streamNames()`. Reads a whole root-level stream into a byte vector.
+- `CStorageOleOut` — `setClassId`, `addStream(name, bytes)` / `addStreamSwap`, `write(path)`. Accumulates the root-level streams and assembles the container in one shot.
+
+`CStorageStream` was rewritten from a gsf adapter into a plain in-memory `NLMISC::IStream`: read mode over an external buffer (the bytes from `readStream`), write mode into a growable internal buffer. The write buffer supports the seek-back-then-restore that `CStorageChunks::leaveChunk` needs to back-patch chunk sizes (the reason the old harness routed container serialization through `COFile` temp files — `NLMISC::CMemStream` can't seek past its write position; the OLE layer no longer needs that workaround, though the T2 harness still uses it for its own container round-trips, see §9). So the usage pattern everywhere is: `readStream(name, bytes)` → `CStorageStream ss(bytes)` → `container.serial(ss)` (read); `CStorageStream ss; container.serial(ss); ss.swapBuffer(bytes)` → `out.addStream(name, bytes)` (write).
+
+**The compile-time switch** is the CMake option `WITH_PIPELINE_NATIVE_OLE` (default ON), which defines `NL_PIPELINE_NATIVE_OLE` on the `pipeline_max` library only — `storage_ole.cpp` compiles the native path (`#ifdef`) and needs no external library; OFF compiles the libgsf path and requires libgsf + glib/gobject. **Every tool uses only the facade** and is backend-agnostic — libgsf is now contained entirely inside `pipeline_max` (a private dependency when the switch is off), never linked by the tools. `nel/tools/3d/CMakeLists.txt` builds the pipeline subtree when `WITH_PIPELINE_NATIVE_OLE OR WITH_LIBGSF`.
+
+**Native format handled.** MS-CFB per [MS-CFB]; all fields little-endian by explicit byte access (host-endian-independent):
+
+- **Reader** — accepts both v3 (512-byte sectors) and v4 (4096-byte sectors); the whole modern corpus is v4. Parses the header, the DIFAT → FAT chain, the directory (walking the root storage's red-black child tree in-order to enumerate root-level streams), the mini-FAT and mini-stream. A stream `< MiniStreamCutoff` (4096) is read from the mini-stream via the mini-FAT, otherwise from the big-sector FAT chain; sector `s` is at file offset `SectorSize·(s+1)`. Chain-walks are bounded to guard against malformed files.
+- **Writer** — emits v4 with a fixed, deterministic sector layout: big-stream data, then the mini-stream container, mini-FAT, directory, FAT, and DIFAT (the last only when > 109 FAT sectors are needed — rare at 4096-byte sectors). The directory is a name-sorted balanced tree (CFB key order: shorter names first, then case-insensitive by UTF-16 code unit); the root-storage CLSID carries the .max class id. Streams `< 4096` bytes go to the mini-stream, the rest to big sectors. It does **not** reproduce Max's physical layout (nothing does), but every stream's content is byte-for-byte preserved — which is the only invariant that matters (per-stream, §2).
+
+**Validation** (both backends built; cross-checked with a probe that hashes each stream's bytes + the class id, and with the corpus tester):
+
+- **Native reader ≡ libgsf reader**, per stream: byte-identical class id, stream set, and per-stream content across broad corpus samples (a 300-file general spread + 241 files covering ligo landscape, the smallest files, and the largest — including a 146 MB `zonematerial` — with 0 mismatches).
+- **Native writer** round-trip: 300 files read → written by the native writer → re-read by **both** the native reader and libgsf, every stream + class id byte-identical (exercises the mini-stream path via the 70-byte `\05DocumentSummaryInformation`, big streams, and the class id; libgsf reading our output confirms the file is spec-valid).
+- **End-to-end**: the corpus tester's T1 (structural roundtrip) and T2 (parse→build roundtrip) pass 500/500 on a native build, `--modify-save-test` (which exercises the writer through the whole scene-graph edit → whole-`.max` write → reload path) clean, and the `pipeline_max_export_skel` / `_export_zone --ligo` outputs are byte-identical whether the tool was built against the native or the libgsf backend (as they must be — the reader delivers identical stream bytes, so everything downstream is identical).
 
 # 3. Chunk layer — `CStorageChunks`
 
