@@ -87,13 +87,17 @@ Smoke test:
 
 ```sh
 printf '#include <stdio.h>\nint main(){printf("%%a\\n", 1.0f/3.0f);return 0;}\n' > /tmp/t.c
-winecl /nologo /O2 /Z7 /Fe:t.exe t.c   # run from the source directory
+winecl /nologo /O2 /Z7 /Fet.exe t.c /link /DEBUG:NONE /INCREMENTAL:NO   # run from the source directory
 wine t.exe
 ```
+
+Expect `0x1.555556p-2` (the hex bit pattern of `1.0f/3.0f`).
 
 ### Traps
 
 - **`/Z7`, never `/Zi`.** `/Zi` spawns `mspdbsrv.exe` (the PDB server process), which is unreliable under Wine and hangs builds. `/Z7` embeds the debug info in the object files and never starts it. For probe harnesses just omit debug info entirely.
+- **`LINK : fatal error LNK1101: incorrect MSPDB80.DLL version`.** Not actually a DLL version mismatch (verified: `cl.exe /c` alone always succeeds; the DLLs can be internally consistent and still hit this) — it's `link.exe`'s use of `mspdb80.dll` for its own PDB-based incremental-link/debug bookkeeping breaking under Wine. Triggered by `/DEBUG` on the link line, which `/Z7` (or `/Zi`) adds implicitly even though `/Z7` needs no separate `.pdb`. Fix: pass `/link /DEBUG:NONE /INCREMENTAL:NO` — `/INCREMENTAL:NO` alone is not sufficient, `/DEBUG:NONE` is the switch that actually matters. Confirmed harmless to the object code: the resulting `.exe` still runs and produces correct output, `/Z7`'s debug info stays embedded in the `.obj` regardless of what the linker does with `/DEBUG`.
+- **`/Fe:name.exe` (colon-attached output name) silently miscompiles the filename** — under this Wine setup it writes to a file literally named `:name.exe` (leading colon), not `name.exe`. Use the older no-colon form `/Fename.exe` instead; only the output-filename switch is affected.
 - **Case sensitivity.** Windows-authored sources `#include <WinDef.h>` with arbitrary casing; the SDK tree copied onto a case-sensitive filesystem will miss them. Keeping the trees inside the prefix's `drive_c` and letting Wine do the path lookup handles most of it; stubborn cases want `ciopfs`/`casefold` or a lowercase-normalized copy of the include dirs.
 - **Response files and long command lines** work fine (`cl @args.rsp`); prefer them over heroic shell quoting of `\`-ridden paths.
 - **Parallelism**: `cl /MP` works, but each `cl` is a Wine process — for the small probe harnesses this page targets, plain serial compiles are simpler and fast enough.
