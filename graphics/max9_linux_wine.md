@@ -14,6 +14,9 @@ dateCreated: 2019-11-25T02:32:01.574Z
 > All the original assets in the Ryzom Core graphics repository are currently guaranteed to work with 3ds Max 9.
 {.is-info}
 
+> Looking to build the VS2008/VS2005 command-line toolchain itself (`cl.exe`/`link.exe`) instead of installing Max, e.g. for `plugin_max` builds or pipeline_max reference-arithmetic probes? See [Visual C++ 2008 build environment on Linux using Wine](/nel/vs2008_linux_wine).
+{.is-info}
+
 ### Create the Wine Prefix
 
 First you will want to create a prefix for 3ds Max. It should be a 32bit prefix. You can create it by running this on the command-line:

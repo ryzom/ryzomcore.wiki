@@ -8,7 +8,7 @@ editor: markdown
 dateCreated: 2026-07-07T00:00:00.000Z
 ---
 
-> Companion page to [3ds Max 9 on Linux using Wine](./max9_linux_wine), which covers the usual prefix conventions. This page covers the **command-line toolchain only** (`cl.exe`, `link.exe`, `lib.exe`, `nmake.exe`) — not the Visual Studio IDE, which is not worth fighting under Wine.
+> Companion page to [3ds Max 9 on Linux using Wine](/graphics/max9_linux_wine), which covers the usual prefix conventions. This page covers the **command-line toolchain only** (`cl.exe`, `link.exe`, `lib.exe`, `nmake.exe`) — not the Visual Studio IDE, which is not worth fighting under Wine.
 {.is-info}
 
 > **Why this exists:** the `~/pipeline_export` reference outputs were produced by 3ds Max 2010, a VS2008 x86 build (see the provenance note in the pipeline_max design document, §10i). Reproducing the reference exporter's float arithmetic bit-for-bit therefore means VS2008 x86 codegen. This environment is for building small **kernel probe harnesses** (decompose/normal/vertex-path kernels compiled with the same compiler, run under Wine, outputs compared against the headless x64 exporters) and, if ever needed, the `plugin_max` binaries themselves.
@@ -16,7 +16,7 @@ dateCreated: 2026-07-07T00:00:00.000Z
 
 ### Create the Wine prefix
 
-Same conventions as the [Max 9 page](./max9_linux_wine): a dedicated **32-bit** prefix under `~/.local/share/wineprefixes/`.
+Same conventions as the [Max 9 page](/graphics/max9_linux_wine): a dedicated **32-bit** prefix under `~/.local/share/wineprefixes/`.
 
 ```sh
 WINEARCH=win32 WINEPREFIX=~/.local/share/wineprefixes/vs2008/ winecfg
@@ -110,3 +110,9 @@ Mixed `mspdb*` DLL versions between `VC/bin` and `Common7/IDE` (e.g. trees copie
 #### LNK1104: cannot open file 'kernel32.lib'
 
 `LIB` doesn't reach the Windows SDK `Lib` directory — the VC `lib` directory alone only has the CRT.
+
+### See also
+
+* [Pipeline Max — Design and Coherency Contract](/drafts/pipeline_max_design), §10i for the provenance note this environment exists to address
+* [NeL 3ds Max Plugins](./plugin_max_compatibility) — compatibility table showing which Visual C++ version each plugin build targets
+* [3ds Max 9 on Linux using Wine](/graphics/max9_linux_wine) — the companion page for the Max 9 trial install and general Wine prefix conventions

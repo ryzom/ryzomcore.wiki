@@ -163,6 +163,7 @@ nel/coding_conventions.md
 nel/code_compatibility_target.md
 nel/windows_compatibility_targets.md
 nel/plugin_max_compatibility.md
+nel/vs2008_linux_wine.md
 nel/version_bump.md
 nel/repository_history.md
 nel/games.md
@@ -209,7 +210,6 @@ graphics/ovqt/particle_editor.md
 graphics/add_craftable_equipment.md
 graphics/convert_stdmtl.md
 graphics/max9_linux_wine.md
-graphics/vs2008_linux_wine.md
 ```
 
 ## Landscape
