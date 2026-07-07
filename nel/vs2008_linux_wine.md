@@ -114,6 +114,124 @@ To match the Max 2010-era plugin codegen, compile probes the way the plugin was 
 
 `decomp_affine` and the other `decomp.h`/`geom` utilities are **exports of Max's own `geom.dll`** (import library `geom.lib` in the Max 2010 SDK) — they are Autodesk-compiled code, not headers, which is exactly why no recompilation on the Linux side can reproduce their bits. A probe exe that links `geom.lib` and sits next to Max 2010's `geom.dll` (plus its direct dependencies; check with `winedump -j import geom.dll`) runs the *actual* reference decompose. That is the scoped experiment for the DefaultRotQuat/Scale byte-identity question (design doc §10i). Deeper Max internals (`Mesh::buildRenderNormals` in `mesh.dll`) pull progressively more of the Max runtime as dependencies — feasibility drops fast; the angle-weighted replication in `pipeline_max_export_shape` plus its 1e-4 verdict tier is the accepted answer there.
 
+### Driving the compiler from native Linux CMake + Ninja
+
+Verified end-to-end (2026-07-07): CMake's Ninja generator can drive this Wine-hosted `cl.exe`/`link.exe` directly — `cmake -G Ninja` configures, `ninja` builds, and the resulting `.exe` runs under `wine` and produces correct output, no manual `winecl` invocation needed. Four Wine-specific issues had to be worked around, on top of the raw-invocation traps above; all four are baked into the toolchain file and wrapper scripts below rather than left as manual steps.
+
+**Wrapper scripts** — `~/bin/wine-vs2008/winecl-{cc,link,lib,mt,rc}`, sharing `~/bin/wine-vs2008/winecl-env`:
+
+```sh
+# winecl-env (sourced by the others)
+export WINEPREFIX=~/.local/share/wineprefixes/vs2008/
+VS='C:\Program Files\Microsoft Visual Studio 9.0'
+SDK='C:\Program Files\Microsoft SDKs\Windows\v6.0A'
+export INCLUDE="$VS\\VC\\include;$VS\\VC\\atlmfc\\include;$SDK\\Include"
+export LIB="$VS\\VC\\lib;$VS\\VC\\atlmfc\\lib;$SDK\\Lib"
+export WINEPATH="$VS\\VC\\bin;$VS\\Common7\\IDE"
+export WINEDEBUG=-all
+
+# Translate bare absolute Unix-path arguments to Windows form. MSVC's cl.exe/
+# link.exe treat a leading '/' as a switch marker, so an absolute Unix path
+# passed as a standalone token (e.g. the bare source file CMake's ABI-check
+# passes) gets misparsed as an unrecognized switch. Paths glued after a
+# recognized prefix (/Fo<path>, /I<path>, ...) are unaffected since cl.exe
+# only inspects the leading characters of the token for its prefix, not any
+# '/' that appears deeper in — so only leading-slash *whole* tokens that
+# exist on disk need conversion.
+translate_args() {
+	ARGS=()
+	for a in "$@"; do
+		case "$a" in
+			/*)
+				if [ -e "$a" ]; then
+					w=$(winepath -w "$a" 2>/dev/null)
+					ARGS+=("$w")
+				else
+					ARGS+=("$a")
+				fi
+				;;
+			*)
+				ARGS+=("$a")
+				;;
+		esac
+	done
+}
+```
+
+```sh
+# winecl-cc
+#!/bin/bash
+. "$(dirname "$0")/winecl-env"
+translate_args "$@"
+exec wine "C:\\Program Files\\Microsoft Visual Studio 9.0\\VC\\bin\\cl.exe" "${ARGS[@]}"
+```
+
+`winecl-link`, `winecl-lib`, `winecl-mt`, `winecl-rc` follow the identical pattern, pointing at `link.exe`/`lib.exe`/`mt.exe`/`RC.Exe` respectively (`mt.exe`/`RC.Exe` live under the Windows SDK `Bin/`, not `VC/bin/`). `winecl-link` additionally appends `/DEBUG:NONE /INCREMENTAL:NO` (see Traps above) after `"${ARGS[@]}"`.
+
+No `xvfb-run` needed for any of these — only the initial `wineboot -i`/`winetricks` setup needs a virtual display; plain compiler/linker invocations run fine without one.
+
+**Toolchain file** — `~/.local/share/wineprefixes/vs2008-toolchain.cmake`:
+
+```cmake
+set(CMAKE_SYSTEM_NAME Windows)
+set(CMAKE_SYSTEM_PROCESSOR x86)
+
+set(CMAKE_C_COMPILER   $ENV{HOME}/bin/wine-vs2008/winecl-cc)
+set(CMAKE_CXX_COMPILER $ENV{HOME}/bin/wine-vs2008/winecl-cc)
+set(CMAKE_LINKER       $ENV{HOME}/bin/wine-vs2008/winecl-link)
+set(CMAKE_AR           $ENV{HOME}/bin/wine-vs2008/winecl-lib)
+set(CMAKE_MT           $ENV{HOME}/bin/wine-vs2008/winecl-mt)
+set(CMAKE_RC_COMPILER  $ENV{HOME}/bin/wine-vs2008/winecl-rc)
+
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+
+# /Zi triggers cl.exe's own PDB-writing path via mspdb80.dll, which is
+# broken under Wine (C1902 at compile time, LNK1101 at link time) - not a
+# DLL version mismatch. CMake's default MSVC flags always include /Zi for
+# Debug/RelWithDebInfo, even for the plain "does this compiler work"
+# sanity check run before CMAKE_BUILD_TYPE is consulted. The toolchain
+# file runs before Platform/Windows-MSVC.cmake sets the
+# CMAKE_*_FLAGS_<CONFIG>_INIT defaults, so patching those here is a no-op
+# - instead force the final CACHE entries directly (with FORCE), so the
+# platform module's later non-FORCE `set(... CACHE ...)` becomes a no-op
+# and our /Z7 value sticks.
+#
+# /MDd (default Debug CRT) needs msvcr90d.dll/msvcp90d.dll, which live in
+# the toolchain archive's VC/redist/Debug_NonRedist/ but aren't installed
+# to system32 (only the release CRT is, via winetricks vcrun2008) -
+# running an /MDd binary fails silently (exit 53, no output). /MD is also
+# the semantically correct choice regardless: Max's own exporters were
+# Release builds.
+set(CMAKE_C_FLAGS_DEBUG "/MD /Z7 /Ob0 /Od /RTC1" CACHE STRING "" FORCE)
+set(CMAKE_CXX_FLAGS_DEBUG "/MD /Z7 /Ob0 /Od /RTC1" CACHE STRING "" FORCE)
+set(CMAKE_C_FLAGS_RELWITHDEBINFO "/MD /Z7 /O2 /Ob1 /DNDEBUG" CACHE STRING "" FORCE)
+set(CMAKE_CXX_FLAGS_RELWITHDEBINFO "/MD /Z7 /O2 /Ob1 /DNDEBUG" CACHE STRING "" FORCE)
+
+# Manifest embedding goes through mt.exe's /notify_update incremental
+# contract, which signals via specific exit codes CMake expects - our
+# wine-wrapped mt.exe doesn't reproduce that contract and the merge step
+# fails (separately from the /Zi issue above). Irrelevant for CLI
+# tool/probe binaries anyway - disable it outright rather than debug
+# mt.exe's exit-code semantics under Wine.
+set(CMAKE_EXE_LINKER_FLAGS_INIT "/MANIFEST:NO")
+set(CMAKE_SHARED_LINKER_FLAGS_INIT "/MANIFEST:NO")
+set(CMAKE_MODULE_LINKER_FLAGS_INIT "/MANIFEST:NO")
+```
+
+Usage, on any trivial `CMakeLists.txt` + Ninja generator:
+
+```sh
+cmake -G Ninja -DCMAKE_TOOLCHAIN_FILE=~/.local/share/wineprefixes/vs2008-toolchain.cmake /path/to/src
+ninja
+wine ./hello.exe
+```
+
+CMake's compiler-ID detection (`The C compiler identification is MSVC 15.0.30729.1`) and ABI detection both work transparently through the wrapper — no special-casing needed there, since `try_compile`'s marker-string check just inspects the compiled object, and only actually *running* a cross-compiled binary would need `CMAKE_CROSSCOMPILING_EMULATOR` (not set up here, not needed for configure/build).
+
+**Pointing this at the real ryzomcore build** (not yet attempted, next step): `nel/tools/3d/CMakeLists.txt` gates `plugin_max` on `WIN32 AND WITH_3D AND MFC_FOUND AND WITH_NEL_MAXPLUGIN AND MAXSDK_FOUND` — `WIN32` comes for free from `CMAKE_SYSTEM_NAME Windows` above, `WITH_3D` defaults `ON`, but `WITH_TOOLS` and `WITH_NEL_MAXPLUGIN` (both default `OFF`, see `CMakeModules/nel.cmake`) need `-DWITH_TOOLS=ON -DWITH_NEL_MAXPLUGIN=ON` explicitly. `Find3dsMaxSDK.cmake` looks under `$ENV{PROGRAMFILES}/Autodesk/3ds Max 2010 SDK/maxsdk` and `FindCustomMFC.cmake` looks under `${VC_DIR}/atlmfc` — both need the corresponding env vars set (`PROGRAMFILES`, `VC_DIR`) matching the Windows-side paths, the same way `tool/quick_start/configure_toolchains.py`'s `EnvSet` does for a real Windows build.
+
 ### Troubleshooting
 
 #### cl.exe exits immediately with no output
