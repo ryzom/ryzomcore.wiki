@@ -33,7 +33,8 @@ dateCreated: 2026-07-06T12:44:41.047Z
 | Part F (Editable Mesh stream) | 0x3001 (+0x2845/6/7), {0x3003+0x3004}×n, 0x3002, 0x4020–0x403B | the known-unknown sequence `UPDATE1::CEditableMesh::parse` drains (`update1/editable_mesh.cpp`) |
 | Part F `<TriObject base mesh data>` (Mesh) | TriObject ids 0x0901–0x0904 (noted, unclaimed) + 0x0900/0x08FE (tri buffers: 0x0914 vertices / 0x0912 faces / 0x0916+0x0918, 0x0938+0x0942) | same as above |
 | Parts D, E, G, H (Poly Select / Edit Poly / Edit Normals / paint) | modifier scene classes | untyped pass-through (registered unknown superclasses) |
-| Part I (materials/texmaps) | material scene classes | untyped pass-through — the `builtin` material stubs are empty and unregistered; forward reference for design-doc milestone §12.5 (g) |
+| Part I (materials/texmaps) | material scene classes | **typed** — `CParamBlock2`/`CMtlBase`/`CMultiMtl` (`pipeline_max/builtin/`) since the §10j/§10k design-doc sessions; see design doc §10j for the decode |
+| Part J (Biped system object) | the 0x9155 `Biped` scene object's structure/pose/keytrack chunks | untyped pass-through in `pipeline_max` proper (registered as an unknown-Object fallback); read-only typed access lives in `pipeline_max_export_common/biped_rig.{h,cpp}` and `pipeline_max_export_anim/biped_anim.{h,cpp}`, which peek the chunks by id without claiming them (so raw bytes stay authoritative and roundtrip is unaffected by construction) — same discipline as `CMtlBase::decodeName`, just not yet promoted to a `CSceneClass` subtype |
 
 ---
 
@@ -608,3 +609,78 @@ Discriminators: no 0x4003 ⇒ oldest layout; no 0x4005 ⇒ old dense-array layou
 | 0x4000 | universal material header **and** composite-map legacy header |
 | 0x5000 | std-material flags / vertex-color use-UVW |
 | 0x5002 | std-material map bitmask / texmap-container obsolete marker |
+
+---
+
+## PART J — Biped system object (character studio)
+
+**Provenance — different from every other part above.** Autodesk character studio (`biped.dlc` / `physique.dlm`) is a third-party plugin; no source is available at all, in-tree or otherwise. Everything below comes from black-box corpus analysis (169 biped skeleton files + 4452 biped anim files) cross-validated against direct-reference `.skel`/`.anim` exports, plus targeted Max 9 differential datasets (`biped_dataset_gen.ms`/`biped_anim_dataset*_gen.ms` — one structural param or one figure/animation edit per generated file, with `biped.getTransform` world-space ground truth logged per bone). Treat every row as "reproduces the corpus to the stated tolerance", not "read from a spec" — the §12.2 corpus-gate discipline applies at least as strictly here as anywhere else in this document. The full derivation narrative (how each row was found, what was tried and ruled out) lives in [Pipeline Max Design](./pipeline_max_design) §10 and §10c–§10l; this Part is the condensed chunk-map reference, kept in sync with it.
+
+**Scope.** The `Biped` scene object, ClassId `{0x9155, 0}`, superclass `0x60` (Object) — the root of a character-studio rig, one per biped skeleton (two for the rare multi-biped file, e.g. `tr_mo_kitin_queen`). Every non-COM biped bone's TM controller is a separate scene object, `BipDriven Control` (`{0x9154, 0}`, **typed** as `BIPED::CBipedDriven` — see design doc §7), which stores only a `(bone_id, link_index)` pair (chunk 0x0200) identifying which slot of the system object's tables drives that bone; the actual pose data lives entirely on the system object below. All streams here are **DISPATCH** (the object carries thousands of chunks — undo buffers, UI state, per-key IK pivot arrays, etc. — the vast majority still unidentified and riding raw pass-through; the ids below are the ones a consumer needs).
+
+### J.1 Identity and version markers
+
+| ID | Kind | Payload | Meaning |
+|---|---|---|---|
+| 0x0104 | data, Y-up 4×4 | `float32[16]` | Base (figure-mode) COM world matrix. Translation converted gives Bip01's world position ≈ `(0,0,height)`. |
+| 0x0107 | data | 2× `int32` | Plugin build-id pair; constant `(15780518, 12779458)` across the whole corpus — a coarse "same compiled version" fingerprint, not itself load-bearing. |
+| 0x0115 | data `int32` | figure-version marker | **3** on every legacy corpus file (authored in Max 3, upgraded through Max 9+); **0** on figures created fresh in a modern Max (all differential-dataset files, and exactly one corpus rig, `tr_mo_kitin_queen`). Gates which of the two decode conventions in J.3/J.4 applies — see design-doc §10e for the full fresh-vs-legacy rule set and the one known mixed-staleness file. |
+| 0x0100 | data, `SetNumLinks` table | ints keyed by role | Per-chain link counts: `[8]`=spine, `[9]`=tail, `[17]`=pony1, `[22]`=nFingers, … (partially mapped; only the slots actually consumed are pinned). |
+
+### J.2 Structural (figure/bind-pose) records
+
+One record per chain, holding the rig's *authored* dimensions and default local pose — evaluated once (figure time), not per animation frame. Y-up throughout (position conversion `(x,y,z) → (x,−z,y)`; rotation basis change via `C = Rx(+90°)`, see design doc §10 item 1).
+
+| ID | Chain | Layout |
+|---|---|---|
+| 0x000b | spine | `[0]`=?, `[1..n]` per-link lengths, trailing 4×4 base-attach matrix (`n = floatCount − 17`) |
+| 0x000d | pelvis | `[0..1]`=?, trailing 4×4 (identity on legacy files; fresh-format files carry the last-spine-link→neck attach offset in its translation, see design doc §10e) |
+| 0x000e | tail | same shape as spine |
+| 0x0013 / 0x0014 | pony1 / pony2 | same shape as spine (2-link chains) |
+| 0x000f | leg | per-side half (right first, see J.4): `[0..9]` params (`[1]`=thigh side-offset, pelvis-frame `(0,0,±v)`), `[10]`=nToes, then per toe `[nLinks][4×4 matrix][nLinks lengths]` |
+| 0x0010 | arm | per-side half: `[0..15]` params (`[7]`=clavicle angle, `[9,8,10]`=clavicle offset `(x,y,z)` in the last-spine-link frame — x/y are 0 on humanoids, nonzero on monster rigs), `[16]`=nFingers, then per finger `[nLinks][4×4][lengths]` |
+| 0x0064 | head | `[0..3]` head quat (pelvis-relative, identity component order), `[7]`=neck angle count, `[8..]` neck per-link angle triples (stale/copy — see 0x0065 below) |
+| 0x0065 | neck (authoritative) | `[0]`=int count of angle floats (3/link), `[1..count]`=`(a1,a2,a3)` triples, trailing 4×4 base-attach matrix. Supersedes the 0x0064 copy, which goes stale on ~28% of the corpus. |
+| 0x006c | COM | `[4..6]`=COM position (Y-up), `[8..11]`=COM world quat (Y-up; NeL convention = `(−x, z, −y, w)` — **not** always the canonical −90°Z humanoid pose, e.g. `tr_mo_balduse`) |
+| 0x0067 / 0x0068 / 0x006d / 0x006e | spine / tail / pony1 / pony2 per-link angles | `[0]`=int count, then `(a1,a2,a3)` per link — feeds the same `R = Rx(a3)·Rz(−a1)·Ry(a2)` composition as the animated angle channels (J.4) |
+| 0x0258–0x0261 | snapshot bank | byte-mirrors of 0x0064..0x006d (a second, redundant copy Max keeps for its own undo/UI use — not consumed) |
+
+Chain-base conversions (corpus-validated): spine/tail/pony matrices use rows-as-NeL-IJK directly with local pos `(m13, m12, −m14)`; toe-base matrices additionally z-flip the quat `(x,y,−z,−w)` with pos `(m12, m13, −m14)`. Right-side toe/finger bases in the *legacy* format are NOT the mirror of the left half's own matrices — the right half uses a distinct, still-unrecovered basis, so the legacy decode reads the left half only and mirrors it (see design doc §10 "era-divergence warning"); the *fresh*-format convention is the opposite (right half authoritative for toe rotation — §10e).
+
+### J.3 Animation keytracks
+
+Per-bone/chain animation lives in a **separate chunk pair per track** (data + time), all direct children of the system object, values in the SAME per-chain record shape as J.2's structural halves (so J.2's field offsets and J.3's animated-channel offsets are the same layout, just one is a static default and the other a keyed channel). All ORDERED within a pair (time chunk's record count must equal the data chunk's).
+
+| Data / time IDs | Track | Data record (floats) |
+|---|---|---|
+| 0x012c / 0x012d | horizontal (COM xy) | header 1; record 10, position Y-up `(x, y↑, z↑)` at `[0..2]` |
+| 0x012e / 0x012f | turn (COM yaw) | header 3; record 13, quat Y-up Max-convention at `[4..7]` |
+| 0x0130 / 0x0131 | vertical (COM z) | **two banks** (header 1 + count×13 each — a legacy double-buffer quirk); z at `[2]` |
+| 0x0132 / 0x0133 | pelvis | header 3; record 7, quat at `[0..3]` |
+| 0x0134/0x0135, 0x0136/0x0137 | R arm, L arm | header 4; record 110 (right side stored first — see J.4) |
+| 0x0138/0x0139, 0x013a/0x013b | R leg, L leg | header 4; record 110 (+2 floats per leg link beyond 3, i.e. 4-link "horse" legs shift every offset past the hinge by 2) |
+| 0x013c / 0x013d | spine | header 4; record `1+n`: `[0]`=n (int), n angle floats (3/link) |
+| 0x013e / 0x013f | head | header 3; record 12: head quat `[0..3]`, zeros, `[7]`=neck-angle count, angles at `[8..]` |
+| 0x0142 / 0x0143 | tail | like spine; TIME records are 26 dwords (per-link TCB parameter sets, not just one) |
+| 0x0147 / 0x0148 | pony1 | like spine (2-link) |
+| 0x0149 / 0x014a | pony2 | like pony1 |
+
+Time-chunk record (10 dwords, after a 7-dword header `count, ?, ?, ?, ?, trackType≈nLinks, ?`): `(time_ticks, index, p0..p4, tens, cont, bias)`. TCB params are stored in **Max UI units** (0..50, default 25 = neutral) at a fixed slot order **`(easeTo, easeFrom, tension, bias, continuity)`** — bias before continuity; this order is easy to get backwards since every corpus key sits at the 25 defaults and both orders look identical until a differential-dataset case (`a_tcb_cont0`/`a_tcb_bias0`) forces the two apart.
+
+Limb animation record (110 floats/side, right half first): `[0]` hinge angle (elbow/knee, local `Rz(a−π)`; horse-ankle at `[1]`, `Rz(a)` as-is), `[2..5]` upper-segment quat (own-half convention, see J.4), `[9]`/`[10]` clavicle `(Δa, Δb)` delta added to the J.2 figure values (arms only), `[12]` IK blend `0..1` (`0`=pure FK, `1`=fully IK-solved; see the open item below), `[14..16]`+1 end-effector position, body/COM-relative Y-up, `[18..20]`+1 end-effector position, WORLD Y-up, `[28..31]` foot/hand quat, `[46+10k..49+10k]` finger/toe chain k's base delta quat, `[54+10k]`/`[55+10k]` that chain's non-base links' **absolute** bend angles (radians, local `Rz(angle)`, unwrapped mod 2π against the previous key — stored values wrap 0 → 6.22 → 0 across keys). `[50+10k..53+10k]` and neighbouring slots are Max-internal interpolation caches; they do not affect the evaluated pose (confirmed: identical stored local pose across files with differing cache bytes).
+
+### J.4 Sidedness and mirror conventions
+
+Two independent conventions coexist and must not be confused:
+
+1. **Storage order**: every paired record (J.2's leg/arm structural halves, J.3's limb animation records) stores the **right side first**, left second. Undetectable on a symmetric rig — only an asymmetrically-edited file (a bird rig's bent forearm, a kami rig's twisted toe) discriminates it, which is why the earlier "left-first" reading survived until an asymmetric corpus case broke it.
+2. **Value convention**: within a side's own half, most channels (upper-arm/thigh quats, clavicle delta, finger/toe chain base deltas) are stored in a fixed "left" basis — the **right-side values must be LR-mirrored** (`(x, y, −z, −w)`) after reading them from the right half, while the left half's values are used as read. The **foot** and **hand** channels are the documented exceptions: both sides store true per-side absolute values directly (no mirror step), which is what makes free/tilted/yawed feet and pinned hands decodable at all — an early version of this decode wrongly applied the mirror there too and could only reproduce planted, canonically-oriented feet.
+
+Getting either convention backwards is easy to miss on the (mostly symmetric) legacy skeleton corpus and only shows up on asymmetric animation edits or the fresh-format differential dataset — see design-doc §10d-bis "Differential-dataset decode round" for the specific corpus files that discriminated each case.
+
+### J.5 Open work (documented, not yet decoded)
+
+- **IK blend (`[12]` above) between keys.** At key times the stored channels already ARE the IK-solved pose (verified exact for planted/free/pivot-roll/pinned-hand steady states via the differential dataset). *Between* keys where `[12]` ramps 0↔1 (a "blend-transition" interval), character studio re-solves continuously and the stored channels alone don't reproduce it — a 2-bone-IK approximation was tried and shelved because it regressed the (already-exact) steady-state cases; see design doc §10c/§10d-bis. This is the single largest remaining source of biped `.anim` export error (informational-tolerance bucket, not gated).
+- **Ease-curve shape** (the `(easeTo, easeFrom)` pair in J.3's time record). The classic Max SDK piecewise-quadratic warp is a close but not exact match to the measured curve (residual up to a few hundredths on a synthetic sweep); a 6-value differential sweep (`~/biped_anim_dataset2`'s `b_ease_*` cases) exists to fit the exact shape but has not been reconciled — low corpus impact (only ~1/60 sampled corpus files key non-default ease at all), left as the documented approximation.
+- **`prs:name`-style plain-PRS markers parented directly to the COM** (~28 corpus files): a per-template-family composition-rule split that three hypotheses (controller class, key presence, COM tilt magnitude) all failed to explain; see design doc §10l.
+- Several angle-table/snapshot slots noted above (`0x0100`'s untouched entries, the 0x0258–0x0261 snapshot bank, the per-key IK pivot arrays seen in differential-dataset dumps) are read by nothing yet — they ride raw pass-through and are listed here only so a future differential-dataset session knows where to start.
