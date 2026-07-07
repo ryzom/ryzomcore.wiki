@@ -568,6 +568,8 @@ The exporter's `scene_lib::readPB2Block` now delegates to `CParamBlock2`'s typed
 
 (A tester hygiene fix rode along: the PID-named T2 temp file was never deleted, so a full sweep leaked ~2850 temp files — it now `remove()`s its temp at every exit path.)
 
+With the harness actually running T2 again, the **full ~8.6k-file corpus was swept: 8632/8632 T2 green, 0 fail** (2 git-lfs pointer stubs) — genuine roundtrip coherency across the whole corpus (the CParamBlock2 0x82-superclass retarget and the reference-array fix are both corpus-wide changes; this is the design-doc §12.1 full-corpus gate, not just the shape subset).
+
 **Next**: typed `CStdMat2`/`CMtl`/`CMultiMtl`/`CBitmapTex`/`CTexmap` + the scripted NeL-material class over this `CParamBlock2` foundation (the material chunk streams themselves — 0x4000 base, 0x5xxx legacy, Multi's 0x4002/0x4005 markers — per Part I), then geometry buffers (`PMBS_GEOM_BUFFERS_PARSE`, §12.5(d)) for the mesh-edit direction.
 
 # 11. Known defects and hazards (verified in source; fix or guard before building on the affected path)
