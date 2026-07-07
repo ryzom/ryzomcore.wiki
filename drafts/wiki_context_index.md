@@ -209,6 +209,7 @@ graphics/ovqt/particle_editor.md
 graphics/add_craftable_equipment.md
 graphics/convert_stdmtl.md
 graphics/max9_linux_wine.md
+graphics/vs2008_linux_wine.md
 ```
 
 ## Landscape
