@@ -21,10 +21,11 @@ Reference outputs live in `~/pipeline_export` (continents/ecosystems/common tree
 | Entry point | Process(es) | Output | Refs in ~/pipeline_export | Headless tool | Status |
 | --- | --- | --- | --- | --- | --- |
 | ExportRykolZone | zone | .zone | 6306 (incl. ligo) | pipeline_max_export_zone | **GREEN** — corpus 1068 exact + 130 x87-tier + 3 budget (§10h) |
-| LigoExportZone + ligo igs | ligo | .zone/.ig bricks | (in above) | export_zone --ligo / export_ig | **GREEN** — byte-identical (§10g-bis) |
+| LigoExportZone | ligo | .zone/.ligozone bricks | (in above) | pipeline_max_export_zone --ligo | **GREEN** — .ligozone 100% byte-identical; .zone same tiers as ExportRykolZone above (§10h) |
 | NelExportSkeleton | skel | .skel | 203 | pipeline_max_export_skel | **GREEN** — legacy 99.4% drot, era classes documented (§10, §10e) |
 | NelExportSkeletonWeight | swt | .swt | 1 (+ corpus) | pipeline_max_export_swt | **GREEN** (§10f) |
-| NelExportInstanceGroup | ig, ligo | .ig | 18497 | pipeline_max_export_ig | **GREEN** — 53/54 field-exact (§10g) |
+| NelExportInstanceGroup (standalone ig) | ig | .ig | 54 direct (→ 18497 final, downstream via land_exporter, out of scope) | pipeline_max_export_ig | **MOSTLY** — T1/T2 116/116; 53/54 direct-ref field-exact under uninit-mask (0 truly byte-identical); **1 open cluster-link diff** (`TR_hall_reu_vitrine`, budgeted `--max-direct-diff 1`, un-root-caused — the Mirror default-gizmo plane, §10g) |
+| NelExportInstanceGroup (ligo bricks) | ligo | .ig | 537 direct | pipeline_max_export_ig --ligo | **MOSTLY** — T1/T2 1201/1201; 448/537 (83.4%) match under uninit-mask (71 byte-identical + 377 uninit-only); **89 open, budgeted `DIFF_BUDGET=89`, un-root-caused** (§10g-bis): ~65 cluster-membership (same vertex-in-volume defect as the standalone diff) + a selection-order class (same instance set, reordered → functionally equivalent but byte-different) |
 | NelExportAnimation | anim, shape | .anim | 9146 | pipeline_max_export_anim | **MOSTLY** — non-biped byte-identical; biped structural-exact, in-between IK bounded (median 0.069, §10r); gaps: texture-matrix material anims (waterfalls), biped exactness (§10s) |
 | NelExportShapeEx | shape | .shape | 11251 | pipeline_max_export_shape | **PARTIAL** — M1 plain-CMesh path only (704 float-eq + 989 lightmap-bucketed + 383 differ, §10i); skinned/MRM, MultiLod/coarse, water NOT attempted |
 | NelExportCollision | rbank, ligo | .cmb | 445 (16 genuine direct; the rest are a downstream non-Max copy, out of scope) | pipeline_max_export_cmb | **MOSTLY** — direct tier (the gated corpus): 16/16 files export, 10/16 igs exact + 3/16 x87-tier + 2/16 Edit-Mesh-created-geometry gap + 1/16 unresolved offset (§10v). Ligo tier (informational, ungated): 6/1201 files produce **zero output** (every collision node in the file is an unresolved `XRefObject`, or the file's only group fails outright for the same reason) — a real gap, not a diff-tier nuance; 22 more of the 48 exported igs differ, root cause unexplored |
@@ -57,6 +58,16 @@ Cross-cutting infrastructure that is DONE and reusable: the storage/scene layer 
 ## C. Anim depth (parked, documented)
 
 The biped §10s experiment list (arm-pin space decode, in-plant foot rotation probe, turn-rule probe, blend-ramp weighting, PODA leads (6)–(8) in [poda_1985_notes](./poda_1985_notes)) — pick up only when biped exactness becomes the priority; the export is already structurally exact with bounded in-between error.
+
+## D. Ig export — open correctness items (was mislabeled GREEN/done)
+
+`.ig` export is **MOSTLY**, not done — both the standalone (§10g) and ligo-brick (§10g-bis) paths carry open, un-root-caused diffs that the harnesses *budget* (`--max-direct-diff 1`, `DIFF_BUDGET=89`) so `ctest` exits 0. The budgets are regression guards; they are NOT a pass verdict, and the coverage table must never be read off the exit code. Current measured state (`ig_corpus.py --all` / `ligo_ig_corpus.py --all`, 2026-07-08): standalone 53/54 direct-ref match, 1 diff; ligo 448/537 match, 89 diff.
+
+1. **Cluster-membership / vertex-in-volume containment (shared defect, the one that can be functionally wrong).** The clusterize link test (accel&32 instance vs `CCluster` volume) returns a different containment verdict than the reference on borderline meshes. Surfaces as the standalone's single `TR_hall_reu_vitrine` cluster-link diff AND ~65 of the ligo path's 89 (`Clusters` field). Same root cause on both paths; not yet pinned. Cluster membership drives portal/visibility culling, so this is a real-content risk, not cosmetic. `gen_decors_probe.ms` (dumps the `TR_hall_reu_vitrine` node's evaluated mesh + per-modifier gizmo from Max) is the instrument to settle the standalone case; expect it to inform the ligo cases too.
+2. **Ligo selection-order divergence (functionally equivalent, byte-different).** A subset of ligo files (desert `nb01`..`nb05`, jungle `foret-18`..`21_village_a/b/c/d`, some `ilot_butte`) emit the **same instance set in a different sequence** — verified instance-by-instance on `desert-nb01` (our instance 29 = ref instance 31; the two `FY_Acc_Reverb` PS entries sort before vs after the luciole block). Our walk = Scene-stream storage order; reference = Max's live per-category node array. Order doesn't affect the rendered ig, but blocks byte-identity. Same class as the shape exporter's "candide" duplicate-node-name ordering note (§10i).
+3. **Byte-identity backlog (standalone).** 0/54 standalone igs are *truly* byte-identical — all 53 "matches" rely on `--mask-uninit` (reference serializes uninitialized `SunContribution`/`Light[]` heap + STL-implementation-defined light-tie order). Legitimate tolerance class, but "field-exact" ≠ "byte-identical"; the Box/Plane/Cylinder first-triangle 1-ULP class is the last precision gap (§10g).
+
+Whoever picks this up: retire the budgets by fixing the diffs, don't raise them. When a budget drops to 0, tighten the constant and re-grade the table row.
 
 # Suggested session plans
 
