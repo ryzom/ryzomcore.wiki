@@ -27,8 +27,8 @@ Reference outputs live in `~/pipeline_export` (continents/ecosystems/common tree
 | NelExportInstanceGroup | ig, ligo | .ig | 18497 | pipeline_max_export_ig | **GREEN** — 53/54 field-exact (§10g) |
 | NelExportAnimation | anim, shape | .anim | 9146 | pipeline_max_export_anim | **MOSTLY** — non-biped byte-identical; biped structural-exact, in-between IK bounded (median 0.069, §10r); gaps: texture-matrix material anims (waterfalls), biped exactness (§10s) |
 | NelExportShapeEx | shape | .shape | 11251 | pipeline_max_export_shape | **PARTIAL** — M1 plain-CMesh path only (704 float-eq + 989 lightmap-bucketed + 383 differ, §10i); skinned/MRM, MultiLod/coarse, water NOT attempted |
-| NelExportCollision | rbank, ligo | .cmb | 445 | — | **MISSING** |
-| NelExportPACSPrimitives | pacs_prim | .pacs_prim | 493 | — | **MISSING** |
+| NelExportCollision | rbank, ligo | .cmb | 445 (16 genuine direct; the rest are a downstream non-Max copy, out of scope) | pipeline_max_export_cmb | **MOSTLY** — direct tier 10/16 exact + 3/16 x87-tier + 2/16 Edit-Mesh-created-geometry gap + 1/16 unresolved offset (§10v); ligo tier informational, XRef nodes not resolved |
+| NelExportPACSPrimitives | pacs_prim | .pacs_prim | 493 | pipeline_max_export_pacs_prim | **GREEN** — 493/493 byte-identical (§10v) |
 | NelExportVegetable | veget | .veget | 126 | — | **MISSING** |
 | NelExportLodCharacter | clodbank | .clod | 105 | — | **MISSING** |
 
@@ -36,12 +36,12 @@ Cross-cutting infrastructure that is DONE and reusable: the storage/scene layer 
 
 # The gaps, sized
 
-## A. The four missing small formats (breadth completion)
+## A. The remaining small formats (breadth completion)
 
-These four close the SURFACE — after them, every build_gamedata Max export has a headless counterpart, even while shape depth continues separately.
+`.pacs_prim` and `.cmb` landed 2026-07-08 (§10v) — `.veget` and `.clod` close the rest of the SURFACE.
 
-1. **`.cmb` — NelExportCollision** (445 refs; sources = the `rbank_cmb` dirs per continent + ligo collision nodes). Serializer: `NLPACS::CCollisionMeshBuild` (`nel/pacs/collision_mesh_build.h`) — vertices + triangles with per-face surface/material ids and exterior/interior edge flags. Reference impl: `plugin_max/nel_export/nel_export_collision.cpp` + `nel_mesh_lib/export_collision.cpp` (node selection by name prefix/appdata, welding, surface id assignment from material ids). Geometry comes from the already-decoded Edit Mesh/EPoly paths. Expect the usual traps: vertex welding order, float exactness tier (x87), material-id mapping.
-2. **`.pacs_prim` — NelExportPACSPrimitives** (493 refs). Serializer: `NLPACS::CPrimitiveBlock` (`nel/pacs/primitive_block.h`) — a list of box/cylinder collision primitives with reaction/trigger/obstacle params. The sources use the NeL PACS primitive plugin OBJECTS (a scripted/compiled plugin class — decode its ParamBlock2/AppData; the pipeline_max unknown-class machinery + PB2 decode already reads these, this session mostly maps parameters). Small format, likely the fastest win.
+1. ~~**`.cmb` — NelExportCollision**~~ **DONE, mostly** (§10v) — `pipeline_max_export_cmb`. Open follow-ups: XRef collision-node resolution (`--ligo` mode), Edit Mesh created-face topology decode, one unresolved direct-tier vertex-offset file, triage the 22 ligo-tier diffs.
+2. ~~**`.pacs_prim` — NelExportPACSPrimitives**~~ **DONE** (§10v) — `pipeline_max_export_pacs_prim`, 493/493 byte-identical.
 3. **`.veget` — NelExportVegetable** (126 refs; 817 veget-related source .max). Serializer: `NL3D::CVegetableShape` (`nel/3d/vegetable_shape.h`) — mesh + bend-weight painting (vertex colors/UV1?) + appdata params (bend mode, freq…). Reference impl: `nel_mesh_lib/export_vegetable.cpp` (`buildVegetableShape`). Plain-mesh scale; the vertex-paint channel decode is the only likely new ground.
 4. **`.clod` — NelExportLodCharacter** (105 refs; 111 `*_lod.max` sources under `stuff/lod_actors/`). Serializer: `NL3D::CLodCharacterShapeBuild` (`nel/3d/lod_character_shape.h`) — positions, tris, UVs, normals + per-vertex skin weights to a bone-name table. Reference impl: `nel_mesh_lib/export_lod_character.cpp`. NOTE: this needs the SKIN modifier decode (bone weights) — the same decode the shape-MRM work needs; whichever session lands first should put the skin-weight reader in `pipeline_max_export_common` for the other to reuse. (The .swt exporter already reads skeleton-weight data — check what it shares before writing anything new.)
 
@@ -60,7 +60,7 @@ The biped §10s experiment list (arm-pin space decode, in-plant foot rotation pr
 
 # Suggested session plans
 
-**Session 1 (Sonnet-scale): `.pacs_prim` + `.cmb`.** Two small self-contained serializers over already-decoded geometry/PB2 machinery. Deliverables: `pipeline_max_export_pacs_prim`, `pipeline_max_export_cmb` (or one tool, two modes — mirror how the .ms scripts and processes split), `pacs_corpus.py`/`cmb_corpus.py` harnesses gating T1/T2 + T3 byte-compare vs `~/pipeline_export`, wiki sections. Study the `.ms` node-selection rules (name prefixes, `NEL3D_APPDATA_DONOTEXPORT`, collision node naming) — replicating SELECTION is half of these formats.
+**Session 1 (Sonnet-scale): `.pacs_prim` + `.cmb`.** DONE 2026-07-08 (§10v) — `pipeline_max_export_pacs_prim` (493/493 byte-identical) and `pipeline_max_export_cmb` (16/16 direct files T1/T2, 13/16 T3 exact-or-tolerance, 3/16 documented open gaps; ligo tier informational). `pacs_prim_corpus.py`/`cmb_corpus.py` wired into ctest. Open follow-ups listed in §10v and item A.1 above.
 
 **Session 2 (Sonnet-scale): `.veget`, then `.clod` if the skin decode goes fast.** `.veget` first (no skinning). For `.clod`, put the skin-weight decode in `pipeline_max_export_common` with its own mini-gate so the MRM session can build on it. If the Physique decode balloons, stop, document the chunk findings in the wiki, and leave `.clod` for the MRM session — do not half-land a skinning decode without a gate.
 

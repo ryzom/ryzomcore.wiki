@@ -702,3 +702,27 @@ Getting either convention backwards is easy to miss on the (mostly symmetric) le
 - **`prs:name`-style plain-PRS markers parented directly to the COM** (~28 corpus files): a per-template-family composition-rule split that three hypotheses (controller class, key presence, COM tilt magnitude) all failed to explain; see design doc §10l.
 - **`0x014d` — the single largest unknown by byte weight** (~400 KB across the anim corpus, present on every biped): carries **no data at all on a static skeleton** (8 bytes, `{0,0}`), and none of the 64 figure/structure/pose/single-key probe cases touch it (§10p) — so its bulk is animation/display-era payload. Cracking it needs an animation-heavy differential probe (dense multi-frame keying) or a direct `--diff-rig` of two closely-related real anim files, not another skeleton-based sweep.
 - Remaining smaller unknowns after the §10p probe: `0x0116`/`0x0118` (per-track siblings of 0x0110's family), `0x0201`/`0x0202`, `0x00c8`/`0x00c9`/`0x00cb`..`0x00ce` (siblings of the 0x00ca dynamics record), `0x0019`/`0x001b`..`0x001d`, `0x0112`/`0x0111`/`0x0145`/`0x0146`, `0x0190`, `0x0325`/`0x0322`, and the `0x0709`/`0x070a`/`0x070b` family (the first of which changes with uninitialized-memory-like noise across saves and is presumed junk padding). `0x0100`'s untouched entries and the element-level layout of the 0x01f4–0x01fc length tables also remain. All ride raw pass-through; coverage accounting lives in `pipeline_max_corpus_test/biped_coverage.py` (DECODED = read by the exporter; IDENTIFIED = role known, §10p).
+
+## PART K — PACS collision plugin objects (Box/Cylinder "extends" scripts, old-style ParamBlock)
+
+Decoded for `pipeline_max_export_pacs_prim`/`pipeline_max_export_cmb` (design doc §10v, 2026-07-08). Two small, self-contained formats:
+
+### K.1 "extends" scripted plugin objects (`nel_pacs_box`/`nel_pacs_cylinder.ms`)
+
+MAXScript `plugin simpleObject nel_pacs_box ... extends: Box ...` (and the cylinder equivalent) declares a plugin object whose **references are the delegate + the plugin's own ParamBlock2**, not a self-contained geometry object:
+
+- Reference 0 (superclass `0x10`, GeomObject): the real Box/Cylinder object the script extends — a genuine Max primitive with its **own** old-style ParamBlock (K.2) holding the dimensions.
+- Reference 1 (superclass `0x82`, ParamBlock2): the plugin's 12 custom params, **in MAXScript declaration order** (no explicit `id:` in the `.ms` source, so param index == 0-based declaration position): `Reaction` (int, 1-based radiobutton: 1=DoNothing/2=Slide/3=Reflexion/4=Stop), `EnterTrigger`/`ExitTrigger`/`OverlapTrigger` (bool), `CollisionMask`/`OcclusionMask` (int bitmask), `Obstacle` (bool), `Absorbtion` (float), `UserData0..UserData3` (int, packed 16-bit each into `NLPACS::CPrimitiveDesc::UserData`'s 64 bits).
+
+Both references are found by **superclass**, not fixed reference index (robust against a plugin-version reference-count difference) — see `findReferenceBySuperClass` in `pipeline_max_export_pacs_prim/main.cpp`. World Position/Orientation come from the **node's** transform (`getNodeTM`), not the object; Orientation is `CExportNel::getZRot` (signed angle from global X to the Z-flattened, normalized local I-axis) for boxes, always 0 for cylinders (2D-oriented primitives only rotate about Z, and a cylinder cross-section is rotationally symmetric).
+
+### K.2 Old-style ParamBlock (superclass `0x8`)
+
+The pre-ParamBlock2 format, still used by Max's own built-in primitives (Box/Cylinder/etc.) for their dimension parameters even in files that otherwise use ParamBlock2 everywhere else. Container chunk `0x0002` per parameter, children: `0x0003` (int32, the 0-based parameter index) + exactly one value chunk — `0x0102` (Point3, 12 bytes) or `0x0101` (int32) or any other id that isn't `0x0004` (float32; the "other non-0x0004" rule mirrors `pipeline_max_export_ig`'s `readPBlockParams`, since the actual float value-chunk id varies and isn't worth enumerating). For Box: index 0 = length, 1 = width, 2 = height. For Cylinder: index 0 = radius, 1 = height — same index scheme `pipeline_max_export_ig`'s `buildParametricMesh` already established for these same built-in primitive types. Reader: `OLDPBLOCK::readOldParamBlock` (`pipeline_max_export_common/old_param_block.h/.cpp`).
+
+### K.3 `.pacs_prim` and `.cmb` output formats
+
+Not Max-side formats — real NeL/NLPACS types, used directly rather than hand-reproduced:
+
+- **`.pacs_prim`**: `NLPACS::CPrimitiveBlock`/`CPrimitiveDesc` (`nel/pacs/primitive_block.h`, serializer in `nel/src/pacs/primitive_block_pacs.cpp`) — XML via `NLMISC::COXml`. `CPrimitiveBlock::serial` is called directly; no hand-written XML.
+- **`.cmb`**: `NLPACS::CCollisionMeshBuild`/`CCollisionFace` (`nel/pacs/collision_mesh_build.h`, header-only) — plain binary, vertices + faces with per-face `V[3]`/`Visibility[3]`/`Surface`/`Material`. `Visibility[]` is a reference-side index remap of Max's own `Face::flags` edge-visibility bits (not `[0]=EDGE_A,[1]=EDGE_B,[2]=EDGE_C` as the naming would suggest — the reference exporter itself stores `[0]←EDGE_B, [1]←EDGE_C, [2]←EDGE_A`).
