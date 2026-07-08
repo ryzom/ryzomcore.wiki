@@ -62,11 +62,13 @@ Every `*_fp.max` first-person-hand file carries superclass `0x1190` ("Depth of F
 
 The `~/pipeline_export` reference outputs were exported at a specific point in Ryzom Core's history. Since then, the source `.max` files have been edited — sometimes substantially. The pipeline decodes today's bytes; comparing against the frozen reference produces DIFFs that are NOT the tool's fault. Per PMD §9 T3 rules, the max file is authoritative.
 
-### 2.1 `_big`/`_small` monster variants (biped)
+### 2.1 `_big`/`_small`/`_slim`/`_selle` monster variants (biped) — rescaling anchor files, not editing leftovers
 
-Every base monster rig has `_big` / `_small` / `_slim` / `_selle` twin files where the `.max` was rescaled by ×1.2 / ×0.8 (or a custom factor for saddled variants) *after* the reference `.skel` was exported. Symptom: `0x000f[1]` thigh side offset in the max file differs from the reference `.skel`'s stored value by exactly the scale factor. The base-rig subset matches the reference bit-exact; the scaled variants don't.
+**Corrected framing (Kaetemi, 2026-07-08).** These twin files are NOT stale post-reference edits; **they are (or were) active game data used as rescaling reference points** — the game engine consumes them to compute per-instance scale factors at runtime. Every base monster rig ships them as intentional companions.
 
-Detection: our `skel_corpus.py` era-classifier gates on the base-rig `0x000f[1]` match. Fix: none (max file authoritative). Also carries a `_ref_scale` shadow rig — a duplicate biped naming-suffixed for artist re-proportioning templating — that is never exported and is excluded from missing-bone accounting. **Provenance: PMD §10 "Reference-era mismatches".**
+Symptom in T3: `0x000f[1]` thigh side offset (and other structural fields) in the `.max` file differs from the corresponding `.skel` reference by exactly the intended scale factor (×1.2 for `_big`, ×0.8 for `_small`, custom for saddled `_selle` variants). Historically classified under "reference-era mismatches" (design-doc §10, based on the observation that the base-rig subset matched the reference bit-exact while the scaled variants didn't); the corrected reading is that the scale delta is the file's *purpose*, not a drift.
+
+Handling: our `skel_corpus.py` "era-matched" filter is really an "anchor-file filter" — it separates the intentionally-scaled variants from the base rig so per-file bit-match statistics on the base subset don't get diluted by the scale delta. Fix: none (max file authoritative). Also carries a `_ref_scale` shadow rig — a duplicate biped naming-suffixed for artist re-proportioning templating — that IS never exported and is excluded from missing-bone accounting; this one is genuine editing scaffolding, distinct from the `_big`/`_small`/`_slim`/`_selle` runtime anchors above. **Provenance: PMD §10 "Reference-era mismatches" for the original observation; the "rescaling anchor" role established 2026-07-08 (this page).**
 
 ### 2.2 Humanoid re-proportioning (biped)
 
