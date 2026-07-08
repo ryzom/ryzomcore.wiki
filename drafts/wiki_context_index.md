@@ -347,6 +347,7 @@ These drafts contain useful technical notes or working designs.
 drafts/tutorial_roadmap.md
 drafts/pipeline_max_design.md
 drafts/pipeline_max_coverage.md
+drafts/defective_max_files.md
 drafts/poda_1985_notes.md
 drafts/nel_gltf_extras.md
 drafts/max_geometry_formats.md

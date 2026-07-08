@@ -1,0 +1,179 @@
+---
+title: Defective and quirky .max files in the corpus
+description: Catalog of source .max files with known defects, era-mismatches, unusual constructs, or corpus-anomaly properties — what pipeline_max sees, how it handles each, and whether the fix belongs on the tool side or the file side
+published: true
+date: 2026-07-08T00:00:00.000Z
+tags:
+editor: markdown
+dateCreated: 2026-07-08T00:00:00.000Z
+---
+
+The Ryzom Core `.max` corpus (`ryzomcore_graphics`, plus the workspace listings in `ryzomcore_leveldesign`) spans Max 3-era assets upgraded through Max 9 and finally exported through Max 2010. Twenty years of authoring produced a long tail of files with data that is defective, era-mismatched, or otherwise anomalous — nothing the pipeline can silently ignore without losing fidelity or, on the flip side, spending days chasing bugs on tool code that turns out to be correct against a broken input.
+
+This page catalogs those files, in one place, so future sessions can look up "why does this file behave this way" without re-deriving it from `pipeline_max_design.md`'s session-by-session narrative. **Provenance is per-item** — most entries reference the design-doc section that pinned the defect through corpus evidence; where a defect is stated without corpus evidence the item says so.
+
+The catalog is organized by defect **class**, not by file name, because most files' defects fall into a small number of recurring shapes. A file may appear in more than one class.
+
+---
+
+## 0. Reading rules
+
+**"Defective"** here covers three overlapping shapes:
+
+- **Source-side defect** — the `.max` file itself carries wrong or invalid data. The fix, if there is one, lives on the *file* side (an asset edit), not the tool side. `pipeline_max` may need to tolerate the input without crashing; it does not need to reproduce a defect the reference exporter also mishandled.
+- **Era mismatch** — the `.max` file has been edited *since* the reference `.shape`/`.ig`/`.skel`/`.cmb` snapshots in `~/pipeline_export` were taken. The tool decodes today's bytes correctly; comparing against the era-frozen reference is the misleading operation. Fix: none needed on either side; the max file is authoritative per design-doc §9 T3 rules.
+- **Format-quirk file** — the file exercises a corner of the format that most other corpus files don't. Not defective per se, but worth flagging so a session working on the affected class doesn't miss it.
+
+**"Reference"** below means the pre-built export in `~/pipeline_export` (or `~/core4_data`) that pipeline_max's T3 tier compares against. It is a snapshot of Max 2010 + the reference NeL plugin's output at some point in Ryzom Core's history — not a live evaluation of the current `.max`.
+
+**Cross-refs**: `PMD §NNw` = `pipeline_max_design.md` section §NNw. `MGF §L.N` = `max_geometry_formats.md` Part L, subsection N.
+
+---
+
+## 1. Source-side defects
+
+### 1.1 Duplicate non-frozen RklPatch nodes — `zonematerial-converted-202_dy.max`
+
+Two non-frozen RklPatch nodes (`202_DY` + a leftover copy `202_DY01`), where the format admits exactly one per zone brick. `pipeline_max_export_zone` errors out; so does the original 3ds Max exporter. The existing reference `.zone` predates the copy, so an "export failure that matches the reference exporter's own refusal" is the correct behavior, not a bug. Fix: delete `202_DY01` from the `.max` file. Handled: `zone_corpus.py` DIFF_BUDGET carries this file. **Provenance: PMD §10h "Budgeted deviations".**
+
+### 1.2 Empty base mesh + Edit Mesh reconstruction ("`_puit_carre2/3`" pattern) — `fy_mairie.max` and similar
+
+The base EditableMesh has zero contributing faces (all deleted by the Edit Mesh modifier's `MDELTA_CHUNK` → `0x0170` deleted-vert bitfield), with the actual geometry created via `0x0130` created-vertex records + `0x0208` created-face records. Not defective per se — a normal Edit Mesh authoring workflow — but historically caused `pipeline_max_export_ig` and `pipeline_max_export_cmb` to see an empty world mesh (§10w's earlier decode note misread `0x0210` as created vertices; the correct decode is `0x0130` for verts, `0x0208`/`0x0210` for faces — see MGF §L.2). Fix: tool side, landed. Handled by `pipeline_max_export_common/edit_mesh_mod.h`.
+
+### 1.3 Empty-fingers biped rigs
+
+Bipeds that carry the finger keytrack chunks (`0x0067`/`0x006a` per-arm) with `nFingers==0` — no per-finger record follows the count. This is corner-case valid (a biped simply with no fingers); every non-empty-fingers corpus rig has at least 5 fingers × 3 links per side. Currently we handle it via the decode's own guard on `nFingers`. Fix: none needed. **Provenance: PMD §10 "Biped structure records fully decoded".**
+
+### 1.4 Files with mixed 32-bit and 64-bit chunk headers in the same stream
+
+Not a source defect — the format legitimately admits per-chunk width choice — but historically our roundtrip widened every chunk in a container to the outermost chunk's width, corrupting mixed streams (~15% of the wider corpus failed T1/T2 before the fix). The fix (per-chunk width tracking) is in `IStorageObject::wasRead64BitChunk*`. `tr_mo_estrasson.max` was the canonical fail case in the skel corpus. Fix: tool side, landed. **Provenance: PMD §11 "Fixed 2026-07-05 mixed 32-/64-bit chunk headers".**
+
+### 1.5 Files with an unregistered superclass (was a hard crash)
+
+Every `*_fp.max` first-person-hand file carries superclass `0x1190` ("Depth of Field (mental ray)"), a camera/render effect irrelevant to skeleton export. Historically this `nlerror`'d and aborted `pipeline_max_export_skel` outright on ~5% of the corpus. Fix: register it as a pass-through unknown like every other unimplemented superclass. Landed in `CBuiltin::registerClasses`. **Provenance: PMD §11 "Fixed 2026-07-05 Superclass 0x1190".**
+
+### 1.6 Git LFS pointer files (not actually `.max`)
+
+`tr_mo_kami_warlord.max` in the skeleton corpus is a git-LFS pointer, not the real file. Detected by the corpus drivers via the OLE-magic 8-byte header check (`\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1`). No fix needed on the pipeline side; the driver skips them. **Provenance: PMD §9 T1 skel-corpus note.**
+
+---
+
+## 2. Era-mismatched references (max file authoritative — do NOT chase these)
+
+The `~/pipeline_export` reference outputs were exported at a specific point in Ryzom Core's history. Since then, the source `.max` files have been edited — sometimes substantially. The pipeline decodes today's bytes; comparing against the frozen reference produces DIFFs that are NOT the tool's fault. Per PMD §9 T3 rules, the max file is authoritative.
+
+### 2.1 `_big`/`_small` monster variants (biped)
+
+Every base monster rig has `_big` / `_small` / `_slim` / `_selle` twin files where the `.max` was rescaled by ×1.2 / ×0.8 (or a custom factor for saddled variants) *after* the reference `.skel` was exported. Symptom: `0x000f[1]` thigh side offset in the max file differs from the reference `.skel`'s stored value by exactly the scale factor. The base-rig subset matches the reference bit-exact; the scaled variants don't.
+
+Detection: our `skel_corpus.py` era-classifier gates on the base-rig `0x000f[1]` match. Fix: none (max file authoritative). Also carries a `_ref_scale` shadow rig — a duplicate biped naming-suffixed for artist re-proportioning templating — that is never exported and is excluded from missing-bone accounting. **Provenance: PMD §10 "Reference-era mismatches".**
+
+### 2.2 Humanoid re-proportioning (biped)
+
+Every `ma`/`tr`/`zo`/`ca` humanoid `.skel` reference carries `fy`-era figure params bit-identically. The per-race `.max` files were re-proportioned *after* the reference exports. Fix: none. **Provenance: PMD §10 "Reference-era mismatches".**
+
+### 2.3 `tr_mo_kitin_queen.max` — the fresh-format outlier
+
+The one corpus rig where `0x0115` (bodyType, formerly called FigureVersion) reads `0` (Skeleton, the `biped.createNew` default) rather than the corpus-standard `3` (Classic). Every apparent "outlier per role" in the biped error tables traces to this one file — R-arm drot outliers, 1.44 m finger bases, Bip02 residues.
+
+Kaetemi's diagnosis: this rig was likely fixed up manually at some point after the reference exports (which would be exactly what rewrote its figure records in the fresh format and set `0x0115 = 0`), and some kitin-queen assets crash 3ds Max, so its reference `.skel` may additionally come from a broken export. Either way: every queen mismatch is reference-era, not decode signal. Fresh-format decode rules were derived from the differential dataset (§10e), not the queen. Fix: none. **Provenance: PMD §10 "The figure-version marker 0x0115" and §10p "0x0115 = bodyType".**
+
+### 2.4 Waterfall texture-matrix material animations
+
+The waterfall material files (`~/core4_data/*_shapes/waterfall*.anim`) use `bExportTextureMatrix` + StdUVGen U/V Offset controllers. Not defective — a normal texture-matrix scroll animation. Symptom: they carry the *animated* export flag as an On/Off controller (not a constant), so a naive `nelInt` read of the flag misses them. Fix: tool side, landed in `SCENELIB::resolveNelBoolAt0`. **Provenance: PMD §10k "Texture-matrix (animated-material) export".**
+
+### 2.5 `_marche_arriere` and strafe biped anims — `dynamicsType = 1` (Spline Dynamics)
+
+Sixty-four biped anim files carry `0x0012` (dynamicsType) = 1 ("Spline Dynamics", plain spline interpolation with no live balance solve) — almost entirely strafe animations, plus `walk_to_idle`, `emote_drunk`, and `ca_hom_*marche_arriere`. Corpus-consistent category (simple lateral/reverse locomotion where plain spline over live balance makes artistic sense). Not defective. Fix: none — `dynamicsType` doesn't affect our export decisions (we don't run live balance either way). Recorded so the field's role is documented. **Provenance: PMD §10n "Twelfth: dynamicsType's only real corpus signal".**
+
+---
+
+## 3. XRef-related quirks
+
+### 3.1 Nested / chained XRefs — the ligo village-bundle class
+
+Files like `zonematerial-fond-ilot_4_mz.max` and the `zonematerial-bassin-village_nb_0X.max` family carry every collision node as an XRefObject pointing to a source `.max` whose own node is *itself* an XRef pointing to yet another file (e.g. `fy_cn_module.max` → `fy_acc_ascenseur.max`). The reference MaxScript detects this via `if (classOf sourceObject == XRefObject) then FAIL` — such XRefs are skipped by the pre-pass and fall through to later selection passes. `pipeline_max_export_ig`'s XRef pre-pass replicates this rule (single-step source resolution, reject nested-XRef sources, gate on the {Geom, Helper, Light} superclass set). Fix: tool side, landed. **Provenance: PMD §10w "Ligo maxscript ordering".**
+
+### 3.2 XRef sources that are parametric primitives or EditablePoly
+
+Some ligo files' XRef-resolved collision nodes point to a `Box`/`Cylinder`/`Sphere` parametric primitive (has old-style ParamBlock dimensions, no GeomBuffers) or an EditablePoly (has poly buffers, not tri buffers). `pipeline_max_export_ig` handles this via `buildParametricMesh` + poly triangulation; `pipeline_max_export_cmb` does NOT yet (they're ig-local, not shared). Symptom: cmb's `extractNodeMesh` returns `"no GeomBuffers chunk"`. Handled: cmb downgrades this per-node failure to a warning + skip (drops that node, group's other nodes still ship). Fix: extract parametric + poly triangulation into `pipeline_max_export_common` when a shape-side use case joins. **Provenance: PMD §10x "Ligo tier's 16 export failures".**
+
+### 3.3 XRef source resolves to a non-geometry class (SplineShape, Helper, Light)
+
+The maxscript's XRef pre-pass gates on `superclassOf sourceObject ∈ {Geom, Helper, Light}`. Anything else (SplineShape, sClass=`shape` 0x40; other non-collision object classes) falls through to the per-category passes and lands later in `$selection`. Not defective — just a category mismatch. `pipeline_max_export_ig` replicates the gate; corpus example: `fy_module_col_nb01`'s source resolves to a SplineShape and gets skipped. **Provenance: PMD §10w "Kaetemi's Max 9 xref_resolvability probe".**
+
+---
+
+## 4. Live-Max-authoring quirks (visible in the file, invisible to the format)
+
+Some files carry data whose interpretation depends on the *history* of the file — Max's own runtime state that got frozen when the file was last saved, not on any single bit in the format.
+
+### 4.1 The base-vs-figure COM-height split (biped anim)
+
+Biped anims where `0x006c[0..2]` (figure-mode ComDisp) is zero **and** the COM's vertical channel is unkeyed evaluate to `0x006c` (figure height). Same shape files where `0x006c[0..2]` is *nonzero* evaluate to the current-position frame (`0x0104[13]` / `0x0260[5]` + `0x0260[1]` HeightCorrection). Whether a file lands in one bucket or the other depends on artist actions that don't leave a discriminator bit — closing without entering figure mode preserves the divergence; a single "toggle into Figure Mode and back out" heals it silently (exiting Figure Mode commits the figure state into the current-position family, regardless of whether the artist deliberately edited anything in figure mode). Fix: the tool honors the `0x006c[0..2] != 0` discriminator (empirically airtight over all four checkable reference files, and every other checked file); files that fall on the wrong side of that heuristic are the reference-era class (max file's current state != what was exported). **Provenance: PMD §10o "The unkeyed COM is the current-position frame, not figure height".**
+
+### 4.2 Negative-scale / mirror-authored markers
+
+Markers/dummies with authored negative scale (`-0.8, -0.8, -1.17` or similar) reflect a rotation-decompose convention divergence between MAXScript's `.rotationpart` and our own `decompMatrix` on reflected TMs. `box_arme_gauche`, `Babine`/`Bannane D`, `Box05-07`, `kami_guide_4`'s L toes are the corpus instances. Symptom: appears as ~28 `prs:name`-marker drot mismatches and 13 L finger bases in the biped decode. Fix: verify per case against the reference `.skel` (not the live-Max GT dump, which has its own separately-diagnosed divergence). Landed as-is; documented so it's not confused with the 28-file "PRS name markers not COM-parented" open item. **Provenance: PMD §10e "Negative-scale (mirror-authored) markers" and §10l "prs:name-marker investigation".**
+
+### 4.3 Files with `0x0210` created-face records (map-1 texture-vertex faces)
+
+The Edit Mesh modifier serializes two kinds of created-face records: `0x0208` = base-topology (with srcTag, 24-byte stride) and `0x0210` = map-1 texture-vertex-face (no srcTag, 20-byte stride). They live in DIFFERENT vertex spaces. Historically we treated them as interchangeable and applied `0x0210` to the base mesh; the resulting edge-inconsistent topology `CCollisionMeshBuild::link` rejected outright. `fy_hall_reunion.max` was the canonical fail case. Fix: tool side, landed — the shared `EDITMESH::applyEdits` applies `CreatedFacesA` (base) only. **Provenance: PMD §10x and MGF §L.2.**
+
+### 4.4 The Map Extender modifier — garbage UVs in the reference
+
+Files whose modifier stack contains `mapext198m3.dlm` ("Map extender plug-in — 3DSMax Team - UBI Soft Romania & Daniel Raviart", modifier class `(0x2ec82081, 0x045a6271)`) produce reference `.shape`s with garbage UVs. The reference NeL plugin doesn't implement the modifier and just leaks whatever memory happened to be there. Comparing our unmapped export against the reference's garbage is meaningless. Fix: bucket-report affected assets (`mapext_assets.txt`), route them outside the diff gate; either the modifier gets implemented properly (our output becomes *better* than the reference) or the assets stay excluded-with-reason. **Provenance: PMD §9 T3 caveats and §10i "Map Extender bucketing".**
+
+---
+
+## 5. Currently-open per-file mysteries (each on its own separate terms)
+
+These are individual files with a specific, still-unexplained divergence that doesn't fit any of the classes above and hasn't been pinned to a decodable rule.
+
+### 5.1 `Zo_bt_Hall_Conseil.max` (cmb) — ~4.4-unit vertex offset
+
+The collision node is a plain `EditableMesh` with no modifier stack, parented directly to the scene root, TCB-rotation local controller with zero keys. Its whole mesh is offset from the reference by up to ~4.4 units at world coordinates ~20000 units from the origin, **Y exactly preserved** (X/Z diverge — consistent with an undiscovered rotation-about-Y discrepancy). Ruled out this session and prior: modifiers, object-offset, parent chain, the file's stored current-time, the rotation controller's own default-value chunk resolving to a real non-identity value, VS2008/x87 float precision (bit-for-bit identical between x64 and x87 builds — logic gap, not float noise). Open on its own separate terms. **Provenance: PMD §10v and §10x.**
+
+### 5.2 `FY_hall_reunion.cmb` — one face-index remap + 16 created-vert positions
+
+After the §10x Edit Mesh decode landed (0x0208/0x0210/0x0220 fully applied), the reference match jumped to 247/248 faces byte-identical + exact material distribution. The residuals:
+
+- **1 face-index remap**: our face 18 has V=(54,55,53) (base mesh input face 18, matID rewritten by 0x0220 to 59); reference has V=(76,81,74) — created vertices. The reference has REMAPPED this face's V[3] to point to created verts somehow. Legacy `TOPO_FACEMAP_CHUNK` (`0x2780`) is the format concept; the modern MDELTA_CHUNK equivalent hasn't been identified in the corpus's `0x4000` sub-trees yet.
+- **16 created-vertex positions** differ by ~10 units. NOT the `0x2510` mod-context TM (checked: identity on this file). Suspected: an additional modifier stack element or an unhandled transform. Open.
+
+**Provenance: PMD §10x open items.**
+
+### 5.3 `Zo_bt_hall_Reunion_vitrine.cmb` — 221/235 face diffs, 25 vert diffs
+
+Same class as `FY_hall_reunion` at larger scale — likely the same missing face-remap chunk plus a similar created-vert positioning issue. Solving the FY case should close this one automatically.
+
+### 5.4 `ship_tank_karavan_mort_idle` — keyless-vertical outlier
+
+The one corpus biped anim with a truly keyless vertical track. Its unkeyed COM height decodes to `0x0104[13] + 0x0260[1]` (`1.275 + 0.052 = 1.327`) matching the reference exactly under the `0x006c[0..2] != 0` discriminator. Was formerly framed as "genuinely irreproducible" or "live physics"; §10o closed both readings — the value is just a decodable stored constant. Not open anymore. **Provenance: PMD §10n through §10o.**
+
+### 5.5 Waterfall material *static* texture-matrix values
+
+The animation itself exports byte-identical (67/67 direct-ref match). The material's *static* user-texture-matrix value — the reference bakes the StdUVGen's static UV offset/scale/angle into it, we emit identity. This is ~48 bytes per animated material shape T3 gap. Decoding the StdUVGen static transform closes it. **Provenance: PMD §10k "Still open".**
+
+---
+
+## 6. Files worth a specific mention (not defective, but exercise a corpus corner)
+
+- **`~/biped_anim_dataset/`, `dataset2/`, `dataset3/`, `~/biped_dataset/`, `~/biped_regen/`, `~/biped_vhtsrc_probe/`, `~/biped_fields_probe/`, `~/biped_anim_dataset*_gen.ms`** — Kaetemi-authored differential Max 9 datasets used to pin decode rules against ground-truth `biped.getTransform` dumps. Not corpus files, but referenced throughout PMD §10c-r as the tool for the biped-related decode work. See PMD §10 "Method note" for the discipline.
+- **`~/decors_probe/manifest.txt`** — user-supplied Max 9 dump used to refute PMD's earlier "Mirror plane two stories down" hypothesis on `TR_hall_reu_vitrine_decors` (the plane values were fine; the real issue was the Edit Mesh 0x0130 created-verts decode, §10w). Referenced as the class of quick-turnaround probe that pins ambiguous format questions.
+- **`~/prim_mesh_dataset/manifest.txt`** — user-supplied Max 9 dump that pinned Box/Plane/Cylinder/Sphere parametric-mesh topology + negative-dimension variants + Mirror-modifier cases. Used by `pipeline_max_export_ig::buildParametricMesh`. Ground-truth exact.
+- **`fy_hom_emot_jump_time_at5432_max12345.max`** — user-supplied Kaetemi single-variable probe that pinned Config-stream 0x20b0 time-slider range (range end 12345, slider parked at 5432). Referenced in PMD §2c.
+- **`fy_hom_emot_jump.max`** — generated by `pipeline_max_export_anim --author-jump`, the first WRITE consumer of the §10c decode. Ships as `~/fy_hom_emot_jump.max` for Max 9 validation. Not a source file, but exercises the modify&save path fully. **Provenance: PMD §10u.**
+
+---
+
+## 7. What to check when a session finds a "new" defective file
+
+When a corpus file behaves oddly and doesn't fit any of the classes above:
+
+1. **Is it era-mismatched?** Check the file's mtime vs `~/pipeline_export`'s. Newer means the file was edited after the reference was exported — max file authoritative.
+2. **Is it XRef-related?** Run the tool with `--dump` (or equivalent) and look for XRef WARN lines. Nested XRefs, unresolvable sources, and non-geometry XRef targets all have documented handling above.
+3. **Is it a modifier-stack quirk?** Run `maxole.py` on the file and look for unusual modifier ClassIDs. New modifier classes (`0x40c7005e`, `0x8ab36cc5`, `0x8aad7d94` are noted-but-unnamed in PMD §10i) may need identification before their contribution to the mesh can be evaluated.
+4. **Is it a live-Max quirk?** If the file's behavior depends on how it was interactively saved (open/close order, figure-mode toggling, timeline scrubbing), the fix probably isn't decodable — see §4 above for the pattern.
+5. **Is it precision?** Build under VS2008/Wine (`~/build_vs2008_wine_pipeline`) and re-measure. If the divergence is bit-for-bit identical between x64/SSE and x86/x87, it's a logic gap, not float noise — see PMD §2b's precedent.
+6. **Add it to this page** if the diagnosis produces a new class or a corpus-specific finding worth catalog-level treatment.

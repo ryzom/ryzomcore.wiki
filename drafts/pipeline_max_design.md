@@ -897,7 +897,7 @@ Ranked by expected corpus impact. Standing workflow for ALL of these: (1) regene
 
 **Reference points for whoever picks this up**: the model lives in `biped_anim.cpp` `buildPivotSessions()`/`applyPivotIk()` (+ the COM turn decomposition in `buildChannels()`/`evalFkAt()`); every rule has its evidence file named in the comment at its implementation site; probe tooling patterns (ikpath reconstruction, biptab record dumps, gtcmp manifest checks, abcmp sweeps) are described above in this section and are ~100-line scripts to recreate; the b_ikb/a_ik datasets with quarter-frame GT live in `~/biped_anim_dataset*` with manifests.
 
-**Beyond the anim tool**: for the full gap analysis of pipeline_max against everything build_gamedata exports through 3ds Max — the four missing small formats (.cmb/.pacs_prim/.veget/.clod), the skinned/MRM shape depth, and sized session plans — see [pipeline_max_coverage](./pipeline_max_coverage).
+**Beyond the anim tool**: for the full gap analysis of pipeline_max against everything build_gamedata exports through 3ds Max — the four missing small formats (.cmb/.pacs_prim/.veget/.clod), the skinned/MRM shape depth, and sized session plans — see [pipeline_max_coverage](./pipeline_max_coverage). For the catalog of corpus files with known defects, era-mismatches, unresolvable XRefs, live-Max quirks, and other per-file anomalies — organized by defect class so a future session can look up "why does this file behave this way" without re-deriving it from this document's session narrative — see [defective_max_files](./defective_max_files).
 
 # 10t. Typed biped keytracks — CBipedSystem, the animation-editing surface (2026-07-08, authoring session)
 
