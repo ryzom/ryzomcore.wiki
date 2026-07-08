@@ -890,6 +890,18 @@ Ranked by expected corpus impact. Standing workflow for ALL of these: (1) regene
 
 **Reference points for whoever picks this up**: the model lives in `biped_anim.cpp` `buildPivotSessions()`/`applyPivotIk()` (+ the COM turn decomposition in `buildChannels()`/`evalFkAt()`); every rule has its evidence file named in the comment at its implementation site; probe tooling patterns (ikpath reconstruction, biptab record dumps, gtcmp manifest checks, abcmp sweeps) are described above in this section and are ~100-line scripts to recreate; the b_ikb/a_ik datasets with quarter-frame GT live in `~/biped_anim_dataset*` with manifests.
 
+# 10t. Typed biped keytracks — CBipedSystem, the animation-editing surface (2026-07-08, authoring session)
+
+The Biped (0x9155) system object is now a TYPED scene class: `pipeline_max/biped/biped_system.{h,cpp}` (`CBipedSystem`, superclass 0x60 Object) with `pipeline_max/biped/biped_anim_track.{h,cpp}` (`CBipedAnimTrack`) as the keytrack codec. This is the library-level "edit animations programmatically" surface the parse&modify&save path (§10j) was building toward.
+
+**Mechanism.** `CBipedSystem::parse` runs the CObject chain (references etc.) then drains the remaining chunk list — in storage order — into an ordered token vector via `peekChunk`/`getChunk` (front-pop only, so no out-of-order warnings). The 13 keytrack chunk pairs (§10c table: 0x012c/d horizontal … 0x0149/a pony2) are decoded into `CBipedAnimTrack` objects; every other chunk stays a raw pass-through token. `build` re-emits the token list in original order, re-encoding lifted tracks from the typed containers — so an edit through `trackForEdit()` reaches the written file, and an untouched file rebuilds byte-identically. Any pair that fails the size-consistency decode is left raw (byte-identity always wins over typing).
+
+**Codec fidelity.** `CBipedAnimTrack` stores header extras, per-key time records and per-key data records as raw uint32 rows (float views on top) — bit-exact by construction, with record sizes INFERRED from chunk sizes, which covers the 4-link legShift records and the 26-dword tail time records without special cases. The vertical track's two banks are handled natively (bank sizes solved with a prefer-13-dwords rule). `resetKeys()` primes freshly authored keys with the corpus-default time-record slots (index-as-float at [1], TCB 25/25/25 at [7..9], ease 0 at [5..6]).
+
+**Read paths unaffected.** `findChunkAnywhere` also scans the pre-clean `chunks()` container (which keeps holding every original chunk after parse), so `biped_rig.cpp`/`biped_anim.cpp` keep reading raw bytes; `--dump-rig`/`--diff-rig` were switched to `chunks()` so their dumps stay complete. Consequence for editors: after editing a typed track, the same in-memory scene's raw reads still see the ORIGINAL bytes — write the file and reload it for verification (the author tool does exactly that).
+
+**Gate**: full anim corpus after the class landed — T1/T2 4452/4452 biped + 71/71 non-biped byte-identical (the typed lift/re-encode is exercised on every biped file), T3 unchanged (7/7 direct byte-identical, 0 structural fails, worst-delta median 0.0689). `CBipedAnimEval` also gained an override-keys constructor (evaluate a caller-built `SBipAnimKeys` instead of parsing the scene) — the authoring passes iterate candidate key sets against the exact exporter math without touching the scene.
+
 # 11. Known defects and hazards (verified in source; fix or guard before building on the affected path)
 
 **Fixed** (2026-07-05, biped roundtrip-coherency session — these two are why T2 jumped from 2/169 to 168/169 on the biped corpus):
