@@ -731,7 +731,9 @@ Not Max-side formats — real NeL/NLPACS types, used directly rather than hand-r
 
 ## PART L — Edit Mesh modifier (Max SDK `MeshDelta`, per-node mod-app payload)
 
-Identity: Class ID `(0x50, 0)`, superclass `0x810` (OSModifier); DLL `mods.dlm`. Applied on the OSM Derived wrapper stack; per-node local data lives on the wrapper's orphaned `0x2500` slots — one per modifier position, in reference order, INCLUDING for modifiers that themselves have no per-node data (a `0x2500` slot is emitted for every modifier position; empty/pass-through modifiers get a shell). Decoded first for `pipeline_max_export_ig`'s clusterize link-test path (design doc §10g), and expanded 2026-07-08 (§10w) with the corrected created-verts chunk id and the two created-faces chunk variants — the §10g decode note called `0x0210` "created verts (Point3[], 12-byte stride)"; that was wrong on both count-of-chunks (there are TWO created-faces variants, not one created-verts chunk) and stride/format (created verts are 16-byte srcTag+Point3, and `0x0210` is one of the two created-faces variants).
+Identity: Class ID `(0x50, 0)`, superclass `0x810` (OSModifier); DLL `mods.dlm`. Applied on the OSM Derived wrapper stack; per-node local data lives on the wrapper's orphaned `0x2500` slots — one per modifier position, in reference order, INCLUDING for modifiers that themselves have no per-node data (a `0x2500` slot is emitted for every modifier position; empty/pass-through modifiers get a shell).
+
+Decoded across three sessions: first for `pipeline_max_export_ig`'s clusterize link-test path (design doc §10g), expanded 2026-07-08 (§10w) with the corrected created-verts chunk id and the two created-faces chunk variants, and again the same day (§10x, this session — pipeline_max_export_cmb) with the per-face attribute-change record (`0x0220` = matID + edge-visibility rewrites) and the observation that the two created-faces variants target different vertex spaces (`0x0208` = base topology, `0x0210` = map-1 texture-vertex topology — applying `0x0210` to the base mesh causes edge-inconsistent topology `CCollisionMeshBuild::link` rejects). Contents below combine the authoritative Max SDK spec for the modifier stream + local-data stream framing (§ L.4, § L.5, § L.6 — sources: user-supplied `MeshDelta` documentation) with the corpus-validated chunk map for the modern `MDELTA_CHUNK` sub-tree (§ L.2), which the SDK doc leaves "outside scope".
 
 ### L.1 The mod-app container (`0x2500`, on the OSM Derived wrapper)
 
@@ -756,14 +758,204 @@ Chunk `0x2510`'s 52-byte layout is a `Matrix3` in Max row-vector convention (row
 | `0x0130` | `uint32 count + (uint32 srcTag, Point3 pos)[count]` — **16-byte stride** | **created vertices** (the modifier's added geometry). `srcTag` is Max's "cloned-from-vert" index used for authoring-history threading (typically `0xFFFFFFFF` for a fresh vertex), IGNORED on evaluation — the `Point3` is the object-space position. Corpus example: `fy_mairie`'s `_puit_carre2/3` wells (§10w) — an EditableMesh with 8 verts, then Edit Mesh deleting all 8 and creating 12 new ones via this chunk. |
 | `0x0140` | `uint32 count + (uint32 index, Point3 delta)[count]` — 16-byte stride | moved vertices (positional deltas in object space, applied additively to the base vertex at `index`). |
 | `0x0170` | container → `0x2700` `uint32 bitCount + dword-padded LSB-first bits` | deleted-vertex bitfield |
-| `0x0208` | `uint32 count + (uint32 srcTag, uint32 v[3], uint32 smGrp, uint32 flagsMatId)[count]` — **24-byte stride** | **created faces, variant A** (with srcTag; pairs with `0x0130` created verts on some corpus writes). `flagsMatId` packs the Face `flags` byte + material id in one dword. |
-| `0x0210` | `uint32 count + (uint32 v[3], uint32 smGrp, uint32 flagsMatId)[count]` — **20-byte stride** | **created faces, variant B** (no srcTag; older/alternate write). NOT created verts (§10g decode note fix). |
+| `0x0208` | `uint32 count + (uint32 srcTag, uint32 v[3], uint32 smGrp, uint32 flagsMatId)[count]` — **24-byte stride** | **created BASE-topology faces** (with srcTag; pairs with `0x0130` created verts). Corpus-validated (§10x): `fy_hall_reunion` reference `.cmb` has exactly `input+kept − delFaces + 0x0208.count = 248` faces on the one node with created geometry. Modern equivalent of legacy `TOPO_NFACES_CHUNK` (§L.5). `flagsMatId` packs edge-visibility (low 3 bits: EDGE_A=1, EDGE_B=2, EDGE_C=4) + material id (high 16 bits) in one dword; `srcTag` is the authoring-history hint, ignored on evaluation. |
+| `0x0210` | `uint32 count + (uint32 v[3], uint32 smGrp, uint32 flagsMatId)[count]` — **20-byte stride** | **created MAP-1 TEXTURE-VERTEX faces** (no srcTag). Same shape as `0x0208` but references texture-vertex indices (a parallel numbering to the base vertex list) — applying them to the base mesh produces edge-inconsistent topology. Modern equivalent of legacy `TOPO_NTVFACES_CHUNK` (§L.5). Not consumed by consumers that don't need map-1 topology. |
+| `0x0220` | `uint32 count + (uint32 faceIdx, uint32 applyMask, uint32 values)[count]` — **12-byte stride** | **per-face attribute changes** — updates to matID / edge-visibility / face-hidden on the INPUT face set. `values` bit layout follows the legacy `TOPO_ATTRIBS_CHUNK` (§L.5, § L.5.3): bits 0..2 = edge-visibility mask, bit 3 = face-hidden, bits 5..20 = matID (extract via `(values >> 5) & 0xFFFF`). `applyMask` bit layout is the parallel-word split of the legacy chunk's own bits 28..31: bits 0..2 = per-edge apply, bit 3 = apply hidden, bit 4 = apply matID. Corpus-validated: `fy_hall_reunion` has 82 entries (= input face count), applying them promotes the base mesh's uniform-matID-0 faces to matID {57, 58, 59, 60} exactly matching the reference `.cmb`. Modern equivalent of legacy `TOPO_ATTRIBS_CHUNK` (§L.5). |
 | `0x0270` | container → `0x2700` bitfield | deleted-face bitfield |
-| `0x0300` | `int32` | subobject level (0..5, same domain as `PART F 0x4038`); state, not geometry |
-| `0x0400` / `0x0410` | selection payloads | ignored on evaluation |
+| `0x0300` | `int32` | subobject level (0..5, same domain as `PART F 0x4038`); state, not geometry — same enum as `SEL_LEVEL_CHUNK` (§L.4.1) |
+| `0x0400` / `0x0410` / `0x0420` | container → `0x2700` bitfield each | selection payloads (vertex / face / edge — one per level); ignored on evaluation |
 
-Application order (matches Max's SDK evaluation and corpus behavior): **moves → face deletes → vert deletes (with face reindex) → append created verts → append created faces**. Post-fix `pipeline_max_export_ig` applies moves + deletes + created verts; the two created-face chunks are still un-applied because the ig clusterize link test uses vertices only — a future consumer that needs faces (a shape-side Edit Mesh evaluator) picks the right variant by ID and skips/reads the `srcTag`.
+Application order (matches the Max SDK's `MeshDelta::Apply` and corpus behavior): **face attribs → moves → face deletes → append created verts → append created faces → vert deletes (with face reindex over the union input⊕created space)**. `pipeline_max_export_ig` applies moves + deletes + created verts only (facesMode=0 in the shared `EDITMESH::applyEdits`) — its cluster-containment link test operates on vertices only, and appending faces would change its cluster volumes. `pipeline_max_export_cmb` applies face attribs (matID/edge-vis rewrites) + created base faces (0x0208 only; 0x0210 skipped because it's map-1 texture-face records, not base faces) — matches the reference `.cmb`'s material distribution exactly. Both consumers share `pipeline_max_export_common/edit_mesh_mod.h`.
 
 ### L.3 The apparent-paradox resolution (§10g) — Box + Edit Mesh stacks
 
 Portals/clusters in the corpus are typically **`Box` base + `Edit Mesh` stack** even though `PART F 0x40xx` Editable Mesh base data is also present in some files; the artist workflow is (a) create a Box (parametric primitive, topology per `pipeline_max_export_ig::buildParametricMesh`), then (b) stack an Edit Mesh modifier that deletes faces/verts and moves the remainder to make a portal quad or a cluster convex hull. The `0x2500 → 0x4000` MeshDelta records the operations relative to the parametric Box, not the final result — evaluating them at export time is what turns a Box+EditMesh into the shipping portal poly / cluster volume. Same pattern applies to `Mirror` modifier ((0xef92aa7c, 0x511bbe75), also in `mods.dlm`): `PART K.2`-style old ParamBlock parameters (axis 0..5, offset, copy) + a PRS controller for the gizmo TM + the `0x2510` mod-context TM inside the `0x2500` slot; ref decode in `pipeline_max_export_ig::applyMirror`.
+
+### L.4 Modifier stream (the scene-class scope, § L.4 = auth-doc Part 1)
+
+Chunks written on the modifier scene object itself (after the base modifier serialization — parameter block, name — which is outside this section's scope). Written in the listed order.
+
+#### L.4.1 Selection level (`SEL_LEVEL_CHUNK` = `0x2800`)
+
+Payload: `int16` — current sub-object selection level. Enum values:
+
+| Value | Level |
+|---|---|
+| 0 | SL_OBJECT |
+| 1 | SL_VERTEX |
+| 2 | SL_FACE |
+| 3 | SL_POLY |
+| 4 | SL_EDGE |
+| 5 | SL_ELEMENT |
+
+Legacy remap (auth-doc § 2.4): pre-legacy-conversion level `2` → new `SL_POLY` (3), pre-legacy-conversion level `3` → new `SL_EDGE` (4). Other legacy levels map identically. The remap is applied at the end of legacy-conversion (§ L.6); modern writers write the current-enum values verbatim.
+
+Chunk id `0x2800` is REUSED inside `TOPO_DELTA_CHUNK` (§L.5) for `TOPO_DFACES_CHUNK` — the scopes never overlap (one is at the modifier level, the other inside a legacy container), so dispatch by chunk id + parent context.
+
+#### L.4.2 Named selection sets
+
+Three parallel container chunks, one per sub-object level. Each is written **only if** at least one named set exists at that level.
+
+| Container Chunk | ID | Purpose |
+|---|---|---|
+| `NAMEDVSEL_NAMES_CHUNK` | `0x2805` | Vertex-level named sets |
+| `NAMEDFSEL_NAMES_CHUNK` | `0x2806` | Face-level named sets |
+| `NAMEDESEL_NAMES_CHUNK` | `0x2807` | Edge-level named sets |
+
+Inside each container, for each named set (in insertion order), two child chunks are written as an ordered pair:
+
+| Child Chunk | ID | Payload |
+|---|---|---|
+| `NAMEDSEL_STRING_CHUNK` | `0x2809` | Wide (UTF-16) string, host's standard wide-string primitive (length prefix + UTF-16 code units) |
+| `NAMEDSEL_ID_CHUNK` | `0x2810` | `uint32` — set's unique identifier |
+
+The (name, id) association is preserved by ordering: the *n*-th `NAMEDSEL_STRING_CHUNK` inside a container pairs with the *n*-th `NAMEDSEL_ID_CHUNK` inside that same container.
+
+Chunk id `0x2810` is REUSED inside `TOPO_DELTA_CHUNK` (§L.5) for `TOPO_INPUTFACES_CHUNK` — same scope-disjoint disambiguation as `0x2800`.
+
+#### L.4.3 Soft-selection ("Affect Region") parameters
+
+| Chunk | ID | Payload size | Payload | Meaning |
+|---|---|---|---|---|
+| `AR_CHUNK` | `0x2820` | 4 B | `int` | Affect-region enable flag (0 = off, non-zero = on) |
+| `FALLOFF_CHUNK` | `0x2822` | 4 B | `float` (see interop) | Falloff distance |
+| `PINCH_CHUNK` | `0x2824` | 4 B | `float` (see interop) | Pinch |
+| `BUBBLE_CHUNK` | `0x2826` | 4 B | `float` (see interop) | Bubble |
+| `EDIST_CHUNK` | `0x2828` | 4 B | `int` | Use edge-distance flag |
+| `EDGE_ITS_CHUNK` | `0x282a` | 4 B | `int` | Edge iteration count |
+| `IG_BACK_CHUNK` | `0x282c` | 4 B | `int` | Ignore-back-facing flag |
+
+**Interop note.** Observed writers declare the length of the three float chunks (`0x2822`, `0x2824`, `0x2826`) as `sizeof(int)` rather than `sizeof(float)`. On any x86 target these are both 4 bytes, so the length field reads `4` either way and the payload is a normal IEEE-754 32-bit float. Byte-compatible writers must emit `4` as the length and a 32-bit float payload. Readers treat the payload as a `float` regardless.
+
+Chunk id `0x2820` is REUSED inside `TOPO_DELTA_CHUNK` (§L.5) for `TOPO_INPUTVERTS_CHUNK`.
+
+#### L.4.4 Modifier flags (`EMOD_FLAGS_CHUNK` = `0x2830`)
+
+Payload: `uint32` — the persistent portion of the modifier's flag word. The auth-doc splits the modifier's live flag word into two disjoint bit sets: a **persistent mask** (survives across sessions) and a **transient mask** (session-only). The written value is `flags & persistent_mask`.
+
+A pure exporter only writes files: emit the modifier's flag word masked to the persistent set. A reader maintaining a live flag word should preserve any bits already set within the transient mask and OR in the loaded value.
+
+Chunk id `0x2830` is REUSED inside `TOPO_DELTA_CHUNK` (§L.5) for `TOPO_ATTRIBS_CHUNK` — same scope-disjoint disambiguation.
+
+#### L.4.5 Load-only behavior
+
+Some UI-limited builds of the target application force the `AR_CHUNK` value to `FALSE` on load regardless of what's stored. A byte-compatible exporter still writes the true value; this only affects readers.
+
+### L.5 Local-data stream — modern and legacy (auth-doc Part 2)
+
+One local-data stream is written per instance context of the modifier. § L.1 / § L.2 already covered the modern-format `MDELTA_CHUNK` sub-tree that carries the geometry deltas; this section adds the modern-format sibling chunks (§ L.5.1) and the legacy read-only format (§ L.5.2) preserved for backward compatibility.
+
+#### L.5.1 Modern-format local-data chunks
+
+Written in the order below. `MDELTA_CHUNK` is where the mesh deltas live (§ L.1 / § L.2 — the chunks that consumers actually evaluate).
+
+| Chunk | ID | Payload |
+|---|---|---|
+| `FLAGS_CHUNK` | `0x2740` | `uint32` — instance flag word |
+| `VSELSET_CHUNK` | `0x2845` | Vertex-level named selection-set list (nested chunk stream) |
+| `ESELSET_CHUNK` | `0x2847` | Edge-level named selection-set list (nested chunk stream) |
+| `FSELSET_CHUNK` | `0x2846` | Face-level named selection-set list (nested chunk stream) |
+| `MDELTA_CHUNK` | `0x4000` | Mesh delta (§ L.1 / § L.2) |
+
+Each of the three selection-set chunks is written **only if** the corresponding list is non-empty.
+
+**Ordering notes.**
+- **Write order is V, E, F** — even though the numeric IDs are V (`0x2845`), F (`0x2846`), E (`0x2847`) and even though the modifier-level named-set container IDs (§ L.4.2) are V-F-E. The application's runtime enumeration for these levels internally is V-E-F, and that is what determines the write order. A byte-exact writer must emit V (`0x2845`), then E (`0x2847`), then F (`0x2846`).
+- A reader dispatches by chunk **id** rather than by ordinal position, so read compatibility is preserved regardless of the emit order.
+
+#### L.5.2 Legacy-format local-data chunks (read-only)
+
+Older exports have no `MDELTA_CHUNK`. Instead they carry the chunks below, expressing selection state, per-vertex move deltas, and a topology-delta container. Encountering **any** of these in a local-data stream must trigger a legacy-conversion pass (§ L.6) after the whole scene has been read, translating the legacy data into an equivalent modern mesh delta.
+
+Modern writers must never emit any of these chunks.
+
+**Legacy selection BitArrays** (each uses the host's standard BitArray framing — `bitCount` + packed word storage):
+
+| Chunk | ID | Payload |
+|---|---|---|
+| `VSEL_CHUNK` | `0x2750` | vertex selection |
+| `FSEL_CHUNK` | `0x2755` | face selection |
+| `ESEL_CHUNK` | `0x2756` | edge selection |
+
+**Legacy vertex-delta chunks:**
+
+| Chunk | ID | Payload |
+|---|---|---|
+| `VERT_HIDE_CHUNK` | `0x2761` | BitArray — vertex hide flags |
+| `VERT_DELTA_CHUNK` | `0x2760` | Array of 3-float vectors (per-vertex move offsets); element count = `chunk_length / 12` |
+| `VERT_DELTAZERO_CHUNK` | `0x3000` | `int32 n` — compact "*n* zero move deltas" |
+
+Only one of `VERT_DELTA_CHUNK` or `VERT_DELTAZERO_CHUNK` appears in a given legacy stream.
+
+**Legacy topology-delta container** (`TOPO_DELTA_CHUNK` = `0x2765`). Child chunks:
+
+| Child Chunk | ID | Payload |
+|---|---|---|
+| `TOPO_CVERTS_CHUNK` | `0x2770` | Array of `uint32` — cloned vertex indices |
+| `TOPO_NVERTS_CHUNK` | `0x2771` | Array of 3-float — newly created vertex positions |
+| `TOPO_NTVERTS_CHUNK` | `0x2772` | Array of 3-float — newly created texture-vertex positions |
+| `TOPO_NFACES_CHUNK` | `0x2775` | Array of triangle-face records — newly created faces |
+| `TOPO_NTVFACES_CHUNK` | `0x2776` | Array of texture-face records — newly created tex-vertex faces |
+| `TOPO_FACEMAP_CHUNK` | `0x2780` | Array of face-vertex remap records (§ L.5.3) |
+| `TOPO_FACEMAPUNDEF_CHUNK` | `0x3010` | `int32 n` — compact: *n* remaps, each all-UNDEFINED |
+| `TOPO_TVFACEMAP_CHUNK` | `0x2781` | Array of texture-face remap records |
+| `TOPO_TVFACEMAPUNDEF_CHUNK` | `0x3020` | `int32 n` — compact all-UNDEFINED |
+| `TOPO_DVERTS_CHUNK` | `0x2790` | Array of `uint32` — vertex-delete indices (post-deletion indexing; § L.5.4) |
+| `TOPO_DFACES_CHUNK` | `0x2800` | Array of `uint32` — face-delete indices (post-deletion indexing; § L.5.4) |
+| `TOPO_ATTRIBS_CHUNK` | `0x2830` | Array of `uint32` — packed per-face attribute changes (§ L.5.3) |
+| `TOPO_ATTRIBSZERO_CHUNK` | `0x3030` | `int32 n` — compact: *n* zero-valued attribute entries |
+| `TOPO_SMGROUPS_CHUNK` | `0x2840` | Array of `uint32` — per-face smoothing-group bitmasks |
+| `TOPO_SMGROUPSSAME_CHUNK` | `0x3040` | `int32 n + uint32 sg` — compact: *n* entries, each = *sg* |
+| `TOPO_INPUTVERTS_CHUNK` | `0x2820` | `uint32` — vertex count at modifier input |
+| `TOPO_INPUTFACES_CHUNK` | `0x2810` | `uint32` — face count at modifier input |
+
+Chunk ID reuse (§L.4 note): `0x2800`/`0x2810`/`0x2820`/`0x2830` are reused between the modifier stream and the legacy topology-delta container — dispatch by parent scope.
+
+#### L.5.3 Legacy payload semantics
+
+**Face remap records** — each is three consecutive `uint32`, one per triangle corner. Each slot is either a new vertex index or the sentinel `UNDEFINED` (`0xFFFFFFFF`) meaning "leave this corner unchanged."
+
+**Legacy attribute bit packing** — each `uint32` in `TOPO_ATTRIBS_CHUNK` encodes optional attribute changes for one face:
+
+| Bits | Meaning |
+|---|---|
+| 0–2 | Edge-visibility mask (three edges, one bit each) |
+| 3 | Face-hidden flag |
+| 5–20 | Material ID (16 bits) |
+| 28 | Apply-smoothing-group: pull value from parallel `TOPO_SMGROUPS_CHUNK` |
+| 29 | Apply-material-ID: use the material ID field |
+| 30 | Apply-face-hidden: use the face-hidden bit |
+| 31 | Apply-edge-visibility: use the edge-visibility mask |
+
+Bits 4, 21–27 are unused. Only fields whose "apply" bit is set contribute to the mesh delta.
+
+**Modern-format counterpart** (`0x0220` in the `MDELTA_CHUNK` sub-tree, § L.2 table): the four apply bits from bit-31/30/29/28 are split into a parallel `applyMask` word (a 12-byte record grew out of a 4-byte word), leaving the values word laid out identically to bits 0..20 above; the apply bits sit at parallel positions 0..2 (edges), 3 (hidden), 4 (matID). The corpus (§10x) validates this by producing the reference `.cmb`'s exact material distribution from the extracted matIDs.
+
+#### L.5.4 Sequential deletion encoding
+
+Legacy vertex- and face-delete lists use **post-deletion indexing** — each successive index refers to the *current* array after all preceding deletions have been applied. To delete elements originally numbered 2 and 3 from a five-element array, the list is `[2, 2]` — the first `2` deletes element 2, the second `2` refers to what was originally element 3 (now at index 2). Legacy conversion (§ L.6) unwinds this into absolute (pre-deletion) indices before feeding to a modern delete operation.
+
+### L.6 Post-load legacy conversion
+
+When a local-data stream contained any legacy chunk, after the containing scene has finished loading, the reader must run the conversion below. The result is a mesh delta whose net effect matches the legacy semantics. A companion "switch-subobject-versions" flag is raised to indicate that legacy-era sub-object level numbers need remapping.
+
+**Conversion procedure**, in order (matching the effect order used by legacy code so resulting deltas replay identically):
+
+1. Clear prior delta operations. Record input vertex and face counts from `TOPO_INPUTVERTS_CHUNK` and `TOPO_INPUTFACES_CHUNK`.
+2. Configure the delta to carry two maps. Enable map slot 1 iff the texture-face count of the input mesh equals its face count (input has consistent map-1 topology).
+3. Emit vertex-clone operations from `TOPO_CVERTS_CHUNK`.
+4. Unwind the sequential vertex-delete list into a BitArray over the pre-deletion vertex range and emit a vertex-delete operation.
+5. Emit vertex-create operations for each entry in `TOPO_NVERTS_CHUNK`.
+6. For map slot 1, emit texture-vertex-create operations for each entry in `TOPO_NTVERTS_CHUNK`.
+7. Unwind the sequential face-delete list and emit a face-delete operation.
+8. Emit face-create operations for each entry in `TOPO_NFACES_CHUNK`.
+9. For map slot 1, emit texture-face-create operations for each entry in `TOPO_NTVFACES_CHUNK`.
+10. Convert `TOPO_FACEMAP_CHUNK` entries into face-remap operations. Because the legacy remap references post-deletion indices, use vertex- and face-lookup tables built during the delete-unwind steps to translate them into pre-deletion (canonical) indices before recording.
+11. Do the same for `TOPO_TVFACEMAP_CHUNK` against map slot 1's face-remap.
+12. Decode `TOPO_ATTRIBS_CHUNK` per the bit layout in § L.5.3, emitting face-change and face-smooth records as described.
+13. Emit per-vertex move operations from `VERT_DELTA_CHUNK` (or none, if `VERT_DELTAZERO_CHUNK` was present).
+14. Copy `VSEL_CHUNK`, `VERT_HIDE_CHUNK`, `ESEL_CHUNK`, and `FSEL_CHUNK` into the instance's live selection state, resizing to the output topology sizes. The edge-selection BitArray is sized as three times the face count (three edges per face).
+
+**Sub-object level remap.** When the switch-subobject-versions flag is set at the end of conversion, remap the modifier's stored selection level from legacy to current: legacy `2` → `SL_POLY` (3), legacy `3` → `SL_EDGE` (4); other levels map identically. Clear the flag once done. See § L.4.1 for the current enum values.
+
+**Post-load repair (modern format).** When the modern `MDELTA_CHUNK` was read (no legacy conversion needed), two integrity checks are recommended on the loaded mesh delta: an operation-order check that verifies (and if necessary repairs) that internal delta operations are in the expected canonical order, and a map-face consistency check that verifies mapping-face records remain consistent with the base topology. Both checks are silent in production; debug builds may log when repairs occur. For a writer, both checks are the responsibility of the producing pipeline — write only well-formed mesh deltas and there is nothing to repair on the reading side.
