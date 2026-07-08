@@ -726,3 +726,44 @@ Not Max-side formats — real NeL/NLPACS types, used directly rather than hand-r
 
 - **`.pacs_prim`**: `NLPACS::CPrimitiveBlock`/`CPrimitiveDesc` (`nel/pacs/primitive_block.h`, serializer in `nel/src/pacs/primitive_block_pacs.cpp`) — XML via `NLMISC::COXml`. `CPrimitiveBlock::serial` is called directly; no hand-written XML.
 - **`.cmb`**: `NLPACS::CCollisionMeshBuild`/`CCollisionFace` (`nel/pacs/collision_mesh_build.h`, header-only) — plain binary, vertices + faces with per-face `V[3]`/`Visibility[3]`/`Surface`/`Material`. `Visibility[]` is a reference-side index remap of Max's own `Face::flags` edge-visibility bits (not `[0]=EDGE_A,[1]=EDGE_B,[2]=EDGE_C` as the naming would suggest — the reference exporter itself stores `[0]←EDGE_B, [1]←EDGE_C, [2]←EDGE_A`).
+
+---
+
+## PART L — Edit Mesh modifier (Max SDK `MeshDelta`, per-node mod-app payload)
+
+Identity: Class ID `(0x50, 0)`, superclass `0x810` (OSModifier); DLL `mods.dlm`. Applied on the OSM Derived wrapper stack; per-node local data lives on the wrapper's orphaned `0x2500` slots — one per modifier position, in reference order, INCLUDING for modifiers that themselves have no per-node data (a `0x2500` slot is emitted for every modifier position; empty/pass-through modifiers get a shell). Decoded first for `pipeline_max_export_ig`'s clusterize link-test path (design doc §10g), and expanded 2026-07-08 (§10w) with the corrected created-verts chunk id and the two created-faces chunk variants — the §10g decode note called `0x0210` "created verts (Point3[], 12-byte stride)"; that was wrong on both count-of-chunks (there are TWO created-faces variants, not one created-verts chunk) and stride/format (created verts are 16-byte srcTag+Point3, and `0x0210` is one of the two created-faces variants).
+
+### L.1 The mod-app container (`0x2500`, on the OSM Derived wrapper)
+
+Per-node, per-modifier-slot payload, on the wrapper (`{0x29263A68, 0x405F22F5}`) as an orphaned chunk. Common shape across modifiers:
+
+| ID | Payload | Kind |
+|---|---|---|
+| `0x2510` | 4×3 float row-major matrix (48 B) + `uint32` flags (4 B) = 52 B | mod-context TM (the modifier's placement transform on this node) |
+| `0x2511` | ctx bbox (external) | rarely present |
+| `0x2512` | container → `0x4000` | the modifier's payload (Edit Mesh, Mirror, etc.) |
+
+Chunk `0x2510`'s 52-byte layout is a `Matrix3` in Max row-vector convention (rows 0–2 = basis vectors as `Point3`, row 3 = translation, 4-byte trailing state flags), with per-row `Point3` stride 12; the identity-with-translation form (rows 0–2 = `(1,0,0)/(0,1,0)/(0,0,1)`, row 3 = tx/ty/tz) is what a Mirror gizmo with translation-only offset stores. Ref: `pipeline_max_export_ig/main.cpp` `SModOp` reader.
+
+### L.2 Edit Mesh mesh-delta record (`0x2500 → 0x2512 → 0x4000`)
+
+`0x4000` is a container whose children encode the `MeshDelta` operations to apply to the incoming stack mesh. The children below are what `pipeline_max_export_ig`'s `readEditMeshModApp` decodes; siblings not listed are pass-through undo/UI state and can safely be ignored by an evaluator (they are still preserved verbatim by the roundtrip).
+
+| ID | Layout | Meaning |
+|---|---|---|
+| `0x0100` | `int32` | input vertex count (base mesh at this stack level) |
+| `0x0110` | `int32` | input face count |
+| `0x0130` | `uint32 count + (uint32 srcTag, Point3 pos)[count]` — **16-byte stride** | **created vertices** (the modifier's added geometry). `srcTag` is Max's "cloned-from-vert" index used for authoring-history threading (typically `0xFFFFFFFF` for a fresh vertex), IGNORED on evaluation — the `Point3` is the object-space position. Corpus example: `fy_mairie`'s `_puit_carre2/3` wells (§10w) — an EditableMesh with 8 verts, then Edit Mesh deleting all 8 and creating 12 new ones via this chunk. |
+| `0x0140` | `uint32 count + (uint32 index, Point3 delta)[count]` — 16-byte stride | moved vertices (positional deltas in object space, applied additively to the base vertex at `index`). |
+| `0x0170` | container → `0x2700` `uint32 bitCount + dword-padded LSB-first bits` | deleted-vertex bitfield |
+| `0x0208` | `uint32 count + (uint32 srcTag, uint32 v[3], uint32 smGrp, uint32 flagsMatId)[count]` — **24-byte stride** | **created faces, variant A** (with srcTag; pairs with `0x0130` created verts on some corpus writes). `flagsMatId` packs the Face `flags` byte + material id in one dword. |
+| `0x0210` | `uint32 count + (uint32 v[3], uint32 smGrp, uint32 flagsMatId)[count]` — **20-byte stride** | **created faces, variant B** (no srcTag; older/alternate write). NOT created verts (§10g decode note fix). |
+| `0x0270` | container → `0x2700` bitfield | deleted-face bitfield |
+| `0x0300` | `int32` | subobject level (0..5, same domain as `PART F 0x4038`); state, not geometry |
+| `0x0400` / `0x0410` | selection payloads | ignored on evaluation |
+
+Application order (matches Max's SDK evaluation and corpus behavior): **moves → face deletes → vert deletes (with face reindex) → append created verts → append created faces**. Post-fix `pipeline_max_export_ig` applies moves + deletes + created verts; the two created-face chunks are still un-applied because the ig clusterize link test uses vertices only — a future consumer that needs faces (a shape-side Edit Mesh evaluator) picks the right variant by ID and skips/reads the `srcTag`.
+
+### L.3 The apparent-paradox resolution (§10g) — Box + Edit Mesh stacks
+
+Portals/clusters in the corpus are typically **`Box` base + `Edit Mesh` stack** even though `PART F 0x40xx` Editable Mesh base data is also present in some files; the artist workflow is (a) create a Box (parametric primitive, topology per `pipeline_max_export_ig::buildParametricMesh`), then (b) stack an Edit Mesh modifier that deletes faces/verts and moves the remainder to make a portal quad or a cluster convex hull. The `0x2500 → 0x4000` MeshDelta records the operations relative to the parametric Box, not the final result — evaluating them at export time is what turns a Box+EditMesh into the shipping portal poly / cluster volume. Same pattern applies to `Mirror` modifier ((0xef92aa7c, 0x511bbe75), also in `mods.dlm`): `PART K.2`-style old ParamBlock parameters (axis 0..5, offset, copy) + a PRS controller for the gizmo TM + the `0x2510` mod-context TM inside the `0x2500` slot; ref decode in `pipeline_max_export_ig::applyMirror`.
