@@ -1325,8 +1325,41 @@ Coverage of the reference shape set: **97.4% produced** (3495 / (3495+95) — th
 1. **Skinned DIFF quality** — as §10z-sept. Physique decode remains the biggest lever.
 2. **CSegRemanence (82)** — as §10z-sept.
 3. **UVW Map (272 uses)**, Unwrap UVW (38), FFD(box) (20) — as §10z-sept. The generator's UVW-Map cases still fail on the Max 9 SP2 gizmo API mismatch (§10z-cinq caveat).
-4. **Cylinder/Sphere parametric UVs**; StdUVGen static matrix (waterfall material ~48-byte class) — as §10z-sept.
+4. **Cylinder/Sphere parametric UVs**; ~~StdUVGen static matrix~~ — StdUVGen closed §10z-neuf.
 5. **`.veget` / `.clod`** — as §10z-sept.
+
+# 10z-neuf. StdUVGen static UV transform — bake in, 86 DIFF→FLOATEQ (2026-07-09, shape-materials session)
+
+Closed the §10z-cinq / §10z round 3 open item: an animated material's *static* user-texture-matrix value (48 bytes per animated material stage) was shipped identity even when the StdUVGen's offset/tiling/angle params carried non-default static values — the largest single-line class in the shape T3 DIFF bucket after §10z-sept.
+
+**Decode**: `readUVGen` (`pipeline_max_export_shape/material_build.cpp`) pulls the offset/tiling/angle floats from the UVGen's reference-0 old ParamBlock via `OLDPBLOCK::readOldParamBlock`. Indices per §10z-cinq's `~/shape_export_dataset` `stduvgen_{baseline,offset,tile2x3,angle45}` probes: 0 U Offset, 1 V Offset, 2 U Tiling, 3 V Tiling, 4 U Angle, 5 V Angle, 6 W Angle. Defaults are 0 for offset/angle, 1 for tiling — the SUVGen ctor already carries them; only override when the pblock carried a stored value (paramFloat's 0-for-missing would else zero out tiling).
+
+**Matrix formula**: exact replication of Max SDK `StdUVGen::GetUVTransform` (`tm = identity; tm.Scale(tiling); tm.RotateX(uAngle); tm.RotateY(vAngle); tm.RotateZ(wAngle); tm.Translate(offset);`, all post-multiplied), then the `CExportNel::uvMatrix2NelUVMatrix` V-axis-flip similarity transform (`dest = C * dest * C` where `C.rot = (I, -J, K), C.pos = J`). Small row-vector helpers (`m3Scale/m3RotateX/Y/Z/m3Translate`) inline in `material_build.cpp`.
+
+**Animated params**: the 0x0200 marker path (§10k) means the runtime anim track drives the matrix each frame. The baked value at export reflects the pblock's own value chunk (usually 0 for animated offset). Not routed through `floatValueAt0` — the animation track's ordinary interpolation handles the runtime evolution.
+
+**Corpus impact** (`shape_corpus.py --t3 -j 16` measured, full 3590-source sweep):
+
+| Metric | pre (§10z-huit baseline) | post |
+|---|---|---|
+| exported | 3495 | 3495 |
+| byte-identical | 12 | 12 |
+| float-noise-eq | 978 | **1064 (+86)** |
+| differ | 1121 | **1035 (−86)** |
+| mapext-bucketed | 118 | 118 |
+| lightmap-verified / -diff | 982 / 283 | 983 / 282 (±1) |
+| without reference | 1 | 1 |
+| not-produced | 95 | 95 |
+| skip classes | remanence=82, mesh-eval=14, skinned-maxverts=1, water=1 | unchanged |
+| material anim (.anim) byte-identical | 615 | **648 (+33)** |
+
+**Handoff (post-§10z-neuf):**
+
+1. **Skinned DIFF quality** — 653 DIFFs mostly here; Physique cross-link record layout + ConvertToRigid replay (PMD §10z-quat / §10z-six / MGF §M.3) is the biggest lever.
+2. **CSegRemanence (82)** + Max SplineShape/Line decode.
+3. **UVW Map (272)**, Unwrap UVW (38), FFD(box) (20) — modifier tail.
+4. **Cylinder/Sphere parametric UVs** (small remaining primitive class after §10z-cinq's Box/Plane closure).
+5. **`.veget` / `.clod`** — surface completion.
 
 # 12. Rules for the implementing session
 
