@@ -1525,6 +1525,26 @@ The hand-rotation yaw-frame channel (§10r item 7) is **generalized to arms** (`
 
 **Status / next:** `PMB_BIPED_IK_ARMS=1` (off by default ⇒ byte-identical baseline). Net-positive and the strike worst-offender class is solved; the held-pose/engarde regressions are the remaining gate (elbow-direction + the world-pin-vs-FK-hold intent ambiguity, the latter possibly undecidable without a Max-side differential probe). The `anim_ik_subset.py` tool + the `MUST_INCLUDE` win/regress rosters make the next iteration a ~30 s-per-change loop.
 
+# 10s-ter. Arm-pin midFlip reject gate — held-pose residual reduced (2026-07-09, anim-accuracy follow-up)
+
+Picked up the §10s-bis residual: engarde/idle held-pose regressions of +0.5 on the L forearm under `PMB_BIPED_IK_ARMS=1`. Probed frame-by-frame against direct references and the arm keytrack tail.
+
+**Diagnosis (not the dual-fold / pure hand-rot hypotheses).** Storage for engarde L arm is two identical plant keys (`blend=1, space=2, |pA−wrist|≈0.10`) spanning the whole clip — the same shape as the mount-attack *wins*. Mid-interval:
+
+- FK baseline is already wrong on engarde L Hand (~0.33) because the COM-relative channel is held constant while the reference re-solves the plant.
+- With arm IK, correction grows to ~0.37 m (world pin vs drifting FK wrist); the 2-bone solve *reaches* T (missT ~0) but the world mid-bone rotation can land 0.25–0.48 away from the FK mid (wrong hinge fold on a bent-back L arm).
+- Mount-attack wins have the same storage shape but midFlip tops out at **≈0.15** — the chain reorients coherently.
+
+Dual ±phiT selection by FK-mid proximity was tried and **net-negative** (both folds often reach T; the fold closer to FK mid is not always the reference fold, and scoring without a hard reach-first rule preferred near-FK mids that missed T on mount). Pure hand-rot disable also killed emote wins that need the yaw-frame.
+
+**Shipped gate — midFlip reject (arms only).** After computing the 2-bone solution, if `qdistApprox(ikMid, fkMid) > 0.18`, drop **both** the position solve and the yaw-frame hand override for that frame (restore `footRotOld`). Threshold pinned by histograms: mount max midFlip ≈0.15 (all accept); engarde mass at 0.25–0.48 (reject). Legs unchanged.
+
+**Full-corpus A/B** (3173 biped direct-ref, arms-on with midFlip gate vs legs-only baseline): **69 improved / 25 regressed / 3079 same; mean worst 0.1500 → 0.1474 (−0.0025).** Versus §10s-bis (77/31, −0.0024): fewer large engarde regressions (engarde_attente2 +0.52 → +0.05; several attente files to 0), mount/emote/swim wins retained. Still env-gated (`PMB_BIPED_IK_ARMS=1`).
+
+**Residual (not closed by midFlip).** `fy_hof_co_l2m_idle_attente*` (+0.48/+0.27): midFlip stays **<0.18** (max ≈0.10) while the *local* forearm track (exported under the reoriented upper arm) jumps 0.09→0.62 — world mid near FK does not imply local forearm stability when upper-arm world rot moves a lot. Tighter midFlip kills mount wins. Needs a real arm hinge / local-forearm model (or Max-side GT), not another motion gate. Other small residuals: `ca_hom_trooper_impact`, a few stun/regarde idles.
+
+**Method notes.** `anim_ik_subset.py` remains the ~30 s iteration loop; full A/B is the only accept criterion. VS2008/x87 (§10m-bis) already proved this class is model not codegen — no x87 re-run needed for the gate.
+
 # 10m-bis. Anim VS2008/x87 precision pass — confirms the IK gap is a model gap, not codegen (2026-07-09)
 
 A full `pipeline_max_anim_corpus_vs2008` sweep (the §2b instrument, run for the user's "review and refine the floating-point precision behavior under exact Max 2010 build conditions" direction) confirms §10m's recorded findings hold and pins the byte-identity ceiling precisely:
