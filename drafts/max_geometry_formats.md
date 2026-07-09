@@ -1073,3 +1073,55 @@ The `weight` field does not sum to 1 across records (2-bone case has both weight
 
 A separate `pipeline_max_export_shape --dump-skin <shape>` mode loads a built `.shape` and prints its bone-name list + the first 16 vertices' `SkinWeights` (`MatrixId[4] / Weights[4]`, with bone names resolved) — for validating a candidate decode field-by-field against a reference shape (both `CMeshMRM` and `CMeshMRMSkinned` expose `getSkinWeights()`/`getBonesName()` via their geom).
 
+## PART N — Shape-superclass objects (SplineShape / Line / Rectangle) — BezierShape knot decode
+
+**Status: PRODUCTION PATH LANDED (2026-07-09, §10z-dix)** for the remanence consumer (piece-endpoint sampling). Shared decoder: `pipeline_max_export_common/spline_shape`. Full bezier tessellation (for cmb XRef spline fallback / residual mesh-eval shape-class nodes that are not remanence) is not yet wired as a mesh path — only knot endpoints are decoded.
+
+**Identity.** SuperClassId `SHAPE = 0x40`. Common ClassIds in the Ryzom corpus:
+
+| ClassId | Display name | Notes |
+|---|---|---|
+| `(0x0000000a, 0)` | SplineShape | Editable spline |
+| `(0x00001040, 0)` | Line | Simple 2-knot open spline (most weapon trails) |
+| `(0x00001065, 0)` | Rectangle | Closed 4-knot; residual mesh-eval skip class |
+
+The Max SDK memory type for the knot assembly is `SplineKnotAssy` (`maxsdk/include/spline3d.h`): `ktype`, `ltype`, `du`, `inVec`/`knot`/`outVec` as `SplinePoint` (Point3 + 3 aux ints), `flags`. The **on-disk compact form drops the aux ints** and packs 52 bytes per knot (corpus-uniform across every remanence trail).
+
+### N.1 BezierShape / Spline3D chunk tree (under the shape scene object)
+
+After the standard ReferenceMaker reference chunks (`0x2034`/`0x2035`) and miscellaneous shape framing, the geometry lives under a container that nests:
+
+| ID | Kind | Meaning |
+|---|---|---|
+| `0x2900` | leaf 4 B | `uint32 numKnots` |
+| `0x2904` | leaf 4 B | `uint32 closed` (0 = open, 1 = closed) |
+| `0x290a` | leaf `52 × numKnots` B | compact knot array (§ N.2) |
+| `0x290d` | leaf 4 B | trailing state word (0 on every corpus trail) |
+
+These four siblings sit inside a per-spline container; a BezierShape may hold multiple splines (remanence requires exactly one curve with ≥1 segment, matching `ShapeObject::NumberOfCurves == 1` in `export_remanence.cpp`).
+
+### N.2 Compact knot record (52 bytes)
+
+```
+int32   ktype          // KTYPE_AUTO=0, CORNER=1, BEZIER=2, BEZIER_CORNER=3
+int32   ltype          // LTYPE_CURVE=0, LTYPE_LINE=1
+float32 du             // parameter value (typically 1.0 on the corpus)
+Point3  p0             // **knot point** — matches ShapeObject::InterpPiece3D endpoints
+Point3  p1             // handle (in or out; absolute or relative depending on era)
+Point3  p2             // the other handle
+uint32  flags          // matId in HIWORD, visibility/snap bits in LOWORD
+```
+
+**Corpus-verified fact (remanence T3, 82 files):** the **first Point3 (`p0`) is the knot point** that `CExportNel::buildRemanence` samples via `InterpPiece3D(time, 0, k, u)` at piece ends (`u=0` of piece 0, `u=1` of each subsequent piece). After `objectToLocal = objectTM · Inverse(nodeTM)` (same construction as the mesh/water paths), those positions match the reference `.shape` corners bit-exactly. The SDK memory field order is `inVec, knot, outVec`; the compact on-disk packing observed here places the InterpPiece endpoint first — treat `p0` as the knot for consumers, and do not assume `p1`/`p2` semantics without a bezier-tessellation differential dataset.
+
+Knot types on every corpus trail remanence: `ktype=1` (CORNER), `ltype=0` (CURVE), open (`closed=0`), two knots → one piece → two remanence corners.
+
+### N.3 Consumers
+
+1. **CSegRemanence** (`pipeline_max_export_shape/remanence_build`) — AppData `USE_REMANENCE` + slice/period/rollup/shift + single material + piece endpoints. Closes the 82-file remanence skip class (§10z-dix).
+2. **Future:** spline tessellation for residual `mesh-eval` shape-class nodes (14) and cmb XRef sources that resolve to Shape (35 skipped nodes, §10z-ter) — would need full bezier evaluation of `p0`/`p1`/`p2` at steps along each piece, not just endpoints.
+
+### N.4 Implementation
+
+`SPLINESHAPE::decodeShapeObject` walks the shape scene object's orphaned + claimed chunk trees looking for the `0x2900`/`0x290a` sibling pattern (no new typed scene class — same peek discipline as biped_rig / physique_skin). Roundtrip of the `.max` is unaffected.
+

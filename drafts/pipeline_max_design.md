@@ -1361,7 +1361,53 @@ Closed the §10z-cinq / §10z round 3 open item: an animated material's *static*
 4. **Cylinder/Sphere parametric UVs** (small remaining primitive class after §10z-cinq's Box/Plane closure).
 5. **`.veget` / `.clod`** — surface completion.
 
+# 10z-dix. CSegRemanence + shared Max spline decode — the 82-file remanence skip class closes (2026-07-09, shape-remanence session)
+
+Picked up the §10z-neuf handoff's largest remaining not-produced class: **CSegRemanence (82 files)**, which also needed the Max Shape-superclass BezierShape/Spline3D decode the residual mesh-eval / cmb XRef spline gaps share.
+
+**1. Shared `SPLINESHAPE` library** (`pipeline_max_export_common/spline_shape.{h,cpp}`) — reusable for remanence, future mesh-eval spline tessellation, and cmb XRef Shape fallback:
+
+- Walks a Shape-superclass scene object's orphaned/claimed chunk tree for the per-spline sibling pattern `0x2900` (numKnots) + `0x2904` (closed) + `0x290a` (compact knot array) + `0x290d`.
+- Compact knot = 52 B: `ktype i32 + ltype i32 + du f32 + Point3 p0 + Point3 p1 + Point3 p2 + flags u32`. **`p0` is the knot point** matching `ShapeObject::InterpPiece3D` endpoints (corpus-verified against every remanence reference corner after `objectToLocal`). Full format write-up: [max_geometry_formats](./max_geometry_formats) Part N.
+- ClassIds: SplineShape `(0x0a,0)`, Line `(0x1040,0)`, Rectangle `(0x1065,0)`; SuperClassId `SHAPE=0x40`. No new typed scene class — peek-only, T1/T2 unaffected.
+
+**2. `REMANENCEBUILD::buildRemanenceShape`** — replicates `CExportNel::buildRemanence` (`plugin_max/nel_mesh_lib/export_remanence.cpp`):
+
+- AppData: `REMANENCE_SLICE_NUMBER` (def 2→clamp ≥2), `SAMPLING_PERIOD` (def 0.02), `ROLLUP_RATIO` (def 1), `SHIFTING_TEXTURE`, optional animated-material name.
+- Single material via `buildMaterials` (≠1 → SKIP, same as reference).
+- Exactly one curve with ≥2 knots; corners = piece endpoints transformed by `objectToLocal = objectTM · Inverse(nodeTM)` (offset PRS × nodeTM, same as water/mesh).
+- Default transform via `decompMatrix(getLocalMatrix)`.
+- Compare path: `compareShapesFields` gains a `CSegRemanenceShape` field walk (transform double-cover-aware, corners float-noise, slices/shift/material shader structural) so the class lands in FLOATEQ rather than the unclassified DIFF fall-through.
+
+**Corpus T3** (`shape_corpus.py --t3 -j 16`, full 3590-source sweep):
+
+| Metric | pre (§10z-neuf) | post |
+|---|---|---|
+| exported | 3495 | **3577** (+82) |
+| not-produced | 95 | **13** (−82) |
+| byte-identical | 12 | **14** (+2 remanence) |
+| float-noise-eq | 1064 | **1144** (+80 remanence) |
+| differ | 1035 | 1035 |
+| mapext-bucketed | 118 | 118 |
+| lightmap-verified / -diff | 983 / 282 | 982 / 283 |
+| skip classes | remanence=82, mesh-eval=14, skinned-maxverts=1, water=1 | **mesh-eval=14, skinned-maxverts=1, water=1** (remanence **gone**) |
+| material anim (.anim) byte-identical | 648 | 654 |
+
+Trail-only subset: **78/78 remanence** → 2 byte-identical + 76 FLOATEQ, 0 differ, 0 export failures. Corners and appdata params bit-exact vs reference on sampled trails (`tr_wea_dague`, `ge_wea_epee2m`, `fy_wea_hache2m`, `ma_wea_lance1m`); residual byte delta at file offset ~0x161 is material serial / signed-zero quat class (double-cover `(0,0,0,-1)` vs `(-0,-0,-0,-1)`), same FLOATEQ tier as water.
+
+Coverage of the reference shape set: **97.4% → 99.6%** produced (3577 / (3577+13)).
+
+**Handoff (post-§10z-dix):**
+
+1. **Skinned DIFF quality** — still the bulk of the 1035 DIFF bucket; Physique cross-link + ConvertToRigid (Part M §M.3).
+2. **Residual mesh-eval (14)** — shape-class SplineShape/Line/Rectangle **without** USE_REMANENCE (and a few other non-shape classes); reference also produces no mesh `.shape` for plain splines. May shrink the not-produced count if any of these nodes actually have refs via a different path; otherwise they're authoring-side / not-a-shape.
+3. **UVW Map (272 uses)**, Unwrap UVW (38), FFD(box) (20) — modifier tail; UVW-Map dataset generator still broken on Max 9 SP2 gizmo API.
+4. **Cylinder/Sphere parametric UVs**.
+5. **`.veget` / `.clod`** — surface completion; `.clod` reuses `PHYSIQUESKIN`.
+6. **Spline tessellation** (shared) — would unblock cmb XRef Shape sources (~35) and any mesh-eval residual that should triangulate; remanence only needed endpoints so left tessellation for a dedicated round.
+
 # 12. Rules for the implementing session
+
 
 1. **Corpus-gate every change.** T1 green before starting; T2 green over all ~8.6k files after each newly typed chunk, class, or enabled `#define`. No batch of typing lands on a red corpus.
 2. **Type only what you can prove.** A chunk id gets a typed mapping only when the typed serializer reproduces every instance in the corpus byte-exactly (that's what T2 verifies). No guessing formats from the Max SDK docs without corpus confirmation; unknown ids keep falling through to raw/container defaults.
