@@ -1574,12 +1574,44 @@ Also added experimental `PMB_BIPED_IK_ROT=hold` (piecewise world-hold with key s
 **Default ON.** `PMB_BIPED_IK_ARMS` now defaults to enabled (unset or any value other than `0`); `PMB_BIPED_IK_ARMS=0` restores the legs-only baseline for A/B. Prior env-gated landings (§10s-bis/ter) needed the gate because regressions reached +0.5; the static-plant drop removes that class.
 
 **Still open (not closed by this session):**
-- Large-D weapon plants (`coup_fort` R arm worst ~0.93) — need a real multi-key hand spline + elbow model, not hard 2-bone on large D.
+- ~~Large-D weapon plants (`coup_fort` R arm worst ~0.93)~~ — **partially closed §10s-cinq** (multi-key large-path dual-fold; residual ~0.39–0.58 on the best improved files, many coup variants still FK-gated).
 - In-plant foot rotation (PODA hold rejected; solver-derived floor remains).
 - Blend-transition ramps (b_ikb_*).
 - Mount-attack residual on L forearm when static plant (FK is the best known; figure/channel mismatch).
+- 3-knot large swings (coup2_milieu L arm) and 2-knot large travel (first_pilon) stay FK — dual-fold under-constrained there.
 
 **Method.** `anim_ik_subset.py` for the ~30 s loop; full `PMB_ANIM_DELTALOG` A/B over 3167 files for accept. Pure-python arm-record dump via `maxole.walk_chunks` on the Scene stream (no Max) classified the three plant classes before any gate change.
+
+# 10s-cinq. Arm large-path weapon plants — stored-pA gate + dual-fold (2026-07-09, anim-accuracy session)
+
+Picked up the §10s-quat residual: large-D weapon plants (`coup_fort` R arm worst ~0.93) stayed FK-identical under ARMS because the §10s-bis/quat arm D-window skipped every interval with W-channel `D > 5 cm`. That also blocked the deliberate multi-key strike path whose mid-interval frames head every worst-offender list (R Forearm/UpperArm/Hand at t≈0.53 on `fy_hof_co_l2m_coup_fort_03`).
+
+**Storage discriminator (no Max).** Pure-python arm-record dump (`maxole.walk_chunks` over Scene) on coup_fort vs course:
+
+| Class | stored pA travel | W-channel D | Example |
+| --- | --- | --- | --- |
+| Weapon multi-key path | 0.3–2.2 m across plant keys | large | coup_fort_03 ArmR iv[1,2] DpA=2.22 |
+| Hand-rot / locomotion hold | ≈0 (pA fixed) | can exceed 5 cm | course ArmL, W-only large D |
+| Borderline slide | 5–10 cm | small/medium | l2m_to_walk 5.8 cm |
+| Static 2-knot hold | ≈0, 2 keys | ≈0 | engarde/l2m idle (already dropped §10s-quat) |
+
+W-channel D alone cannot separate weapon paths from course (both can be large); **stored pA travel** is the authoritative path signal.
+
+**Shipped model (`buildPivotSessions` / `applyPivotIk`):**
+
+1. **Arms interval gate:** keep an arm interval when W-channel D is small (genuine small-D plant) **or** `storedD > 10 cm` **and** the session has **≥4 W knots**. Otherwise FK (restores course/strafe, l2m_to_walk, first_pilon 2-knot, coup2_milieu 3-knot L-arm).
+2. **`SPivotInterval::LargePath`:** set when (1) holds for a weapon path.
+3. **LargePath solve:** dual-fold 2-bone (±phiT, same local elbow hinge) — both reach T by construction; pick lower midFlip vs FK mid. **No midFlip reject** on multi-key large-paths (FK mid is already wrong mid-swing; coup_fort t=2560 midFlip 0.94 on both folds while wrist is 30+ cm from FK). Small-D arms keep single-fold + midFlip/locFlip (§10s-ter).
+4. **LargePath hand rotation:** keep FK hand (no yaw-frame / Full override). Full world squad was tried and regressed `coup2_milieu`; position solve is the accuracy lever. `PMB_BIPED_IK_ROT=full` still forces Full for A/B.
+5. Small-D arm-pin path (§10s-quat) unchanged: emote_indifferent, swim_hisser, static-plant drop, COM-yaw session drop.
+
+**Rejected on the way:** enabling all W-channel large-D (course +0.16); dual-fold with locFlip gate on large-path (locFlip 0.96 rejects good midFlip 0.11 frames — FK elbow angle is already wrong mid-swing); Full world hand squad; 2-knot / 3-knot large-path unconstrained dual-fold (first_pilon +0.38, coup2_milieu L +0.20).
+
+**Full-corpus A/B** (3167 biped direct-ref, new default vs `PMB_BIPED_IK_ARMS=0` legs-only): **23 improved / 3 regressed / 3141 same; mean worst 0.1500 → 0.1488 (−0.0012); median 0.06864 → 0.06842; over-0.25 tol 594 → 588 (−6).** Max regression **+0.053** (emote_praying, noise-tier). Wins: `coup_fort_03` 0.93→0.51, `coup_fort` 0.66→0.39, `hom_coup_fort_03` 0.88→0.58, `l2m_coup1` 0.42→0.14, plus retained small-D wins (`emote_indifferent` 0.57→0.03, `swim_hisser` 0.37→0.03). T1/T2 untouched (eval-path only); structural fails 0; non-biped 10/10. Multi-seed subset A/B (n=259, seeds 42/7/99): 0 arm regressions.
+
+**Still open:** residual ~0.4–0.6 on improved strike files (true in-plant hand/elbow model); many a1m/a2m coup variants still FK (plant shape fails the ≥4-knot / storedD gate); in-plant foot rotation; blend ramps; mount static-plant residual. VS2008/x87 (§10m-bis) already proved the lever is the model, not codegen — no x87 re-run for this landing.
+
+**Method.** Per-file worst-track dumps (`parse_anim` + `_key_delta`) to pin R-arm mid-interval; pure-python stored-pA probe; `anim_ik_subset.py` ~30 s loop; full `PMB_ANIM_DELTALOG` A/B for accept.
 
 # 10m-bis. Anim VS2008/x87 precision pass — confirms the IK gap is a model gap, not codegen (2026-07-09)
 
