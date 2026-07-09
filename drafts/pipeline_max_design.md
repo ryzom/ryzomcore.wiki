@@ -1406,6 +1406,55 @@ Coverage of the reference shape set: **97.4% → 99.6%** produced (3577 / (3577+
 5. **`.veget` / `.clod`** — surface completion; `.clod` reuses `PHYSIQUESKIN`.
 6. **Spline tessellation** (shared) — would unblock cmb XRef Shape sources (~35) and any mesh-eval residual that should triangulate; remanence only needed endpoints so left tessellation for a dedicated round.
 
+# 10z-onze. Parametric Cylinder + Sphere UVs + CMeshMRM write-path fix (2026-07-09, primitive-UV + write-bug session)
+
+Two landings this session — the parametric-UV close and a real correctness defect the corpus tester couldn't catch because the defective shapes couldn't even be loaded.
+
+**CMeshMRM shapes were being written malformed via `CMemStream`** (fixed same session). Root cause is a NL3D `CMemStream::seek` limitation this repo already documents (§9 T2 note: "going through `CMemStream` doesn't work because its `length()` returns the current write position and `CStorageChunks::leaveChunk` needs to seek past that position to restore after patching the size field"). `CMeshMRMGeom::save` (`nel/src/3d/mesh_mrm.cpp:1942-1972`) uses the same seek-back-then-forward pattern to patch its per-lod offsets: capture `absCurPos = f.getPos()`, seek back to the placeholder, write the real offset, seek forward to `absCurPos` — and the forward seek fails on `CMemStream` because `seek(begin)` checks `offset > length()` where `length()` is the current write position (`Pos`), not the max ever written. When the forward seek silently fails, the writer overwrites the still-unwritten lod-offset placeholders and the resulting file is truncated at each lod boundary. **The corpus tester's `--compare` mode couldn't load these files** — `Read error ... (End of file?)` — so they were counted as DIFF without any comparison ever running against the reference; every unskinned `CMeshMRM` in our corpus output landed there. `CMeshMRMSkinnedGeom::serial` (`mesh_mrm_skinned.cpp:1092`) doesn't use the seek-back pattern (it just does `serialCont(_Lods)`), which is why skinned MRMs and plain `CMesh` shapes worked. **Fix**: same technique `pipeline_max_corpus_test` uses for its own T2 round-trips — route the initial `CShapeStream::serial` through a PID-suffixed `COFile` temp (`/tmp/pipeline_max_export_shape.<pid>.tmp`), then read it back into a byte vector for the version-byte patch and final write. Verified: fresh `tr_bar_acc_pouf.shape`, `ca_hof_casque01.shape` etc. now load cleanly. Corpus impact stays at 14/1145/1034/118/980+285 — the previously-DIFF CMeshMRM files were already counted as DIFF (correctly, since they were structurally broken); post-fix they're valid loadable shapes but still DIFF against reference for legitimate content reasons (mesh differences, reference-era class where the max source no longer carries Physique but the reference was exported when it did, etc.). The fix is a correctness bar the corpus counts don't reflect — pre-fix output was unloadable garbage in-game, post-fix it's a valid shape the loader accepts.
+
+## Parametric Cylinder + Sphere UVs
+
+Follow-up on §10z-cinq's still-open item (Cylinder/Sphere seam handling that §10z-sept skipped when it wired Box+Plane) and §10z-dix's handoff item 4. Both primitive UV generators now land in the shared library and match `~/shape_export_dataset` GT.
+
+**Shared u-shift rule.** Both generators emit **per-corner UVs** (no dedup here; the mesh_build path dedups the final VB on (pos, normal, UV) — same shape Box/Plane already produce). To reproduce Max's seam-crossing behavior (the "extra" UV vert with u=-0.125 or u=1.0 the manifest shows when a face wraps across the k=0/segs boundary), each tri applies a within-tri shift: given three corner u values (uA, uB, uC), keep consecutive |Δu| ≤ 0.5 by adding/subtracting 1 from uB relative to uA, and uC relative to uB. This reproduces the exact seam-duplicate values without ring-mod arithmetic (the seam vertex appears as u=1.0 in a wrap-around fan tri, or u=-0.125 in the reverse — both are the same rotation of "unwrap the wrap").
+
+**Cylinder.** Corpus-validated against `primuv_cyl` (radius=0.5, height=2, hs=2, sides=8; 26 verts, 48 faces, 34 mapverts):
+
+- `u = fract(0.75 + k/N)` — the 0.75 offset places the seam at k=N/4 (the +Y direction), Max's canonical cylinder UV origin (per primuv_cyl u_ring at k=0..7 = 0.75, 0.875, 0.0, 0.125, 0.25, 0.375, 0.5, 0.625).
+- `v` = 0 for the bottom cap (all cap corners collapse to v=0), z/h for the sides, 1 for the top cap.
+- Bottom cap center = (0.5, 0); top cap center = (0.5, 1).
+- Cap fan tri (center, ring[k+1], ring[k]) — the "next" ring vert appears at u_wrap(k+1). Only the fan tri spanning the seam (k where u_wrap(k+1) < u_wrap(k)) needs the shift; the shared per-tri rule handles it automatically without a special case.
+
+**Sphere.** Corpus-validated against `primuv_sphere` (segs=16, rows=8; 114 verts, 224 faces, 153 mapverts):
+
+- `u = k/segs` — no offset, seam at the +Y direction (k=0 vertex, whose angle is π/2 in the code — see `SPH_TRI` iteration).
+- `v = 1 - i/rows` for ring i **by INDEX, not by latitude angle** — Max's Generate Mapping Coords maps UV rows uniformly regardless of the actual z coordinate on the sphere (which is `cos(π·i/rows)`, non-linear). Corpus-validated: primuv_sphere rings sit at z=0.924, 0.707, 0.383, 0, -0.383, -0.707, -0.924 but their UV v values are 0.875, 0.75, 0.625, 0.5, 0.375, 0.25, 0.125 (linear in i).
+- Top pole at v=1, bottom pole at v=0.
+- Pole-fan tri k: pole corner u = k/segs (the lower-k side of the tri).
+
+**Corpus impact** (`shape_corpus.py --all --t3 -j 12`, full 3590-source sweep, pre-baseline captured same session at §10z-dix numbers):
+
+| Metric | pre | post |
+|---|---|---|
+| exported | 3577 | 3577 |
+| byte-identical | 14 | 14 |
+| float-noise-eq | 1144 | 1144 (small ±) |
+| differ | 1035 | 1035 (small ±) |
+| mapext-bucketed | 118 | 118 |
+| lightmap-verified / -diff | 983 / 282 | 983 / 282 |
+| skip classes | mesh-eval=14, skinned-maxverts=1, water=1 | unchanged |
+
+Small movement — the primitive-shape class is small (~15 Cylinder + 18 Sphere direct-mesh corpus nodes per the §10y count), and most of them are collision-hulls / untextured stand-ins where UV differences don't move the compare verdict. The two GT files (`primuv_cyl`, `primuv_sphere`) validate the formulas; the corpus impact was the primary open question, and matches expectations.
+
+**Handoff (post-§10z-onze), unchanged from §10z-dix except item 4 closed:**
+
+1. **Skinned DIFF quality** — bulk of the 1035 DIFF bucket; Physique cross-link + ConvertToRigid (Part M §M.3).
+2. **Residual mesh-eval (14)** — shape-class SplineShape/Line/Rectangle without USE_REMANENCE.
+3. **UVW Map (272 uses)** — still gated pending GT dataset (Max 9 SP2 gizmo API mismatch in `gen_shape_export_dataset.ms`). Unwrap UVW (38), FFD(box) (20) still open.
+4. ~~**Cylinder/Sphere parametric UVs**~~ — DONE this session.
+5. **`.veget` / `.clod`** — surface completion.
+6. **Spline tessellation** (shared) — unblock cmb XRef Shape sources + mesh-eval residuals.
+
 # 12. Rules for the implementing session
 
 
