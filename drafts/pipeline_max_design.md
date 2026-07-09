@@ -1701,6 +1701,19 @@ Chunk map: leg keytrack **`0x013a`** floats **`[113]`** and **`[223]`** (4-float
 
 **Script fix for re-run:** force **Object space** (`ikSpace=2`) after every plant key; strip stray trailing `)` parse error; pure ASCII. Re-run with graphics mounted for Part A + Object-space Part B/C.
 
+**Part A re-run landed** (`~/biped_ik_residual_probe_new/`, 2026-07-09): full write-up `~/max2010_biped_probe/RESIDUAL_PROBE_NEW.md` + `offline_data/partA_vs_export.json`.
+
+| Class | Live Max 9 vs our export (world rot qdist peak) | Takeaway |
+| --- | --- | --- |
+| LargePath strike arms | `hom_coup_fort_03` UA **0.30**, `hof_coup_fort_03` UA **0.17** / FA **0.06** / Hand **0.03** | Wrist/forearm world OK mid last plant; **upper-arm frame** is the residual |
+| Non-strike arms | ≤0.0004 | ε floor |
+| Cheer foot long plants | **0** mid-plant (geodesic path, out≈0) | yaw-frame model matches Max 9 |
+| Outside-geodesic short plants (coup_fort R) | ours **0.08–0.12** miss | open foot-rot class (not cheer) |
+| Course / demitour foot | 0.04–0.12 | mixed contact/swing |
+| ikAnkleTension | t0≡t1 samples | storage only; no eval lever on synthetics |
+
+Next model priority: (1) LargePath upper-arm/swivel mid-interval, (2) short near-static outside-geodesic foot plants, (3) course contact. Do not default-on pole or ankle-tension apply.
+
 # 10m-bis. Anim VS2008/x87 precision pass — confirms the IK gap is a model gap, not codegen (2026-07-09)
 
 A full `pipeline_max_anim_corpus_vs2008` sweep (the §2b instrument, run for the user's "review and refine the floating-point precision behavior under exact Max 2010 build conditions" direction) confirms §10m's recorded findings hold and pins the byte-identity ceiling precisely:
