@@ -1211,6 +1211,23 @@ Small movement (+1 float-noise-eq, −1 differ) reflects the fact that the primi
 
 **Dataset generator caveat**: the `gen_shape_export_dataset.ms` UVW-Map cases (uvw_planar/cyl/sph/box/face/gizmo, 13 total) FAILED at authoring time with `-- Unknown property: "gizmo" in Uvwmap:UVW Mapping` — MAXScript in Max 9 SP2 exposes the gizmo differently than the script assumes. Those cases are absent from the manifest; UVW Map decode (76 corpus uses per §10y handoff) needs the generator's gizmo API path corrected before that class can be re-attempted with GT. All other dataset cases (physique, skin, unwrap, ffd, morph, prim-uv, interface, box-multimtl, plain-mesh, stduvgen, vertextreepaint) authored cleanly and are available for the follow-up decode rounds.
 
+**StdUVGen static UV transform — dataset staged, decode blocked pending matrix formula validation** (2026-07-09, same session): the four stduvgen probes (`stduvgen_baseline`/`_offset`/`_tile2x3`/`_angle45`) were decoded via `maxole.py` scene-stream walking. The StdUVGen's OLDPBLOCK carries the U/V/W transform state in a fixed 13-param layout (each param a `0x0002` container with `0x0003 index` + `0x0100 float value`, per §K.2 shape):
+
+| Param | Meaning | baseline | offset | tile2x3 | angle45 |
+|---|---|---|---|---|---|
+| 0 | U Offset | 0.0 | **0.25** | 0.0 | 0.0 |
+| 1 | V Offset | 0.0 | **0.5** | 0.0 | 0.0 |
+| 2 | U Tiling | 1.0 | 1.0 | **2.0** | 1.0 |
+| 3 | V Tiling | 1.0 | 1.0 | **3.0** | 1.0 |
+| 4 | U Angle | 0.0 | 0.0 | 0.0 | 0.0 |
+| 5 | V Angle | 0.0 | 0.0 | 0.0 | 0.0 |
+| 6 | W Angle | 0.0 | 0.0 | 0.0 | **π/4** |
+| 7-9 | Blur / BlurOffset / Noise-related | 1.0 / 1.0 / 1.0 | (constant) | (constant) | (constant) |
+| 10 | int flag (=1 uniformly) | 1 | 1 | 1 | 1 |
+| 11-12 | Noise Phase / Noise Level | 0.0 / 0.0 | (constant) | (constant) | (constant) |
+
+The mapping is exact (each single-variable probe case moves only the param it targets, verified via full byte-diff against the baseline). The blocker on shipping the decode into the exporter's `readUVGen` + `remap.UVMatrix` = the reference's matrix composition order (Max SDK `StdUVGen::GetUVTransform` returns a `Matrix3` from `TransRotScale`, but the NeL side calls a `uvMatrix2NelUVMatrix` conversion whose exact convention needs a corpus-reference cross-check on an animated waterfall — the reference bakes it into `setUserTexMat`, our path ships `Identity`, so the byte delta is a fixed offset per animated material, per §10z round 3). Once the matrix formula lands, the ~48-bytes-per-animated-material class (waterfalls et al) promotes from DIFF to FLOATEQ in one step. Foundation ready for that follow-up session.
+
 # 12. Rules for the implementing session
 
 1. **Corpus-gate every change.** T1 green before starting; T2 green over all ~8.6k files after each newly typed chunk, class, or enabled `#define`. No batch of typing lands on a red corpus.
