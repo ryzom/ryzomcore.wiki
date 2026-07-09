@@ -1545,6 +1545,42 @@ Dual ±phiT selection by FK-mid proximity was tried and **net-negative** (both f
 
 **Method notes.** `anim_ik_subset.py` remains the ~30 s iteration loop; full A/B is the only accept criterion. VS2008/x87 (§10m-bis) already proved this class is model not codegen — no x87 re-run needed for the gate.
 
+# 10s-quat. Arm-pin generalization — static-plant drop + COM-yaw session drop + default ON (2026-07-09, anim-accuracy session)
+
+Picked up the §10s-ter residual (l2m idle_attente local-forearm) and the observation that the arm-pin did **not** generalize: coup_fort stayed FK-identical under ARMS (COM-yaw whole-session reject + large-D skip killed the striking R arm), engarde/l2m regressed under the position solve, and mount-attack worst tracks did not improve.
+
+**Diagnosis (storage + per-file export A/B).** Palm-pivot Object-space plants split into three behavioral classes with the **same** storage shape (`blend=1, space=2, |pA−wrist|≈0.07–0.10`):
+
+| Class | Examples | Storage | Reference intent | 2-bone solve |
+| --- | --- | --- | --- | --- |
+| Dynamic small-D plant | `emote_indifferent`, `swim_hisser`, `fus_idle_attente1` | multi-key, D ≲ 5 cm | world-pin, FK drifts | **helps** |
+| Static 2-knot held plant | `l2m_idle_attente*`, `engarde_attente*`, mount grips | 2 identical keys, D≈0 | often FK-hold (authored pose) | **hurts** (hinge ambiguity / local forearm) |
+| Large-D weapon path | `coup_fort` strike intervals | multi-key, D ≫ 5 cm | spline through hand keys | 2-bone wrong fold; leave FK |
+
+midFlip alone cannot separate class 1 from class 2 (l2m midFlip p50≈0.11 < 0.18 while still regressing). locFlip thresholds that kill l2m also kill swim. The discriminator is **session shape**, not fold magnitude.
+
+**Shipped gates (on top of §10s-bis palm/space/correction + §10s-ter midFlip):**
+
+1. **Static-plant session drop (arms):** 2-knot W channel with end-to-end travel < 1 cm → do not create a pivot session (pure FK). Fixes l2m residual and the fus_idle hand-only regressions; engarde no longer needs the midFlip path for the static case.
+2. **COM-yaw session drop (arms):** |yaw(last)−yaw(first)| > 0.7 rad across the session's key span → drop whole session (toupie/demitour/tourne). Replaces the earlier whole-session reject that ran *before* pLocal validation and also blocked multi-key strikes that only turned a little; now applied after the session is built, against the actual knot span.
+3. **Large-D interval skip (arms, restored):** D > 5 cm → FK for that interval (course/strafe locomotion). Keeps the small-D dynamic wins.
+4. **midFlip > 0.18 OR locFlip > 0.40** on accepted dynamic plants (extreme-fold backstop).
+5. **Per-interval hand-rot skip** when |ΔCOM yaw| on the covering interval > 0.7 (position solve may still run; hand yaw-frame off).
+
+Also added experimental `PMB_BIPED_IK_ROT=hold` (piecewise world-hold with key snaps — PODA eq-10 candidate for in-plant foot rotation). Corpus probes on course/demitour/marche are **net-negative** vs the yaw-frame default; kept as A/B only, not default.
+
+**Full-corpus A/B** (3167 biped direct-ref, ARMS vs legs-only baseline): **15 improved / 3 regressed / 3149 same; mean worst 0.1500 → 0.1495 (−0.0005); median 0.06886 → 0.06864; over-0.25 tol 594 → 591.** Max regression **+0.0205** (idle attitude, noise-tier). Wins include `emote_indifferent` 0.57→0.03, `swim_hisser` 0.37→0.03, `tr_hof_sit_init` 0.39→0.20. T1/T2 untouched; structural fails 0; non-biped 10/10.
+
+**Default ON.** `PMB_BIPED_IK_ARMS` now defaults to enabled (unset or any value other than `0`); `PMB_BIPED_IK_ARMS=0` restores the legs-only baseline for A/B. Prior env-gated landings (§10s-bis/ter) needed the gate because regressions reached +0.5; the static-plant drop removes that class.
+
+**Still open (not closed by this session):**
+- Large-D weapon plants (`coup_fort` R arm worst ~0.93) — need a real multi-key hand spline + elbow model, not hard 2-bone on large D.
+- In-plant foot rotation (PODA hold rejected; solver-derived floor remains).
+- Blend-transition ramps (b_ikb_*).
+- Mount-attack residual on L forearm when static plant (FK is the best known; figure/channel mismatch).
+
+**Method.** `anim_ik_subset.py` for the ~30 s loop; full `PMB_ANIM_DELTALOG` A/B over 3167 files for accept. Pure-python arm-record dump via `maxole.walk_chunks` on the Scene stream (no Max) classified the three plant classes before any gate change.
+
 # 10m-bis. Anim VS2008/x87 precision pass — confirms the IK gap is a model gap, not codegen (2026-07-09)
 
 A full `pipeline_max_anim_corpus_vs2008` sweep (the §2b instrument, run for the user's "review and refine the floating-point precision behavior under exact Max 2010 build conditions" direction) confirms §10m's recorded findings hold and pins the byte-identity ceiling precisely:
