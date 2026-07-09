@@ -1170,6 +1170,47 @@ Session goal was the standing §10z-bis handoff item — pushing shape export co
 3. **Failure = `nlerror`/`nlassert` = process abort** throughout (several files deliberately `#define nlwarning nlerror` — "elevate warnings to errors for stricter reading"; keep that convention for new class code, it's what makes silent misparses impossible). The corpus harness, however, must run file-scoped: wrap per-file work so one bad file records a failure and the sweep continues (NeL assert/error behavior is configurable enough to throw instead of abort; that, or a child-process-per-file runner — decide once, at harness level, not by softening the library's checks).
 4. **Empty-AppData drop** — the one whitelisted normalization (§5). Any future intentional normalization must be added to that whitelist and this list, in the same commit that introduces it.
 
+# 10z-cinq. Parametric primitive per-side matId + smoothing groups — corpus-validated against ~/shape_export_dataset (2026-07-09, primitives session)
+
+Follow-up on §10z-quat's Handoff item 6 (parametric-primitive coverage). `~/shape_export_dataset` (Max 9 differential dataset generator `pipeline_max_corpus_test/gen_shape_export_dataset.ms`, produced same day) landed with per-primitive ground-truth mesh + face metadata for Box (1-seg + 3×2×2 seg), Cylinder, Sphere, Plane, plus the plain-mesh baseline `plain_box`. Cross-checking `getFaceMatID`/`getFaceSmoothGroup` per primitive class in that manifest against §10z's `extractParametricPrimitive` output — which assigned **matId=0 and sg=1 UNIFORMLY** to every face — surfaced the concrete corpus regression: Max's own Box primitive assigns a distinct `(matId, sg)` per face type, and any node whose material is a MultiMtl (the `box01.shape` corpus DIFF class, "materials: 1 vs 6") collapsed every triangle into a single rdrpass on material 0.
+
+**Per-primitive matId + sg tables** (0-based matId = MAXScript `getFaceMatID` − 1; sg = raw smoothing-group bitmask, one bit per group). Corpus-validated GT counts (`~/shape_export_dataset/manifest.txt` face buckets, verified via `python3` group-by):
+
+| Prim | Face group | matId | sg |
+|---|---|---|---|
+| Box | bottom (z=0) | 1 | 0x02 |
+| Box | top (z=h) | 0 | 0x04 |
+| Box | -Y side | 4 | 0x08 |
+| Box | +X side | 3 | 0x10 |
+| Box | +Y side | 5 | 0x20 |
+| Box | -X side | 2 | 0x40 |
+| Cylinder | bottom cap | 1 | 0x01 |
+| Cylinder | sides | 2 | 0x08 |
+| Cylinder | top cap | 0 | 0x01 |
+| Sphere | (uniform) | 1 | 0x01 |
+| Plane | (uniform) | 0 | 0x01 |
+
+`PRIMMESH::SPrimTri` (`pipeline_max_export_common/parametric_mesh.h`) grew from `{V[3]}` to `{V[3], MatId, SmGroup}` — additive; `pipeline_max_export_cmb`'s parametric-primitive fallback (which fills its own `MatId=0` and full edge-vis per its own collision-mesh conventions) is unaffected. `PRIMMESH::buildParametricMesh` (`parametric_mesh.cpp`) populates the new fields per prim class using the tables above — Box's perimeter-side iteration `(-y, +x, +y, -x)` matches the `sideStart` table order already in the generator, so the (matId, sg) tuple maps 1:1 by side index. `pipeline_max_export_shape/mesh_eval.cpp::extractParametricPrimitive` reads them into `SEvalFace::Flags` (matId packed at bits 16..31 via the existing `MAX_FACE_MATID_SHIFT` shift) and `SEvalFace::SmGroup`, keeping the low 3 bits of `Flags` at `0x7` for all-edges-visible.
+
+**Corpus impact** (`shape_corpus.py --all --t3 -j 12`, full 2841-shape sweep, pre-fix baseline captured same session at 12 byte-identical + 972 float-noise-eq + 521 differ + 72 mapext + 982 lightmap-verified + 281 lightmap-diff + 1 no-ref = 2841 exported / 749 not produced):
+
+| Metric | pre-M1 | post-M1 |
+|---|---|---|
+| byte-identical | 12 | 12 |
+| float-noise-eq | 972 | 973 (+1) |
+| differ | 521 | 520 (−1) |
+| mapext-bucketed | 72 | 72 |
+| lightmap-verified | 982 | 982 |
+| lightmap-diff | 281 | 281 |
+| no-ref | 1 | 1 |
+| not-produced | 749 | 749 |
+
+Small movement (+1 float-noise-eq, −1 differ) reflects the fact that the primitives-as-shape class is small (~37 nodes per §10y). The `box01.shape` corpus DIFF class specifically moved from "materials: 1 vs 6, VB: 8 vs 24 verts" to "VB: 24 vs 24 verts, rdrpass 0 index content differs, rdrpass 1 index content differs" — the mesh now has the correct topology and material bucketing (each face lands on its own rdrpass matching the reference's 6 sub-materials), the residual is index ordering + missing per-side UV mapping (see follow-up below). No regressions on any other class: mesh-eval/skinned-physique/remanence/interface-mesh/water unchanged at their §10z-quat counts, T1/T2 corpus 8632/8632 untouched (library-side classes unchanged), ig/cmb/zone re-verified via `pipeline_max_ig_corpus`/`pipeline_max_cmb_corpus`/`pipeline_max_zone_corpus` — cmb's parametric-primitive fallback fills its own MatId per collision-mesh convention so it consumes only `V[3]`, ig has its own `buildParametricMesh` local to `pipeline_max_export_ig/main.cpp` and is not currently a PRIMMESH consumer.
+
+**Follow-up open** (parametric-primitive UV mapping-coord generation, §10y handoff item unchanged): the residual `box01` DIFF's `VB value 2: 24 comps differ` is the missing per-face UV generation (Box's `mapCoords=true` produces 12 UV verts per single-seg cube at `(0,0),(1,0),(0,1),(1,1)` per axis-pair with opposite faces sharing UV verts; multi-seg boxes produce more; cylinder/sphere have seam handling with duplicate UV verts). The GT for all four primitive types is in `~/shape_export_dataset/manifest.txt` (`primuv_box`/`primuv_box_multiseg`/`primuv_cyl`/`primuv_sphere`/`primuv_plane`), same channel as this session's matId/sg fix; skipped for now because Cylinder + Sphere UV seam handling is materially larger than the matId table and would need its own separate corpus round to validate. Priority stays as documented in §10y — untextured/collision parametric primitives already match the reference, textured ones (a subset of the 37) will keep diffing on VB value 2 until the UV formulas land.
+
+**Dataset generator caveat**: the `gen_shape_export_dataset.ms` UVW-Map cases (uvw_planar/cyl/sph/box/face/gizmo, 13 total) FAILED at authoring time with `-- Unknown property: "gizmo" in Uvwmap:UVW Mapping` — MAXScript in Max 9 SP2 exposes the gizmo differently than the script assumes. Those cases are absent from the manifest; UVW Map decode (76 corpus uses per §10y handoff) needs the generator's gizmo API path corrected before that class can be re-attempted with GT. All other dataset cases (physique, skin, unwrap, ffd, morph, prim-uv, interface, box-multimtl, plain-mesh, stduvgen, vertextreepaint) authored cleanly and are available for the follow-up decode rounds.
+
 # 12. Rules for the implementing session
 
 1. **Corpus-gate every change.** T1 green before starting; T2 green over all ~8.6k files after each newly typed chunk, class, or enabled `#define`. No batch of typing lands on a red corpus.
