@@ -993,3 +993,83 @@ When a local-data stream contained any legacy chunk, after the containing scene 
 **Sub-object level remap.** When the switch-subobject-versions flag is set at the end of conversion, remap the modifier's stored selection level from legacy to current: legacy `2` → `SL_POLY` (3), legacy `3` → `SL_EDGE` (4); other levels map identically. Clear the flag once done. See § L.4.1 for the current enum values.
 
 **Post-load repair (modern format).** When the modern `MDELTA_CHUNK` was read (no legacy conversion needed), two integrity checks are recommended on the loaded mesh delta: an operation-order check that verifies (and if necessary repairs) that internal delta operations are in the expected canonical order, and a map-face consistency check that verifies mapping-face records remain consistent with the base topology. Both checks are silent in production; debug builds may log when repairs occur. For a writer, both checks are the responsibility of the producing pipeline — write only well-formed mesh deltas and there is nothing to repair on the reading side.
+
+---
+
+## PART M — Physique modifier (per-node vertex-weight payload)
+
+**Status: PARTIAL DECODE (2026-07-09).** The mod-app container structure is corpus-mapped (§ M.1); the per-vertex weight record layout is characterized at the byte level (§ M.2) but the bone-reference bit field is not fully decoded — a differential probe or bone-index cross-reference is needed to close it. This section documents what corpus samples pin so that the next session can continue from a written-down baseline rather than a cold re-derivation.
+
+Identity: Class ID `(0x100, 0)`, SuperClassId `0x810` (OSModifier); DLL `phyexp.dlm`. Note the class ID `(0x100, 0)` is **shared** with three unrelated Max classes: Placement (SuperClassId `0xc20`), Output (`0xc40`), and Shadow Map (`0x10d0`) — the SuperClassId `0x810` is the discriminator for Physique. Corpus-verified against the fyros/tryker/matis armor .max files.
+
+Related modifier: **Skin** (Class ID `(0x0095c6a3, 0x00015666)`, SuperClassId `0x810`) — same SDK-modifier role, distinct binary format (not covered in Part M; Skin uses `ISkin` / `ISkinContextData` in the SDK, Physique uses `IPhysiqueExport` / `IPhyContextExport` — the two have different storage layouts, see reference `plugin_max/nel_mesh_lib/export_skinning.cpp`). Skin decode is deferred to a future round.
+
+### M.1 Mod-app container tree (`0x2500`, on the OSM Derived wrapper)
+
+Same standard modifier framing as Edit Mesh (§ L.1). Corpus-verified structure across every skinned node in every armor `.max` sampled:
+
+| ID | Payload | Meaning |
+|---|---|---|
+| `0x2510` | 4×3 float row-major matrix + `uint32` state flags = 52 B | mod-context TM (identical to Edit Mesh's `0x2510`) |
+| `0x2511` | 24 B | mod-context bbox (empty on Physique in practice — bytes read as `NaN` pattern `caf249…`) |
+| `0x2512` | container → `0x2504` | Physique's payload container (Edit Mesh has `0x2512 → 0x4000` for `MDELTA_CHUNK`; Physique has `0x2512 → 0x2504`) |
+| `0x2513` | 4 B (u32) | trailing state word, `04000000` = 4 uniformly across the corpus (Physique version?) |
+
+**Inside `0x2504` — the Physique instance data (variable child count = 4 + numVertices):**
+
+| ID | Order | Kind | Meaning |
+|---|---|---|---|
+| `0x2501` | fixed 1st | leaf 12 B | Header. Observed `01 00 00 00  05 01 00 00  00 00 00 00` uniformly — likely `(u32 version=1, u32 flags=0x105, u32 reserved=0)`. Unproven, corpus-uniform on Physique v4. |
+| `0x2502` | fixed 2nd | container | Deformable-space transform block. Children: `0x03e8` (48 B, 4×3 Matrix3 = identity+translation for the reference bind pose) + `0x03f2` (4 B `int` = 4, likely a flags/type marker). |
+| `0x2509` | fixed 3rd | leaf 17 B | Global parameters. Observed `00 80 9c 43 00 00 00 00 ff ff ff ff ff ff ff ff 00` uniformly = `(float 313.0f, float 0.0f, u32 0xffffffff, u32 0xffffffff, byte 0)` — 313.0 is a suspicious "sentinel/version" magic (not a distance, since deformation reach would typically be smaller). Corpus-uniform on Physique v4. |
+| `0x2802` | fixed 4th | container | REFERENCE-POSE snapshot. Byte-identical to `0x2502` in every corpus instance — the "initial matrix" copy Physique keeps for the bind reference. |
+| `0x2506` | N times | container → `0x0989` | **Per-vertex rigidity record**, in mesh-vertex-index order. The number of `0x2506` children under `0x2504` equals the source mesh's vertex count (verified: `FY_HOF_armor01_pantabottes` has 527 total `0x2504` children = 4 headers + 523 per-vertex records, matching the mesh vertex count as read via the exporter's `evalNodeMesh`). |
+
+### M.2 Per-vertex record (`0x2506 → 0x0989`)
+
+Fixed layout, size = `4 + 20·numBones` bytes:
+
+```
+uint32   numBones                   // 2 or 3 on the corpus samples
+for i in 0..numBones-1:
+    uint32  boneRef                 // bit pattern (see M.3), NOT a plain scene-storage index
+    Point3  offset                  // 12 bytes, floats — bone-local-frame offset from bone origin to vertex
+    float   weight                  // per-bone weight or blend factor
+```
+
+**Corpus example** (`fy_hof_armor01_pantabottes` vertex 0, 2-bone record, 44 bytes total):
+```
+02 00 00 00                                     // numBones = 2
+ff ff ff ff  54 f2 9e 3f  32 23 35 3d  59 eb b2 42  00 00 80 3f
+// bone 0: boneRef=0xFFFFFFFF, offset=(1.242, 0.044, 89.464), weight=1.0
+fe ff ff ff  f3 99 44 3e  4c 35 35 3d  74 eb b2 42  00 00 80 3f
+// bone 1: boneRef=0xFEFFFFFF, offset=(0.192, 0.044, 89.459), weight=1.0
+```
+
+**3-bone example** (same file, vertex 1, 64 bytes total):
+```
+03 00 00 00
+ff ff ff ff  cd 48 16 3d  96 64 b4 3d  b9 22 87 43  00 00 80 3f
+ad ff ff ff  b5 bd 19 bd  69 75 00 3e  4d f9 9d 43  cd cc 4c 3e
+b3 ff ff ff  c3 77 1a bd  54 11 01 3e  dc c9 5f 43  cd cc 4c 3e
+```
+
+The `boneRef` field takes distinct high-byte values across the corpus: `0xff`, `0xfe`, `0xfd`, `0xad`, `0xb3` — with the low three bytes always `ff ff ff`. Reading as an `int32` gives −1, −2, −3, −83, −77 respectively. **The low three bytes being uniform 0xff strongly suggests this is a signed-negative or bit-flag field, not a plain positive scene-storage index.** The relationship between these values and the actual skeleton bones is unproven — hypotheses include:
+
+- Physique's own internal "vertex link" enum (`RIGID` vs `BLENDED` vs `SPRING` etc.) packed with a bone chain index in low bits;
+- an index into a per-modifier bone table (whose location on the modifier scene object — NOT the mod-app — is separately unlocated);
+- a negative-index sentinel where the actual bone reference lives elsewhere (e.g. paired with a `getReference()` slot on the Physique scene class).
+
+The `weight` field also doesn't cleanly sum to 1 across corpus records (2-bone case has both weights = 1.0 in some records; 3-bone case has weights like `(1.0, 0.2, 0.2)` summing to 1.4) — the field is more likely a per-bone rigidity/blend factor (Physique's internal DEFORMATION strength) rather than the final normalized skinning weight. The reference plugin's `buildSkinning` (§10 note) calls Physique's `IPhyBlendedRigidVertex::GetWeight(i)` and then normalizes to the top-4 — the SDK path may apply a rigidity/weight blend internally, so the stored fields would need the same computation to reproduce the final `.shape`-side weights.
+
+### M.3 Open items (what a follow-up session needs)
+
+1. **Bone reference decode.** A dataset generator (Max 9 differential channel — same shape as `~/biped_dataset`, `~/prim_mesh_dataset`) authoring TWO variants of a minimal skinned mesh where a single vertex's bone assignment changes would pin the `boneRef` field's semantic in one diff pass. The per-modifier bone list itself (INode references) needs locating too — probably on the Physique scene class's `getReference()` slots or in a container chunk on that class (separate from the mod-app).
+2. **Weight-to-`.shape` mapping.** How does the raw `(boneRef, offset, rigidityWeight)` triple become the top-4 `MatrixId[4] / Weights[4]` the `NL3D::CMesh::CMeshBuild::SkinWeights` expects? Confirmed the reference invokes the SDK's `IPhysiqueExport` path which internally does the rigidity→final-weight blend (see `plugin_max/nel_mesh_lib/export_skinning.cpp:658-799`) — a headless replay of that math needs the reference's own bone-space transforms too. If the reference-side final normalized weight is not derivable from the stored bytes alone, the `.shape` byte-identity path is closed for Physique.
+3. **Skin modifier (undecoded).** Skin's mod-app payload is completely uncharacterized. Diagnostic pattern: same `PMB_SKIN_DUMP=1` env-gated tree dump can be reused (already in `pipeline_max_export_shape/main.cpp`) — needs a Skin-carrying corpus file to feed it.
+4. **Bone-name array source.** `.shape` files store bone NAMES (strings) not indices — the runtime binds by name. Once the bone reference decodes, the name lookup needs a per-file bone-list source (either from the modifier's own references, or from a caller-supplied `INode* → name` map built during skeleton walking; the reference plugin uses the second approach).
+
+### M.4 Diagnostic tool
+
+`pipeline_max_export_shape` compiled with the `PMB_SKIN_DUMP=1` environment variable emits a recursive chunk-tree dump per Physique/Skin mod-app slot to stderr — chunk id, container-vs-leaf flag, raw byte size, and hex preview (first 128 bytes) of every leaf. This is the working diagnostic for continued Physique decode; use it on a small corpus file (fyros/tryker armor files each have ~5 skinned nodes and ~500 verts per node — small enough for full-file dumps). Skip class buckets are split into `skinned-physique` and `skinned-skin` so the harness triage counts each independently.
+
