@@ -1712,7 +1712,26 @@ Chunk map: leg keytrack **`0x013a`** floats **`[113]`** and **`[223]`** (4-float
 | Course / demitour foot | 0.04–0.12 | mixed contact/swing |
 | ikAnkleTension | t0≡t1 samples | storage only; no eval lever on synthetics |
 
-Next model priority: (1) LargePath upper-arm/swivel mid-interval, (2) short near-static outside-geodesic foot plants, (3) course contact. Do not default-on pole or ankle-tension apply.
+Next model priority: (1) LargePath upper-arm mid-interval — **refined §10s-neuf**: live-GT decomposition shows the residual is arm EXTENSION (Max holds the wrist at the constant stored-hinge reach; our models over-bend), NOT swivel (swivel is exact); a reach-fix experiment was net-negative on file-worst and not shipped, (2) short near-static outside-geodesic foot plants, (3) course contact. Do not default-on pole or ankle-tension apply.
+
+# 10s-neuf. LargePath arm residual = arm EXTENSION, not swivel — live-GT decomposition (2026-07-09, Part A follow-up)
+
+Picked up the §10s-oct Part A re-run's #1 priority ("LargePath upper-arm/swivel mid-interval") with the new live Max 9 GT, decomposing the per-frame upper-arm world-rotation error into the parts an IK model can act on. The decomposition **corrects the framing**: the residual is NOT swivel.
+
+**Tool: `cmp_gt_samples.py`** (`pipeline_max_corpus_test`). Aligns our `pipeline_max_export_anim --dump-samples` output against a Part A manifest CASE at quarter-frame and decomposes a 2-bone limb chain's world-rot error into: per-bone qdist (≈sin(θ/2), the OFFLINE geodesic relation), the UPPER-bone **pointing tilt** (shoulder→mid direction angle), the **swivel** (elbow-offset angle about the reach axis), and — with `PMB_BIPED_IK_DEBUG` — the solve target T's radial reach vs Max's wrist. Replaces the per-session ~100-line ad-hoc alignment scripts the §10s rounds kept re-deriving.
+
+**The decomposition on `fy_hof_co_l2m_coup_fort_03` R arm, last LargePath [4640,5600] (frames 29–35), our default (FK-hold) eval vs live Max 9 GT:**
+
+- **SWIVEL ≈ 0.003 rad** (peak |swivel| 0.0025). The pole/swivel is ALREADY EXACT. §10s-six was right to leave the pole twist off — twisting moves AWAY from the correct swivel (which is why POLE=1 regressed 0.51→0.64).
+- **Pointing tilt → 0.42 rad** (peak). The elbow placement diverges — our upper-arm points 0.42 rad off Max's.
+- **Elbow offset (⊥ reach axis): ours 0.07–0.13 m, Max ≈ 0.002 m.** Max's elbow sits ON the shoulder→wrist line; ours is bent off it. Max's arm is nearly STRAIGHT (extended); ours is bent.
+- **Radial reach: our solve target T dips to 0.427 m; Max's wrist holds 0.499 m (CONSTANT across the plant).** Max's arm stays EXTENDED at a near-constant reach; our target shrinks the reach, so law-of-cosines bends the elbow.
+
+**Root cause.** Character Studio's LargePath IK keeps the arm EXTENDED — the wrist holds a near-constant distance from the shoulder, which IS the stored hinge angle `[0]` (TCB-interpolated): the FK wrist reach tracks Max within ~0.01 m where the palm-pivot target T is off by ~0.06 m. The palm-pivot target T (`W − handRot·pLocal`, the §10r leg model generalized) tracks the weapon DIRECTION but its reach `|T−shoulder|` shrinks mid-interval (the TCB palm path + rotating hand pull the wrist inward). FK inherits the stored hinge's reach (right) but the wrong DIRECTION (the stored upper quat `[2..5]` doesn't sweep between keys); the palm-pivot target has the better direction but the wrong reach.
+
+**Reach-fix experiment (net-negative on file-worst; NOT shipped).** Rescale the LargePath arm target radially onto the FK-wrist reach sphere (`T = H + |ankFk−H|·normalize(T−H)`): direction from the palm-pivot target, magnitude from the stored hinge. With the §10s-sept moderate-miss hold disabled (the reach-fix supersedes its over-bend premise), the dual-fold reaches the extended target — world UA pointing drops 0.42→0.33 rad at frames 30–32 and the wrist tightens (0.11→0.078 m), matching the `|T_combined−Max|` prediction (0.104 palm / 0.110 FK → 0.085 combined). But the **file-worst metric (local track vs the reference `.anim`) regresses**: the `anim_ik_subset.py` A/B (reach-fix off vs on, 259-file subset) reports reach-OFF better — mean 0.1872 vs 0.1915, **coup_fort_03 0.23→0.93** (the forced extension exposes that the dual-fold's elbow FOLD still diverges from Max at the interval tail; the FA local track compounds to a large error there), 3 improved / 0 regressed for reach-OFF. The §10s-sept FK hold remains the better single approximation. Code reverted; `PMB_BIPED_IK_LP_REACH` was not kept (env-gated-off dead code with no path to default-on would only mislead).
+
+**Conclusion.** The LargePath strike-arm residual is a 2-DOF mismatch (arm extension + the elbow fold that comes with it), not a swivel error. Closing it needs the full extended-arm IK solve Character Studio applies between keys (its hand-spline curvature + the derived elbow plane), which is beyond stored-data splines — the same wall as the in-plant foot rotation (§10r open item). The decomposition + `cmp_gt_samples.py` are the durable output; the next lever is `biped.dlc` IK-spline disasm (the offline suite's `host_biped.cpp` / disasm started this; `~/max2010_biped_probe/`), not another wrist-target spline variant. Corrects the Part A re-run's "(1) upper-arm/swivel" to "(1) upper-arm/extension" — the swivel half is closed (exact).
 
 # 10m-bis. Anim VS2008/x87 precision pass — confirms the IK gap is a model gap, not codegen (2026-07-09)
 
