@@ -1662,7 +1662,7 @@ Also reconfirmed: freestanding `IOurBipExport::GetBipedPos/Rot` remain zero stub
 - New: `m_ChPole`, planted-only build, `PMB_BIPED_IK_POLE=1` experimental twist.
 - Docs: limb header / `biped_anim.h` identify `[22..24]` as pole; LargePath still FK hand + dual-fold when miss is large.
 
-**Still open after §10s-six:** residual LargePath mid-interval (addressed §10s-sept); foot rotation; blend ramps; 3-knot large swings; ikAnkleTension storage.
+**Still open after §10s-six:** residual LargePath mid-interval (addressed §10s-sept); foot rotation; blend ramps; 3-knot large swings; ~~ikAnkleTension storage~~ (**located `[109]`** — see residual-probe landing below).
 
 # 10s-sept. LargePath moderate-miss FK hold — residual coup_fort_03 plant (2026-07-09, anim-accuracy session)
 
@@ -1681,7 +1681,25 @@ Picked up the §10s-cinq/six residual: `fy_hof_co_l2m_coup_fort_03` file-worst *
 
 **Full-corpus A/B** (3173 biped direct-ref, new default vs `PMB_BIPED_IK_LP_HOLD=0`): **3 improved / 3 regressed / 3167 same; mean worst 0.1488 → 0.1487; over-0.25 tol 589 → 588.** Wins: `coup_fort_03` **0.5116 → 0.2294**, `emote_praying` 0.114→0.061, `emot_blush` 0.172→0.154. Max regression **+0.037** (`l2m_coup2`, noise-tier). Subset vs `ARMS=0` retains the §10s-cinq strike/emote wins (coup_fort_03 now 0.23 vs arms-off 0.93).
 
-**Still open:** residual ~0.23 on coup_fort_03 last plant is the FK floor (stored upper/hinge vs CS mid-plant); other strike files still foot-worst or LargePath-gated; in-plant foot rotation; blend ramps; ikAnkleTension storage. Next lever is true mid-plant Max GT or a different EE path (not dual-fold re-bend).
+**Still open:** residual ~0.23 on coup_fort_03 last plant is the FK floor (stored upper/hinge vs CS mid-plant); other strike files still foot-worst or LargePath-gated; in-plant foot rotation; blend ramps. Next lever is true mid-plant Max GT or a different EE path (not dual-fold re-bend).
+
+# 10s-oct. ikAnkleTension = limb [109] + residual-probe landing (2026-07-09)
+
+Max 9 residual probe (`gen_biped_ik_residual_probe.ms` → `~/biped_ik_residual_probe/`) landed Parts B–E; Part A failed first pass only because `R:\graphics` was not mounted (paths correct).
+
+**Storage pin (Part C `--diff-rig`):** scripted `k.ikAnkleTension` **does** persist on Max 9 plant keys (unlike the older `a_ik_ankle*` dataset where set never stuck). Payload diffs:
+
+| Pair | Real field |
+| --- | --- |
+| `c_ankle_t0` vs `t1` | **0 → 1** |
+| `c_ankle_t0` vs `t05` | **0 → 0.5** |
+| `c_ankle_base` vs `t0` | noise only (`0x0709`) |
+
+Chunk map: leg keytrack **`0x013a`** floats **`[113]`** and **`[223]`** (4-float header + 110-float keys → **record field `[109]`** on key0/key1); live twin **`0x025d`** at **`[219]`**. Same layout applies to R leg `0x0138` / arm tracks if written. **`+legShift` on 4-link legs.**
+
+**Shipped:** `m_ChAnkleTension[side]` via `scalarChannelFrom(..., 109 + legShift)` — decode only, **no solve apply** (default accuracy unchanged). Corpus plants are tension≈0; first Part B samples were Body-space (`ikSpace=0`) so foot rode COM and t0/t1 eval were identical — not a tension-effect measurement.
+
+**Script fix for re-run:** force **Object space** (`ikSpace=2`) after every plant key; strip stray trailing `)` parse error; pure ASCII. Re-run with graphics mounted for Part A + Object-space Part B/C.
 
 # 10m-bis. Anim VS2008/x87 precision pass — confirms the IK gap is a model gap, not codegen (2026-07-09)
 
