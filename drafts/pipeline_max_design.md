@@ -1300,17 +1300,23 @@ Replaced with a proper error-reporting mechanism (not exceptions — the invaria
 
 The mesh_mrm_skinned.cpp change is engine code (nel/src/3d), not just tooling — same class of correctness improvement as §11's mixed-header per-chunk width tracking (surfaced by the exporter, but the underlying invariant enforcement lived one layer down).
 
-**Corpus T3 after this session** (`shape_corpus.py --t3 -j 16`):
+**Corpus T3 after this session** (`shape_corpus.py --t3 -j 16` measured, full 3590-source sweep):
 
 | Metric | pre (§10z-sept baseline) | post |
 |---|---|---|
-| exported | 3493 | **3495** (+2, the 2 ship files now produce) |
+| exported | 3493 | **3495** (+2, the 2 ship files now produce as CMesh with SkinWeights) |
 | byte-identical | 12 | 12 |
-| float-noise-eq | 975 | (spot: unchanged, +2 from ships not yet reflected in same tier) |
-| differ | 1122 | 1120s (fine-grained shift; the ships land as DIFF against reference for the ConvertToRigid-approximation class §10z-sept already flagged) |
+| float-noise-eq | 975 | 978 (+3) |
+| differ | 1122 | 1121 |
+| mapext-bucketed | 118 | 118 |
+| lightmap-verified / -diff | 982 / 283 | 982 / 283 |
+| without reference | 1 | 1 |
+| not-produced | 97 | **95** (−2, the 2 ships) |
 | export failures | **3** | **0** |
-| skip classes | remanence=82, mesh-eval=14, water=1 | remanence=82, mesh-eval=14, **skinned-maxverts=1**, water=1 |
-| material anim (.anim) byte-identical | 611 | 611 |
+| skip classes | remanence=82, mesh-eval=14, water=1 (the 3 export-fail cases were separate) | remanence=82, mesh-eval=14, **skinned-maxverts=1**, water=1 |
+| material anim (.anim) byte-identical | 611 | 615 |
+
+Coverage of the reference shape set: **97.4% produced** (3495 / (3495+95) — the 95 not-produced classes are remanence 82 + mesh-eval 14 (SplineShape/Line/Rectangle) + skinned-maxverts 1 (gauntlet, artist-fixable per §1.7) + water 1 (single file, matches reference NULL-return)).
 
 `ge_hom_acc_gauntlet_kami.max` is documented in [`defective_max_files`](./defective_max_files) §1.7 as a source-side authoring gap: the file's `LOD_MRM=1` intent produces geometry that can't fit the skin-manager's fixed VB in our decode. The root cause is downstream of the assertion — our Physique decoder returns ~19% unresolved bone entries and 50 root-fallback verts (of 642 input), which manifests as weight-set discontinuities that MRM splits at. Closing the Physique cross-link record layout (PMD §10z-quat / §10z-six / MGF §M.3) is the same open item that gates skinned-shape byte-identity broadly; when it lands, the gauntlet's post-MRM count likely drops closer to the reference's 1461 and the invariant passes without an authoring change.
 
