@@ -1247,6 +1247,43 @@ Continued the §10z-quat Physique investigation (the 653-file frontier, still th
 
 **Corpus state unchanged** (this session added diagnostics + documentation, no production path): T1/T2 corpus 8632/8632; T3 exported 2841, not-produced 749 (`skinned-physique=653` still the biggest single class). The findings retires two of Part M's four open items and gives the eventual differential-dataset session a written baseline instead of the cold start §10z-quat handed it.
 
+# 10z-sept. Physique production path + parametric Box/Plane UVs — the skinned frontier closes for coverage (2026-07-09, shape-skinning session)
+
+Picked up mid-work from the interrupted GLM 5.2 session (parametric UV half-landed in the working tree) and the §10z-six bone-table findings. Two production landings:
+
+**1. Shared `PHYSIQUESKIN` library + shape export path — the 653-file skinned-physique skip class closes.** New `pipeline_max_export_common/physique_skin.{h,cpp}` (reusable for `.clod` / any other skinning consumer):
+
+- `decodePhysiqueWeights` — walks mod-app `0x2500 → 0x2512 → 0x2504 → N × (0x2506 → 0x0989)`, reads `{u32 numBones, numBones × {u32 boneRef, Point3 offset, float weight}}`, resolves `boneRef` via `~index` into the Physique modifier's reference array (primary/rigid links) with a raw-index fallback for the ~4 % positive cross-link boneRefs.
+- `buildSkeletonBoneMap` — scene-tree walk from the skeleton root (first resolvable bone's top-level ancestor under the scene root; `CNodeImpl::parent()` only — `INode::parent()` nlerrors on the root), `orderedChildrenOf` for Max scene order, duplicate names get `_Second` (matches `buildSkeletonShape`).
+- `applyPhysiqueSkinning` — top-4 highest weights, normalize by sum, fill `CMeshBuild::SkinWeights` + `BonesNames`; vertices with no resolvable influence fall back to skeleton root weight 1.0 (the ConvertToRigid→Bip01 promotion class, coverage approximation).
+- Shape exporter: Physique is no longer a hard SKIP; after `evalAndBuildMesh` the weights are applied and `PaletteSkinFlag` is set; skinned meshes force the MRM branch so `CMeshMRMSkinned::isCompatible` can fire. Skin (Max 4+) still skips (zero corpus). Physique/Skin treated as geometry-neutral in `mesh_eval` (no unhandled-modifier warn — the reference disables them before mesh eval).
+- **Interface-mesh was a false hard-skip**: the reference applies border normal welding as a post-build correction, not a gate. Nodes with `INTERFACE_FILE` appdata now WARN and continue (still without the weld), unblocking the many skinned armor pieces that carry both Physique and an interface file.
+
+**2. Parametric Box + Plane UV generation** (GLM mid-work finished). `PRIMMESH::buildParametricMesh` optional `uvVerts` out-param emits `3 × nFaces` per-corner UVs (Box: geometric projection per face type onto in-plane axes, validated against `~/shape_export_dataset` primuv_box; Plane: `(0.5+x/w, 0.5+y/l)`). Shape `extractParametricPrimitive` fills map channel 1. Cylinder/Sphere seam handling still open.
+
+**Corpus T3 after this session** (`shape_corpus.py --t3 -j 16`):
+
+| Metric | pre (§10z-six) | post |
+|---|---|---|
+| exported | 2841 | **3493** (+652) |
+| not-produced | 749 | **97** (−652) |
+| byte-identical | 12 | 12 |
+| float-noise-eq | 972 | 975 |
+| differ | 521 | 1122 (+601 skinned landings) |
+| mapext-bucketed | 72 | 118 |
+| lightmap-verified / -diff | 982 / 281 | 982 / 283 |
+| skip classes | skinned-physique=653, remanence=82, mesh-eval=14, interface-mesh=10, water=1 | **remanence=82, mesh-eval=14, water=1** (skinned-physique **gone**; interface-mesh no longer a skip) |
+
+Coverage of the reference shape set: **79.2% → 97.3%** produced. Spot-check `fy_hof_armor01_*`: all five pieces export as `CMeshMRMSkinned`, size within ~1–3% of reference, bone set nearly matching (used-bone order differs because first-use order depends on weight assignment; extra R Foot on ours where reference dropped it via bone-use). Residual DIFF on skinned is expected: (a) ConvertToRigid root promotion is only approximated, (b) MRM builder 2004-vs-now float divergence, (c) missing interface border-weld normals, (d) skeleton walk order vs Max GetChild order for the pre-remap BonesNames.
+
+**Open after this session (ranked by remaining corpus impact):**
+
+1. **Skinned DIFF quality** — ConvertToRigid full replay (needs differential dataset or SDK-side dump of post-conversion GetNode/GetWeight), MRM era tolerance tiers, interface weld.
+2. **CSegRemanence (82)** — Max SplineShape/Line decode (also unblocks the 14 mesh-eval shape-class residuals).
+3. **UVW Map (272 uses)**, Unwrap UVW (38), FFD(box) (20) — modifier tail.
+4. **Cylinder/Sphere parametric UVs**; StdUVGen static matrix (waterfall material ~48-byte class).
+5. **`.veget` / `.clod`** — surface completion; `.clod` reuses `PHYSIQUESKIN`.
+
 # 12. Rules for the implementing session
 
 1. **Corpus-gate every change.** T1 green before starting; T2 green over all ~8.6k files after each newly typed chunk, class, or enabled `#define`. No batch of typing lands on a red corpus.

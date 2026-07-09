@@ -998,7 +998,7 @@ When a local-data stream contained any legacy chunk, after the containing scene 
 
 ## PART M — Physique modifier (per-node vertex-weight payload)
 
-**Status: PARTIAL DECODE (2026-07-09).** The mod-app container structure is corpus-mapped (§ M.1); the per-vertex weight record layout is characterized at the byte level (§ M.2) but the bone-reference bit field is not fully decoded — a differential probe or bone-index cross-reference is needed to close it. This section documents what corpus samples pin so that the next session can continue from a written-down baseline rather than a cold re-derivation.
+**Status: PRODUCTION PATH LANDED (2026-07-09, §10z-sept).** The mod-app container structure is corpus-mapped (§ M.1); the per-vertex weight record layout is characterized at the byte level (§ M.2); primary `boneRef = ~index` into the modifier's reference array is decoded and shipping in `pipeline_max_export_common/physique_skin` (coverage: 653-file `skinned-physique` skip class closed). Residual quality gaps: ~4 % deformable cross-link boneRefs (positive values) and `ConvertToRigid` root-link promotion (approximated as skeleton-root weight 1.0 fallback).
 
 Identity: Class ID `(0x100, 0)`, SuperClassId `0x810` (OSModifier); DLL `phyexp.dlm`. Note the class ID `(0x100, 0)` is **shared** with three unrelated Max classes: Placement (SuperClassId `0xc20`), Output (`0xc40`), and Shadow Map (`0x10d0`) — the SuperClassId `0x810` is the discriminator for Physique. Corpus-verified against the fyros/tryker/matis armor .max files.
 
