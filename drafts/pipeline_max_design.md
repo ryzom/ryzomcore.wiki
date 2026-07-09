@@ -1457,6 +1457,51 @@ Small movement — the primitive-shape class is small (~15 Cylinder + 18 Sphere 
 5. **`.veget` / `.clod`** — surface completion.
 6. **Spline tessellation** (shared) — unblock cmb XRef Shape sources + mesh-eval residuals.
 
+# 10k-bis. Shape-process full animation — light groups + transforms (2026-07-09, anim-coverage session)
+
+§10d deliberately deferred light/material tracks as "zero corpus signal" for the **anim-process** corpus. The **shape process** is a different surface: `shape_export.ms` runs `NelExportAnimation #(node)` for every scene object with `NEL3D_APPDATA_AUTOMATIC_ANIMATION`, including lights. Enumerating `~/pipeline_export/**/shape_anim/*.anim` (110 files) found the previously unshipped classes:
+
+| Class | Count | Example |
+| --- | --- | --- |
+| transform-only (pos/rot/scale) | 48 | `conerotor.anim`, `rotor.anim` |
+| texture-matrix (texmat) | 47 | waterfall `*.VTrans0` — already §10k |
+| LightmapController (animated light groups) | 11 | `brazero-ext1`, `lanterne-int1` |
+| empty NEL_ANIM (29 B) | 3 | `Sun.anim` |
+| morph | 1 | `ge_bt_kami_destroyer` |
+
+**Light-group mechanism** (reference `export_anim.cpp` `addLightTracks` + `max_lightmap_support.txt`):
+
+- Node must be a Max light (superclass `0x30`).
+- AppData `NEL3D_APPDATA_LM_ANIMATED` ≠ 0 and `NEL3D_APPDATA_LM_ANIMATED_LIGHT` = animation name (empty after clearing `Sun`/`GlobalLight`/`(Use NelLight Modifier)`).
+- Color controller via `getControlerByName(node, "Color")` → NeL track `LightmapController.<name>` as `CTrackKeyFramerBezierRGBA` (Bezier Point3 keys, float 0..1, eval-time `copyToValue` ×255).
+- Source max: `stuff/animated_light/fyros_city_animated_lights.max` (11 Omni lights).
+
+**Parser expansion — typed Point3/Color controllers:**
+
+| Class | ClassId | Superclass | Default chunk | Key chunk | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Bezier Point3 | `0x200A` | `CTRL_POINT3` `0x9005` | `0x2501` (12 B RGB) | `0x2526` (same as PosBezier, 80 B/key) | Leading empty-or-structured marker **`0x8499`** must be a known claim-pass-through or the key table is never reached |
+| Bezier Color | `0x2011` | `CTRL_COLOR` `0x9009` | same | same | registered; corpus lights use Point3 |
+| TCB Point3 | `0x442314` | `0x9005` | `0x2501` | `0x2521` | registered for completeness |
+
+`CControlKeyFramerBase::isKnownChunkId` now accepts `0x8499`. Superclass descs for `0x9005` (already present) and `0x9009` (new) registered. T2 green on the animated-light file (Scene parse→build byte-identical).
+
+**Export path:**
+
+1. Shared `TRACKBUILD::buildATrack` in `pipeline_max_export_common` (typePos/Rotation/Scale/Float/**Color**) — NeL `CTrackKeyFramer*` key conversions matching `export_anim.cpp`. Color Bezier uses `CKeyBezierVector` floats; Linear color uses `(uint8)val` like the reference.
+2. `SHAPEANIM::buildNodeAnim` expands from texmat-only to full single-node `addAnimation`: node tracks → material texmat → light tracks → morph. Color controller search is restricted to the **light object** subtree (not the node PRS — PosBezier false-matched otherwise).
+3. `pipeline_max_export_shape` runs a **separate** anim pass over all nodes (not only geometry that produced a shape), matching `for node in objects do isAnimToBeExported`.
+4. **Loop mode provisional rule:** `typeColor` → `setLoopMode(true)`; all other types stay false. All 11 light references need loop=true (single residual byte when forced false). Full ORT decode from controller storage (candidates: `0x3002` values 24/25 on Point3 vs 0 on PosBezier; `0x8499` 54-byte payload) remains open — same class as §10b's "ORT bit not located" for the anim-process corpus.
+
+**Validation:**
+
+- Light groups: **11/11 byte-identical** vs `pipeline_export/common/objects/shape_anim` + `core4_data/objects`.
+- Transform: `conerotor.anim` + `rotor.anim` from `fy_cn_taverne_clusterized.max` **byte-identical**.
+- Waterfall texmat: 18/18 still byte-identical on jungle waterfall sample (no regression).
+- shape_corpus `--only animated_light`: `material anim (.anim): 11 byte-identical, 0 differ`.
+
+**Still open on anim (not this session's shipping bar):** biped IK exactness (§10s); full ORT bit decode (replace the typeColor loop provisional); material **color** tracks (ambient/diffuse/…) remain zero corpus signal; camera FOV still unkeyed.
+
 # 12. Rules for the implementing session
 
 
