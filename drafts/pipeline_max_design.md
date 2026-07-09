@@ -444,7 +444,7 @@ Bezier key flags: tangent types at bits 7..9 (in) / 10..12 (out); out-type 2 = s
 | 0x0147/8 | pony1 | like spine (2-link) |
 | 0x0149/a | pony2 | like pony1 (maps to BID_PONY2 = 18; decoded 2026-07-06 — extends the sampled range on 26 character files and drives the Ponytail2 chain) |
 
-Time chunk: hdr 7 dwords `(count, ?, ?, ?, ?, trackType≈nLinks, ?)`, then count × 10 dwords `(time_ticks, index, p0..p4, tens, cont, bias)` — TCB in Max UI units (25 = default → internal `(v−25)/25`). Limb record fields: [0] hinge angle (elbow/knee; local = `Rz(a−π)`; horse-ankle at [1], `Rz(a)`), [1]=0.3 ballistic const, [2..5] upper quat, arms [9]/[10] clavicle `(Δa, Δb)` added to the figure arm-struct values (rule `Rx(−a)·Rz(−ε)·B(b)` off the last spine link, R = LR mirror), [11] pivot int, [12] IK blend (float 0/1), [14..16]+1 end-effector pos body(COM-rel Y-up), [18..20]+1 end-effector pos WORLD Y-up (the ankle/wrist — exact vs ground truth), [22..24]+0 unit vector (unidentified; ≈knee-plane-normal-ish), [28..31] foot/hand quat, [46+10k..49+10k] finger/toe base delta quat + [54+10k],[55+10k] absolute bend angles (`Rz`). The `[50+10k..53+10k]` and `[59+10k]`-family windows are caches — they do NOT drive the pose (same stored local across files with different cache values proved it).
+Time chunk: hdr 7 dwords `(count, ?, ?, ?, ?, trackType≈nLinks, ?)`, then count × 10 dwords `(time_ticks, index, p0..p4, tens, cont, bias)` — TCB in Max UI units (25 = default → internal `(v−25)/25`). Limb record fields: [0] hinge angle (elbow/knee; local = `Rz(a−π)`; horse-ankle at [1], `Rz(a)`), [1]=0.3 ballistic const, [2..5] upper quat, arms [9]/[10] clavicle `(Δa, Δb)` added to the figure arm-struct values (rule `Rx(−a)·Rz(−ε)·B(b)` off the last spine link, R = LR mirror), [11] pivot int, [12] IK blend (float 0/1), [14..16]+1 end-effector pos body(COM-rel Y-up), [18..20]+1 end-effector pos WORLD Y-up (the ankle/wrist — exact vs ground truth), [22..24] unit pole vector (Y-up mid-bone pole ⊥ reach — decoded §10s-six; was "unidentified"), [28..31] foot/hand quat, [46+10k..49+10k] finger/toe base delta quat + [54+10k],[55+10k] absolute bend angles (`Rz`). The `[50+10k..53+10k]` and `[59+10k]`-family windows are caches — they do NOT drive the pose (same stored local across files with different cache values proved it).
 
 **Conversions** (all corpus-validated to float noise at key times; standard-convention quats, `C` = Rx(+90°) Y-up basis):
 
@@ -1609,9 +1609,60 @@ W-channel D alone cannot separate weapon paths from course (both can be large); 
 
 **Full-corpus A/B** (3167 biped direct-ref, new default vs `PMB_BIPED_IK_ARMS=0` legs-only): **23 improved / 3 regressed / 3141 same; mean worst 0.1500 → 0.1488 (−0.0012); median 0.06864 → 0.06842; over-0.25 tol 594 → 588 (−6).** Max regression **+0.053** (emote_praying, noise-tier). Wins: `coup_fort_03` 0.93→0.51, `coup_fort` 0.66→0.39, `hom_coup_fort_03` 0.88→0.58, `l2m_coup1` 0.42→0.14, plus retained small-D wins (`emote_indifferent` 0.57→0.03, `swim_hisser` 0.37→0.03). T1/T2 untouched (eval-path only); structural fails 0; non-biped 10/10. Multi-seed subset A/B (n=259, seeds 42/7/99): 0 arm regressions.
 
-**Still open:** residual ~0.4–0.6 on improved strike files (true in-plant hand/elbow model); many a1m/a2m coup variants still FK (plant shape fails the ≥4-knot / storedD gate); in-plant foot rotation; blend ramps; mount static-plant residual. VS2008/x87 (§10m-bis) already proved the lever is the model, not codegen — no x87 re-run for this landing.
+**Still open:** residual ~0.4–0.6 on improved strike files (true in-plant hand/elbow model); some a1m/a2m coup variants still FK-gated by plant shape, others improve arms but file-worst stays a foot track (e.g. a1m_coup1); in-plant foot rotation; blend ramps; mount static-plant residual. VS2008/x87 (§10m-bis) already proved the lever is the model, not codegen — no x87 re-run for this landing. **§10s-six** decodes the residual pole field and the offline GetIKActive oracle without changing default accuracy.
 
 **Method.** Per-file worst-track dumps (`parse_anim` + `_key_delta`) to pin R-arm mid-interval; pure-python stored-pA probe; `anim_ik_subset.py` ~30 s loop; full `PMB_ANIM_DELTALOG` A/B for accept.
+
+# 10s-six. Limb pole vector [22..24] + offline GetIKActive oracle (2026-07-09, anim-accuracy / black-box session)
+
+Picked up the residual strike class (~0.4–0.6 on `coup_fort_03` R Forearm after §10s-cinq) and the offline Max 2010 `biped.dlc` probe the user enabled for black-box analysis (local `~/max2010_biped_probe/`, out of repo). Two independent decodes landed; the apply-side pole twist is **env-gated off** after measured regressions.
+
+## A. Limb record `[22..24]` is the mid-bone pole vector
+
+§10c listed `[22..24]` as an "unidentified unit vector (≈knee-plane-normal-ish)". Against `pipeline_max_export_anim --dump-samples` positions at plant keys:
+
+| Candidate | `coup_fort_03` ArmR plant keys | Notes |
+| --- | --- | --- |
+| **Pole** (mid − proj_reach(mid)) | **0.75–0.97** ·uv | best match on 4/5 plant keys |
+| Upper-arm local Y | 0.88–0.97 | coincides with pole when hinge is about local Z |
+| Plane normal (upper×forearm) | 0.09–0.82 | **not** the field |
+| Reach axis / bone dirs | low | |
+
+Same field on legs (`fy_hof_a_course`) scores 0.72–0.99 ·pole on planted keys (lower when nearly straight — pole ill-defined). Storage is Y-up unit; NeL convert `(x,y,z)→(x,-z,y)`.
+
+**Channel build (`buildChannels`):** `m_ChPole[limb][side]` — planted keys only (`0.5 < blend ≤ 1.5`), sign-chained against the previous knot so TCB does not flip through free-key poles. Legs take `+legShift` like every field above index 2. Require ≥2 planted knots or the channel stays empty.
+
+**Apply (`applyPivotIk`):** twist the solved 2-bone chain about the reach axis `T−H` so the mid-bone pole matches the TCB pole. Gated by `PMB_BIPED_IK_POLE=1` (default **off**). Measured:
+
+| Variant | `coup_fort_03` file-worst | Notes |
+| --- | --- | --- |
+| §10s-cinq default (no pole) | **0.5116** (R Forearm @ t=1.1) | shipping bar |
+| Always-on arm+leg pole | 0.857 | L Foot/Thigh +0.8 — legs must not twist yet |
+| Planted-only arm always | 0.642 | small-D swim regressed vs arms-off |
+| LargePath-only arm pole | 0.642 | residual peak is on LargePath; twist still hurts |
+| Full world hand for **T only** | 0.525 | neutral-to-worse vs 0.51 |
+
+Residual peak on `coup_fort_03` is the last LargePath interval `[4640,5600]` (storedD=0.91, hinge 3.126→2.431): dual-fold places the wrist but the elbow plane / hand path still diverge from the reference by ~0.5 rad. Pole alone cannot fix a wrong reach target. Channel stays built so future A/B is one env flip.
+
+## B. Offline biped.dlc GetIKActive oracle (plant gate validation)
+
+Host (`CreateNewBiped` salvage → `IBipMaster12* = BipMaster+72`) stamps `SetPlantedKey`/`SetFreeKey` and samples slot 123. Disasm + key dumps:
+
+1. Key field **`float @ +0x20`** is the IK weight (`f20=1` plant, `0` free) — same role as file-format blend `[12]`.
+2. `GetIKActive(t)` = look-ahead / bracketing: if `next` exists, `prev.f20>0 OR next.f20>0`; exact key → that key's f20.
+3. Consequence vs pipeline: **plant→free and free→plant transitions are GetIKActive=1** but must stay channel-FK for export (corpus course heel-strikes are FK-exact on approaches).
+
+**Keep** the both-keys plant gate (`planted[k] && planted[k+1]` on blend≈1). Do **not** replace it with GetIKActive. Probe details live outside the repo; implications only are recorded here.
+
+Also reconfirmed: freestanding `IOurBipExport::GetBipedPos/Rot` remain zero stubs; live pose GT needs slots 105/106 on a real `BipMaster*`. Math gold path (`~/max2010_math_probe`) stays green for `decomp_affine` reassembly (~6e-7).
+
+## C. Shipped state
+
+- Eval default: **byte-identical** to §10s-cinq on `coup_fort_03` (0.511583) and subset self-check 119/119 same.
+- New: `m_ChPole`, planted-only build, `PMB_BIPED_IK_POLE=1` experimental twist.
+- Docs: limb header / `biped_anim.h` identify `[22..24]` as pole; LargePath still FK hand + dual-fold.
+
+**Still open (unchanged accuracy bar):** residual LargePath elbow/hand model; foot rotation; blend ramps; 3-knot large swings; ikAnkleTension storage. Next lever candidates: live Max GT of hinge/pole mid-plant, or a different LargePath hand path (not Full export, not bare pole twist).
 
 # 10m-bis. Anim VS2008/x87 precision pass — confirms the IK gap is a model gap, not codegen (2026-07-09)
 
