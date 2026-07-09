@@ -1609,7 +1609,7 @@ W-channel D alone cannot separate weapon paths from course (both can be large); 
 
 **Full-corpus A/B** (3167 biped direct-ref, new default vs `PMB_BIPED_IK_ARMS=0` legs-only): **23 improved / 3 regressed / 3141 same; mean worst 0.1500 → 0.1488 (−0.0012); median 0.06864 → 0.06842; over-0.25 tol 594 → 588 (−6).** Max regression **+0.053** (emote_praying, noise-tier). Wins: `coup_fort_03` 0.93→0.51, `coup_fort` 0.66→0.39, `hom_coup_fort_03` 0.88→0.58, `l2m_coup1` 0.42→0.14, plus retained small-D wins (`emote_indifferent` 0.57→0.03, `swim_hisser` 0.37→0.03). T1/T2 untouched (eval-path only); structural fails 0; non-biped 10/10. Multi-seed subset A/B (n=259, seeds 42/7/99): 0 arm regressions.
 
-**Still open:** residual ~0.4–0.6 on improved strike files (true in-plant hand/elbow model); some a1m/a2m coup variants still FK-gated by plant shape, others improve arms but file-worst stays a foot track (e.g. a1m_coup1); in-plant foot rotation; blend ramps; mount static-plant residual. VS2008/x87 (§10m-bis) already proved the lever is the model, not codegen — no x87 re-run for this landing. **§10s-six** decodes the residual pole field and the offline GetIKActive oracle without changing default accuracy.
+**Still open after §10s-cinq:** residual ~0.4–0.6 on improved strike files — **partially closed §10s-sept** (moderate-miss FK hold: coup_fort_03 0.51→0.23); some a1m/a2m coup variants still FK-gated by plant shape, others improve arms but file-worst stays a foot track (e.g. a1m_coup1); in-plant foot rotation; blend ramps; mount static-plant residual. VS2008/x87 (§10m-bis) already proved the lever is the model, not codegen — no x87 re-run for this landing. **§10s-six** decodes the residual pole field and the offline GetIKActive oracle without changing the §10s-cinq bar.
 
 **Method.** Per-file worst-track dumps (`parse_anim` + `_key_delta`) to pin R-arm mid-interval; pure-python stored-pA probe; `anim_ik_subset.py` ~30 s loop; full `PMB_ANIM_DELTALOG` A/B for accept.
 
@@ -1656,13 +1656,32 @@ Host (`CreateNewBiped` salvage → `IBipMaster12* = BipMaster+72`) stamps `SetPl
 
 Also reconfirmed: freestanding `IOurBipExport::GetBipedPos/Rot` remain zero stubs; live pose GT needs slots 105/106 on a real `BipMaster*`. Math gold path (`~/max2010_math_probe`) stays green for `decomp_affine` reassembly (~6e-7).
 
-## C. Shipped state
+## C. Shipped state (§10s-six)
 
-- Eval default: **byte-identical** to §10s-cinq on `coup_fort_03` (0.511583) and subset self-check 119/119 same.
+- Eval default was **byte-identical** to §10s-cinq on `coup_fort_03` (0.511583) until the §10s-sept moderate-miss hold.
 - New: `m_ChPole`, planted-only build, `PMB_BIPED_IK_POLE=1` experimental twist.
-- Docs: limb header / `biped_anim.h` identify `[22..24]` as pole; LargePath still FK hand + dual-fold.
+- Docs: limb header / `biped_anim.h` identify `[22..24]` as pole; LargePath still FK hand + dual-fold when miss is large.
 
-**Still open (unchanged accuracy bar):** residual LargePath elbow/hand model; foot rotation; blend ramps; 3-knot large swings; ikAnkleTension storage. Next lever candidates: live Max GT of hinge/pole mid-plant, or a different LargePath hand path (not Full export, not bare pole twist).
+**Still open after §10s-six:** residual LargePath mid-interval (addressed §10s-sept); foot rotation; blend ramps; 3-knot large swings; ikAnkleTension storage.
+
+# 10s-sept. LargePath moderate-miss FK hold — residual coup_fort_03 plant (2026-07-09, anim-accuracy session)
+
+Picked up the §10s-cinq/six residual: `fy_hof_co_l2m_coup_fort_03` file-worst **0.5116** on **R Forearm @ t=1.10 s (frame 33)** — pure mid-interval error on the last LargePath plant `[4640,5600]` (exact at plant keys). Offline residual suite (`~/max2010_biped_probe/OFFLINE_RESIDUAL.md`) pinned the failure mode without Max GT:
+
+| Observation | Evidence |
+| --- | --- |
+| Dual-fold places wrist on T | IKDBG missT≈0 once solve engages; FK miss ≤ 6.4 cm mid last plant |
+| Residual is elbow **over-bend**, not bare reach | Ref FA local quat stays ≈identity (hinge≈π) until late; dual-fold aIk from law-of-cosines bends early → FA qdist 0.51 |
+| FK mid-interval is **closer to ref** than dual-fold on that plant | FA FK residual peaks ~0.23 vs IK 0.51 on frames 29–35 |
+| First strike LargePath still needs dual-fold | Interval `[2240,2720]` FK miss up to **0.53 m**, midFlip 0.9 — arms-off worst 0.93 |
+
+**Shipped model (`applyPivotIk`):** on arm LargePath intervals, clear `solveNeeded` when `|T − wrist_FK| < 6.5 cm` (just above residual-plant peak miss 6.44 cm). Those frames keep the stored upper/hinge FK path. Large-miss LargePath (weapon swing) still dual-folds. `PMB_BIPED_IK_LP_HOLD=0` restores always-dual-fold for A/B.
+
+**Rejected on the way:** pole twist (already §10s-six, 0.51→0.64); Full hand for T (0.525); pure 8 cm miss threshold (noise-regressed coup2/sit_end mid-band); moderate-miss **and** `|aIk − aStored| > 0.25` hinge gate (kept the 0.23 win on coup_fort_03 but dropped praying/blush side-wins and left the same max reg).
+
+**Full-corpus A/B** (3173 biped direct-ref, new default vs `PMB_BIPED_IK_LP_HOLD=0`): **3 improved / 3 regressed / 3167 same; mean worst 0.1488 → 0.1487; over-0.25 tol 589 → 588.** Wins: `coup_fort_03` **0.5116 → 0.2294**, `emote_praying` 0.114→0.061, `emot_blush` 0.172→0.154. Max regression **+0.037** (`l2m_coup2`, noise-tier). Subset vs `ARMS=0` retains the §10s-cinq strike/emote wins (coup_fort_03 now 0.23 vs arms-off 0.93).
+
+**Still open:** residual ~0.23 on coup_fort_03 last plant is the FK floor (stored upper/hinge vs CS mid-plant); other strike files still foot-worst or LargePath-gated; in-plant foot rotation; blend ramps; ikAnkleTension storage. Next lever is true mid-plant Max GT or a different EE path (not dual-fold re-bend).
 
 # 10m-bis. Anim VS2008/x87 precision pass — confirms the IK gap is a model gap, not codegen (2026-07-09)
 
