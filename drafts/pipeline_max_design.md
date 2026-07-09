@@ -1401,7 +1401,7 @@ Coverage of the reference shape set: **97.4% → 99.6%** produced (3577 / (3577+
 
 1. **Skinned DIFF quality** — still the bulk of the 1035 DIFF bucket; Physique cross-link + ConvertToRigid (Part M §M.3).
 2. **Residual mesh-eval (14)** — shape-class SplineShape/Line/Rectangle **without** USE_REMANENCE (and a few other non-shape classes); reference also produces no mesh `.shape` for plain splines. May shrink the not-produced count if any of these nodes actually have refs via a different path; otherwise they're authoring-side / not-a-shape.
-3. **UVW Map (272 uses)**, Unwrap UVW (38), FFD(box) (20) — modifier tail; UVW-Map dataset generator still broken on Max 9 SP2 gizmo API.
+3. **UVW Map (272 uses)** — shared `UVWMAP` library scaffolded (`pipeline_max_export_common/uvw_map_mod`: pblock UVWMAP_* indices, gizmo PRS, 0x2510 ctx, MapPoint for planar/cyl/sph/ball/box/face). **Production apply is gated** until the gizmo TM × Length/Width/Height composition is GT-validated (applying a wrong projection overwrote baked UVs and regressed 2 FLOATEQ files). Fix `gen_shape_export_dataset.ms` UVW cases (Max 9 SP2 `uv.gizmo` API) first, then un-gate. Unwrap UVW (38), FFD(box) (20) still open.
 4. **Cylinder/Sphere parametric UVs**.
 5. **`.veget` / `.clod`** — surface completion; `.clod` reuses `PHYSIQUESKIN`.
 6. **Spline tessellation** (shared) — would unblock cmb XRef Shape sources (~35) and any mesh-eval residual that should triangulate; remanence only needed endpoints so left tessellation for a dedicated round.
