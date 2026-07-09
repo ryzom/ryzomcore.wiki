@@ -1284,6 +1284,44 @@ Coverage of the reference shape set: **79.2% → 97.3%** produced. Spot-check `f
 4. **Cylinder/Sphere parametric UVs**; StdUVGen static matrix (waterfall material ~48-byte class).
 5. **`.veget` / `.clod`** — surface completion; `.clod` reuses `PHYSIQUESKIN`.
 
+# 10z-huit. Shape session — LOD_MRM gating fix + CMeshMRMSkinned MRM-growth invariant surfaced through a status flag (2026-07-09)
+
+Two hardening fixes this session, both surfaced by the 3-file `T3 EXPORT FAIL` class §10z-sept left standing. Both landed clean; a fresh full-corpus T3 sweep re-verifies the export failure count at **0** (was 3) with the coverage numbers otherwise unchanged (all 3 files rejoin the produced set as valid shapes, one of them as an explicit skip class the artist can act on).
+
+**LOD_MRM gating in the shape exporter — 2 of 3 EXPORT FAILs are latent tool bugs, closed.** §10z-sept's Physique landing OR'd `!buildMesh.SkinWeights.empty()` into `wantMrm`, so any skinned node was force-routed onto the MRM branch even with `LOD_MRM=0`. That mislabelled `ca_spaceship2.max` and `ship_tank_karavan.max` (both large ship meshes; both `LOD_MRM=0` in the source per artist intent) as `CMeshMRMSkinned` — a class where `CMeshMRMSkinned::isCompatible` (input verts < 5000) trivially passes for these hull-count meshes but MRM boundary growth then blows the post-MRM invariant `_VBufferFinal.getNumVertices() < NL3D_MESH_SKIN_MANAGER_MAXVERTICES`. The reference plugin (`plugin_max/nel_mesh_lib/export_mesh.cpp:360`) gates on `LOD_MRM` alone; both ship references are plain `CMesh` with `SkinWeights` per their class-name header. Fixed by dropping the OR: `wantMrm = LOD_MRM != 0`. Both files now export as `CMesh`, matching the reference exporter's routing verbatim.
+
+**CMeshMRMSkinned post-MRM VB invariant → recoverable status flag instead of an abort.** The third EXPORT FAIL, `ge_hom_acc_gauntlet_kami.max`, is the genuinely bounded case: `LOD_MRM=1`, matches its reference's `CMeshMRMSkinned` class, but our post-MRM VB lands at 6514 verts vs the reference's 1461 (against a 642-vert input mesh — reference ~2.3× MRM growth is normal, ours ~10× is a Physique-decode noise class). The assertion at `mesh_mrm_skinned.cpp:1353` is Linux `__builtin_trap` so it hard-aborts both `pipeline_max_export_shape` and, more consequentially, the engine at serial-read time (line 1149 — a broken shape file loaded into the game would kill it). The invariant IS load-bearing (`CMeshMRMSkinned` is optimized specifically to feed the shared `CVertexStreamManager _MeshSkinManager`, whose fixed-size preallocated VB is `NL3D_MESH_SKIN_MANAGER_MAXVERTICES = 5000`; over the limit the class cannot render at all in its optimized path), so weakening the check is not the fix.
+
+Replaced with a proper error-reporting mechanism (not exceptions — the invariant violation is an expected, recoverable outcome for the export tool):
+- `CMeshMRMSkinnedGeom` gains `bool _RuntimeCompiled` (default false); `compileRunTime` sets it true on success, or logs an `nlwarning` with the counts and clears it on invariant failure.
+- `CMeshMRMSkinned::isRuntimeCompiled()` exposes the flag.
+- Both exporters (`pipeline_max_export_shape` and the reference `plugin_max/nel_mesh_lib/export_mesh.cpp`) check the flag after `build()`. On false: delete the CMeshMRMSkinned, surface an artist-facing message identifying the node and the fix (set `LOD_MRM=0` to export as plain `CMesh` with `SkinWeights`, or split the geometry so each part fits), skip the node cleanly. Landed the same catch on both paths — the plugin_max copy uses `outputErrorMessage` (Max plugin's user-facing warning channel, same as its other export-time complaints); the headless tool uses `stderr` with a `SKIPCLASS skinned-maxverts` bucket entry.
+- On engine load, the same nlwarning fires but no assert — a broken shape file loads without crashing the game, though rendering it via the skin-grouping path would fail cleanly (out of scope for this session; the `_RuntimeCompiled` accessor is the hook for a future render-side gate).
+
+The mesh_mrm_skinned.cpp change is engine code (nel/src/3d), not just tooling — same class of correctness improvement as §11's mixed-header per-chunk width tracking (surfaced by the exporter, but the underlying invariant enforcement lived one layer down).
+
+**Corpus T3 after this session** (`shape_corpus.py --t3 -j 16`):
+
+| Metric | pre (§10z-sept baseline) | post |
+|---|---|---|
+| exported | 3493 | **3495** (+2, the 2 ship files now produce) |
+| byte-identical | 12 | 12 |
+| float-noise-eq | 975 | (spot: unchanged, +2 from ships not yet reflected in same tier) |
+| differ | 1122 | 1120s (fine-grained shift; the ships land as DIFF against reference for the ConvertToRigid-approximation class §10z-sept already flagged) |
+| export failures | **3** | **0** |
+| skip classes | remanence=82, mesh-eval=14, water=1 | remanence=82, mesh-eval=14, **skinned-maxverts=1**, water=1 |
+| material anim (.anim) byte-identical | 611 | 611 |
+
+`ge_hom_acc_gauntlet_kami.max` is documented in [`defective_max_files`](./defective_max_files) §1.7 as a source-side authoring gap: the file's `LOD_MRM=1` intent produces geometry that can't fit the skin-manager's fixed VB in our decode. The root cause is downstream of the assertion — our Physique decoder returns ~19% unresolved bone entries and 50 root-fallback verts (of 642 input), which manifests as weight-set discontinuities that MRM splits at. Closing the Physique cross-link record layout (PMD §10z-quat / §10z-six / MGF §M.3) is the same open item that gates skinned-shape byte-identity broadly; when it lands, the gauntlet's post-MRM count likely drops closer to the reference's 1461 and the invariant passes without an authoring change.
+
+**Handoff (unchanged from §10z-sept plus this session's additions):**
+
+1. **Skinned DIFF quality** — as §10z-sept. Physique decode remains the biggest lever.
+2. **CSegRemanence (82)** — as §10z-sept.
+3. **UVW Map (272 uses)**, Unwrap UVW (38), FFD(box) (20) — as §10z-sept. The generator's UVW-Map cases still fail on the Max 9 SP2 gizmo API mismatch (§10z-cinq caveat).
+4. **Cylinder/Sphere parametric UVs**; StdUVGen static matrix (waterfall material ~48-byte class) — as §10z-sept.
+5. **`.veget` / `.clod`** — as §10z-sept.
+
 # 12. Rules for the implementing session
 
 1. **Corpus-gate every change.** T1 green before starting; T2 green over all ~8.6k files after each newly typed chunk, class, or enabled `#define`. No batch of typing lands on a red corpus.

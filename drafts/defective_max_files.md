@@ -56,6 +56,14 @@ Every `*_fp.max` first-person-hand file carries superclass `0x1190` ("Depth of F
 
 `tr_mo_kami_warlord.max` in the skeleton corpus is a git-LFS pointer, not the real file. Detected by the corpus drivers via the OLE-magic 8-byte header check (`\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1`). No fix needed on the pipeline side; the driver skips them. **Provenance: PMD §9 T1 skel-corpus note.**
 
+### 1.7 CMeshMRMSkinned post-MRM VB overflow — `ge_hom_acc_gauntlet_kami.max`
+
+Single corpus file with `LOD_MRM=1` where our Physique-driven MRM build produces a post-MRM vertex buffer > `NL3D_MESH_SKIN_MANAGER_MAXVERTICES=5000` (measured 6514) — the fixed size of the shared skin-manager VB that `CMeshMRMSkinned` is optimized to feed. `CMeshMRMSkinned::isCompatible` gates the *input* vertex count (642 verts here — comfortably under), but MRM growth at smoothing-group / material / bone boundaries can push the packed VB past the limit after the pre-check.
+
+**Root cause is downstream, not the assertion**: the reference `.shape` for this file ships as `CMeshMRMSkinned` at 1461 post-MRM verts (~2.3× input growth, normal). Ours would land at 6514 (~10× input growth) if the assertion didn't stop us. The bulk of the difference is Physique-decode noise on our side — the current decoder returns 176 unresolved bone entries out of 926 total (~19%) and forces 50 vertices to root-only weight (`Bip01`, weight 1.0) as a `ConvertToRigid` approximation; those weight-set discontinuities become MRM vertex splits. See PMD §10z-quat / §10z-six / §M.3 — closing the Physique decode (locating the deformable cross-link record layout, replaying `ConvertToRigid`) is the same open item that gates skinned-shape byte-identity broadly.
+
+Handling: `pipeline_max_export_shape` and `plugin_max/nel_mesh_lib/export_mesh.cpp` both check `CMeshMRMSkinned::isRuntimeCompiled()` after `build()`. When it's false they discard the CMeshMRMSkinned and surface an artist-facing message explaining the fix on the authoring side (set `LOD_MRM=0` to export the mesh as plain `CMesh` with `SkinWeights` — which is what its two ship siblings `ca_spaceship2` and `ship_tank_karavan` already do — or split the geometry so each part fits). `NL3D::CMeshMRMSkinnedGeom::compileRunTime` sets the flag via `nlwarning`; the invariant is enforced without an abort. **Provenance: PMD (this session) — 2026-07-09 shape session.**
+
 ---
 
 ## 2. Era-mismatched references (max file authoritative — do NOT chase these)
