@@ -703,18 +703,20 @@ Getting either convention backwards is easy to miss on the (mostly symmetric) le
 - **`0x014d` — the single largest unknown by byte weight** (~400 KB across the anim corpus, present on every biped): carries **no data at all on a static skeleton** (8 bytes, `{0,0}`), and none of the 64 figure/structure/pose/single-key probe cases touch it (§10p) — so its bulk is animation/display-era payload. Cracking it needs an animation-heavy differential probe (dense multi-frame keying) or a direct `--diff-rig` of two closely-related real anim files, not another skeleton-based sweep.
 - Remaining smaller unknowns after the §10p probe: `0x0116`/`0x0118` (per-track siblings of 0x0110's family), `0x0201`/`0x0202`, `0x00c8`/`0x00c9`/`0x00cb`..`0x00ce` (siblings of the 0x00ca dynamics record), `0x0019`/`0x001b`..`0x001d`, `0x0112`/`0x0111`/`0x0145`/`0x0146`, `0x0190`, `0x0325`/`0x0322`, and the `0x0709`/`0x070a`/`0x070b` family (the first of which changes with uninitialized-memory-like noise across saves and is presumed junk padding). `0x0100`'s untouched entries and the element-level layout of the 0x01f4–0x01fc length tables also remain. All ride raw pass-through; coverage accounting lives in `pipeline_max_corpus_test/biped_coverage.py` (DECODED = read by the exporter; IDENTIFIED = role known, §10p).
 
-## PART K — PACS collision plugin objects (Box/Cylinder "extends" scripts, old-style ParamBlock)
+## PART K — NeL scripted "extends" plugin objects, and the PACS output formats
 
-Decoded for `pipeline_max_export_pacs_prim`/`pipeline_max_export_cmb` (design doc §10v, 2026-07-08). Two small, self-contained formats:
+Covers the on-disk shape of the NeL scripted plugins that inherit from a standard Max object via MAXScript's `extends:` mechanism (a delegate reference to the extended primitive + the plugin's own ParamBlock2 for its custom params). Three plugins in this family are corpus-validated: `nel_pacs_box`/`nel_pacs_cylinder` (K.1, decoded for `pipeline_max_export_pacs_prim`/`pipeline_max_export_cmb`, design doc §10v, 2026-07-08), and `nel_flare` (K.4, decoded for `pipeline_max_export_shape`, §10z-bis, 2026-07-09). Same storage shape across all three; per-plugin param inventories differ.
 
-### K.1 "extends" scripted plugin objects (`nel_pacs_box`/`nel_pacs_cylinder.ms`)
+### K.1 The "extends" object shape (shared across `nel_pacs_box`/`nel_pacs_cylinder`/`nel_flare`)
 
-MAXScript `plugin simpleObject nel_pacs_box ... extends: Box ...` (and the cylinder equivalent) declares a plugin object whose **references are the delegate + the plugin's own ParamBlock2**, not a self-contained geometry object:
+MAXScript `plugin <SuperClass> <PluginName> ... extends: <BaseClass> ...` (`plugin simpleObject nel_pacs_box ... extends: Box`, `plugin Geometry nel_flare ... extends: Sphere`, and so on) declares a plugin object whose **references are the delegate + the plugin's own ParamBlock2**, not a self-contained geometry object:
 
-- Reference 0 (superclass `0x10`, GeomObject): the real Box/Cylinder object the script extends — a genuine Max primitive with its **own** old-style ParamBlock (K.2) holding the dimensions.
-- Reference 1 (superclass `0x82`, ParamBlock2): the plugin's 12 custom params, **in MAXScript declaration order** (no explicit `id:` in the `.ms` source, so param index == 0-based declaration position): `Reaction` (int, 1-based radiobutton: 1=DoNothing/2=Slide/3=Reflexion/4=Stop), `EnterTrigger`/`ExitTrigger`/`OverlapTrigger` (bool), `CollisionMask`/`OcclusionMask` (int bitmask), `Obstacle` (bool), `Absorbtion` (float), `UserData0..UserData3` (int, packed 16-bit each into `NLPACS::CPrimitiveDesc::UserData`'s 64 bits).
+- Reference 0 (superclass matches the extended class — `0x10`, GeomObject, for all three of these plugins): the real Box/Cylinder/Sphere object the script extends — a genuine Max primitive with its **own** old-style ParamBlock (K.2) holding the dimensions.
+- Reference 1 (superclass `0x82`, ParamBlock2): the plugin's custom params, **in MAXScript declaration order** whenever the `.ms` script's `parameters pblock (...)` block declares them without explicit `id:` tags (param index == 0-based declaration position). This is the corpus-validated case for all three of the plugins covered in this Part; a plugin whose `.ms` script uses `id:` tags would break the rule and require per-plugin remapping.
 
-Both references are found by **superclass**, not fixed reference index (robust against a plugin-version reference-count difference) — see `findReferenceBySuperClass` in `pipeline_max_export_pacs_prim/main.cpp`. World Position/Orientation come from the **node's** transform (`getNodeTM`), not the object; Orientation is `CExportNel::getZRot` (signed angle from global X to the Z-flattened, normalized local I-axis) for boxes, always 0 for cylinders (2D-oriented primitives only rotate about Z, and a cylinder cross-section is rotationally symmetric).
+Both references are found by **superclass**, not fixed reference index (robust against a plugin-version reference-count difference) — see `findReferenceBySuperClass` in `pipeline_max_export_pacs_prim/main.cpp`. World Position/Orientation come from the **node's** transform (`getNodeTM`), not the object; PACS `getZRot`-orientation semantics as in K.3.
+
+For the PACS objects, the ParamBlock2 has 12 params: `Reaction` (int, 1-based radiobutton: 1=DoNothing/2=Slide/3=Reflexion/4=Stop), `EnterTrigger`/`ExitTrigger`/`OverlapTrigger` (bool), `CollisionMask`/`OcclusionMask` (int bitmask), `Obstacle` (bool), `Absorbtion` (float), `UserData0..UserData3` (int, packed 16-bit each into `NLPACS::CPrimitiveDesc::UserData`'s 64 bits). See K.4 for the `nel_flare` 57-param inventory.
 
 ### K.2 Old-style ParamBlock (superclass `0x8`)
 
@@ -724,8 +726,38 @@ The pre-ParamBlock2 format, still used by Max's own built-in primitives (Box/Cyl
 
 Not Max-side formats — real NeL/NLPACS types, used directly rather than hand-reproduced:
 
-- **`.pacs_prim`**: `NLPACS::CPrimitiveBlock`/`CPrimitiveDesc` (`nel/pacs/primitive_block.h`, serializer in `nel/src/pacs/primitive_block_pacs.cpp`) — XML via `NLMISC::COXml`. `CPrimitiveBlock::serial` is called directly; no hand-written XML.
+- **`.pacs_prim`**: `NLPACS::CPrimitiveBlock`/`CPrimitiveDesc` (`nel/pacs/primitive_block.h`, serializer in `nel/src/pacs/primitive_block_pacs.cpp`) — XML via `NLMISC::COXml`. `CPrimitiveBlock::serial` is called directly; no hand-written XML. Orientation is `CExportNel::getZRot` (signed angle from global X to the Z-flattened, normalized local I-axis) for boxes, always 0 for cylinders (2D-oriented primitives only rotate about Z, and a cylinder cross-section is rotationally symmetric).
 - **`.cmb`**: `NLPACS::CCollisionMeshBuild`/`CCollisionFace` (`nel/pacs/collision_mesh_build.h`, header-only) — plain binary, vertices + faces with per-face `V[3]`/`Visibility[3]`/`Surface`/`Material`. `Visibility[]` is a reference-side index remap of Max's own `Face::flags` edge-visibility bits (not `[0]=EDGE_A,[1]=EDGE_B,[2]=EDGE_C` as the naming would suggest — the reference exporter itself stores `[0]←EDGE_B, [1]←EDGE_C, [2]←EDGE_A`).
+
+### K.4 `nel_flare` scripted plugin — ParamBlock2 layout
+
+`plugin Geometry nel_flare ... extends: Sphere` (`plugin_max/scripts/startup/nel_flare.ms`), ClassId `(0x4e913532, 0x3c2f2307)`, superclass `0x10` (GeomObject). Uses the shape of §K.1 verbatim; its ParamBlock2 (reference 1, superclass `0x82`) declares **57 params without explicit `id:` tags**, so IDs equal MAXScript declaration order (corpus-validated on 24 flare-carrying .max files via a python PB2 dump against zo_cn_mairie.max — 7 flare PB2 objects, every id/value matched the declaration order):
+
+| IDs | Params | Kind |
+|---|---|---|
+| 0–9 | `texFileName0..9` | string (per-flare texture file) |
+| 10–19 | `flareUsed0..9` | bool (per-flare enable) |
+| 20–29 | `size0..9` | float (per-flare size) |
+| 30–39 | `pos0..9` | float (per-flare relative position along the axis) |
+| 40 | `ColorParam` | RGB (float triple, 0..1) |
+| 41 | `PersistenceParam` | float |
+| 42 | `Spacing` | float |
+| 43 | `AttenuationRange` | float |
+| 44 | `Attenuable` | bool |
+| 45 | `FirstFlareKeepSize` | bool |
+| 46 | `HasDazzle` | bool |
+| 47 | `DazzleColor` | RGB |
+| 48 | `DazzleAttenuationRange` | float |
+| 49 | `MaxViewDist` | float |
+| 50 | `MaxViewDistRatio` | float |
+| 51 | `occlusionTestMesh` | string (occlusion test shape file name) |
+| 52 | `occlusionTestMeshInheritScaleRot` | bool |
+| 53 | `sizeDisappear` | float |
+| 54 | `angleDisappear` | float |
+| 55 | `scaleWhenDisappear` | bool |
+| 56 | `lookAtMode` | bool |
+
+Reference exporter reads these by NAME through `getValueByNameUsingParamBlock2` (`plugin_max/nel_mesh_lib/export_flare.cpp`); the headless path keys on the serialization-stable IDs above. Color conversion is `(uint)(255.f * col.x)` — plain float→uint8 truncation, NOT the material_build path's `+0.5` rounded convertColor; landing on different byte-boundary endpoints matters for byte-identity. Reader: `FLAREBUILD::buildFlareShape` (`pipeline_max_export_shape/flare_build.h/.cpp`).
 
 ---
 
