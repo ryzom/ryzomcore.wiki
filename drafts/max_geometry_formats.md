@@ -1075,7 +1075,9 @@ ad ff ff ff  b5 bd 19 bd  69 75 00 3e  4d f9 9d 43  cd cc 4c 3e
 b3 ff ff ff  c3 77 1a bd  54 11 01 3e  dc c9 5f 43  cd cc 4c 3e
 ```
 
-The `boneRef` field's bytes (little-endian) are `[XX, ff, ff, ff]` for the **primary (root/rigid) links** — read as `int32` = `0xFFFFFFXX` = −1, −2, −3, −83, −77 … — which is exactly **`~index`** (one's-complement) of an index into the modifier's bone table (see M.3 item 1, now located). So `boneIndex = ~boneRef` (C `~`), resolving to 0, 1, 2, 76, 82, … Validated end-to-end on `fy_hof_armor01_pantabottes`: boneRef −1→idx 0→`Bip01 Pelvis`, −2→idx 1→`Bip01 Spine`, −77→idx 76→`Bip01 L Thigh`, −83→idx 82→`Bip01 R Thigh` — anatomically exact for hip/pants geometry. **~4 % of boneRefs break the pattern** (small positive values such as `0x0000004d` = 77): these are Physique **deformable cross-links**, not the uniform 20-byte record a first reading assumes, and are the residual blocker (M.3 item 1b).
+The `boneRef` field's bytes (little-endian) are `[XX, ff, ff, ff]` for the **primary (root/rigid) links** — read as `int32` = `0xFFFFFFXX` = −1, −2, −3, −83, −77 … — which is exactly **`~index`** (one's-complement) of an index into the modifier's bone table (see M.3 item 1, now located). So `boneIndex = ~boneRef` (C `~`), resolving to 0, 1, 2, 76, 82, … Validated end-to-end on `fy_hof_armor01_pantabottes`: boneRef −1→idx 0→`Bip01 Pelvis`, −2→idx 1→`Bip01 Spine`, −77→idx 76→`Bip01 L Thigh`, −83→idx 82→`Bip01 R Thigh` — anatomically exact for hip/pants geometry.
+
+**Positive boneRefs are 1-BASED indices into the same table** (RESOLVED 2026-07-10 — the earlier "different record structure the 20-byte read misaligns on" reading was wrong: a whole-corpus record-size scan shows every `0x0989` record is exactly `4 + 20·numBones` bytes). These are the deformable cross-links, stored as `index + 1`: on `fy_hof_armor01_pantabottes`, knee vertices pair `(−83 → idx 82 'R Thigh')` with `(+84 → idx 83 'R Calf')` and hip vertices carry `(−1 Pelvis, −83 R Thigh, +77 → idx 76 'L Thigh')` — anatomically exact — and the 1-based read makes the shape's used-bone set match the reference exactly (a raw 0-based read produced a spurious 'R Foot'). Every position-matched vertex between our export and the reference `CMeshMRMSkinned` compares weight-exact under this rule.
 
 The `weight` field does not sum to 1 across records (2-bone case has both weights = 1.0; 3-bone case has `(1.0, 0.5, 0.2)` summing to 1.7) — consistent with the reference's `buildSkinning` keeping the top-4 `IPhyBlendedRigidVertex::GetWeight(i)` values and dividing by their sum (the reference does NOT consume the per-bone offset vectors for `.shape` SkinWeights — those feed the bind pose via `GetInitNodeTM`, which the skeleton already supplies — so a headless decode needs only `boneRef→bone`, `weight`, and the top-4+normalize). Whether the stored weight is already the value `GetWeight` returns after the SDK's `ConvertToRigid(TRUE)/AllowBlending(TRUE)` (a no-op on already-rigid/blended data) vs a rigidity factor needing replay is the open validation (M.3 item 2).
 
@@ -1115,9 +1117,17 @@ After the standard ReferenceMaker reference chunks (`0x2034`/`0x2035`) and misce
 | ID | Kind | Meaning |
 |---|---|---|
 | `0x2900` | leaf 4 B | `uint32 numKnots` |
-| `0x2904` | leaf 4 B | `uint32 closed` (0 = open, 1 = closed) |
+| `0x2904` | leaf 4 B | unknown (0 on every corpus spline, open AND closed — the original table had it as the closed flag; corrected 2026-07-10) |
 | `0x290a` | leaf `52 × numKnots` B | compact knot array (§ N.2) |
-| `0x290d` | leaf 4 B | trailing state word (0 on every corpus trail) |
+| `0x290d` | leaf 4 B | **`uint32 closed`** (0 = open, 1 = closed) — CORRECTED 2026-07-10: 0 on every open corpus trail (remanence Lines, knot `du = 1/(n−1)`), 1 on every closed face-outline SplineShape (`du = 1/n`, the closed parametrization); nothing consumed the flag until the spline-mesh cap path, so the earlier mislabeling was harmless |
+
+The BezierShape container that holds the per-spline containers also carries the shape's
+interpolation state as sibling leaves: **`0x1050` = `int32 steps`** (6 default; 0 on the corpus
+face outlines — why their caps have exactly one vertex per knot), `0x1060`/`0x1070` = 4-byte
+words (optimize/adaptive candidates, both 1 uniformly — unproven, nothing consumes them),
+`0x1080`/`0x1090`/`0x10b0`/`0x10c0`/`0x10d0` = ShapeObject base params (thickness 0.1 etc.,
+rendering — not consumed). Selection sets ride in `0x1020`/`0x1030`/`0x1040` (`0x2700`
+BitArrays sized 3n/n/1).
 
 These four siblings sit inside a per-spline container; a BezierShape may hold multiple splines (remanence requires exactly one curve with ≥1 segment, matching `ShapeObject::NumberOfCurves == 1` in `export_remanence.cpp`).
 
@@ -1140,9 +1150,64 @@ Knot types on every corpus trail remanence: `ktype=1` (CORNER), `ltype=0` (CURVE
 ### N.3 Consumers
 
 1. **CSegRemanence** (`pipeline_max_export_shape/remanence_build`) — AppData `USE_REMANENCE` + slice/period/rollup/shift + single material + piece endpoints. Closes the 82-file remanence skip class (§10z-dix).
-2. **Future:** spline tessellation for residual `mesh-eval` shape-class nodes (14) and cmb XRef sources that resolve to Shape (35 skipped nodes, §10z-ter) — would need full bezier evaluation of `p0`/`p1`/`p2` at steps along each piece, not just endpoints.
+2. **Spline → TriObject mesh conversion** (`pipeline_max_export_common/spline_mesh`, 2026-07-10) — the reference exporter converts a plain shape node to a mesh via `ConvertToType`; open splines yield an EMPTY mesh (0 verts / 0 faces — the corpus stores literally empty `CMesh` shapes for them), closed splines yield a capped mesh. See § N.5.
+3. **Future:** cmb XRef sources that resolve to Shape (35 skipped nodes, §10z-ter) — mesh conversion now exists in `spline_mesh`, not yet wired into cmb.
 
 ### N.4 Implementation
 
 `SPLINESHAPE::decodeShapeObject` walks the shape scene object's orphaned + claimed chunk trees looking for the `0x2900`/`0x290a` sibling pattern (no new typed scene class — same peek discipline as biped_rig / physique_skin). Roundtrip of the `.max` is unaffected.
 
+### N.5 Spline → mesh conversion (cap) — corpus-reversed Max morph-cap rule (2026-07-10)
+
+What Max's `SplineShape::ConvertToType(TriObject)` produces, reversed face-for-face from the 7
+closed-spline corpus references (shape01/04/05/06/07 + fy_hom_interfaces_new + rectangle01 —
+61 triangles, zero deviation, incl. the two mirrored pairs):
+
+- **Tessellation**: one polygon point per knot, plus `steps` (chunk `0x1050`) interior bezier
+  points per CURVE segment; line-type and degenerate-handle segments contribute endpoints only.
+  Every closed corpus spline has steps == 0 (verts == knots).
+- **Projection**: onto the **XY plane** (drop z) — Max shape objects are 2D entities in their
+  local XY. Corpus-proven discriminator: shape02/03 self-intersect ONLY in the XY projection
+  (their Newell normal is x-dominant) and real Max 2010 exports them as EMPTY meshes; every
+  dominant-axis or best-plane projection would have capped them.
+- **Ear clip**: repeatedly clip the valid ear (convex in the ring orientation, no other ring
+  vertex inside) with the **minimum interior angle**; ties → the **last** minimal ear in ring
+  order (pinned by the all-90° rectangle). Emit `(prev, ear, next)` verbatim. A polygon with
+  negative XY area processes the REVERSED ring and emits those triangles as-is — the cap's
+  winding follows the spline direction. Final triangle: the same min-angle pick decides its
+  rotation. **No valid ear ⇒ the whole cap fails ⇒ empty mesh** (the shape02/03 class).
+- Cap faces: one shared smoothing group, matID 0, all edges visible.
+- **Rectangle (0x1065)** stores no BezierShape — knots generate from pblock
+  {0 length, 1 width, 2 fillet} per the SDK sample source (`rectangl.cpp BuildShape`): fillet 0
+  → 4 corner knots (w2,l2), (−w2,l2), (−w2,−l2), (w2,−l2); fillet > 0 → 8 bezier knots with
+  circle-arc handles (`CIRCLE_VECTOR_LENGTH = 0.5517861843`). Its SimpleSpline ipblock
+  {0 steps, 1 optimize, 2 adaptive} is a SECOND old pblock on the object (identified by
+  int-typed params).
+
+
+## PART O — UVW Map modifier (Class_ID 0xf72b1, per-node projection)
+
+**Status: PLANAR PRODUCTION-VALIDATED (2026-07-10).** The planar projection is corpus-pinned
+and applied by default in the shape exporter; the other projection types (cylindrical /
+spherical / ball / box / face) are implemented in `pipeline_max_export_common/uvw_map_mod` but
+gated off until their own corpus validation (`PMB_UVW_APPLY=1` enables all types for probes).
+
+Identity: Class_ID `(0x000f72b1, 0)`, SuperClassId `0x810` (OSModifier). Standard old
+ParamBlock (superclass `0x8`) on the modifier's references, `istdplug.h` UVWMAP_* indices:
+0 maptype (0 planar, 1 cyl, 2 sph, 3 ball, 4 box, 5 face), 1/2/3 U/V/W tile, 4/5/6 U/V/W flip,
+7 cap, 8 channel (0 ⇒ map channel 1), 9 length, 10 width, 11 height, 12 axis. Gizmo PRS =
+the modifier's transform-control reference; mod-context TM = the mod-app `0x2510` (§ L.1).
+
+**The mapping TM** (object → map space): decompose the gizmo PRS, replace its scale with
+(width, length, height) — the pblock dims ARE the gizmo box size (the UI's Fit writes
+bbox·1.001 into them, e.g. Rectangle01's stored width 48.0152664 = 47.9673·1.001) — then
+`tm = ctxTM · Inverse(gizmo)`.
+
+**Planar projection**: `u = 0.5 − p.x`, `v = 0.5 − p.y` after `p = p_obj · tm`, then
+tile/flip. Sign convention pinned by the Rectangle01 GT (`mag_impact_cold.max` →
+`common/sfx/rectangle01.shape`): artist-Fit planar gizmos are stored with a ~180°-about-Z
+rotation (quat `(0,0,−1,ε)`, ε ≈ 7.5e-8 — the float-π residue, and the source of the sub-ULP
+UV shear visible in the reference), and the reference UVs come out `u = 0.5 + x_obj/W`, which
+under the rotated `Inverse(gizmo)` (p.x = −x/W) requires the negative-bias form. The NeL
+export path flips V downstream (`v_final = 1 − v_max`, mesh_build corner conversion), already
+accounted in the above. FLOATEQ against the reference (≤ 1e-7 on every UV).
