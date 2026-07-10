@@ -1791,7 +1791,41 @@ The §10h-bis-style "review the anim export coverage in depth, including anythin
 
 **VS2008/x87 verification of the new tiers (same session):** the full sweep through `~/build_vs2008_wine_pipeline` reproduces the biped tier **to the digit** (7 ident + 4445 structural, over-tol 1216, median 0.09293, max 1.449 — the nested-COM attach rule and the audit fixes are float-codegen-independent like the rest of the biped eval, §10m-bis) and shifts the non-biped split to **20 byte-identical + 51 floateq** (x64: 25 + 46) — five files trade places between the ident and floateq tiers across codegens, exactly the predicted ULP shuffle of the `maxScaleValueToNel` class; the gate is green under both builds.
 
-**Open after this round:** (a) the linked-COM attach's exact source — figure attach nails position but leaves a ~6e-3 rotation residual, and the mektoub rider's attach (≈ position-identity + canonical rot against the animated saddle) suggests the parent frame is the saddle's DEFAULT (unkeyed) TM rather than our walk's t0-keyed pose (rot matches under defaults to 3e-3; the position source resisted figure/0x0104/saved-pose reconstructions — 2 files, corpus-max 1.449); **the live-Max probe is staged: `gen_biped_linkcom_probe.ms`** (pipeline_max_corpus_test, Max 9 channel) — Part A dumps the real files' live linked-COM local TMs (kitin_run + the stun trilogy member + queen + mektoub, read-only, with figure-mode attach contrast, `biped.getTransform`-vs-node-TM mechanism check, an authoritative `NelExportAnimation` re-export that directly tests the stun era hypothesis, and a delete-keys default-frame read of the saddle chain), Part B reproduces the link operation on a fresh biped one variable per case (pose-then-link vs link-then-pose, V/H/T keys after link, figure-mode edit after link, parent move, slider-scrubbed link, unlink) with per-case saves for `--diff-rig`. (b) The stun-trilogy era class is documented, not re-derivable. (c) The kitin residual after the fix is ordinary IK-tier (worst 0.11–0.32 on run/atk files — the §10s classes).
+**Open after this round:** ~~(a) the linked-COM attach's exact source~~ **RESOLVED §10m-quater (2026-07-10) — the probe ran and the attach is decoded exactly from stored chunks; the figure-attach rule of this section and the stun-trilogy "reference-era" claim are both superseded (the references were never stale — Kaetemi's correction prompted the re-check).** (b) ~~stun-trilogy era class~~ withdrawn, decoded exactly (§10m-quater). (c) The kitin residual after the fix is ordinary IK-tier (worst 0.11–0.32 on run/atk files — the §10s classes).
+
+# 10m-quater. Linked-COM attach decoded exactly — 0x0112 × the corrected current-position frame (2026-07-10, linkcom-probe round)
+
+`gen_biped_linkcom_probe.ms` ran in Max 9 (`~/biped_linkcom_probe/`: manifest + 8 single-variable synthetic saves), prompted by Kaetemi's correction that the stun-trilogy references were unlikely to be stale. He was right on every count; the whole §10m-ter attach story is superseded by an exact decode.
+
+**Probe facts (Part A, real files, read-only):**
+
+- The LIVE local TM of every linked COM matches its shipped reference **exactly, to the last digit, rotation included** — kitin_run, the stun trilogy, kitin_queen, and the mektoub rider. Nothing was ever stale; every residual was ours.
+- Max's TRUE figure-mode attach (toggling figureMode and re-reading) is a **different value** than the ridden local on every file — so the attach is NOT figure-derived at all; §10m-ter's "figure attach" reconstruction only coincidentally matched on files whose saved state sat near figure, and its 6e-3 "rotation residual" was the coincidence degrading.
+- `biped.getTransform` ≡ `node.transform` on a linked COM (no channel-vs-node split) — the ridden TM is the only live value.
+- The live local is bit-constant across every file's whole range.
+
+**Part B semantics (fresh biped linked to a keyed box, one variable per case):** linking preserves the COM's world pose at link time (c00/c01); an ordinary move of a linked COM **edits the stored local** by the parent-frame delta (c02); a figure-mode move edits it too (c04); moving the parent afterwards changes nothing (c05 — rigid riding); keyed V/H/T **does** modulate the local over time (c03) — the real corpus files' locals are constant because their linked-COM channel keys are constant-valued (probe-verified), so a constant-local export is corpus-exact and the keyed-modulation general case is documented out-of-corpus scope (§12.2).
+
+**The storage decode (float-exact on all four probe files, position AND rotation):**
+
+```
+L (the exported constant local) = P · C          (NeL column convention: P * C)
+P = chunk 0x0112 (12 floats: 3×3 rows + translation) — the INVERSE of the parent's
+    world TM captured when the link relationship was last established/edited,
+    stored in PLAIN world coordinates (row-vector; NOT Y-up — unlike the other
+    biped records). Identity on unlinked/root rigs. Was §10p's unknown 0x0112.
+C = the current-position frame as a full TM: 0x0104's rotation with translation
+    0x0104.t + the 0x0260[0..2] correction vector — the FULL-VECTOR generalization
+    of §10o's HeightCorrection scalar (whose 0x0260[1] is this vector's Y-up
+    vertical slot). This UNIFIES §10o: the unkeyed root COM reads the same
+    corrected frame, just its vertical component.
+```
+
+Two traps burned into the implementation (`biped_rig.cpp parseComRecord` → `SBipedRig::LinkParentInvTM`/`BaseFrameTM`, consumed in `pipeline_max_export_anim`'s nested-COM override): (1) converting the Y-up 0x0104 into a COMPOSABLE TM needs the full basis-change similarity `B·Mᵀ·Bᵀ` — NeL columns `(I, −K, J)` of the §10 item-1 per-vector forms — not the one-sided `C·Mᵀ` world-rotation rule (which is only correct when the input space is a bone-local frame that never gets converted); using the one-sided form produced position-exact but rotation-garbage locals, since the position path only exercises P's rotation. (2) 0x0112 itself needs NO conversion (plain world row-vectors → NeL columns via the standard rows-as-columns `convertMatrix` shape).
+
+**0x0117 corrected:** on linked rigs the Move All chunk is NOT identity (§10o's "identity on every shipped corpus file" was measured on root rigs only — the kitin/queen linked rigs carry real rotations+translations there, and the synthetic link cases record the parent's key-range displacement in it). It is NOT part of L (all four files decode exactly without it); its linked-rig semantics stay unmapped and it must not be applied as a COM offset on linked rigs (the §10o consumer only ever fires for the root COM's unkeyed-vertical path, which linked rigs never reach — verified no corpus effect).
+
+*Corpus (full 4524-source sweep vs the §10m-ter figure-attach baseline):* the four probe files' nested-COM tracks are float-exact (1e-7 tier); `tr_mo_kitin_atk_stun_loop` file-worst 0.098 → **0.080** (the "era" number was our decode error), mektoub pair 1.449 → **1.32** (their remaining worst tracks are the mount's 4-link HorseLink/Toe IK tier, a pre-existing class), queen 2.6-era → 1.2 (its known outlier thighs). Gates green; A/B: only linked-COM carrier files move, everything else bit-identical.
 
 # 12. Rules for the implementing session
 
