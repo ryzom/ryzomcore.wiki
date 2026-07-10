@@ -1853,6 +1853,16 @@ The §10h-bis/§10m-ter-style "review the shape export coverage in depth, includ
 
 *Corpus after the round (full 3590-source sweep, x64):* **3589 exported** (was 3577): 94 byte-identical + **1073 float-noise-eq** (was 1056) + **1038 differ** (was 1043) + 118 mapext + 916 lightmap-verified + 349 lightmap-diff + 1 no-ref; **not-produced 13 → 1** (the gauntlet); skip classes reduced to `skinned-maxverts=1` alone (mesh-eval and water GONE); export failures 0; material anim 110/110 byte-identical; T1/T2 2850/2850. Coverage of the reference shape set: **99.6% → 99.97%**.
 
+# 10z-treize. Skinned world-space + the Physique link-parent rule — skinned exports become position/weight-exact (2026-07-10, same session)
+
+Continuation of §10z-douze's Physique thread, closing Part M §M.3 items 1(b) and 2 with corpus data alone (the planned differential dataset was never needed):
+
+**Skinned meshes export their vertices in WORLD space.** Reference `export_mesh.cpp:671`: `ToExportSpace = GetObjectTM` when skinned (the runtime deforms by skin weights, not the node transform); `DefaultPos/Rot/Scale` stay the node's local transform. Ours used objectToLocal for everything — which is why **no skinned vertex ever position-matched its reference** (the discovery came from a position-matched weight comparison whose matches turned out to be only degenerate origin verts — MRM VB entries beyond the loaded lod — a second broken-oracle instance in one session; the fixed oracle matches 1869/1871 input verts).
+
+**The Physique boneRef decode, fully solved:** stored value = LINK index k (negative `k = ~stored` rigid, positive `k = stored − 1` deformable cross-link — every 0x0989 record is uniformly `4 + 20·numBones` bytes, refuting M.2's "different record structure" hypothesis). Link k = the segment ENDING at `ref[k+1]`; the vertex deforms by the segment's START = **the INode parent of `ref[k+1]`**, not `ref[k]`. Mid-chain the two coincide (`parent(ref[k+1]) == ref[k]`) — why the §10z-six read looked anatomically right — but at chain boundaries only the parent rule matches: the Hand-slot link deforms by the Forearm, a chain-start slot (right after a NULL attach) deforms by the Hand, a nub slot by the last real chain bone. Solved by weight-multiset matching over every position-matched vertex of the five `fy_hof_armor01` nodes (1869 verts, 100 % bone agreement; residual deltas bounded by the reference's uint8 weight quantization). All unresolved-ref classes drop to zero; the NULL slots turn out never to be addressed by valid links (they sit at k+1 of chain-attach links); weighting `Bip01` itself is unrepresentable (k = −1), consistent with the reference's root promotion being purely `ConvertToRigid`'s doing.
+
+*Corpus after this round:* **byte-identical 94 → 122** (whole skinned CMeshMRMSkinned files now reproduce byte-for-byte — the quantized packed format makes byte-identity reachable where float meshes sit at FLOATEQ), **differ 1038 → 1005**, floateq 1073 → 1079; everything else unchanged (T1/T2 2850/2850, material anim 110/110, export failures 0). Remaining skinned DIFFs are MRM-simplification divergence over float-noise inputs plus the not-yet-walked compare classes (CMeshMRM/CMeshMRMSkinned/CMeshMultiLod still fall through to DIFF when not byte-identical).
+
 # 12. Rules for the implementing session
 
 
