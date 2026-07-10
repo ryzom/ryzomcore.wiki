@@ -1909,12 +1909,16 @@ The second "review the shape export coverage in depth, in particular the Map Ext
 
 *Corpus at end of session (all gates green, measured):* shape **141 byte-identical + 1317 float-noise-eq + 749 differ + 69 mapext-verified + 47 mapext-diff + 984 lightmap-verified + 281 lightmap-diff + 1 no-ref; 1 not-produced (the gauntlet); 0 export failures; material anim 110/110** (previous session tier: 139/1285/782/62+55 — every bucket improved). ligo-ig 71 + 458 + **8** (budget 8), ig 54/54 field-exact + 40/0 processed, cmb direct 12+3+**1**, cmb ligo 34+95+92 (budget 95), zone 1068+130+3 (882 flips), skel dpos 4420+4099 / drot 11059+3 + non-biped 222/222, veget 25+97+4, anim biped 7 ident + 4445 structural (0 structfail, median 0.0928, max 1.411 — the mektoub-pair number shifts with the decomp revert; the linked-COM decode itself is unaffected) + non-biped 25+46/71. Shape ctest budgets tightened to min-identical 2450 / max-diff 800.
 
+**Same-day follow-ups (commits `61e2...`-era):**
+
+- **Mapext-mask refinements** (compare-side, all gated under `uvMask()`): bones compared as a sorted SET (first-use ORDER follows the reference's UV-poisoned VB dedup; set mismatches stay fatal), the LightMap-shader material masking extended from lightmap-only to either UV mask (27 of the 47 mapext-diff files were gen_bt construction mapext+LightMap combos), per-vertex skin-weight compare skipped (needs matching vertex order). Mapext bucket 69+47 → 107+9.
+- **Physique single-link records are RIGID** — the per-bone float is Physique's rigidity/blend factor (Part M §M.2), not a skinning weight; a one-link record deforms 100% by its bone. The c03/monster family stores 0.0 there, so the decode's non-positive filter dropped the only influence and 620+ verts/mesh fell to the root fallback (the `tr_mo_c03_boss` "bones 12 vs 55" class). Forcing 1.0 on one-link records is strictly additive (positive stored values already normalized to 1.0). Full sweep: floateq 1328, differ 738, **mapext 109 verified + 7 diff**.
+
 **Handoff (updated):**
 
-1. **Mapext-diff (47)** — classified: ~16 bones-order (compare as SET under uvMask), ~15 LightMap-material combos (mask LightMap-shader material fields under uvMask, not only g_lightmapMask), ~4 visage (Morpher class-mismatch), ~4 weights-count. The bones/mtl/weights masks are compare-side only.
-2. **Morpher bsList → CMeshMRM branch** (10 visage files; BSNames half landed `2f1422db1`).
-3. **Interface-weld normals residual** (~75 files down to ~0.002–0.2 on border corners; biped-box candidate gap).
-4. **MRM-structural class** (~550, §10z-treize) and the rest of §10z-treize's handoff unchanged.
+1. **Morpher bsList → CMeshMRM branch** (the 4+ visage class-mismatch files; BSNames half landed `2f1422db1`). Remaining mapext-diff (7): 4 visage + zo_hom_acc_gauntlet rdrpass count + 2 CMeshMultiLod slave-material merges.
+2. **Interface-weld normals residual** (~75 files down to ~0.002–0.2 on border corners; biped-box candidate gap).
+3. **MRM-structural class** (~550, §10z-treize) and the rest of §10z-treize's handoff unchanged.
 
 # 12. Rules for the implementing session
 
