@@ -1316,8 +1316,35 @@ Dominant full-tree child-id sets (of 2501 complete caches):
 | `0x03f8`–`0x03fa` | opt. | named-selection / container trail | 2273 — ignored |
 
 **Functional set for export** = `0x03e8` + `0x03e9` + `0x03ea` + `0x03eb` + `0x03f3`.
-Everything else is Mesh-format companion data (selection, edge flags, named sets) that does
-not affect the UV channel the NeL exporter reads.
+Everything else is companion state that does not affect the UV channel the NeL exporter reads.
+Full per-instance chunk inventory (2026-07-10, PMD §10z-seize; sizes for nVerts=n, nFaces=f):
+
+| Chunk | Size | Content |
+| --- | --- | --- |
+| `0x03e8` | 4 | uint32 nVerts (map verts, seam duplicates included) |
+| `0x03e9` | n×12 | Point3 UVW values |
+| `0x03ea` | 4 | uint32 nFaces |
+| `0x03eb` | f×12 | per-face map-vert corner indices (3 × uint32, TVFace) |
+| `0x03ec` | f×2 | per-face uint16 word (observed constant 0x0002 runs — edge-vis-like) |
+| `0x03ed` | 4 | uint32 (0 observed) |
+| `0x03ee` | 33 | fixed 33-byte record (size-invariant across meshes — settings blob) |
+| `0x03ef` | varies | leading uint32 = nFaces, then per-face-ish data (undecoded) |
+| `0x03f0` | 4 | uint32 count of the SECONDARY vert array |
+| `0x03f1` | ×12 | secondary Point3 array (observed all-(1,1,1) heads — a channel snapshot) |
+| `0x03f2` | f×12 | secondary per-face corner indices (pairs with 0x03f0/0x03f1) |
+| `0x03f3` | 4 | uint32 target map channel (1 or 2 in the corpus) |
+| `0x03f5` | f×4 | per-face dword — low word flags, high word matID (Face::flags-shaped) |
+| `0x03f8` | 4 | uint32 (0 observed) |
+| `0x03f9` | container | one inner chunk 0x0001; per-face-ish records (undecoded) |
+| `0x03fa` | container (26) | one inner chunk 0x0001, fixed 20-byte payload (settings) |
+| `0x044c` | 8 | version stamp `{3100, 198}` — matching "mapext**198**" |
+
+A **drop-in replacement plugin** (`nel/tools/3d/plugin_max/map_extender/` → `mapext198m3.dlm`,
+Max 2010) re-registers the Class_ID, loads this stream verbatim (typed functional set +
+raw-preserved companions) and replays the map in ModifyObject, so legacy scenes view/collapse/
+export correctly in Max again. The modifier-level `0x39bf{0x0100}` pair is the Max SDK's own
+`Modifier::Save` framing (verified against a corpus `nel_vertex_tree_paint` object) — the
+original saved nothing of its own. See PMD §10z-seize.
 
 **Apply rule.** `nFaces` must equal the evaluated mesh's face count at the modifier's stack
 position (after lower modifiers). A mismatch means the cache does not describe the mesh being
