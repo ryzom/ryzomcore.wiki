@@ -2,7 +2,7 @@
 title: Max Geometry Formats
 description: Chunk-level payload formats of the RPO/NeL patch, editable-object, modifier, and material scene classes inside .max files — original-plugin serializer semantics, cross-referenced against the pipeline_max implementation rules
 published: true
-date: 2026-07-06T12:44:41.048Z
+date: 2026-07-10T00:00:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2026-07-06T12:44:41.047Z
@@ -10,7 +10,7 @@ dateCreated: 2026-07-06T12:44:41.047Z
 
 # .MAX Geometry & Material Chunk Formats — Format Reference
 
-**Scope:** the custom payloads stored by the following scene entities inside a 3ds Max scene file: the Ryzom/NeL patch object (RPO) and Edit Patch modifier; Editable Poly object; Poly Select modifier; Edit Poly modifier; Editable Mesh object; Edit Normals modifier; shared paint-selection payloads; and eight material/texture types. The outer `.max` compound-file container, the scene reference graph, ParamBlock/ParamBlock2 encoding, and `Mesh`, `PatchMesh`, `MNMesh`, `BitArray`, `Matrix3`, `Spline3D`, named-set-list, and wide-string encodings are **external formats** referenced but not defined here.
+**Scope:** the custom payloads stored by the following scene entities inside a 3ds Max scene file: the Ryzom/NeL patch object (RPO) and Edit Patch modifier; Editable Poly object; Poly Select modifier; Edit Poly modifier; Editable Mesh object; Edit Normals modifier; shared paint-selection payloads; eight material/texture types; Biped system object; NeL scripted "extends" plugins / PACS; Edit Mesh / Physique mod-app payloads; Shape-superclass (SplineShape/Line/Rectangle); UVW Map; and the custom Map Extender modifier. The outer `.max` compound-file container, the scene reference graph, ParamBlock/ParamBlock2 encoding, and `Mesh`, `PatchMesh`, `MNMesh`, `BitArray`, `Matrix3`, `Spline3D`, named-set-list, and wide-string encodings are **external formats** referenced but not defined here.
 
 ---
 
@@ -29,12 +29,18 @@ dateCreated: 2026-07-06T12:44:41.047Z
 | Part A (RPO object) | 0x08FD + PatchMesh/Mesh chunk streams on the RPO scene object | **typed** — `NELPATCH::CRklPatchObject` (`pipeline_max/nelpatch/`) claims the known ids head-first and re-emits verbatim; `rpo_data.{h,cpp}` decodes the 0x08FD blob, the PatchMesh element containers (§A.5) and the Edit Patch vert mapper; Mesh cache ids ride raw (zero orphans over the 1201-file zone corpus) |
 | Part B (Edit Patch modifier) | modifier + per-node local data | modifier object untyped; the per-node local data (0x2500 slots → 0x2512 → 0x1000) is decoded and evaluated by `pipeline_max_export_zone` (final patch 0x1140, RPatchMesh 0x4001, vert mapper 0x1130 — §B.2/B.3), incl. the NeL Patch Painter variant (same shape, no mapper) |
 | Part C (Editable Poly stream) | 0x4039, 0x403A, {0x3003+0x3004}×n, 0x3002, 0x4038 | exactly the known-unknown sequence `EPOLY::CEditablePoly::parse` drains and re-emits verbatim (`epoly/editable_poly.cpp`) |
-| Part C `<PolyObject base data>` (MNMesh) | PolyObject ids 0x0906–0x090C (noted, unclaimed) + GeomObject 0x0900 and 0x08FE GeomBuffers (poly buffers: 0x0100 vertices / 0x010A edges / 0x011A faces) | typed serializers exist for the 0x08FE buffers but are compiled out (`PMBS_GEOM_BUFFERS_PARSE=0`); rides raw |
+| Part C `<PolyObject base data>` (MNMesh) | PolyObject ids 0x0906–0x090C (noted, unclaimed) + GeomObject 0x0900 and 0x08FE GeomBuffers (poly buffers: 0x0100 vertices / 0x010A edges / 0x011A faces) | **typed** — `PMBS_GEOM_BUFFERS_PARSE=1` since §10j; consumers via `CGeomBuffers` accessors |
 | Part F (Editable Mesh stream) | 0x3001 (+0x2845/6/7), {0x3003+0x3004}×n, 0x3002, 0x4020–0x403B | the known-unknown sequence `UPDATE1::CEditableMesh::parse` drains (`update1/editable_mesh.cpp`) |
-| Part F `<TriObject base mesh data>` (Mesh) | TriObject ids 0x0901–0x0904 (noted, unclaimed) + 0x0900/0x08FE (tri buffers: 0x0914 vertices / 0x0912 faces / 0x0916+0x0918, 0x0938+0x0942) | same as above |
+| Part F `<TriObject base mesh data>` (Mesh) | TriObject ids 0x0901–0x0904 (noted, unclaimed) + 0x0900/0x08FE (tri buffers: 0x0914 vertices / 0x0912 faces / 0x0916+0x0918, 0x0938+0x0942) | **typed** GeomBuffers leaves (same as Part C poly path) |
 | Parts D, E, G, H (Poly Select / Edit Poly / Edit Normals / paint) | modifier scene classes | untyped pass-through (registered unknown superclasses) |
 | Part I (materials/texmaps) | material scene classes | **typed** — `CParamBlock2`/`CMtlBase`/`CMultiMtl` (`pipeline_max/builtin/`) since the §10j/§10k design-doc sessions; see design doc §10j for the decode |
 | Part J (Biped system object) | the 0x9155 `Biped` scene object's structure/pose/keytrack chunks | untyped pass-through in `pipeline_max` proper (registered as an unknown-Object fallback); read-only typed access lives in `pipeline_max_export_common/biped_rig.{h,cpp}` and `pipeline_max_export_anim/biped_anim.{h,cpp}`, which peek the chunks by id without claiming them (so raw bytes stay authoritative and roundtrip is unaffected by construction) — same discipline as `CMtlBase::decodeName`, just not yet promoted to a `CSceneClass` subtype |
+| Part K (NeL scripted extends / PACS) | scripted-plugin ParamBlock2 + PACS output formats | export-side readers in pacs_prim / shape (water, flare, …); see design §10v/§10z-bis |
+| Part L (Edit Mesh mod-app) | `0x2500 → 0x2512 → 0x4000` MeshDelta records | **decoded** — shared `EDITMESH` (`pipeline_max_export_common/edit_mesh_mod`) driving ig + cmb + shape |
+| Part M (Physique mod-app) | `0x2500 → 0x2512 → 0x2504 → 0x2506 → 0x0989` | **decoded** — shared `PHYSIQUESKIN` for shape (and ready for `.clod`) |
+| Part N (Shape / SplineShape) | BezierShape knot streams `0x2900`/`0x290a` … | **decoded** — shared `SPLINESHAPE` + `SPLINEMESH` (remanence + spline caps) |
+| Part O (UVW Map) | old ParamBlock UVWMAP_* + gizmo PRS + mod-app `0x2510` | **planar production** — shared `UVWMAP`; non-planar gated (`PMB_UVW_APPLY`) |
+| Part P (Map Extender) | plugin empty `0x39bf`; mod-app `0x2500 → 0x2512 → 0x03e8..` | **cache-decode production** — shared `MAPEXT` (`map_extender_mod`); no plugin settings to reimplement |
 
 ---
 
@@ -1224,13 +1230,20 @@ accounted in the above. FLOATEQ against the reference (≤ 1e-7 on every UV).
 
 ## PART P — Map Extender modifier (mapext198m3.dlm, Class_ID (0x2ec82081, 0x045a6271))
 
-**Status: CACHE-DECODE PRODUCTION (2026-07-10).** The plugin DLL is not present on the
-headless host and is not reimplemented. Across the full 87-file / 164-instance mapext corpus
-the **plugin object stores no projection settings** — its only custom payload is an empty
-container `0x39bf → 0x0100` (size 0). Occasional non-empty siblings are the universal
-ReferenceMaker / AppData chunks (`0x2034`/`0x2035`, `0x2045`/`0x2047`, `0x2150`), not
-plugin-specific parameters. The functional map is the **LocalModData cache** on the OSM
-derived-object wrapper.
+**Status: CACHE-DECODE PRODUCTION (2026-07-10, §10z-quatorze).** The plugin DLL is not
+present on the headless host and is **not reimplemented**. The open design question was
+whether unknown plugin chunks held re-applicable projection settings or whether the map was
+already stored flat. Corpus answer (both the shape-export subset and a full
+`ryzomcore_graphics` walk):
+
+| Population | Files with `mapext198m3.dlm` | Plugin objects | Mod-app instances | Complete `0x03e8`–`0x03eb` | Missing `0x2512` |
+| --- | --- | --- | --- | --- | --- |
+| Shape mapext list (exporting nodes) | 87 | 159 | 164 | 164 | 0 |
+| Full graphics tree | **1158** | 2489 | **2505** | **2501** | **0** |
+
+Four full-tree instances have an empty raw `0x2512` (no child chunks); zero parse-size
+mismatches on the 2501 complete caches. **The plugin object stores no projection settings.**
+The functional map is the **LocalModData cache** on the OSM derived-object wrapper.
 
 Identity: Class_ID `(0x2ec82081, 0x045a6271)`, SuperClassId `0x810` (OSModifier),
 DLL `mapext198m3.dlm` ("Map extender plug-in — 3DSMax Team - UBI Soft Romania & Daniel
@@ -1239,64 +1252,104 @@ into Unwrap UVW by lifting this cache.
 
 ### P.1 Plugin object stream
 
+ORDERED / trivial — the only plugin-private namespace:
+
 | Chunk | Form | Payload |
 | --- | --- | --- |
 | `0x39bf` | container | sole custom namespace |
-| └ `0x0100` | leaf, size 0 | empty on every corpus instance — no stored settings |
+| └ `0x0100` | leaf, size 0 | empty on every surveyed instance — no stored settings |
 
-Hypothesis confirmed by corpus survey (140/159 plugin objects are *only* this empty pair;
-the rest add only generic ReferenceMaker/AppData chunks). There is nothing to reverse-engineer
-in the plugin object for export: it does not store a projection type, gizmo, or channel
-override as re-applicable parameters.
+Full-tree plugin-object top-level patterns (2489 objects):
+
+| Count | Pattern |
+| --- | --- |
+| 2245 | only `0x39bf` (empty `0x0100`) |
+| 123 | `0x2035` + `0x2045` + `0x2047` + `0x39bf` (sparse refs form) |
+| 106 | `0x2034` + `0x2045` + `0x2047` + `0x39bf` (flat refs form) |
+| 15 | `0x2150` (AppData) + `0x39bf` |
+
+Every non-empty sibling outside `0x39bf` is a **universal** ReferenceMaker / AppData chunk,
+not a plugin-specific parameter block. There is nothing to reverse-engineer in the plugin
+object for export: no projection type, gizmo, tile, flip, or channel override as re-applicable
+parameters. Channel comes from the cache (`0x03f3`), not from the plugin object.
 
 ### P.2 Per-node LocalModData (mod-app `0x2500`)
 
-Standard OSM envelope (same shape as Physique / Edit Mesh / UVW Map):
+Standard OSM envelope (same shape as Physique / Edit Mesh / UVW Map — see also §L.1):
 
 | Chunk | Size | Meaning |
 | --- | --- | --- |
-| `0x2510` | 52 | mod-context TM (12×float32 + flags u32) |
+| `0x2510` | 52 | mod-context TM (12×`float32` + flags `uint32`) |
 | `0x2511` | 24 | context bbox (min Point3 + max Point3) |
-| `0x2512` | variable | **map-channel cache** (§P.3) — almost always a **leaf** whose payload is still a chunk stream (container bit clear); rewrite_assets re-parses it as a container when needed |
-| `0x2513` | 4 | trailing u32 (observed e.g. 262400) |
+| `0x2512` | variable | **map-channel cache** (§P.3) — almost always a **leaf** whose payload is still a chunk stream (container bit clear in every surveyed instance); `rewrite_assets` and the headless reader both re-walk the leaf bytes as a chunk stream when needed |
+| `0x2513` | 4 | trailing `uint32` (observed values e.g. 262400 — not required for UV export) |
 
-Present on **164/164** mapext mod-app instances in the shape corpus — zero missing caches.
+Present on **2505/2505** full-tree mod-app instances (zero missing `0x2512` containers/leaves).
 
 ### P.3 `0x2512` map-channel cache (Mesh-like stream)
 
-ORDERED sibling leaves (ids in the 0x03e8 range — a flattened single-channel Mesh map dump):
+DISPATCH sibling leaves (ids in the `0x03e8` range — a flattened single-channel Mesh map dump).
+Dominant full-tree child-id sets (of 2501 complete caches):
 
-| Chunk | Size rule | Meaning |
-| --- | --- | --- |
-| `0x03e8` | 4 | `uint32 nVerts` |
-| `0x03e9` | `nVerts × 12` | `Point3` UVW vertices (values sit in UV-space, typically near [0,1]²; **not** object-space geometry — base mesh geom verts are a different count) |
-| `0x03ea` | 4 | `uint32 nFaces` |
-| `0x03eb` | `nFaces × 12` | `(uint32 t0, t1, t2)` map-face corners indexing `0x03e9` |
-| `0x03ec` | `nFaces × 2` | per-face uint16 companions (edge/flag packing; ignored for export) |
-| `0x03ed` | 4 | zero in the corpus |
-| `0x03ee` | 33 | bit-array-like selection blob |
-| `0x03ef` | variable | near-zero Point3 table (unused residue) |
-| `0x03f0`–`0x03f2` | opt. | present on ~70/164 instances — Mesh extras |
-| `0x03f3` | 4 | **`uint32` map channel** (corpus: **1** on 162 instances, **2** on 2 sky-dome nodes) |
-| `0x03f4`/`0x03f7` | opt. | rare Mesh extras |
-| `0x03f5` | `nFaces × 4` | per-face u32 (smGroup-like packing as float-bit patterns) |
-| `0x044c` | 8 | two uint32s (unknown; constant-ish per file) |
-| `0x03f8`–`0x03fa` | opt. | named-selection / container trail (~143/164) |
+| Count | Child ids (in file order) |
+| --- | --- |
+| 1836 | `3e8 3e9 3ea 3eb 3ec 3ed 3ee 3ef 3f3 3f5 44c 3f8 3f9 3fa` |
+| 309 | same + optional `3f0 3f1 3f2` before `3f3` |
+| 173 | core through `44c` without `3f8`–`3fa` |
+| (rest) | rare adds of `3f4` / `3f7` |
+
+| Chunk | Size rule | Meaning | Full-tree presence |
+| --- | --- | --- | --- |
+| `0x03e8` | 4 | `uint32 nVerts` | 2501 / 2501 |
+| `0x03e9` | `nVerts × 12` | `Point3` **UVW** vertices — UV-space, **not** object-space geometry (geom vert count on the base mesh is a different number; nVerts is typically ≥ face corners after unwrap seams). Values often sit near [0,1]² but tiling outside [0,1] and non-zero W are normal | 2501 |
+| `0x03ea` | 4 | `uint32 nFaces` | 2501 |
+| `0x03eb` | `nFaces × 12` | `(uint32 t0, t1, t2)` map-face corners indexing `0x03e9` | 2501 |
+| `0x03ec` | `nFaces × 2` | per-face `uint16` companions (edge/flag packing) | 2501 — **ignored for export** |
+| `0x03ed` | 4 | zero in surveyed files | 2501 — ignored |
+| `0x03ee` | 33 | bit-array-like selection blob | 2501 — ignored |
+| `0x03ef` | variable | near-zero Point3 table (unused residue) | 2501 — ignored |
+| `0x03f0`–`0x03f2` | opt. | Mesh extras | 372 — ignored |
+| `0x03f3` | 4 | **`uint32` map channel** (shape subset: **1** on 162 instances, **2** on 2 sky-dome nodes) | 2501 — **used** |
+| `0x03f4` / `0x03f7` | opt. | rare Mesh extras | 72 / 106 — ignored |
+| `0x03f5` | `nFaces × 4` | per-face `uint32` (smGroup-like bit patterns when read as floats) | 2501 — ignored |
+| `0x044c` | 8 | two `uint32`s (unknown; constant-ish per file) | 2501 — ignored |
+| `0x03f8`–`0x03fa` | opt. | named-selection / container trail | 2273 — ignored |
 
 **Functional set for export** = `0x03e8` + `0x03e9` + `0x03ea` + `0x03eb` + `0x03f3`.
-Everything else is Mesh-format companion data that does not affect the UV channel the NeL
-exporter reads. Face count must equal the evaluated mesh's face count at the modifier's stack
-position (post lower modifiers); a mismatch means a stale cache (seen on 4 primes_racines sky
-domes whose Map Extender sits under a long Edit Mesh chain that rewrote topology after the
-cache was written) — refuse the apply rather than mis-index.
+Everything else is Mesh-format companion data (selection, edge flags, named sets) that does
+not affect the UV channel the NeL exporter reads.
+
+**Apply rule.** `nFaces` must equal the evaluated mesh's face count at the modifier's stack
+position (after lower modifiers). A mismatch means a **stale cache** — refuse the apply rather
+than mis-index. Observed on 4 primes_racines sky domes in the shape sweep (`sky_primes_racines_*`):
+Map Extender sits under a long Edit Mesh chain that rewrote topology after the cache was
+written (cache 486 faces vs mesh 870). Correct behaviour is to keep the mesh's pre-existing
+map channel and warn.
+
+**UVW vs XYZ.** Spot-checks (armor, stele, sky, kitin, ligo city) show `0x03e9` coordinates in
+UV-like ranges (often [0,1] for U/V, W used as a third map component). They are **not** a copy
+of the base geom verts (`0x0914`). When the cache equals the base mesh's own map channel
+(`0x2394`/`0x2396` size-prefixed form on Editable Mesh), Map Extender was a no-op bake; when
+it differs, it is the authoritative post-modifier map. The headless path always prefers the
+cache when face counts match.
 
 ### P.4 Headless consumer
 
 `pipeline_max_export_common/map_extender_mod.{h,cpp}` (`MAPEXT` namespace):
-`readMapExtenderCache` / `applyMapExtender`. Wired into `pipeline_max_export_shape/mesh_eval`
-as a replacing map-channel write (same slot as UVW Map). The shape tool still emits the
-`MAPEXT` harness tag: reference `.shape` UVs for these assets are **garbage** (the 2004 NeL
-plugin never implemented the modifier and leaked uninitialised memory — design doc §9), so
-UV-sensitive T3 comparison against that reference remains meaningless; our recovered UVs are
-strictly better. The 2012 rewrite_assets ReplaceMapExt path is the historical corroboration
-that `0x03e9`/`0x03eb` are the Unwrap-equivalent map.
+
+- `isMapExtenderModifier` — Class_ID + SuperClassId `0x810`
+- `readMapExtenderCache(modApp, out)` — walks `0x2512` as raw leaf or typed container; requires
+  the functional set; validates face indices < nVerts
+- `applyMapExtender(mod, modApp, currentFaceCount, …)` — refuses on face-count mismatch
+
+Wired into `pipeline_max_export_shape/mesh_eval` as a **replacing** map-channel write (same
+consumer shape as UVW Map / VertexTreePaint). Downstream NeL export still applies the standard
+V-flip (`v_final = 1 − v_max` in mesh_build corner conversion) — cache UVs are Max-space.
+
+The shape tool still emits the `MAPEXT` harness tag: reference `.shape` UVs for these assets
+are **garbage** (the 2004 NeL plugin never implemented the modifier and leaked uninitialised
+memory — design doc §9 / defective_max_files §4.4), so UV-sensitive T3 comparison against that
+reference remains meaningless; recovered UVs are strictly better. Shape-subset apply rate:
+**114/118** exporting nodes (4 stale-cache skies refused). The 2012 `rewrite_assets`
+ReplaceMapExt path is the historical corroboration that `0x03e9`/`0x03eb` are the
+Unwrap-equivalent map.
