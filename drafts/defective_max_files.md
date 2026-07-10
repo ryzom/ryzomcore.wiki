@@ -151,99 +151,134 @@ Files whose modifier stack contains `mapext198m3.dlm` ("Map extender plug-in —
 
 **Headless cache decode LANDED (2026-07-10, §10z-quatorze / MGF Part P).** Corpus survey of all 87 files / 164 mod-app instances answered the open question: the **plugin object stores no projection settings** (empty `0x39bf → 0x0100` everywhere; remaining non-empty siblings are universal ReferenceMaker/AppData chunks), and the **map is stored flat** in the LocalModData cache (`0x2500 → 0x2512 → 0x03e8/0x03e9/0x03ea/0x03eb`, channel in `0x03f3`). UV values are UV-space (not XYZ); face counts match the mesh at the modifier's stack position on 160/164 applies. Shared library `pipeline_max_export_common/map_extender_mod` applies the cache as a replacing map channel in `mesh_eval`; the `MAPEXT` harness tag is kept because the *reference* `.shape` UVs remain garbage. 4 primes_racines sky domes refuse the apply (stale cache under a post-hoc Edit Mesh topology rewrite). Historical corroboration: the 2012 `pipeline_max_rewrite_assets` **`ReplaceMapExt` mode** (main.cpp:1129-1450) lifted the same `0x03e9`/`0x03eb` into Unwrap UVW form — this session is that decode, productionized.
 
-**The affected source files** (87 `.max` files, 118 exporting nodes — from the shape corpus's `mapext_assets.txt` report, 2026-07-10 sweep; nodes that don't export their own `.shape` — LOD slaves, lightmap-bucketed carriers — aren't listed, so the modifier-use warn count is higher, 165):
+**The affected source files** (87 `.max` files, 118 exporting nodes — from the shape corpus's `mapext_assets.txt` report; nodes that don't export their own `.shape` — LOD slaves, lightmap-bucketed carriers — aren't listed, so the modifier-use warn count is higher, 165).
 
-| Project | File | Affected exporting nodes |
-| --- | --- | --- |
-| common/characters | `stuff/fyros/agents/actors/female/fy_hof_armor00.max` | fy_hof_armor00_armpad, fy_hof_armor00_bottes, fy_hof_armor00_gilet, fy_hof_armor00_hand, fy_hof_armor00_pantabottes |
-| common/characters | `stuff/fyros/agents/actors/female/fy_hof_caster01.max` | fy_hof_caster01_pantabottes |
-| common/characters | `stuff/fyros/agents/actors/male/fy_hom_armor00.max` | fy_hom_armor00_bottes, fy_hom_armor00_gilet, fy_hom_armor00_pantabottes |
-| common/characters | `stuff/fyros/agents/actors/male/fy_hom_caster01.max` | fy_hom_caster01_pantabottes |
-| common/characters | `stuff/generique/agents/actors/female/ge_hof_armor02.max` | ge_hof_armor02_gilet, ge_hof_armor02_pantabottes |
-| common/characters | `stuff/generique/agents/actors/male/ge_hom_caster00.max` | ge_hom_caster00_pantabottes |
-| common/characters | `stuff/matis/agents/actors/female/ma_hof_armor01.max` | ma_hof_armor01_armpad, ma_hof_armor01_pantabottes |
-| common/characters | `stuff/matis/agents/actors/male/ma_hom_caster01.max` | ma_hom_caster01_pantabottes |
-| common/characters | `stuff/matis/agents/actors/visages/ma_hof_visage.max` | ma_hof_visage |
-| common/characters | `stuff/matis/agents/actors/visages/ma_hom_visage.max` | ma_hom_visage |
-| common/characters | `stuff/tryker/agents/actors/female/tr_hof_armor00.max` | tr_hof_armor00_bottes, tr_hof_armor00_gilet |
-| common/characters | `stuff/tryker/agents/actors/female/tr_hof_armor01.max` | tr_hof_armor01_armpad, tr_hof_armor01_bottes, tr_hof_armor01_gilet, tr_hof_armor01_pantabottes |
-| common/characters | `stuff/tryker/agents/actors/male/tr_hom_caster01.max` | tr_hom_caster01_pantabottes |
-| common/characters | `stuff/tryker/agents/actors/male/tr_hom_underwear.max` | tr_hom_underwear_hand |
-| common/characters | `stuff/tryker/agents/actors/visages/tr_hof_visage.max` | tr_hof_visage |
-| common/characters | `stuff/tryker/agents/actors/visages/tr_hom_cheveux_artistic02.max` | tr_hom_cheveux_artistic02 |
-| common/characters | `stuff/tryker/agents/actors/visages/tr_hom_visage.max` | tr_hom_visage |
-| common/characters | `stuff/zorai/agents/actors/female/zo_hof_armor01.max` | zo_hof_armor01_armpad |
-| common/characters | `stuff/zorai/agents/actors/male/zo_hom_armor00.max` | zo_hom_armor00_armpad, zo_hom_armor00_bottes, zo_hom_armor00_gilet, zo_hom_armor00_hand |
-| common/characters | `stuff/zorai/agents/actors/male/zo_hom_caster01_bottes_armor01.max` | zo_hom_caster01_bottes_armor01 |
-| common/construction | `stuff/generique/decors/constructions/gen_bt_atelier.max` | gen_bt_atelier_caisse |
-| common/construction | `stuff/generique/decors/constructions/gen_bt_auberge.max` | gen_bt_aub_ext |
-| common/construction | `stuff/generique/decors/constructions/gen_bt_comptoir.max` | gen_bt_comptoir_caisse |
-| common/construction | `stuff/generique/decors/constructions/gen_bt_drapeau_revendication.max` | gen_bt_drapeau_revendication |
-| common/construction | `stuff/generique/decors/constructions/gen_bt_tourgarde.max` | gen_bt_tour_portebas, gen_bt_tour_porteleft, gen_bt_tour_porteright |
-| common/fauna | `stuff/goo/agents/monsters/coureur/go_mo_c03.max` | go_mo_c03 |
-| common/fauna | `stuff/goo/agents/monsters/crustaces/go_mo_estrasson.max` | go_mo_estrasson |
-| common/fauna | `stuff/tryker/agents/monsters/cheval/c03/tr_mo_c03_boss.max` | tr_mo_c03_boss |
-| common/fauna | `stuff/tryker/agents/monsters/chien/varinx/tr_mo_varinx_boss.max` | tr_mo_varinx_boss |
-| common/fauna | `stuff/tryker/agents/monsters/coureur/filin/tr_mo_filin_boss.max` | tr_mo_filin_boss |
-| common/fauna | `stuff/tryker/agents/monsters/crustace/estrasson/tr_mo_estrasson.max` | tr_mo_estrasson |
-| common/fauna | `stuff/tryker/agents/monsters/kitin/kitimandib/tr_mo_kitimandib_boss.max` | tr_mo_kitimandib_boss |
-| common/fauna | `stuff/tryker/agents/monsters/ryzomien/kakty/tr_mo_kakty_boss.max` | tr_mo_kakty_boss |
-| common/objects | `stuff/caravan/agents/accessories/ca_wea_trooper_gun.max` | ca_wea_trooper_gun |
-| common/objects | `stuff/generique/agents/accessories/ge_acc_pick_o.max` | ge_acc_pick_o |
-| common/objects | `stuff/generique/agents/accessories/ge_hom_mission_reward_outpost_gauntlet.max` | ge_hom_mission_reward_outpost_gauntlet |
-| common/objects | `stuff/generique/agents/accessories/ge_kapo_pilon_o.max` | ge_kapo_pilon_o |
-| common/objects | `stuff/generique/agents/accessories/ge_kbij_marteau_o.max` | ge_kbij_marteau_o |
-| common/objects | `stuff/generique/agents/accessories/ge_kwj_ciseau_o.max` | ge_kwj_ciseau_o |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_carapace_b.max` | ge_mission_carapace_b |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_carapace_bull.max` | ge_mission_carapace_bull |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_entrepot.max` | object04 |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_feu_off.max` | ge_mission_feu_off |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_fortuna_wheel.max` | ge_mission_fortuna_wheel_ring |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_jarre.max` | ge_mission_jarre |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_karavan_acc_pick_a.max` | ge_mission_karavan_acc_pick_a |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_maison_ruine.max` | ge_mission_maison_ruine |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_mass_diam.max` | ge_mission_mass_diam |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_ossements_b.max` | ge_mission_ossements_b |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_outpost_infostele.max` | ge_mission_outpost_infostele |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_panneau.max` | ge_mission_panneau |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_pique_diam.max` | ge_mission_pique_diam |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_reward_karavan_bigshield.max` | ge_mission_reward_karavan_bigshield |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_ringate_teleport.max` | ge_mission_ringate_teleport |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_statue_jena_karavan.max` | ge_mission_statue_jena_karavan |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_stele.max` | ge_mission_stele |
-| common/objects | `stuff/generique/agents/accessories/ge_mission_stele_karavan.max` | ge_mission_stele_karavan |
-| common/objects | `stuff/generique/agents/accessories/ge_wea_fusarc.max` | ge_wea_fusarc |
-| common/objects | `stuff/matis/agents/accessories/ma_hof_acc_gauntlet.max` | ma_hof_acc_gauntlet |
-| common/objects | `stuff/matis/agents/accessories/ma_wea_batonspellcaster.max` | baton magie01 |
-| common/objects | `stuff/zorai/agents/accessories/zo_hom_acc_gauntlet.max` | zo_hom_acc_gauntlet |
-| common/outgame | `stuff/outgame/appart_crea/ma_appart_outgame.max` | ma_appart_outgame |
-| common/sfx | `sfx/meshtoparticle/ma_fx_birds.max` | ma_fx_bird01 |
-| common/sfx | `sfx/meshtoparticle/tr_fx_birds.max` | tr_fx_bird01 |
-| common/sky | `sky_v2/max/de_sky_dome.max` | de_clouds_dome_altitude, de_clouds_dome_light |
-| common/sky | `sky_v2/max/fo_sky_dome.max` | fo_clouds_dome_altitude, fo_clouds_dome_light, fo_horizon_dome |
-| common/sky | `sky_v2/max/ju_sky_dome.max` | ju_clouds_dome_altitude, ju_clouds_dome_light |
-| common/sky | `sky_v2/max/la_sky_dome.max` | la_clouds_dome_altitude, la_clouds_dome_light |
-| continents/bagne | `stuff/primes_racines/sky_bagne/sky_primes_racines_bagne.max` | sky_primes_racines_bagne |
-| continents/fyros | `stuff/fyros/decors/constructions/fy_cn_mairie/fy_cn_mairie01.max` | fy_cn_mairie_entree-a, fy_cn_mairie_entree-b, fy_cn_mairie_int |
-| continents/fyros | `stuff/fyros/decors/constructions/fy_cn_sheriff.max` | fy_bt_sheriff_modif_ok_inter_assistant, fy_bt_sheriff_modif_ok_inter_sherif |
-| continents/fyros | `stuff/fyros/decors/constructions/fy_cn_smokehouse.max` | fy_smoke_cage_elevateur |
-| continents/fyros | `stuff/fyros/decors/constructions/fy_panneau.max` | box01 |
-| continents/indoors | `stuff/fyros/decors/constructions/fy_cn_hall_reunion_vitrine/fy_hall_reunion.max` | halo_appart |
-| continents/indoors | `stuff/matis/decors/constructions/appart_joueur/ma_appart_joueur.max` | ma_appart_armoire, ma_appart_lit |
-| continents/indoors | `stuff/matis/decors/constructions/hall_vitrine_hall_reunion/ma_hall_vitrine_hall_reunion.max` | ma_int_hall_reunion, ma_plafonier_hall_vitrine, ma_stairs_hall_reunion |
-| continents/matis | `stuff/matis/decors/constructions/ma_mairie.max` | ma_mairie_couloir |
-| continents/matis | `stuff/matis/decors/constructions/ma_serre.max` | ma_serre_exterieur_couloir |
-| continents/route_gouffre | `stuff/primes_racines/sky_route_gouffre/sky_primes_racines_route_gouffre.max` | sky_primes_racines_route_gouffre |
-| continents/sources | `stuff/primes_racines/sky_sources/sky_primes_racines_sources.max` | sky_primes_racines_sources |
-| continents/terre | `stuff/primes_racines/sky_terre/sky_primes_racines_terre.max` | sky_primes_racines_terre |
-| continents/tryker | `stuff/tryker/decors/constructions/tr_barge.max` | tr_barge_porte_int_left |
-| continents/tryker | `stuff/tryker/decors/constructions/tr_coffre.max` | coffre |
-| ecosystems/desert | `landscape/ligo/desert/max/zonematerial-converted-1_mz_city.max` | city_part08, city_part50, city_part63, fy_bt_sheriff_plato_ext_fy_sheriff |
-| ecosystems/desert | `stuff/fyros/decors/vegetations/fy_s1_baobab_c.max` | fy_s1_baobab_c |
-| ecosystems/lacustre | `landscape/ligo/lacustre/max/zonematerial-converted-203_dx.max` | tr_waterfall_03_a |
-| ecosystems/lacustre | `stuff/tryker/decors/vegetations/tr_s3_aquabole_a.max` | tr_s3_aquabole_a |
+**Per-node validation matrix** (2026-07-10 end-of-session, ryzomcore `7d5778c5f`; our export vs the per-project reference: `byte-identical` = raw bytes equal; `FLOATEQ (full compare)` = the full UNMASKED field walk passes at float-noise tier — for these the reference UVs are *valid* and match our recovered cache, i.e. the reference export evidently evaluated the plugin correctly for them; `mapext-verified` = passes `--compare-mapext-mask` (everything except UV values / vertex sets / index content — the reference UVs are the documented garbage); `mapext-DIFF` = fails even masked, note per node):
 
-**Provenance for the list:** generated from `mapext_assets.txt` (shape corpus driver output); regenerate with any `shape_corpus.py --t3` sweep — the report lands in the sweep's `--out` directory.
+| Project | File | Node | Validation | Notes |
+| --- | --- | --- | --- | --- |
+| common/characters | `stuff/fyros/agents/actors/female/fy_hof_armor00.max` | fy_hof_armor00_armpad | mapext-verified |  |
+| common/characters | 〃 | fy_hof_armor00_bottes | mapext-verified |  |
+| common/characters | 〃 | fy_hof_armor00_gilet | mapext-verified |  |
+| common/characters | 〃 | fy_hof_armor00_hand | mapext-verified |  |
+| common/characters | 〃 | fy_hof_armor00_pantabottes | mapext-verified |  |
+| common/characters | `stuff/fyros/agents/actors/female/fy_hof_caster01.max` | fy_hof_caster01_pantabottes | mapext-verified |  |
+| common/characters | `stuff/fyros/agents/actors/male/fy_hom_armor00.max` | fy_hom_armor00_bottes | mapext-verified |  |
+| common/characters | 〃 | fy_hom_armor00_gilet | mapext-verified |  |
+| common/characters | 〃 | fy_hom_armor00_pantabottes | mapext-verified |  |
+| common/characters | `stuff/fyros/agents/actors/male/fy_hom_caster01.max` | fy_hom_caster01_pantabottes | mapext-verified |  |
+| common/characters | `stuff/generique/agents/actors/female/ge_hof_armor02.max` | ge_hof_armor02_gilet | byte-identical |  |
+| common/characters | 〃 | ge_hof_armor02_pantabottes | mapext-verified |  |
+| common/characters | `stuff/generique/agents/actors/male/ge_hom_caster00.max` | ge_hom_caster00_pantabottes | mapext-verified |  |
+| common/characters | `stuff/matis/agents/actors/female/ma_hof_armor01.max` | ma_hof_armor01_armpad | mapext-verified |  |
+| common/characters | 〃 | ma_hof_armor01_pantabottes | mapext-verified |  |
+| common/characters | `stuff/matis/agents/actors/male/ma_hom_caster01.max` | ma_hom_caster01_pantabottes | mapext-verified |  |
+| common/characters | `stuff/matis/agents/actors/visages/ma_hof_visage.max` | ma_hof_visage | mapext-verified | Morpher blend shapes — CMeshMRM class since the bsList landing (§10z-quinze) |
+| common/characters | `stuff/matis/agents/actors/visages/ma_hom_visage.max` | ma_hom_visage | mapext-verified | Morpher — same |
+| common/characters | `stuff/tryker/agents/actors/female/tr_hof_armor00.max` | tr_hof_armor00_bottes | mapext-verified |  |
+| common/characters | 〃 | tr_hof_armor00_gilet | mapext-verified |  |
+| common/characters | `stuff/tryker/agents/actors/female/tr_hof_armor01.max` | tr_hof_armor01_armpad | mapext-verified |  |
+| common/characters | 〃 | tr_hof_armor01_bottes | mapext-verified |  |
+| common/characters | 〃 | tr_hof_armor01_gilet | mapext-verified |  |
+| common/characters | 〃 | tr_hof_armor01_pantabottes | mapext-verified |  |
+| common/characters | `stuff/tryker/agents/actors/male/tr_hom_caster01.max` | tr_hom_caster01_pantabottes | mapext-verified |  |
+| common/characters | `stuff/tryker/agents/actors/male/tr_hom_underwear.max` | tr_hom_underwear_hand | mapext-verified |  |
+| common/characters | `stuff/tryker/agents/actors/visages/tr_hof_visage.max` | tr_hof_visage | mapext-verified | Morpher — same |
+| common/characters | `stuff/tryker/agents/actors/visages/tr_hom_cheveux_artistic02.max` | tr_hom_cheveux_artistic02 | mapext-verified |  |
+| common/characters | `stuff/tryker/agents/actors/visages/tr_hom_visage.max` | tr_hom_visage | mapext-verified | Morpher — same |
+| common/characters | `stuff/zorai/agents/actors/female/zo_hof_armor01.max` | zo_hof_armor01_armpad | mapext-verified |  |
+| common/characters | `stuff/zorai/agents/actors/male/zo_hom_armor00.max` | zo_hom_armor00_armpad | mapext-verified |  |
+| common/characters | 〃 | zo_hom_armor00_bottes | mapext-verified |  |
+| common/characters | 〃 | zo_hom_armor00_gilet | mapext-verified |  |
+| common/characters | 〃 | zo_hom_armor00_hand | mapext-verified |  |
+| common/characters | `stuff/zorai/agents/actors/male/zo_hom_caster01_bottes_armor01.max` | zo_hom_caster01_bottes_armor01 | mapext-verified |  |
+| common/construction | `stuff/generique/decors/constructions/gen_bt_atelier.max` | gen_bt_atelier_caisse | mapext-verified |  |
+| common/construction | `stuff/generique/decors/constructions/gen_bt_auberge.max` | gen_bt_aub_ext | mapext-verified |  |
+| common/construction | `stuff/generique/decors/constructions/gen_bt_comptoir.max` | gen_bt_comptoir_caisse | mapext-verified |  |
+| common/construction | `stuff/generique/decors/constructions/gen_bt_drapeau_revendication.max` | gen_bt_drapeau_revendication | mapext-verified |  |
+| common/construction | `stuff/generique/decors/constructions/gen_bt_tourgarde.max` | gen_bt_tour_portebas | mapext-verified |  |
+| common/construction | 〃 | gen_bt_tour_porteleft | mapext-verified |  |
+| common/construction | 〃 | gen_bt_tour_porteright | mapext-verified |  |
+| common/fauna | `stuff/goo/agents/monsters/coureur/go_mo_c03.max` | go_mo_c03 | FLOATEQ (full compare) | was a bone-set mismatch until the rigid one-link fix; reference UVs valid |
+| common/fauna | `stuff/goo/agents/monsters/crustaces/go_mo_estrasson.max` | go_mo_estrasson | mapext-verified |  |
+| common/fauna | `stuff/tryker/agents/monsters/cheval/c03/tr_mo_c03_boss.max` | tr_mo_c03_boss | mapext-verified | was "bones 12 vs 55" until the rigid one-link weight fix (§10z-quinze) |
+| common/fauna | `stuff/tryker/agents/monsters/chien/varinx/tr_mo_varinx_boss.max` | tr_mo_varinx_boss | mapext-verified |  |
+| common/fauna | `stuff/tryker/agents/monsters/coureur/filin/tr_mo_filin_boss.max` | tr_mo_filin_boss | byte-identical |  |
+| common/fauna | `stuff/tryker/agents/monsters/crustace/estrasson/tr_mo_estrasson.max` | tr_mo_estrasson | mapext-verified |  |
+| common/fauna | `stuff/tryker/agents/monsters/kitin/kitimandib/tr_mo_kitimandib_boss.max` | tr_mo_kitimandib_boss | mapext-verified |  |
+| common/fauna | `stuff/tryker/agents/monsters/ryzomien/kakty/tr_mo_kakty_boss.max` | tr_mo_kakty_boss | mapext-verified |  |
+| common/objects | `stuff/caravan/agents/accessories/ca_wea_trooper_gun.max` | ca_wea_trooper_gun | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_acc_pick_o.max` | ge_acc_pick_o | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_hom_mission_reward_outpost_gauntlet.max` | ge_hom_mission_reward_outpost_gauntlet | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_kapo_pilon_o.max` | ge_kapo_pilon_o | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_kbij_marteau_o.max` | ge_kbij_marteau_o | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_kwj_ciseau_o.max` | ge_kwj_ciseau_o | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_carapace_b.max` | ge_mission_carapace_b | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_carapace_bull.max` | ge_mission_carapace_bull | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_entrepot.max` | object04 | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_feu_off.max` | ge_mission_feu_off | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_fortuna_wheel.max` | ge_mission_fortuna_wheel_ring | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_jarre.max` | ge_mission_jarre | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_karavan_acc_pick_a.max` | ge_mission_karavan_acc_pick_a | FLOATEQ (full compare) | reference UVs are VALID and match the recovered cache |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_maison_ruine.max` | ge_mission_maison_ruine | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_mass_diam.max` | ge_mission_mass_diam | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_ossements_b.max` | ge_mission_ossements_b | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_outpost_infostele.max` | ge_mission_outpost_infostele | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_panneau.max` | ge_mission_panneau | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_pique_diam.max` | ge_mission_pique_diam | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_reward_karavan_bigshield.max` | ge_mission_reward_karavan_bigshield | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_ringate_teleport.max` | ge_mission_ringate_teleport | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_statue_jena_karavan.max` | ge_mission_statue_jena_karavan | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_stele.max` | ge_mission_stele | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_mission_stele_karavan.max` | ge_mission_stele_karavan | mapext-verified |  |
+| common/objects | `stuff/generique/agents/accessories/ge_wea_fusarc.max` | ge_wea_fusarc | mapext-verified |  |
+| common/objects | `stuff/matis/agents/accessories/ma_hof_acc_gauntlet.max` | ma_hof_acc_gauntlet | mapext-verified |  |
+| common/objects | `stuff/matis/agents/accessories/ma_wea_batonspellcaster.max` | baton magie01 | FLOATEQ (full compare) | reference UVs are VALID and match the recovered cache |
+| common/objects | `stuff/zorai/agents/accessories/zo_hom_acc_gauntlet.max` | zo_hom_acc_gauntlet | mapext-DIFF | rdrpass count 7 vs 6 + skin-weight vert count 1384 vs 1569 — MRM-structural residual beyond the mask |
+| common/outgame | `stuff/outgame/appart_crea/ma_appart_outgame.max` | ma_appart_outgame | mapext-verified |  |
+| common/sfx | `sfx/meshtoparticle/ma_fx_birds.max` | ma_fx_bird01 | mapext-verified |  |
+| common/sfx | `sfx/meshtoparticle/tr_fx_birds.max` | tr_fx_bird01 | mapext-verified |  |
+| common/sky | `sky_v2/max/de_sky_dome.max` | de_clouds_dome_altitude | mapext-verified |  |
+| common/sky | 〃 | de_clouds_dome_light | mapext-verified |  |
+| common/sky | `sky_v2/max/fo_sky_dome.max` | fo_clouds_dome_altitude | mapext-verified |  |
+| common/sky | 〃 | fo_clouds_dome_light | mapext-verified |  |
+| common/sky | 〃 | fo_horizon_dome | mapext-verified |  |
+| common/sky | `sky_v2/max/ju_sky_dome.max` | ju_clouds_dome_altitude | mapext-verified |  |
+| common/sky | 〃 | ju_clouds_dome_light | mapext-verified |  |
+| common/sky | `sky_v2/max/la_sky_dome.max` | la_clouds_dome_altitude | mapext-verified |  |
+| common/sky | 〃 | la_clouds_dome_light | mapext-verified |  |
+| continents/bagne | `stuff/primes_racines/sky_bagne/sky_primes_racines_bagne.max` | sky_primes_racines_bagne | FLOATEQ (full compare) | was a §10z-quatorze "stale cache" refusal — actually our Sphere-hemisphere defect; FLOATEQ since §10z-quinze |
+| continents/fyros | `stuff/fyros/decors/constructions/fy_cn_mairie/fy_cn_mairie01.max` | fy_cn_mairie_entree-a | mapext-verified |  |
+| continents/fyros | 〃 | fy_cn_mairie_entree-b | mapext-verified |  |
+| continents/fyros | 〃 | fy_cn_mairie_int | mapext-verified |  |
+| continents/fyros | `stuff/fyros/decors/constructions/fy_cn_sheriff.max` | fy_bt_sheriff_modif_ok_inter_assistant | mapext-verified |  |
+| continents/fyros | 〃 | fy_bt_sheriff_modif_ok_inter_sherif | mapext-verified |  |
+| continents/fyros | `stuff/fyros/decors/constructions/fy_cn_smokehouse.max` | fy_smoke_cage_elevateur | mapext-verified |  |
+| continents/fyros | `stuff/fyros/decors/constructions/fy_panneau.max` | box01 | mapext-verified |  |
+| continents/indoors | `stuff/fyros/decors/constructions/fy_cn_hall_reunion_vitrine/fy_hall_reunion.max` | halo_appart | mapext-verified |  |
+| continents/indoors | `stuff/matis/decors/constructions/appart_joueur/ma_appart_joueur.max` | ma_appart_armoire | mapext-verified |  |
+| continents/indoors | 〃 | ma_appart_lit | mapext-verified |  |
+| continents/indoors | `stuff/matis/decors/constructions/hall_vitrine_hall_reunion/ma_hall_vitrine_hall_reunion.max` | ma_int_hall_reunion | mapext-verified |  |
+| continents/indoors | 〃 | ma_plafonier_hall_vitrine | mapext-verified |  |
+| continents/indoors | 〃 | ma_stairs_hall_reunion | mapext-verified |  |
+| continents/matis | `stuff/matis/decors/constructions/ma_mairie.max` | ma_mairie_couloir | mapext-verified |  |
+| continents/matis | `stuff/matis/decors/constructions/ma_serre.max` | ma_serre_exterieur_couloir | mapext-verified |  |
+| continents/route_gouffre | `stuff/primes_racines/sky_route_gouffre/sky_primes_racines_route_gouffre.max` | sky_primes_racines_route_gouffre | FLOATEQ (full compare) | same as bagne |
+| continents/sources | `stuff/primes_racines/sky_sources/sky_primes_racines_sources.max` | sky_primes_racines_sources | FLOATEQ (full compare) | same as bagne |
+| continents/terre | `stuff/primes_racines/sky_terre/sky_primes_racines_terre.max` | sky_primes_racines_terre | FLOATEQ (full compare) | same as bagne |
+| continents/tryker | `stuff/tryker/decors/constructions/tr_barge.max` | tr_barge_porte_int_left | mapext-verified |  |
+| continents/tryker | `stuff/tryker/decors/constructions/tr_coffre.max` | coffre | mapext-verified |  |
+| ecosystems/desert | `landscape/ligo/desert/max/zonematerial-converted-1_mz_city.max` | city_part08 | mapext-verified |  |
+| ecosystems/desert | 〃 | city_part50 | mapext-verified |  |
+| ecosystems/desert | 〃 | city_part63 | mapext-verified |  |
+| ecosystems/desert | 〃 | fy_bt_sheriff_plato_ext_fy_sheriff | mapext-verified |  |
+| ecosystems/desert | `stuff/fyros/decors/vegetations/fy_s1_baobab_c.max` | fy_s1_baobab_c | mapext-DIFF | CMeshMultiLod materials 6 vs 7 — the slave-material merge class (§10y) |
+| ecosystems/lacustre | `landscape/ligo/lacustre/max/zonematerial-converted-203_dx.max` | tr_waterfall_03_a | FLOATEQ (full compare) | reference UVs are VALID and match the recovered cache |
+| ecosystems/lacustre | `stuff/tryker/decors/vegetations/tr_s3_aquabole_a.max` | tr_s3_aquabole_a | mapext-DIFF | CMeshMultiLod materials 4 vs 5 — same slave-material merge class |
+
+Totals: **2 byte-identical + 8 FLOATEQ-full + 105 mapext-verified + 3 mapext-DIFF** of 118 exporting nodes.
+
+**Provenance for the matrix:** node list from `mapext_assets.txt` (shape corpus driver output; regenerate with any `shape_corpus.py --t3` sweep — the report lands in the sweep's `--out` directory); validation statuses from `pipeline_max_export_shape --compare` / `--compare-mapext-mask` per node against the per-project `~/pipeline_export` references. The 8 FLOATEQ-full rows are the interesting anomaly: their reference UVs are NOT garbage — the Max 2010 reference-export machine evidently loaded the plugin (or the stored cache) correctly for these — so the "reference UVs are garbage" rule is per-file, not universal; the mask stays because 105/118 references ARE garbage-UV.
 
 ---
 
