@@ -814,7 +814,7 @@ Chunk `0x2510`'s 52-byte layout is a `Matrix3` in Max row-vector convention (row
 |---|---|---|
 | `0x0100` | `int32` | input vertex count (base mesh at this stack level) |
 | `0x0110` | `int32` | input face count |
-| `0x0130` | `uint32 count + (uint32 srcTag, Point3 pos)[count]` — **16-byte stride** | **created vertices** (the modifier's added geometry). `srcTag` is Max's "cloned-from-vert" index used for authoring-history threading (typically `0xFFFFFFFF` for a fresh vertex), IGNORED on evaluation — the `Point3` is the object-space position. Corpus example: `fy_mairie`'s `_puit_carre2/3` wells (§10w) — an EditableMesh with 8 verts, then Edit Mesh deleting all 8 and creating 12 new ones via this chunk. |
+| `0x0130` | `uint32 count + (uint32 srcTag, Point3 pos)[count]` — **16-byte stride** | **created vertices** (the modifier's added geometry). *(Corrected 2026-07-10, PMD §10z-quinze — the earlier "srcTag ignored on evaluation" reading was wrong.)* `srcTag == 0xFFFFFFFF` → a fresh vertex, `pos` is the absolute object-space position (the `fy_mairie` `_puit_carre2/3` wells class, §10w). `srcTag != -1` → a **CLONE of input vertex `srcTag`**, `pos` is the **OFFSET from the source vertex's PRE-move position** — the modern merge of legacy `TOPO_CVERTS_CHUNK` clone-sources (§L.5) with the clone's own move; chamfer/extrude record their geometry this way, and the legacy effect order (§L.6: clones step 3, moves step 13) is why the offset resolves against the un-moved source. Corpus-pinned: `zo_bt_hall_reunion_vitrine`'s 25 clones-of-moved-sources land exactly one move-delta off when resolved post-move; `FY_hall_reunion.cmb`/`Zo_bt_hall_Reunion_vitrine.cmb` are byte-identical under the clone+pre-move read; the primes_racines sky-dome clones (sources on a radius-128 sphere) read as absolute produced the |delta| ≈ radius position class. |
 | `0x0140` | `uint32 count + (uint32 index, Point3 delta)[count]` — 16-byte stride | moved vertices (positional deltas in object space, applied additively to the base vertex at `index`). |
 | `0x0170` | container → `0x2700` `uint32 bitCount + dword-padded LSB-first bits` | deleted-vertex bitfield |
 | `0x0208` | `uint32 count + (uint32 srcTag, uint32 v[3], uint32 smGrp, uint32 flagsMatId)[count]` — **24-byte stride** | **created BASE-topology faces** (with srcTag; pairs with `0x0130` created verts). Corpus-validated (§10x): `fy_hall_reunion` reference `.cmb` has exactly `input+kept − delFaces + 0x0208.count = 248` faces on the one node with created geometry. Modern equivalent of legacy `TOPO_NFACES_CHUNK` (§L.5). `flagsMatId` packs edge-visibility (low 3 bits: EDGE_A=1, EDGE_B=2, EDGE_C=4) + material id (high 16 bits) in one dword; `srcTag` is the authoring-history hint, ignored on evaluation. |
@@ -1320,11 +1320,14 @@ Everything else is Mesh-format companion data (selection, edge flags, named sets
 not affect the UV channel the NeL exporter reads.
 
 **Apply rule.** `nFaces` must equal the evaluated mesh's face count at the modifier's stack
-position (after lower modifiers). A mismatch means a **stale cache** — refuse the apply rather
-than mis-index. Observed on 4 primes_racines sky domes in the shape sweep (`sky_primes_racines_*`):
-Map Extender sits under a long Edit Mesh chain that rewrote topology after the cache was
-written (cache 486 faces vs mesh 870). Correct behaviour is to keep the mesh's pre-existing
-map channel and warn.
+position (after lower modifiers). A mismatch means the cache does not describe the mesh being
+evaluated — refuse the apply rather than mis-index. *(2026-07-10 correction, PMD §10z-quinze:
+the 4 primes_racines sky domes originally read as "stale cache" were OUR defect, not the
+file's — the base Sphere's ignored hemisphere parameter made us build 960 faces where Max
+builds 576, so the whole Edit Mesh chain evaluated on wrong topology and the perfectly-valid
+486-face cache refused. With the hemisphere path implemented the cache applies on all four
+and the class is 118/118. No genuinely-stale Map Extender cache has been observed in the
+corpus; the refusal rule stays as the correct safety behaviour.)*
 
 **UVW vs XYZ.** Spot-checks (armor, stele, sky, kitin, ligo city) show `0x03e9` coordinates in
 UV-like ranges (often [0,1] for U/V, W used as a third map component). They are **not** a copy
@@ -1350,6 +1353,7 @@ The shape tool still emits the `MAPEXT` harness tag: reference `.shape` UVs for 
 are **garbage** (the 2004 NeL plugin never implemented the modifier and leaked uninitialised
 memory — design doc §9 / defective_max_files §4.4), so UV-sensitive T3 comparison against that
 reference remains meaningless; recovered UVs are strictly better. Shape-subset apply rate:
-**114/118** exporting nodes (4 stale-cache skies refused). The 2012 `rewrite_assets`
+**118/118** exporting nodes (the 4 sky-dome refusals were our hemisphere defect, fixed
+2026-07-10 — see the apply-rule correction above). The 2012 `rewrite_assets`
 ReplaceMapExt path is the historical corroboration that `0x03e9`/`0x03eb` are the
 Unwrap-equivalent map.
