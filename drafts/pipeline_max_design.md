@@ -1934,6 +1934,8 @@ With the cache decode proven (§10z-quatorze) and the whole mapext class validat
 
 **Fresh instances**: applying the modifier to a new node in Max is a documented no-op (no authoring path — the replacement exists to evaluate legacy data, not to recreate the original's projection editor).
 
+**quick_start inclusion (same day):** all nine `tool/quick_start/win32/install/redist/nel_plugin_max_*.bat` scripts (Max 9 x86 … 2023 x64) now copy `mapext198m3.dlm` into `plugins/`, and the source carries the same `MAX_VERSION_MAJOR` guards the other plugins use for the SDK signature drift (NotifyRefChanged at 15, localized-name overloads at 24) — compile-verified on the 2010 SDK, the only one present here; the guarded branches mirror `nel_vertex_tree_paint`'s, which builds across the whole range. Any `WITH_NEL_MAXPLUGIN` configure builds it via `plugin_max/CMakeLists.txt`, and the CMake install layout (`maxplugin/plugins/`) carries it too.
+
 # 12. Rules for the implementing session
 
 
