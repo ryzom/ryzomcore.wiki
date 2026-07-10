@@ -1914,11 +1914,14 @@ The second "review the shape export coverage in depth, in particular the Map Ext
 - **Mapext-mask refinements** (compare-side, all gated under `uvMask()`): bones compared as a sorted SET (first-use ORDER follows the reference's UV-poisoned VB dedup; set mismatches stay fatal), the LightMap-shader material masking extended from lightmap-only to either UV mask (27 of the 47 mapext-diff files were gen_bt construction mapext+LightMap combos), per-vertex skin-weight compare skipped (needs matching vertex order). Mapext bucket 69+47 → 107+9.
 - **Physique single-link records are RIGID** — the per-bone float is Physique's rigidity/blend factor (Part M §M.2), not a skinning weight; a one-link record deforms 100% by its bone. The c03/monster family stores 0.0 there, so the decode's non-positive filter dropped the only influence and 620+ verts/mesh fell to the root fallback (the `tr_mo_c03_boss` "bones 12 vs 55" class). Forcing 1.0 on one-link records is strictly additive (positive stored values already normalized to 1.0). Full sweep: floateq 1328, differ 738, **mapext 109 verified + 7 diff**.
 
+- **Morpher blend-shape targets (bsList) landed** — getBSMeshBuild replicated: per non-NULL Morpher ref 101+i the TARGET node is evaluated through the non-skinned mesh path with `finalSpace` = the SOURCE node's NodeTM when skinned (`buildMeshInterface` gains an optional `morphFinalSpace` right-multiplied onto objectToLocal, the reference's literal composition — which equals the source's world frame, since objectToLocal·nodeTM == objectTM for the source itself); interface-vertex corner normals copy from the welded export buildMesh; a non-empty bsList forces the CMeshMRM branch through the isCompatible gate (how the reference ships visage files as CMeshMRM-with-SkinWeights). Targets that fail eval or diverge in vertex count are dropped with a warning (NL3D's buildBlendShapes asserts equal counts). The 4 visage class-mismatch files land FLOATEQ; **mapext bucket ends the session at 113 verified + 3 diff** (was 62+55 at the tier's landing, 69+47 after the hemisphere/clone round): the 3 remaining are zo_hom_acc_gauntlet (rdrpass count) + 2 CMeshMultiLod slave-material merges. *Session-final full sweep: 141 byte-identical + 1330 float-noise-eq + 736 differ + 113+3 mapext + 983+282 lightmap; export failures 0; material anim 110/110.*
+
 **Handoff (updated):**
 
-1. **Morpher bsList → CMeshMRM branch** (the 4+ visage class-mismatch files; BSNames half landed `2f1422db1`). Remaining mapext-diff (7): 4 visage + zo_hom_acc_gauntlet rdrpass count + 2 CMeshMultiLod slave-material merges.
-2. **Interface-weld normals residual** (~75 files down to ~0.002–0.2 on border corners; biped-box candidate gap).
+1. **Interface-weld normals residual** (~75 files down to ~0.002–0.2 on border corners; biped-box candidate gap).
+2. **CMeshMultiLod slave-material merge** (2 mapext files + the §10y `materials: 3 vs 4` lightmap-tier class) and **zo_hom_acc_gauntlet** rdrpass-count.
 3. **MRM-structural class** (~550, §10z-treize) and the rest of §10z-treize's handoff unchanged.
+4. **Plain-CMesh Morpher path** (buildMeshMorph → setBlendShapes) — not implemented; no corpus file proven to need it (the visage class is MRM).
 
 # 12. Rules for the implementing session
 
