@@ -1938,6 +1938,39 @@ With the cache decode proven (§10z-quatorze) and the whole mapext class validat
 
 **quick_start inclusion (same day):** all nine `tool/quick_start/win32/install/redist/nel_plugin_max_*.bat` scripts (Max 9 x86 … 2023 x64) now copy `mapext198m3.dlm` into `plugins/`, and the source carries the same `MAX_VERSION_MAJOR` guards the other plugins use for the SDK signature drift (NotifyRefChanged at 15, localized-name overloads at 24) — compile-verified on the 2010 SDK, the only one present here; the guarded branches mirror `nel_vertex_tree_paint`'s, which builds across the whole range. Any `WITH_NEL_MAXPLUGIN` configure builds it via `plugin_max/CMakeLists.txt`, and the CMake install layout (`maxplugin/plugins/`) carries it too.
 
+# 10z-clod. Lod-character export — last surface format (2026-07-10, clodbank session)
+
+**`pipeline_max_export_clod`** replicates `NelExportLodCharacter` (build_gamedata `processes/clodbank`, maxscript `clod_export.ms` → `CExportNel::buildLodCharacter` in `nel_mesh_lib/export_lod_character.cpp` → serial of `NL3D::CLodCharacterShapeBuild`).
+
+**Surface closed.** This was the last MISSING entry point on the whole Max-side export surface (coverage table A.4 / Session 5). Prerequisites already landed: `PHYSIQUESKIN` weight-exact since §10z-treize, shared shape mesh path (scene_lib / mesh_eval / material_build / mesh_build).
+
+**Path (reference-faithful):**
+1. Select scene-root geometry with `NEL3D_APPDATA_CHARACTER_LOD == "1"` (not DONOTEXPORT / RklPatch / nel_ps / pacs).
+2. Require Physique (Skin still zero-corpus / unimplemented).
+3. `evalNodeMesh` + `buildMeshInterface(..., skinned=true)` → world-space VB (§10z-treize).
+4. `PHYSIQUESKIN::applyPhysiqueSkinning` → SkinWeights + BonesNames + PaletteSkinFlag.
+5. `CMeshMRM::build` with `NLods=1`, `Divisor=1` (no poly reduction — the historic simpler-than-CMesh path).
+6. Copy VB positions / UVs / normals, SkinWeights, rdr-pass triangle indices (flag material-0 passes for TextureInfo selection), BonesNames → `CLodCharacterShapeBuild::compile` → serial `NEL_CLODBULD`.
+
+**Corpus** (`clod_corpus.py --all --gate-t3`, ctest `pipeline_max_clod_corpus`, self-skip 77):
+- Sources: `stuff/lod_actors/lod_fauna` (104) + `lod_characters` (2) = 106 `.max`; refs 103 fauna + 2 characters = 105 `.clod` under `~/pipeline_export/common/{fauna,characters}/clod_export`.
+- **T1/T2 106/106** (no new typed chunks).
+- **T3: 105/105 refs produced, 0 export failures; 84 FLOATEQ + 21 residual.** Gate floors: `--min-floateq 84 --max-diff 21 --max-not-produced 0`.
+
+**Defect fixed this session — deep OSM Derived peel.** `go_mo_cococlaw_lod` / `tr_mo_cococlaw_lod` failed mesh eval with base class = OSM Derived: the node carries a **20+ deep chain of nested OSM wrappers** before the Editable Mesh (`EDITTRIOBJ_CLASS_ID` 0xe44f10b3). `baseObjectOf`'s guard was 16 and SuperClassId of intermediate OSMs is often 0 (unknown-class path), so the peel stopped on an intermediate wrapper. Fix in shared `scene_lib.cpp`: guard 256 + seen-set cycle break + allow-list base refs by GeomObject/Shape/OSM/WSM/XRef ClassId (not "any non-modifier"). Both cococlaw files now size-match their references and land in the FLOATEQ tier. Shape exporter benefits too (same helper).
+
+**Residual classes (21 files, documented — not coverage gaps):**
+1. **ConvertToRigid → Bip01 root-fallback (~14 files, e.g. C04, estrasson, cute, mektoub_HOM, kitin_queen Bip02).** Unresolved Physique boneRef=0 / empty influence → skeleton-root weight 1.0 (Part M §M.3). Reference often omits COM from BonesNames or maps the slot to Pelvis. Same open class as skinned shapes; needs ConvertToRigid replay or a differential dataset.
+2. **MRM VB-dedup splits (~3: kitinega 101 vs 100 verts, kami_warlord 328 vs 330).** Same topology / same rounded positions; one extra or missing welded VB entry from float-noise input to MRM — the shape §10z-treize MRM-structural family.
+3. **Normals (4 files, 1–2 verts each):** clapclap (2 verts, ref (1,0,0) vs smooth), sagass_selle (2 verts exact opposite), vampignon (1 vert 0.08). Smoothing-group / hard-edge residual.
+4. **UV (1 file):** `PR_MO_phytopsy_LOD` — systematic U shift ≈1.019 across all verts (likely UVW offset/material channel not applied on this lod).
+
+**Not exported (by design, maxscript parity):** `tr_mo_sagass_lod.max` — its CHARACTER_LOD-flagged node has no Physique (the real skinned lod is `tr_mo_sagass_selle_lod.max` → `TR_MO_sagass_selle.clod`, which exports). Reference has no separate sagass_lod.clod.
+
+**VS2008/x87:** not re-swept this session; residual is structural (bone names, index sets), not ULP-tier — codegen will not close the 21. FLOATEQ is the equality tier (positions bit-exact on field-eq files; normals ≤1e-7; skins ULP).
+
+**Handoff:** surface completeness ✅. Quality tail on `.clod` shares the PHYSIQUESKIN ConvertToRigid item with shape; phytopsy UV is a one-file follow-up; normals are sub-threshold for shipping.
+
 # 12. Rules for the implementing session
 
 
