@@ -1878,6 +1878,21 @@ Continuation of §10z-douze's Physique thread, closing Part M §M.3 items 1(b) a
 
 **Handoff (priority-ranked):** (1) interface-mesh border weld (~75 files' normals + unblocks armor byte-quality); (2) Morpher blend shapes (10 visage files export the wrong shape CLASS + the M3 morph item); (3) CMeshMultiLod compare walk + slave-material merge; (4) UVW Map non-planar types (81 gated uses; cyl/sph/box need their own GT — the corpus itself can pin them the way Rectangle01 pinned planar); (5) Unwrap UVW (38) / FFD (20) / EditablePoly map channels; (6) the used-bone tie-order + MRM structural chase (biggest count, lowest per-file impact — bounded float-noise divergence).
 
+
+# 10z-quatorze. Map Extender cache decode — the 118-node garbage-UV class becomes recoverable (2026-07-10, mapext session)
+
+The §9-pre-triaged Map Extender class (`mapext198m3.dlm`, Class_ID `(0x2ec82081, 0x045a6271)`, 87 files / 118 exporting nodes / 164 mod-app instances) is **not a missing-projection problem**: the plugin object stores **no settings** (empty `0x39bf → 0x0100` on every instance), and the computed UVW map is saved flat in the OSM LocalModData cache. Format write-up: [max_geometry_formats](./max_geometry_formats) Part P; defective-files note §4.4 updated.
+
+**What we don't have, and don't need.** The plugin DLL is not on this machine (no offline-disasm channel). The plugin object has no pblock, no gizmo, no channel override to reverse-engineer — 140/159 objects are *only* the empty `0x39bf` pair; the rest add only universal ReferenceMaker/AppData chunks. Remaining `0x2512` siblings beyond the four count/vert/face records (`0x03ec` edge flags, `0x03ed`–`0x03fa` selection/named-sets, `0x044c`) are Mesh-format companions and are ignored for export.
+
+**What the cache holds.** `0x2500 → 0x2512` (leaf payload, still a chunk stream) → `0x03e8` nVerts / `0x03e9` Point3 UVW / `0x03ea` nFaces / `0x03eb` face corners / `0x03f3` channel (1 or 2). 164/164 instances carry a complete functional set; UV values are UV-space (not object XYZ); face count matches the mesh at the modifier's stack position on 160/164 applies. The 2012 `pipeline_max_rewrite_assets` ReplaceMapExt mode had already lifted `0x03e9`/`0x03eb` into Unwrap UVW form — this session promotes that decode into a reusable library rather than a one-shot rewrite.
+
+**Implementation.** Shared `pipeline_max_export_common/map_extender_mod.{h,cpp}` (`MAPEXT::readMapExtenderCache` / `applyMapExtender`); wired into `pipeline_max_export_shape/mesh_eval` as a replacing map-channel write (same consumer shape as UVW Map). Handles 0x2512 as either raw leaf or typed container. Face-count mismatch refuses the apply (4 primes_racines sky domes: Map Extender under a long Edit Mesh chain that rewrote topology after the cache was written — stale cache, correctly skipped).
+
+**Corpus.** Full 87-file mapext sweep: **114/118** MAPEXT-tagged export nodes apply cleanly (0 "cache not applied" beyond the 4 stale-cache skies); total shapes still export. Harness keeps the `MAPEXT` tag and the dedicated T3 bucket — the *reference* UVs remain garbage (§9), so UV equality against the reference is still meaningless; our recovered UVs are the correct ones. No T1/T2 surface (library is export-side only; no new typed scene class).
+
+**Answer to the open question** ("internal cache with functional chunks" vs "stores the map flat and remaining chunks are other plugin settings"): **both halves, sharpened** — the map *is* stored flat in the mod-app cache (not re-derived from plugin settings, because there are none), and the remaining `0x2512` chunks are Mesh-format companions / selection state, not alternate projection parameters.
+
 # 12. Rules for the implementing session
 
 

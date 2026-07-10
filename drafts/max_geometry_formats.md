@@ -1220,3 +1220,83 @@ UV shear visible in the reference), and the reference UVs come out `u = 0.5 + x_
 under the rotated `Inverse(gizmo)` (p.x = −x/W) requires the negative-bias form. The NeL
 export path flips V downstream (`v_final = 1 − v_max`, mesh_build corner conversion), already
 accounted in the above. FLOATEQ against the reference (≤ 1e-7 on every UV).
+
+
+## PART P — Map Extender modifier (mapext198m3.dlm, Class_ID (0x2ec82081, 0x045a6271))
+
+**Status: CACHE-DECODE PRODUCTION (2026-07-10).** The plugin DLL is not present on the
+headless host and is not reimplemented. Across the full 87-file / 164-instance mapext corpus
+the **plugin object stores no projection settings** — its only custom payload is an empty
+container `0x39bf → 0x0100` (size 0). Occasional non-empty siblings are the universal
+ReferenceMaker / AppData chunks (`0x2034`/`0x2035`, `0x2045`/`0x2047`, `0x2150`), not
+plugin-specific parameters. The functional map is the **LocalModData cache** on the OSM
+derived-object wrapper.
+
+Identity: Class_ID `(0x2ec82081, 0x045a6271)`, SuperClassId `0x810` (OSModifier),
+DLL `mapext198m3.dlm` ("Map extender plug-in — 3DSMax Team - UBI Soft Romania & Daniel
+Raviart"). Same Class_ID the 2012 `pipeline_max_rewrite_assets` ReplaceMapExt mode rewrote
+into Unwrap UVW by lifting this cache.
+
+### P.1 Plugin object stream
+
+| Chunk | Form | Payload |
+| --- | --- | --- |
+| `0x39bf` | container | sole custom namespace |
+| └ `0x0100` | leaf, size 0 | empty on every corpus instance — no stored settings |
+
+Hypothesis confirmed by corpus survey (140/159 plugin objects are *only* this empty pair;
+the rest add only generic ReferenceMaker/AppData chunks). There is nothing to reverse-engineer
+in the plugin object for export: it does not store a projection type, gizmo, or channel
+override as re-applicable parameters.
+
+### P.2 Per-node LocalModData (mod-app `0x2500`)
+
+Standard OSM envelope (same shape as Physique / Edit Mesh / UVW Map):
+
+| Chunk | Size | Meaning |
+| --- | --- | --- |
+| `0x2510` | 52 | mod-context TM (12×float32 + flags u32) |
+| `0x2511` | 24 | context bbox (min Point3 + max Point3) |
+| `0x2512` | variable | **map-channel cache** (§P.3) — almost always a **leaf** whose payload is still a chunk stream (container bit clear); rewrite_assets re-parses it as a container when needed |
+| `0x2513` | 4 | trailing u32 (observed e.g. 262400) |
+
+Present on **164/164** mapext mod-app instances in the shape corpus — zero missing caches.
+
+### P.3 `0x2512` map-channel cache (Mesh-like stream)
+
+ORDERED sibling leaves (ids in the 0x03e8 range — a flattened single-channel Mesh map dump):
+
+| Chunk | Size rule | Meaning |
+| --- | --- | --- |
+| `0x03e8` | 4 | `uint32 nVerts` |
+| `0x03e9` | `nVerts × 12` | `Point3` UVW vertices (values sit in UV-space, typically near [0,1]²; **not** object-space geometry — base mesh geom verts are a different count) |
+| `0x03ea` | 4 | `uint32 nFaces` |
+| `0x03eb` | `nFaces × 12` | `(uint32 t0, t1, t2)` map-face corners indexing `0x03e9` |
+| `0x03ec` | `nFaces × 2` | per-face uint16 companions (edge/flag packing; ignored for export) |
+| `0x03ed` | 4 | zero in the corpus |
+| `0x03ee` | 33 | bit-array-like selection blob |
+| `0x03ef` | variable | near-zero Point3 table (unused residue) |
+| `0x03f0`–`0x03f2` | opt. | present on ~70/164 instances — Mesh extras |
+| `0x03f3` | 4 | **`uint32` map channel** (corpus: **1** on 162 instances, **2** on 2 sky-dome nodes) |
+| `0x03f4`/`0x03f7` | opt. | rare Mesh extras |
+| `0x03f5` | `nFaces × 4` | per-face u32 (smGroup-like packing as float-bit patterns) |
+| `0x044c` | 8 | two uint32s (unknown; constant-ish per file) |
+| `0x03f8`–`0x03fa` | opt. | named-selection / container trail (~143/164) |
+
+**Functional set for export** = `0x03e8` + `0x03e9` + `0x03ea` + `0x03eb` + `0x03f3`.
+Everything else is Mesh-format companion data that does not affect the UV channel the NeL
+exporter reads. Face count must equal the evaluated mesh's face count at the modifier's stack
+position (post lower modifiers); a mismatch means a stale cache (seen on 4 primes_racines sky
+domes whose Map Extender sits under a long Edit Mesh chain that rewrote topology after the
+cache was written) — refuse the apply rather than mis-index.
+
+### P.4 Headless consumer
+
+`pipeline_max_export_common/map_extender_mod.{h,cpp}` (`MAPEXT` namespace):
+`readMapExtenderCache` / `applyMapExtender`. Wired into `pipeline_max_export_shape/mesh_eval`
+as a replacing map-channel write (same slot as UVW Map). The shape tool still emits the
+`MAPEXT` harness tag: reference `.shape` UVs for these assets are **garbage** (the 2004 NeL
+plugin never implemented the modifier and leaked uninitialised memory — design doc §9), so
+UV-sensitive T3 comparison against that reference remains meaningless; our recovered UVs are
+strictly better. The 2012 rewrite_assets ReplaceMapExt path is the historical corroboration
+that `0x03e9`/`0x03eb` are the Unwrap-equivalent map.
