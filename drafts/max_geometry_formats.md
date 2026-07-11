@@ -1390,3 +1390,53 @@ reference remains meaningless; recovered UVs are strictly better. Shape-subset a
 2026-07-10 — see the apply-rule correction above). The 2012 `rewrite_assets`
 ReplaceMapExt path is the historical corroboration that `0x03e9`/`0x03eb` are the
 Unwrap-equivalent map.
+
+## PART Q — Max light objects (superclass 0x30) — the lightmap-relevant storage
+
+Decoded across the ig light decode (PMD §10g) and the standalone-lightmapper session (PMD
+§11-lm-bis). Light classes: Omni `(0x1011,0)`, Target Spot `(0x1012,0)`, Free Spot
+`(0x1014,0)`, Directional `(0x1013,0)`, Target Directional `(0x1015,0)`.
+
+**Old ParamBlock** (superclass 0x8, light-object reference 0), by declared index:
+
+| Index | Omni | Spot / Dir |
+| --- | --- | --- |
+| 0 | color (Point3, 0..1) | color |
+| 1 | intensity / multiplier (float, default 1.0) | intensity |
+| 2 | contrast | contrast |
+| 3 | soften-diffuse-edge (default 50.0) | soften |
+| 4 / 5 | near attenuation start / end | hotspot / falloff (degrees) |
+| 6 / 7 | far attenuation start / end | target distance / near atten |
+| 9 / 10 | — | far attenuation start / end |
+
+**Object-level word chunks** (2-byte values, fixed vocabulary corpus-wide):
+
+| Chunk | Meaning |
+| --- | --- |
+| `0x2562` | use (far) attenuation (corpus-validated, ig session) |
+| `0x2570` | cast shadows (PROVISIONAL — the only word varying per light like the artist shadow toggle; validated in aggregate by the lightmap TGA sweep) |
+| `0x2561` | NOT affect-diffuse (false lead, §10g) — semantics unknown |
+| `0x2580`, `0x2560`, `0x2571`, `0x2572`, `0x2573` (dir only), `0x2590`, `0x25a0`, `0x2700` | unknown flags |
+| `0x2600` | empty presence chunk = "ambient only" |
+
+**Exclusion list — chunk `0x2800`** (container):
+
+| Chunk | Content |
+| --- | --- |
+| `0x03e9` | uint32 entry count |
+| `0x03ea` | count × uint32 **node handles** |
+| `0x03ec` | uint32 flags — 6 (= exclude illumination + shadow-cast) is the only observed value |
+
+Handles resolve through **node chunk `0x0a32` = the persistent Max node handle** (a plain
+uint32 on every node). Decode provenance: `zo_cn_mairie`'s `zo_mairie_omniamb` (1 entry =
+`zo_mairie_rdc`, and the freshly-regenerated reference lightmap log for exactly that receiver
+lacks exactly that light) and `omniamb01` (37 entries covering the couloir/sous-sol
+receivers); the glow-bulb pattern (Omni*s lights excluding their own flare/globe meshes) is
+corpus-wide. The include/exclude mode bit is ignored by the reference exporter's
+`convertFromMaxLight` (every entry lands in the exclusion name set) — consumers replicating
+the reference must do the same.
+
+Per-node lightmap appdata (MAXSCRIPT utility entries): `EXPORT_LIGHTMAP_LIGHT` 1423062590
+(default checked), `LM_ANIMATED_LIGHT` 41654685 (values `Sun`/`GlobalLight`/`(Use NelLight
+Modifier)` mean none), `LM_LIGHT_GROUP` 41654687, soft-shadow radius/cone 1423062568/9.
+Projector bitmaps: no storage found on any corpus light (unused).
