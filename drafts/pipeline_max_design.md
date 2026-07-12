@@ -2061,25 +2061,36 @@ Modern ParamBlock2 params are chunk **0x000e** (15-byte header: id/type + 10 opa
 
 Snowballs NeL materials are **script version 2, pblockCount 1**: ref 0 = Standard material, ref 1 = one NeL-flag PB2. The v14 multi-block table (nlbp/main/textures/slots) does not exist. `buildAMaterial` now routes `version < 14` through the Standard **delegate** via the existing `buildAStdMaterial` path (which itself benefits from §B). Result: snowball VB format 0x3 → **0x7** (UVs present); aim_sphere 559 verts matching the reference with material serial size equal (221 B); residual diffs are float noise / UVW non-planar / node-name casing (`pi_po_*_1` vs `PI_PO_*`).
 
-## D. Export surface status on Snowballs (this session)
+## D. Export surface status on Snowballs (updated 2026-07-12 continued)
 
 | Deliverable | Source | Status |
 | --- | --- | --- |
-| `.zone` (→ `.zonel` after lighter) | 96 `max/zones/*.max` | **96/96 export**; T3 vs `.zonel` pending lighter + version/era |
-| `.shape` | objects/sky/characters | **exports**; materials via v2→Standard; quality open (UVW types 1/2, node names, skinned gnu) |
-| `.skel` | `gnu-assigned.max` | **exports** (38 bones); size 7250 vs ref 6380 — hierarchy/LOD/era class; **gnu ear flip** known historical defect |
-| `.anim` | `.bip` takes under `characters/*/bip/` | **not yet** — keys live in Character Studio `.bip`, not in the figure `.max`; headless bip import is open work |
-| `.swt` | gnu appdata | not yet swept |
-| `.ig` | zone instance groups | not yet swept |
-| tiles / `.bank` / pacs | tilebank + land | post-export C++ (already headless) |
+| `.zone` (→ `.zonel` after lighter) | 96 `max/zones/*.max` | **96/96 export**; T3 vs `.zonel` pending zone_lighter (refs are lit v3) |
+| `.shape` | objects/sky/characters | **exports** (corpus: 8/12 refs size-near); v2 materials; UVW sphere still gated (PMB_UVW_APPLY=cys); node `_1` suffix naming |
+| `.skel` | `gnu-assigned.max` | **exports** (38 bones); 7250 vs 6380; **gnu ear flip** historical residual |
+| `.anim` | figure.max + `bip/*.bip` | **`--bip` path landed** — Character Studio BIP reuses biped track ids 0x012c..0x014a; **9/9 gnu takes export** (idle/lancelaboule range still over-wide on pony tracks — quality open); ear flip expected |
+| `.swt` | gnu appdata | sources lack SWT flags (export warns empty) |
+| harness | `snowballs_corpus.py` | T1/T2 + zone + shape + skel + anim(--bip); self-skip 77 |
 
-## E. Handoff
+## E. BIP file format (Snowballs CS Max 3)
 
-1. Wire a `snowballs_corpus.py` (or extend zone/shape drivers) over `~/snowballs_source` + `~/snowballs_reference` with explicit Max 3 / `.zonel` / `.bip` accounting.
-2. Character Studio `.bip` → biped keytrack apply (or bake) for the 17 snowballs takes; expect the **gnu ear** channel to differ from the 2003 ref (never fixed in-engine historically).
-3. UVW Map types 1 (cyl) / 2 (sphere) — aim/sky/igloo warnings; planar is done (§10z-douze).
-4. Zone T3: either run zone_lighter on our `.zone` and compare `.zonel`, or field-compare unlit structure.
-5. VS2008/x87 pass on snowballs once quality tiers exist (same `winebin` wrappers as the Ryzom gates).
+Standalone `.bip` is **not** OLE — a header (~64 B) then a sequential run of tracks:
+
+```
+u16 trackId   // same ids as Biped system keytracks (§10c)
+u32 count
+[body…]       // until next trackId
+```
+
+Data bodies match the Max-side float records (horizontal 10 floats/key, turn 13, limbs ~104–110). Time bodies are count×10 dwords with a per-key TCB-first variant on some keys (`25,25,25,time,index,…`) vs Max time-first — `bip_file.cpp` detects per key. Loader → `SBipAnimKeys` → `CBipedAnimEval` override (existing hook). CLI: `pipeline_max_export_anim --bip take.bip figure.max out.anim`.
+
+## F. Handoff
+
+1. BIP quality: pony/tail time windows (idle range blow-up), limb rec size 104 vs 110 field map, **gnu ear** channel.
+2. UVW cyl/sphere GT (aim_sphere / sky) under `PMB_UVW_APPLY=cys` — do not default-on until vert counts match.
+3. Zone T3: zone_lighter parameter file for snowballs + compare `.zonel`.
+4. Shape name strip `_1` / case; skinned gnu; missing PI_PO_Igloo_B / gnu_stat exports.
+5. VS2008/x87 snowballs pass via winebin once quality tiers exist.
 
 # 12. Rules for the implementing session
 
