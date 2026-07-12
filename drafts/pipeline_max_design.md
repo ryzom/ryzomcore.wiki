@@ -2084,13 +2084,25 @@ u32 count
 
 Data bodies match the Max-side float records (horizontal 10 floats/key, turn 13, limbs ~104–110). Time bodies are count×10 dwords with a per-key TCB-first variant on some keys (`25,25,25,time,index,…`) vs Max time-first — `bip_file.cpp` detects per key. Loader → `SBipAnimKeys` → `CBipedAnimEval` override (existing hook). CLI: `pipeline_max_export_anim --bip take.bip figure.max out.anim`.
 
-## F. Handoff
+## F. Follow-ups closed / opened (2026-07-12 cont.)
 
-1. BIP quality: pony/tail time windows (idle range blow-up), limb rec size 104 vs 110 field map, **gnu ear** channel.
-2. UVW cyl/sphere GT (aim_sphere / sky) under `PMB_UVW_APPLY=cys` — do not default-on until vert counts match.
-3. Zone T3: zone_lighter parameter file for snowballs + compare `.zonel`.
-4. Shape name strip `_1` / case; skinned gnu; missing PI_PO_Igloo_B / gnu_stat exports.
-5. VS2008/x87 snowballs pass via winebin once quality tiers exist.
+**BIP idle range blow-up — FIXED.** Last track (`0x014a` pony2 time) had no following track id, so the walker swallowed the BIP footer; garbage ticks pushed range to ~196k. `expectedBodySize` now caps time bodies at `count×40+12` and data limbs at `count×104×4` (Max 3 era). Idle range is **[0..9600]** (60 frames); all 9 gnu takes export with sane ranges. Output still larger than 2003 refs (oversampling density / missing anim_builder optimize) — quality tier, not crash.
+
+**Linux `getCPUMask` crash — FIXED** (`nel/src/misc/p_thread.cpp`). `sched_getaffinity`/`pthread_getaffinity_np` were called with `sizeof(uint64)` instead of a real `cpu_set_t` (128+ bytes on modern glibc) — the documented "May cause a segmentation fault" path that killed `zone_lighter` immediately after bank load. Now uses `CPU_ZERO`/`CPU_ISSET` and never returns 0 (fallback mask `1`).
+
+**zone_lighter still SEGV** after the affinity fix (null+0x2d0 during/after bank + `addZone`). Unblocked path for geometry T3: `zone_dump` triangle-soup compare in `snowballs_corpus.py`. Sample of 20 zones: **same tri counts**, maxAbs vertex delta **~1.5–5 m** (not float noise) — real tessellation/transform residual to chase; not a dump-size mismatch.
+
+**UVW sphere:** aim_sphere without ApplyUVWMap = 559 verts (matches ref count, UV maxAbs~1); with `PMB_UVW_APPLY=cys` = 482 verts (wrong seam/dedup). Keep gated.
+
+**gnu.shape:** exports as skinned CMesh (format 0x3007), 719 vs 876 verts — Physique/Max3 quality open; **ear flip** still expected on skel/anim.
+
+## G. Handoff
+
+1. Zone geom residual (meter-scale vertex deltas vs `.zonel` dumps) — edge rebuild vs world TM vs tess level.
+2. zone_lighter null-deref after bank (affinity fixed; next: TileBank path / landscape init).
+3. UVW sphere MapPoint + VB dedup to restore 559 verts with correct UVs.
+4. BIP size vs 2003 refs (optimize pass / track set); gnu ear.
+5. VS2008 snowballs corpus via winebin.
 
 # 12. Rules for the implementing session
 
