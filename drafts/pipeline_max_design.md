@@ -2032,6 +2032,55 @@ The §11-lm architecture is implemented end-to-end for the headless route (produ
 
 **Producers (b) and (c)** — the in-Max plugin route (scene-graph exporter in `nel_export`, maxscript stops running calc_lm) and assimp `mesh_export` — remain open; the format and library they write to/feed are now proven by the headless route.
 
+# 10z-snowballs. Max 3 Snowballs corpus — PatchMesh edges, ParamBlock2 0x000a, NeL Material v2 (2026-07-12)
+
+First non-Ryzom rebuild target: the original NeL **Snowballs** demo assets (`~/snowballs_source`, Max 3 Scene version **0x2004**, timestamps 2001–2002; references `~/snowballs_reference` from `snowballs-data-20030801`). Goal: re-export every deliverable and match the 2003 client data (byte or field-level). Unlike the Ryzom graphics corpus (Max 3 authored → Max 9 upgraded, exported under Max 2010), these files were **never converted** and therefore exercise every Max 3 storage fork the Ryzom path had papered over.
+
+**T1/T2 baseline:** 111/111 `.max` under `snowballs_source` byte-identical parse→clean→build→disown (no parser change required for roundtrip — unknown Max 3 shapes already rode raw).
+
+## A. Max 3 PatchMesh (all 96 zone files) — `NELPATCH::decodePatchMesh`
+
+Scene version 0x2004 PatchMesh is a strict subset of the Max 4+ stream the ligo corpus validated (§10h / max_geometry_formats §A.5):
+
+| Element | Max 4+ (Ryzom) | Max 3 (Snowballs) |
+| --- | --- | --- |
+| Vertex 0x0BE0 | pos + flags + adjacency tables 0x0406/0x0410/0x041a | **pos + flags only** |
+| Vector 0x0BCC | pos + flags + owner vert 0x0410 + patches 0x0406 | **pos + flags only** |
+| Edge 0x0BD1/0x0BD2 | count + one container per edge | **absent entirely** (0 of 96 zones) |
+| Patch 0x0BF4 | Type 0x0424 + NumVerts + V/Vec/Interior/Sm/Flags + Edge 0x042E | **no Type, no Edge indices**; NumVerts at 0x03e8 still present |
+
+Fix (library, reusable by zone/ig): treat adjacency and edge streams as **optional**; when edges or per-patch edge indices are missing, **`reconstructEdgesFromPatches`** rebuilds the modern-shaped edge table from each patch's V/Vec ring (`edge e = (V[e], Vec[2e], Vec[2e+1], V[(e+1)%n])`, undirected merge, `edge.Patches` lists every user). `exportZone`'s bind pass then runs unchanged. **96/96 snowballs zones export**; Ryzom ligo survey still decodes (optional path is a no-op when 0x0BD2 is present).
+
+Reference compare note: snowballs client data stores **`.zonel`** (post–zone-lighter), not raw `.zone`. Our exporter writes unlit `.zone` (v4 header byte); the 2001 `.zonel` is v3 + light influences — structural field compare / a zone_lighter pass is the T3 path, not whole-file bytes.
+
+## B. Max 3 ParamBlock2 parameter records — `CParamBlock2` 0x000a
+
+Modern ParamBlock2 params are chunk **0x000e** (15-byte header: id/type + 10 opaque + flag + payload). Max 3 stores the same semantics under chunk **0x000a** with an **11-byte** header (id/type + 6 opaque + flag + payload). Flag bits still use 0x40/0xc0 for constant; tabs still carry `u32 count` then per-element `(u8 flag + value)`; type enum is the same (`TYPE_FLOAT=0` … `TYPE_TEXMAP=0xf`, tab bit 0x800). Header magic is `0x0c1c` rather than modern `0x2328` — not gated. Decode is shared (`decodeParamRecord(hdrSize)`); raw chunks stay authoritative so T2 is unaffected. Validated on snowballs Standard/Blinn/maps blocks (colors, opacity, BOOL_TAB/TEXMAP_TAB/FLOAT_TAB map slots).
+
+## C. NeL Material script version 2
+
+Snowballs NeL materials are **script version 2, pblockCount 1**: ref 0 = Standard material, ref 1 = one NeL-flag PB2. The v14 multi-block table (nlbp/main/textures/slots) does not exist. `buildAMaterial` now routes `version < 14` through the Standard **delegate** via the existing `buildAStdMaterial` path (which itself benefits from §B). Result: snowball VB format 0x3 → **0x7** (UVs present); aim_sphere 559 verts matching the reference with material serial size equal (221 B); residual diffs are float noise / UVW non-planar / node-name casing (`pi_po_*_1` vs `PI_PO_*`).
+
+## D. Export surface status on Snowballs (this session)
+
+| Deliverable | Source | Status |
+| --- | --- | --- |
+| `.zone` (→ `.zonel` after lighter) | 96 `max/zones/*.max` | **96/96 export**; T3 vs `.zonel` pending lighter + version/era |
+| `.shape` | objects/sky/characters | **exports**; materials via v2→Standard; quality open (UVW types 1/2, node names, skinned gnu) |
+| `.skel` | `gnu-assigned.max` | **exports** (38 bones); size 7250 vs ref 6380 — hierarchy/LOD/era class; **gnu ear flip** known historical defect |
+| `.anim` | `.bip` takes under `characters/*/bip/` | **not yet** — keys live in Character Studio `.bip`, not in the figure `.max`; headless bip import is open work |
+| `.swt` | gnu appdata | not yet swept |
+| `.ig` | zone instance groups | not yet swept |
+| tiles / `.bank` / pacs | tilebank + land | post-export C++ (already headless) |
+
+## E. Handoff
+
+1. Wire a `snowballs_corpus.py` (or extend zone/shape drivers) over `~/snowballs_source` + `~/snowballs_reference` with explicit Max 3 / `.zonel` / `.bip` accounting.
+2. Character Studio `.bip` → biped keytrack apply (or bake) for the 17 snowballs takes; expect the **gnu ear** channel to differ from the 2003 ref (never fixed in-engine historically).
+3. UVW Map types 1 (cyl) / 2 (sphere) — aim/sky/igloo warnings; planar is done (§10z-douze).
+4. Zone T3: either run zone_lighter on our `.zone` and compare `.zonel`, or field-compare unlit structure.
+5. VS2008/x87 pass on snowballs once quality tiers exist (same `winebin` wrappers as the Ryzom gates).
+
 # 12. Rules for the implementing session
 
 

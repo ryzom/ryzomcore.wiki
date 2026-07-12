@@ -166,7 +166,7 @@ The original reader consumes `transitionType` **only when version == 4**, while 
 - **The original loader mis-reads its own v9 files**: it assigns `selLevel ← transitionType`'s bytes and leaves the final 4 bytes (the real `selLevel`) unconsumed — absorbed silently by chunk framing at `CloseChunk`. Both fields are UI state, so the bug is cosmetic in the original tool, but it means the original loader is **not** the authority on the trailer layout; the writer is.
 - Files written by genuinely old plugin builds (pre-v9 writers) may have shorter trailers than the current writer emits; the enclosing 0x08FD chunk length bounds the trailer either way.
 
-### A.5 PatchMesh chunk stream (CORPUS-VERIFIED decode, 2026-07-06)
+### A.5 PatchMesh chunk stream (CORPUS-VERIFIED decode, 2026-07-06; Max 3 fork 2026-07-12)
 
 The `<PatchMesh>` stream that follows the 0x08FD chunk is a flat chunk list (Max core PatchMesh serializer). Ids observed across the whole zone corpus, all decoded by `NELPATCH::decodePatchMesh`:
 
@@ -186,7 +186,9 @@ The `<PatchMesh>` stream that follows the 0x08FD chunk is a flat chunk list (Max
 0x0BB8, 0x0BB9, 0x0BFE, 0x0C12–0x0D7A, 0x3440   UI/aux state — preserved raw
 ```
 
-The sub-chunk sets are uniform corpus-wide (count-verified against the 0x0BD6-family counts on parse). The `<Mesh>` stream after it (ids 0x0906–0x2398 family) is the cached triangulation — pass-through raw; the zone exporter never reads it.
+The sub-chunk sets are uniform corpus-wide on the Max 4+ Ryzom ligo set (count-verified against the 0x0BD6-family counts on parse). The `<Mesh>` stream after it (ids 0x0906–0x2398 family) is the cached triangulation — pass-through raw; the zone exporter never reads it.
+
+**Max 3 fork (Scene 0x2004 — Snowballs 96/96 zones, 2026-07-12):** no `0x0BD1`/`0x0BD2` edges at all; vertex/vector containers carry only pos+flags (adjacency lists omitted); patch containers omit Type (`0x0424`) and Edge indices (`0x042E`). `decodePatchMesh` treats those as optional and **reconstructs** the edge table from each patch's V/Vec ring so `exportZone` bind pass sees a modern-shaped mesh. See pipeline_max_design §10z-snowballs.
 
 ---
 
