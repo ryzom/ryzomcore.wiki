@@ -2163,3 +2163,15 @@ The block-match test invalidates the earlier confidence claims. Facts that SURVI
 - Ruled out: displacement noise variants, heightfield params (600/5 vs 200/20), shadow camera grid (radius 2.5–20k × distance 25–100k; distance moves 25% of lumels, center 4% — real but insufficient), the 2002 oversampling raytracer, IG casters, compression generations, nel_patch_paint (its lights are viewport-preview only).
 
 Next avenues: hunt the 2001 NeL (nevrax.org web.archive, nel-0.4/0.5 release tarballs, ryzom.dev CDN) for the original land lighter; consider that the era tool may have used per-lumel light directions or an entirely different bake (the per-zone blobs suggest something spatially local); check snowballs-era build scripts in the 2001 snowballs source release if findable.
+
+## 10z-lighter BREAKTHROUGH (2026-07-13, late session): producer and sun found
+
+`ryzom/nel_cvs` on GitHub is the full archival NeL CVS (2001-04 onward) — this unblocked everything the partial Savannah mirror couldn't.
+
+**The producer**: `nel/tools/3d/landscape_builder/` (added 2001-10-19, "offline landscape process") — `zone_dependencies → zone_welder → zone_lighter` with `cfg/properties.cfg` (bank `bank/bank.bank` = the client bank name; `load_ig=1, shadow=1, softshadow=1, oversampling=0, sky_contribution=0`). The lighter is the 2001-10 zone_lighter, resurrected as **`zone_lighter_2001`** (commit f7a06ea0f).
+
+**The sun**: the refs were lit with the PRE-2001-10-26 direction, preserved as the commented-out line in that cfg: **`sun_direction = { -0.095, +1.0, -0.50 }`**. Proof: trimmed identity fit over 5 zones locks with **152,097 lumels (23% of mid-range) exactly on `ref = −N·D`**, converging **0.024°** from the literal (normalized (−0.08467, 0.89122, −0.44561)). |delta|≤3 jumps 4.2% → **25%** on 3_AK. The affine-signature analysis was the compass: our own clamped-lambert outputs regress to (slope 0.58, ambient 0.29) — the same signature the refs show — and the affine direction pointed at the old literal.
+
+**Method lesson recorded**: the earlier ~(−0.33, 0.43, −0.84) "identity" fit was a wrong-basin artifact (2k coincidental inliers); a correct basin announces itself with 75x more inliers. Always sanity-check inlier VOLUME, and always run the affine-signature comparison (fit `a + w·N` to both ref and own output — matching (slope, ambient) signatures with mismatched directions means wrong D, right model).
+
+**Remaining to byte-exact**: (1) normals — all ports run modern CLandscape tessellation; 2001 tessellation/refinement differs (75% of variance left is smooth normal-detail); consider porting era CLandscape bits or dumping era-tessellation normals. (2) The era lumel codec: 2001 `unpackLumelBlock` dequantizes with exact `/7` and `/5`; modern uses `>>8` LUT approximations (±1-2 per value) — decode refs (and pack outputs) with era tables for byte-exact gates. (3) shadow/softshadow detail (near-neutral on 3_AK). (4) rerun the sky decision against the correct-basin residuals (cfg says sky OFF, consistent so far).
