@@ -2090,7 +2090,12 @@ Data bodies match the Max-side float records (horizontal 10 floats/key, turn 13,
 
 **Linux `getCPUMask` crash — FIXED** (`nel/src/misc/p_thread.cpp`). `sched_getaffinity`/`pthread_getaffinity_np` were called with `sizeof(uint64)` instead of a real `cpu_set_t` (128+ bytes on modern glibc) — the documented "May cause a segmentation fault" path that killed `zone_lighter` immediately after bank load. Now uses `CPU_ZERO`/`CPU_ISSET` and never returns 0 (fallback mask `1`).
 
-**zone_lighter still SEGV** after the affinity fix (null+0x2d0 during/after bank + `addZone`). Unblocked path for geometry T3: `zone_dump` triangle-soup compare in `snowballs_corpus.py`. Sample of 20 zones: **same tri counts**, maxAbs vertex delta **~1.5–5 m** (not float noise) — real tessellation/transform residual to chase; not a dump-size mismatch.
+**zone_lighter SEGV — FIXED and verified** (2026-07-13). The remaining null+0x2d0 was `CPMainThread` never setting `_ThreadHandle`, so `CZoneLighter::light`'s main-thread `getCPUMask` called `pthread_getaffinity_np` on garbage (fixed in the same commit as the affinity width). Verified two ways: a direct main-thread get/set/restore affinity test against `libnelmisc`, and a full `zone_lighter` run on welded snowballs `3_AC.zone` (stock `zone_lighter.cfg` + `bank_name=snowballs.bank`, `load_ig=0`, empty `dependencies`) — completes in ~3.4s and writes a 138 KB `.zonel`.
+
+**Zone geometry T3 residual — DECOMPOSED** (2026-07-13). The ~1.5–5 m deltas were three separate things, none an exporter transform/edge-rebuild bug:
+- The refs are **post-weld**: `zone_welder` moved border verts by up to ~1.06 m. Replicating the weld pass (copy all raw zones to the output dir, then weld each — the welder resolves neighbors from the *output* path) collapses **26/96 zones to <2 cm** on control points and 18 more to <20 cm. `snowballs_corpus.py` T3 now welds first and classifies per zone (exact/near/residual/inch-scale/wild) via a field-level CZone reader (zone v3 refs: 7-byte `CBorderVertex` u16 records, patch v4, 5-byte era TileColors).
+- **21 zones are inch-authored**: bias ratio exactly ~39.37 (metres→inches). Config-stream author fields differ (XOR 0x9d: "mauduit" vs "nicolas") — a different artist with inch system units. The era plugin has no `GetMasterScale` conversion anywhere, so these `.max` cannot be the sources the 2003 build exported; source-archive drift, not a decode gap.
+- **31 zones drifted**: 22 sub-5 m (handle/vert edits after the build; e.g. 4_AC verts exact but a few cliff tangents differ metres) and 9 re-sculpted (~160–205 m, still best-matching their own zone name across the whole ref set).
 
 **UVW sphere:** aim_sphere without ApplyUVWMap = 559 verts (matches ref count, UV maxAbs~1); with `PMB_UVW_APPLY=cys` = 482 verts (wrong seam/dedup). Keep gated.
 
@@ -2098,8 +2103,8 @@ Data bodies match the Max-side float records (horizontal 10 floats/key, turn 13,
 
 ## G. Handoff
 
-1. Zone geom residual (meter-scale vertex deltas vs `.zonel` dumps) — edge rebuild vs world TM vs tess level.
-2. zone_lighter null-deref after bank (affinity fixed; next: TileBank path / landscape init).
+1. ~~Zone geom residual~~ decomposed 2026-07-13 (weld pass + inch-authored + drifted sources; see §F). Open remainder: replicate the exact original weld order/threshold if the 18 "near" zones should close, and decide policy for the 21 inch-scale sources (normalize on export vs exclude).
+2. ~~zone_lighter null-deref~~ fixed and verified 2026-07-13 (main-thread `_ThreadHandle`; full lighter run green — end-to-end lit-`.zonel` T3 is now unblocked).
 3. UVW sphere MapPoint + VB dedup to restore 559 verts with correct UVs.
 4. BIP size vs 2003 refs (optimize pass / track set); gnu ear.
 5. VS2008 snowballs corpus via winebin.
