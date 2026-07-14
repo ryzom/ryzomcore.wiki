@@ -85,11 +85,11 @@ Shape-process nodes add:
 | `nel_lod_dist_max`, `nel_lod_blend_length` | float | LOD slot appdata (defaults 1000 / 0) |
 | `nel_lod_blend_in/out`, `nel_lod_coarse_mesh` | bool | LOD slot flags (present when set) |
 | `nel_lod_mrm` + `nel_mrm_nlods/divisor/skin_reduction/dist_finest/dist_middle/dist_coarsest` | bool + ints/floats | MRM build parameters (appdata) |
-| `nel_lod_count`, `nel_lod_name_<i>`, `nel_lod_dynamic_mesh` | int/string/bool | Multi-lod parent slot list (import staged; not yet assembled) |
-| `nel_lod_slave` | bool | Node is another node's LOD slave (mesh built in the PARENT's material context) |
+| `nel_lod_count`, `nel_lod_name_<i>`, `nel_lod_dynamic_mesh` | int/string/bool | Multi-lod parent slot list — the importer assembles the `CMeshMultiLod` from these: LOD 0 = this node's mesh, LOD 1..count resolved by node name (case-insensitive); each slot's DistMax/BlendLength/flags/MRM come from that slot node's own `nel_lod_*`/`nel_mrm_*` keys; `StaticLod` = NOT `nel_lod_dynamic_mesh` |
+| `nel_lod_slave` | bool | Node is another node's LOD slave (mesh built in the PARENT's material context; produces no standalone `.shape`) |
 | `nel_animated_materials`, `nel_auto_anim` | bool | `setAnimatedMaterial` names / `setAutoAnim` replay |
 | `nel_has_morpher`, `nel_bs_names`, `nel_bs_factors` | bool + arrays | Morpher channel defaults (`BSNames`/`DefaultBSFactors`) |
-| `nel_skip_class` | string | Node class the glTF mesh path can't carry yet (water/flare/remanence/wavemaker/skinned/mesh-eval) |
+| `nel_skip_class` | string | Node class the glTF mesh path can't carry yet (water/flare/remanence/wavemaker/skinned/material/encode/mesh-eval). A meshless slot node with `mesh-eval` (or an unselected node) just drops its multilod slot — direct parity; any other class on a slot stages the whole multilod out. A multilod PARENT keeps its `nel_shape` even when its own mesh is missing (the direct route still exports from the surviving slave slots) |
 | `nel_mapext`, `nel_lightmap`, `nel_interface` | bool | Harness bucket tags (Map Extender UVs, LightMap-shader materials, interface weld applied) |
 
 ## Per-mesh / per-primitive (max2gltf)
