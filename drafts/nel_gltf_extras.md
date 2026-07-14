@@ -162,6 +162,20 @@ Dual representation, the same rule as animation tracks:
 Ligo brick igs (`zonematerial-*`/`zonetransition-*` sources) stay direct-route with the rest of
 the zone pipeline (plan non-goal).
 
+## Animations (max2gltf)
+
+Dual representation — the blob first, sampled interop channels as a later additive tier:
+
+- **`asset.extras.nel_anim`** (`{name, data}`): the exact `CAnimation::serial` stream (hex) as
+  built by the anim process's whole-file flow — `pipeline_max_export_anim`'s $Bip01-first +
+  `EXPORT_NODE_ANIMATION` selection, biped COM decode and track build compiled into the writer
+  (`pmbExportAnimForGltf`, guarded main). `name` is the lowercased `.max` stem; `mesh_export`
+  re-emits `<name>.anim` from the blob (`--anim-dst`), byte-identical to the direct route
+  (gated in `pipeline_max_gltf_corpus` over the 4524-file anim corpus unioned into the sweep).
+- Standard glTF animation channels (sampled curves for Blender authoring) are NOT emitted yet;
+  when they land they are a lossy interop view — Blender edits invalidate the blob (documented,
+  detectable), per the plan's dual-representation rule.
+
 # Reader semantics
 
 Consumer code should read extras and **prefer them over the standard fields when both are present and the extras form a complete set**:
