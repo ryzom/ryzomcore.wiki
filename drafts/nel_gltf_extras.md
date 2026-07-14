@@ -58,6 +58,104 @@ Written by `pipeline_max_export_skel --gltf …`; read by `mesh_utils`'s `export
 
 Standard glTF has no concept of either — they're NeL-runtime-specific and would be silently lost by a round-trip through a stock glTF pipeline. Preserving them in extras is what makes the mesh_export roundtrip carry a full skeleton.
 
+# max2gltf whole-file extras (2026-07-14, stage 1)
+
+`pipeline_max_export_gltf` (max2gltf, see [max2gltf plan](./max2gltf_plan)) writes one glTF per
+`.max` with the full node hierarchy and the evaluated shape-process meshes. Its extras are read
+by `mesh_utils/gltf_nel_scene.cpp` — **directly from the glTF JSON, never through assimp** —
+and reconstruct the exact pre-build state (`CMeshBuild`/`CMeshBaseBuild`/`CMaterial`), so the
+replayed NL3D build yields a **byte-identical .shape** on the same host (gated by ctest
+`pipeline_max_gltf_corpus`). The exact-tier import triggers on `asset.extras.nel_source`
+(the source `.max` basename); `--no-nel-extras` forces the generic assimp route.
+
+## Per-node (max2gltf)
+
+Every scene node carries the bit-exact TRS set above (`nel_t*/r*/s*` — values identical to the
+standard `translation`/`rotation`/`scale` fields, from `decompMatrix(getLocalMatrix)`).
+Shape-process nodes add:
+
+| Key | Type | Meaning |
+|---|---|---|
+| `nel_shape` | bool | The direct route would export this node as a `.shape` |
+| `nel_shape_name` | string | Output basename (lowercased node name) |
+| `nel_coarse` | bool | Routes to the with-coarse-mesh output directory |
+| `nel_cast_shadows`, `nel_rcv_shadows` | bool | `CMeshBaseBuild` shadow flags (node render-control dword) |
+| `nel_lighting_local_atten` | bool | `UseLightingLocalAttenuation` |
+| `nel_collision_mesh_gen` | int | `TCameraCollisionGenerate` |
+| `nel_lod_dist_max`, `nel_lod_blend_length` | float | LOD slot appdata (defaults 1000 / 0) |
+| `nel_lod_blend_in/out`, `nel_lod_coarse_mesh` | bool | LOD slot flags (present when set) |
+| `nel_lod_mrm` + `nel_mrm_nlods/divisor/skin_reduction/dist_finest/dist_middle/dist_coarsest` | bool + ints/floats | MRM build parameters (appdata) |
+| `nel_lod_count`, `nel_lod_name_<i>`, `nel_lod_dynamic_mesh` | int/string/bool | Multi-lod parent slot list (import staged; not yet assembled) |
+| `nel_lod_slave` | bool | Node is another node's LOD slave (mesh built in the PARENT's material context) |
+| `nel_animated_materials`, `nel_auto_anim` | bool | `setAnimatedMaterial` names / `setAutoAnim` replay |
+| `nel_has_morpher`, `nel_bs_names`, `nel_bs_factors` | bool + arrays | Morpher channel defaults (`BSNames`/`DefaultBSFactors`) |
+| `nel_skip_class` | string | Node class the glTF mesh path can't carry yet (water/flare/remanence/wavemaker/skinned/mesh-eval) |
+| `nel_mapext`, `nel_lightmap`, `nel_interface` | bool | Harness bucket tags (Map Extender UVs, LightMap-shader materials, interface weld applied) |
+
+## Per-mesh / per-primitive (max2gltf)
+
+`CMeshGeom::build`'s VB dedups corners on **(original vertex id, attributes)** in **global face
+order**, and its bbox spans the **full original vertex array** — the extras carry exactly those
+three things the standard primitives lose:
+
+| Key | Where | Type | Meaning |
+|---|---|---|---|
+| `nel_vertices` | mesh | accessor (VEC3 float) | The full original `CMeshBuild::Vertices`, verbatim (unreferenced verts included — the bbox spans them) |
+| `nel_vertex_flags` | mesh | int | `CMeshBuild::VertexFlags` |
+| `nel_uv_routing` | mesh | array[8] int | `CMeshBuild::UVRouting` |
+| `nel_uv_stages` | mesh | array int | NeL UV stage per consecutive `TEXCOORD_<i>` set (sparse stage usage) |
+| `nel_materials` | mesh | array int | glTF material index per local material id (`CMeshBaseBuild::Materials` order, unreferenced materials included — `optimizeMaterialUsage` runs after the build) |
+| `nel_iface_counts/_pos/_norm/_links` | mesh | array + accessors | Interface-weld polygons + per-vertex weld links (`Interfaces`/`InterfaceLinks`/`InterfaceVertexFlag`) |
+| `nel_material_id` | primitive | int | Local material id of this primitive's faces |
+| `nel_vertex_ids` | primitive | accessor (u32) | Original `CCorner::Vertex` per glTF vertex (the dedup key half the standard attributes lose) |
+| `nel_faces` | primitive | accessor (u32/tri) | Original GLOBAL face index per triangle (VB order + rdrpass fill order) |
+| `nel_smgroups` | primitive | accessor (u32/tri) | `CFace::SmoothGroup` per triangle |
+
+Primitive corners are deduped with the same key `CCornerTmp::operator<` uses under the build's
+vertex flags; UVW `W` components must be zero at this stage (asserted by the writer; `TEXCOORD`
+stays VEC2) and `NumCoords` must be 2.
+
+## Per-material (max2gltf)
+
+Standard glTF carries a PBR interop view (baseColorFactor/-Texture from the diffuse + slot-0
+texture, alphaMode, doubleSided). The `nel_*` extras carry the semantic field set of the built
+export `CMaterial`; the reader reconstructs through the same public setter sequence the
+exporter's material builder used and **verifies the reconstructed `_Flags` dword against
+`nel_flags`** — a codec gap fails loudly instead of shipping a silently-different material.
+Keys (see `nel_gltf/gltf_material.cpp`, schema version `nel_mtl: 1`): `nel_flags`,
+`nel_lighted`, `nel_shader`, `nel_blend`, `nel_src_blend`, `nel_dst_blend`, `nel_alpha_test`,
+`nel_alpha_test_thr`, `nel_zwrite`, `nel_zfunc`, `nel_zbias`, `nel_color/emissive/ambient/
+diffuse/specular` (hex `rrggbbaa`; diffuse alpha = opacity), `nel_shininess`,
+`nel_double_sided`, `nel_lighted_vcolor`, `nel_stained_glass`, and per stage `i`:
+`nel_tex<i>_class` (`file`/`multi`/`cube`) + `file`/`files`/`sel`/`degrade` +
+`upload/wrap_s/wrap_t/min_filter/mag_filter/gray_alpha` (ITexture base; cube inner texture
+under `nel_tex<i>_cube_*`), `nel_tex<i>_gen`/`gen_mode` (TexCoordGen), `nel_tex<i>_env`
+(canonical 32-bit CTexEnv pack — bitfield order defined in the codec, not compiler layout) +
+`env_color`, `nel_tex<i>_addr` (texture-addressing mode), and `nel_tex<i>_usermat` (16 floats,
+artist-visible) + `nel_tex<i>_usermat_blob` (exact `CMatrix::serial` stream hex — StateBit-
+conditional layout; the blob is authoritative, the floats are the view — same dual-
+representation rule as animation tracks).
+
+Materials are never lightmapped at this stage (1_export is unmapped; the standalone lightmapper
+adds `_LightMaps` downstream) — the codec refuses materials carrying lightmaps.
+
+## Instance groups (max2gltf)
+
+Dual representation, the same rule as animation tracks:
+
+- **`nel_ig_name`** (per node, string): the node's `NEL3D_APPDATA_IGNAME` appdata — the
+  artist-visible IG membership tag (the node's TRS is its placement).
+- **`asset.extras.nel_igs`** (array of `{name, data}`): per distinct ig name, the exact
+  `CInstanceGroup::serial` stream (hex) as built by the ig process's full flow —
+  `pipeline_max_export_ig`'s selection/XRef/clusterize/light code compiled into the writer
+  (`pmbExportIgsForGltf`, guarded main). `mesh_export` re-emits `<name>.ig` from the blob
+  (`--ig-dst`), byte-identical to the direct route (gated in `pipeline_max_gltf_corpus`).
+  Editing instance placements in Blender does NOT update the blob yet — rebuilding an edited
+  ig from the structural tags is future work; the blob is authoritative until then.
+
+Ligo brick igs (`zonematerial-*`/`zonetransition-*` sources) stay direct-route with the rest of
+the zone pipeline (plan non-goal).
+
 # Reader semantics
 
 Consumer code should read extras and **prefer them over the standard fields when both are present and the extras form a complete set**:
