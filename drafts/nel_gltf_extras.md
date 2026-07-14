@@ -217,8 +217,22 @@ Dual representation — the blob first, sampled interop channels as a later addi
   glTF name matches the track prefix (rig rest poses landed with the skins tier; `_Second`
   names match). Rotation samples are hemisphere-aligned so viewer slerp never takes the long
   way. This is a lossy interop VIEW — DCC edits do not flow back; the blob stays
-  authoritative. Non-TRS tracks (materials, morph factors, note tracks, camera) are not
-  sampled yet. Ctest `pipeline_max_gltf_anim_channels`.
+  authoritative. Bare track names ("pos", not "Node.pos" — the Ryzom per-node convention for
+  the selection root) map to the empty-prefix selection node reported by the anim flow.
+  Non-TRS tracks (materials, note tracks, camera) are not sampled yet. Ctest
+  `pipeline_max_gltf_anim_channels`.
+
+## Standard morph targets (max2gltf viewing tier)
+
+Meshes with MRM morph targets additionally emit per-primitive glTF `targets` (POSITION deltas
+per original vertex id — float-exact against `nel_bs_<i>_vertices` − `nel_vertices` — plus
+NORMAL deltas from the first-occurrence corner; per-corner target normals collapse to
+per-vertex, the `nel_bs_*` corner streams stay authoritative), `mesh.weights` defaults (NeL
+percents / 100) and the Blender-convention `extras.targetNames` (= `nel_bs_names`). Morph
+factor tracks (`<node>.<target>MorphFactor`, or bare for the selection root) sample into
+"weights" animation channels — no shipped corpus animation carries them (facial emotes are
+bone-driven; the visage morphs are character-customization sliders), so that path is exercised
+by future content, not the corpus. Ctest `pipeline_max_gltf_morph_targets`.
 
 ## glTF skins (max2gltf viewing tier)
 
