@@ -49,7 +49,7 @@ For every corpus file and every asset class: export via the direct route AND via
 
 # Sequencing
 
-1. **max2gltf: static meshes + materials + node hierarchy + IG placement**, differential-gated against the shape/ig corpora. (Largest asset volume, no open questions.) — **DONE 2026-07-14** (design doc §13-gltf): full corpus differential green, every co-produced .shape (2230) and .ig byte-identical; ctest `pipeline_max_gltf_corpus`. Staged import skips: multilod assembly, MRM morph targets.
+1. **max2gltf: static meshes + materials + node hierarchy + IG placement**, differential-gated against the shape/ig corpora. (Largest asset volume, no open questions.) — **DONE 2026-07-14** (design doc §13-gltf): full corpus differential green, every co-produced .shape (2231) and .ig (623) byte-identical; ctest `pipeline_max_gltf_corpus`. Staged import skips: multilod assembly, MRM morph targets.
 2. **Skinned meshes** (skeletons already done) — skel/shape gates.
 3. **Animations**: sampled tier + `nel_*` track blob; anim corpus gate on the blob path, tolerance tier on the sampled path.
 4. **`.lmscene` emission from the assimp route** — closes lightmapper producer (c) (§11-lm).
