@@ -262,6 +262,29 @@ pose them — an interop VIEW; the exact tier reconstructs from `nel_skin_*` onl
 Editing weights/skeleton in a DCC does NOT update `nel_skin_*` — the extras stay authoritative
 for the exact tier (same dual-representation rule as everything else).
 
+## Structural special shapes (water / remanence / flare)
+
+Full parity: every field the class builders set rides as artist-visible extras
+(`gltf_special_shape.cpp`), and the reader reconstructs the shape through the same setter
+sequence, serializing with the direct exporter's patches (CWaterShape v7→v4 + truncation).
+**Completeness is enforced by construction**: the writer rebuilds the shape from its own
+extras and byte-compares against the directly-built serialization before dropping the opaque
+blob; a mismatch warns and falls back to `nel_shape_blob` (which the reader still emits
+verbatim when present — never silent loss). `nel_shape_class` selects the codec.
+
+- **Water** (`nel_water_*`): `env` / `env_under` (1 file, or 2 = day/night `CTextureBlend`),
+  `displace_file`/`bump_file` + per-map `scale_u/v` + `speed_u/v`, optional `color_file` +
+  `color_mat` (6 floats), `poly` (2D convex hull, x/y pairs), `height_factor`, `pool_id`,
+  `transition_ratio`, `splash`, `scene_env_above/under`, `def_pos/scale/rot`.
+- **Remanence** (`nel_rem_*`): `num_slices`, `slice_time`, `rollup_ratio`, `texture_shifting`,
+  `material` (nested object, the standard nel_* material codec — flag-dword verified),
+  `corners` (x/y/z triplets), optional `anim_material`, `def_pos/scale/rot`.
+- **Flare** (`nel_flare_*`): `color`/`dazzle_color` (hex rrggbbaa), `persistence`, `spacing`,
+  `attenuable` + `atten_range`, `first_keep_size`, `dazzle_atten_range`, `max_view_dist` +
+  `_ratio`, `infinite_dist`, `scale_disappear`/`size_disappear`/`angle_disappear`, `look_at`,
+  optional `occlusion_mesh` + `occlusion_inherit_scale_rot`, per-slot arrays `sizes`/`rel_pos`/
+  `textures` (10 slots, empty string = unused), `def_pos`.
+
 # Reader semantics
 
 Consumer code should read extras and **prefer them over the standard fields when both are present and the extras form a complete set**:
