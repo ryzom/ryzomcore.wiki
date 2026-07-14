@@ -211,9 +211,14 @@ Dual representation — the blob first, sampled interop channels as a later addi
   (`pmbExportAnimForGltf`, guarded main). `name` is the lowercased `.max` stem; `mesh_export`
   re-emits `<name>.anim` from the blob (`--anim-dst`), byte-identical to the direct route
   (gated in `pipeline_max_gltf_corpus` over the 4524-file anim corpus unioned into the sweep).
-- Standard glTF animation channels (sampled curves for Blender authoring) are NOT emitted yet;
-  when they land they are a lossy interop view — Blender edits invalidate the blob (documented,
-  detectable), per the plan's dual-representation rule.
+- **Standard glTF animation channels** (sampled viewing tier, 2026-07-14): the blob is
+  deserialized back into a `CAnimation` in the writer and every `<node>.pos/rotquat/scale`
+  track is LINEAR-sampled at 30 fps into `animations[0]` channels targeting the node whose
+  glTF name matches the track prefix (rig rest poses landed with the skins tier; `_Second`
+  names match). Rotation samples are hemisphere-aligned so viewer slerp never takes the long
+  way. This is a lossy interop VIEW — DCC edits do not flow back; the blob stays
+  authoritative. Non-TRS tracks (materials, morph factors, note tracks, camera) are not
+  sampled yet. Ctest `pipeline_max_gltf_anim_channels`.
 
 ## glTF skins (max2gltf viewing tier)
 
