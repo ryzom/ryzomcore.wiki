@@ -262,6 +262,15 @@ pose them — an interop VIEW; the exact tier reconstructs from `nel_skin_*` onl
 Editing weights/skeleton in a DCC does NOT update `nel_skin_*` — the extras stay authoritative
 for the exact tier (same dual-representation rule as everything else).
 
+## Single-output process blobs (max2gltf)
+
+`asset.extras.nel_swt` / `asset.extras.nel_pacs_prim` (`{name, data}`): the skeleton-weight
+(`.swt`) and PACS-primitives (`.pacs_prim` XML) whole-file outputs, bytes verbatim. The flows
+are SHARED with the standalone tools (`PMB_SWT_NO_MAIN` / `PMB_PACS_PRIM_NO_MAIN` guard the
+mains, which now delegate to the same function) — the blob and the tool's file cannot drift.
+`mesh_export` re-emits `<name>.swt` / `<name>.pacs_prim` next to the shapes; gated in
+`pipeline_max_gltf_corpus` (swt + pacs_prim source sets unioned into the sweep).
+
 ## Structural special shapes (water / remanence / flare)
 
 Full parity: every field the class builders set rides as artist-visible extras
