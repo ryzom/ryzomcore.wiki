@@ -1,6 +1,6 @@
 ---
 title: Max → glTF/Blend Conversion and Assimp-Route Parity — Plan
-description: Whole-max-file conversion to glTF (and .blend via Blender import), plus expanding the assimp exporter to match the direct-from-max route's coverage and fidelity — differential-gated against the existing corpus
+description: Whole-max-file conversion to glTF, plus expanding the assimp exporter to match the direct-from-max route's coverage and fidelity — differential-gated against the existing corpus
 published: true
 date: 2026-07-14T00:00:00.000Z
 tags:
@@ -10,7 +10,7 @@ dateCreated: 2026-07-14T00:00:00.000Z
 
 Plan agreed 2026-07-14 (Kaetemi). Two deliverables, one architecture:
 
-1. **max2gltf**: whole-`.max`-file conversion to glTF 2.0 with `nel_*` extras, as a new `pipeline_max_export_gltf` tool. **max2blend is a derivative, not a sibling**: `.blend` is not writable externally in practice, so the .blend deliverable is a headless `blender --background --python` pass that imports our glTF (optionally interpreting `nel_*` extras into Blender-native constructs) and saves. Build glTF once, get both targets.
+1. **max2gltf**: whole-`.max`-file conversion to glTF 2.0 with `nel_*` extras, as a new `pipeline_max_export_gltf` tool. ~~max2blend~~ **DROPPED 2026-07-14**: the .gltf is the deliverable — importing it into Blender (extras arrive as custom properties automatically) is easy enough for the user; no headless post-pass tooling needed.
 2. **Assimp-route parity**: expand `mesh_export`/`mesh_utils` until, for every asset class the direct route exports, `max → glTF → assimp route → artifact` matches `max → direct route → artifact` under the existing corpus comparators.
 
 # Why
@@ -34,7 +34,7 @@ Plan agreed 2026-07-14 (Kaetemi). Two deliverables, one architecture:
 | Skinning | glTF skins (NeL's 4-weight limit fits) | lossless |
 | Skeletons | done today (extras TRS) | lossless (proven) |
 | Animations | sampled curves for interop **plus** exact NeL track data as an extras blob | dual: sampled view lossy, blob lossless; Blender edits invalidate the blob (documented, detectable) |
-| PatchMesh (zones, patch props) | **stays direct-route** (optionally opaque extras blob + tessellated viewing proxy later) | out of scope for parity |
+| PatchMesh (zones, patch props) | ligo outputs as `nel_zones` blob + tessellated `nel_proxy` viewing meshes (decision 2026-07-14; zone BUILD pipeline unchanged) | blob lossless, proxy baked |
 | Appdata (LOD, collision, SWT, lightmap params) | `nel_*` extras per node/material | lossless |
 
 Animation is the honest problem case: glTF has no Bezier/TCB keys, and the tangent semantics were hard-won (anim-export corpus). Sampled curves serve Blender authoring; the extras blob serves corpus round-tripping. Zones stay native — with the improvised ligo heightmap the zone sources are a direct-route concern regardless (see §10z-ring).
@@ -53,8 +53,26 @@ For every corpus file and every asset class: export via the direct route AND via
 2. **Skinned meshes** (skeletons already done) — skel/shape gates. — **DONE 2026-07-14** (design doc §13-gltf): Physique + MRM morph targets carried (`nel_skin_*`, `nel_bs_*`); 3301 shapes + 623 igs byte-identical; direct-only = water/remanence/flare only. glTF-skins interop view (JOINTS_0/skin/IBMs for Blender) still queued — the exact tier doesn't need it.
 3. **Animations**: sampled tier + `nel_*` track blob; anim corpus gate on the blob path, tolerance tier on the sampled path. — **BLOB TIER DONE 2026-07-14** (design doc §13-gltf): `asset.extras.nel_anim` carries the exact `CAnimation` stream; 5045 anims byte-identical over the unioned 4524-file anim corpus; caught + fixed an NL3D uninitialized-range serialization bug that made even the direct exporter byte-nondeterministic. Sampled interop channels still queued (lossy view; blob authoritative).
 4. **`.lmscene` emission from the assimp route** — closes lightmapper producer (c) (§11-lm).
-5. **Blender post-pass** (`max2blend`): headless import + save, plus optional bpy interpretation of extras; visual spot-checks, not gated.
-6. Later/optional: PatchMesh extras blob + viewing proxy; particle systems and the other `assimp_shape.cpp` TODO classes as needed. — **water/remanence/flare DONE 2026-07-14** as exact per-node `nel_shape_blob` (structural extras later as needed): final sweep 29910 shapes + 625 igs + 5045 anims byte-identical, **0 direct-only / 0 via-only — total co-production**.
+5. ~~Blender post-pass (`max2blend`)~~ — **DROPPED 2026-07-14** (user imports the .gltf directly; visual spot-checks stay a good idea, just not a tool).
+6. Later/optional: particle systems and the other `assimp_shape.cpp` TODO classes as needed. — **water/remanence/flare DONE 2026-07-14** as exact per-node `nel_shape_blob` (structural extras later as needed). — **Ligo zones DONE 2026-07-14** as `nel_zones` blob + tessellated `nel_proxy` viewing meshes: final sweep 29910 shapes + 625 igs + 5045 anims + 2640 zone files byte-identical, **0 direct-only / 0 via-only — total co-production**.
+
+# Decisions 2026-07-14 (Kaetemi): zones + materials sidecar
+
+- **Zones ride the glTF after all — as blob + baked proxy** (supersedes the "stays direct-route"
+  non-goal below for the *container*; the zone build pipeline itself is unchanged). The goal is
+  the option to swap every .max asset to a .gltf asset with zero fidelity loss: `nel_*` custom
+  data carries authoring truth, baked tessellated proxies give any glTF consumer something to
+  render. Accepted limit: importing a zone proxy through the no-nel-extras emulation route (the
+  "new artist in an unknown tool" case) yields only a plain mesh — patch landscape is not
+  expressible in foreign tools, and materials on that route are likewise
+  visualizable-but-broken.
+- **Materials for the assimp route use a glTF SIDECAR, not a new metadata format**: a
+  materials-only .gltf (valid glTF — no nodes needed) carrying the same `nel_*` material extras
+  + PBR interop view, edited by the future material editor, resolved by material NAME against
+  whatever model file the artist provided (aiProcess zero preserves source names; unnamed
+  materials warn + fall back to `assimp_material` conversion — never positional binding). Same
+  codec as the whole-file route (flag-dword verified), previewable in any glTF viewer; support
+  both per-asset and shared material-library sidecars via an explicit `--materials` flag.
 
 # Non-goals
 

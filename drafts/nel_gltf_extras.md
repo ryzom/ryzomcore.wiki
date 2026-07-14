@@ -163,6 +163,23 @@ Dual representation, the same rule as animation tracks:
 Ligo brick igs (`zonematerial-*`/`zonetransition-*` sources) stay direct-route with the rest of
 the zone pipeline (plan non-goal).
 
+## Ligo zones (max2gltf)
+
+PatchMesh has no faithful glTF form — dual representation, blob + baked viewing proxy:
+
+- **`asset.extras.nel_zones`** (array of `{name, data}`): every file the NeLLigoExportZone flow
+  produces (`zones/<name>.zone`, `zoneligos/<name>.ligozone` — the name carries the subdir),
+  bytes verbatim as `pipeline_max_export_zone` writes them (`pmbExportZonesForGltf`, guarded
+  main; per-ecosystem `--zone-bank`). `mesh_export --zone-dst` re-emits the tree byte-identical
+  (gated in `pipeline_max_gltf_corpus` over the ligo zone corpus).
+- **`nel_proxy`** (per node, bool): a tessellated viewing mesh of the AUTHORED patches
+  (bicubic bezier eval at 2× tile density, world space, root-level identity node named
+  `<rpo-node>.zoneproxy`) — any glTF consumer renders the brick; the exact-tier importer
+  ignores these nodes (no `nel_shape`). `nel_proxy_frozen` marks the neighbor-reference
+  context bricks so viewers can dim them. Editing the proxy does NOT edit the zone — the blob
+  is authoritative (importing a proxy through the no-nel-extras emulation route just yields a
+  plain static mesh, which is the honest limit of foreign-tool authoring for patch landscape).
+
 ## Animations (max2gltf)
 
 Dual representation — the blob first, sampled interop channels as a later additive tier:
