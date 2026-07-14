@@ -78,6 +78,7 @@ Shape-process nodes add:
 |---|---|---|
 | `nel_shape` | bool | The direct route would export this node as a `.shape` |
 | `nel_shape_name` | string | Output basename (lowercased node name) |
+| `nel_shape_class`, `nel_shape_blob` | string + hex | Special IShape classes (water/remanence/flare): the exact serialized `.shape` stream (version-patched), built by the same class builders the direct route uses. The importer emits it verbatim — dual representation; structural extras when Blender authoring needs them |
 | `nel_coarse` | bool | Routes to the with-coarse-mesh output directory |
 | `nel_cast_shadows`, `nel_rcv_shadows` | bool | `CMeshBaseBuild` shadow flags (node render-control dword) |
 | `nel_lighting_local_atten` | bool | `UseLightingLocalAttenuation` |
@@ -89,7 +90,7 @@ Shape-process nodes add:
 | `nel_lod_slave` | bool | Node is another node's LOD slave (mesh built in the PARENT's material context; produces no standalone `.shape`) |
 | `nel_animated_materials`, `nel_auto_anim` | bool | `setAnimatedMaterial` names / `setAutoAnim` replay |
 | `nel_has_morpher`, `nel_bs_names`, `nel_bs_factors` | bool + arrays | Morpher channel defaults (`BSNames`/`DefaultBSFactors`) |
-| `nel_skip_class` | string | Node class the glTF mesh path can't carry yet (water/flare/remanence/wavemaker/skinned-skin/skinned-physique/material/encode/mesh-eval). A meshless slot node with `mesh-eval` or `skinned-physique` (or an unselected node) just drops its multilod slot — direct parity; any other class on a slot stages the whole multilod out. A multilod PARENT keeps its `nel_shape` even when its own mesh is missing (the direct route still exports from the surviving slave slots) — except after a failed Physique decode, which kills the whole shape on the direct route too |
+| `nel_skip_class` | string | Node the glTF carries nothing for, bucketed like the direct route's skips: builder-NULL water/flare/remanence (the direct route skips the same nodes), wavemaker, skinned-skin, skinned-physique, material/encode/shape-serial, mesh-eval. A meshless slot node with `mesh-eval` or `skinned-physique` (or an unselected node) just drops its multilod slot — direct parity; any other class on a slot stages the whole multilod out. A multilod PARENT keeps its `nel_shape` even when its own mesh is missing (the direct route still exports from the surviving slave slots) — except after a failed Physique decode, which kills the whole shape on the direct route too |
 | `nel_mapext`, `nel_lightmap`, `nel_interface` | bool | Harness bucket tags (Map Extender UVs, LightMap-shader materials, interface weld applied) |
 
 ## Per-mesh / per-primitive (max2gltf)

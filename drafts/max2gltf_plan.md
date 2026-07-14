@@ -54,7 +54,7 @@ For every corpus file and every asset class: export via the direct route AND via
 3. **Animations**: sampled tier + `nel_*` track blob; anim corpus gate on the blob path, tolerance tier on the sampled path. — **BLOB TIER DONE 2026-07-14** (design doc §13-gltf): `asset.extras.nel_anim` carries the exact `CAnimation` stream; 5045 anims byte-identical over the unioned 4524-file anim corpus; caught + fixed an NL3D uninitialized-range serialization bug that made even the direct exporter byte-nondeterministic. Sampled interop channels still queued (lossy view; blob authoritative).
 4. **`.lmscene` emission from the assimp route** — closes lightmapper producer (c) (§11-lm).
 5. **Blender post-pass** (`max2blend`): headless import + save, plus optional bpy interpretation of extras; visual spot-checks, not gated.
-6. Later/optional: PatchMesh extras blob + viewing proxy; particle systems and the other `assimp_shape.cpp` TODO classes as needed.
+6. Later/optional: PatchMesh extras blob + viewing proxy; particle systems and the other `assimp_shape.cpp` TODO classes as needed. — **water/remanence/flare DONE 2026-07-14** as exact per-node `nel_shape_blob` (structural extras later as needed): final sweep 29910 shapes + 625 igs + 5045 anims byte-identical, **0 direct-only / 0 via-only — total co-production**.
 
 # Non-goals
 
