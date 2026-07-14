@@ -146,6 +146,27 @@ representation rule as animation tracks).
 Materials are never lightmapped at this stage (1_export is unmapped; the standalone lightmapper
 adds `_LightMaps` downstream) — the codec refuses materials carrying lightmaps.
 
+### Materials sidecar (assimp route, `mesh_export --materials`)
+
+The same per-material extras also travel in a **materials-only .gltf sidecar** (valid glTF:
+`asset` + `materials` array, no nodes/meshes needed — decision 2026-07-14, no new metadata
+format) for artist-provided model files on the assimp route. `mesh_export --materials
+<sidecar.gltf>` (repeatable: shared library first, per-asset second; later files override
+earlier ones by name) binds sidecar entries to scene materials **by material NAME, never
+positionally** (aiProcess stays zero, so assimp preserves source names). Semantics
+(`mesh_utils/material_sidecar.cpp`, tested by ctest `pipeline_max_materials_sidecar`):
+
+- named scene material with a sidecar entry → the exact reconstructed `CMaterial`
+  (flag-dword-verified by the codec), overriding scene-meta materials with a warning;
+- named scene material without an entry → warning + fallback to `assimp_material` conversion;
+- unnamed materials → warning + fallback (they can never bind);
+- sidecar entries without `nel_*` extras or without a name → warned and ignored; a codec
+  reconstruction failure (missing keys, `nel_flags` mismatch) fails the export — a corrupt or
+  outdated sidecar never silently ships different materials;
+- unused sidecar entries are fine (shared material libraries are expected to over-cover);
+- a nel-extras (max2gltf) input ignores `--materials` with a warning — its materials ride
+  in-file and are byte-gated.
+
 ## Instance groups (max2gltf)
 
 Dual representation, the same rule as animation tracks:

@@ -73,6 +73,12 @@ For every corpus file and every asset class: export via the direct route AND via
   materials warn + fall back to `assimp_material` conversion — never positional binding). Same
   codec as the whole-file route (flag-dword verified), previewable in any glTF viewer; support
   both per-asset and shared material-library sidecars via an explicit `--materials` flag.
+  — **Loader DONE 2026-07-14** (`mesh_utils/material_sidecar.cpp`, `mesh_export --materials`,
+  repeatable with later-overrides-earlier stacking; behaviors gated by ctest
+  `pipeline_max_materials_sidecar` — bind-all/fallback/partial/tamper-fails/stacking/
+  exact-route-ignores; schema section in [NeL-Specific glTF Extras](./nel_gltf_extras)). The
+  writer side stays with the future material editor (any max2gltf .gltf's materials array
+  already IS a valid sidecar).
 
 # Non-goals
 
