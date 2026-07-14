@@ -89,7 +89,7 @@ Shape-process nodes add:
 | `nel_lod_slave` | bool | Node is another node's LOD slave (mesh built in the PARENT's material context; produces no standalone `.shape`) |
 | `nel_animated_materials`, `nel_auto_anim` | bool | `setAnimatedMaterial` names / `setAutoAnim` replay |
 | `nel_has_morpher`, `nel_bs_names`, `nel_bs_factors` | bool + arrays | Morpher channel defaults (`BSNames`/`DefaultBSFactors`) |
-| `nel_skip_class` | string | Node class the glTF mesh path can't carry yet (water/flare/remanence/wavemaker/skinned/material/encode/mesh-eval). A meshless slot node with `mesh-eval` (or an unselected node) just drops its multilod slot — direct parity; any other class on a slot stages the whole multilod out. A multilod PARENT keeps its `nel_shape` even when its own mesh is missing (the direct route still exports from the surviving slave slots) |
+| `nel_skip_class` | string | Node class the glTF mesh path can't carry yet (water/flare/remanence/wavemaker/skinned-skin/skinned-physique/material/encode/mesh-eval). A meshless slot node with `mesh-eval` or `skinned-physique` (or an unselected node) just drops its multilod slot — direct parity; any other class on a slot stages the whole multilod out. A multilod PARENT keeps its `nel_shape` even when its own mesh is missing (the direct route still exports from the surviving slave slots) — except after a failed Physique decode, which kills the whole shape on the direct route too |
 | `nel_mapext`, `nel_lightmap`, `nel_interface` | bool | Harness bucket tags (Map Extender UVs, LightMap-shader materials, interface weld applied) |
 
 ## Per-mesh / per-primitive (max2gltf)
@@ -106,6 +106,12 @@ three things the standard primitives lose:
 | `nel_uv_stages` | mesh | array int | NeL UV stage per consecutive `TEXCOORD_<i>` set (sparse stage usage) |
 | `nel_materials` | mesh | array int | glTF material index per local material id (`CMeshBaseBuild::Materials` order, unreferenced materials included — `optimizeMaterialUsage` runs after the build) |
 | `nel_iface_counts/_pos/_norm/_links` | mesh | array + accessors | Interface-weld polygons + per-vertex weld links (`Interfaces`/`InterfaceLinks`/`InterfaceVertexFlag`) |
+| `nel_skin_weights` | mesh | accessor (VEC4 float) | Per-ORIGINAL-vertex Physique weights (parallel to `nel_vertices`; present iff `PaletteSkinFlag` in `nel_vertex_flags`) |
+| `nel_skin_joints` | mesh | accessor (u32, 4/vertex) | Per-original-vertex bone matrix ids (indices into `nel_bones_names`) |
+| `nel_bones_names` | mesh | array string | Full skeleton bone list from the Physique decode (the geom build remaps to the used subset itself) |
+| `nel_bs_geoms` | mesh | int | Number of MRM morph-target builds (the direct route's bsList; consumed by the CMeshMRM branch only) |
+| `nel_bs_<i>_vertices` | mesh | accessor (VEC3 float) | Morph target i's full vertex array (count == base) |
+| `nel_bs_<i>_normals`, `nel_bs_<i>_colors`, `nel_bs_<i>_uvw<stage>` | mesh | accessors (per corner) | Morph target i's corner attribute streams in GLOBAL face order (index `3*face+corner`) — exactly the fields `CMRMBuilder::buildBlendShapes` reads; the target's own topology is never consulted |
 | `nel_material_id` | primitive | int | Local material id of this primitive's faces |
 | `nel_vertex_ids` | primitive | accessor (u32) | Original `CCorner::Vertex` per glTF vertex (the dedup key half the standard attributes lose) |
 | `nel_faces` | primitive | accessor (u32/tri) | Original GLOBAL face index per triangle (VB order + rdrpass fill order) |

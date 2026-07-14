@@ -50,7 +50,7 @@ For every corpus file and every asset class: export via the direct route AND via
 # Sequencing
 
 1. **max2gltf: static meshes + materials + node hierarchy + IG placement**, differential-gated against the shape/ig corpora. (Largest asset volume, no open questions.) — **DONE 2026-07-14** (design doc §13-gltf): full corpus differential green, every co-produced .shape and .ig byte-identical; ctest `pipeline_max_gltf_corpus`. **Multilod assembly landed same day** (+418 shapes → 2649 shapes + 623 igs byte-identical; direct-only = skinned/water/remanence/flare only). Remaining staged import skip: MRM morph targets (zero corpus hits outside skinned).
-2. **Skinned meshes** (skeletons already done) — skel/shape gates.
+2. **Skinned meshes** (skeletons already done) — skel/shape gates. — **DONE 2026-07-14** (design doc §13-gltf): Physique + MRM morph targets carried (`nel_skin_*`, `nel_bs_*`); 3301 shapes + 623 igs byte-identical; direct-only = water/remanence/flare only. glTF-skins interop view (JOINTS_0/skin/IBMs for Blender) still queued — the exact tier doesn't need it.
 3. **Animations**: sampled tier + `nel_*` track blob; anim corpus gate on the blob path, tolerance tier on the sampled path.
 4. **`.lmscene` emission from the assimp route** — closes lightmapper producer (c) (§11-lm).
 5. **Blender post-pass** (`max2blend`): headless import + save, plus optional bpy interpretation of extras; visual spot-checks, not gated.
