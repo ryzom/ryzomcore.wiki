@@ -215,6 +215,34 @@ Dual representation — the blob first, sampled interop channels as a later addi
   when they land they are a lossy interop view — Blender edits invalidate the blob (documented,
   detectable), per the plan's dual-representation rule.
 
+## glTF skins (max2gltf viewing tier)
+
+Skinned meshes (Physique) additionally carry the standard glTF skinning form so any viewer can
+pose them — an interop VIEW; the exact tier reconstructs from `nel_skin_*` only:
+
+- **`JOINTS_0`/`WEIGHTS_0`** per primitive (u16/float VEC4): the CSkinWeight values gathered per
+  deduped glTF vertex. `JOINTS_0` indexes `skin.joints`, which follows `nel_bones_names` order.
+  Zero-weight slots emit joint 0 / weight 0 (the NeL side leaves their MatrixIds uninitialized —
+  the geom build never reads them; the exact-tier `nel_skin_joints` carries them verbatim).
+- **`skins[]`** per skinned mesh node: `joints` are the exact scene nodes behind BonesNames
+  (resolved from the physique decode's own skeleton walk — duplicate bone names stay
+  unambiguous), `inverseBindMatrices` = inverses of the joints' composed world matrices from
+  the same TRS floats the glTF nodes carry, so `world(joint) @ IBM` cancels at bind pose
+  exactly the way a viewer composes it. The mesh vertices are world-space bind pose (the
+  direct exporter's convention), so rendering with or without the skin agrees. Duplicate scene
+  node names get the skeleton walk's `_Second` suffix in the glTF too — node names stay unique
+  (assimp refuses duplicate bone names) and match `nel_bones_names` exactly.
+- **Biped rig rest pose**: biped TM controllers are not PRS, so the plain node path would leave
+  the whole rig at identity — rig nodes instead decode through the skel exporter's figure-mode
+  reconstruction (`biped_rig`: COM record, `getBipedLocal`, and walkNode's PRS-child-of-COM
+  world-frame-rotation rule). Verified: rest-pose skinning identity holds to ~3e-7 m on the
+  fixture (ctest `pipeline_max_gltf_skins`) — figure pose and the .max bind pose agree to float
+  precision. Non-biped nodes keep the established `getLocalMatrix` path (non-biped files'
+  output is byte-unchanged).
+
+Editing weights/skeleton in a DCC does NOT update `nel_skin_*` — the extras stay authoritative
+for the exact tier (same dual-representation rule as everything else).
+
 # Reader semantics
 
 Consumer code should read extras and **prefer them over the standard fields when both are present and the extras form a complete set**:
