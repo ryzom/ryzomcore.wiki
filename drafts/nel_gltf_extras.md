@@ -167,6 +167,43 @@ positionally** (aiProcess stays zero, so assimp preserves source names). Semanti
 - a nel-extras (max2gltf) input ignores `--materials` with a warning — its materials ride
   in-file and are byte-gated.
 
+### Node-properties sidecar (assimp route — design, 2026-07-15)
+
+The NeL export properties (the Max plugin's per-node appdata: export gates, collision
+flags, LOD/MRM configuration, lightmap lumel-size and LMC colors, shadow flags, instance
+naming, accelerator type, ...) travel the same way for artist-provided scenes: a
+**glTF sidecar whose `nodes` array holds empty dummy nodes matched to the scene's nodes by
+NAME**, each dummy node carrying the standard per-node `nel_*` extras vocabulary from this
+document. Decision points:
+
+- Same container, same parser (`nel_gltf`), same name-binding discipline as the materials
+  sidecar — never positional, names preserved because aiProcess stays zero. One vocabulary:
+  the sidecar uses the SAME `nel_*` node-extras keys the max2gltf writer emits, so any
+  max2gltf output is automatically a valid node-properties sidecar for a re-export of the
+  same scene, and the schema needs no second definition.
+- Dummy nodes are legal glTF: nodes need not be referenced by any scene, carry no
+  mesh/children/TRS — they exist purely as named extras anchors.
+- Authoring tool: a dedicated NeL scene-properties editor loads the artist file **visually
+  through assimp** (the same route `mesh_export` uses), presents the node tree, and saves
+  ONLY the sidecar — it never rewrites the artist's source file. This is a separate tool
+  from the material editor (different editing scope), but both write the same file format;
+  a single sidecar .gltf MAY carry both `materials` and `nodes` sections.
+- Loader precedence mirrors materials: sidecar > in-file node extras > defaults; unmatched
+  sidecar nodes warn (over-coverage tolerated), scene nodes without an entry use defaults;
+  binding is by exact node name with the `_Second` duplicate-name convention.
+- Scene-level export properties (default instance-group name, skeleton mode, tag-protocol
+  fields) ride `asset.extras` of the sidecar under the same rule.
+- Supersedes the binary `.nelmeta` sidecar (`mesh_utils/scene_meta.h`) — CSceneMeta's
+  fields map onto the extras vocabulary; scene_meta stays as the legacy fallback until the
+  editor exists.
+
+This closes the assimp-route parity story structurally: geometry from the artist file,
+materials from the materials sidecar, NeL export semantics from the node-properties
+sidecar — everything `1_export` needs (including the `.lmscene` producer for artist
+scenes: receivers/occluders from assimp geometry + sidecar flags, lights from
+`KHR_lights_punctual` + `nel_*` light extras) without any information living in a format
+only Max can read.
+
 ## Instance groups (max2gltf)
 
 Dual representation, the same rule as animation tracks:
@@ -279,6 +316,20 @@ mains, which now delegate to the same function) — the blob and the tool's file
 the microveget, lod_actors and interior-cmb corpora ride the gate plus the ligo bricks through
 the cmb `--ligo` XRef path, selected by the zone filename protocol; `mesh_export` re-emits
 `<name>.veget`/`<name>.clod`/`<igname>.cmb`).
+
+`asset.extras.nel_lmscene` (`{name, data}`): the standalone lightmapper's 1_export
+intermediate (`.lmscene`, design doc §11-lm — receivers as pre-build CMeshBuild/
+CMeshBaseBuild + shape-build recipe, occluder meshes, source-fidelity lights), bytes
+verbatim as a direct `pipeline_max_export_shape --lm-scene` run writes them. The flow IS
+the shape exporter's whole per-file flow (`PMB_SHAPE_NO_MAIN` guards its main; the writer's
+own node loop keeps feeding the glTF encoder) run in lightmap-scene-only mode: nodes that
+can't collect as receivers skip the mesh build, receiver nodes take the full build path so
+the collected pre-build data is bit-for-bit the direct run's. Blob rather than structural:
+the pre-build intermediate is its own versioned NeL serial contract, and the glTF mesh
+accessors feed the *shape* build — the lightmapper's UV2 unwrap consumes the pre-build
+receivers, which carry state (per-geom appdata, LOD exclusion sets, light exclusion lists)
+that the rendering-oriented extras deliberately don't duplicate. `mesh_export` re-emits
+`<name>.lmscene`; rides the singles tier of `pipeline_max_gltf_corpus`.
 
 ## Structural special shapes (water / remanence / flare)
 

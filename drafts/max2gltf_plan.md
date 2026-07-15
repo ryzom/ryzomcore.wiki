@@ -54,7 +54,7 @@ For every corpus file and every asset class: export via the direct route AND via
 3. **Animations**: sampled tier + `nel_*` track blob; anim corpus gate on the blob path, tolerance tier on the sampled path. — **BLOB TIER DONE 2026-07-14** (design doc §13-gltf): `asset.extras.nel_anim` carries the exact `CAnimation` stream; 5045 anims byte-identical over the unioned 4524-file anim corpus; caught + fixed an NL3D uninitialized-range serialization bug that made even the direct exporter byte-nondeterministic. — **SAMPLED CHANNELS DONE 2026-07-14**: TRS tracks from the blob LINEAR-sampled at 30 fps onto the rig nodes (rest pose from the skins tier); clips play in any glTF viewer/DCC; blob stays authoritative (ctest `pipeline_max_gltf_anim_channels`). Non-TRS tracks (materials, morph factors) not sampled yet.
 4. **`.lmscene` emission from the assimp route** — closes lightmapper producer (c) (§11-lm).
 5. ~~Blender post-pass (`max2blend`)~~ — **DROPPED 2026-07-14** (user imports the .gltf directly; visual spot-checks stay a good idea, just not a tool).
-6. Remaining classes and processes — **full parity at the glTF-with-nel-extras level is the goal (Kaetemi, 2026-07-14): nothing stays "as needed"; every artifact the .max pipeline produces must be producible from the .gltf.** — **water/remanence/flare DONE 2026-07-14** as exact per-node `nel_shape_blob`; structural extras QUEUED (bar: reader reconstructs from extras, byte-gate against direct — same proof as materials; blob drops once green). — **Ligo zones DONE 2026-07-14** as `nel_zones` blob + tessellated `nel_proxy` viewing meshes: final sweep 29910 shapes + 625 igs + 5045 anims + 2640 zone files byte-identical, **0 direct-only / 0 via-only — total co-production**. — QUEUED: the remaining .max processes as gated blobs (cmb, clod, veget, pacs_prim, swt — same guarded-main + corpus-gate pattern as igs/anims/zones), `.lmscene` from the glTF route.
+6. Remaining classes and processes — **full parity at the glTF-with-nel-extras level is the goal (Kaetemi, 2026-07-14): nothing stays "as needed"; every artifact the .max pipeline produces must be producible from the .gltf.** — **water/remanence/flare DONE 2026-07-14** as exact per-node `nel_shape_blob`; structural extras QUEUED (bar: reader reconstructs from extras, byte-gate against direct — same proof as materials; blob drops once green). — **Ligo zones DONE 2026-07-14** as `nel_zones` blob + tessellated `nel_proxy` viewing meshes: final sweep 29910 shapes + 625 igs + 5045 anims + 2640 zone files byte-identical, **0 direct-only / 0 via-only — total co-production**. — **ALL .max processes DONE 2026-07-15** as gated blobs (swt, pacs_prim, veget, clod, cmb, skel — same guarded-main + corpus-gate pattern as igs/anims/zones; structural extras for water/remanence/flare also landed, writer self-checked). — **`.lmscene` from the glTF route DONE 2026-07-15** as `asset.extras.nel_lmscene`: the shape exporter's whole per-file flow compiled in with `PMB_SHAPE_NO_MAIN` runs in lightmap-scene-only mode (receiver nodes take the full build path, everything else skips), bytes byte-gated against the direct `--lm-scene` write on the singles tier. **Every artifact class the .max pipeline produces now rides the container.**
 
 # Decisions 2026-07-14 (Kaetemi): zones + materials sidecar
 
@@ -79,6 +79,20 @@ For every corpus file and every asset class: export via the direct route AND via
   exact-route-ignores; schema section in [NeL-Specific glTF Extras](./nel_gltf_extras)). The
   writer side stays with the future material editor (any max2gltf .gltf's materials array
   already IS a valid sidecar).
+
+# Decision 2026-07-15 (Kaetemi): node-properties sidecar for the assimp route
+
+- **NeL export properties (the Max appdata) for artist-provided scenes ride a glTF sidecar
+  too**: empty dummy nodes in the sidecar's `nodes` array, matched to the scene's nodes **by
+  name**, carrying the same per-node `nel_*` extras vocabulary the max2gltf writer emits
+  (scene-level properties on the sidecar's `asset.extras`). Authored by a future dedicated
+  NeL scene-properties editor that loads the artist file visually through assimp and saves
+  only the sidecar — a separate tool from the material editor, same file format. Supersedes
+  the binary `.nelmeta`/`CSceneMeta` sidecar. Design details in
+  [NeL-Specific glTF Extras](./nel_gltf_extras) § Node-properties sidecar. This is the last
+  piece the assimp-route `.lmscene` producer (item 4) needs designed: geometry from the
+  artist file, lights from `KHR_lights_punctual` + `nel_*` light extras, per-node lightmap
+  appdata from this sidecar.
 
 # Non-goals
 
