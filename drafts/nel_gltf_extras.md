@@ -271,10 +271,12 @@ mains, which now delegate to the same function) — the blob and the tool's file
 `mesh_export` re-emits `<name>.swt` / `<name>.pacs_prim` next to the shapes; gated in
 `pipeline_max_gltf_corpus` (swt + pacs_prim source sets unioned into the sweep).
 
-`asset.extras.nel_vegets` / `asset.extras.nel_clods` (arrays of `{name, data}`): the veget and
-clod processes' per-node `.veget`/`.clod` outputs (`PMB_VEGET_NO_MAIN`/`PMB_CLOD_NO_MAIN`, same
-delegating-main pattern — the microveget and lod_actors corpora ride the gate; `mesh_export`
-re-emits `<name>.veget`/`<name>.clod`).
+`asset.extras.nel_vegets` / `asset.extras.nel_clods` / `asset.extras.nel_cmbs` (arrays of
+`{name, data}`): the veget, clod and cmb processes' per-node/per-igname outputs
+(`PMB_VEGET_NO_MAIN`/`PMB_CLOD_NO_MAIN`/`PMB_CMB_NO_MAIN`, same delegating-main pattern —
+the microveget, lod_actors and interior-cmb corpora ride the gate plus the ligo bricks through
+the cmb `--ligo` XRef path, selected by the zone filename protocol; `mesh_export` re-emits
+`<name>.veget`/`<name>.clod`/`<igname>.cmb`).
 
 ## Structural special shapes (water / remanence / flare)
 
