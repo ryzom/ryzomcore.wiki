@@ -264,8 +264,10 @@ for the exact tier (same dual-representation rule as everything else).
 
 ## Single-output process blobs (max2gltf)
 
-`asset.extras.nel_swt` / `asset.extras.nel_pacs_prim` (`{name, data}`): the skeleton-weight
-(`.swt`) and PACS-primitives (`.pacs_prim` XML) whole-file outputs, bytes verbatim. The flows
+`asset.extras.nel_swt` / `asset.extras.nel_pacs_prim` / `asset.extras.nel_skel` (`{name,
+data}`): the skeleton-weight (`.swt`), PACS-primitives (`.pacs_prim` XML) and skeleton
+(`.skel`, the Bip01-rooted skel-process output — the separate `pipeline_max_export_skel
+--gltf` skeleton-glTF route is unchanged) whole-file outputs, bytes verbatim. The flows
 are SHARED with the standalone tools (`PMB_SWT_NO_MAIN` / `PMB_PACS_PRIM_NO_MAIN` guard the
 mains, which now delegate to the same function) — the blob and the tool's file cannot drift.
 `mesh_export` re-emits `<name>.swt` / `<name>.pacs_prim` next to the shapes; gated in
