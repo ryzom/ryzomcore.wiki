@@ -14,6 +14,7 @@ Written 2026-07-08 (authoring session), last updated **2026-07-10** through **§
 decode, decompAffine gold revert, Physique rigid one-link, Morpher bsList), **§10z-seize**
 (Map Extender drop-in plugin, 118/118 live Max 2010) and **§10m-quater** (linked-COM attach).
 Prior rounds: §10z-douze/treize/quatorze, §10s-*, §10k-bis, §10z-onze.
+**Update 2026-07-17:** the typed-graduation series **M1–M9** landed (**§10j-bis..§10j-dix**) — every corpus-validated ad-hoc decoder in the export tools graduated into typed pipeline_max classes (old ParamBlock, node state chunks, BezierShape splines, script AppData get/set, the OSM/WSM derived-object ModApp slot model, MeshDelta + Map Extender overlay codecs, GeomBuffers map channels, PRS/LookAt controllers), with nine corpus-wide re-encode selftests and three latent defects fixed along the way. Library-side change only — the export-surface coverage below is unaffected; the canonical per-milestone gate battery is now the full 24-gate ctest suite.
 Pick-up map for the next few
 implementation sessions. Read [pipeline_max_design](./pipeline_max_design) FIRST — especially
 §12 (rules for the implementing session) — and the per-format sections referenced below. The
