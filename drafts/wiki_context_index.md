@@ -146,6 +146,7 @@ nel/sound/adpcm_implementation_notes.md
 ### GUI Library
 ```
 nel/gui/feature_flags.md
+nel/gui/widget_sample.md
 ```
 
 ### Web Library
