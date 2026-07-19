@@ -58,8 +58,22 @@ NLGUI expects several things from the embedding application that the Ryzom clien
 - `dbview_quantity`'s registered class name is `text_quantity` (not `quantity`).
 - Two NLGUI bugs fixed while building this: `CEventListener` never subscribed keyboard events (edit boxes were deaf outside the client), and `CGroupTree::SNode::parse` crashed on a `<node>` with `opened=` but no `show=` (wrong pointer guarded).
 
+## Emscripten / WebGL build (M3)
+
+The GUI stack builds for the web sample target. Recipe (dev-box; prefix paths are examples):
+
+1. **Cross-build the static deps** with the emsdk into a local prefix:
+   - Lua 5.1.5: `make generic CC="emcc -O2" AR="emar rcu" RANLIB=emranlib`, `make install INSTALL_TOP=<prefix>`.
+   - libxml2 (2.12.x): `emcmake cmake` with `-DBUILD_SHARED_LIBS=OFF -DLIBXML2_WITH_{PYTHON,ICONV,LZMA,ZLIB,TESTS,PROGRAMS}=OFF`.
+   - [ryzom/luabind](https://github.com/ryzom/luabind): `emcmake cmake` against the wasm Lua. Boost is headers-only here, but do **not** pass `/usr/include` as the Boost include dir — host headers poison the emscripten sysroot; symlink `boost/` into a clean directory instead.
+2. **curl/openssl are not built** — `nel/samples/gui/emscripten/nel_wasm_stubs.c` (compiled with emcc, archived as `libcurl.a`/`libssl.a`/`libcrypto.a` in the prefix, with real curl headers copied alongside) provides symbol-level stubs whose entry points fail the way the real libraries would. NeL's error paths handle that; a JS missing-function import would abort at the first call instead (`CCurlHttpClient::connect` dereferences `curl_version_info()` unconditionally, so that one returns a static struct). SysV IPC stubs cover nelmisc shared memory.
+3. **Configure** the emscripten tree with `WITH_GUI=ON WITH_WEB=ON WITH_LUA51=ON` plus `LUA_*`, `LUABIND_*`, `Boost_INCLUDE_DIR`, `LibXml2_DIR=<prefix>/lib/cmake/libxml2-<ver>`, `CURL_INCLUDE_DIR/CURL_LIBRARY`, `OPENSSL_*` pointing at the prefix, and `NL_BUILD_INTERFACE_TOOL=<host build>/bin/build_interface` for the atlas pack. The root CMake emscripten branch probes these instead of compiling XML support out (`nelmisc` gains real `CIXml` on wasm this way).
+4. The sample selects `UDriver::OpenGlEs3` under emscripten and defaults to the 1600x1200 showcase layout; the html page CSS-scales the canvas. Deploys next to the other WebGL samples (`nl_sample_gui.html/.js/.wasm/.data`).
+
+Verified in headless chromium over SwiftShader WebGL: rendering matches the native build, including evaluated `<link>`s and the color picker palette.
+
 ## Status
 
 - M1 (landed): skeleton — `w_` layer0 container window with header/title/buttons, `w_modal` modal via `enter_modal`, mouse pointer, frame-capped loop, headless screenshot mode, xdotool-verified event chain under Xvfb.
 - M2 (landed): comprehensive widget coverage as described above, every interaction verified headless.
-- M3 (planned): Emscripten/WebGL build deployed with the other NeL web samples (wasm cross-builds of lua/luabind/libxml2 plus curl/openssl stub archives; `WITH_GUI` emscripten configuration prepared).
+- M3 (landed): Emscripten/WebGL build deployed with the other NeL web samples.
