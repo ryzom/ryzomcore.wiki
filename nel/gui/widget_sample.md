@@ -5,6 +5,9 @@ published: true
 editor: markdown
 ---
 
+> This page documents the sample itself. The general interface documentation extracted from this work lives under [Interface](/interface) (authoring: layout, widgets, database, Lua) and [Embedding NeL GUI](./embedding) (the host-application contract).
+{.is-info}
+
 `nl_sample_gui` (`nel/samples/gui/`) is a standalone showcase of the NLGUI widget library. It boots the widget manager, view renderer and interface parser outside the Ryzom client, parses a self-contained interface definition, and renders it with the **legacy `w_` interface skin** — the original beveled reference style whose window frames (`w_header_*`, `w_l0_*`, `w_l1_*`, `w_modal_*`, `w_scroll_l0_*`) were later replaced name-for-name by the shipped `skin_*` set. The sample keeps this otherwise-unused skin exercised and doubles as a minimal reference for embedding NLGUI in any NeL application.
 
 ## Layout
@@ -30,6 +33,7 @@ cmake -DWITH_GUI=ON -DWITH_NEL_SAMPLES=ON ...
 ninja nl_sample_gui
 bin/nl_sample_gui                          # interactive, ESC quits
 bin/nl_sample_gui --screenshot out.png --frames 10   # headless witness (works under xvfb-run)
+bin/nl_sample_gui -d dir --xml extra.xml   # parse additional interface XML on top of the showcase
 ```
 
 ## Sample-side action handlers

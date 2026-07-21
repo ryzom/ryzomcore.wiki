@@ -147,6 +147,22 @@ nel/sound/adpcm_implementation_notes.md
 ```
 nel/gui/feature_flags.md
 nel/gui/widget_sample.md
+nel/gui/embedding.md
+```
+
+### Interface authoring (see also interface.md in Tier 1)
+```
+interface/first_window.md
+interface/layout.md
+interface/xml_structure.md
+interface/views.md
+interface/controls.md
+interface/windows.md
+interface/database.md
+interface/action_handlers.md
+interface/lua.md
+interface/html.md
+interface/skinning.md
 ```
 
 ### Web Library
