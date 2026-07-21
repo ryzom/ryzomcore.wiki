@@ -199,6 +199,16 @@ I can ask the layout to butt edge A of the footprint against edge B — includin
 different edges of the same brick — to verify every advertised edge combination paints
 and welds cleanly, not only the trivial left-against-right case.
 
+**7c. Thumbnails come from the files themselves.**
+As an artist, the zone and brick browsers show previews read from each `.max` file's own
+embedded OLE thumbnail (the `SummaryInformation` PIDSI_THUMBNAIL DIB — the same preview
+3ds Max shows in its file dialogs), falling back to the exported `zonebitmaps/` png when
+a file has none. When I save from the painter, it re-renders a top-down view of the zone
+and writes it back into that thumbnail slot, so every browser — this tool's, Max's own
+file dialog, anything OLE-aware — shows the current painted state. CLI batch saves keep
+byte-identity by default (thumbnail write is opt-in there); the interactive save updates
+it by default with a checkbox.
+
 **8. Many files, one session, honest saves.**
 As an artist, I work across several editable `.max` files at once with per-file dirty
 indicators, and save all (or individually) from the UI. Each file is written back
@@ -305,3 +315,26 @@ seam-legality gates keep running against the same core the immersive editor driv
 - **Geometry vs footprint**: the mask is the *logical* placement unit; the geometry
   legitimately overhangs it (jagged, off-grid edges for convenient modeling). Placement
   legality reads the mask; welding and picking read the geometry (stories 5/6b).
+
+## Embedded .max thumbnails (verified 2026-07-21)
+
+- The `.max` OLE container carries a `SummaryInformation` property-set stream (kept
+  verbatim by the pipeline_max save path, never parsed by the typed pipeline) holding
+  the standard OLE thumbnail property (PIDSI_THUMBNAIL) as a DIB — e.g. 128×115 24bpp
+  in `zonematerial-converted-200_dz.max`. This is the preview 3ds Max renders into its
+  file-open dialog on save.
+- Reading it gives the browsers always-current previews for ALL files (the exported
+  `zonebitmaps/` pngs only cover `converted-*` names). Writing it at save time (top-down
+  ortho render of the zone bbox) keeps the preview in sync with the painted state and is
+  visible to Max itself. Byte-identity gates unaffected: null-edit and default CLI
+  `--save` never touch the stream; thumbnail write is interactive-default / CLI opt-in.
+
+## Grid browser design (decided 2026-07-21)
+
+- The continent grid browser is a true board: fixed-size square cells positioned by zone
+  coordinate, scrollable on BOTH axes, rendering only used cells plus the empty fringe —
+  every empty cell horizontally/vertically/diagonally adjacent to a used cell shows as a
+  visibly empty square (non-interactive placeholder), nothing beyond the fringe exists.
+  Sparse continents thus show their actual silhouette. Visual idiom: the minesweeper
+  cell-grid pattern from nl_sample_gui (the large-board variant), not bespoke
+  line-drawing. Used cells carry the zone name and (once wired) the embedded thumbnail.
