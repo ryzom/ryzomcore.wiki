@@ -116,6 +116,8 @@ The GUI stack builds for the web sample target. Recipe (dev-box; prefix paths ar
 
 Verified in headless chromium over SwiftShader WebGL: rendering matches the native build, including evaluated `<link>`s and the color picker palette.
 
+Input works in the browser since cc374f902: the driver's `CEmscriptenEventEmitter` feeds the event server from HTML5 callbacks (mouse/wheel/keyboard; the first touch maps to the left mouse button), normalizing coordinates against the canvas *CSS* size — so the CSS-scaled host page and mobile touch both work with no sample-side changes. Ctrl/Cmd combos and F-keys are left to the browser; Tab/Space/Backspace/arrows are consumed so the page doesn't scroll. Details on the [embedding page](./embedding#input-events).
+
 ## Status
 
 - M1 (landed): skeleton — `w_` layer0 container window with header/title/buttons, `w_modal` modal via `enter_modal`, mouse pointer, frame-capped loop, headless screenshot mode, xdotool-verified event chain under Xvfb.

@@ -43,6 +43,8 @@ Main loop each frame: pump the driver's event server, `sendClockTickEvent`, `che
 
 Instantiate an `NLGUI::CEventListener` and add it to the driver's event server — it adapts mouse **and keyboard** events into the widget manager. (Keyboard subscription was missing in the extracted listener for years because the client wires its own input path; edit boxes were deaf in standalone apps until 2f6a3f319.)
 
+Under Emscripten the driver feeds the same event server from HTML5 callbacks (`CEmscriptenEventEmitter` in the opengl3/opengles3 driver, since cc374f902): mouse, wheel and keyboard map to the usual NeL events — coordinates normalized against the canvas *CSS* size, so a CSS-scaled canvas just works — and the first touch is mapped to the left mouse button. The listener and pointer-mirroring path described here works unmodified in the browser, including touch drag on mobile.
+
 ## Mouse pointer and buttons
 
 The widget manager updates the pointer view's *position* only; **nothing in the library ever calls `setPointerDown`** — the client mirrors button state into the pointer in its own input handler, and a standalone app must do the same. Without it, anything reading the pointer's button state (drag logic, `getMouseDown`-style hooks) sees buttons that never press. A small `IEventListener` on mouse down/up/focus-lost suffices:
