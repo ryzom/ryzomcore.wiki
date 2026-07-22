@@ -365,6 +365,21 @@ seam-legality gates keep running against the same core the immersive editor driv
   the transform pivot is the footprint-block center so instances always land on the
   grid.
 
+## Neighbor hints and embedded copies (decided 2026-07-22)
+
+- Build outputs (.ligozone etc.) are NEVER relied on — the authoring flow derives
+  everything from source .max files.
+- The legacy 9-zone brick files embed frozen COPIES of the 8 neighbors (stale snapshots
+  from the old single-file Max workflow). In board-driven sessions these are NOT
+  displayed (the board selection is the sole authority on what loads — stale copies
+  would overlap the real neighbor files); the legacy direct-.max CLI keeps them.
+- Instead they serve as HINTS: board neighbor suggestion priority is (1) new appdata
+  neighbor-name hints written by the painter on save (up to 8 basenames of the
+  session's loaded neighbors — so a zone reopens with the working set it was painted
+  against; also gives ecosystem bricks real neighbor loading), (2) names parsed from
+  legacy embedded copies, (3) continent grid-name derivation. New appdata ids are
+  registered in export_ids.h after a repo-wide clash scan.
+
 ## Grid browser design (decided 2026-07-21)
 
 - The continent grid browser is a true board: fixed-size square cells positioned by zone
