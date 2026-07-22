@@ -342,6 +342,63 @@ seam-legality gates keep running against the same core the immersive editor driv
   client's toolbars (hands/gestem bar etc. in the client interfaces_v3 XML) are the
   reference idiom.
 
+## Scripting — painterscript (decided 2026-07-22)
+
+MaxScript-like Lua scripting over the embedded NLGUI Lua state. An ADDITIONAL option,
+never the primary route: everything scripting can do, the UI does through the same
+single op layer, and vice versa.
+
+**User stories:**
+
+**S1. The landscape artist gathering reference (recorder).**
+As an artist who doesn't write scripts, I toggle Record, do a few strokes, change a
+brush setting, save — and the script editor window fills with the `painter.*` calls
+equivalent to what I just did. I copy two lines to repeat an exact stroke on another
+zone, or just read them to learn the vocabulary. Recording is for reference first —
+but what it produces runs verbatim if I do run it.
+
+**S2. The technical artist batching repetitive work.**
+As a TA, when 40 bricks need `passable` set, or every zone of a family needs the same
+fill and a save, I write ten lines: iterate `painter.zones()`, filter by name, call
+`painter.setZoneProp`/`painter.fillTile`, `painter.saveAll()`. The ops go through the
+exact paths the UI uses — undo works, dirty tracking works, byte-faithfulness holds.
+
+**S3. The power user with their own board workflow (deep edge).**
+As a power user, my startup script composes my session the way I like — my favorite
+brick, the two neighbors I always paint against, a 2x1 instance for the seam check —
+using `painter.openZone`, `painter.placeContext`, `painter.placeInstance`. It's my
+option, not the tool's default flow: without a script the boards work exactly as
+designed.
+
+**S4. The pipeline maintainer preparing deterministic fixtures.**
+As a maintainer, I produce test input/output scenes reproducibly: a Lua script seeds,
+paints, sets properties, saves — headless via `--lua-script` — and byte-gates compare
+outputs. Same script, same bytes, forever. The existing paint-script vocabulary stays;
+Lua supersets it with control flow.
+
+**S5. The tool developer prototyping.**
+As a developer, I prototype a new tool idea (a smart brush, a seam-repair pass) as a
+Lua function driving existing ops before committing to C++. The script editor is my
+REPL against the live session.
+
+**S6. The plugin-era veteran.**
+As a MaxScript user, the verbs feel familiar (paint, fill, select, properties as
+get/set), while the syntax is honest Lua following the Ryzom client's conventions
+(camelCase, `painter` namespace table) — no invented DSL.
+
+**S7. The long-script author (pump).**
+As a script author running a minutes-long batch, I call `painter.pumpUI()` inside my
+loop: the viewport and progress stay alive, input is locked except Cancel, and the
+pump only actually renders when >100 ms of processing has elapsed since the last one —
+calling it every iteration costs nothing.
+
+**Design pins:** single op layer (script calls = the same shared handlers as keys/UI;
+recorder instruments that layer and skips script-originated calls); recorder output =
+valid runnable script; script editor window (multiline edit + Run + output log +
+Record toggle); `--lua-script file.lua` headless CLI; optional user startup script;
+byte-gates: lua paint+undo+save == null-edit, lua op == identical bytes to the same
+paint-script op.
+
 ## Rollout panel (decided 2026-07-22)
 
 - The Painter panel is a 3ds-Max-style ROLLOUT column: the NLGUI container-tree idiom
