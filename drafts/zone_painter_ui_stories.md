@@ -142,7 +142,10 @@ winter and summer.
 startup stays (picking the first brick from the browser list just skips a step); on
 open, the brick's saved neighbor hints — horizontal, vertical AND diagonal — auto-load
 as read-only frozen context. Beyond that the board is the customization surface: empty
-squares render as visible open wells (grid gaps between slots) and clicking one offers
+cells split into UNLOCKED (hor/ver adjacent to an occupied block, or named by a saved
+hint — diagonal contact alone does not unlock, matching the ligo border rule) rendered
+as light open wells, with hint-named wells showing the remembered neighbor's name dimly,
+and LOCKED (dim, inert to clicks, still a drag target); clicking an unlocked well offers
 a menu with the cell's SAVED-NEIGHBOR hint as one-click "Open '<name>' (read-only)" /
 "Open '<name>' editable" at the top, then Open editable… / Open read-only… (brick
 picker, session-hinted bricks sorted first) / Place instance. The ecosystem path fully
