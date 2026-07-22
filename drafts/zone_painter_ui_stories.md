@@ -329,6 +329,25 @@ seam-legality gates keep running against the same core the immersive editor driv
   visible to Max itself. Byte-identity gates unaffected: null-edit and default CLI
   `--save` never touch the stream; thumbnail write is interactive-default / CLI opt-in.
 
+## Board as session hub (decided 2026-07-22)
+
+- The grid board is the persistent working-set screen, not a one-shot launcher: the
+  painting viewer has a way BACK to the board with the session intact; cells show live
+  state (closed / open-editable / open-read-only / instance-of-X, with dirty markers);
+  per-cell actions cover open, close, and save-individual without tearing the session
+  down. Multi-select and save-all remain.
+- **Exporter-faithful eligibility**: a .max containing multiple zones contributes only
+  the zone(s) the export pipeline would actually export (name-matched/selected, per the
+  typed pipeline's ligo zone selection); scratch/leftover zones in the file are ignored.
+  Escape hatch flag to load every zone as before.
+- **Instancing is board-driven**: any opened zone can be placed as an instance at any
+  cell, with per-instance rotation (0/90/180/270) and mirroring — assembling the
+  transformDesc/symVector display space, with paint picks inverse-mapped through the
+  instance transform. The M4 fixed NxN self-tile layouts are retired: ligo bricks have
+  different edge situations per side, so deliberate edge-against-edge placement
+  (including rotated) is the real repeating-edge workflow; uniform NxN tiling was a
+  stopgap.
+
 ## Grid browser design (decided 2026-07-21)
 
 - The continent grid browser is a true board: fixed-size square cells positioned by zone
