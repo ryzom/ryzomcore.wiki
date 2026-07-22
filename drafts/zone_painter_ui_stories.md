@@ -399,6 +399,17 @@ Record toggle); `--lua-script file.lua` headless CLI; optional user startup scri
 byte-gates: lua paint+undo+save == null-edit, lua op == identical bytes to the same
 paint-script op.
 
+**IMPLEMENTED (ui M23a-c, 2026-07-22):** `script_api.{h,cpp}` binds the `painter`
+namespace over the extracted `zpExecScriptOp` (the --paint-script executor — Lua ops
+byte-equivalent, gated). Surface: paint/fill/clear/rotate for tiles-color-displace,
+colorBrush + tileStroke (mouse-path strokes incl. brush recursion via the new
+`tstroke` op), undo/redo/seed/checkSeams, setZoneProp/getZoneProp, zones(),
+save/saveAll/screenshot, pumpUI (100 ms-gated, input-locked, ESC cancel), bridge
+state setters (mode/tileSet/displaceIndex/brushColor/season...), openZone/closeZone
+(board sessions), setRecording/recorderText. Script window: Recorder pane + multiline
+editor + Output pane + RUN/REC/REC>ED/CLEAR, SCRIPT toolbar button. Startup-script
+hook remains open (small follow-up).
+
 ## Rollout panel (decided 2026-07-22)
 
 - The Painter panel is a 3ds-Max-style ROLLOUT column: the NLGUI container-tree idiom
