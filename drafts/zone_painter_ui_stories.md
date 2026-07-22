@@ -138,6 +138,29 @@ winter and summer.
 
 ## Composing the working set
 
+**Ecosystem board story (refined 2026-07-22, IMPLEMENTED ui M24a-d).** List-first
+startup stays (picking the first brick from the browser list just skips a step); on
+open, the brick's saved neighbor hints — horizontal, vertical AND diagonal — auto-load
+as read-only frozen context. Beyond that the board is the customization surface: empty
+squares render as visible open wells (grid gaps between slots) and clicking one offers
+a menu with the cell's SAVED-NEIGHBOR hint as one-click "Open '<name>' (read-only)" /
+"Open '<name>' editable" at the top, then Open editable… / Open read-only… (brick
+picker, session-hinted bricks sorted first) / Place instance. The ecosystem path fully
+supports **editing multiple files simultaneously** (open files place on the board with
+derived footprints, close/save/toggle-RO per cell — the continent multi-file machinery;
+per-file dirty + save-all; hints stamp PER FILE with offsets relative to each file's
+own cell, and record the other open files too, so any brick reopens with its saved
+working set) and **instancing any open brick multiple times** (instances carry a source
+basename; clones share the source's carriers so painting the source repaints every
+instance live). Context bricks rotate/mirror like instances (block-center pivot; the
+transform rides the hint format as "dx,dy,r,m:name", emitted only when non-default so
+old payloads stay byte-identical). **Drag = move, Ctrl/Shift-drag = copy** (file-manager
+idiom) for instances, context bricks, and open files; illegal drops refuse with the
+collision reason. Opening a brick whose footprint does not fit at the requested square
+**auto-shifts** to the nearest fitting cell (spiral search) and loads anyway — the user
+drags it into place afterwards. Nothing appears by itself beyond the hint auto-load;
+every menu add offers both editable and read-only.
+
 **4. Continent: pick zones from a map grid.**
 As a continent artist, I see the continent as a 2D grid browser — cells laid out by zone
 footprint, with thumbnails where available. I click cells to mark zones **editable** and
