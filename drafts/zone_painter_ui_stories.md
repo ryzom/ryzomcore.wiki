@@ -337,7 +337,10 @@ seam-legality gates keep running against the same core the immersive editor driv
   opens a context-menu selection instead of blind cycling). These global actions, edit
   mode switches, and display switches move OUT of the right panel; the panel keeps the
   current-mode editing functions (tile set, brush controls, lock borders, fill, palette
-  toggle). Everything still routes through the shared key/UI bridge handlers.
+  toggle). Everything still routes through the shared key/UI bridge handlers. The
+  toolbar drags by a slim grip on its LEFT edge, not a top title bar — the Ryzom
+  client's toolbars (hands/gestem bar etc. in the client interfaces_v3 XML) are the
+  reference idiom.
 
 ## Board as session hub (decided 2026-07-22)
 
