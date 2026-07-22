@@ -342,6 +342,22 @@ seam-legality gates keep running against the same core the immersive editor driv
   client's toolbars (hands/gestem bar etc. in the client interfaces_v3 XML) are the
   reference idiom.
 
+## Prop editing mode (decided 2026-07-22)
+
+- A FOURTH editing mode alongside Tile/Color/Displace: **Prop** (property editing).
+  Selection behaves like modern 3ds Max object selection: hover = thin outline of the
+  zone under the cursor; click = selection with a THICK outline around the visible mesh
+  boundary (cel-shading-style silhouette against background/non-same meshes, CPU-
+  computed; the zone's boundary-edge outline is the accepted fallback if a true
+  screen-space silhouette is infeasible). Only read-write editable zones are
+  selectable.
+- The mode-specific panel section edits the selected zone's export properties — the
+  editable-in-Max set: Ligo Rotate (0-3), Ligo Symmetry, Passable, Use Bounding Box —
+  written as the same Max-shape appdata the exporters read, plus read-only info (name,
+  footprint size/source, eligibility). USE_BOUNDINGBOX edits re-derive the footprint
+  live. Property edits mark the file dirty and ride the normal save paths.
+- Undo/redo fully covers property edits on the SAME stack as paint ops.
+
 ## Board as session hub (decided 2026-07-22)
 
 - The grid board is the persistent working-set screen, not a one-shot launcher: the
