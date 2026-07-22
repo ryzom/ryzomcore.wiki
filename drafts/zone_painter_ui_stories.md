@@ -388,9 +388,10 @@ get/set), while the syntax is honest Lua following the Ryzom client's convention
 
 **S7. The long-script author (pump).**
 As a script author running a minutes-long batch, I call `painter.pumpUI()` inside my
-loop: the viewport and progress stay alive, input is locked except Cancel, and the
-pump only actually renders when >100 ms of processing has elapsed since the last one —
-calling it every iteration costs nothing.
+loop: the viewport and progress stay alive, input is locked except Cancel (the Script
+window's CANCEL button and ESC both request it; `pumpUI()` returns false once
+requested), and the pump only actually renders when >100 ms of processing has elapsed
+since the last one — calling it every iteration costs nothing.
 
 **Design pins:** single op layer (script calls = the same shared handlers as keys/UI;
 recorder instruments that layer and skips script-originated calls); recorder output =
@@ -399,16 +400,24 @@ Record toggle); `--lua-script file.lua` headless CLI; optional user startup scri
 byte-gates: lua paint+undo+save == null-edit, lua op == identical bytes to the same
 paint-script op.
 
-**IMPLEMENTED (ui M23a-c, 2026-07-22):** `script_api.{h,cpp}` binds the `painter`
+**IMPLEMENTED (ui M23a-d, 2026-07-22):** `script_api.{h,cpp}` binds the `painter`
 namespace over the extracted `zpExecScriptOp` (the --paint-script executor — Lua ops
-byte-equivalent, gated). Surface: paint/fill/clear/rotate for tiles-color-displace,
-colorBrush + tileStroke (mouse-path strokes incl. brush recursion via the new
-`tstroke` op), undo/redo/seed/checkSeams, setZoneProp/getZoneProp, zones(),
-save/saveAll/screenshot, pumpUI (100 ms-gated, input-locked, ESC cancel), bridge
-state setters (mode/tileSet/displaceIndex/brushColor/season...), openZone/closeZone
-(board sessions), setRecording/recorderText. Script window: Recorder pane + multiline
-editor + Output pane + RUN/REC/REC>ED/CLEAR, SCRIPT toolbar button. Startup-script
-hook remains open (small follow-up).
+byte-equivalent, gated). Surface: paint/fill/clear/rotate for tiles-color-displace
+(paintColor/fillColor take the optional blend arg), colorBrush + tileStroke (mouse-path
+strokes incl. brush recursion via the new `tstroke` op; optional big flag replays
+256-mode strokes faithfully), undo/redo/seed/checkSeams, setZoneProp/getZoneProp,
+zones(), save/saveAll/screenshot, pumpUI (100 ms-gated, ESC or CANCEL button cancels),
+openZone/closeZone (board sessions), setRecording/recorderText. State setters split by
+backing: core-backed ops `setLockBorders`/`setMaskMode` (new `lockborders`/`maskmode`
+script ops — recorded scripts replay headless), viewer-bridge absolute setters
+`set256`/`setHardness`/`setOpacity`/`setRadius` plus
+mode/tileSet/brushSize/group/displaceIndex/brushColor/brushMask/season. The recorder
+covers all of those as absolute `painter.*` lines (fills, season, mask, color included).
+While a pumped script executes, every zone-painter action handler is locked except
+CANCEL. Script window: Recorder pane + multiline editor + Output pane +
+RUN/REC/REC>ED/CLEAR/CANCEL, SCRIPT toolbar button. User startup hook: `--startup-lua`,
+default `./zone_painter_startup.lua` (keys/vars cfg convention), runs once at
+viewer-session start, errors never abort.
 
 ## Rollout panel (decided 2026-07-22)
 
@@ -476,6 +485,17 @@ hook remains open (small follow-up).
   was painted against, including for ecosystem bricks, (2) names parsed from
   legacy embedded copies, (3) continent grid-name derivation. New appdata ids are
   registered in export_ids.h after a repo-wide clash scan.
+- **Source units drift (found 2026-07-22):** some corpus .max sources are authored at
+  a different numeric unit scale with NO distinguishing metadata in the file (snowballs
+  `5_AC.max` is 39.37x — inches — while its Config/SceneImpl chunks match the meters
+  siblings byte-for-byte; the shipped 2002 reference zone sits at authored/39.37).
+  Continent context loading therefore sanity-checks placement: a context zone whose
+  center lands farther than 3x the primary span gets the known unit ratios tried both
+  ways (in/cm/ft/mm), a match rescales its display geometry about the origin with a
+  warning, no match drops the file as context (hints keep naming it). The camera and
+  orbit hotspot frame the EDITABLE zones only (plugin selection-center faithful), so a
+  stray context file can never blank the session view. Paint data and saves are
+  unaffected — context files are read-only and the rescale is display/weld-side only.
 
 ## Grid browser design (decided 2026-07-21)
 
