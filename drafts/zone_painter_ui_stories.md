@@ -329,6 +329,16 @@ seam-legality gates keep running against the same core the immersive editor driv
   visible to Max itself. Byte-identity gates unaffected: null-edit and default CLI
   `--save` never touch the stream; thumbnail write is interactive-default / CLI opt-in.
 
+## Top toolbar layout (decided 2026-07-22)
+
+- 3ds-Max-style horizontal toolbar at the top of the viewer: square buttons, text-only
+  until icons exist, grouped with separators: **board / save /// undo / redo /// tile /
+  color / displace /// current season** (the season button shows the active season and
+  opens a context-menu selection instead of blind cycling). These global actions, edit
+  mode switches, and display switches move OUT of the right panel; the panel keeps the
+  current-mode editing functions (tile set, brush controls, lock borders, fill, palette
+  toggle). Everything still routes through the shared key/UI bridge handlers.
+
 ## Board as session hub (decided 2026-07-22)
 
 - The grid board is the persistent working-set screen, not a one-shot launcher: the
