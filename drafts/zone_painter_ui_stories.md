@@ -347,10 +347,11 @@ seam-legality gates keep running against the same core the immersive editor driv
 - The Painter panel is a 3ds-Max-style ROLLOUT column: the NLGUI container-tree idiom
   (the GUI sample's Contacts window — parent container, openable tree-child containers
   with collapsible headers, scrollable parent). Sections: Session / Tiles / Brush /
-  Fill / Displace / Properties. Mode switches set default open states; the user can
-  expand/collapse any rollout regardless of mode (collapsed sections stay accessible —
-  that is the point). Future-proofs the panel for complex brush libraries and further
-  tool sections.
+  Fill / Displace / Properties. The current mode gates which rollouts are VISIBLE at
+  all (non-applicable sections are fully hidden, not collapsed-but-present); within
+  the visible set each rollout is user-collapsible, with per-rollout open state
+  remembered across mode switches. Future-proofs the panel for complex brush
+  libraries and further tool sections.
 
 ## Prop editing mode (decided 2026-07-22)
 
