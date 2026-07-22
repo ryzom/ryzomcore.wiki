@@ -346,7 +346,11 @@ seam-legality gates keep running against the same core the immersive editor driv
   instance transform. The M4 fixed NxN self-tile layouts are retired: ligo bricks have
   different edge situations per side, so deliberate edge-against-edge placement
   (including rotated) is the real repeating-edge workflow; uniform NxN tiling was a
-  stopgap.
+  stopgap. Rotation and mirror are relative to the WHOLE footprint block of cells the
+  brick occupies (not per-cell, not the geometry AABB center): a W×H brick rotated 90°
+  occupies an H×W block on grid-aligned cells, and mirror flips across the block axis —
+  the transform pivot is the footprint-block center so instances always land on the
+  grid.
 
 ## Grid browser design (decided 2026-07-21)
 
