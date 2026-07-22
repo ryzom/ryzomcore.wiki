@@ -352,7 +352,8 @@ seam-legality gates keep running against the same core the immersive editor driv
 
 - The continent grid browser is a true board: fixed-size square cells positioned by zone
   coordinate, scrollable on BOTH axes, rendering only used cells plus the empty fringe —
-  every empty cell horizontally/vertically/diagonally adjacent to a used cell shows as a
+  every empty cell horizontally or vertically adjacent to a used cell (no diagonals —
+  a diagonal contact alone doesn't decide a ligo border type) shows as a
   visibly empty square (non-interactive placeholder), nothing beyond the fringe exists.
   Sparse continents thus show their actual silhouette. Visual idiom: the minesweeper
   cell-grid pattern from nl_sample_gui (the large-board variant), not bespoke
