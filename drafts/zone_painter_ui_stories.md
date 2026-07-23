@@ -188,14 +188,14 @@ and it understands that a brick occupies a *footprint*, not a cell. I can browse
 ecosystem's brick families and drop any `.max` file into any cell at any point during
 the session, mixing my work-in-progress brick with existing reference bricks loaded
 read-only around it. When I drop a brick, the tool derives its W×H extent and occupancy
-mask from the ligo boundary edges of the eligible zone in the `.max` (exporter-identical
-algorithm — the same single-brick product model as ligo export: one mask per protocol
-brick / eligible RklPatch). A `.ligozone` is only ever an optional test cross-check when
-a prior export happens to exist; authoring never depends on build outputs. The brick
-claims exactly those cells — including L-shapes and masked-out holes. Placement snaps by
-whole footprint; occupied cells refuse overlapping drops; the grid browser draws
-multi-cell bricks spanning their cells with the mask visible, so I always see which
-cells a transition or corner piece actually owns.
+mask from the ligo boundary edges of that file’s single editable zone in the `.max`
+(by design one paint target per normal brick; exporter-identical mask algorithm). A
+`.ligozone` is only ever an optional test cross-check when a prior export happens to
+exist; authoring never depends on build outputs. The brick claims exactly those cells —
+including L-shapes and masked-out holes. Placement snaps by whole footprint; occupied
+cells refuse overlapping drops; the grid browser draws multi-cell bricks spanning their
+cells with the mask visible, so I always see which cells a transition or corner piece
+actually owns.
 
 **6b. Geometry still overhangs the footprint.**
 As an artist, I can rely on the distinction between the *logical* footprint (the cell
@@ -338,12 +338,13 @@ seam-legality gates keep running against the same core the immersive editor driv
   happens *before* any export). Depending on that artifact for authoring would be
   incoherent — the painter re-derives the mask exporter-identically from the live patch
   edges (or AABB / `USE_BOUNDINGBOX`). `--check-ligozone` is test/CI parity only.
-- **Which zone in the file**: board occupancy uses the same **single eligible paint
-  zone** the ligo filename protocol exports as one brick (M11b: material/special prefer
-  the cell-token node; first non-frozen otherwise). That is product-model parity with
-  export (one `.zone` + one `.ligozone` per protocol brick), not an incomplete “union of
-  every RklPatch in the file” pass — multi-zone material bricks are not how the ecosystem
-  bank is authored.
+- **One editable zone per `.max` is by design** (M11b): normal authoring
+  (material / special / continent) paints exactly one eligible RklPatch; other patches
+  in the file are RO context or embeds, not co-targets. Board footprint follows that
+  same zone. Exception: `zonetransition-` keeps all non-frozen slots (export’s 9-cell
+  scheme). `--all-zones` is only an escape hatch. This is not an incomplete “union of
+  every RklPatch” gap — it is the product model (one `.zone` / one `.ligozone` per
+  protocol brick).
 - **Geometry vs footprint**: the mask is the *logical* placement unit; the geometry
   legitimately overhangs it (jagged, off-grid edges for convenient modeling). Placement
   legality reads the mask; welding and picking read the geometry (stories 5/6b).
@@ -485,10 +486,11 @@ viewer-session start, errors never abort.
   state (closed / open-editable / open-read-only / instance-of-X, with dirty markers);
   per-cell actions cover open, close, and save-individual without tearing the session
   down. Multi-select and save-all remain.
-- **Exporter-faithful eligibility**: a .max containing multiple zones contributes only
-  the zone(s) the export pipeline would actually export (name-matched/selected, per the
-  typed pipeline's ligo zone selection); scratch/leftover zones in the file are ignored.
-  Escape hatch flag to load every zone as before.
+- **One editable zone per `.max` by design** (exporter-faithful eligibility, M11b): a
+  file with multiple RklPatches still has a single paint target for material/special/
+  continent (name-matched or first eligible); scratch/leftover/embedded zones stay RO
+  context. Transition bricks are the multi-slot exception. Escape hatch `--all-zones`
+  restores pre-M11b open-everything when needed.
 - **Instancing is board-driven**: any opened zone can be placed as an instance at any
   cell, with per-instance rotation (0/90/180/270) and mirroring — assembling the
   transformDesc/symVector display space, with paint picks inverse-mapped through the
