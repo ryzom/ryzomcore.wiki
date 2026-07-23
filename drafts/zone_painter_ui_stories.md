@@ -188,12 +188,14 @@ and it understands that a brick occupies a *footprint*, not a cell. I can browse
 ecosystem's brick families and drop any `.max` file into any cell at any point during
 the session, mixing my work-in-progress brick with existing reference bricks loaded
 read-only around it. When I drop a brick, the tool derives its W×H extent and occupancy
-mask from the ligo boundary edges in the file (exporter-identical logic, `.ligozone`
-used as a cross-check when present), and the brick claims exactly those cells —
-including L-shapes and masked-out holes. Placement snaps by whole footprint; occupied
-cells refuse overlapping drops; the grid browser draws multi-cell bricks spanning their
-cells with the mask visible, so I always see which cells a transition or corner piece
-actually owns.
+mask from the ligo boundary edges of the eligible zone in the `.max` (exporter-identical
+algorithm — the same single-brick product model as ligo export: one mask per protocol
+brick / eligible RklPatch). A `.ligozone` is only ever an optional test cross-check when
+a prior export happens to exist; authoring never depends on build outputs. The brick
+claims exactly those cells — including L-shapes and masked-out holes. Placement snaps by
+whole footprint; occupied cells refuse overlapping drops; the grid browser draws
+multi-cell bricks spanning their cells with the mask visible, so I always see which
+cells a transition or corner piece actually owns.
 
 **6b. Geometry still overhangs the footprint.**
 As an artist, I can rely on the distinction between the *logical* footprint (the cell
@@ -331,13 +333,17 @@ seam-legality gates keep running against the same core the immersive editor driv
   sources: the real **`CZoneTemplate::getMask`** — derived from the ligo boundary edges
   flagged in the `.max` and snapped to the cell grid — or the forced bounding fallback
   **`getSquareMask`** (geometry AABB ÷ cellSize, all cells true).
-- **Caveats for the painter**: `.ligozone` files are a *build output* of the
-  build_gamedata ligo process (none exist in a fresh workspace checkout), and the
-  initial paint on a fresh brick happens *before* any export — so the tool must derive
-  the footprint from the `.max` itself, exporter-identically. The typed pipeline
-  already carries the ligo selection/template logic in the zone flow (patch_eval
-  handles the `[NELLIGO]` marker convention). When a `.ligozone` exists, it's a
-  cross-check, not the source.
+- **Source of truth for the painter**: always the open `.max`. `.ligozone` is a *build
+  output* of the ligo export process (absent in a fresh workspace checkout; initial paint
+  happens *before* any export). Depending on that artifact for authoring would be
+  incoherent — the painter re-derives the mask exporter-identically from the live patch
+  edges (or AABB / `USE_BOUNDINGBOX`). `--check-ligozone` is test/CI parity only.
+- **Which zone in the file**: board occupancy uses the same **single eligible paint
+  zone** the ligo filename protocol exports as one brick (M11b: material/special prefer
+  the cell-token node; first non-frozen otherwise). That is product-model parity with
+  export (one `.zone` + one `.ligozone` per protocol brick), not an incomplete “union of
+  every RklPatch in the file” pass — multi-zone material bricks are not how the ecosystem
+  bank is authored.
 - **Geometry vs footprint**: the mask is the *logical* placement unit; the geometry
   legitimately overhangs it (jagged, off-grid edges for convenient modeling). Placement
   legality reads the mask; welding and picking read the geometry (stories 5/6b).
@@ -497,8 +503,9 @@ viewer-session start, errors never abort.
 
 ## Neighbor hints and embedded copies (decided 2026-07-22)
 
-- Build outputs (.ligozone etc.) are NEVER relied on — the authoring flow derives
-  everything from source .max files.
+- Build outputs (`.ligozone` etc.) are NEVER relied on for authoring — footprints,
+  eligibility, and neighbor hints all come from source `.max` files. A prior export's
+  `.ligozone` is only an optional mechanical cross-check of the same derivation.
 - The legacy 9-zone brick files embed frozen COPIES of the 8 neighbors (stale snapshots
   from the old single-file Max workflow). In board-driven sessions these are NOT
   displayed (the board selection is the sole authority on what loads — stale copies
