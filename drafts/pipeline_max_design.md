@@ -39,7 +39,7 @@ An OLE compound document with these streams, all of which must be preserved on r
 
 **The roundtrip unit is the stream, not the file.** Neither backend reproduces Max's exact OLE sector layout, so whole-file byte comparison is meaningless; per-stream byte comparison is the invariant. The `Scene` stream's single top-level chunk id doubles as the **file version** (`CScene::version()` asserts exactly one chunk and returns its id).
 
-# 2a. The OLE/CFB container backend — native + libgsf (2026-07-07)
+# 2a. The OLE/CFB container backend — native + libgsf
 
 The container layer (the MS-CFB / OLE2 structured-storage envelope holding the streams above) has its own self-contained implementation, `storage_ole.h/.cpp` — **the default, and the only one built by default**. libgsf, which the 2012 code used, only builds sensibly on Linux and drags in glib/gobject; rolling our own makes the whole library cross-platform, dependency-free, and deterministic (identical output bytes on any host), which is the point.
 
@@ -63,7 +63,7 @@ The container layer (the MS-CFB / OLE2 structured-storage envelope holding the s
 - **Native writer** round-trip: 300 files read → written by the native writer → re-read by **both** the native reader and libgsf, every stream + class id byte-identical (exercises the mini-stream path via the 70-byte `\05DocumentSummaryInformation`, big streams, and the class id; libgsf reading our output confirms the file is spec-valid).
 - **End-to-end**: the corpus tester's T1 (structural roundtrip) and T2 (parse→build roundtrip) pass 500/500 on a native build, `--modify-save-test` (which exercises the writer through the whole scene-graph edit → whole-`.max` write → reload path) clean, and the `pipeline_max_export_skel` / `_export_zone --ligo` outputs are byte-identical whether the tool was built against the native or the libgsf backend (as they must be — the reader delivers identical stream bytes, so everything downstream is identical).
 
-# 2b. VS2008 x87 reference build (2026-07-07)
+# 2b. VS2008 x87 reference build
 
 Removing the libgsf dependency (§2a) unblocked building the whole tool set under the **VS2008 x86 / Wine** toolchain — the same compiler family and float model (x87, no SSE2) as the 3ds Max 2010 that produced the reference exports. The corpus's residual `float-eq`/`x87` tier (§9, §10h) is dominated by SSE-vs-x87 double-rounding on the Linux x64 build; a build under the reference's own codegen is the way to measure how much of that gap is codegen and how much is elsewhere. This lives in a second build dir alongside the x64 one, with **no Max plugin** (`WITH_NEL_MAXPLUGIN=OFF`, `WITH_PIPELINE_NATIVE_OLE=ON`); see the VS2008/Wine PluginMax wiki page for the toolchain and the exact configure line.
 
@@ -78,7 +78,7 @@ Removing the libgsf dependency (§2a) unblocked building the whole tool set unde
 
 **Precision result (zone, the cleanest codegen-limited case).** T1/T2 are byte-identical under VS2008 (the native OLE reader + typed parse are bit-exact on MSVC/x87). The `x87`-tier zone bricks measurably **improve**: in a 10-brick sample, 4 became byte-**exact** and the rest had consistently fewer word flips (13→9, 4→1, 6→5, …). So the SSE-vs-x87 codegen is a confirmed, real contributor to the residual — but it does not fully close it: our current-tree `CZone::build` source and exact build settings still differ from Max 2010's own NeL build, so byte-identity isn't reachable from the Linux side yet. The reference build is now the instrument for chasing the rest.
 
-# 2c. File-anatomy odds and ends — time-slider range, thumbnail (2026-07-08, authoring session)
+# 2c. File-anatomy odds and ends — time-slider range, thumbnail
 
 Decoded during the jump-emote delivery round (both pinned by a user-supplied single-variable probe file, `fy_hom_emot_jump_time_at5432_max12345.max` — range end 12345, slider parked at 5432):
 
@@ -395,7 +395,7 @@ For the **animation-export phase** (future): the SDK reference documents the bip
 
 *Corpus status after the full session (2026-07-05):* T1/T2 **169/169 + 9/9**; biped size-match **169/169**, `dpos` 4386+4053/11120 exact+close (err 0.0401), `drot` 8368+413/11120 (err 0.1037), byte-match 69.0%; **non-biped bit-exact on all `dpos` and `drot` (222/222 each)**, byte-match 90.9% (rest is InvBindPos float noise). The `pipeline_max_skel_corpus` ctest gates T1/T2 and reports T3 over the exact `SkelSourceDirectories` workspace listing.
 
-# 10b. Animation controllers — typed key tables (2026-07-06, anim-export session)
+# 10b. Animation controllers — typed key tables
 
 The keyframe animation controllers are typed scene classes now (`builtin/control_keyframer.{h,cpp}`, registered in `CBuiltin::registerClasses`): `CControlPosLinear` (0x2002), `CControlRotLinear` (0x2003), `CControlScaleLinear` (0x2004), `CControlFloatLinear` (0x2001, added 2026-07-07), `CControlFloatBezier` (0x2007), `CControlPosBezier` (0x2008), `CControlScaleBezier` (0x2010), `CControlPosTCB` (0x442312), `CControlRotTCB` (0x442313), `CControlScaleTCB` (0x442315, added 2026-07-06). A corpus-wide survey over all 4523 anim sources (2026-07-06) confirmed the transform/morph controllers cover every class appearing in the **transform/morph** roles (PRS refs 0/1/2, LookAt refs 1/2/3, morph-factor pblock ref 0) — no Linear/TCB Float, Bezier Rotation/Point3 or list controllers carry keys *there*. Linear Float (0x2001) does appear in a role that survey didn't cover: the **animated texmap UV coordinate** (StdUVGen offset/tiling/angle) behind texture-matrix animation (§10k) — added 2026-07-07 and gated (full-corpus T2 8632/8632; 12-byte `{time,flags,val}` key off chunk 0x2511). A shared base (`CControlKeyFramerBase`) claims the controller's known chunks head-first in file order and stops at the first unrecognized id (so unknowns stay orphaned pass-through); all claimed chunks are re-emitted verbatim in original order, with the key table, default value and range additionally exposed through typed read accessors. Raw bytes stay authoritative — no authoring direction — so T2 byte-identity holds by construction. Gate status at landing: skel corpus T1/T2 169/169 + 9/9 unchanged (T3 numbers bit-identical to the pre-change baseline), all 75 anim-source targets pass T1+T2, 800-file random sample of the wide corpus clean.
 
@@ -428,7 +428,7 @@ Bezier key flags: tangent types at bits 7..9 (in) / 10..12 (out); out-type 2 = s
 
 **Remaining anim work**: ~~biped anim export~~ (§10c), ~~NoteTrack/SSS, morph, camera, particle-system tracks~~ (§10d — all landed 2026-07-06); still open: the ORT/loop bit (no corpus anim sets loop mode, nothing to validate a decode against) and the CS IK in-between solve (§10c). `NEL3D_APPDATA_EXPORT_ANIMATION_PREFIXE_NAME`/instance-name prefixes remain implemented-untested (no corpus file sets the appdata; the "trigger_right." prefixes on the PSTrigger files come through this path and match, which is the first real signal it works).
 
-# 10c. Biped animation keys — decode + headless export (2026-07-06, biped-anim session)
+# 10c. Biped animation keys — decode + headless export
 
 **`pipeline_max_export_anim` handles biped rigs** since this session: the figure rig is reconstructed through the new shared `pipeline_max_rig` library (extracted verbatim from `pipeline_max_export_skel/main.cpp`, gated byte-identical on the skel corpus; renamed `pipeline_max_export_common` 2026-07-07 once it also picked up the Max Matrix3 math and the DB-path resolver — see the ligo-ig session note in §10g-bis), the animation keytracks are decoded off the Biped (0x9155) system object, and every biped node is oversampled once per frame across the union key range into `CTrackKeyFramerLinearQuat`/`LinearVector` tracks — replicating `CExportNel::addBipedNodeTracks` + `overSampleBipedAnimation` (`NL3D_BIPED_OVERSAMPLING=30` at 30 fps ≡ one sample per frame, step 160 ticks, last sample clamped to the range end). Pos tracks are emitted for the COM and the `biped.getNode(#larm/#rarm/#spine/#tail)` first links (clavicles, spine base, tail base) = the reference's `mustExportBipedBonePos` set; rot tracks for every biped node; no scale tracks. Track names are flat (`parentName + nodeName + "."`, bare for the selected root), first-wins on collisions (the L-side nub dummies share their base bones' names and lose). Non-biped children inside the biped subtree (weapon boxes, Footsteps, markers) ride the existing PRS keyframer path.
 
@@ -472,7 +472,7 @@ Time chunk: hdr 7 dwords `(count, ?, ?, ?, ?, trackType≈nLinks, ?)`, then coun
 
 *Full-corpus sweep, 2026-07-06 (4524 anim sources: 4452 biped + 71 non-biped + 1 stub):* **non-biped unchanged green** (10/10 direct byte-identical, 61 optimized: 1 identical + 60 within optimizer tolerance). **Biped:** 3064/3173 direct-ref files structurally exact (same track sets, key counts and ranges; per-file worst key delta median 0.147 — the error is concentrated in IK-interval in-between frames, everything else float-noise); the 109 structural fails decompose into feature gaps, all identified: morph `MorphFactor` tracks (emo anims), camera `pos/roll/scale` + `PSTrigger` (first-person/cutscene files), `spawn_script` SSS tracks (craft anims), and range/key-count mismatches where the reference's per-node key enumeration sees keys outside the 0x9155 keytracks (suspected Biped SubAnim float keys) or ignores keytracks selectively. Fauna biped optimized refs: 1/1279 within the strict optimizer tolerance — the IK approximation exceeds the 0.002 quat threshold broadly, so this bucket stays informational until the in-between solver is exact. Two fixes landed after the sweep baseline (numbers above predate them): the clavicle attach position now follows the last spine link during animation, and the sampled range unions only the keytracks whose bones exist in the scene (fixes arms-only first-person rigs).
 
-# 10d. Non-transform anim tracks — NoteTrack/SSS, morph, camera, particle systems (2026-07-06, anim-completion session)
+# 10d. Non-transform anim tracks — NoteTrack/SSS, morph, camera, particle systems
 
 The remaining structural gaps of the anim exporter (the 109 direct-ref track-set/key-count fails of the §10c sweep, decomposed: 36 spawn_script + 30 weapon-scale + 26 key-count + 7 morph + 6 camera + 3 PSTrigger + 1 root-flag) are all closed. The storage decodes, each corpus-validated:
 
@@ -487,7 +487,7 @@ Deliberately NOT implemented (zero corpus signal, rule §12.2): camera FOV (addO
 
 *Corpus sweep after this round (full 4524 anim sources, `--all --gate-t3` green, 2026-07-06):* T1/T2 **4452/4452 biped + 71/71 non-biped** (roundtrip coherency including the new typed TCB Scale class over the whole corpus); T3 direct-ref structural fails **109 → 0** over the 3173 biped direct refs (7 byte-identical — the emo files, which carry nothing but morph tracks — + 3166 structural; worst-key-delta median 0.1356, concentrated in the IK-interval in-between class, 2150 files over the 0.25 informational tolerance); non-biped unchanged green (10/10 direct byte-identical, 1+60/61 fauna within optimizer tolerance); biped optimized refs 11/1279 within the strict tolerance (informational until the IK solve is exact). Newly identified informational outlier class: ship/cutscene rigs with a **keyless vertical channel** (ship_tank_karavan_mort_idle, COM z off by a constant ~4.7 m): the reference's COM height doesn't appear as a literal stored value anywhere checked in the .max so far — candidate mechanisms (footstep-derived height, a live dynamics/balance solve) are unconfirmed at this point; see §10l's correction and Round 3 below for what was actually ruled in/out. Expect the Max 9 differential anim dataset to help pin it down.
 
-# 10d-bis. Differential anim dataset round (2026-07-06, same day — biped anim evaluation pinned against Max 9 GT)
+# 10d-bis. Differential anim dataset round
 
 The Max 9 differential ANIM dataset run happened: `~/biped_anim_dataset/` — 36 single-effect cases (FK per joint, TCB parameter sweeps, IK plant/roll/ankle-tension/overextension/blend-transition, dynamics/ballistics, range probes) with per-frame AND quarter-frame `biped.getTransform` world-transform GT plus per-key property dumps (generator: `biped_anim_dataset_gen.ms`). Compare harness: `pipeline_max_export_anim --dump-samples <out> [--dump-max-frame <f>]` evaluates the biped at quarter-frame steps and dumps manifest-format SAMPLE lines. Baseline before fixes: most cases already at the ε-floor (the §10e fresh-format figure residues — the dataset rigs are fresh Max 9 bipeds, so that session's decode work is exactly what made them evaluate cleanly); the real failures and their resolutions:
 
@@ -511,7 +511,7 @@ The Max 9 differential ANIM dataset run happened: `~/biped_anim_dataset/` — 36
 
 **Round 3 — footstep mode (2026-07-06, same day).** `~/biped_anim_dataset3` (freeform-author → `biped.convertToFootSteps`, all conversions APPLIED). Findings: conversion introduces NO new chunk types — it re-keys the STANDARD tracks (vertical 0x0130 gains generated keys, legs 0x0138/0x013a gain a key per plant/lift event) plus 24 bytes on `0x0102` (the footstep block / mode flag — the footsteps node itself reports 0 keys via IKeyControl). `c_fs_still` sits at the ε-floor. Decisively: `c_fs_vertdel` (vertical keys DELETED in footstep mode) evaluates IDENTICALLY to the keyed twin — **footstep mode derives the COM vertical from the footsteps, ignoring the vertical track entirely**. In these grounded test rigs the footstep-derived height equals the figure height (so the cases can't separate the two), but that is exactly the ship_tank signature: a rig whose FIGURE floats (ship COM ~7.7 m, the moved-footsteps class §10) evaluates at the footstep-derived height instead — a constant offset, matching the observed constant 4.7 m. Offline resolution (ship-family regression over all 25 anims): every ship anim except THREE has refCOM == our export; the two stun anims carry their lowered COM in ordinary vertical KEYS (decoded correctly — they were never in the over-tolerance list); ship_tank_karavan_mort_idle is the SINGLE corpus file with a truly keyless vertical track (0x0130 count 0), and its constant 1.3272 is not the footstep-derived height (0x0102 decodes as a sub-anim index table, not footstep data — conversion stores footsteps as re-keyed standard tracks) and not lowest-point grounding as tried here (the death pose's lowest bone would land at 0.73, not 0). A from-scratch full-file byte scan (2026-07-08, every offset, not just 4-aligned, tolerance 1e-4) re-confirms no literal float32 occurrence of the value anywhere in the 602 KB file. **Status is "not yet reproduced", not "irreproducible"**: if Character Studio derives this from a live balance/settling computation rather than a stored field, that computation is presumably deterministic and therefore reverse-engineerable in principle — same category as the IK-blend-transition open item, not a different one. The earlier "Character-Studio dynamics/balance output... genuinely irreproducible" phrasing overstated what the two ruled-out hypotheses actually established and is corrected here. Practically: one file in 4452 with a single, fully-characterized, bounded constant-offset deviation (everything else about the file — x/y position, every rotation track — is correct) is low priority relative to the IK-blend-transition class, which affects far more of the corpus; stays reference-era informational and gate-tolerated, open for whoever next has a reason to chase a single-file curiosity. The walking cases' residual (thigh/calf rot ≤0.17, foot pos ≤0.06, foot rot exact) is the known IK-interval class with dense per-plant keys — same family as the blend-curve fit, now with footstep-mode GT too.
 
-# 10e. Fresh-format figure decode — the regen corpus (2026-07-06, encode-direction session)
+# 10e. Fresh-format figure decode — the regen corpus
 
 The Max 9 regeneration run from §10 happened: `biped_regen_max9.ms` (assembled by `gen_biped_regen.py` from the pre-improvement decode) was executed in Max 9, producing `~/biped_regen/` — **147 fresh-format (`0x0115 == 0`) .max files** plus `manifest.txt` with per-bone `biped.getTransform` ground truth (world pos + MAXScript-convention quat, 6 significant digits), no errors. Two caveats govern its use: (1) the script predates later decode improvements, so **the only authoritative relation is maxscript ↔ its outputs** — Max also re-derives constrained values (pelvis width, clavicle attach, spine lengths) rather than honoring `setTransform` verbatim, so the regen rigs deliberately do NOT match the originals; (2) the GT *is* what the fresh files' records produce, which makes it a per-bone decode oracle for the fresh format — something the legacy corpus (byte-compare only) never gave us.
 
@@ -532,11 +532,11 @@ The Max 9 regeneration run from §10 happened: `biped_regen_max9.ms` (assembled 
 
 **Next regen iteration:** with the improved decode, `gen_biped_regen.py` can emit a v2 script whose `setTransform` inputs match the originals far more closely (v1 fed the pre-improvement decode); a v2 Max 9 run would give a cleaner GT set, exercise the two-biped kitin rigs (still skipped), and let the record-level diff against the originals discriminate the remaining open slots. *(v2 delivered same day; spot checks then showed grossly mis-sized thighs/calves + too-narrow pelves — `biped.setTransform #pos` rubber-bands the arm/spine chains but NOT the leg chain or pelvis width. v3 adds figure-mode SCALE forcing before the transform passes: `SW` scales the pelvis uniformly to the decoded thigh side offset, `SL` scales each leg link's length (4-link mounts included) by the measured-vs-decoded child-distance ratio.)*
 
-# 10f. Swt export (2026-07-06)
+# 10f. Swt export
 
 `pipeline_max_export_swt` replicates `NelExportSkeletonWeight` (processes/swt): walk the scene nodes in container order (= the maxscript's `max select all` enumeration), skip hidden nodes (node flag chunk **0x0963** bit 0x40 — the swt maxscript unhides categories but never calls its own `unhidelayers`, and per-node hidden state survives `select all`), keep nodes whose `NEL3D_APPDATA_EXPORT_SWT` appdata is non-zero, and emit three `CSkeletonWeight` entries per node (`<name>.rotquat/.pos/.scale`, shared weight from `NEL3D_APPDATA_EXPORT_SWT_WEIGHT`). Gate: `pipeline_max_swt_corpus` ctest (swt_corpus.py — T1/T2 over the sources + T3 vs `~/characters/swt`). The single corpus source (`max_top.max`) reproduces the reference's 177 entries in order and bit-exact weights; the current .max additionally flags `box_arme`/`box_arme_gauche` (reference-era class, max file authoritative — documented as the harness's era allowance).
 
-# 10g. Ig export (2026-07-06, ig session)
+# 10g. Ig export
 
 `pipeline_max_export_ig` replicates the ig process (processes/ig): the maxscript scans every scene object for the `NEL3D_APPDATA_IGNAME` appdata, then per distinct ig name selects the **geometry, then lights, then helpers** carrying that name (three `selectmore` passes — selection arrays keep selection order, confirmed by the reference instance ordering: dummies always land after all meshes) and calls `NelExportInstanceGroup` = `CExportNel::buildInstanceGroup` (plugin_max/nel_mesh_lib/export_scene.cpp) + `CInstanceGroup::serial`. One `<igname>.ig` per distinct name. **Corpus** (the exact 1_export listing): 99 `.max` under the workspace `IgOtherSourceDirectories` (all `IgLandSourceDirectories` are commented out) — indoors (16), village constructions, canopes (12), waters (6), outgame apartments (4), sky domes (4) — producing **40 distinct igs**, all with references: `~/core4_data/<continent>_ig` + `outgame` + `sky` (FINAL client data: `ig_static_other → ig_elevation → ig_other → ig_lighter → client`, so those compare structurally with lighting fields masked; the raw-intermediate reference set for byte-compare is produced by `gen_ig_export.py`'s Max script → `~/ig_export`, same role as `~/characters/anim_export` for anim). Facts established, all corpus-validated:
 
@@ -553,7 +553,7 @@ The Max 9 regeneration run from §10 happened: `biped_regen_max9.ms` (assembled 
 
 **Primitive dataset round (2026-07-06, same day).** The Max 9 run happened (`~/prim_mesh_dataset/manifest.txt`); the parametric topology is now GROUND-TRUTH EXACT (`buildParametricMesh`, validated by `prim_check.py` / ctest `pipeline_max_prim_mesh`, 12/12 cases): Box = bottom grid + top grid (ix fastest, x/y ascending) + hs−1 middle perimeter rings walking P00→+x→+y→−x→−y; faces bottom cells (a, a+row, a+row+1)+(a+row+1, a+1, a), top (a, a+1, a+1+row)+(a+1+row, a+row, a), then sides grouped per side (−y, +x, +y, −x), per level bottom-up, per segment: (lo1, lo2, up2)+(up2, up1, lo1); **negative height flips every winding (swap first two indices); negative length/width only flip coordinates** (the mesh goes inside-out, matIDs shift — replicated literally). Cylinder = bottom center, rings bottom-up at k·2π/sides from +x CCW, top center; bottom cap (c, r[k+1], r[k]), sides (lo[k], up[k+1], up[k])+(lo[k], lo[k+1], up[k+1]), top cap (tc, t[k], t[k+1]). Sphere = top pole, rings top-down with meridians starting at **+Y** CCW, bottom pole; fans + quad rows (u[k], lo[k], lo[k+1])+(u[k], lo[k+1], u[k+1]). Plane cells (d, a, c)+(b, c, a). Mirror: the default gizmo is the **object pivot** (identity — NOT the mod-context bbox center), mirrored coord = offset − coord along the flipped axis (pblock 0 = axis, 1 = copy, offset = param 2 when set). With the exact topology the earlier zero-sign plane diffs vanished; the corpus cluster volumes/portal polys are byte-exact except **two 1-ULP plane d values corpus-wide** (world-vertex transform noise upstream of CPlane::make — the same x87 class as POS_EPS). The one budgeted deviation stands: `TR_hall_reu_vitrine_decors` (its evaluated geometry per the stored Edit Mesh + identity-gizmo Mirror stays two stories above where the reference's cluster links say it reached; every storage candidate for the plane reads identity/zero) — `gen_decors_probe.ms` dumps that node's evaluated mesh + per-modifier gizmo from Max to settle it.
 
-# 10g-bis. Ligo brick ig export (2026-07-07, ligo-ig session)
+# 10g-bis. Ligo brick ig export
 
 Ig content is also exported **from the ligo brick .max files** (`zonematerial-<mat>-<cell>.max` / `zonespecial-<name>.max` / `zonetransition-<a>-<b>-<t>.max`, the same files `pipeline_max_export_zone --ligo` already reads) via a second maxscript function, `exportInstanceGroupFromZone` in `processes/ligo/maxscript/nel_ligo_export.ms` — distinct from `processes/ig/maxscript/ig_export.ms` (§10g) even though both ultimately call `NelExportInstanceGroup`. `pipeline_max_export_ig` gained a `--ligo <outdir> [--cellsize 160]` mode reusing its existing node classification/`buildInstanceGroup` (no new library extracted — see the max_math.cpp precedent this follows: small, self-contained per-tool code, not a shared library, for logic that's cheap to duplicate and unlikely to drift).
 
@@ -579,7 +579,7 @@ Ig content is also exported **from the ligo brick .max files** (`zonematerial-<m
 
 (cells are x64 / x87.) The **only** field the reference computes differently from a direct read is `DefaultPos`: it is the *quotient*-matrix translation `(nodeTM·Inverse(parentTM)).trans`, not the raw controller pos — so taking that one value from `max_scene` (`getLocalMatrix` + `decompMatrix`) while leaving everything else on the direct/NeL path is a **strict improvement** (DefaultPos bit-exact 47→**84** x64 / 47→**53** x87, byte-match 90.9→91.6% / 89.4→89.9%, no regression on any other field on either codegen). That hybrid shipped as `biped_rig::walkNodeMax` (the non-biped default; biped files keep the figure-mode `walkNode`); the skel corpus gate stays green. Why the *other* fields resist the Max path (documented so nobody re-swaps them): (1) our Graphics-Gems `decomp_affine` port is not bit-identical to Max's compiled SDK `decomp_affine.obj`, and skeletons carry many near-identity local rotations that a direct controller read reproduces bit-exactly but a decompose perturbs by ±1 ULP — so `DefaultRotQuat`/`DefaultScale` are better direct; (2) for `InvBindPos`, neither the NeL-`CMatrix` nor the Max-`Matrix3` accumulation is bit-identical to Max's internally-cached `GetNodeTM`, and empirically the NeL accumulation already lands *closer* (41 vs 21 exact under x87), so the "more faithful" Matrix3 accumulation is a step backward there. This still leaves §10i's standing conclusion intact for full bit-exactness: the only route to bit-exact `DefaultRotQuat`/`Scale`/`InvBindPos` is linking Max 2010's actual SDK object code under the VS2008/Wine harness — worth doing only if a byte-reproducible reference build becomes a hard requirement (outputs are already 222/222 epsilon-exact and load identically in-engine; FLOATEQ is the equality tier). The `max_scene` consolidation (ig/shape dedup, above) stands on its own merits independent of this.
 
-# 10h. Zone export (2026-07-06, zone session)
+# 10h. Zone export
 
 **`pipeline_max_export_zone`** replicates the ligo zone export (`NeLLigoExportZone`, build_gamedata `processes/ligo/1_export.py` + `maxscript/nel_ligo_export.ms`) and the direct zone export (`ExportRykolZone`, `processes/zone/1_export.py`): .max -> `.zone` (+ `.ligozone` XML brick for ligo). Modes: `--ligo <outdir>` (filename protocol drives everything), `--zone <out>` (direct, zoneId from the `NN_AB` node name: `(num-1)*256 + (L1-'A')*26 + (L2-'A'+1) - 1`), `--survey`, `--dump-tiles`, `--inspect <patch>`; `--bank <smallbank>` needed only for transition symmetry/rotation (`CPatchInfo::transform`).
 
@@ -594,7 +594,7 @@ Ig content is also exported **from the ligo brick .max files** (`zonematerial-<m
 - **Status** (`zone_corpus.py --all --gate-t3`, ctest `pipeline_max_zone_corpus`, self-skip 77): 1201 corpus files (4 ecosystems), T1 1201/1201, T2 1201/1201, T3 = 1068 byte-exact under the masks + 130 x87-tier (882 word flips corpus-wide) + the 3 budgeted cases, gate exit 0; .ligozone 100% byte-identical.
 - **Outlook** (the standalone patch painter / patch editor goal): the typed RklPatch class + the chunk-level PatchMesh/RPO decode already give full parse&modify&save on the .max side (T1/T2 roundtrip is byte-identical over all 1201 files); the export tool proves the read side is semantically complete. A painter needs the reverse of `dumpRpoTiles` (tile/color writes into the 0x08FD blob + 0x0BF4 colors) plus the modifier-stack final-patch write path.
 
-# 10h-bis. Zone export coverage audit + VS2008/x87 precision ceiling (2026-07-09, zone-audit session)
+# 10h-bis. Zone export coverage audit + VS2008/x87 precision ceiling
 
 A "review the zone export coverage in depth, the goal that all files export accurately including anything not currently tested, and refine the floating-point precision under exact Max 2010 build conditions" round. Three conclusions, each corpus-measured.
 
@@ -621,7 +621,7 @@ Matching Max 2010's x87 codegen moves **36 files to byte-exact** (1067→1103) a
 
 **The two stacked-modifier budget cases are not precision, and not the binding refresh.** Probed directly on `zonematerial-converted-200_dz` (the worst, +6 packed units ≈ 1.7 cm on one interior handle): (a) the VS2008/x87 build fails it at the **identical byte** (0x5bf95) as x64 — codegen-independent, so not the x87 class; (b) `PMB_ZONE_REFRESH_BINDS` (the long-double `UpdateBindingPos`/`computeInteriors` replication) produces the **same** 7-word diff — the binding refresh isn't the lever either; (c) the node `200_DZ` is `RklPatch` + a **NeL Edit Patch** modifier (OSM Derived → `NeL Edit` (0x4dd14a3c) + `RklPatch`), so the §10h "stacked modifier" characterization is confirmed present (not a plain RklPatch); the diff is a handful of tangent/interior control points in one patch, length-preserved about their knots. Root cause is a stacked NeL-Edit-Patch evaluation difference that is codegen-independent and refresh-independent — pinning it needs a Max-side differential probe (same channel as the biped/primitive datasets). The duplicate-node case (`converted-202_dy`) is correct refusal (§1.1). All three stay budgeted; the precision and refresh avenues are now ruled out for the two tangent cases.
 
-# 10i. Shape export — milestone 1: plain CMesh path (2026-07-07, shape session)
+# 10i. Shape export — milestone 1: plain CMesh path
 
 **`pipeline_max_export_shape`** replicates the shape process (processes/shape, `NelExportShapeEx` → `CExportNel::buildShape`, plugin_max/nel_mesh_lib/export_mesh.cpp): one `.shape` per eligible node, filename = lowercased node name, output routed to the with-coarse-mesh directory when any LOD-set member carries `NEL3D_APPDATA_LOD_COARSE_MESH`. Corpus = every `.max` under the workspace `ShapeSourceDirectories` of the projects running the shape process: **2850 files across 26 projects**; references = the fresh 1_export run at `~/pipeline_export/<group>/<project>/shape_not_optimized` + `shape_with_coarse_mesh` (3518 + coarse refs). The tool is structured as reusable units for the next exporters: `scene_lib` (scene load/registry, appdata, old ParamBlock + **ParamBlock2 decode**, controller values at t=0, node TM cache, object-chain/XRef resolution, database-path resolution), `mesh_eval` (EditableMesh extraction + modifier stack: Edit Mesh, XForm), `material_build` (NeL material v14 → `CMaterial`), `mesh_build` (CMeshBuild/CMeshBaseBuild + Max render normals), `main` (selection, dispatch, serialization, `--compare` field-level diff with verdicts).
 
@@ -654,7 +654,7 @@ Matching Max 2010's x87 codegen moves **36 files to byte-exact** (1067→1103) a
 - **The parse&modify&save / material-editor goal** (task list #3): everything the M1 session decoded lived in read-side helpers (`scene_lib.cpp`, `material_build.cpp`) reading orphaned chunks — pipeline_max itself had no typed material classes, which is why T2 stayed trivially green. **Started in §10j (2026-07-07): typed `CParamBlock2` landed** (the keystone — all material params live in a ParamBlock2), with the exporter's PB2 decode retargeted onto it. Still to type over that foundation: CStdMat2/CBitmapTex/CMultiMtl/CTexmap + the scripted NeL-material class (the empty stubs of §7), then geometry buffers. The exporter's decode tables are the format spec, and each typed class must re-gate T2 over the full corpus (§12 rules; the 8.6k-file sweep, not just the shape corpus).
 - **Do not chase byte-identity on T3**: the reference plugin is a 32-bit x87 MSVC build; FLOATEQ is the equality tier (2e-6/32-ULP; normals 1e-4; quat double-cover). The zone/skel sessions reached the same conclusion independently. A `-m32 -mfpmath=387` build was considered and rejected (2026-07-07): x87 rounding points are register-allocator codegen (gcc ≠ MSVC-2008 spill points — the reference host is Max 2010, a VS2008 x86 build, see the provenance note above), the Windows CRT runs the FPU at `_PC_53` (not 80-bit), and the CRT transcendentals (`acos` in the normal path, `fpatan`-based and CPU-generation-specific) differ from glibc at exactly the tail ULPs the accumulations amplify — so it buys proximity on some chains, never identity. A VS2008-under-Wine (or on the Max box) kernel-probe harness linking the Max 2010 SDK libs is the scoped experiment if the transform classes ever need bit-exactness — environment setup is documented at [VS2008 on Linux using Wine](/nel/vs2008_linux_wine). If byte-level regression hashing is ever wanted, snapshot OUR deterministic x64 output as the golden set and keep the Max references for FLOATEQ semantic validation only. Lightmapped shapes (989) stay bucketed until the standalone lightmapper exists; a masked structural compare for that bucket (mask the appended lightmap textures + calc-lm-touched ambient/specular/shininess) would upgrade them from "bucketed" to "verified-unmapped" and is a good early task.
 
-# 10j. Parse&modify&save — typing the material path into `pipeline_max` (2026-07-07, editor-direction session)
+# 10j. Parse&modify&save — typing the material path into `pipeline_max`
 
 The parse&modify&save / NeL-material-editor goal (task list #3, §10i handoff): the format knowledge the shape exporter accumulated lived only in read-side helpers (`scene_lib.cpp`, `material_build.cpp`) that decode orphaned raw chunks, so `pipeline_max` proper gained no typed material classes and T2 never actually exercised material/param serialization. This session begins moving that knowledge into typed scene classes in the library itself, so a consumer (the exporter today, a live material editor tomorrow) can load → read → modify → save byte-exactly, and so T2 genuinely gates the parsed↔serialized roundtrip of that data.
 
@@ -686,7 +686,7 @@ With the harness actually running T2 again, the **full ~8.6k-file corpus was swe
 
 **Next**: the concrete `CStdMat2`/`CBitmapTex` blocks + name/string authoring (variable-length modify, shared with PB2 strings) if a modify path needs them; the map-channel chunks (0x2394/0x2396/0x0959) for a UV-edit path; and the exporter output-coverage frontier (CMeshMultiLod 418, water 221, skinning 654) which is orthogonal to the parser/editor work above.
 
-# 10k. Texture-matrix (animated-material) export — in progress (2026-07-07, waterfall session)
+# 10k. Texture-matrix (animated-material) export — in progress
 
 **The waterfall materials are the animated-material case**, and they revise §10d's "material/texture tracks — zero corpus signal" conclusion. The waterfall *cascade* geometry (not the water *surface*, which is a `CWaterShape`; the NeL Material class 0x64c75fec is generic, and the water surface animates engine-side via `CWaterModel`) uses an ordinary NeL Material whose **texture matrix is animated** — the UV offset scrolls so the texture appears to flow. §10d's survey missed it for two reasons: (1) it checked the *node* appdata `NEL3D_APPDATA_EXPORT_ANIMATED_MATERIALS`, which gates material *color* tracks, whereas texture-*matrix* tracks are gated by the *material* PB2 param `bExportTextureMatrix`; (2) it swept the *anim-process* corpus, but these tracks are emitted by the **shape process** (the reference `.anim`s live under `~/core4_data/{jungle,matis}_shapes/waterfall*.anim`, e.g. tracks `Material #26.VTrans0`, `Material #27.UTrans0`).
 
@@ -706,7 +706,7 @@ With the harness actually running T2 again, the **full ~8.6k-file corpus was swe
 
 **Still open (shape-material byte-match, not animation):** the material's *static* user-texture-matrix value — the reference bakes the StdUVGen's static UV offset/scale/angle into it, we emit identity (the undecoded StdUVGen static transform, §10i). This is a ~48-byte-per-animated-material shape T3 gap; it does not affect whether the material animates (the track drives the matrix each frame). Decoding the StdUVGen static transform closes it. Also open: `.UScale`/`.VScale`/`.WRot` tracks (tiling/rotation) — implemented by analogy but unexercised in the corpus (every animated material keys only U/V Offset).
 
-# 10l. Skel corpus continuation — VS2008 gate wired, `name`-marker investigation (2026-07-07, skel-continuation session)
+# 10l. Skel corpus continuation — VS2008 gate wired, `name`-marker investigation
 
 **VS2008/x87 corpus gate wired into ctest.** The `pipeline_max_skel_corpus_vs2008` test (`pipeline_max_corpus_test/CMakeLists.txt`) drives the exact same `skel_corpus.py --all --gate-t3` sweep through the VS2008/Wine x87 reference build (`~/build_vs2008_wine_pipeline`, see §2b) via a new `winebin/pipeline_max_corpus_test` wrapper (the export-tool wrappers already existed; the corpus-tester one didn't). Self-skips (exit 77) on any machine without that build, same convention as every other line in that file. Confirmed green: T1 169/169 + 9/9, T2 169/169 + 9/9 (byte-identical to the x64/SSE build — the chunk parser/writer is float-codegen-independent, as expected since T1/T2 never recompute a float, only copy stored bytes), T3 accuracy floor holds (biped size-match 169/169, drot exact 11059+3/11120, dpos exact+close 4420+4099/11120; non-biped dpos/drot 222/222 exact) — numbers matching §2b's already-recorded x87 figures (DefaultPos bit-exact 53/222, byte-match 89.9%). This makes the x87 comparison a standing regression gate instead of a manual one-off `--bin` invocation.
 
@@ -720,7 +720,7 @@ Failures cluster by **template family** (all `kami_guide_3/4` + `kami_preacher_2
 
 **Biped InvBindPos via the Max-Matrix3M accumulation chain — tried, confirmed a regression on both codegens, don't re-attempt.** The non-biped precedent (§10i: `decompMatrix`/Matrix3 accumulation is a wash-to-worse for `DefaultRotQuat`/`Scale`/`InvBindPos`, only `DefaultPos` benefits) was re-tested for **biped** bones specifically, since biped's local transforms come from `getBipedLocal`'s procedural reconstruction rather than a direct controller read — a priori not obviously the same situation. Prototype (`composePRS` + `convertMatrix` chain from each bone's `OrigPos`/`OrigRot`/`DefaultScale`, replacing the `NLMISC::CMatrix` world-accumulation `InvBindPos` derivation) was env-gated, corpus-tested on both x64/SSE and the VS2008/x87 build, and reverted after confirming a clean regression on both: InvBindPos bit-exact bones 39→0/11120 (x64), 41→0/11120 (x87); average T3 byte-match 75.7%→66.0% (x64), 75.5%→65.8% (x87); the ULP histogram collapses (`<=0` bucket 4.0%→1.2%, `>256` bucket 64.1%→98.3%). Confirms the non-biped conclusion generalizes: `NLMISC::CMatrix` world-chain accumulation stays the right choice for `InvBindPos` on both bone kinds; full bit-exactness still requires linking Max's own SDK object code, not a different accumulation order on our side.
 
-# 10m. Anim corpus — VS2008/x87 gate wired, optimized-tier cross-build sensitivity found and the gate relaxed (2026-07-07, anim-continuation session)
+# 10m. Anim corpus — VS2008/x87 gate wired, optimized-tier cross-build sensitivity found and the gate relaxed
 
 **VS2008/x87 corpus gate wired for anim, same pattern as §10l's skel gate.** `pipeline_max_export_anim` and `anim_builder` both build cleanly under the VS2008/Wine reference toolchain (`~/build_vs2008_wine_pipeline`, §2b) — `anim_builder` is unconditional under `WITH_3D` in `nel/tools/3d/CMakeLists.txt` (not behind the `WITH_PIPELINE_NATIVE_OLE OR WITH_LIBGSF` gate the pipeline tools sit behind), so it was already part of that build tree's project graph and only needed building. New `winebin/pipeline_max_export_anim` and `winebin/anim_builder` wrapper scripts (same translate-absolute-paths-to-Windows-form shape as the existing wrappers) let the native harness drive both under Wine; `pipeline_max_anim_corpus_vs2008` (`pipeline_max_corpus_test/CMakeLists.txt`) runs the identical `anim_corpus.py --all --gate-t3` sweep against them, self-skipping (exit 77) without that build tree.
 
@@ -734,7 +734,7 @@ Failures cluster by **template family** (all `kami_guide_3/4` + `kami_preacher_2
 
 **`max_geometry_formats.md` gained Part J.** The Biped (0x9155) system-object chunk map — structural (figure-pose) records, animation keytrack chunk pairs, the two independent sidedness conventions (storage order = right-first; value convention = fixed-basis-with-mirror, except feet/hands which are absolute per side), and the open items above — was condensed out of this document's §10c/§10e/§10d-bis/§10l into that wiki page's format-reference style (matching its existing Parts A–I), so a reader wanting "what are the bytes" doesn't have to reconstruct it from this document's session-by-session narrative. This document remains the narrative/derivation log and governs precedence per that page's own §0a rule.
 
-# 10n. `ship_tank_karavan_mort_idle` follow-up — a real lead, a falsified fix, corrected write-up (2026-07-08)
+# 10n. `ship_tank_karavan_mort_idle` follow-up — a real lead, a falsified fix, corrected write-up
 
 Prompted by a user question, the §10/§10l "keyless-vertical, genuinely irreproducible" write-up for this one file got a second look, and the framing was wrong on two counts.
 
@@ -813,7 +813,7 @@ That reframed the whole search: not "what does Character Studio compute," but "w
 
 ~~Closing `ship_tank`'s residual as: mechanism identified and evidenced (a live Biped Dynamics balance solve), not bit-exactly reproducible in any reasonable-effort sense, same disposition as the IK-blend-transition class.~~ **SUPERSEDED 2026-07-08 (§10o) — this was wrong. There is no live dynamics solve: the unkeyed COM height is a plain stored value in the biped's current-position frame, and `ship_tank_karavan_mort_idle` now exports byte-exact. The whole "FIG-WINS vs BASE-WINS is an irrecoverable per-file human-judgment quirk" framing of §10n collapses into one decodable rule; see below.**
 
-# 10o. The unkeyed COM is the current-position frame, not figure height — `ship_tank` resolved, Move All (0x0117) decoded (2026-07-08)
+# 10o. The unkeyed COM is the current-position frame, not figure height — `ship_tank` resolved, Move All (0x0117) decoded
 
 A live-Max-9 differential session (Kaetemi authoring probe files interactively, the headless side decoding them with `pipeline_max_export_anim --diff-rig`/`--dump-rig`) closed the entire §10n investigation. The key realisations, each backed by a probe rather than inference:
 
@@ -834,7 +834,7 @@ So the unkeyed COM = the current-position frame, concretely **`0x0104[13]` / `0x
 
 **Coverage-frontier field probe staged (2026-07-08).** With the COM-baseline question closed, the next decode target is raw coverage of the still-unread chunks — biped `--dump-rig` over the anim corpus (`biped_coverage.py`) puts decode at ~38% of distinct 0x9155 chunk ids / ~81% by byte weight, the remainder dominated by `0x014d` (the single largest, ~398 KB), the `0x025d`/`0x025e` shadow bank, the `0x01f4..0x01fd` structural tables, `0x0110`/`0x0116`/`0x0118`, `0x0201`/`0x0202`, `0x00c8..0x00ce`, `0x015e`, and `0x0107`/`0x0108`/`0x0190`. `gen_biped_fields_probe.ms` (Max 9) extends §10n "Ninth"'s differential methodology to those: it loads a real skeleton and produces ~55 single-variable cases sweeping the fields `gen_biped_skel_animode_probe.ms` did **not** touch — structural figure params (height, ankleAttach, link counts, fingers/toes, triangle pelvis/neck, arms/foreFeet/shortThumb/knuckles, bodyType, rootName), per-limb figure poses, per-track animation keys, key TCB/ease params, IK planted/sliding/free keys, gravAccel, separate-tracks/euler/twist toggles, adaptation locks and in-place mode — each a fresh-reload single change so `--diff-rig f00_baseline fNN` pins the owning chunk. Companion `gen_biped_fields_diff.py` batch-diffs every case against the baseline and emits a field→chunk map flagging which changed chunks are still undecoded (against `biped_coverage.py`'s DECODED set). **Ran 2026-07-08 — results in §10p.**
 
-# 10p. Field probe results — the shadow bank, the length tables, and a batch of chunk identifications (2026-07-08)
+# 10p. Field probe results — the shadow bank, the length tables, and a batch of chunk identifications
 
 `gen_biped_fields_probe.ms` ran in Max 9 off `fy_hom_skel.max` (65 files: baseline + 64 single-variable cases; `~/biped_fields_probe/`, `FIELD_CHUNK_MAP.txt` is the analyzer output). Every case that changed anything isolated cleanly to one field's chunks. Findings, each proven by the single-variable `--diff-rig` plus content inspection of the relevant chunk:
 
@@ -856,7 +856,7 @@ So the unkeyed COM = the current-position frame, concretely **`0x0104[13]` / `0x
 
 **Negative/confirmatory results (no new signal, but they close loops):** `talentFigMode`/`lockCom`/`adaptLockHorz|Vert|Turn`/`rootName`/`ponytail`/`triangleNeck`/`foreFeet`/`shortThumb`/`knuckles` produced **no `0x9155` change** — the first three are the global session prefs already established in §10o (never saved to the file); the rest read back `?` on this rig (property absent on this build) or aren't stored on the system object. Probe limitations (not findings, so not decodes): the COM sub-channel `addNewKey` cases (`f51/52/53` vertical/horizontal/turn isolation, and the `f70..f74` TCB-param cases that depend on them) didn't take — Character Studio's biped V/H/T sub-controllers reject `addNewKey`; the `f50_key_com_pos` `biped.setTransform` path did work (hit `0x012c/d`+`0x0130/1`), so COM keying is covered, just not per-channel-isolated; `setEulerActive`/`setTwist` guesses landed partially. A second run on the female `fy_hof_skel.max` (the template behind most corpus disagreements) is the natural follow-up, plus an animation-heavy variant aimed specifically at `0x014d`.
 
-# 10q. Biped IK-interval solve — measured A/B, the E3 legs-only variant, and why baking is the only lever (2026-07-08)
+# 10q. Biped IK-interval solve — measured A/B, the E3 legs-only variant, and why baking is the only lever
 
 Prompted by the [Max IK Solvers](./max_ik_solvers) clean-room spec (which covers Max's standard HI-Limb/Spline solvers — a *different* `[CORE]` system from Character Studio's biped IK, but the same geometry family as §10c's reverted 2-bone experiment), the dormant `PMB_BIPED_IK` solve was re-measured instead of re-theorized. Everything below is A/B data over the 3167 direct-ref biped files (per-file worst key delta via `PMB_ANIM_DELTALOG`, FK baseline vs solver), plus the `~/biped_anim_dataset2` `b_ikb_*` quarter-frame ground truth.
 
@@ -872,7 +872,7 @@ Prompted by the [Max IK Solvers](./max_ik_solvers) clean-room spec (which covers
 
 **Where the next accuracy lives, in order:** (1) the per-key `ikPivots`/`ikPivotIndex`/`ikJoinedPivot` data (§10d-bis manifests carry them; the storage offsets are known) — modeling the in-between ankle path as a roll about the active pivot instead of world-TCB of stored ankle positions would address exactly the course-family failure mode; (2) `ikAnkleTension` (stored per key, currently unused); (3) the [Max IK Solvers] §3.2 swivel/zero-map formulation as the reference for the knee-plane convention if a residual survives at solve level. Status: `PMB_BIPED_IK=2` stays env-gated (off by default) pending the pivot-roll model; it is the measured best-known approximation for the IK-interval class, and mode 1 is kept only as the A/B artifact. **SUPERSEDED 2026-07-08 (§10r): the pivot state was decoded from the leg keytrack record tail, the pivot-constrained model is implemented and corpus-proven, and it is the new default — modes 1/2 remain only as archived A/B artifacts.**
 
-# 10r. The pivot-constrained leg IK model — decoded, implemented, new default (2026-07-08, IK session)
+# 10r. The pivot-constrained leg IK model — decoded, implemented, new default
 
 The §10q item (1) happened: the leg keytrack record's tail turned out to carry the complete per-key foot-pivot state, the reference's in-between behavior was reconstructed from the direct references themselves (composing the sampled local tracks back into world chains — `ikpath`-class scratch tooling over `--dump-samples` + the parsed `.anim`), and every piece of the in-between rule was identified by exact numeric match rather than curve-fitting. The implementation replaces the E3 experiment as the DEFAULT evaluation for planted leg intervals; `PMB_BIPED_IK=0` forces the old pure-FK evaluation (verified byte-identical to the previous default per-file corpus-wide at the time of the A/B; the later COM-turn defect fix below applies in ALL modes, so mode 0 now differs from the historical bytes exactly on the large-turn files), 1/2 keep the archived experiments.
 
@@ -932,7 +932,7 @@ Ranked by expected corpus impact. Standing workflow for ALL of these: (1) regene
 
 **Beyond the anim tool**: for the full gap analysis of pipeline_max against everything build_gamedata exports through 3ds Max — the four missing small formats (.cmb/.pacs_prim/.veget/.clod), the skinned/MRM shape depth, and sized session plans — see [pipeline_max_coverage](./pipeline_max_coverage). For the catalog of corpus files with known defects, era-mismatches, unresolvable XRefs, live-Max quirks, and other per-file anomalies — organized by defect class so a future session can look up "why does this file behave this way" without re-deriving it from this document's session narrative — see [defective_max_files](./defective_max_files).
 
-# 10t. Typed biped keytracks — CBipedSystem, the animation-editing surface (2026-07-08, authoring session)
+# 10t. Typed biped keytracks — CBipedSystem, the animation-editing surface
 
 The Biped (0x9155) system object is now a TYPED scene class: `pipeline_max/biped/biped_system.{h,cpp}` (`CBipedSystem`, superclass 0x60 Object) with `pipeline_max/biped/biped_anim_track.{h,cpp}` (`CBipedAnimTrack`) as the keytrack codec. This is the library-level "edit animations programmatically" surface the parse&modify&save path (§10j) was building toward.
 
@@ -944,7 +944,7 @@ The Biped (0x9155) system object is now a TYPED scene class: `pipeline_max/biped
 
 **Gate**: full anim corpus after the class landed — T1/T2 4452/4452 biped + 71/71 non-biped byte-identical (the typed lift/re-encode is exercised on every biped file), T3 unchanged (7/7 direct byte-identical, 0 structural fails, worst-delta median 0.0689). `CBipedAnimEval` also gained an override-keys constructor (evaluate a caller-built `SBipAnimKeys` instead of parsing the scene) — the authoring passes iterate candidate key sets against the exact exporter math without touching the scene.
 
-# 10u. Programmatic animation authoring — the jump-emote generator (2026-07-08, authoring session)
+# 10u. Programmatic animation authoring — the jump-emote generator
 
 `pipeline_max_export_anim --author-jump <skel.max> <idle_source.max> <out.max>` (`biped_author.cpp`) synthesizes a complete, freshly authored asymmetric jump emote onto the fy_hom common skeleton — the first WRITE consumer of the §10c decode (every conversion applied in reverse) and of the §10t typed keytrack surface. Delivered as `~/fy_hom_emot_jump.max` for Max 9 validation.
 
@@ -963,7 +963,7 @@ The Biped (0x9155) system object is now a TYPED scene class: `pipeline_max/biped
 
 **Max 9 validation round (same day).** The file loads and plays in 3ds Max 9 SP2 with the intended poses. Two observations resolved: (1) the biped opened in FIGURE MODE — chunk `0x0109` is the figure-mode flag (§10p corrected; pinned by the b00_baseline isolation diff), and the generator now clears it, so the output opens straight in Animation Mode; the commit's cache side-effect chunks (0x01f9 length table, 0x0258/0x0259/0x025d/0x025e shadow bank) are deliberately left stale — they only drive unkeyed channels (§10n/§10o) and every channel is keyed. (2) The time slider stays at the 0..100 default — as it does in the REFERENCE anim files (fy_hom_emot_bye/dance carry byte-identical scene-header slots to the skeleton; the artists never adjusted sliders), so this matches corpus convention and does not affect export (ranges come from key spans, §10c); where Max actually persists a non-default slider range remains unlocated (candidate §10s micro-probe: change the range, save, diff).
 
-# 10v. Pacs_prim and cmb export (2026-07-08, collision-export session)
+# 10v. Pacs_prim and cmb export
 
 Two new tools, both driven by `drafts/pipeline_max_coverage.md`'s Session-1 punch list. Both link the **real** `NLPACS` types directly (`NeL::pacs` — confirmed fine to link, it's in-engine, not a heavy external dependency) rather than hand-rolling duplicate structs/enums, and `pipeline_max_export_cmb` additionally links `NeL::3d` for the real `NL3D::CQuadGrid` weld grid. Corpus scope for both was read out of `build_gamedata`/the workspace, not guessed (see below).
 
@@ -987,7 +987,7 @@ Both tools' corpus drivers are `pacs_prim_corpus.py`/`cmb_corpus.py` (`pipeline_
 
 **Open follow-ups for a future session:** XRef collision-node resolution (cmb, --ligo mode); created-face topology decode (Edit Mesh `0x0410`-family); root-cause the one unresolved direct-tier vertex offset (now confirmed non-precision-related); triage the 22 ligo-tier diffs individually.
 
-# 10w. Ig export closes — Edit Mesh created-verts chunk + tree-ordered selection (2026-07-08, ig-completion session)
+# 10w. Ig export closes — Edit Mesh created-verts chunk + tree-ordered selection
 
 Follow-up on §10g/§10g-bis's two open classes (shared cluster-containment defect + ligo selection-order divergence). **Standalone ig: field-exact under whitelist retired from 53/54 to 54/54, budget deleted.** **Ligo ig: 89 → 28 diffs (68% reduction), same DIFF_BUDGET=89 still passes with 68 units of headroom.** Both open classes were the same underlying defect, plus a maxscript-ordering subtlety.
 
@@ -1021,7 +1021,7 @@ Follow-up on §10g/§10g-bis's two open classes (shared cluster-containment defe
 
 - **Instrumentation added**: the exporter's `--dump` mode now emits `tree=N parent=<name>` per node so a follow-up session can eyeball the tree-walk order directly. `PMB_DEBUG_MESH=<node>` still dumps per-op verts/tris/objz for mesh evaluation triage (used this session on `TR_hall_reu_vitrine_decors` and `fy_mairie_puit_carre3` to pin the 0x0130 diagnosis).
 
-# 10x. CMB export closes gaps — MDELTA_CHUNK decoded, XRef resolution shared, ig/cmb Edit-Mesh common code (2026-07-08, cmb-completion session)
+# 10x. CMB export closes gaps — MDELTA_CHUNK decoded, XRef resolution shared, ig/cmb Edit-Mesh common code
 
 Follow-up on §10v's four open items — three closed, one downgraded. Session context: an authoritative Max SDK `MeshDelta` document (from Kaetemi) was folded into the wiki's `max_geometry_formats` Part L (modifier stream + local-data stream framing + full legacy format spec + corpus-validated modern-format chunk map), and both parts pinned the last chunks the cmb tool needed.
 
@@ -1049,7 +1049,7 @@ Follow-up on §10v's four open items — three closed, one downgraded. Session c
 - **Ligo tier's 16 export failures** — triage against the link-error tolerance mechanism; some will resolve when the face-remap chunk lands.
 - **The wiki's Part L** update includes the auth-doc's modifier-stream (§ L.4) and local-data-stream (§ L.5) framing chunks, plus the legacy-format conversion procedure (§ L.6) — none of which pipeline_max writes today; folded in for the day a full modifier-authoring path needs them.
 
-# 10y. Shape session — Edit Mesh shared decode, CMeshMultiLod, lightmap-mask verification, parametric-prim shapes (2026-07-08, shape-coverage session)
+# 10y. Shape session — Edit Mesh shared decode, CMeshMultiLod, lightmap-mask verification, parametric-prim shapes
 
 Coverage-frontier work off the §10i M1 handoff. The M1 baseline was 2141 exported shapes (704 float-eq + 989 lightmap-bucketed + 64 mapext + 383 differ + 1 no-ref, 1449 references not produced across skinned/multilod/water/remanence/mesh-eval/flare/interface). Four things landed this session, in order:
 
@@ -1076,7 +1076,7 @@ Coverage-frontier work off the §10i M1 handoff. The M1 baseline was 2141 export
 - **Nel VertexTreePaint (`0x40c7005e`, 110 uses)** — our own plugin, vertex color paint modifier; would need lookup in `plugin_max/nel_vertex_tree_paint`.
 - **`multi_mtl` slave-material merging** (`common/construction/gen_mo_charognemammal` class) — multi-lod slaves whose materials aren't all in the parent's list produce ref-larger material counts.
 
-# 10z. Shape coverage — EditablePoly extraction + CWaterShape (2026-07-08, shape-coverage-2 session)
+# 10z. Shape coverage — EditablePoly extraction + CWaterShape
 
 Continued from §10y (the multilod/parametric/lightmap-mask round). Two more not-produced classes close, in coverage-first order:
 
@@ -1102,7 +1102,7 @@ Continued from §10y (the multilod/parametric/lightmap-mask round). Two more not
 - **Residual 14 mesh-eval failures** — non-EditablePoly object classes still logged as `obj:0000000a`, `obj:00001040`, `obj:00001065`. Identify each via `maxole.py` on a source `.max` from the reported class-id list, then bucket per (a) simple mesh-eval extension, (b) parametric prim family expansion, (c) genuine shape-family class the exporter shouldn't touch. The design-doc §10y coverage table's `mesh-eval` bucket entry was already down from a much larger baseline post-M2; these residuals may be non-shape carriers.
 - **Nel VertexTreePaint** (`mod:40c7005e`, 110 uses) — our own plugin (`plugin_max/nel_vertex_tree_paint/`). Local-data storage layout: chunk `0x0100` = version int, `0x0120` = `int32 numColors + numColors × COLORREF` per-vertex colors. Applies as VERTCOLOR_CHANNEL fill on the evaluated mesh, so a headless application reads the mod-app 0x2500 slot → find where SaveLocalData chunks land (likely inside `0x2512 → 0x4000` per the framework wrapping, analog to Edit Mesh's `MDELTA_CHUNK` but with the modifier's own chunk ids) → apply to the SEvalMesh's map-channel-0 vert list. Requires empirical verification against a corpus file (dump via `maxole.py` a file where the modifier is present, cross-check the actual sub-chunk layout).
 
-# 10z-bis. Shape coverage — flare shapes, water FLOATEQ tier, setDistMax scoping fix (2026-07-09, shape-cleanup session)
+# 10z-bis. Shape coverage — flare shapes, water FLOATEQ tier, setDistMax scoping fix
 
 Follow-up on §10z's handoff (flare 13 files unclosed, water DefaultRotQuat 3-byte residual sitting in the DIFF bucket for the ~219 water shapes). Three items landed, in decreasing order of remaining corpus impact after §10z:
 
@@ -1125,7 +1125,7 @@ Follow-up on §10z's handoff (flare 13 files unclosed, water DefaultRotQuat 3-by
 - **EditablePoly map channels** (13 files) and **Residual 14 mesh-eval failures** — unchanged from §10z.
 - **Nel VertexTreePaint** (110 uses) — unchanged from §10z.
 
-# 10z-ter. CMB coverage — 0x0210 = face-vertex remap (not created map-1 faces), EditablePoly + parametric-prim collision meshes, ligo tier gated (2026-07-09, cmb-coverage session)
+# 10z-ter. CMB coverage — 0x0210 = face-vertex remap (not created map-1 faces), EditablePoly + parametric-prim collision meshes, ligo tier gated
 
 Continued from §10x's four open items on `pipeline_max_export_cmb`. Two fixes landed, plus the ligo tier changed status from *informational* to *gated* (with a documented budget) — same as its `.ig` counterpart. Corpus state at end: T1/T2 16/16 clean, T3 direct **10 byte-identical + 3 float-eq + 3 differ** (unchanged in count, but the underlying quality of the diffs moved another notch — see below); T3 ligo **32 byte-identical + 84 float-eq + 105 differ + 0 export failures** (from §10v's 11+15+22+6=54 and §10x's 30+83+41+16=170; the +67 diff files vs §10x is because the 16 formerly-failing-outright bricks now succeed and land in a diff bucket that the corpus was already measuring — the 16 export failures went to 0, so the total measured igs jumped from 170 to 221). ig/shape corpora re-verified byte-identical (ig `pipeline_max_ig_corpus` T1/T2 116/116 + T3 54/54 field-exact + 40/40 processed; shape `pipeline_max_shape_corpus` T1/T2 8632/8632, T3 12+972+521+72+982+281+1 = 2841 unchanged from §10z-bis's landing modulo a single lightmap file swap between verified/diff on the tolerance boundary of the new 0x0210 remap — no structural regression).
 
@@ -1150,7 +1150,7 @@ The read structure `SFaceVertRemap { Index, ApplyMask, V[3] }` and per-corner ac
 4. **Unregistered scripted plugin `(0x51db4f2f, 0x1c596b1a)`** — 12 corpus files carry this on Matis collision meshes. The class lives in some `.max` file's ClassDirectory3 as a scripted plugin, and its base-object semantics are unknown until located and decoded (probably a NeL-side plugin like `nel_pacs_box`-family).
 5. **Design-doc `max_geometry_formats.md` § L.2 (Part L)** — the `0x0210 = created MAP-1 TEXTURE-VERTEX faces` row is now known to be wrong; the corpus fits `face-vertex remap` (per-face per-corner index rewrites, mask + v[3]) exactly and doesn't fit the created-faces reading at all. Update the wiki page accordingly (this session note governs precedence per §0a rule until the format-reference page is updated).
 
-# 10z-quat. Shape session — Physique mod-app characterization, ClassID-based detection, warn-class discipline (2026-07-09, coverage-audit session)
+# 10z-quat. Shape session — Physique mod-app characterization, ClassID-based detection, warn-class discipline
 
 Session goal was the standing §10z-bis handoff item — pushing shape export coverage further, especially into the sole big frontier (Physique/Skin skinning, 654 files). The undocumented Physique per-node payload storage turned out to be too big a leap for one session without a differential dataset (which needs Max SDK access), but the session **characterized the mod-app payload structure end-to-end at the byte level** (documented as `max_geometry_formats.md` Part M) so a future decode session begins with a written baseline instead of a cold re-derivation. Three smaller-scope items landed as hardening around that.
 
@@ -1203,7 +1203,7 @@ Session goal was the standing §10z-bis handoff item — pushing shape export co
 3. **Failure = `nlerror`/`nlassert` = process abort** throughout (several files deliberately `#define nlwarning nlerror` — "elevate warnings to errors for stricter reading"; keep that convention for new class code, it's what makes silent misparses impossible). The corpus harness, however, must run file-scoped: wrap per-file work so one bad file records a failure and the sweep continues (NeL assert/error behavior is configurable enough to throw instead of abort; that, or a child-process-per-file runner — decide once, at harness level, not by softening the library's checks).
 4. **Empty-AppData drop** — the one whitelisted normalization (§5). Any future intentional normalization must be added to that whitelist and this list, in the same commit that introduces it.
 
-# 10z-cinq. Parametric primitive per-side matId + smoothing groups — corpus-validated against ~/shape_export_dataset (2026-07-09, primitives session)
+# 10z-cinq. Parametric primitive per-side matId + smoothing groups — corpus-validated against ~/shape_export_dataset
 
 Follow-up on §10z-quat's Handoff item 6 (parametric-primitive coverage). `~/shape_export_dataset` (Max 9 differential dataset generator `pipeline_max_corpus_test/gen_shape_export_dataset.ms`, produced same day) landed with per-primitive ground-truth mesh + face metadata for Box (1-seg + 3×2×2 seg), Cylinder, Sphere, Plane, plus the plain-mesh baseline `plain_box`. Cross-checking `getFaceMatID`/`getFaceSmoothGroup` per primitive class in that manifest against §10z's `extractParametricPrimitive` output — which assigned **matId=0 and sg=1 UNIFORMLY** to every face — surfaced the concrete corpus regression: Max's own Box primitive assigns a distinct `(matId, sg)` per face type, and any node whose material is a MultiMtl (the `box01.shape` corpus DIFF class, "materials: 1 vs 6") collapsed every triangle into a single rdrpass on material 0.
 
@@ -1261,7 +1261,7 @@ Small movement (+1 float-noise-eq, −1 differ) reflects the fact that the primi
 
 The mapping is exact (each single-variable probe case moves only the param it targets, verified via full byte-diff against the baseline). The blocker on shipping the decode into the exporter's `readUVGen` + `remap.UVMatrix` = the reference's matrix composition order (Max SDK `StdUVGen::GetUVTransform` returns a `Matrix3` from `TransRotScale`, but the NeL side calls a `uvMatrix2NelUVMatrix` conversion whose exact convention needs a corpus-reference cross-check on an animated waterfall — the reference bakes it into `setUserTexMat`, our path ships `Identity`, so the byte delta is a fixed offset per animated material, per §10z round 3). Once the matrix formula lands, the ~48-bytes-per-animated-material class (waterfalls et al) promotes from DIFF to FLOATEQ in one step. Foundation ready for that follow-up session.
 
-# 10z-six. Physique bone table located, primary boneRef decoded — the M.3 blockers #1/#4 closed without a differential dataset (2026-07-09, coverage-audit session)
+# 10z-six. Physique bone table located, primary boneRef decoded — the M.3 blockers #1/#4 closed without a differential dataset
 
 Continued the §10z-quat Physique investigation (the 653-file frontier, still the sole big not-produced shape class). The session goal was to test whether the per-modifier bone table the M.3 open items said "needed a differential dataset to locate" could in fact be found by dumping the modifier SCENE OBJECT (the §10z-quat `PMB_SKIN_DUMP` only dumped the mod-app `0x2500`, not the modifier). It can — and the primary bone-reference decode falls out of it for free. The two blockers a differential dataset is still needed for are now precisely scoped rather than open.
 
@@ -1280,7 +1280,7 @@ Continued the §10z-quat Physique investigation (the 653-file frontier, still th
 
 **Corpus state unchanged** (this session added diagnostics + documentation, no production path): T1/T2 corpus 8632/8632; T3 exported 2841, not-produced 749 (`skinned-physique=653` still the biggest single class). The findings retires two of Part M's four open items and gives the eventual differential-dataset session a written baseline instead of the cold start §10z-quat handed it.
 
-# 10z-sept. Physique production path + parametric Box/Plane UVs — the skinned frontier closes for coverage (2026-07-09, shape-skinning session)
+# 10z-sept. Physique production path + parametric Box/Plane UVs — the skinned frontier closes for coverage
 
 Picked up mid-work from the interrupted GLM 5.2 session (parametric UV half-landed in the working tree) and the §10z-six bone-table findings. Two production landings:
 
@@ -1317,7 +1317,7 @@ Coverage of the reference shape set: **79.2% → 97.3%** produced. Spot-check `f
 4. **Cylinder/Sphere parametric UVs**; StdUVGen static matrix (waterfall material ~48-byte class).
 5. **`.veget` / `.clod`** — surface completion; `.clod` reuses `PHYSIQUESKIN`.
 
-# 10z-huit. Shape session — LOD_MRM gating fix + CMeshMRMSkinned MRM-growth invariant surfaced through a status flag (2026-07-09)
+# 10z-huit. Shape session — LOD_MRM gating fix + CMeshMRMSkinned MRM-growth invariant surfaced through a status flag
 
 Two hardening fixes this session, both surfaced by the 3-file `T3 EXPORT FAIL` class §10z-sept left standing. Both landed clean; a fresh full-corpus T3 sweep re-verifies the export failure count at **0** (was 3) with the coverage numbers otherwise unchanged (all 3 files rejoin the produced set as valid shapes, one of them as an explicit skip class the artist can act on).
 
@@ -1361,7 +1361,7 @@ Coverage of the reference shape set: **97.4% produced** (3495 / (3495+95) — th
 4. **Cylinder/Sphere parametric UVs**; ~~StdUVGen static matrix~~ — StdUVGen closed §10z-neuf.
 5. **`.veget` / `.clod`** — as §10z-sept.
 
-# 10z-neuf. StdUVGen static UV transform — bake in, 86 DIFF→FLOATEQ (2026-07-09, shape-materials session)
+# 10z-neuf. StdUVGen static UV transform — bake in, 86 DIFF→FLOATEQ
 
 Closed the §10z-cinq / §10z round 3 open item: an animated material's *static* user-texture-matrix value (48 bytes per animated material stage) was shipped identity even when the StdUVGen's offset/tiling/angle params carried non-default static values — the largest single-line class in the shape T3 DIFF bucket after §10z-sept.
 
@@ -1394,7 +1394,7 @@ Closed the §10z-cinq / §10z round 3 open item: an animated material's *static*
 4. **Cylinder/Sphere parametric UVs** (small remaining primitive class after §10z-cinq's Box/Plane closure).
 5. **`.veget` / `.clod`** — surface completion.
 
-# 10z-dix. CSegRemanence + shared Max spline decode — the 82-file remanence skip class closes (2026-07-09, shape-remanence session)
+# 10z-dix. CSegRemanence + shared Max spline decode — the 82-file remanence skip class closes
 
 Picked up the §10z-neuf handoff's largest remaining not-produced class: **CSegRemanence (82 files)**, which also needed the Max Shape-superclass BezierShape/Spline3D decode the residual mesh-eval / cmb XRef spline gaps share.
 
@@ -1439,7 +1439,7 @@ Coverage of the reference shape set: **97.4% → 99.6%** produced (3577 / (3577+
 5. **`.veget` / `.clod`** — surface completion; `.clod` reuses `PHYSIQUESKIN`.
 6. **Spline tessellation** (shared) — would unblock cmb XRef Shape sources (~35) and any mesh-eval residual that should triangulate; remanence only needed endpoints so left tessellation for a dedicated round.
 
-# 10z-onze. Parametric Cylinder + Sphere UVs + CMeshMRM write-path fix + `.veget` tool (2026-07-09, primitive-UV + write-bug + veget session)
+# 10z-onze. Parametric Cylinder + Sphere UVs + CMeshMRM write-path fix + `.veget` tool
 
 Three landings this session — the parametric-UV close, a real correctness defect the corpus tester couldn't catch because the defective shapes couldn't even be loaded, and a whole missing exporter that closes one of the two MISSING coverage-table rows.
 
@@ -1490,7 +1490,7 @@ Small movement — the primitive-shape class is small (~15 Cylinder + 18 Sphere 
 5. **`.veget` / `.clod`** — surface completion.
 6. **Spline tessellation** (shared) — unblock cmb XRef Shape sources + mesh-eval residuals.
 
-# 10k-bis. Shape-process full animation — light groups + transforms (2026-07-09, anim-coverage session)
+# 10k-bis. Shape-process full animation — light groups + transforms
 
 §10d deliberately deferred light/material tracks as "zero corpus signal" for the **anim-process** corpus. The **shape process** is a different surface: `shape_export.ms` runs `NelExportAnimation #(node)` for every scene object with `NEL3D_APPDATA_AUTOMATIC_ANIMATION`, including lights. Enumerating `~/pipeline_export/**/shape_anim/*.anim` (110 files) found the previously unshipped classes:
 
@@ -1535,7 +1535,7 @@ Small movement — the primitive-shape class is small (~15 Cylinder + 18 Sphere 
 
 **Still open on anim (not this session's shipping bar):** biped IK exactness (§10s); full ORT bit decode (replace the typeColor loop provisional); material **color** tracks (ambient/diffuse/…) remain zero corpus signal; camera FOV still unkeyed.
 
-# 10s-bis. Biped arm-pin IK — the §10s(1) strike class decoded, gated, net-positive (2026-07-09, anim-accuracy session)
+# 10s-bis. Biped arm-pin IK — the §10s(1) strike class decoded, gated, net-positive
 
 Picked up §10s item (1) (the arm-pin — "the largest single remaining error mass", the strike/coup files that head every worst-offender list). The decode prerequisites §10s(1) named "probe-able without Max" turned out to be fully corpus-data-readable, the pivot-IK machinery (`buildPivotSessions`/`applyPivotIk`) was already limb-generic (the §10r leg model), and a four-gate isolation of the strike class lands it **corpus-net-positive** — the first net-positive arm variant (the prior wrist-pin attempts, §10q/§10r item 8, were both net-negative). It ships **env-gated** (`PMB_BIPED_IK_ARMS`, off by default) pending one residual regression class; the default export is byte-identical to the §10r baseline.
 
@@ -1558,7 +1558,7 @@ The hand-rotation yaw-frame channel (§10r item 7) is **generalized to arms** (`
 
 **Status / next:** `PMB_BIPED_IK_ARMS=1` (off by default ⇒ byte-identical baseline). Net-positive and the strike worst-offender class is solved; the held-pose/engarde regressions are the remaining gate (elbow-direction + the world-pin-vs-FK-hold intent ambiguity, the latter possibly undecidable without a Max-side differential probe). The `anim_ik_subset.py` tool + the `MUST_INCLUDE` win/regress rosters make the next iteration a ~30 s-per-change loop.
 
-# 10s-ter. Arm-pin midFlip reject gate — held-pose residual reduced (2026-07-09, anim-accuracy follow-up)
+# 10s-ter. Arm-pin midFlip reject gate — held-pose residual reduced
 
 Picked up the §10s-bis residual: engarde/idle held-pose regressions of +0.5 on the L forearm under `PMB_BIPED_IK_ARMS=1`. Probed frame-by-frame against direct references and the arm keytrack tail.
 
@@ -1578,7 +1578,7 @@ Dual ±phiT selection by FK-mid proximity was tried and **net-negative** (both f
 
 **Method notes.** `anim_ik_subset.py` remains the ~30 s iteration loop; full A/B is the only accept criterion. VS2008/x87 (§10m-bis) already proved this class is model not codegen — no x87 re-run needed for the gate.
 
-# 10s-quat. Arm-pin generalization — static-plant drop + COM-yaw session drop + default ON (2026-07-09, anim-accuracy session)
+# 10s-quat. Arm-pin generalization — static-plant drop + COM-yaw session drop + default ON
 
 Picked up the §10s-ter residual (l2m idle_attente local-forearm) and the observation that the arm-pin did **not** generalize: coup_fort stayed FK-identical under ARMS (COM-yaw whole-session reject + large-D skip killed the striking R arm), engarde/l2m regressed under the position solve, and mount-attack worst tracks did not improve.
 
@@ -1615,7 +1615,7 @@ Also added experimental `PMB_BIPED_IK_ROT=hold` (piecewise world-hold with key s
 
 **Method.** `anim_ik_subset.py` for the ~30 s loop; full `PMB_ANIM_DELTALOG` A/B over 3167 files for accept. Pure-python arm-record dump via `maxole.walk_chunks` on the Scene stream (no Max) classified the three plant classes before any gate change.
 
-# 10s-cinq. Arm large-path weapon plants — stored-pA gate + dual-fold (2026-07-09, anim-accuracy session)
+# 10s-cinq. Arm large-path weapon plants — stored-pA gate + dual-fold
 
 Picked up the §10s-quat residual: large-D weapon plants (`coup_fort` R arm worst ~0.93) stayed FK-identical under ARMS because the §10s-bis/quat arm D-window skipped every interval with W-channel `D > 5 cm`. That also blocked the deliberate multi-key strike path whose mid-interval frames head every worst-offender list (R Forearm/UpperArm/Hand at t≈0.53 on `fy_hof_co_l2m_coup_fort_03`).
 
@@ -1646,7 +1646,7 @@ W-channel D alone cannot separate weapon paths from course (both can be large); 
 
 **Method.** Per-file worst-track dumps (`parse_anim` + `_key_delta`) to pin R-arm mid-interval; pure-python stored-pA probe; `anim_ik_subset.py` ~30 s loop; full `PMB_ANIM_DELTALOG` A/B for accept.
 
-# 10s-six. Limb pole vector [22..24] + offline GetIKActive oracle (2026-07-09, anim-accuracy / black-box session)
+# 10s-six. Limb pole vector [22..24] + offline GetIKActive oracle
 
 Picked up the residual strike class (~0.4–0.6 on `coup_fort_03` R Forearm after §10s-cinq) and the offline Max 2010 `biped.dlc` probe the user enabled for black-box analysis (local `~/max2010_biped_probe/`, out of repo). Two independent decodes landed; the apply-side pole twist is **env-gated off** after measured regressions.
 
@@ -1697,7 +1697,7 @@ Also reconfirmed: freestanding `IOurBipExport::GetBipedPos/Rot` remain zero stub
 
 **Still open after §10s-six:** residual LargePath mid-interval (addressed §10s-sept); foot rotation; blend ramps; 3-knot large swings; ~~ikAnkleTension storage~~ (**located `[109]`** — see residual-probe landing below).
 
-# 10s-sept. LargePath moderate-miss FK hold — residual coup_fort_03 plant (2026-07-09, anim-accuracy session)
+# 10s-sept. LargePath moderate-miss FK hold — residual coup_fort_03 plant
 
 Picked up the §10s-cinq/six residual: `fy_hof_co_l2m_coup_fort_03` file-worst **0.5116** on **R Forearm @ t=1.10 s (frame 33)** — pure mid-interval error on the last LargePath plant `[4640,5600]` (exact at plant keys). Offline residual suite (`~/max2010_biped_probe/OFFLINE_RESIDUAL.md`) pinned the failure mode without Max GT:
 
@@ -1716,7 +1716,7 @@ Picked up the §10s-cinq/six residual: `fy_hof_co_l2m_coup_fort_03` file-worst *
 
 **Still open:** residual ~0.23 on coup_fort_03 last plant is the FK floor (stored upper/hinge vs CS mid-plant); other strike files still foot-worst or LargePath-gated; in-plant foot rotation; blend ramps. Next lever is true mid-plant Max GT or a different EE path (not dual-fold re-bend).
 
-# 10s-oct. ikAnkleTension = limb [109] + residual-probe landing (2026-07-09)
+# 10s-oct. ikAnkleTension = limb [109] + residual-probe landing
 
 Max 9 residual probe (`gen_biped_ik_residual_probe.ms` → `~/biped_ik_residual_probe/`) landed Parts B–E; Part A failed first pass only because `R:\graphics` was not mounted (paths correct).
 
@@ -1747,7 +1747,7 @@ Chunk map: leg keytrack **`0x013a`** floats **`[113]`** and **`[223]`** (4-float
 
 Next model priority: (1) LargePath upper-arm mid-interval — **refined §10s-neuf**: live-GT decomposition shows the residual is arm EXTENSION (Max holds the wrist at the constant stored-hinge reach; our models over-bend), NOT swivel (swivel is exact); a reach-fix experiment was net-negative on file-worst and not shipped, (2) short near-static outside-geodesic foot plants, (3) course contact. Do not default-on pole or ankle-tension apply.
 
-# 10s-neuf. LargePath arm residual = arm EXTENSION, not swivel — live-GT decomposition (2026-07-09, Part A follow-up)
+# 10s-neuf. LargePath arm residual = arm EXTENSION, not swivel — live-GT decomposition
 
 Picked up the §10s-oct Part A re-run's #1 priority ("LargePath upper-arm/swivel mid-interval") with the new live Max 9 GT, decomposing the per-frame upper-arm world-rotation error into the parts an IK model can act on. The decomposition **corrects the framing**: the residual is NOT swivel.
 
@@ -1766,7 +1766,7 @@ Picked up the §10s-oct Part A re-run's #1 priority ("LargePath upper-arm/swivel
 
 **Conclusion.** The LargePath strike-arm residual is a 2-DOF mismatch (arm extension + the elbow fold that comes with it), not a swivel error. Closing it needs the full extended-arm IK solve Character Studio applies between keys (its hand-spline curvature + the derived elbow plane), which is beyond stored-data splines — the same wall as the in-plant foot rotation (§10r open item). The decomposition + `cmp_gt_samples.py` are the durable output; the next lever is `biped.dlc` IK-spline disasm (the offline suite's `host_biped.cpp` / disasm started this; `~/max2010_biped_probe/`), not another wrist-target spline variant. Corrects the Part A re-run's "(1) upper-arm/swivel" to "(1) upper-arm/extension" — the swivel half is closed (exact).
 
-# 10m-bis. Anim VS2008/x87 precision pass — confirms the IK gap is a model gap, not codegen (2026-07-09)
+# 10m-bis. Anim VS2008/x87 precision pass — confirms the IK gap is a model gap, not codegen
 
 A full `pipeline_max_anim_corpus_vs2008` sweep (the §2b instrument, run for the user's "review and refine the floating-point precision behavior under exact Max 2010 build conditions" direction) confirms §10m's recorded findings hold and pins the byte-identity ceiling precisely:
 
@@ -1776,7 +1776,7 @@ A full `pipeline_max_anim_corpus_vs2008` sweep (the §2b instrument, run for the
 
 Net: the VS2008 pass reproduces the x64 outcome on every load-bearing tier; the residual anim inaccuracy is the biped IK model (§10s-bis), unreachable by codegen matching. T1/T2 4452+71 byte-identical under x87 (the chunk parser/writer never recomputes a float).
 
-# 10m-ter. Anim export coverage audit — the fauna/sky direct tier, and what it caught (2026-07-09, anim-audit session)
+# 10m-ter. Anim export coverage audit — the fauna/sky direct tier, and what it caught
 
 The §10h-bis-style "review the anim export coverage in depth, including anything not currently tested for any reason" round. The enumeration audit came back clean; the *reference* audit did not — a whole direct-comparison tier existed unused, and wiring it in immediately surfaced three real decode gaps that every earlier gate was structurally unable to see. All three are closed; corpus numbers at the end.
 
@@ -1799,7 +1799,7 @@ The §10h-bis-style "review the anim export coverage in depth, including anythin
 
 **Open after this round:** ~~(a) the linked-COM attach's exact source~~ **RESOLVED §10m-quater (2026-07-10) — the probe ran and the attach is decoded exactly from stored chunks; the figure-attach rule of this section and the stun-trilogy "reference-era" claim are both superseded (the references were never stale — Kaetemi's correction prompted the re-check).** (b) ~~stun-trilogy era class~~ withdrawn, decoded exactly (§10m-quater). (c) The kitin residual after the fix is ordinary IK-tier (worst 0.11–0.32 on run/atk files — the §10s classes).
 
-# 10m-quater. Linked-COM attach decoded exactly — 0x0112 × the corrected current-position frame (2026-07-10, linkcom-probe round)
+# 10m-quater. Linked-COM attach decoded exactly — 0x0112 × the corrected current-position frame
 
 `gen_biped_linkcom_probe.ms` ran in Max 9 (`~/biped_linkcom_probe/`: manifest + 8 single-variable synthetic saves), prompted by Kaetemi's correction that the stun-trilogy references were unlikely to be stale. He was right on every count; the whole §10m-ter attach story is superseded by an exact decode.
 
@@ -1833,7 +1833,7 @@ Two traps burned into the implementation (`biped_rig.cpp parseComRecord` → `SB
 
 *Corpus (full 4524-source sweep vs the §10m-ter figure-attach baseline):* the four probe files' nested-COM tracks are float-exact (1e-7 tier); `tr_mo_kitin_atk_stun_loop` file-worst 0.098 → **0.080** (the "era" number was our decode error), mektoub pair 1.449 → **1.32** (their remaining worst tracks are the mount's 4-link HorseLink/Toe IK tier, a pre-existing class), queen 2.6-era → 1.2 (its known outlier thighs). Gates green; A/B: only linked-COM carrier files move, everything else bit-identical.
 
-# 10z-douze. Shape coverage audit — spline caps, UVW planar, PB2 prims, Physique cross-links; not-produced 13 → 1 (2026-07-10, shape-audit session)
+# 10z-douze. Shape coverage audit — spline caps, UVW planar, PB2 prims, Physique cross-links; not-produced 13 → 1
 
 The §10h-bis/§10m-ter-style "review the shape export coverage in depth, including anything not currently tested for any reason" round. Enumeration audit clean; the reference audit identified all 13 not-produced references by name and closed 12 of them with three real decodes; two long-open items (UVW Map planar, Physique cross-links) closed off corpus GT found along the way; one harness race and one silently-failing ctest gate fixed.
 
@@ -1859,7 +1859,7 @@ The §10h-bis/§10m-ter-style "review the shape export coverage in depth, includ
 
 *Corpus after the round (full 3590-source sweep, x64):* **3589 exported** (was 3577): 94 byte-identical + **1073 float-noise-eq** (was 1056) + **1038 differ** (was 1043) + 118 mapext + 916 lightmap-verified + 349 lightmap-diff + 1 no-ref; **not-produced 13 → 1** (the gauntlet); skip classes reduced to `skinned-maxverts=1` alone (mesh-eval and water GONE); export failures 0; material anim 110/110 byte-identical; T1/T2 2850/2850. Coverage of the reference shape set: **99.6% → 99.97%**.
 
-# 10z-treize. Skinned world-space + the Physique link-parent rule — skinned exports become position/weight-exact (2026-07-10, same session)
+# 10z-treize. Skinned world-space + the Physique link-parent rule — skinned exports become position/weight-exact
 
 Continuation of §10z-douze's Physique thread, closing Part M §M.3 items 1(b) and 2 with corpus data alone (the planned differential dataset was never needed):
 
@@ -1885,7 +1885,7 @@ Continuation of §10z-douze's Physique thread, closing Part M §M.3 items 1(b) a
 **Handoff (priority-ranked):** (1) interface-mesh border weld (~75 files' normals + unblocks armor byte-quality); (2) Morpher blend shapes (10 visage files export the wrong shape CLASS + the M3 morph item); (3) CMeshMultiLod compare walk + slave-material merge; (4) UVW Map non-planar types (81 gated uses; cyl/sph/box need their own GT — the corpus itself can pin them the way Rectangle01 pinned planar); (5) Unwrap UVW (38) / FFD (20) / EditablePoly map channels; (6) the used-bone tie-order + MRM structural chase (biggest count, lowest per-file impact — bounded float-noise divergence).
 
 
-# 10z-quatorze. Map Extender cache decode — the 118-node garbage-UV class becomes recoverable (2026-07-10, mapext session)
+# 10z-quatorze. Map Extender cache decode — the 118-node garbage-UV class becomes recoverable
 
 The §9-pre-triaged Map Extender class (`mapext198m3.dlm`, Class_ID `(0x2ec82081, 0x045a6271)`, 87 files / 118 exporting nodes / 164 mod-app instances) is **not a missing-projection problem**: the plugin object stores **no settings** (empty `0x39bf → 0x0100` on every instance), and the computed UVW map is saved flat in the OSM LocalModData cache. Format write-up: [max_geometry_formats](./max_geometry_formats) Part P; defective-files note §4.4 updated.
 
@@ -1899,7 +1899,7 @@ The §9-pre-triaged Map Extender class (`mapext198m3.dlm`, Class_ID `(0x2ec82081
 
 **Answer to the open question** ("internal cache with functional chunks" vs "stores the map flat and remaining chunks are other plugin settings"): **both halves, sharpened** — the map *is* stored flat in the mod-app cache (not re-derived from plugin settings, because there are none), and the remaining `0x2512` chunks are Mesh-format companions / selection state, not alternate projection parameters.
 
-# 10z-quinze. Interface weld + mapext verification tier + sky-dome hemisphere + created-vert clone decode + decompAffine revert (2026-07-10, shape/mapext coverage session)
+# 10z-quinze. Interface weld + mapext verification tier + sky-dome hemisphere + created-vert clone decode + decompAffine revert
 
 The second "review the shape export coverage in depth, in particular the Map Extender plugin" round (continuing §10z-douze/§10z-quatorze). Five landings, ending with every corpus gate at or above its documented floor and shape byte-identical at its best-ever count.
 
@@ -1929,7 +1929,7 @@ The second "review the shape export coverage in depth, in particular the Map Ext
 3. **MRM-structural class** (~550, §10z-treize) and the rest of §10z-treize's handoff unchanged.
 4. **Plain-CMesh Morpher path** (buildMeshMorph → setBlendShapes) — not implemented; no corpus file proven to need it (the visage class is MRM).
 
-# 10z-seize. Map Extender drop-in plugin — legacy scenes evaluate correctly in Max again (2026-07-10, plugin session)
+# 10z-seize. Map Extender drop-in plugin — legacy scenes evaluate correctly in Max again
 
 With the cache decode proven (§10z-quatorze) and the whole mapext class validated (§10z-quinze, the §4.4 per-node matrix), the missing plugin itself was rebuilt as a **drop-in replacement**: `nel/tools/3d/plugin_max/map_extender/` → `mapext198m3.dlm` (output named exactly like the original so the corpus files' DllDirectory entries bind without a missing-plugin prompt). Re-registers Class_ID `(0x2ec82081, 0x045a6271)` / OSM; pure Max SDK (no NeL libs, no UI); builds clean in the VS2008/Wine Max-2010 plugin tree (`~/build_vs2008_wine`, the `WITH_NEL_MAXPLUGIN` tree — env exports per the VS2008 wiki page). Install = copy `bin/mapext198m3.dlm` into the Max 2010 `plugins/` directory.
 
@@ -1944,7 +1944,7 @@ With the cache decode proven (§10z-quatorze) and the whole mapext class validat
 
 **quick_start inclusion (same day):** all nine `tool/quick_start/win32/install/redist/nel_plugin_max_*.bat` scripts (Max 9 x86 … 2023 x64) now copy `mapext198m3.dlm` into `plugins/`, and the source carries the same `MAX_VERSION_MAJOR` guards the other plugins use for the SDK signature drift (NotifyRefChanged at 15, localized-name overloads at 24) — compile-verified on the 2010 SDK, the only one present here; the guarded branches mirror `nel_vertex_tree_paint`'s, which builds across the whole range. Any `WITH_NEL_MAXPLUGIN` configure builds it via `plugin_max/CMakeLists.txt`, and the CMake install layout (`maxplugin/plugins/`) carries it too.
 
-# 10z-clod. Lod-character export — last surface format (2026-07-10, clodbank session)
+# 10z-clod. Lod-character export — last surface format
 
 **`pipeline_max_export_clod`** replicates `NelExportLodCharacter` (build_gamedata `processes/clodbank`, maxscript `clod_export.ms` → `CExportNel::buildLodCharacter` in `nel_mesh_lib/export_lod_character.cpp` → serial of `NL3D::CLodCharacterShapeBuild`).
 
@@ -1977,7 +1977,7 @@ With the cache decode proven (§10z-quatorze) and the whole mapext class validat
 
 **Handoff:** surface completeness ✅. Quality tail on `.clod` shares the PHYSIQUESKIN ConvertToRigid item with shape; phytopsy UV is a one-file follow-up; normals are sub-threshold for shipping. **All four residual classes attacked next day — see §10z-clod-bis.**
 
-# 10z-clod-bis. Clodbank coverage audit — Physique link-tree boundary decode, float-Point3 normals, mapext policy; 21 → 6 residual (2026-07-10, clod-audit session)
+# 10z-clod-bis. Clodbank coverage audit — Physique link-tree boundary decode, float-Point3 normals, mapext policy; 21 → 6 residual
 
 The §10h-bis/§10m-ter/§10z-douze-style "review the clodbank export coverage in depth, including anything not currently tested" round. Enumeration re-verified complete (only `common/{fauna,characters}` run the clodbank process; `ClodSourceDirectories` = `stuff/lod_actors/lod_{fauna,characters}` = 104 + 2 `.max`, refs 103 + 2, a perfect 1:1 with `tr_mo_sagass_lod`'s by-design non-export unchanged). The §10z-clod residual then went **21 → 6**, every close decoded from corpus data alone (the per-vertex oracle: position-match our verts to the reference's, compare bone-name-level weight assignments — ~40-line python over `parse_clod`, same method §10z-treize used for shapes). Both corpus gates (x64 + VS2008/x87) wired and green.
 
@@ -1999,7 +1999,7 @@ Consequence: the COM never enters `BonesNames` through any stored-link decode pa
 
 *Corpus at end of session:* clod T1/T2 **106/106**, T3 **105/105 produced, 0 export failures, 99 field-exact (2 mapext-UV-masked) + 6 residual** — from §10z-clod's 84 + 21; x87 buckets identical. Shape x64 **147 byte-identical + 1330 floateq + 730 differ**, x87 **161 + 1358 + 688** (both landings net-positive on both codegens; x87 was 158/1354/695 pre-change). Full x64 ctest suite green (13/13 after the budget fix); veget/ig/cmb/zone/skel/anim/swt/regen/prim all pass untouched — the two shared-library changes (physique_skin, mesh_build) only compile into shape/veget/clod, all three re-gated on both builds.
 
-# 11-lm. Standalone lightmapper — architecture decision (2026-07-10, Kaetemi)
+# 11-lm. Standalone lightmapper — architecture decision
 
 The §9 "separate standalone tool downstream" plan for the lightmapping phase is now pinned to a concrete architecture, decided by Kaetemi. **The lightmapper never reads any source format** — not `.max`, not assimp scenes. It is strictly a BUILD step; export writes everything down first. The pieces:
 
@@ -2010,7 +2010,7 @@ The §9 "separate standalone tool downstream" plan for the lightmapping phase is
 
 Validation per the §9 T3 caveats stands: image-level/aggregate comparison against the reference `shape_lightmap_not_optimized` set (byte-identity is off the table — the unwrap/packing order won't reproduce Max's; the per-group day/night lightmap layers need their own comparison tier). The 983 lightmap-verified files already confirm our unmapped bases match what calc_lm started from. The corpus pattern generalizes: every lightmapped source produces a scene file, and the lightmapper output is swept against the reference set wholesale (`*_corpus.py` shape). *(2026-07-10 implementation, §11-lm-bis: the "byte-identity off the table" caveat proved too pessimistic for the TEXTURES — the very first lightmap computed came out pixel-for-pixel byte-identical to the Max 2010 reference; what genuinely varies is the atlas PACKING on a minority of files, which gets its own comparison tier.)*
 
-# 11-lm-bis. Standalone lightmapper — implementation (2026-07-10, lightmapper session)
+# 11-lm-bis. Standalone lightmapper — implementation
 
 The §11-lm architecture is implemented end-to-end for the headless route (producers (b) Max plugin and (c) assimp remain). The pieces, as landed:
 
@@ -2038,7 +2038,7 @@ The §11-lm architecture is implemented end-to-end for the headless route (produ
 
 **Producers (b) and (c)** — the in-Max plugin route (scene-graph exporter in `nel_export`, maxscript stops running calc_lm) and assimp `mesh_export` — remain open; the format and library they write to/feed are now proven by the headless route.
 
-# 10z-snowballs. Max 3 Snowballs corpus — PatchMesh edges, ParamBlock2 0x000a, NeL Material v2 (2026-07-12)
+# 10z-snowballs. Max 3 Snowballs corpus — PatchMesh edges, ParamBlock2 0x000a, NeL Material v2
 
 First non-Ryzom rebuild target: the original NeL **Snowballs** demo assets (`~/snowballs_source`, Max 3 Scene version **0x2004**, timestamps 2001–2002; references `~/snowballs_reference` from `snowballs-data-20030801`). Goal: re-export every deliverable and match the 2003 client data (byte or field-level). Unlike the Ryzom graphics corpus (Max 3 authored → Max 9 upgraded, exported under Max 2010), these files were **never converted** and therefore exercise every Max 3 storage fork the Ryzom path had papered over.
 
@@ -2090,7 +2090,7 @@ u32 count
 
 Data bodies match the Max-side float records (horizontal 10 floats/key, turn 13, limbs ~104–110). Time bodies are count×10 dwords with a per-key TCB-first variant on some keys (`25,25,25,time,index,…`) vs Max time-first — `bip_file.cpp` detects per key. Loader → `SBipAnimKeys` → `CBipedAnimEval` override (existing hook). CLI: `pipeline_max_export_anim --bip take.bip figure.max out.anim`.
 
-## F. Follow-ups closed / opened (2026-07-12 cont.)
+## F. Follow-ups closed / opened
 
 **BIP idle range blow-up — FIXED.** Last track (`0x014a` pony2 time) had no following track id, so the walker swallowed the BIP footer; garbage ticks pushed range to ~196k. `expectedBodySize` now caps time bodies at `count×40+12` and data limbs at `count×104×4` (Max 3 era). Idle range is **[0..9600]** (60 frames); all 9 gnu takes export with sane ranges. Output still larger than 2003 refs (oversampling density / missing anim_builder optimize) — quality tier, not crash.
 
@@ -2131,94 +2131,49 @@ Data bodies match the Max-side float records (horizontal 10 floats/key, turn 13,
 5. **First milestones, in dependency order:** (a) defect list items 1-2 done — see §11 "Fixed"; (b) build the corpus harness out of the dump tool (argv, per-stream compare, per-file isolation, version bucketing); (c) run T1/T2 baseline, inventory unparsed-class and 64-bit/compressed counts; (d) enable `PMBS_GEOM_BUFFERS_PARSE` and re-gate; (e) claim the noted tri/poly object ids (0x0901-0x0904, 0x0906-0x090c); (f) `PARSE_NELDATA`: typed AppData decoders per `export_appdata.h`; (g) materials/param blocks (fill the stubs, register them) as export needs them; (h) node transform controllers (currently unknowns — needed for object placement at export); then the `nel_mesh_lib` export logic retargeted onto this object model, T3-gated. The lightmapping phase is explicitly **out of the exporter**: shapes export unmapped, and `calc_lm` becomes a separate standalone tool validated in aggregate (see T3 caveats).
 6. **Keep this document current.** New chunk ids, new normalizations, new invariants, fixed defects — same commit that changes the code updates this page and the [Tutorial Tech Tree](./tutorial_roadmap) status.
 
-# 10z-lighter. Snowballs zone_lighter config reversal (2026-07-13, in progress)
+# 10z-lighter. Snowballs zone_lighter — recovered configuration
 
-Goal: recover the lost 2003 snowballs `zone_lighter` configuration by matching the reference `.zonel` lumels (the lighting recipe was never archived). State: sun direction recovered, per-patch residual root cause narrowed to landscape tessellation history; not yet byte-exact.
+The 2001-era lighting recipe for snowballs was reversed from the reference `.zonel` lumels and validated corpus-wide. The producer was `nel/tools/3d/landscape_builder/` (added 2001-10-19), running `zone_dependencies → zone_welder → zone_lighter` under `cfg/properties.cfg`. The 2001-10 lighter is resurrected as `nel/tools/3d/zone_lighter_2001`; the same recipe was translated forward into a modern derivation (`nel/tools/3d/zone_lighter/cfg/snowballs_derived.cfg`).
 
-**Method.** `NL3D_ZONE_LIGHTER_DUMP_LUMELS` (new env in `CZoneLighter::light`) dumps the exact per-lumel positions/normals the lighting pass uses; `zone_lumel_dump` (scratch tool) extracts decompressed reference lumels via `CZone::retrieve`. Closed-form fits against the refs replace whole-run searches. Compare AFTER a run so both sides share the lossy 4x4 lumel block compression (self-roundtrip is only ~57% byte-exact with ±22 tails in high-gradient blocks — never compare raw predictions to stored lumels).
+**Recovered parameters** (canonical: `nel/tools/3d/zone_lighter_2001/cfg/snowballs_recovered.cfg`, per-parameter evidence in comments):
 
-**Recovered so far.**
-- **Sun direction ≈ (−0.334, 0.422, −0.843)** (normalized). Evidence: trimmed LSQ over ~4k lumels that sit EXACTLY on `ref = −N·D` with |D| converging to 1.0000 — the sun-branch identity (`value = dot` when `dot−skyC ∈ (0,1)`, sky cancels) only holds if direction and normals are exactly right, so this subset pins D hard. Candidate era literal: `{-0.33, 0.42, -0.85}` (0.16° off fit) or `{-0.33, 0.42, -0.84}` — undecidable until the residual issue is fixed.
-- Facing-away lumels mode at exactly 0 → **sky_contribution likely 0** (but sky-only at intensity ~0.78 scores best overall — unresolved contradiction, see below).
-- Reference look is soft/low-contrast (visual): originally suggested the 2002 raytrace+oversampling design, but see archaeology.
+- `sun_direction = { -0.095, +1.0, -0.50 }` — the pre-2001-10-26 direction preserved as a commented-out line in the era cfg. Trimmed identity fit locks it to 0.024° over 152,097 lumels.
+- `sky_contribution = 1`, `sky_intensity = 0.8`. Era formula `final = 255 · (shadow · clamp(−N·D − sky, 0, 1) + sky)`: sky cancels on the identity line (which is why the sun fit works with sky unknown) but floors every sun-dim lumel at `255 · SI · (N·k) / 2π`. Flat floored patches at ~190.5 and a uniform 1.066 deficit ratio at SI = 0.75 pin SI = 0.8.
+- `shadow = 1`, `softshadow = 1` with era polygonal softshadow: `blur = 1.0`, `fallof = 10.0`, 10 vertices, `bias = 1.0`.
+- `oversampling = 0`, `load_ig = 1`.
+- Dependencies: the 8-neighbour ring exactly (a 5×5 dependency window wrecks 3_AK 86 → 65% blocks; solo drops it to 4%). The GI heightfield horizon needs exactly the 3×3 era loading.
 
-**CVS archaeology** (Savannah `rsync://cvs.savannah.nongnu.org/sources/nel/`, RCS `,v` parsed/checked out by scratch `rcs_co.py`; mirror is PARTIAL — `zone_lighter.h` stops at rev 1.1/2002-09 while the cpp reaches 1.4/2003-04):
-- lib cpp rev 1.4 (2003-04-17) already has today's zbuffer/sun-camera design and the identical final combine `255*(shadow*clamp(−N·D−skyC)+skyC)`; resurrected as **`zone_lighter_2003`** — output ≈ modern lighter, so "math unchanged since" holds from 2003-04 onward.
-- lib rev 1.1 (2002-09-17) is a raytrace+polygonal-softshadow+lumel-oversampling design (`LightDirection`, `oversampling` 0/2/8/32/128, `shadow_bias`, `softshadow_blur_size/fallof/shape_vertex_count`); resurrected as **`zone_lighter_2002`** with its era tool main (cfg vars differ from modern!). Era bugs found: `CVector pos[14]` one short (write+use of index 14; era MSVC stack padding absorbed it), OOB shadowBuffer read when a bind edge resolves to a neighbor-zone patch (guarded).
-- Era snowballs client cfg SunDirection {-2.935, 0.107, -1.22} does NOT match the lightmaps (runtime-only value).
+**Reproduction recipe**: lowercase mirror of zones+igs, original-case shapes dir, client bank (`data/tiles/bank.bank`), `NL_ZONE_LIGHTER_NO_NOISE=1 NL2001_ANALYTIC_LATTICE=1`, 8-neighbour dep cfg.
 
-**RESOLVED (2026-07-13 cont): the noise story inverts — era lighting ran with NO displacement.** The CLIENT bank (`data/tiles/bank.bank`, the one consistent with the shipped data) has ALL tileset displacement tiles = 0 (the empty map): era lumel normals are SMOOTH bezier/tessellation normals. The pipeline_intermediates `snowballs.bank` (bump1/2/3 per tileset) and the silent placeholder fallback are BOTH wrong for era matching — always light snowballs with `bank_name = data/tiles/bank.bank`. With smooth normals the mega-anomalies (whole patches +130..+160) disappear and the model decomposes cleanly:
-- **Sun direction (smooth-normal fit): (−0.3257, 0.4288, −0.8426)**, |D|=0.99994.
-- **Sky IS on, intensity ≈ 0.584** (facing-away regression vs a sky-only intensity-1 run: 6961 lumels, median |err| 3.4 = compression-noise level). The earlier "sky off" call was wrong — the mode-0 facing-away histogram was steep-cliff lumels whose N·k sky term is also ~0.
-- Remaining residual = SHADOWS: bright unshadowed patches read 0.67–0.77 of `dot` patch-wide → wide PARTIAL shadow factors (penumbra ∝ sun_radius/sun_distance × occluder distance). Sensitivity measured on 3_AK: sun_distance 50k→500k changes 25% of lumels; sun_center map-center→origin changes 4%. Next: per-lumel shadow-factor field s = (ref − skyC)/(dot − skyC), then fit sun_radius/sun_distance/sun_center/samples/jitter/zbuffer sizes against it; re-tighten D and sky_intensity afterwards; verify byte-exact on interior patches corpus-wide.
+**Two load-bearing flags on `zone_lighter_2001`:**
 
-**Superseded note kept for the trap:** **Missing input found — (see RESOLVED above):** `snowballs.bank` references `R:\database_snowballs\landscape\tiles\displace\bump*.tga` — the tile displacement (noise) maps, present in `~/database_snowballs.zip`. No run had ever loaded them, and the failure is SILENT but not neutral: `CTileBank::getTileNoiseMap` substitutes a static placeholder pattern (`notGoodSizeForm`) when the bitmap is missing, so every prior run tessellated with WRONG nonzero noise. With the maps actually loading (watch for `search_pathes = \n{...}` being multi-line — a naive one-line sed silently fails), **69% of 3_AK lumels change**. All fits must be redone on this footing; the corrected sun-direction fit is **(−0.3303, 0.4266, −0.8419)** (|D|=0.99999). The per-patch residual blocker persists unchanged (still algorithm/config-invariant), so the orientation hypothesis stands.
+- `NL2001_ANALYTIC_LATTICE=1` — replaces the modern landscape refine path's `Pos` (linear parent midpoints on enforced-split vertices) with pure `CBezierPatch::eval(s,t)` in all three consumers (pass-1 lumel positions, pass-2 lumel normals, shadow-caster triangles). The 2001 `refineAll` ran everything at `EndPos == computeVertex == eval` at threshold 0; without this flag, resurrected code reading `Pos` inherits up to 8.78 m divergence per leaf. The modern `nel/src/3d/zone_lighter.cpp` is unaffected — it reads `face->V*->EndPos` directly.
+- `NL_ZONE_LIGHTER_NO_NOISE=1` — disables displacement noise composition. The era-shipped client bank (`data/tiles/bank.bank`) has all tileset displacement tiles = 0 (empty map), so era lumel normals are smooth bezier/tessellation normals.
 
-**The open problem.** Per-patch residuals are ALGORITHM- AND CONFIG-INVARIANT: 2002 raytracer, 2003 lib, modern lib, sun-only/sky-only/mixed, shadows on/off, displacement on/off — same patches read ~+130..+160 too dark (ours) and others −40..−60 too bright, while a minority of lumels are exactly right. Per-patch affine fits degrade with a spurious +Y-dominant direction — the signature of per-patch normal orientation flips mixed into the data. Both resurrected lighters run on the MODERN CLandscape tessellation; hypothesis: **patch tessellation normal orientation semantics changed after 2003** (Ryzom-era landscape rewrites), so every present-day run inherits flipped normals on a subset of patches. Next: diff era `patch.cpp`/`tessellation.cpp` vs modern for winding/orientation changes, or port era tessellation into `zone_lighter_2002`.
+**Modern derivation** (`nel/tools/3d/zone_lighter/cfg/snowballs_derived.cfg`, `@TOKEN@` paths): recovered params + modern shadow defaults + `sun_center = {1599, -835, 0}` (map bbox center) + `sun_radius = 500`. The `sun_radius` refinement is load-bearing: the era softshadow saturates penumbra at `blur_size = 1 m` beyond `fallof = 10 m`, while the modern sun-disc penumbra grows linearly, so the default 0.1 rad over-blurs shadows cast from beyond 10 m; 0.01 rad (= the saturated ~1 m penumbra at ~100 m occluders) matches the era saturation slope. `sun_radius = 500` improves every zone measured.
 
-Case-sensitivity note: `CPath` alternative-dir lookup concatenates the LOWERCASED filename, so mixed-case era assets (PI_PO_*.shape, *.zonel deps) silently fail on Linux — use a lowercase symlink mirror (`sb_lc/`) for era data. The 2002 tool loads dependency zones by literal `dir+name+ext` (no CPath) — dependency names must match filesystem case.
+**Corpus gate**: `snowballs_corpus.py` runs the modern lighter over all 96 reference zones as a LIGHT tier (relight + tolerance-compare, gate ±3 ≥ 96%, `--skip-lighting` to skip). Final result: **91.81% exact / 98.88% ±3, 0 failed, no zone below 90%**. The era-lighter parameter-recovery baseline (`zone_lighter_2001` with the recovered cfg) validates on 96/96 zones at **88.08% blocks / 98.10% values**; interior patches on best zones reach 96%+ blocks / 99.7% values.
 
-## 10z-lighter status revision (2026-07-13, session end — IMPORTANT corrections)
+**Traps and lessons.**
 
-The block-match test invalidates the earlier confidence claims. Facts that SURVIVE:
-- **Client bank is the faithful input** (`data/tiles/bank.bank`, all displacement tiles empty → smooth normals). Pipeline bank / placeholder-noise runs are wrong inputs regardless of model.
-- **The refs are older than all recovered code**: zone v3 + patch v4 means the producer predates PointLights (zone v4) and TLI (patch v5) — i.e. earlier than the 2002-09 Savannah tree entirely. The lighting was baked ~2001 by a tool we do not have.
-- **Compression is near-idempotent** (load→retrieve→build→save: our output 100% stable, refs 99.9%/±2). Self-quantization from raw lighting floats survives ~57% byte-exact — so a CORRECT model should match refs at ~57%+ where right. Every tested model/config sits at ~1%, with the only fully-matching 4x4 blocks being trivially black (44/9984, identical count across sun-only/sky-only/mixed configs).
-- **DOWNGRADED**: the "recovered" sun direction (−0.326, 0.429, −0.843) and sky intensity (0.584) are gross-statistics fits of a model that demonstrably does NOT generate the data (zero non-trivial block matches). The identity-line subset (~2k of 700k lumels within 0.4 lumel) is consistent with coincidental near-crossings of a smooth wrong model. Treat both values as priors, not results.
-- The reference lighting field has smooth per-zone structure (bright blob per zone, per-zone direction fits scatter 7–50° and do NOT triangulate to a point sun) — inconsistent with the 2002 raytracer, the 2003/modern zbuffer lighter, sky-only, mixed, and point-sun models under all tested parameters.
-- Ruled out: displacement noise variants, heightfield params (600/5 vs 200/20), shadow camera grid (radius 2.5–20k × distance 25–100k; distance moves 25% of lumels, center 4% — real but insufficient), the 2002 oversampling raytracer, IG casters, compression generations, nel_patch_paint (its lights are viewport-preview only).
+- **`getTileNoiseMap` silent placeholder** — `CTileBank::getTileNoiseMap` substituted a static placeholder pattern when the tile displacement bitmap failed to load, so lighting runs tessellated with wrong nonzero noise. Fixed at NeL level (`makeAllPathRelative` + `CPath::lookup` fallback of the bare backslash-normalized filename, ryzomcore 508885216). Any offline lighting consumer needs this fix; the client makes the same path relative internally.
+- **`CPath` case-sensitivity** — `CPath` alternative-dir lookup lowercases the filename, so mixed-case era assets silently fail on Linux. Use a lowercase symlink mirror (`sb_lc/`) for era data. The 2001 tool loads dependency zones by literal `dir+name+ext` (no CPath) — dependency names must match filesystem case.
+- **Wrong-basin fit warning** — the earlier ~(−0.33, 0.43, −0.84) sun direction was a wrong-basin artifact (2k coincidental inliers). A correct basin announces itself with ~75× more inliers. Sanity-check inlier volume, and pair with an affine-signature comparison (fit `a + w·N` to both ref and own output; matching (slope, ambient) signatures with mismatched directions means wrong D, right model).
+- **Lumel codec skew** — 2001 `unpackLumelBlock` dequantizes with exact `/7` and `/5`; modern uses `>>8` LUT approximations (±1..2 per value). Use the era tables for byte-exact gates (`snowballs_zonel_gate.py` implements them in Python for the corpus tester).
+- **Modify-in-place file layout** — `pipeline_max_rewrite_assets/CMakeLists.txt` mistakenly called `NL_DEFAULT_PROPS(pipeline_max_dump ...)`, generating a duplicate SxS manifest rc → CVT1100 duplicate MANIFEST at link. Fixed (ryzomcore 49eba4e9a); stale `pipeline_max_dump_sxs.rc*` under the rewrite_assets build dir must be deleted by hand after such fixes.
 
-Next avenues: hunt the 2001 NeL (nevrax.org web.archive, nel-0.4/0.5 release tarballs, ryzom.dev CDN) for the original land lighter; consider that the era tool may have used per-lumel light directions or an entirely different bake (the per-zone blobs suggest something spatially local); check snowballs-era build scripts in the 2001 snowballs source release if findable.
+**Residual taxonomy** (nothing parametric left, catalogued for anyone chasing byte-exactness):
 
-## 10z-lighter BREAKTHROUGH (2026-07-13, late session): producer and sun found
+- ±1/±2 float tier — the era binary was MSVC6 x87 (80-bit intermediates), the modern build is gcc/SSE; block-codec basin flips amplify single-lumel deltas to whole-4×4 mismatches. A VS2008/Wine x87 build of `zone_lighter_2001` matches gcc/SSE (85.88% vs 85.89% blocks on 3_AK), confirming the tier is era-side MSVC6 codegen and micro-model detail (era tessellation averages `EndPos` across multipatch binds; the analytic-lattice path uses own-patch eval). Chasing this requires emulating MSVC6 codegen and the bind-averaging.
+- Post-lighting asset drift — some zones have shadow casters added to the ig after lighting (6_AN has a 40 m shadow cone from a later object; `|d|>10` drops 2.11%→0.77% with `load_ig=0`).
+- Cross-codec skew on the modern derivation — modern `>>8` LUT vs era exact `/7`, `/5` on both sides.
+- Zone-edge welds.
 
-`ryzom/nel_cvs` on GitHub is the full archival NeL CVS (2001-04 onward) — this unblocked everything the partial Savannah mirror couldn't.
+# 10z-ring. Original Ryzom ring-zone lighting — recovered configs
 
-**The producer**: `nel/tools/3d/landscape_builder/` (added 2001-10-19, "offline landscape process") — `zone_dependencies → zone_welder → zone_lighter` with `cfg/properties.cfg` (bank `bank/bank.bank` = the client bank name; `load_ig=1, shadow=1, softshadow=1, oversampling=0, sky_contribution=0`). The lighter is the 2001-10 zone_lighter, resurrected as **`zone_lighter_2001`** (commit f7a06ea0f).
+The r2_* (Ring) continent lighting configs in the leveldesign workspace were improvised during the OSS asset recovery (artist/build files lost with the Nevrax bankruptcy PC sale and the Winch Gate backup drive crash); the r2 ligo elevation heightmap was likewise reverse-approximated, so a source rebuild can't reproduce the original geometry — the only exact path is relight-in-place of the already-built zones. Reference data: `ryzom_setup_644.exe` from the SourceForge ryzom project (2010 commercial client, r2 bnps dated 2006 = original Nevrax Ring builds; installer deleted after extraction, zones+igs kept in scratch). Mainland configs are NOT improvised (recovered from the code CVS per Kaetemi) and stay untouched.
 
-**The sun**: the refs were lit with the PRE-2001-10-26 direction, preserved as the commented-out line in that cfg: **`sun_direction = { -0.095, +1.0, -0.50 }`**. Proof: trimmed identity fit over 5 zones locks with **152,097 lumels (23% of mid-range) exactly on `ref = −N·D`**, converging **0.024°** from the literal (normalized (−0.08467, 0.89122, −0.44561)). |delta|≤3 jumps 4.2% → **25%** on 3_AK. The affine-signature analysis was the compass: our own clamped-lambert outputs regress to (slope 0.58, ambient 0.29) — the same signature the refs show — and the affine direction pointed at the old literal.
-
-**Method lesson recorded**: the earlier ~(−0.33, 0.43, −0.84) "identity" fit was a wrong-basin artifact (2k coincidental inliers); a correct basin announces itself with 75x more inliers. Always sanity-check inlier VOLUME, and always run the affine-signature comparison (fit `a + w·N` to both ref and own output — matching (slope, ambient) signatures with mismatched directions means wrong D, right model).
-
-**Remaining to byte-exact**: (1) normals — all ports run modern CLandscape tessellation; 2001 tessellation/refinement differs (75% of variance left is smooth normal-detail); consider porting era CLandscape bits or dumping era-tessellation normals. (2) The era lumel codec: 2001 `unpackLumelBlock` dequantizes with exact `/7` and `/5`; modern uses `>>8` LUT approximations (±1-2 per value) — decode refs (and pack outputs) with era tables for byte-exact gates. (3) shadow/softshadow detail (near-neutral on 3_AK). (4) rerun the sky decision against the correct-basin residuals (cfg says sky OFF, consistent so far).
-
-## 10z-lighter phase 2 (2026-07-13, session end): byte-exact path proven; modern-derivation queued
-
-Infrastructure landed (commit c38a1ee8a): `snowballs_zonel_gate.py` (era lumel codec in Python — exact `/7`/`/5` dequant vs modern `>>8`; byte-gates `era_pack(raw)` vs reference `CompressedLumels`), `NL2001_DUMP_RAW_LUMELS` + `NL_ZONE_LIGHTER_NO_NOISE` on `zone_lighter_2001`.
-
-**Normal recipe cracked analytically** — no era-CLandscape port needed. The ±3 failure map is a periodic lattice (good lumels at grid-coincident spots); per-lumel normals computed as the average of the TWO bezier-lattice lumel-quad triangle normals give **21% interior exact** (vs 5.5%) without even the compression roundtrip. In patch interiors the era `noisy − pure + smooth` blend degenerates to the raw tessellation normal, so interiors are pure lattice-triangle averages. Both diagonal conventions score identically on 3_AK (flat-ish) — pick by testing a high-curvature patch.
-
-Remaining, in order: (1) implement the lattice-normal path inside `zone_lighter_2001`'s buildZoneInformation (replace the modern-landscape leaf walk; positions = bezier eval at s/ns lattice — check the era `EndPos` convention incl. any geomorph/noise term, expected none at threshold 0 with the empty-displacement client bank); (2) the BLUR_SIZE=4 edge bands + bind-edge getNormal walks (already era code, but they consume the same leaf data); (3) shadow raytrace verification (near-neutral on 3_AK; 4_AC/8_AH have real cast shadows to check softshadow_blur/fallof against); (4) corpus-wide block gate on interior patches (drift zones excluded); (5) THE DERIVED MODERN CONFIG: once byte-exact, translate to the modern zone_lighter (same sun `{-0.095,+1.0,-0.50}`, sky off, shadow on; map era polygonal softshadow (blur 1m/fallof 10m) to the modern sun-camera penumbra via radius/distance ratio) and wire a tolerance-band `.zonel` T3 tier into `snowballs_corpus.py` for the modern pipeline.
-
-## 10z-lighter SOLVED (2026-07-13, continuation): parameters fully recovered, corpus-validated
-
-The reversal is complete at the parameter level. Two discoveries finished it (ryzomcore commits c70b2381c, e25630d87):
-
-**1. The 5.5% plateau was modern-tessellation geometry contamination, not a normal-recipe subtlety.** `NL2001_LATTICE_DEBUG` showed tessellation-leaf `Pos` deviating from `CBezierPatch::eval` at the leaf's parametric coords by up to **8.78 m** (mean 0.10 m) on 3_AK: the modern refine path leaves enforced-split vertices geomorphed at `StartPos` (linear parent midpoints), while the 2001 refineAll moved everything to `EndPos == computeVertex == eval` at threshold 0. (The modern `nel/src/3d/zone_lighter.cpp` is NOT affected — it reads `face->V*->EndPos` directly; only our resurrected 2001 tool, which reads `Pos` like its era source, hit this on the modern landscape library.) Fix: `NL2001_ANALYTIC_LATTICE=1` replaces leaf vertex positions with pure `eval(s,t)` in all three consumers (pass-1 lumel positions, pass-2 lumel normals, shadow-caster triangles). Also fixed a real OOB (`CVector pos[14]` written at index 14 — era MSVC stack layout absorbed it). Gate: 0.41% → 34% blocks immediately.
-
-**2. Sky contribution was ON: `sky_contribution=1, sky_intensity=0.8`.** The unexplained whole-patch failures (patches at exactly 0% with per-patch positive offsets) were the **sky floor**: era formula `final = 255·(shadow·clamp(−N·D − sky, 0, 1) + sky)` means unshadowed lumels evaluate to `max(−N·D, sky)` — sky cancels exactly on the identity line (which is why the sun fit worked with sky unknown), but floors every sun-dim lumel at `255·SI·(N·k)/2π`. With the era `getMaxPhi`/`_K` horizon table, open sky gives `sky = SI·N_z·sin²(fPhi)`; flat floored patches at ~190.5 and a uniform 1.066 deficit ratio at SI=0.75 pinned **SI = 0.8** (0.75 and 1.5 tested and rejected; committed cfg 0/0.25 postdates the refs, exactly like the sun direction). 3_AK: 39% → **85.89% blocks / 98.05% values / 99.9% ±3**.
-
-**Corpus validation (96/96 reference zones): 88.08% blocks byte-identical, 98.10% values exact.** Best zones 96%+ blocks / 99.7% values. Confirmed by A/B: dependency set = the 8-neighbour ring exactly (5×5 wrecks 3_AK 86→65% blocks, solo wrecks it to 4%: the GI heightfield horizon needs exactly the 3×3 era loading); IG-bearing zones gate slightly BETTER than IG-free ones (98.24% vs 97.68% values), so shadow=1 + the committed softshadow knobs (blur 1.0 / fallof 10.0 / 10 vertices / bias 1.0) reproduce the reference shadows.
-
-**Residual taxonomy (nothing parametric left):** (a) ±1/±2 float tier — era binary was MSVC x87 (80-bit intermediates), we are gcc/SSE; block-codec basin flips amplify single ±1 lumels to whole-4×4 mismatches; a VS2008/Wine x87 build of zone_lighter_2001 is the only way to squeeze this and is NOT needed for parameter recovery. (b) Post-lighting asset drift: 6_AN has a 40 m shadow cone WE cast that the ref lacks (object added to the ig after lighting; |d|>10 drops 2.11%→0.77% with load_ig=0), mirroring the zone-source drift found in the T3 work. (c) 6_AF/6_AD-style sky micro-deficits (ref brighter by ≤5, no big deltas) — likely neighbour-geometry drift feeding the heightfield. (d) zone-edge welds, as predicted from the start.
-
-**Canonical artifact:** `nel/tools/3d/zone_lighter_2001/cfg/snowballs_recovered.cfg` (commit e25630d87) — the full recovered production cfg with per-parameter evidence in comments. Reproduction recipe: lowercase mirror of zones+igs, original-case shapes dir, client bank, `NL_ZONE_LIGHTER_NO_NOISE=1 NL2001_ANALYTIC_LATTICE=1`, 8-neighbour dep cfg.
-
-**Modern derivation (phase 3, DONE, commit c41f0927c):** the modern `zone_lighter` kept the identical combine formula and sky model; only shadows moved to the zbuffer sun-camera. Penumbra mapping: era `blur/fallof = 1/10 rad` == modern default `sun_radius/sun_distance = 5000/50000`. Derived cfg (`nel/tools/3d/zone_lighter/cfg/snowballs_derived.cfg`, @TOKEN@ paths) = recovered params + modern shadow defaults + `sun_center = {1599, -835, 0}` (map bbox center). Corpus relight of all 96 reference zones with the MODERN lighter: **90.6% exact / 97.6% ±3** (era codec both sides; 87.8%/97.5%/98.2% ±8 via the modern NeL decoder) — remaining skew is cross-codec (modern `>>8` LUT vs era exact `/7`,`/5`), zbuffer-vs-polygonal shadow edges, float tier, asset drift. `snowballs_corpus.py` gained a gated **LIGHT tier** (relight + tolerance-compare, gate ±3 ≥ 96%, `--skip-lighting` to skip). Penumbra refinement (ryzomcore 2ae7a6a41): the era softshadow SATURATES its penumbra at blur_size 1 m beyond fallof 10 m, while the modern sun-disc penumbra grows linearly — the default 0.1 rad (= era blur/fallof pre-saturation slope) over-blurs everything cast from beyond 10 m, worst on steep-zone terrain shadows. `sun_radius 500` (0.01 rad = the saturated ~1 m penumbra at ~100 m occluders) improves every zone measured, terrain AND tree shadows (3_AE 85.3→94.3 ±3, 3_AQ 95.7→97.4, 6_AI 99.1→99.6). Final LIGHT tier: **91.81% exact / 98.88% ±3, 0 failed, no zone below 90%**.
-
-## 10z-lighter x87 check (2026-07-13): negative result, residual is era-side
-
-`zone_lighter_2001` builds clean under the VS2008/Wine x87 reference toolchain (new `winebin/zone_lighter_2001` wrapper; cfg needs `Z:`-prefixed forward-slash paths since the CRT resolves them, and the `NL2001_DUMP_RAW_LUMELS` path too). Result on 3_AK with the recovered cfg: **85.88% blocks — identical to the native gcc/SSE build** (85.89%, one block differs). So the ±1 residual tier is NOT our-side float precision: it is 2001-era MSVC6 codegen (different 80-bit intermediate lifetimes than VS2008) and/or remaining micro-model details (the era tessellation averaged `EndPos` across multipatch binds — `(v0+v1)/2` of the two patches' evals — which the analytic-lattice path replaces with own-patch eval; edge lumels feed the blur bands). Parameter recovery is unaffected; chasing the last ~2% of values means emulating MSVC6 codegen and the bind-averaging, catalogued here in case it's ever wanted.
-
-Toolchain notes: reconfiguring `~/build_vs2008_wine_pipeline` needs `WINSDK_DIR="$HOME/.local/share/wineprefixes/vs2008/drive_c/Program Files/Microsoft SDKs/Windows/v6.0A"` in the env (FindWindowsSDK reads it; the cached value does not survive a re-find). A latent CMake copy-paste bug surfaced: `pipeline_max_rewrite_assets/CMakeLists.txt` called `NL_DEFAULT_PROPS(pipeline_max_dump …)`, generating a duplicate SxS manifest rc for pipeline_max_dump → CVT1100 duplicate MANIFEST at link. Fixed (ryzomcore 49eba4e9a); stale `pipeline_max_dump_sxs.rc*` under the rewrite_assets build dir must be deleted by hand after the fix. `branch_patcher` (MFC) has never linked in this tree and is not part of the pipeline target set.
-
-# 10z-ring. Original Ryzom ring-zone lighting reversal (2026-07-14, SOLVED)
-
-The r2_* (Ring) continent lighting configs in the leveldesign workspace were improvised during the OSS asset recovery (artist/build files lost with the Nevrax bankruptcy PC sale + the Winch Gate backup drive crash); the r2 ligo elevation heightmap was likewise reverse-approximated, so a source rebuild can't reproduce the original geometry — the only exact path is relight-in-place of the already-built zones. Reference data: `ryzom_setup_644.exe` from the SourceForge ryzom project (2010 commercial client, r2 bnps dated 2006 = original Nevrax Ring builds; installer deleted after extraction, zones+igs kept in scratch). The mainland configs are NOT improvised — recovered from the code CVS (per Kaetemi) — and were left untouched.
-
-**Method** (direct reuse of the snowballs §10z-lighter kit, modern-lighter era so no tool resurrection needed): lowercase zone/ig mirrors, `NL3D_ZONE_LIGHTER_DUMP_LUMELS` probe relights for per-lumel normals, seeded iterative-trim lstsq on the identity line with inlier-VOLUME arbitration between candidate basins, then sky-intensity grids scored by exact-lumel percentage (the sharp peak at the true value is the reliable signature; ±3 alone is too flat).
-
-**The blocker was displacement noise**: `CTileBank::getTileNoiseMap` composed the bank's authored `R:/graphics/...` + `displace\foo.png` path verbatim → load failed on Linux → silent placeholder-pattern substitution → every lumel normal wrong (r2_desert scored 5% exact with the right sun!). The client never sees this (`makeAllPathRelative()`+`setAbsPath("")` in landscape_user.cpp), but every offline lighting consumer did. **Fixed at NeL level** (ryzomcore 508885216, DBPATH-spirit): when the authored path doesn't exist, fall back to `CPath::lookup` of the bare backslash-normalized filename; empty filenames (snowballs bank) keep old behavior. Verified equivalent to the interim backslash-named symlink-farm workaround (77.03/89.62 vs 77.05/89.61 on 10_FJ). Snowballs LIGHT tier re-gated green after the change.
+Method: direct reuse of the snowballs kit above (modern-lighter era so no tool resurrection needed), lowercase zone/ig mirrors, `NL3D_ZONE_LIGHTER_DUMP_LUMELS` probe relights for per-lumel normals, seeded iterative-trim lstsq on the identity line with inlier-volume arbitration between candidate basins, then sky-intensity grids scored by exact-lumel percentage (the sharp peak at the true value is the reliable signature; ±3 alone is too flat).
 
 **Recovered configs** (validated by relighting all 2575 ring zonels against the 2006 originals, 0 failures):
 
@@ -2232,21 +2187,21 @@ The r2_* (Ring) continent lighting configs in the leveldesign workspace were imp
 
 Every sun fit converges <0.05° onto one of the two mainland literals with decisive inlier volumes (e.g. roots 44.9% vs 0.3% for the wrong basin) — the improvisers guessed all five directions right by borrowing ecosystem-matched mainland values. Sky peaks are sharp (roots: 74.4/77.4/74.4 exact at 0.24/0.25/0.26). Sun camera: penumbra A/B (radius 0/1250/2500/5000/10000 on a low-sun jungle zone) rules out >0.1 rad and can't resolve below 0.05; kept the CVS-recovered mainland production values 5000/50000/π6. sun_center improvised map-bbox values show no edge-of-map shadow displacement — consistent. `r2_desert`/`r2_roots` sky_intensity corrected to 0.25 in the leveldesign workspace (9027698f); forest ecosystem = jungle bank confirmed by the fit quality. Residual taxonomy same as snowballs: cross-era codec skew (era exact /7,/5 vs modern >>8 both ways), shadow-edge sampling, float tier.
 
-# 10j-bis. Typed old-style ParamBlock — `CParamBlock` graduates (2026-07-16, typed-graduation session, M1 of 9)
+# 10j-bis. Typed old-style ParamBlock — `CParamBlock` graduates
 
-First milestone of the typed-graduation series (M1–M9: old ParamBlock, node object-offset chunks, spline shapes, AppData script-entry set, OSM/WSM derived-object wrappers + ModApp, Edit Mesh MeshDelta, Map Extender cache, editable-mesh map channels, PRS/LookAt controllers — promoting the export tools' corpus-validated ad-hoc chunk decoders into typed library classes per §12).
+The typed-graduation series (10j-bis..10j-dix) promotes the export tools' corpus-validated ad-hoc chunk decoders into typed library classes per §12: old ParamBlock, node object-offset chunks, spline shapes, AppData script-entry set, OSM/WSM derived-object wrappers + ModApp, Edit Mesh MeshDelta, Map Extender cache, editable-mesh map channels, PRS/LookAt controllers.
 
 **Typed old-style ParamBlock — `CParamBlock` (`builtin/param_block.{h,cpp}`, filling the empty 2012 stub).** The pre-ParamBlock2 parameter block (superclass 0x8) — builtin parametric primitives, builtin lights, the UVW-mapping and Mirror modifiers, StdUVGen — graduated from ad-hoc read-side decoders in the export tools into a typed scene class, following the `CParamBlock2` precedent (§10j). Format, corpus-inventoried before typing (§12.2) and identical from Max 3 through Max 2010 (no era variant, unlike PB2's 0x000a/0x000e split): two object-level leaves 0x0001 (4 B) and 0x0005 (2 B, kept orphaned raw), then one 0x0002 container per parameter — 0x0003 sint32 declared index; optionally 0x0004, an **empty** marker (never 4 bytes); then ONE value leaf at `0x0100 + type code` (0x0100 float / 0x0101 int / 0x0102 rgba / 0x0103 point3 / 0x0104 bool — the last previously mis-read by the inline decoders as a float-bits value, 0x0103 previously dropped). An ANIMATED parameter replaces its value leaf with an empty marker at `0x0200 + type code` (0x0200/0x0201/0x0202 observed; the non-float markers live in 9 files — animated lights, lightning sfx, interface camera anims) and its controller occupies the block's reference slots compactly, one per animated parameter **of any kind**, in entry order — proven by the 0x2034 array length equaling the total marker count and by mixed blocks resolving slot 0 to a Bezier Point3 for the entry-0 0x0202 color ahead of the floats' Bezier Float controllers (generalizing §10k's float-only description). Raw chunks stay authoritative (parse decodes over the orphans without moving them, build re-emits verbatim); typed API `params()/findParam/getFloat/getInt/getPoint3/getFloatAt0/controllerForParam` plus in-place `setFloat/setInt/setPoint3` and `selfTestReencode`. Registration flips builtin.cpp's 0x8 superclass rep to `CSuperClassDescUnknown<CParamBlock, 0x8>`. Consumers retargeted with the duplicate decode bodies deleted: `OLDPBLOCK::readOldParamBlock` and `scene_lib::readPBlockParams` are thin copies from the typed model, ig's duplicate delegates, and `anim_build::uvController` rides `controllerForParam` (protected by the byte-exact material-anim gate; ig's `dumpLightNode` diagnostic keeps its raw walk on purpose — it prints raw chunk inventory). Write-direction proof: `--oldpb-selftest` over the full corpus + snowballs — 947,591 blocks, 4,708,755 params, 0 re-encode mismatches, 0 unrecognized entry ids; 179,115/179,119 animated params resolve through `getFloatAt0` (the 4 remainder are non-float-kind controllers probed through the float-only metric). Gates: full-corpus T2 8743/8743 (8632 graphics + 111 snowballs, 2 git-lfs stubs excluded); shape T1/T2 2850/2850, T3 buckets and material anim 110/110 byte-identical unchanged; ig/ligo-ig/cmb/pacs_prim/snowballs unchanged vs clean-tree baseline; the VS2008/Wine x87 reference build compiles the new class. Open: `getPoint3At0` (animated light color at t=0) is a natural follow-up if lm_scene_build ever wants the controller-backed color; object-level 0x0001/0x0005 semantics unknown (constant shape corpus-wide, orphaned raw).
 
-# 10j-ter. Typed node state chunks — CNodeImpl overlay (2026-07-16, typed-graduation session, M2 of 9)
+# 10j-ter. Typed node state chunks — CNodeImpl overlay
 
 **The optional node state chunks graduate into `CNodeImpl` as a typed overlay** (decode from the orphans at parse WITHOUT claiming — CNodeImpl's claimed trio version/parent/name is rebuilt from typed state on build, but the optional chunks sit among other orphans (AppData, material wiring) whose relative order a claim-and-re-put would disturb; the overlay re-emits verbatim in position by construction). Typed: `0x0963` node state flags (first dword; bit 0x40 = hidden, `isHidden()`), `0x099c` rendering-control flags (bit 0x0200 cast-shadows / 0x0400 receive-shadows), and the object-offset PRS `0x096a` pos CVector / `0x096b` rot Quat / `0x096c` ScaleValue (CVector + Quat axis system), plus `objectOffsetScaleVec()` for the 12-byte CVector head alone — biped bone dimensions ride that chunk on biped rigs (§10c), where the full 28-byte ScaleValue read requires 28. Presence flags per chunk; first match wins, matching the historical `findRawChunk` readers. Six scattered raw readers dissolved: `MAXSCENE::readObjectOffset` (now a thin copy from the typed accessors), the zone exporter's duplicate inline orphan walk, both `readNodeDword` copies (shape `scene_lib` — deleted — and ig main — deleted, call sites on `renderFlags`/`nodeFlags`), the swt exporter's inline hidden-flag block (`isHidden()`), and `biped_rig::readNodeBoneDimensions` (`objectOffsetScaleVec`). Gates, all identical to baseline: full-corpus T2 8632/8632 (+2 git-lfs stubs), shape T3 147/1330/730 + mapext 113+3 + material anim 110/110, ig direct-ref 54 uninit-only + 0 differ, ligo 71/458/8, cmb 12+3+1 + ligo 34/95/92, zone T3 1068 exact/130 x87/3 budget, swt era-superset (stash-verified before/after), skel T3 stats bit-identical (drot 11059+3, dpos 4420+4099), pacs_prim 509, snowballs SUMMARY identical; VS2008/Wine x87 build green. No write-direction API yet — the offset chunks gain setters when an authoring path needs them.
 
-# 10j-quater. Typed Shape-superclass spline decode — `CShapeObject` graduates (2026-07-16, typed-graduation session, M3 of 9)
+# 10j-quater. Typed Shape-superclass spline decode — `CShapeObject` graduates
 
 **The Max Shape-superclass spline geometry (superclass 0x40) graduates from the export tools' pattern-walk (`SPLINESHAPE::decodeShapeObject`, §10z-dix) into a typed scene class — `builtin/shape_object.{h,cpp}` (`CShapeObject`).** Format, corpus-inventoried before typing (§12.2) over every 0x40 object: 5922 objects, all in Scene-version 0x200e files (the Max 3 snowballs corpus carries none, so no era fork) — Text (0x1993) 4336, Rectangle (0x1065) 597, Line (0x1040) 513, Circle (0x1999) 238, SplineShape (0x0a) 233, Helix (0x1994) 5; the parametric classes store no spline chunks (per §10z-dix). The BezierShape container id is CONTEXT-DEPENDENT — 0x1010 among SplineShape's object chunks, the identical body wrapped in one 0x2000 container on Line (its own Save frame around the inherited SplineShape data), 0x1020 inside each per-glyph 0x1030 container on Text — so the typed decode identifies structures by content, not path: a container whose direct children include 0x2900+0x290a is a Spline3D; a container with a Spline3D child or a 0x1050 leaf is a BezierShape. BezierShape children, invariant corpus-wide in canonical order: the 0x1010 Spline3D containers, selection containers 0x1020/0x1030/0x1040 (per-spline 0x2700 bit arrays behind a 0x1000 count, kept raw), then leaves 0x1050 steps (5 on Text glyphs, 6 on Lines/SplineShapes, 0 on the closed face outlines), 0x1060–0x1090, 0x1100 (empty), 0x2000 (24 B). Spline3D children, exactly and in order: 0x2900 uint32 numKnots, 0x2904 uint32 (0 on all 53,691 corpus splines, semantics unknown), 0x290a numKnots × 52-byte knot records (ktype ∈ {0..3}, ltype ∈ {0,1}, du, knot/in/out Point3s knot-first, flags 0 corpus-wide), 0x290d uint32 = the CLOSED flag (52,977/714) — reconfirming §10z-dix's 0x2904↔0x290d correction (spline_shape.h's table still carried the swapped roles; fixed). Raw chunks stay authoritative (parse decodes over the orphans without moving them, build re-emits verbatim); typed API `splines()/steps()/hasSteps()/numBezierShapes()` plus `selfTestReencode` and `unknownSiblingIds`. Parent class is **CObject, deliberately not CGeomObject**: shape objects carry none of the geom-buffer chunks (0x08fe/0x0900) corpus-wide, and the export consumers key mesh detection on `dynamic_cast<CGeomObject>`, which spline shapes must not satisfy. Registration flips builtin.cpp's 0x40 rep to `CSuperClassDescUnknown<CShapeObject, 0x40>`. Consumers: `SPLINESHAPE::decodeShapeObject` is a thin copy from the typed model (SShape/SSpline/SKnot API unchanged — remanence_build/spline_mesh/mesh_eval untouched), `isShapeObject` rides the registration, `decodeKnotsRaw` deleted (no callers); `buildRectangleKnots`/`pieceEndpoints` stay in export_common (evaluation, not format). Write-direction proof: `--shape-selftest` over the full corpus + snowballs — 8743 files, 5922 objects, 36,859 BezierShapes, 53,691 splines, 575,707 knots, 0 re-encode mismatches, 0 non-canonical containers, 0 unknown sibling ids. Gates identical to baseline: full-corpus T2 8632/8632 (+2 lfs stubs), shape T3 147/1330/730 + mapext 113+3 + lightmap 983+282 + material anim 110/110 (the 82-file remanence class rides the retarget unchanged; scoped trail re-check 71 byte-identical + 8 float-eq + 0 differ), cmb 12+3+1 + ligo 34/95/92, ig 54 uninit-only/0 differ, ligo-ig 71/458/8, snowballs SUMMARY identical; the VS2008/Wine x87 reference build compiles the new class. Open: 0x2904 semantics; BezierShape leaf semantics 0x1060–0x2000; no write-direction API yet — knot setters when an authoring path needs them.
 
-# 10j-cinq. Script-AppData typed get/set + two latent defects (2026-07-16, typed-graduation session, M4 of 9)
+# 10j-cinq. Script-AppData typed get/set + two latent defects
 
 **The NeL export script-AppData convention graduates into `CAppData`** (`builtin/storage/app_data.{h,cpp}`): the MAXSCRIPT utility key (`ScriptClassId` (0x04d64858, 0x16d1751d) / `ScriptSuperClassId` 4128) and the null-terminated-string payload convention move from `appdata_util` into typed `getScriptString`/`setScriptString` members — the set side is the write half of programmatic export-flag editing (entry values re-serialize through the normal `CAppDataEntry::build`, so a rewrite is byte-exact for an unchanged value and byte-local for a changed one). `APPDATA::getScriptAppData` is a thin wrapper. Write-direction proof, both corpus-wide: `--appdata-selftest` (idempotent `setScriptString` over every script entry, then whole-Scene rebuild byte-compare) — 8632 files OK, 0 fail, 132,168 objects, 6,961,488 script entries, 0 non-string, 0 readback mismatches; `--appdata-modify-save-test` (toggle one script entry, write the whole .max, reload, verify value + surgical byte-locality — the PB2 modify-save's appdata sibling) — 5678 OK, 2954 skip (no non-empty script entry), 0 fail.
 
@@ -2256,7 +2211,7 @@ First milestone of the typed-graduation series (M1–M9: old ParamBlock, node ob
 
 Gates after the fix, all baseline-exact: shape x64 (ctest args) T1/T2 2850/2850, T3 147/1330/730 + mapext 113+3 + lightmap 983+282 + material anim 110/110, RC=0; shape VS2008 161/1358/688 + identical verification tiers, RC=0; the remaining 23 ctest gates green (incl. the glTF whole-pipeline differential, veget/clod/regen/lightmap/prim-mesh — first full-suite run of this graduation series, retro-covering M1–M3); full-corpus T2 8632/8632 (+2 lfs stubs); snowballs SUMMARY identical. Riders: VC90 snprintf guards in pipeline_max_export_gltf (main.cpp, gltf_build.cpp — the tool had never been built under the x87 toolchain).
 
-# 10j-six. Typed OSM/WSM Derived wrappers — CDerivedObject and the ModApp slot model (2026-07-16, typed-graduation session, M5 of 9)
+# 10j-six. Typed OSM/WSM Derived wrappers — CDerivedObject and the ModApp slot model
 
 **The derived-object wrappers — "OSM Derived" (0x29263a68, 0x405f22f5) and "WSM Derived" (0x4ec13906, 0x5578130e), the objects that hold a node's modifier stack — graduate from unknown-class instantiations into typed scene classes**: `builtin/derived_object.{h,cpp}` (`CDerivedObject`, inh CReferenceTarget) and `builtin/wsm_derived_object.{h,cpp}` (`CWSMDerivedObject : CDerivedObject`, whole implementation shared). The 2012 root-level stubs are deleted — builtin/ is the right home per the registration realities (they register through `CBuiltin::registerClasses` like every typed class and inherit BUILTIN types; scene.cpp already includes builtin headers for CSceneImpl). This is the structural keystone of the modifier path: every per-modifier decoder (Edit Mesh, Physique, Map Extender, UVW Map, XForm, NeL Edit/Paint Patch, VertexTreePaint, Mirror, Morpher) reaches its per-node data through these wrappers, and until now every tool dug the reference array and the "orphaned 0x2500" containers by hand.
 
@@ -2278,7 +2233,7 @@ Gates after the fix, all baseline-exact: shape x64 (ctest args) T1/T2 2850/2850,
 
 **Open**: 0x2501 (empty tail), 0x2511 bbox (typed accessor when a consumer wants it), and 0x2513 (4 B) semantics; the 0x2512 payloads stay raw pending M6 (Edit Mesh MeshDelta) and M7 (Map Extender cache); no write-direction API — modifier-stack authoring (add/remove a modifier means restructuring references AND the paired 0x2500 run) waits for the scene-graph reindexing TODO (§6); physique_skin/map_extender keep their internal handed-the-wrapper fall-through tolerance for legacy call shapes.
 
-# 10j-sept. Typed Edit Mesh MeshDelta — CMeshDelta overlay codec (2026-07-17, typed-graduation session, M6 of 9)
+# 10j-sept. Typed Edit Mesh MeshDelta — CMeshDelta overlay codec
 
 **The Edit Mesh per-node MeshDelta record — the 0x2512 LocalModData payload of every Edit Mesh (ClassId (0x50, 0), superclass 0x810) modifier slot — graduates from the export tools' ad-hoc decode into a typed library codec**: `builtin/storage/mesh_delta.{h,cpp}` (`BUILTIN::STORAGE::CMeshDelta`). Design decision, made deliberately for both M6 and M7: an OVERLAY CODEC, not a typed storage class. The 0x2512 objects are created by the default `createChunkById` deep in the wrapper's tree — no registry dispatch exists there, and WHICH modifier owns slot i is unknowable at serial time (references resolve after the container is read) — so context-sensitive instantiation is off the table without restructuring serialization. Instead the payload decodes on demand from `CDerivedObject::localModData(i)` (§10j-six): `decode(IStorageObject *)` + typed model + `selfTestReencode` proving per-chunk bit-exact reconstruction; the raw chunks stay the serialization authority (M1–M5 discipline, zero `createChunkById` changes, T2 byte-exact by construction); decoded state holds non-owning pointers, valid while the scene is parsed.
 
@@ -2290,7 +2245,7 @@ Gates after the fix, all baseline-exact: shape x64 (ctest args) T1/T2 2850/2850,
 
 **Write-direction proof**: `--meshdelta-selftest` corpus-wide — 4,379 mod-apps decoded, ~337k typed rows, **0 re-encode mismatches, 0 unknown ids, 0 irregular shapes**. Gates baseline-exact (see §10j-huit — shared gate run).
 
-# 10j-huit. Typed Map Extender cache — CMapExtenderCache overlay codec + a third latent defect (2026-07-17, typed-graduation session, M7 of 9)
+# 10j-huit. Typed Map Extender cache — CMapExtenderCache overlay codec + a third latent defect
 
 **The Map Extender LocalModData cache (§10z-quatorze; modifier (0x2ec82081, 0x045a6271), sc 0x810) graduates into `builtin/storage/map_extender_cache.{h,cpp}` (`CMapExtenderCache`)** — same overlay-codec decision as M6. Dual form handled (§10j-six found 0x2512 leaf-vs-container split): raw LEAF whose payload is re-walked as a chunk stream (incl. the 64-bit header extension; the walk must cover the whole payload — proven per instance) or typed container. **Corpus sharpens Part P: all 2,501 non-empty Map Extender caches are the LEAF form** — the container branch is corpus-unexercised (kept for tool-written files). **New corpus fact: 4 instances (2 collision work files) carry an EMPTY 0x2512 leaf** — the modifier never evaluated, no cache saved; typed as an explicit `emptyLeaf()` state so callers distinguish "no cache" from "malformed" (the old reader refused these too). Functional set typed bit-exactly as raw words (0x03e8/0x03e9/0x03ea/0x03eb/0x03f3); the Part P 17-id known set enforced, anything else → unknownIds (corpus-empty). `MAPEXT::readMapExtenderCache/applyMapExtender` are thin (SMapChannel + face-count refusal unchanged; mesh_eval untouched). `--mapext-selftest` corpus-wide: 2,505 apps, 2,501 decoded, 4 empty, 1,459,288 UVW verts / 1,349,898 faces, channel 1×2,493 + 2×8, **0 re-encode mismatches, 0 unknown ids, 0 bad corners**.
 
@@ -2300,7 +2255,7 @@ Gates after the fix, all baseline-exact: shape x64 (ctest args) T1/T2 2850/2850,
 
 **Open**: the recognized-untyped 0x4000 map-channel family (strides pinned, semantics hypothesized from the legacy counterparts — untyped until a consumer needs them); 0x0360 structure; 0x2740 flag-word and 0x0320/0x0324/0x0328 semantics; mapext container form corpus-unexercised; no write-direction API on either codec (mirrors M5's authoring TODO).
 
-# 10j-neuf. Typed editable-mesh map channels — the GeomBuffers typed set completes (2026-07-17, typed-graduation session, M8 of 9)
+# 10j-neuf. Typed editable-mesh map channels — the GeomBuffers typed set completes
 
 **The map-channel chunk family inside GeomBuffers (0x08fe) graduates into the typed geometry layer** — the step §10j itself named ("the map-channel chunks (0x2394/0x2396/0x0959) stay raw for now; typing them is the next geometry step"). Design decision: TYPED-LEAF SERIALIZERS in `CGeomBuffers::createChunkById` (builtin/storage/geom_buffers.{h,cpp}), NOT an M6/M7-style overlay codec — unlike the ModApp 0x2512 payloads (created by the default `createChunkById` with no dispatch context), these chunks live inside a container the library already instantiates by type (CGeomObject creates 0x08fe as CGeomBuffers), so the established §10j GeomBuffers pattern applies directly: the leaves parse to typed values and the WRITE PATH re-serializes from them — full-corpus T2 is the byte-exactness proof (§12.5(d)), the first new exercise of that pattern since the 2012 tri/poly serializers switched on.
 
@@ -2317,7 +2272,7 @@ Sequence grammar: strict `0x0959 0x2398 0x2394 0x2396` groups everywhere — exc
 
 **Write-direction proof**: full-corpus T2 **8743/8743** (the typed serializers re-emit every one of the 274,083 family chunks from typed values, byte-exact). `--mapchannel-selftest` corpus-wide: 8,743 files, 66,194 geom-objects, 48,701 with maps, 274,083 typed chunks (0 raw), 108.7M map verts / 41.5M map faces, 0 violations, 0 view-mismatches, 0 facecount-mismatches, 3 orphan-family records (the one witness), 0 object-level strays. Gates baseline-exact (see §10j-dix — shared gate run).
 
-# 10j-dix. Typed PRS + LookAt transform controllers — the node-TM path fully typed (2026-07-17, typed-graduation session, M9 of 9)
+# 10j-dix. Typed PRS + LookAt transform controllers — the node-TM path fully typed
 
 **The two builtin node-transform controllers graduate into typed scene classes** — `builtin/control_transform.{h,cpp}`: `CControlPRS` ("Position/Rotation/Scale", 0x2005) and `CControlLookAt` ("Look At", 0x2006), registered EXACT under the 0x9008 ControlTransform superclass (the CBipedDriven registration pattern; the 0x9008 unknown-superclass fallback stays for the rest). This closes the M1–M9 typed-graduation series.
 
@@ -2333,7 +2288,7 @@ Sequence grammar: strict `0x0959 0x2398 0x2394 0x2396` groups everywhere — exc
 
 **Open**: 0x7230/0x7231/0x2535/0x0100/0x0201 semantics (claimed verbatim, undecoded — likely inherit/lock flag words); 0x9156/0x3011 stay unknown-class; the zone TM local copies stay by design (x87 tier); no write-direction API on the transform controllers (slot rewiring waits for the scene-graph reindexing TODO, §6).
 
-# 13-gltf. max2gltf stage 1 — whole-file glTF conversion, byte-exact differential (2026-07-14)
+# 13-gltf. max2gltf stage 1 — whole-file glTF conversion, byte-exact differential
 
 Stage 1 of the [max2gltf plan](./max2gltf_plan) landed (ryzomcore 30e8cd608 + b030bedba + the ig round): `pipeline_max_export_gltf` converts a whole `.max` to glTF 2.0 + `.bin` with `nel_*` extras, and `mesh_utils`/`mesh_export` gained the exact-tier import path (`gltf_nel_scene.cpp` — parses the glTF JSON + buffer DIRECTLY, no assimp) that replays the NL3D build calls and emits `.shape`/`.ig`. Full-corpus differential (ctest `pipeline_max_gltf_corpus`, `gltf_corpus.py`): **every co-produced artifact byte-identical** — 2231 shapes + 623 igs (0 float-eq, 0 diff, 0 via-only; direct-only 1386 = exactly the staged classes skinned 653 + multilod 418 + water 221 + remanence 82 + flare 13). The ig tier caught one real defect: a zero-exportable-mesh scene wrote a zero-byte .bin, CIFile::open refused it, and the file silently fell through to the assimp route — writer pads the empty buffer, reader tolerates byteLength 0. The 116 ig-corpus sources all live inside the shape corpus.
 
@@ -2392,7 +2347,7 @@ VS2008 notes: the shape tool's new `nel_gltf` dependency pulls the lib into the 
 
 **Single-parse refactor (2026-07-15) — parse each .max once, per the library's own design.** The per-process flows the writer compiles in were path-shaped (`pmbExport*ForGltf(maxPath, ...)`), an accident of lifting process-shaped standalone tools into a library-shaped caller: the writer parsed the same .max ~10× per file, each flow against its own hand-rolled copy of the OLE load sequence with drifted registry subsets (three tools omitted NELPATCH by copy accident). Nothing in pipeline_max required it — the flows are read-only walks that never touch the reserialization side. Now `PMAXLOAD::loadMaxFile`/`sceneRegistry` (full registry) in `pipeline_max_export_common/max_load.{h,cpp}` is the one loader (scene_lib re-exports for its call sites); every flow takes the caller's already-parsed `SLoadedMax` (skel reads `lm.Cd` for `looksLikeBipedFile`; the shape exporter's `exportFile` grew an optional preloaded param that `pmbExportLmSceneForGltf` feeds); the writer parses once and hands all ten flows the same instance; the standalone tools load once and call the identical flow. The XRef machinery (ig's `g_registry` swap, cmb's `XREFRESOLVE::configure`) now points at the immortal shared registry instead of per-flow stack registries — with one shared scene per file, the pointer-keyed rig caches (`g_bipedRigs`) become coherent instead of the aliasing hazard they were across separate scene instances; the skel flow's cache clear stays as a deterministic recompute. NOT consolidated (deliberately): the extended standalone flows' own loads (ig/anim/zone/skel mains' option paths — already one parse per process), `biped_author` (it *builds* and writes back — needs its own instance), and the secondary XRef/interface caches (ig-local, `xref_resolve`, `PMAXLOAD::loadMaxFileCached` — three caches with tool-specific registries/roots, a possible later unification). Full 24-gate re-run green, including the biped skeleton corpus slice where skins/anim/skel rig flows now share one scene.
 
-# 14-paint. Standalone zone painter — extraction plan + P1: RPatchMesh write-direction codec (2026-07-18, zone-painter session)
+# 14-paint. Standalone zone painter — extraction plan + P1: RPatchMesh write-direction codec
 
 **Goal**: extract the tile/color zone painter (`plugin_max/nel_patch_paint`, the PaintPatchMod modifier) into a standalone NeL tool that loads a `.max` directly through pipeline_max, paints against a user-selected tile bank in the painter's own NeL viewport (CNELU + CLandscapeModel — the in-plugin painting scene was already a pure NeL stack), and saves the `.max` back byte-faithfully. Painting only edits existing per-node data — tiles/colors in the RPatchMesh blob — so the §6 scene-graph reindexing blocker does not apply anywhere in this plan. Milestones: **P1** write-direction codec for the blob (this section), **P2** shared patch-state/eval library + write-target policy + whole-file null-edit gate, **P3** the tool itself (viewer scaffold + painting-core port).
 
@@ -2402,13 +2357,13 @@ VS2008 notes: the shape tool's new `nel_gltf` dependency pulls the lib into the 
 
 **Gates**: full 24-gate ctest battery green (23 first pass + gltf_corpus on re-run after a full rebuild). The gltf failure was a stale-binary artifact worth recording as a rule: the retention fields CHANGE THE SIZEOF/OFFSETS of `SRpoTile`/`SRPatchMesh`, and a partial `ninja <targets>` left `pipeline_max_export_gltf` compiled against the old layout while dynamically loading the new `libpipeline_max.so` — every zone file went "zone-missing" in the differential while all 42,574 non-zone artifacts stayed byte-identical (only the zone flow touches these structs). **After any pipeline_max data-struct change, full `ninja` before gating** (and the same named-target list on the vs2008 tree — all 15 pipeline executables rebuilt there). Measured full-battery wall time on this run: 10,698 s (~3 h; lightmap 3,691 + shape_vs2008 2,568 + anim_vs2008 1,429 + gltf 1,134/1,302 dominate — the historical CTestCostData averages are diluted by self-skip runs and undercount ~5-9×).
 
-## P2 — null-edit save proof + the shared patch-eval unit (2026-07-18, same session)
+## P2 — null-edit save proof + the shared patch-eval unit
 
 **The whole-file NULL-EDIT gate**: `pipeline_max_corpus_test --rpo-modify-save-test` pushes every blob in a file through the write path IN PLACE (every RklPatch 0x08FD via `setRPatch`, every 0x4001 snapshot re-encoded into the raw leaf), rebuilds the Scene stream from the typed graph, writes the whole .max back (other streams verbatim, OLE class id preserved) and requires EVERY stream byte-identical. Corpus result: **1,342 blob-carrying files, 7,190 rpo + 1,660 snapshots written back, 0 diffs** — the painter's save path is a proven no-op for a null edit, stacked Edit+Paint+Edit chains included. New ctest gate #25 `pipeline_max_rpo_paint_corpus` (`rpo_paint_corpus.py --gate`, floors 7,190/1,660 + selftest-vs-save coverage parity) makes both tiers permanent.
 
 **`pipeline_max_export_common/patch_eval.h` — the shared eval unit for the painter.** The zone exporter's whole evaluated-patch machinery (zone-local no-lerp TM readers, `editPatchLocalData`/`applyEditPatch`/`evalNodePatch`, the x87-model binding/interior refresh, `buildPatchInfo`, `exportZoneToPatchInfo` + `SExportContext` bank loading, RklPatch node collection — 1,067 lines) moved VERBATIM into a **header-only static implementation unit**, included by zone main.cpp at the exact position the code occupied. This is deliberate and load-bearing: the zone x87 tier is bit-sensitive to the TU's optimization context, so the extraction must not create a separate TU — each consumer compiles its own static copy and the zone exporter TU is textually unchanged. Verified: zone x64 tier EXACTLY the baseline post-move (1068/130/3, 882 word flips), zone vs2008 tier likewise, ligo_ig + cmb + the full glTF differential green (the glTF writer compiles the same zone main.cpp, so it exercises the header too). Regen note: the vs2008 tree's `build.ninja` auto-regen (triggered by any CMakeLists change) needs `WINSDK_DIR` exported, not just at configure time.
 
-## P3a — the standalone tool scaffold: `nel/tools/3d/zone_painter` (2026-07-18, Fable-agent milestone, reviewed)
+## P3a — the standalone tool scaffold: `nel/tools/3d/zone_painter`
 
 **The tool exists and renders.** `zone_painter <input.max>` loads through `PMAXLOAD::loadMaxFile`, includes patch_eval.h per its contract, and assembles the painting landscape exactly the way the plugin's NeL thread did (paint.cpp `myThread`): per RklPatch node `evalNodePatch` + object TM at t=0 → `buildPatchInfo` in AUTHORED space (no symmetry/rotate, zoneId = node collection index like the plugin's vectMesh index), the session-only cross-zone open-edge weld port (WELD_THRESOLD=1, reversed-endpoint match → 1/1 cross-zone BindEdges + deduplicated CBorderVertex pairs both sides — never persisted), `CZone::build` → `CZoneCornerSmoother` → `Landscape.addZone`, tileNear 10000, static lighting with the paint_ui defaults, `CEvent3dMouseListener` edit3d orbiting the landscape bbox. Frozen nodes (0x0976) participate as boundary-reference display, flagged non-paintable for P3b. Modes: viewer (default), `--screenshot` (one refined frame → .tga, the visual gate), `--dump-zones` (headless eval→weld→build proof with counts), `--null-edit --out --verify-identical` (the P2 save flow in-tool, NO driver init).
 
@@ -2416,7 +2371,7 @@ VS2008 notes: the shape tool's new `nel_gltf` dependency pulls the lib into the 
 
 **P3b next**: the painting core port — tile/color ops on the evaluated `SRPatchMesh` (write-back through the P2 topmost-carrier policy into 0x4001/0x08FD), CNelPatchChanger equivalent driving live `CLandscape` tile updates, tile-set selection + transitions via `bank.getTileXRef`, 256-case, `CZoneSymmetrisation` state (cellsize/snap plumbing reserved in the CLI), undo, frozen-zone lock enforcement, scripted-batch paint mode as the headless gate.
 
-## P3b — the tile painting core (2026-07-18, Fable-agent milestone, reviewed)
+## P3b — the tile painting core
 
 **The tile path is ported and painting works end to end.** `zone_painter/paint_core.h` plus its two implementation TUs (`paint_core.cpp` + `paint_ops.cpp` — split at ClearATile/PutATile) port the plugin's tile machinery onto the typed model: tileDesc/tileIndex bit semantics mapped EXACTLY onto the on-disk `SRpoTile` (the mapping block in paint_core.h is normative — case bits 0-2, displace bits 3-6 with the loader's Noise-authoritative read, **legacy bits 7-15 preserved verbatim through get→set like the plugin's loader/saver**, `Reserved`/`OldA/OldB` never touched); the EPM_PaintTile metaTile graph (intra-patch, intra-mesh shared edges AND binds via the getBindedEdge dividEdge/offsetEdge port, welded cross-zone stitches); the put/transition recursion (GetBorderDesc/FindTransition/getLayer/PropagateBorder/ClearATile/PutATile/RecursTile/CalcRotPath); 128/256 with the quad-case arithmetic; the CNelPatchChanger live-landscape mirror; bounded 64-stroke undo/redo; the plugin's pick (CheckTri/HitATile on the display bezier eval). Carriers resolve per the P2 policy and are keyed by leaf/rpo POINTER, so instanced stacks across nodes share one pristine state (the addNeLZone sharing case). **Pristine-copy discipline held**: only tile records of the pristine carrier decode are ever mutated; the eval/refresh state is display-only.
 
@@ -2426,7 +2381,7 @@ VS2008 notes: the shape tool's new `nel_gltf` dependency pulls the lib into the 
 
 **P3c open**: vertex color brush, region fill, displace painting, brush sizes, tile groups, keys.cfg parity, preload flush, pixel-stable screenshot ordering.
 
-## P3c — color / fill / displace + brush polish; THE PORT IS COMPLETE (2026-07-18, Fable-agent milestone, reviewed)
+## P3c — color / fill / displace + brush polish
 
 **The full painting-op surface is ported.** CPaintColor (falloff blend brush + exact vertex writes), CFillPatch (tile/color/displace fills), PutADisplacetile, group-biased selectTile (the P3b deviation restored), brush sizes (tile recursion depth + color radius/hardness/opacity), preload flush, and full viewer key/HUD coverage (T/C/D modes, F fill, G groups, +/- sizes, [ ] displace). **The continuity rule is closure-based and STRONGER than the plugin**: a vertex's transitive co-location closure (BFS over the stitched metaTile graph — intra-patch siblings, intra-mesh edges/binds, welded cross-zone borders) is blended ONCE against the primary slot and the identical value written to every writable slot, so shared border vertices decode identical on both sides even where the plugin's per-side blending relied on coincidence; frozen zones' slots drop out of the write set (their carriers stay immutable). `checkseams` makes transition legality mechanical corpus-side (validated by a `rawtile` negative control; corner tile-SET comparison, not rotations — authored zones carry free full-tile rotations, and 200_dz has 13 pre-existing illegal seams against its stale frozen boundary snapshots, gated as "no increase").
 
@@ -2434,7 +2389,7 @@ VS2008 notes: the shape tool's new `nel_gltf` dependency pulls the lib into the 
 
 **Series wrap-up — what remains open (quality-of-life, not correctness)**: displace mouse brush is single-tile (dfill covers areas); color brush bitmap masks (loadBrush alpha stamps) unported; viewer hardness/opacity are CLI-set; redo clears on new strokes (plugin parity); pixel-stable screenshot gating blocked by ~450 px texture-load-order render nondeterminism; a seam-repair affordance for drifted files (the 200_dz class) would be a natural small follow-up; ligo symmetric-instance display space is plumbed (transformDesc/symVector) but not assembled. The original extraction goal is met: **a standalone NeL tool loads a .max directly, paints tiles/colors/displacement against a user-selected tile bank in its own NeL viewport, and saves the .max back byte-faithfully** — with every layer of the path (codec, save flow, eval unit, paint ops) corpus-gated.
 
-## P3d — include-meshes context display + scene lights: full viewport parity (2026-07-18, Fable-agent milestone, reviewed)
+## P3d — include-meshes context display + scene lights: full viewport parity
 
 **The plugin's context-display branch is ported** (`zone_painter/context_display.{h,cpp}`, its own TU because the SCENELIB evaluation headers and patch_eval.h each define node-TM helpers and must not share one): `--include-meshes` builds every non-zone GeomObject node's shape headlessly through the shape exporter's shared evaluation TUs (the CLOD reuse pattern — scene_lib/mesh_eval/material_build/mesh_build compiled in, no exporter source modified; the glTF `PMB_SHAPE_NO_MAIN` route only exposes whole-file flows, its per-node build is file-static), instances at world TM t=0 clip-parented under the landscape model, plus the branch's driver lights (buildLight conversion, cap 8) and CPaintLight parity running unconditionally (point-light models via `LMSCENE::convertLightmapLight` + the realtime-light appdata filter, `enableLightingSystem`, att end 1000). Plain-CMesh route only — particle/water/skinned/multilod classes warn+skip (display aid); context textures resolve only via `--search-path`.
 
@@ -2442,7 +2397,7 @@ VS2008 notes: the shape tool's new `nel_gltf` dependency pulls the lib into the 
 
 **Validated**: null-edit 207/207 + full P3b/P3c round-trip suites unchanged; mesh witnesses zonematerial-converted-brandon (542 shapes built / 112 skipped, 131 paint lights + 8 driver lights) and foret-18_village_a (279/162, 19+8) render the buildings/trees on the painted brick (on/off screenshot pairs); light-less-scene render delta within the known noise band; zone_corpus + rpo_paint_corpus green. Remaining parity notes: realtime-only (lightmap-unchecked) lights would be missed by the shared decode (warned, no corpus witness), nested nodes display where the plugin walked root children only (deliberate), particle-system context display unported.
 
-## P3d follow-up — out-of-the-box textures + property-respecting context filters (2026-07-18, user-reported gaps)
+## P3d follow-up — out-of-the-box textures + property-respecting context filters
 
 **Context-mesh textures resolve automatically now.** Two-stage design (agent-implemented, reviewed): built shapes carry BARE texture names (the export convention) but the ParamBlock2 storage retains the AUTHORED absolute paths — in the PBBitmap trailing 0x0003 container (child 1, UTF-16, same slot the material decode reads) and in scripted-texmap filename STRING params. Stage 1 harvests those, resolves through DBPATH (root auto-derived from the input path, `--db` override), and registers each resolved file's directory; stage 2 walks the built shapes' texture names with a season-variant `CPath::remapFile` fallback (`_sp` first) — needed because seasonal vegetation texmaps store the same unpostfixed game-facing name in all four season slots while only season-postfixed converted `.dds` exist. Witness results: village 225/226 authored paths + 20/20 shape textures resolved (1 honest miss: an out-of-database `E:\Work\` path); brandon 151/151 + 135/140 (5 sources genuinely absent from the workspace).
 
@@ -2454,11 +2409,11 @@ VS2008 notes: the shape tool's new `nel_gltf` dependency pulls the lib into the 
 
 **Future TODO (decided 2026-07-18): user-selected context visibility.** The current filter set is fixed policy (meta-geometry off, hidden ignored, DONOTEXPORT visible). When the painter grows a proper UI layer, visibility becomes user-selectable per class: hidden nodes, collision, cluster/portal volumes, PACS primitives, per-layer/per-name toggles, particle-system display if ever ported. The breakdown counters in SContextStats are already the data model for that panel.
 
-## P3e — brush masks, displace area brush, cfg loaders, live brush keys: as-is parity closed (2026-07-18, Fable-agent milestone, reviewed)
+## P3e — brush masks, displace area brush, cfg loaders, live brush keys: as-is parity closed
 
 The last engine-level parity gaps, within the current keyboard+HUD presentation. **Brush bitmap masks** (paint_vcolor loadBrush port): any .tga, grayscale-as-alpha, per-hit plane projection with the plugin's J/K axis rule, bilinear sample, alpha=(R+G+B)/3 modulating the blend — all-white mask proven BIT-IDENTICAL to no mask; finding: the plugin ships NO dedicated mask files (its .tga set is UI button icons; masks were file-dialog-picked), so the shipped `brushes/` set reuses the four mask-usable icons. **Displace area brush**: routed through the same recursion-depth mechanism as tiles (BFS diamond witnessed: brush 1 = 41 tile writes, |du|+|dv| ≤ 4, cross-patch); frozen tiles skipped (series invariant; the plugin wrote unconditionally). **keys.cfg/var.cfg loaders** ported (30 plugin key names honored-or-accepted+ignored, the 5-var light/zoom set; CLI > cwd cfg > hardcoded defaults, absent-cfg behavior proven byte-identical; the ORIGINAL plugin keys.cfg parses verbatim). **Live hardness/opacity keys** (Home/End, Insert/Delete — the plugin's PgUp/PgDn are taken by tile-set select; all rebindable) with HUD display. Bonus fix: `opTileStroke` had NEVER consumed the brush size (latent P3c gap — HUD showed it, mouse strokes stayed single-tile); wired per the plugin's PutTile, brush 0 unchanged byte-identically. Validation: null-edit 7/7; masked/displace/cfg round-trips surgical with byte-identical undo saves; brush-0 and no-cfg reference scripts byte-identical against the PRE-CHANGE binary; zone_corpus baseline-exact (1068/130/3, 882 flips) + rpo_paint gates green. Remaining non-parity items are exactly the deferred UI (thumbnail browser → editor milestone) and the scene-ambient probe.
 
-## UI strategy — DECIDED 2026-07-18 (Kaetemi): one in-engine editor, no Qt tier
+## UI strategy — decided (Kaetemi): one in-engine editor, no Qt tier
 
 Candidates weighed: a Qt shell (Ryzom Core Studio's dormant `studio/src/plugins/zone_painter` — a ~600-line Qt frame with a QNeL viewport widget that stalled for lack of exactly the headless painting core this series built), a bespoke NeL-GUI desktop app, and the Ring editor lineage. **Decision: drop the Qt tier entirely — no Qt work is sunk, so skipping it costs nothing and avoids a throwaway phase. One editor, in-engine, NeL GUI (R2-editor framework lineage: its Lua UI, palettes, toolbars, undo vocabulary are shipped and proven), with three PRESENTATION milestones over the same code:**
 
