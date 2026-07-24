@@ -51,7 +51,7 @@ Single-line overflow handling: `auto_clamp` shrinks the text to its ancestor's w
 ## Variants
 
 - **`text_formated`** — adds `format` (default `"$t"`); the format string is expanded by an application-installed formatter (the client substitutes player names and the like). Without a formatter installed the text passes through.
-- **`text_id`** / **`text_id_formated`** — the text comes from a server string id: `textid` is either a literal id or a database leaf holding one; `dynamic_string` selects the dynamic-string table. These need the application to install a text provider (client-only in practice).
+- **`text_id`** / **`text_id_formated`** — the text comes from a server string id: `textid` is either a literal id or a database leaf holding one; `dynamic_string` selects the dynamic-string table. Requires an application-installed text provider (the client wires the network string cache; a standalone app supplies whatever backs the id → string lookup).
 
 # bitmap — CViewBitmap
 
