@@ -2,7 +2,10 @@
 title: NeL GUI
 description: The NLGUI widget library: architecture, class map and embedding
 published: true
+date: 2026-07-24T16:28:34.733Z
+tags: 
 editor: markdown
+dateCreated: 2023-02-16T05:20:59.134Z
 ---
 
 NLGUI (`nel/src/gui`, headers `nel/include/nel/gui`, namespace `NLGUI`) is NeL's data-driven widget library: the XML-described, database-reactive, Lua-scriptable interface system originally built for the Ryzom client and extracted into the engine so any NeL application can use it. The client keeps its game-specific widgets and handlers on top; the library alone is a complete windowing toolkit.
