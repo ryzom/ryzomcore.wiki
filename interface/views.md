@@ -73,7 +73,7 @@ Single-line overflow handling: `auto_clamp` shrinks the text to its ancestor's w
 
 A `blank.tga` white texture with `scale="true"` plus a color is the standard way to draw solid panels and bars — the layout demos on this wiki are built from exactly that.
 
-`bitmap_combo` is the database-driven cousin: texture/color lists (`tx_normal`, `col_normal`, …) indexed by a `selected` database value, with grid unroll parameters. Rarely authored outside the client.
+`bitmap_combo` is the database-driven cousin: texture/color lists (`tx_normal`, `col_normal`, …) indexed by a `selected` database value, with grid unroll parameters. Specialized for game-state icon strips (equipment slots, tabbed indicators) where the current image is picked from a database leaf.
 
 # Database-driven views
 

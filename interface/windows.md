@@ -143,4 +143,4 @@ The children **must** be named `text_list` and `scroll_bar` (optional repeat-but
 
 # frame and header
 
-`frame` draws a 3×3 border skin around its children (`display`, `color`, `options` naming the 9 textures; defaults to the modal skin) — the undecorated panel primitive, rarely needed once containers exist. `header`/`header_entry` build resizable column headers over list columns (`wmin`, `resizer_size`, `target` syncing a column group's width); they exist in the library but are essentially exercised only by the client's list windows.
+`frame` draws a 3×3 border skin around its children (`display`, `color`, `options` naming the 9 textures; defaults to the modal skin) — the undecorated panel primitive, useful when you want the border art without the container's mover/close/help decoration. `header`/`header_entry` build resizable column headers over list columns (`wmin`, `resizer_size`, `target` syncing a column group's width) — a specialized primitive for spreadsheet-style views.
