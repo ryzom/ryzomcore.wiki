@@ -38,8 +38,8 @@ Two more fixed-name blocks are **mandatory** for containers: `container_move_opt
 
 # Fonts and metrics
 
-One font file serves the whole interface (the embedder creates the text context with it; the Ryzom interface assumes `ingame.ttf` — a pixel font whose metrics the texture bands were designed around; `basic.ttf` renders ~30% taller at the same sizes and overflows headers).
+One font file serves the whole interface (the embedder creates the text context with it). Ryzom shipped `ingame.ttf` in beta and `basic.ttf` later.
 
-`fontsize` means **pixels** only if the text context's 800×600 ratio scaling is off (`setKeep800x600Ratio(false)` — the client does this; leave it on and every size silently scales with window height). Title sizes and offsets come from the layer block (`title_font_size` et al.); the legacy `w_` skin has a single 24px header band across all layers, while the shipped skins draw per-layer bands (16/14/12) with matching title sizes (13/11/10) — importing one set's offsets into the other's geometry is what title misalignment looks like.
+`fontsize` means **pixels** only if the text context's 800×600 ratio scaling is off (`setKeep800x600Ratio(false)` — the client does this; leave it on and every size silently scales with window height). Title sizes and offsets come from the layer block (`title_font_size` et al.); only `layer0` (root windows) renders a visible title band in production use — sub-layers carry rollout children whose collapsed rows are the "titlebar", so their `header_h`/`title_font_size` params are mostly latent.
 
 The global color (`global_color` attribute, on by default) modulates every element by an interface-wide tint the application controls; skin textures that must stay unmodulated set `global_color="false"`. Per-window content/container alphas ride the `UI:SAVE:*ALPHA` database entries ([declare them](./database#the-database) or everything renders transparent).
