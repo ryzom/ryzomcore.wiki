@@ -37,7 +37,20 @@ CInterfaceLink::updateAllLinks();
 CWidgetManager::getInstance()->activateMasterGroup("ui:sample", true);
 ```
 
-Main loop each frame: pump the driver's event server, `sendClockTickEvent`, `checkCoords`, `drawViews`. If the application ships no translation files, `CI18N::setNoResolution(true)` renders literals instead of `<NotExist:...>` noise.
+Main loop each frame: pump the driver's event server, feed the frame clock (below), `sendClockTickEvent`, `checkCoords`, `drawViews`. If the application ships no translation files, `CI18N::setNoResolution(true)` renders literals instead of `<NotExist:...>` noise.
+
+**Feed the frame clock every frame** — NLGUI never writes `CWidgetManager::SInterfaceTimes` itself, only reads it. Skip the call and `frameDiffMs` stays 0 forever, silently stalling every time-driven behavior: edit-box caret blink (stuck in its initial-off phase, so the caret looks missing), rollover fades, `group_html` refresh/timeout, `sendClockTickEvent`-driven scroll, interface animations.
+
+```cpp
+CWidgetManager::SInterfaceTimes times = wm->getInterfaceTimes();
+sint64 nowMs = (sint64)NLMISC::CTime::getLocalTime();
+times.lastFrameMs = times.thisFrameMs;
+times.thisFrameMs = nowMs;
+times.frameDiffMs = times.lastFrameMs ? (nowMs - times.lastFrameMs) : 0;
+wm->updateInterfaceTimes(times);
+```
+
+The Ryzom client does this in `time_client.cpp:392-396`. The sample and zone_painter now do the same.
 
 # Input events
 
@@ -96,6 +109,7 @@ CDBGroupComboBox::measureMenu   = "ui:sample:combo_menu";
 
 Details in the linked pages.
 
+- **`updateInterfaceTimes` skipped → caret and every timed behavior stalled** (`frameDiffMs` stays 0); call it every frame before `sendClockTickEvent`.
 - **`container_move_opt` options block missing → crash** in the first layout pass of any container ([options blocks](/interface/xml_structure#options-blocks)).
 - **Fresh database = all zeros → invisible UI**: declare the `UI:SAVE:*ALPHA` entries, mind the inverted `*_ROLLOVER_FACTOR` ([database](/interface/database#the-database)).
 - **Unregistered groups never draw**: windows need `<tree>` registration; modals are automatic ([xml structure](/interface/xml_structure#master-groups-windows-and-tree)).
