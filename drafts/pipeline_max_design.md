@@ -2131,61 +2131,19 @@ Data bodies match the Max-side float records (horizontal 10 floats/key, turn 13,
 5. **First milestones, in dependency order:** (a) defect list items 1-2 done — see §11 "Fixed"; (b) build the corpus harness out of the dump tool (argv, per-stream compare, per-file isolation, version bucketing); (c) run T1/T2 baseline, inventory unparsed-class and 64-bit/compressed counts; (d) enable `PMBS_GEOM_BUFFERS_PARSE` and re-gate; (e) claim the noted tri/poly object ids (0x0901-0x0904, 0x0906-0x090c); (f) `PARSE_NELDATA`: typed AppData decoders per `export_appdata.h`; (g) materials/param blocks (fill the stubs, register them) as export needs them; (h) node transform controllers (currently unknowns — needed for object placement at export); then the `nel_mesh_lib` export logic retargeted onto this object model, T3-gated. The lightmapping phase is explicitly **out of the exporter**: shapes export unmapped, and `calc_lm` becomes a separate standalone tool validated in aggregate (see T3 caveats).
 6. **Keep this document current.** New chunk ids, new normalizations, new invariants, fixed defects — same commit that changes the code updates this page and the [Tutorial Tech Tree](./tutorial_roadmap) status.
 
-# 10z-lighter. Snowballs zone_lighter — recovered configuration
+# 10z-lighter. Recovered offline-lighting configurations
 
-The 2001-era lighting recipe for snowballs was reversed from the reference `.zonel` lumels and validated corpus-wide. The producer was `nel/tools/3d/landscape_builder/` (added 2001-10-19), running `zone_dependencies → zone_welder → zone_lighter` under `cfg/properties.cfg`. The 2001-10 lighter is resurrected as `nel/tools/3d/zone_lighter_2001`; the same recipe was translated forward into a modern derivation (`nel/tools/3d/zone_lighter/cfg/snowballs_derived.cfg`).
+The 2001-era snowballs lighter cfg and the 2006 Ryzom Ring continent cfgs were both reversed from stored `.zonel` lumels and validated corpus-wide. **The recovered configurations and the reverse-engineering methodology live in a dedicated page:** [Zone lighter configuration reversal](./zone_lighter_config_reversal). That page carries the final Snowballs settings (era `zone_lighter_2001` and the modern derivation), the r2_* Ring settings for all five continents, the identity-line/affine-signature fitting method, and the traps (silent noise-map placeholder, `CPath` case folding on Linux, wrong-basin sun fits, lumel codec skew, analytic-lattice geometry).
 
-**Recovered parameters** (canonical: `nel/tools/3d/zone_lighter_2001/cfg/snowballs_recovered.cfg`, per-parameter evidence in comments):
+Two artifacts land in the ryzomcore tree from this work:
 
-- `sun_direction = { -0.095, +1.0, -0.50 }` — the pre-2001-10-26 direction preserved as a commented-out line in the era cfg. Trimmed identity fit locks it to 0.024° over 152,097 lumels.
-- `sky_contribution = 1`, `sky_intensity = 0.8`. Era formula `final = 255 · (shadow · clamp(−N·D − sky, 0, 1) + sky)`: sky cancels on the identity line (which is why the sun fit works with sky unknown) but floors every sun-dim lumel at `255 · SI · (N·k) / 2π`. Flat floored patches at ~190.5 and a uniform 1.066 deficit ratio at SI = 0.75 pin SI = 0.8.
-- `shadow = 1`, `softshadow = 1` with era polygonal softshadow: `blur = 1.0`, `fallof = 10.0`, 10 vertices, `bias = 1.0`.
-- `oversampling = 0`, `load_ig = 1`.
-- Dependencies: the 8-neighbour ring exactly (a 5×5 dependency window wrecks 3_AK 86 → 65% blocks; solo drops it to 4%). The GI heightfield horizon needs exactly the 3×3 era loading.
+- **`nel/tools/3d/zone_lighter_2001`** — the resurrected 2001-10 landscape lighter (producer identified from the archival CVS at `ryzom/nel_cvs`: `nel/tools/3d/landscape_builder/` running `zone_dependencies → zone_welder → zone_lighter`). Reproduces the reference lumels at 88.08% blocks / 98.10% values corpus-wide when driven with the recovered cfg + `NL2001_ANALYTIC_LATTICE=1 NL_ZONE_LIGHTER_NO_NOISE=1`. See the methodology page for the two envs' role.
+- **NeL-level fix for `CTileBank::getTileNoiseMap`** (ryzomcore 508885216) — bank displacement maps referenced by authored `R:\...` paths now fall back to `CPath::lookup` of the bare filename, matching the client's own `makeAllPathRelative`. Any offline lighting consumer needs this.
 
-**Reproduction recipe**: lowercase mirror of zones+igs, original-case shapes dir, client bank (`data/tiles/bank.bank`), `NL_ZONE_LIGHTER_NO_NOISE=1 NL2001_ANALYTIC_LATTICE=1`, 8-neighbour dep cfg.
+**Corpus gates**:
 
-**Two load-bearing flags on `zone_lighter_2001`:**
-
-- `NL2001_ANALYTIC_LATTICE=1` — replaces the modern landscape refine path's `Pos` (linear parent midpoints on enforced-split vertices) with pure `CBezierPatch::eval(s,t)` in all three consumers (pass-1 lumel positions, pass-2 lumel normals, shadow-caster triangles). The 2001 `refineAll` ran everything at `EndPos == computeVertex == eval` at threshold 0; without this flag, resurrected code reading `Pos` inherits up to 8.78 m divergence per leaf. The modern `nel/src/3d/zone_lighter.cpp` is unaffected — it reads `face->V*->EndPos` directly.
-- `NL_ZONE_LIGHTER_NO_NOISE=1` — disables displacement noise composition. The era-shipped client bank (`data/tiles/bank.bank`) has all tileset displacement tiles = 0 (empty map), so era lumel normals are smooth bezier/tessellation normals.
-
-**Modern derivation** (`nel/tools/3d/zone_lighter/cfg/snowballs_derived.cfg`, `@TOKEN@` paths): recovered params + modern shadow defaults + `sun_center = {1599, -835, 0}` (map bbox center) + `sun_radius = 500`. The `sun_radius` refinement is load-bearing: the era softshadow saturates penumbra at `blur_size = 1 m` beyond `fallof = 10 m`, while the modern sun-disc penumbra grows linearly, so the default 0.1 rad over-blurs shadows cast from beyond 10 m; 0.01 rad (= the saturated ~1 m penumbra at ~100 m occluders) matches the era saturation slope. `sun_radius = 500` improves every zone measured.
-
-**Corpus gate**: `snowballs_corpus.py` runs the modern lighter over all 96 reference zones as a LIGHT tier (relight + tolerance-compare, gate ±3 ≥ 96%, `--skip-lighting` to skip). Final result: **91.81% exact / 98.88% ±3, 0 failed, no zone below 90%**. The era-lighter parameter-recovery baseline (`zone_lighter_2001` with the recovered cfg) validates on 96/96 zones at **88.08% blocks / 98.10% values**; interior patches on best zones reach 96%+ blocks / 99.7% values.
-
-**Traps and lessons.**
-
-- **`getTileNoiseMap` silent placeholder** — `CTileBank::getTileNoiseMap` substituted a static placeholder pattern when the tile displacement bitmap failed to load, so lighting runs tessellated with wrong nonzero noise. Fixed at NeL level (`makeAllPathRelative` + `CPath::lookup` fallback of the bare backslash-normalized filename, ryzomcore 508885216). Any offline lighting consumer needs this fix; the client makes the same path relative internally.
-- **`CPath` case-sensitivity** — `CPath` alternative-dir lookup lowercases the filename, so mixed-case era assets silently fail on Linux. Use a lowercase symlink mirror (`sb_lc/`) for era data. The 2001 tool loads dependency zones by literal `dir+name+ext` (no CPath) — dependency names must match filesystem case.
-- **Wrong-basin fit warning** — the earlier ~(−0.33, 0.43, −0.84) sun direction was a wrong-basin artifact (2k coincidental inliers). A correct basin announces itself with ~75× more inliers. Sanity-check inlier volume, and pair with an affine-signature comparison (fit `a + w·N` to both ref and own output; matching (slope, ambient) signatures with mismatched directions means wrong D, right model).
-- **Lumel codec skew** — 2001 `unpackLumelBlock` dequantizes with exact `/7` and `/5`; modern uses `>>8` LUT approximations (±1..2 per value). Use the era tables for byte-exact gates (`snowballs_zonel_gate.py` implements them in Python for the corpus tester).
-- **Modify-in-place file layout** — `pipeline_max_rewrite_assets/CMakeLists.txt` mistakenly called `NL_DEFAULT_PROPS(pipeline_max_dump ...)`, generating a duplicate SxS manifest rc → CVT1100 duplicate MANIFEST at link. Fixed (ryzomcore 49eba4e9a); stale `pipeline_max_dump_sxs.rc*` under the rewrite_assets build dir must be deleted by hand after such fixes.
-
-**Residual taxonomy** (nothing parametric left, catalogued for anyone chasing byte-exactness):
-
-- ±1/±2 float tier — the era binary was MSVC6 x87 (80-bit intermediates), the modern build is gcc/SSE; block-codec basin flips amplify single-lumel deltas to whole-4×4 mismatches. A VS2008/Wine x87 build of `zone_lighter_2001` matches gcc/SSE (85.88% vs 85.89% blocks on 3_AK), confirming the tier is era-side MSVC6 codegen and micro-model detail (era tessellation averages `EndPos` across multipatch binds; the analytic-lattice path uses own-patch eval). Chasing this requires emulating MSVC6 codegen and the bind-averaging.
-- Post-lighting asset drift — some zones have shadow casters added to the ig after lighting (6_AN has a 40 m shadow cone from a later object; `|d|>10` drops 2.11%→0.77% with `load_ig=0`).
-- Cross-codec skew on the modern derivation — modern `>>8` LUT vs era exact `/7`, `/5` on both sides.
-- Zone-edge welds.
-
-# 10z-ring. Original Ryzom ring-zone lighting — recovered configs
-
-The r2_* (Ring) continent lighting configs in the leveldesign workspace were improvised during the OSS asset recovery (artist/build files lost with the Nevrax bankruptcy PC sale and the Winch Gate backup drive crash); the r2 ligo elevation heightmap was likewise reverse-approximated, so a source rebuild can't reproduce the original geometry — the only exact path is relight-in-place of the already-built zones. Reference data: `ryzom_setup_644.exe` from the SourceForge ryzom project (2010 commercial client, r2 bnps dated 2006 = original Nevrax Ring builds; installer deleted after extraction, zones+igs kept in scratch). Mainland configs are NOT improvised (recovered from the code CVS per Kaetemi) and stay untouched.
-
-Method: direct reuse of the snowballs kit above (modern-lighter era so no tool resurrection needed), lowercase zone/ig mirrors, `NL3D_ZONE_LIGHTER_DUMP_LUMELS` probe relights for per-lumel normals, seeded iterative-trim lstsq on the identity line with inlier-volume arbitration between candidate basins, then sky-intensity grids scored by exact-lumel percentage (the sharp peak at the true value is the reliable signature; ±3 alone is too flat).
-
-**Recovered configs** (validated by relighting all 2575 ring zonels against the 2006 originals, 0 failures):
-
-| continent | sun_direction | sky_intensity | corpus exact / ±3 |
-|---|---|---|---|
-| r2_desert | `{-0.5, 0, -0.85}` (improvised ✓) | **0.25** (was 0.20) | 79.4% / 90.6% (351 zones) |
-| r2_forest | `{-0.776685, +0.216619, -0.59147}` (✓) | 0.20 ✓ | 77.8% / 89.0% (623) |
-| r2_jungle | same as forest (✓) | 0.20 ✓ | 68.8% / 84.4% (660) |
-| r2_lakes | `{-0.5, 0, -0.85}` (✓) | 0.50 ✓ | 74.2% / 91.5% (550) |
-| r2_roots | `{-0.5, 0, -0.85}` (✓) | **0.25** (was 0.50) | 76.0% / 83.4% (391) |
-
-Every sun fit converges <0.05° onto one of the two mainland literals with decisive inlier volumes (e.g. roots 44.9% vs 0.3% for the wrong basin) — the improvisers guessed all five directions right by borrowing ecosystem-matched mainland values. Sky peaks are sharp (roots: 74.4/77.4/74.4 exact at 0.24/0.25/0.26). Sun camera: penumbra A/B (radius 0/1250/2500/5000/10000 on a low-sun jungle zone) rules out >0.1 rad and can't resolve below 0.05; kept the CVS-recovered mainland production values 5000/50000/π6. sun_center improvised map-bbox values show no edge-of-map shadow displacement — consistent. `r2_desert`/`r2_roots` sky_intensity corrected to 0.25 in the leveldesign workspace (9027698f); forest ecosystem = jungle bank confirmed by the fit quality. Residual taxonomy same as snowballs: cross-era codec skew (era exact /7,/5 vs modern >>8 both ways), shadow-edge sampling, float tier.
+- `snowballs_corpus.py` LIGHT tier (relight all 96 reference zones with `nel/tools/3d/zone_lighter/cfg/snowballs_derived.cfg`, tolerance-compare, gate ±3 ≥ 96%): **91.81% exact / 98.88% ±3, 0 failed, no zone below 90%**.
+- Ring: 2575 zonels relit against the 2006 originals with the leveldesign r2_* configs, **0 failures**.
 
 # 10j-bis. Typed old-style ParamBlock — `CParamBlock` graduates
 
