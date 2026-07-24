@@ -29,7 +29,7 @@ A layer block names, per role: the 3×3 frame (`tx_tl tx_t tx_tr tx_l tx_blank t
 
 Two skin generations exist in the data:
 
-- the **legacy `w_` skin** — the original beveled look the widget sample runs (kept exercised there);
+- the **legacy `w_` skin** — the original beveled look, which the widget sample runs;
 - the shipped **`skin_` set**, which replaced it name-for-name.
 
 They differ structurally in one place: with a rollout list open, the original layout stops the frame below the header and content and lets the open-section pieces (`m_open` rail + ending strip) carry the child list, leaving the right edge genuinely open; the shipped skins instead stretch the full frame over the whole list and patch the right edge with a repeated texture. The layer option `frame_covers_open_list` (default `true` = shipped behavior) selects between them — the sample's `w_` layer blocks set it `false`.

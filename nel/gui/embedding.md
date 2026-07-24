@@ -41,9 +41,9 @@ Main loop each frame: pump the driver's event server, `sendClockTickEvent`, `che
 
 # Input events
 
-Instantiate an `NLGUI::CEventListener` and add it to the driver's event server — it adapts mouse **and keyboard** events into the widget manager. (Keyboard subscription was missing in the extracted listener for years because the client wires its own input path; edit boxes were deaf in standalone apps until 2f6a3f319.)
+Instantiate an `NLGUI::CEventListener` and add it to the driver's event server — it adapts mouse **and keyboard** events into the widget manager.
 
-Under Emscripten the driver feeds the same event server from HTML5 callbacks (`CEmscriptenEventEmitter` in the opengl3/opengles3 driver, since cc374f902): mouse, wheel and keyboard map to the usual NeL events — coordinates normalized against the canvas *CSS* size, so a CSS-scaled canvas just works — and the first touch is mapped to the left mouse button. The listener and pointer-mirroring path described here works unmodified in the browser, including touch drag on mobile.
+Under Emscripten the driver feeds the same event server from HTML5 callbacks (`CEmscriptenEventEmitter` in the opengl3/opengles3 driver): mouse, wheel and keyboard map to the usual NeL events — coordinates normalized against the canvas *CSS* size, so a CSS-scaled canvas just works — and the first touch is mapped to the left mouse button. The listener and pointer-mirroring path described here works unmodified in the browser, including touch drag on mobile.
 
 ## Mouse pointer and buttons
 
@@ -64,7 +64,7 @@ The library and standard interface data invoke these by name; implementations li
 
 | name | minimal implementation |
 |---|---|
-| `proc` | split params on `|`, then `runProcedure(paramList[0], caller, paramList)` — **pass the whole list, name still at [0]**: the engine maps `@0` to `paramList[1]`. Stripping the name shifts every argument and silently breaks every procedure call (this exact bug shipped in the sample for three milestones) |
+| `proc` | split params on `|`, then `runProcedure(paramList[0], caller, paramList)` — **pass the whole list, name still at [0]**: the engine maps `@0` to `paramList[1]`. Stripping the name shifts every argument and silently breaks every procedure call |
 | `lua` | execute params via `CLuaManager`'s state. Without it, `setOnDraw`, `addOnDbChange`, `lua_class` and every `onclick="lua:..."` are dead — the library calls this handler internally |
 | `enter_modal` / `push_modal` / `leave_modal` | `enableModalWindow` / `pushModalWindow` / `popModalWindow` with the `group=` param |
 | `active_menu` | `getParam(params, "menu")` → `enableModalWindow(caller, menu)` |
@@ -94,7 +94,7 @@ CDBGroupComboBox::measureMenu   = "ui:sample:combo_menu";
 
 # Pitfalls checklist
 
-Everything here was learned the hard way; details in the linked pages.
+Details in the linked pages.
 
 - **`container_move_opt` options block missing → crash** in the first layout pass of any container ([options blocks](/interface/xml_structure#options-blocks)).
 - **Fresh database = all zeros → invisible UI**: declare the `UI:SAVE:*ALPHA` entries, mind the inverted `*_ROLLOVER_FACTOR` ([database](/interface/database#the-database)).
@@ -109,4 +109,4 @@ Everything here was learned the hard way; details in the linked pages.
 
 # Dependencies and platforms
 
-`WITH_GUI` requires Lua (5.1 classic; 5.2+ supported) and [ryzom/luabind](https://github.com/ryzom/luabind), plus libxml2 and libpng/jpeg via NLMISC. `CGroupHTML` uses CURL when `WITH_WEB`/curl are present; local pages need none of it. The stack builds for Emscripten/WebGL — cross-compiled deps, curl symbol stubs and the recipe are documented in the [widget sample](./widget_sample#emscripten-webgl-build-m3), which also serves as the wasm reference embedding.
+`WITH_GUI` requires Lua (5.1 classic; 5.2+ supported) and [ryzom/luabind](https://github.com/ryzom/luabind), plus libxml2 and libpng/jpeg via NLMISC. `CGroupHTML` uses CURL when `WITH_WEB`/curl are present; local pages need none of it. The stack builds for Emscripten/WebGL — cross-compiled deps, curl symbol stubs and the recipe are documented in the [widget sample](./widget_sample#emscripten-webgl-build), which also serves as the wasm reference embedding.

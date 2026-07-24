@@ -84,7 +84,7 @@ The showcase's sliders drive gauges purely through the database: slider writes `
 | `menu_r` | — | right-click context menu id |
 | `savable` | `true` | content persisted with the interface config |
 
-> **`enter_loose_focus` defaults to true.** A console/chat-style box that should accept the next line immediately must set `enter_loose_focus="false"` — otherwise every second command silently goes nowhere while the box regains focus. The sample's Lua console was broken exactly this way.
+> **`enter_loose_focus` defaults to true.** A console/chat-style box that should accept the next line immediately must set `enter_loose_focus="false"` — otherwise every second command silently goes nowhere while the box regains focus.
 {.is-warning}
 
 The current content is the reflected property `input_string` — readable and writable from Lua and `<link>` targets, not an XML attribute. `edit_box_decor` is the same widget with eight built-in border textures (`tx_tl` … `tx_r`).

@@ -11,7 +11,7 @@ This section is for anyone building a UI: interface authors, scripters, and prog
 
 ![The nl_sample_gui widget showcase: launcher, views, buttons, sliders, edit boxes, list and tree, menus, tabs, color picker and a contacts rollout, all on the legacy w_ skin](/interface/showcase_overview.png)
 
-Everything on this page tree is verified against the [GUI widget sample](/nel/gui/widget_sample) (`nel/samples/gui/`), a standalone showcase you can run natively or [in the browser](/nel/gui/widget_sample#emscripten-webgl-build-m3). It is the quickest way to experiment: `nl_sample_gui --xml your_file.xml -d your_data_dir` parses extra interface XML on top of the showcase.
+Everything on this page tree is verified against the [GUI widget sample](/nel/gui/widget_sample) (`nel/samples/gui/`), a standalone showcase you can run natively or [in the browser](/nel/gui/widget_sample#emscripten-webgl-build). It is the quickest way to experiment: `nl_sample_gui --xml your_file.xml -d your_data_dir` parses extra interface XML on top of the showcase.
 
 # The mental model
 

@@ -66,11 +66,11 @@ A `<proc>` is a named sequence of handler calls with argument substitution — t
 - `cond="expr"` on an action skips it when the expression is false (evaluation failure runs the action).
 - Procs nest (`handler="proc"` inside a proc), and `<instance>`/`<vector>` are allowed inside `<proc>` to stamp action lists from templates.
 
-> **The `@0` contract.** The procedure runner receives the *whole* split parameter list with the procedure name still at index 0, and maps `@0` to entry 1. If you are implementing the `proc` handler yourself, pass the list through unmodified. An implementation that helpfully strips the name shifts every substitution by one — in the widget sample this silently produced the target `ui:sample::active` and no launcher toggle had ever worked until the Lua console isolated it.
+> **The `@0` contract.** The procedure runner receives the *whole* split parameter list with the procedure name still at index 0, and maps `@0` to entry 1. If you are implementing the `proc` handler yourself, pass the list through unmodified. An implementation that helpfully strips the name shifts every substitution by one and silently breaks every procedure call — the target of `proc_toggle|window` becomes `ui:sample::active` and nothing runs.
 {.is-warning}
 
 # Debugging
 
 - A misspelled handler logs `not found action handler : <name>` — watch the log, the UI stays silent.
 - The `submit_quick_help` forwarding means one warning per click until a sink is registered (see above).
-- From the [Lua console](./lua) you can probe interactively: `runAH(nil, 'set', 'target_property=...|value=...')` — bisecting between a raw `set`, a direct proc call and the wiring found the `@0` bug above in minutes.
+- From the [Lua console](./lua) you can probe interactively: `runAH(nil, 'set', 'target_property=...|value=...')` bisects between a raw handler call, a direct proc call and the surrounding wiring.

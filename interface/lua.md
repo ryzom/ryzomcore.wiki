@@ -67,7 +67,7 @@ The board is a [`<vector>`](./layout#stamping-rows-and-grids-vector) of 81 cell 
 
 ## A REPL over the live tree: the console
 
-The console log is a vector of text views repainted from a history table; the input is a stock edit box with `onenter="lua" params="console.enter()"` and `enter_loose_focus="false"` (the [trap](./controls#edit-boxes)). Evaluation tries `loadstring('return '..line)` first so expressions print their value, then falls back to statement form; `print` is redirected into the log. Because it runs in the same state as every other script, it can poke any running demo live — indispensable for debugging wiring (it found the [proc `@0` bug](./action_handlers#procedures)).
+The console log is a vector of text views repainted from a history table; the input is a stock edit box with `onenter="lua" params="console.enter()"` and `enter_loose_focus="false"` (the [trap](./controls#edit-boxes)). Evaluation tries `loadstring('return '..line)` first so expressions print their value, then falls back to statement form; `print` is redirected into the log. Because it runs in the same state as every other script, it can poke any running demo live — indispensable for debugging wiring.
 
 ## Drag and drop: the inventory pattern
 
