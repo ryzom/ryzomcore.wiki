@@ -5,7 +5,7 @@ published: true
 editor: markdown
 ---
 
-There is no automatic layout engine in the NeL interface: every element pins itself to an anchor and optionally follows a size reference. It is a small model — nine hotspots, an offset, and a fractional size follow — and everything on screen is built from it.
+There is no automatic layout engine in the NeL interface: every element pins itself to an anchor and optionally follows a size reference. It is a small model (nine hotspots, an offset, and a fractional size follow), and everything on screen is built from it.
 
 # The coordinate system
 
@@ -15,7 +15,7 @@ Every element carries two sets of coordinates: the declared `x/y/w/h` (relative,
 
 # Hotspots and posref
 
-Each element has nine hotspots — corners, edge midpoints and center:
+Each element has nine hotspots (corners, edge midpoints, and center):
 
 ```
 TL  TM  TR
@@ -27,7 +27,7 @@ BL  BM  BR
 
 ![Nine text views, each pinned to a different hotspot of the same panel; below, box B chained to box A with posref TR TL](/interface/lay_posref.png)
 
-Reading the pair aloud helps: `posref="TR TL"` = "my top-left on the parent's top-right" — the child hangs off the parent's right edge, tops aligned. This is how rows are chained (each element's posparent is the previous one):
+Reading the pair aloud helps: `posref="TR TL"` = "my top-left on the parent's top-right", so the child hangs off the parent's right edge, tops aligned. This is how rows are chained (each element's posparent is the previous one):
 
 ```xml
 <view type="text" id="a" posref="TL TL" x="12" y="-10" ... />
@@ -63,7 +63,7 @@ A classic full-width row inside a padded window:
 <group id="log" posref="TL TL" x="12" y="-8" sizeref="w" w="-24" h="122"> ... </group>
 ```
 
-> **Text views don't obey `w`.** A `type="text"` view zeroes its `w`/`h` and sizes itself from its content. For multi-line text the wrap width is `min(parent inner width, line_maxw)` — set `line_maxw` for a narrower column; a plain `w` attribute does nothing. `multi_line_maxw_only="true"` makes `line_maxw` absolute.
+> **Text views don't obey `w`.** A `type="text"` view zeroes its `w`/`h` and sizes itself from its content. For multi-line text the wrap width is `min(parent inner width, line_maxw)`; set `line_maxw` for a narrower column, a plain `w` attribute does nothing. `multi_line_maxw_only="true"` makes `line_maxw` absolute.
 {.is-warning}
 
 # Common element attributes
@@ -87,7 +87,7 @@ Groups additionally understand `child_resize_w`/`child_resize_h` (auto-size the 
 
 # Stamping rows and grids: <vector>
 
-`<vector>` clones a template instance N times with `$i` index substitution and automatic position chaining — this is how the showcase builds the Minesweeper board (81 cells), the console log and the inventory grid without 81 hand-written elements:
+`<vector>` clones a template instance N times with `$i` index substitution and automatic position chaining. This is how the showcase builds the Minesweeper board (81 cells), the console log and the inventory grid without 81 hand-written elements:
 
 ```xml
 <vector template="doc_vec_cell" _size="8" _firstindex="0" _firstpos="TL TL"
@@ -96,11 +96,11 @@ Groups additionally understand `child_resize_w`/`child_resize_h` (auto-size the 
 
 ![Eight numbered slots stamped from one template, chained left to right](/interface/lay_vector.png)
 
-- `_size` — clone count; `_firstindex` (default 0) and `_step` (default 1) drive the `$i` values.
-- `$i` is replaced in **every** attribute — ids, template params, positions.
-- `_firstpos` is the first clone's posref; `_nextpos` the posref of every later clone, whose `posparent` is automatically set to the previous clone's id — so `_nextpos="TR TL"` builds a left-to-right row, `"BL TL"` a top-down stack. Both must be present for chaining; `_xfirst`/`_yfirst` override `x`/`y` on the first clone only.
+- `_size` sets the clone count; `_firstindex` (default 0) and `_step` (default 1) drive the `$i` values.
+- `$i` is replaced in **every** attribute: ids, template params, positions.
+- `_firstpos` is the first clone's posref; `_nextpos` the posref of every later clone, whose `posparent` is automatically set to the previous clone's id, so `_nextpos="TR TL"` builds a left-to-right row and `"BL TL"` a top-down stack. Both must be present for chaining; `_xfirst`/`_yfirst` override `x`/`y` on the first clone only.
 - Grids are two (or more) vectors with different `_firstindex` and `_yfirst`, as in the inventory's two bag rows.
 
-Remember the posref reading order — *parent hotspot first*. A left-to-right chain is `TR TL` ("my TL on the previous one's TR"), not `TL TR`.
+Remember the posref reading order: *parent hotspot first*. A left-to-right chain is `TR TL` ("my TL on the previous one's TR"), not `TL TR`.
 
-Templates themselves — declaring one, parameter defaults, `#param` substitution — are covered in [Interface XML structure](./xml_structure#templates-and-instances).
+Templates themselves (declaring one, parameter defaults, `#param` substitution) are covered in [Interface XML structure](./xml_structure#templates-and-instances).

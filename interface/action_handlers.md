@@ -14,7 +14,7 @@ onclick_l="set" params_l="dblink=UI:TEMP:X|value=1"
 onclick_l="proc:proc_toggle|help"                      <!-- combined "ah:params" form -->
 ```
 
-Every event slot is an attribute pair: the handler name and a params string. Params follow the `name=value|name=value` convention — split on `|`, first `=` per segment, keys case-insensitive, whitespace trimmed, no escaping (values cannot contain `|`). A missing param reads as empty. Some handlers instead treat the whole string as one value (`proc`, `lua`, `copy_to_clipboard`, `tree_reset`). Handler names must be lower-case.
+Every event slot is an attribute pair: the handler name and a params string. Params follow the `name=value|name=value` convention: split on `|`, first `=` per segment, keys case-insensitive, whitespace trimmed, no escaping (values cannot contain `|`). A missing param reads as empty. Some handlers instead treat the whole string as one value (`proc`, `lua`, `copy_to_clipboard`, `tree_reset`). Handler names must be lower-case.
 
 A handler receives the **caller control**, so relative targets ("my enclosing window") work; handlers run from Lua or links have a nil/synthetic caller.
 
@@ -36,22 +36,22 @@ Widget-internal (wired automatically; you rarely write these): `tab_select`, the
 
 # Client-convention handlers
 
-These names are used by interface data and even referenced by the library itself, but their implementations live in the game client. A standalone application must register equivalents — the [widget sample](/nel/gui/widget_sample) does, and [Embedding](/nel/gui/embedding#action-handlers) lists the minimal set with code:
+These names are used by interface data and even referenced by the library itself, but their implementations live in the game client. A standalone application must register equivalents; the [widget sample](/nel/gui/widget_sample) does, and [Embedding](/nel/gui/embedding#action-handlers) lists the minimal set with code:
 
 | name | contract |
 |---|---|
-| `proc` | run a procedure — see below for the exact list contract |
+| `proc` | run a procedure; see below for the exact list contract |
 | `lua` | execute the params string as Lua. The library *calls* this name for `setOnDraw` scripts, `addOnDbChange` links and `lua_class` associations, so without it those features are dead |
 | `enter_modal` / `push_modal` / `leave_modal` | `group=<id>` modal management (there is no `pop_modal`; `leave_modal` pops) |
-| `active_menu` | `menu=<id>` — open a menu at the cursor (right-click context menus) |
+| `active_menu` | `menu=<id>`: open a menu at the cursor (right-click context menus) |
 | `browse` / `browse_undo` / `browse_redo` | drive an [HTML group](./html); links emit `browse` with `name=<html group id>\|url=<href>` |
 | `set_keyboard_focus` / `reset_keyboard_focus` | focus an edit box (`target=`, `select_all=`) |
-| `submit_quick_help` | **every AH invocation is forwarded here** (the client's tutorial system listens); unregistered, it warns on every click — register a no-op |
-| `launch_help` | `url=` — invoked by the container help button |
+| `submit_quick_help` | **every AH invocation is forwarded here** (the client's tutorial system listens); unregistered, it warns on every click, so register a no-op |
+| `launch_help` | `url=`: invoked by the container help button |
 
 # Procedures
 
-A `<proc>` is a named sequence of handler calls with argument substitution — the interface's macro facility:
+A `<proc>` is a named sequence of handler calls with argument substitution: the interface's macro facility.
 
 ```xml
 <proc id="proc_toggle">
@@ -66,11 +66,11 @@ A `<proc>` is a named sequence of handler calls with argument substitution — t
 - `cond="expr"` on an action skips it when the expression is false (evaluation failure runs the action).
 - Procs nest (`handler="proc"` inside a proc), and `<instance>`/`<vector>` are allowed inside `<proc>` to stamp action lists from templates.
 
-> **The `@0` contract.** The procedure runner receives the *whole* split parameter list with the procedure name still at index 0, and maps `@0` to entry 1. If you are implementing the `proc` handler yourself, pass the list through unmodified. An implementation that helpfully strips the name shifts every substitution by one and silently breaks every procedure call — the target of `proc_toggle|window` becomes `ui:sample::active` and nothing runs.
+> **The `@0` contract.** The procedure runner receives the *whole* split parameter list with the procedure name still at index 0, and maps `@0` to entry 1. If you are implementing the `proc` handler yourself, pass the list through unmodified. An implementation that helpfully strips the name shifts every substitution by one and silently breaks every procedure call: the target of `proc_toggle|window` becomes `ui:sample::active` and nothing runs.
 {.is-warning}
 
 # Debugging
 
-- A misspelled handler logs `not found action handler : <name>` — watch the log, the UI stays silent.
+- A misspelled handler logs `not found action handler : <name>`; watch the log, the UI stays silent.
 - The `submit_quick_help` forwarding means one warning per click until a sink is registered (see above).
 - From the [Lua console](./lua) you can probe interactively: `runAH(nil, 'set', 'target_property=...|value=...')` bisects between a raw handler call, a direct proc call and the surrounding wiring.
