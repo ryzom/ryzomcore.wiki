@@ -2,7 +2,10 @@
 title: Embedding NeL GUI
 description: What a host application must provide to run NLGUI standalone: bootstrap order, handlers, hooks and pitfalls
 published: true
+date: 2026-07-24T16:27:44.137Z
+tags: 
 editor: markdown
+dateCreated: 2026-07-23T22:41:55.951Z
 ---
 
 NLGUI was extracted from the Ryzom client, and several things the library *expects* are still supplied by the embedding application: conventional action handlers, Lua entry points, the link updater, pointer button state. This page is the complete contract, distilled from building the standalone [widget sample](./widget_sample) (`nel/samples/gui/main.cpp` is the reference implementation; everything below exists there in working form).
