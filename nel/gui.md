@@ -65,4 +65,4 @@ Options-block classes (`<options type=...>`): `layer`, `container_move_opt`, `co
 
 # History
 
-This is the third GUI attempt in NeL's lineage: a retained snowballs-era system, the [CEGUI integration](./cegui), and finally the Ryzom client's interface_v3, which matured for a decade in production before being librarified here. The extraction kept the data formats — Ryzom's interface XML parses unmodified.
+This library is the Ryzom client's interface code, lifted out of the client tree (where it lived under `interface_v3`) and librarified into NeL after a decade of production use. The extraction kept the data formats — Ryzom's interface XML parses unmodified. A community [CEGUI integration](./cegui) is also available as a separate NeL plugin.

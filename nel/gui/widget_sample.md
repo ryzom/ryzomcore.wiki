@@ -8,7 +8,7 @@ editor: markdown
 > This page documents the sample itself. The general interface documentation extracted from this work lives under [Interface](/interface) (authoring: layout, widgets, database, Lua) and [Embedding NeL GUI](./embedding) (the host-application contract).
 {.is-info}
 
-`nl_sample_gui` (`nel/samples/gui/`) is a standalone showcase of the NLGUI widget library. It boots the widget manager, view renderer and interface parser outside the Ryzom client, parses a self-contained interface definition, and renders it with the **legacy `w_` interface skin** — the original beveled reference style whose window frames (`w_header_*`, `w_l0_*`, `w_l1_*`, `w_modal_*`, `w_scroll_l0_*`) were later replaced name-for-name by the shipped `skin_*` set. The sample keeps this otherwise-unused skin exercised and doubles as a minimal reference for embedding NLGUI in any NeL application.
+`nl_sample_gui` (`nel/samples/gui/`) is a standalone showcase of the NLGUI widget library. It boots the widget manager, view renderer and interface parser outside the Ryzom client, parses a self-contained interface definition, and renders it with the **legacy `w_` interface skin** — the older beveled reference style whose window frames (`w_header_*`, `w_l0_*`, `w_l1_*`, `w_modal_*`, `w_scroll_l0_*`) were later replaced name-for-name by the shipped `skin_*` set (non-frame `w_` art — gauges, tab buttons, brick slots and more — still ships alongside). The sample keeps the otherwise-unused frame set exercised and doubles as a minimal reference for embedding NLGUI in any NeL application.
 
 ## Layout
 
