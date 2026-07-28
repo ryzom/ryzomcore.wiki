@@ -5,8 +5,9 @@ Status: working plan (2026-07-28). Companion to `zone_painter_ui_stories.md` and
 
 The first milestone of the patch-editing story is complete and gated. The node/object model
 change is **done**, and with it the multi-file defect that was open when this document was
-first written. Four further pieces landed on top: the display-frame fixes, the model change
-itself, the out-of-range rebuild, and welded-seam propagation.
+first written. Five further pieces landed on top: the display-frame fixes, the model change
+itself, the out-of-range rebuild, welded-seam propagation, and the edge and patch sub-object
+levels.
 
 ---
 
@@ -15,7 +16,8 @@ itself, the out-of-range rebuild, and welded-seam propagation.
 **Mode and levels.** `M` enters patch mode (`CPaintMouseListener::ModePatch`, mode 4). Digits
 `1`–`5` pick the sub-object level, using the legacy plugin's `EP_OBJECT` / `VERTEX` / `EDGE`
 / `PATCH` / `TILE` values from `rpo.h`, so a level means the same thing in the tool as in the
-file it came from. Entering the mode lands on Object level, .
+file it came from. Entering the mode lands on Object level. **Vertex, Edge and
+Patch all select and move**; Tile selects a level and draws the cage only.
 
 The digit row is shared with tile-set selection and only one binding is ever live, because
 `TileSetDigits` is scoped `ZPKS_PAINT` and `SubObjectDigits` is `ZPKS_PATCH`. This is what
@@ -35,11 +37,26 @@ density), snapped to the pixel grid in both size and centre so they cannot shimm
 pixel counts as the camera moves. White is free, **black is bound**, red is selected.
 
 **Selection.** Click selects, Ctrl adds, Alt removes, a click on nothing clears. Identity is
-`(node, vertex)` and the rules on top of it are per-**object** — see Part 4. Patch mode
-intercepts mouse-down ahead of the existing `Button == leftButton` exact-equality test, which
-otherwise drops Ctrl+left and Alt+left — precisely the pair add/remove needs.
+`(node, vertex)` and the rules on top of it are per-**object** — see Part 3.
 
-**Gizmo.** Move gizmo on the selection centroid (counted once per unique vertex), with three
+Edge and Patch levels keep their **own** selection sets (`g_PatchEdgeSel` keyed on the ordered
+corner PAIR, so an edge drawn by two patches is one edge; `g_PatchFaceSel` on `(zone, patch)`)
+and project them onto the vertex set. The level's set is the authority and the projection is
+recomputed from scratch, which is what makes dropping one of two edges that shared a corner
+leave that corner selected. Every rebuild re-applies the weld and alias rules.
+
+Edge picking measures against the DRAWN chain `V → T → T → V`, not the straight line between
+corners — a patch edge with real tangents bows visibly away from it. Patch picking is
+point-in-quad on the projected corners, nearest first.
+
+**The cage is drawn in two passes, plain then selected.** A shared edge is drawn once per
+patch, so a single pass lets the neighbour drawn later paint over the highlight; a selected
+patch came out with two red edges and two blue ones depending on patch order.
+
+Patch mode intercepts mouse-down ahead of the existing `Button == leftButton` exact-equality
+test, which otherwise drops Ctrl+left and Alt+left — precisely the pair add/remove needs.
+
+**Gizmo.** Drawn at every level that moves something. Move gizmo on the selection centroid (counted once per unique vertex), with three
 axes, three plane handles whose inner corners meet on the origin, and an invisible screen
 handle that lights all three. Sized by the **fit-at-rest** model: it holds a world length,
 re-fitted only between interactions, hidden entirely while the view moves. Everything else is
@@ -162,18 +179,18 @@ the write frame drifted apart in the first place.
 **Consequences, all gated in m35:**
 
 - Every node of an editable object is editable. An edit through any of them writes the one
- object, and every node showing it follows through its own transform (`zpGeomVertChanged`
- fans out over the object, not over a zone id).
+  object, and every node showing it follows through its own transform (`zpGeomVertChanged`
+  fans out over the object, not over a zone id).
 - The same edit expressed in each node's own displayed space writes **byte-identical** output,
- including through a 90°-rotated node. This is the strongest form of the claim that the
- per-node transforms are right, and it is why the rotated/mirrored refusal is gone.
+  including through a 90°-rotated node. This is the strongest form of the claim that the
+  per-node transforms are right, and it is why the rotated/mirrored refusal is gone.
 - Prop mode has no display-copy case to exclude: zone properties are appdata on the node
- pointer the nodes share.
+  pointer the nodes share.
 - Selection identity is `(object, vertex)`. One underlying vertex reached through two nodes is
- one selection — selecting it twice would apply the drag to a single storage location twice,
- with two object-space deltas that do not even agree. **Different** vertices of one object
- through different nodes share nothing and stay allowed: authoring an edge from whichever node
- shows it best is the point.
+  one selection — selecting it twice would apply the drag to a single storage location twice,
+  with two object-space deltas that do not even agree. **Different** vertices of one object
+  through different nodes share nothing and stay allowed: authoring an edge from whichever node
+  shows it best is the point.
 
 **Welded seams.** Two zones welded along a shared border are drawn at the same place but are
 separate storage. Selecting a vertex on a seam selects its welded partners, transitively (a
@@ -220,6 +237,19 @@ the baseline byte for byte.
 | m35-5 | an out-of-range move rebuilds the zone **and keeps its tiles** (band mean 0.147 vs 0.198 for authored ground) |
 | m35-6 | a welded seam moves as one point, **and** the same script with `PatchWeldSelect=0` is asserted to tear |
 
+`e2e/m36_patch_sub_object_levels.sh` — the edge and patch levels:
+
+| case | asserts |
+| --- | --- |
+| m36-1 | an edge move writes exactly its two corners, and undo restores them |
+| m36-2 | dropping one of two edges that shared a corner keeps that corner — the projection rule |
+| m36-3 | switching level clears, and a patch move writes exactly its four corners |
+| m36-4 | picking: a click finds a face, an edge-level sweep crosses the cage, a click on nothing clears |
+
+`painter.patchClick` exists for m36-4: a script that calls `selectPatchEdge` proves the
+selection machinery and nothing about whether clicking on an edge finds that edge, and
+`--screenshot` has no pointer.
+
 m35-3 and m35-4 run with `PatchWeldSelect=0`: vertex 5 sits on the seam those two nodes weld
 along, and each test should measure one thing.
 
@@ -235,19 +265,20 @@ interactive session with it set cannot drag normally.
 
 Sequencing note: the model change is done, so the sub-object levels are no longer blocked.
 
-- **Edge / Patch / Tile sub-object levels**: they select a level and draw the cage; they do not
- edit. This is the next feature.
+- **Tile sub-object level**: selects a level and draws the cage; does not edit. Unlike edge and
+  patch it is not a geometry selection at all — the painter already addresses tiles through the
+  paint modes, so what this level should *do* is an open question rather than missing work.
 - **Transform keys and gizmos**: `W`/`E`/`R`. `W` is free; `R` currently means ModeProp,
- which is `ZPKS_ANY`, so a scoped `R` for scale would collide — resolve before binding.
+  which is `ZPKS_ANY`, so a scoped `R` for scale would collide — resolve before binding.
 - **Tier B** (`encodePatchMesh`) for anything topological. Everything so far is Tier A.
 - **Unbind as an explicit op with group semantics**: `BIND_25`/`BIND_75` reference the
- `BIND_50` vertex through `PrimVert`, so unbinding one of a group leaves the siblings
- evaluating against a vertex that is no longer their anchor. Auto-unbind on drag was
- considered and rejected: distance cannot discriminate "dragged off deliberately" from
- "followed along in a multi-selection", the discriminator has to be whether the bind's target
- edge is itself moving, and a silent unbind opens a crack in the surface.
+  `BIND_50` vertex through `PrimVert`, so unbinding one of a group leaves the siblings
+  evaluating against a vertex that is no longer their anchor. Auto-unbind on drag was
+  considered and rejected: distance cannot discriminate "dragged off deliberately" from
+  "followed along in a multi-selection", the discriminator has to be whether the bind's target
+  edge is itself moving, and a silent unbind opens a crack in the surface.
 - **Cursors**: the manifest above `zpSelectMode` lists what is needed; several need art rather
- than code.
+  than code.
 
 **Open design question for the next session.** Welded-seam propagation currently reaches every
 editable partner, which means moving a vertex in one file can dirty another file the artist did
