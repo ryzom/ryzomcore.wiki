@@ -56,8 +56,29 @@ patch came out with two red edges and two blue ones depending on patch order.
 Patch mode intercepts mouse-down ahead of the existing `Button == leftButton` exact-equality
 test, which otherwise drops Ctrl+left and Alt+left — precisely the pair add/remove needs.
 
-**Gizmo.** Drawn at every level that moves something, on the selection centroid (counted once
-per unique vertex), with three axes, three plane handles whose inner corners meet on the
+**Handles.** Tangent handles are selectable and movable. Identity is the PatchMesh `Vecs`
+index (`SPmPatch::Vec[8]`, exactly as `V[4]` indexes `Verts`), so a handle shared by two
+patches along a common edge is one handle. Ownership is derived from the patch table (tangent
+2e belongs to corner e, 2e+1 to corner (e+1)&3) rather than read from `SPmVec::Vert`, which is
+absent on Max 3 files.
+
+Handles are drawn for SELECTED corners only, so the corner selection has to survive picking a
+handle — drop it and the handle vanishes under the click. Both sets are then non-empty, and the
+**handles win**: clicking a handle is the artist saying "this one now", and the vertex stays
+the vertex selected while you drag its handle. With no handle selected the corner is the target
+and its handles ride it, once.
+
+**Transforms.** Move, rotate and scale, on `W`/`E`/`R`. `R` was ModeProp and is now
+SCALE in patch mode, resolved the way the digit row was: ModeProp became `ZPKS_PAINT`, so
+exactly one binding is ever live.
+
+**Pivot.** Five modes — selection centre, world centre, centre of all objects (held DURING an
+interaction, re-fitted after), centre of the selected objects, and a user point placed from the
+scene right-click. Object centres are BOUNDING-BOX centres, not vertex averages: an average is
+pulled towards whichever part is finely tessellated.
+
+**Gizmo.** Drawn at every level that moves something, on the PIVOT (not the selection: the
+artist has to see what the next rotate will turn around before turning it), with three axes, three plane handles whose inner corners meet on the
 origin, and an invisible screen handle that lights all three. Sized by the **fit-at-rest** model: it holds a world length,
 re-fitted only between interactions, hidden entirely while the view moves. Everything else is
 in pixels so arrowheads and pick radii are unaffected by axis foreshortening.
@@ -260,7 +281,13 @@ the baseline byte for byte.
 | m35-3 | two nodes on one object: fan-out through each transform, and both halves of the alias rule |
 | m35-4 | the node used to reach the object does not change the bytes (rot 90 vs the first node) |
 | m35-5 | an out-of-range move rebuilds the zone **and keeps its tiles** (band mean 0.147 vs 0.198 for authored ground) |
-| m35-6 | patch mode builds the zones apart so a seam edit is visible, **and** `ZONE_PAINTER_FORCE_WELD` is the negative control proving the two renders differ; plus a paint → patch → paint round trip proving tiles survive both rebuilds |
+| m35-6 | patch mode builds the zones apart, asserted on the COUNT of cross-zone binds and border vertices dropped; plus a paint → patch → paint round trip proving tiles survive both rebuilds |
+
+A render comparison used to stand where that count is, and it was **unsound**, not merely
+fragile: in the welded build the shared `CTessVertex` ends up holding whichever patch refreshed
+last, so how visible the alias is depends on refresh order rather than on whether the weld is
+there. It passed and failed on ordering. Worth remembering as a shape — a pixel diff that
+happens to correlate with the thing you mean is not a test of it.
 
 `e2e/m36_patch_sub_object_levels.sh` — the edge and patch levels:
 
@@ -274,6 +301,17 @@ the baseline byte for byte.
 `painter.patchClick` exists for m36-4: a script that calls `selectPatchEdge` proves the
 selection machinery and nothing about whether clicking on an edge finds that edge, and
 `--screenshot` has no pointer.
+
+`e2e/m37_patch_tangent_handles.sh` — handles: the interaction rule (a handle move leaves its
+corner), the ride rule (a corner move takes its handles exactly once), and bytes on all three
+write targets. The delta path matters most: it proves the vec half of the mapper payload starts
+at `8 + vertCount*32`, since the second count word is not padding.
+
+`e2e/m38_pivot_modes.sh` — the five pivot modes, in a session where all three "centre" answers
+differ, plus the gizmo following the pivot.
+
+`e2e/m39_rotate_scale.sh` — rotate and scale against hand-computed positions, that the pivot
+decides the result, and that the arbitrary-axis form agrees with the enumerated one.
 
 Dev hooks, alongside the existing `ZONE_PAINTER_ZOOM_EXTENTS`:
 `ZONE_PAINTER_GIZMO_HOVER=<handle>` forces a handle hot, `ZONE_PAINTER_GIZMO_DRAG="h:x,y,z"`
@@ -290,8 +328,6 @@ Sequencing note: the model change is done, so the sub-object levels are no longe
 - **Tile sub-object level**: selects a level and draws the cage; does not edit. Unlike edge and
   patch it is not a geometry selection at all — the painter already addresses tiles through the
   paint modes, so what this level should *do* is an open question rather than missing work.
-- **Transform keys and gizmos**: `W`/`E`/`R`. `W` is free; `R` currently means ModeProp,
-  which is `ZPKS_ANY`, so a scoped `R` for scale would collide — resolve before binding.
 - **Tier B** (`encodePatchMesh`) for anything topological. Everything so far is Tier A.
 - **Unbind as an explicit op with group semantics**: `BIND_25`/`BIND_75` reference the
   `BIND_50` vertex through `PrimVert`, so unbinding one of a group leaves the siblings
