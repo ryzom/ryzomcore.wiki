@@ -56,8 +56,8 @@ patch came out with two red edges and two blue ones depending on patch order.
 Patch mode intercepts mouse-down ahead of the existing `Button == leftButton` exact-equality
 test, which otherwise drops Ctrl+left and Alt+left — precisely the pair add/remove needs.
 
-**Gizmo.** Drawn at every level that moves something. Move gizmo on the selection centroid (counted once per unique vertex), with three
-axes, three plane handles whose inner corners meet on the origin, and an invisible screen
+**Gizmo.** Drawn at every level that moves something, on the selection centroid (counted once
+per unique vertex), with three axes, three plane handles whose inner corners meet on the origin, and an invisible screen
 handle that lights all three. Sized by the **fit-at-rest** model: it holds a world length,
 re-fitted only between interactions, hidden entirely while the view moves. Everything else is
 in pixels so arrowheads and pick radii are unaffected by axis foreshortening.
