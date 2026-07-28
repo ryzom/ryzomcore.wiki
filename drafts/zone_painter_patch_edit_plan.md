@@ -87,6 +87,28 @@ in pixels so arrowheads and pick radii are unaffected by axis foreshortening.
 the live landscape follows without a rebuild — except past the packed range, where the zone is
 rebuilt (Part 3).
 
+**Review pass (2026-07-28), input path.** A full review of the story found four interactive
+defects the gates structurally cannot see — `painter.patchClick` and the dev drag hooks bypass
+the mouse listener, which is exactly where all four lived:
+
+- The viewer's mouse-down still gated patch-mode clicks on `SubVertex`, so the edge and patch
+  levels could neither select nor grab the gizmo with a real mouse. The dispatch now covers
+  the same three levels the gizmo draw does. **Watch for this shape**: a scripted-input gate
+  proves the machinery behind the input, never the input dispatch itself.
+- A gizmo drag now captures the pointer: `guiWantsMouse()` used to swallow the move and the
+  release when the pointer crossed a toolbar mid-drag, freezing the drag and leaving it armed
+  after the button went up.
+- A Ctrl or Alt click that misses keeps the selection (usual behaviour); only a plain click on
+  nothing clears.
+- The gizmo stays on the pivot during a scale drag — `s_DragDelta` is set by scale too (the
+  raw plane-hit delta the factor derives from), and only a MOVE rides the drag now.
+
+Plus one recorder gap: the preamble now snapshots the tangent selection after the corner
+snapshot. And the code moved: patch edit lives in `patch_edit_ops.cpp` (state and
+operations) and `patch_edit_ui.cpp` (drawing and picking), sharing the drag state through
+`patch_edit_internal.h` — `script_and_ui.cpp` had grown to 4.6k lines, past the 2.5k-per-TU
+refactor rule. Split verified lossless; full battery green both before and after.
+
 ---
 
 # Part 2 — Invariants discovered, not to be re-derived
