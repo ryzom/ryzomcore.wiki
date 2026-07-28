@@ -144,8 +144,12 @@ two. Checking at 32760 declines zones nobody edited.
 **A zone rebuild must take its data from the LIVE zone, not from the display cage.**
 `pz.Patches` carries the geometry, but its tile records are the ones assembly loaded: every
 tile, colour and lumel painted since lives in the landscape zone and the pristine carrier. So
-`CZone::retrieve` the live zone whole and replace only the Bézier. Building from the cage gets
-the geometry right and reverts the terrain.
+`CZone::retrieve` the live zone whole and replace only what is changing. Building from the cage
+gets the geometry right and reverts the terrain — a trap walked into twice, once by the
+out-of-range rebuild and again by the mode-switch rebuild, which is why both now go through one
+`zpLiveZoneInfo`. The **bind** data cannot come from the retrieve either: that reflects how the
+zone is built right now, so unwelded → welded would find the cross-zone binds already gone. It
+comes from the paint zone, filtered by the weld state.
 
 **Byte identity is measured against the `--null-edit` output**, never the source `.max` — the
 OLE container is rewritten on any save. Sessions must run `--no-hint-stamp --no-thumbnail` or
@@ -192,14 +196,35 @@ the write frame drifted apart in the first place.
   through different nodes share nothing and stay allowed: authoring an edge from whichever node
   shows it best is the point.
 
-**Welded seams.** Two zones welded along a shared border are drawn at the same place but are
-separate storage. Selecting a vertex on a seam selects its welded partners, transitively (a
-corner where four zones meet is one point however it is reached). At **selection** time, not at
-the commit: the markers, the gizmo centroid and the live preview all follow the selection, so
-the artist sees what will move; commit-time propagation would draw a seam tearing open and heal
-it on release. Read-only partners are counted and skipped — their files cannot be written, so
-that seam genuinely does open and the status line says so. `PatchWeldSelect` in the vars cfg
-turns it off; on by default.
+**Welds belong to painting, not to editing.** `weldPaintZones` derives cross-zone binds and
+border vertices at load by scanning for coincident edges, so tile transitions can cross a
+border and `checkSeams` can find one. `CZone::compile` then does not merely *bind* welded
+zones, it **aliases** their corners —
+
+```cpp
+BaseVertices[cur] = zone->getBaseVertex(vertto);      // zone.cpp:551
+```
+
+— so the two sides of a seam become one `CTessVertex`. A patch edit that breaks the seam is
+therefore structurally invisible: there is one vertex there, holding whichever position was
+written last, and the render shows a continuous surface that neither `.max` describes. Measured
+on a welded seam, moving one side 40 units drags the neighbour's corner up with it.
+
+So **patch mode rebuilds the landscape with cross-zone binds and border vertices stripped**,
+and the seam is left to show. Only CROSS-zone binds go; a zone stays bound to itself or its
+interior falls apart too. The paint-zone data is untouched either way — `paint_core` reads
+`BindEdges` straight from it — so a mode switch is a landscape rebuild, not a reload, and the
+paint core is **not** re-initialised: it holds no `CZone` pointers (every access is
+`m_Landscape->getZone(id)`), so carriers, dirty flags and undo survive.
+
+Seam propagation went with it. Beyond being unnecessary once the seam is visible, propagating
+across a session's welds made the same edit mean different things depending on which files
+happened to be open — and for ligo bricks the border profile is a contract across every brick
+sharing that edge type, not a pairwise fact about the two that are loaded.
+
+No T-junction cracks appear along an unedited seam: the welded/unwelded difference on an
+unedited session is 0.4% of pixels, scattered shading noise from independent corner smoothing,
+not geometry.
 
 **Out of range.** A move past the zone's packed bounds rebuilds the zone, which recomputes
 `PatchBias`/`PatchScale`. Commit path only — during a drag the preview lives in a temporary
@@ -235,7 +260,7 @@ the baseline byte for byte.
 | m35-3 | two nodes on one object: fan-out through each transform, and both halves of the alias rule |
 | m35-4 | the node used to reach the object does not change the bytes (rot 90 vs the first node) |
 | m35-5 | an out-of-range move rebuilds the zone **and keeps its tiles** (band mean 0.147 vs 0.198 for authored ground) |
-| m35-6 | a welded seam moves as one point, **and** the same script with `PatchWeldSelect=0` is asserted to tear |
+| m35-6 | patch mode builds the zones apart so a seam edit is visible, **and** `ZONE_PAINTER_FORCE_WELD` is the negative control proving the two renders differ; plus a paint → patch → paint round trip proving tiles survive both rebuilds |
 
 `e2e/m36_patch_sub_object_levels.sh` — the edge and patch levels:
 
@@ -249,9 +274,6 @@ the baseline byte for byte.
 `painter.patchClick` exists for m36-4: a script that calls `selectPatchEdge` proves the
 selection machinery and nothing about whether clicking on an edge finds that edge, and
 `--screenshot` has no pointer.
-
-m35-3 and m35-4 run with `PatchWeldSelect=0`: vertex 5 sits on the seam those two nodes weld
-along, and each test should measure one thing.
 
 Dev hooks, alongside the existing `ZONE_PAINTER_ZOOM_EXTENTS`:
 `ZONE_PAINTER_GIZMO_HOVER=<handle>` forces a handle hot, `ZONE_PAINTER_GIZMO_DRAG="h:x,y,z"`
@@ -280,9 +302,6 @@ Sequencing note: the model change is done, so the sub-object levels are no longe
 - **Cursors**: the manifest above `zpSelectMode` lists what is needed; several need art rather
   than code.
 
-**Open design question for the next session.** Welded-seam propagation currently reaches every
-editable partner, which means moving a vertex in one file can dirty another file the artist did
-not select. That is the only behaviour that keeps the exported zones agreeing, and it is
-visible (the partners' markers turn red before the move) and switchable, but whether the
-default should be per-session, per-file, or prompted is a workflow call rather than a
-correctness one.
+**Cross-file seams are now the artist's job, deliberately.** With the zones drawn apart, an edit
+that breaks a border shows as a gap and both sides can be selected and moved together — every
+file's nodes are editable and selection is per-node. Nothing propagates on its own.
