@@ -104,7 +104,17 @@ the mouse listener, which is exactly where all four lived:
   raw plane-hit delta the factor derives from), and only a MOVE rides the drag now.
 
 Plus one recorder gap: the preamble now snapshots the tangent selection after the corner
-snapshot. And the code moved: patch edit lives in `patch_edit_ops.cpp` (state and
+snapshot.
+
+**Drag cancel (same day).** right-click-while-dragging now cancels the transform, and
+ESC cancels it ahead of the board-close/quit chain (before this, ESC mid-drag quit the tool
+out from under the drag). Cancelling drops the drag state and pushes the untouched cage back
+over the live-update preview; no core op ran, so undo, dirty flags and the recorder see
+nothing. Finding it exposed a second dead branch of the same shape as the dispatch bug: the
+right-click scene-menu handler sat BELOW the patch block's unconditional return, so the scene
+context menu had never been reachable from a real right-click either — it now lives inside
+the block, cancel first, menu otherwise. The pointer capture also covers mouse-down while a
+drag is live, so the cancelling right click lands wherever the pointer is. And the code moved: patch edit lives in `patch_edit_ops.cpp` (state and
 operations) and `patch_edit_ui.cpp` (drawing and picking), sharing the drag state through
 `patch_edit_internal.h` — `script_and_ui.cpp` had grown to 4.6k lines, past the 2.5k-per-TU
 refactor rule. Split verified lossless; full battery green both before and after.
