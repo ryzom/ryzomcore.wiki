@@ -1,20 +1,21 @@
-# Zone painter — patch editing: state, defects, and the node/object model
+# Zone painter — patch editing: state, invariants, and the node/object model
 
 Status: working plan (2026-07-28). Companion to `zone_painter_ui_stories.md` and
-`pipeline_max_design.md` §14-paint. Written as a resume point: the first milestone of the
-patch-editing story is complete and gated, one defect is open, and the next piece of work is
-a model change rather than a feature.
+`pipeline_max_design.md` §14-paint. Written as a resume point.
+
+The first milestone of the patch-editing story is complete and gated. The node/object model
+change is **done**, and with it the multi-file defect that was open when this document was
+first written. Four further pieces landed on top: the display-frame fixes, the model change
+itself, the out-of-range rebuild, and welded-seam propagation.
 
 ---
 
 # Part 1 — What is shipped
 
-Patch editing is reachable, does real work, and is byte-gated end to end.
-
 **Mode and levels.** `M` enters patch mode (`CPaintMouseListener::ModePatch`, mode 4). Digits
 `1`–`5` pick the sub-object level, using the legacy plugin's `EP_OBJECT` / `VERTEX` / `EDGE`
 / `PATCH` / `TILE` values from `rpo.h`, so a level means the same thing in the tool as in the
-file it came from. Entering the mode lands on Object level.
+file it came from. Entering the mode lands on Object level, .
 
 The digit row is shared with tile-set selection and only one binding is ever live, because
 `TileSetDigits` is scoped `ZPKS_PAINT` and `SubObjectDigits` is `ZPKS_PATCH`. This is what
@@ -27,18 +28,16 @@ is not an edit, and writing it would dirty every file the artist opened.
 **Cage and markers.** The control cage draws from the display `CPatchInfo`, not from the
 evaluated `SPatchMesh`: that data is already world space and already carries a shared-corner
 identity in `BaseVertices[]`, which is NeL's own per-zone vertex index. A corner touched by
-four patches is one vertex, one marker, one selection entry. Nothing about the `.max` write
-target is needed to draw, and keeping those apart is what let display land before the write
-path existed.
+four patches is one vertex, one marker, one selection entry.
 
 Vertex markers are small solid squares (solid squares; crosses read as hatching at cage
 density), snapped to the pixel grid in both size and centre so they cannot shimmer between
 pixel counts as the camera moves. White is free, **black is bound**, red is selected.
 
 **Selection.** Click selects, Ctrl adds, Alt removes, a click on nothing clears. Identity is
-`(zone id, BaseVertices index)`. Patch mode intercepts mouse-down ahead of the existing
-`Button == leftButton` exact-equality test, which otherwise drops Ctrl+left and Alt+left —
-precisely the pair add/remove needs.
+`(node, vertex)` and the rules on top of it are per-**object** — see Part 4. Patch mode
+intercepts mouse-down ahead of the existing `Button == leftButton` exact-equality test, which
+otherwise drops Ctrl+left and Alt+left — precisely the pair add/remove needs.
 
 **Gizmo.** Move gizmo on the selection centroid (counted once per unique vertex), with three
 axes, three plane handles whose inner corners meet on the origin, and an invisible screen
@@ -47,7 +46,8 @@ re-fitted only between interactions, hidden entirely while the view moves. Every
 in pixels so arrowheads and pick radii are unaffected by axis foreshortening.
 
 **Move and write.** Dragging commits through the geometry write-target policy, with undo, and
-the live landscape follows without a rebuild.
+the live landscape follows without a rebuild — except past the packed range, where the zone is
+rebuilt (Part 3).
 
 ---
 
@@ -62,27 +62,29 @@ camera by hand and emits 2D lines, exactly as `zpDrawZoneOutline` already did. A
 after — the world-space version compiles fine and draws nothing.
 
 **There are two render paths**, the interactive loop and `--screenshot`, each with its own
-overlay pass. The prop outline was already duplicated across both. Anything new goes in one
-helper both call.
+overlay pass. Anything new goes in one helper both call.
 
 **Bound vertices are derived, not authored.** `RPatchMesh::UpdateBindingPos` recomputes
 `BIND_25`, `BIND_50`, `BIND_75` **and** `BIND_SINGLE` alike by interpolating the target edge's
 Bézier, so the test is `Binded`, not the bind type. Keying on "not BIND_SINGLE" shows nothing
 at all on real data: `zonematerial-bassin-ilot_croix` has 94 bound vertices and every one is a
 single. A bound vertex must never accept a move — it is recomputed on load, so the write
-could not survive a round trip. `patch_eval.h` replicates this evaluation, so the tool and Max
-agree and a bound vertex visibly does not move.
+could not survive a round trip.
 
-**The geometry write target is not the tile carrier.** A tile record lives in the RPO; a
-vertex position lives in the PatchMesh and may not be the authoritative copy of itself. Per
-output vertex of the **topmost** edit-patch modifier (its output is displayed, so the policy
-is local to it and never recurses):
+**The geometry write target is not the tile carrier**, and **what it stores is not the same
+quantity in every case**. Per output vertex of the **topmost** edit-patch modifier (its output
+is displayed, so the policy is local to it and never recurses):
 
-| case | write |
-| --- | --- |
-| mapper record with `Vert >= 0` | the record's `Delta` (0x1130) |
-| unmapped | the stored `0x1140` position |
-| no modifier stack | the base RklPatch PatchMesh position |
+| case | write | holds |
+| --- | --- | --- |
+| mapper record with `Vert >= 0` | the record's `Delta` (0x1130) | a **delta** from its `Original` |
+| unmapped | the stored `0x1140` position | an absolute object position |
+| no modifier stack | the base RklPatch PatchMesh position | an absolute object position |
+
+That last column is load-bearing and cost a real bug: a display update that read the stored
+value as a position dropped mapper-path vertices at roughly the node origin, with byte-perfect
+file output. **The geom-changed callback therefore carries the object-space DELTA**, which is
+well defined for every target; undo passes the difference of its two stored values.
 
 All three are 12-byte in-place overwrites; the mapper record is a flat 32-byte stride
 (`OriginalStored, Vert, Original[3], Delta[3]`), so its `Delta` has a computable offset. No
@@ -90,9 +92,16 @@ chunk resizes, no re-encode — an untouched file stays byte-identical. **Tier A
 path.**
 
 Survey, 40 lacustre ligo files / 72 zone nodes: 67 modifier slots all carrying a `0x1140`; 46
-nodes with a mapper; 2752 mapped vertices; **26 nodes with no modifier stack at all**. Stacks
-go deep — `transition-fond-bassin` has 16 slots, 3 with mappers. Neither the mapper path nor
-the base path is an edge case.
+nodes with a mapper; 2752 mapped vertices; **26 nodes with no modifier stack at all**. Neither
+the mapper path nor the base path is an edge case.
+
+**`ObjectTM` is not the display frame.** It is the frame the FILE authored, which is the
+display frame only for a node sitting at the board origin untransformed. `SPaintZone::DisplayTM`
+is the full object → displayed-world transform and is what any recomputation must use; the
+three routines that move display geometry (`translateZonesXY`, `cloneInstanceZone`,
+`placeContextRange`) each compose onto it. `instanceDisplayTM` derives its matrix by SAMPLING
+`transformInstanceXY` rather than restating the rotation table, so the matrix and the vertices
+cannot drift apart.
 
 **Geometry dirtiness needs its own flag.** `isZoneDirty` re-encodes the RPO pristine copy; a
 vertex move writes the PatchMesh or a mapper delta, which no RPO encode can see. Without
@@ -102,30 +111,93 @@ vertex move writes the PatchMesh or a mapper delta, which no RPO encode can see.
 a working-set rebuild — and re-running the policy is the only way to be sure undo cannot drift
 from the forward path. A whole selection lands as one stroke.
 
-**Live surface updates need no rebuild.** `CZone::refreshTesselationGeometry` re-derives every
-tessellation vertex from `computeVertex`, which evaluates the patch Bézier, so writing control
-points and refreshing is the whole mechanism — the same door tile painting uses via
-`applyChanges`. A rebuild would clear undo. Bind neighbours must be refreshed with the moved
-patches or the surface cracks along the seam.
+**Live surface updates need no rebuild** *in range*. `CZone::refreshTesselationGeometry`
+re-derives every tessellation vertex from `computeVertex`, so writing control points and
+refreshing is the whole mechanism. Bind neighbours must be refreshed with the moved patches or
+the surface cracks along the seam.
 
 **Control points are 16-bit fixed point** (`CVector3s`) around `PatchBias`/`PatchScale`, one
 LSB per `PatchScale` — a few millimetres on a normal zone. The live surface therefore sits on
-a coarser lattice than the `.max`, which keeps full float precision. Display-only, but real.
-The range check belongs to `CZone::setPatchGeometry` and must test what `pack()` can
-**represent** (`sint16`), not the 32760 `computeBBScaleBias` divides by: the bbox is sized from
-vertices plus a noise margin while tangents may lie outside that hull, so corpus control
-points legitimately sit between the two. Checking at 32760 declines zones nobody edited.
+a coarser lattice than the `.max`, which keeps full float precision. The range check belongs to
+`CZone::setPatchGeometry` and must test what `pack()` can **represent** (`sint16`), not the
+32760 `computeBBScaleBias` divides by: the bbox is sized from vertices plus a noise margin
+while tangents may lie outside that hull, so corpus control points legitimately sit between the
+two. Checking at 32760 declines zones nobody edited.
+
+**A zone rebuild must take its data from the LIVE zone, not from the display cage.**
+`pz.Patches` carries the geometry, but its tile records are the ones assembly loaded: every
+tile, colour and lumel painted since lives in the landscape zone and the pristine carrier. So
+`CZone::retrieve` the live zone whole and replace only the Bézier. Building from the cage gets
+the geometry right and reverts the terrain.
 
 **Byte identity is measured against the `--null-edit` output**, never the source `.max` — the
-OLE container is rewritten on any save. This is how M31 measures cross-path identity, and
-sessions must run `--no-hint-stamp --no-thumbnail` or hint/thumbnail bytes drown the signal.
+OLE container is rewritten on any save. Sessions must run `--no-hint-stamp --no-thumbnail` or
+hint/thumbnail bytes drown the signal.
+
+**A byte gate cannot see the display.** Both frame bugs above wrote perfect bytes. Display
+correctness is gated through `painter.patchVertexPos`, which returns the world position the
+marker is drawn at.
 
 ---
 
-# Part 3 — Gates
+# Part 3 — The model: nodes and objects
 
-`e2e/m34_patch_move_byte_gates.sh`, three files chosen so all three write targets are covered
-and none can pass by luck (the gate asserts which target the log reports):
+There is no "primary" node and no second-class "instance". An `SPaintZone` is a **node**: an
+object plus a transform. Several nodes may carry the same `Node` pointer, and that pointer *is*
+the object — one storage, one paint carrier, one set of vertices.
+
+Three explicit per-node facts, none of them an id comparison:
+
+| field | means |
+| --- | --- |
+| `Editable` | the object may be written through this node (a property of the **object**) |
+| `InFile` | the `.max` holds this node; session-added ones are never saved back |
+| `DisplayTM` | object → where this node is drawn |
+
+`kInstanceZoneIdBase` survives **only** as an id allocator: session-added nodes take landscape
+ids from 10000, above the per-file bases (`index * 1000`), which is what caps a session at ten
+open files. Comparing a zone id against it to decide anything else is how the display frame and
+the write frame drifted apart in the first place.
+
+**Consequences, all gated in m35:**
+
+- Every node of an editable object is editable. An edit through any of them writes the one
+ object, and every node showing it follows through its own transform (`zpGeomVertChanged`
+ fans out over the object, not over a zone id).
+- The same edit expressed in each node's own displayed space writes **byte-identical** output,
+ including through a 90°-rotated node. This is the strongest form of the claim that the
+ per-node transforms are right, and it is why the rotated/mirrored refusal is gone.
+- Prop mode has no display-copy case to exclude: zone properties are appdata on the node
+ pointer the nodes share.
+- Selection identity is `(object, vertex)`. One underlying vertex reached through two nodes is
+ one selection — selecting it twice would apply the drag to a single storage location twice,
+ with two object-space deltas that do not even agree. **Different** vertices of one object
+ through different nodes share nothing and stay allowed: authoring an edge from whichever node
+ shows it best is the point.
+
+**Welded seams.** Two zones welded along a shared border are drawn at the same place but are
+separate storage. Selecting a vertex on a seam selects its welded partners, transitively (a
+corner where four zones meet is one point however it is reached). At **selection** time, not at
+the commit: the markers, the gizmo centroid and the live preview all follow the selection, so
+the artist sees what will move; commit-time propagation would draw a seam tearing open and heal
+it on release. Read-only partners are counted and skipped — their files cannot be written, so
+that seam genuinely does open and the status line says so. `PatchWeldSelect` in the vars cfg
+turns it off; on by default.
+
+**Out of range.** A move past the zone's packed bounds rebuilds the zone, which recomputes
+`PatchBias`/`PatchScale`. Commit path only — during a drag the preview lives in a temporary
+cage while the display patches still hold the un-moved shape, so a rebuild would faithfully
+rebuild the OLD geometry and pay for it every frame. The surface lags past the boundary until
+release. Seam neighbours are collected **before** the `removeZone` that unbinds them, and the
+rebuilt zone's own patches are dropped from the refresh set since the pointers gathered for it
+die with it.
+
+---
+
+# Part 4 — Gates
+
+`e2e/m34_patch_move_byte_gates.sh` — the `.max` bytes. Three files chosen so all three write
+targets are covered and none can pass by luck (the gate asserts which target the log reports):
 
 | file | target |
 | --- | --- |
@@ -137,6 +209,20 @@ Each asserts: patch mode entered with nothing moved is byte-identical to the bas
 vertex moved 1.5 along Z changes exactly 2 bytes; two vertices moved then one undo returns to
 the baseline byte for byte.
 
+`e2e/m35_patch_display_frame_gates.sh` — everything a byte gate cannot see:
+
+| case | asserts |
+| --- | --- |
+| m35-1 | all three write targets: the cage follows the edit, undo restores it, the live push accepts |
+| m35-2 | a second editable file placed one board cell away edits in the frame it is drawn in |
+| m35-3 | two nodes on one object: fan-out through each transform, and both halves of the alias rule |
+| m35-4 | the node used to reach the object does not change the bytes (rot 90 vs the first node) |
+| m35-5 | an out-of-range move rebuilds the zone **and keeps its tiles** (band mean 0.147 vs 0.198 for authored ground) |
+| m35-6 | a welded seam moves as one point, **and** the same script with `PatchWeldSelect=0` is asserted to tear |
+
+m35-3 and m35-4 run with `PatchWeldSelect=0`: vertex 5 sits on the seam those two nodes weld
+along, and each test should measure one thing.
+
 Dev hooks, alongside the existing `ZONE_PAINTER_ZOOM_EXTENTS`:
 `ZONE_PAINTER_GIZMO_HOVER=<handle>` forces a handle hot, `ZONE_PAINTER_GIZMO_DRAG="h:x,y,z"`
 forces a live drag. A `--screenshot` run has no pointer, so without these the hover and drag
@@ -145,96 +231,27 @@ interactive session with it set cannot drag normally.
 
 ---
 
-# Part 4 — Open defect
+# Part 5 — Backlog
 
-**Multi-file live surface push is refused.** On a working set with more than one editable
-file, `zpPatchPushLive` hands `CZone::setPatchGeometry` control points far outside the target
-zone's packed range and the refresh declines. Reported, never written wrong. The **file write
-is unaffected and gated**; single-file sessions are unaffected.
+Sequencing note: the model change is done, so the sub-object levels are no longer blocked.
 
-Evidence gathered, so the next pass need not repeat it:
-
-- Observed on zone 1000, patch 4: tangent `T[1]` at 69026 against a limit of 32767 — about
-  170 world units from the centre of a zone whose radius is 81.
-- `V[0]` of the *same patch* is comfortably inside (19414 / −32356 / 0). So this is not a
-  marginal boundary case.
-- `buildDisplayZone` calls `zone.build(pz.ZoneId, pz.Patches, …)`, so zone id and patch order
-  do correspond by construction, and the wrong-zone-id hypothesis is eliminated.
-- A Bézier tangent cannot legitimately sit that far from its own vertex, so the patch data at
-  that index is inconsistent — pointing at the weld pass (`weldPaintZones` runs before build)
-  or at `g_PaintCtx.Zones` not being the vector the landscape was built from.
-
-Both remaining hypotheses are cheap to test: dump `pz.Patches[4]` for zone 1000 immediately
-after `weldPaintZones` and again at push time, and compare identity of the vector.
-
-Note this defect may simply dissolve under Part 5 — it is a display-zone versus landscape-zone
-correspondence problem, which is exactly the confusion the model change removes.
-
----
-
-# Part 5 — Next: nodes and objects, no "primary" and no "instance"
-
-**The change.** Today "instance" is encoded as an *id range*: `ZoneId >= kInstanceZoneIdBase`
-(10000), produced by `cloneInstanceZone` copying the whole `SPaintZone` and transforming its
-display geometry. That gives three problems at once. The copy carries its source's `ObjectTM`
-unchanged, so an instance cannot do a world→object conversion and geometry refuses it
-outright. "Editable" is decided by an integer comparison rather than by a property of the
-thing being edited. And the display and the storage disagree about what a zone is.
-
-The target model is the usual node/object split: **objects, and nodes that reference them with a transform.**
-Several nodes may reference one object; editing the object changes every node showing it.
-
-**This shape already exists in the tool for tiles.** The paint carrier is keyed by RPO pointer
-and `setTile` fans out to every zone sharing it, remapping through each zone's `transformDesc`.
-The zone *list* simply does not use the same shape.
-
-**Work items.**
-
-1. `SPaintZone` becomes a node: its own correctly-computed `ObjectTM`, its own display
-   transform (`Rotate`/`Symmetry`), and a reference to a shared object/carrier. `ZoneId`
-   becomes nothing but a landscape id.
-2. Retire `kInstanceZoneIdBase`. 15 references across `session_ops.cpp`, `board_session.cpp`,
-   `script_and_ui.cpp`, `zp_state.h`, `main.cpp`, `scene_paint.cpp` — but they do not all mean
-   the same thing (some mean "is editable", some "is a display copy", some "skip on save"), so
-   this is a careful refactor, not a mechanical one. Classify each before touching any.
-3. "Editable" becomes a property of the **object**, not of an id range.
-4. Selection identity becomes **(object, vertex)**. The alias guard added in `a7b367942`
-   already implements exactly this rule keyed on `Node`; it should key on the carrier instead,
-   which is strictly more correct since two distinct nodes could share one object.
-5. Geometry fan-out follows the tile carrier pattern: one write, every node showing that
-   object refreshed through its own transform. `zpGeomVertChanged` currently matches on zone
-   id and would leave sibling nodes stale.
-6. Drop the rotated/mirrored refusal in `zpApplyPatchMove` — with a correct per-node
-   `ObjectTM` the inverse is right by construction.
-
-**Why the selection rule matters.** Selecting one underlying vertex through two nodes of the
-same object would apply the drag twice to a single storage location, and since each node has
-its own transform the two object-space deltas would not even agree. There is no correct answer,
-so the add is refused. **Different** vertices of the same object through different nodes share
-nothing and stay allowed — authoring an edge from whichever node shows it best is the point,
-and is why the guard is per-vertex rather than per-object.
-
-**Sequencing.** Do this before adding the Edge / Patch / Tile sub-object levels, which would
-otherwise be written against the model that is about to change.
-
----
-
-# Part 6 — Feature backlog, after Part 5
-
-- **Out-of-range moves**: currently reported, not handled. A move past the zone's packed
-  bounds needs a per-zone rebuild to recompute `PatchBias`/`PatchScale`.
 - **Edge / Patch / Tile sub-object levels**: they select a level and draw the cage; they do not
-  edit.
+ edit. This is the next feature.
 - **Transform keys and gizmos**: `W`/`E`/`R`. `W` is free; `R` currently means ModeProp,
-  which is `ZPKS_ANY`, so a scoped `R` for scale would collide — resolve before binding.
+ which is `ZPKS_ANY`, so a scoped `R` for scale would collide — resolve before binding.
 - **Tier B** (`encodePatchMesh`) for anything topological. Everything so far is Tier A.
-- **Weld groups and cross-file seams**: a moved vertex on a shared border must move its welded
-  partners, or the seam opens. Untouched so far.
 - **Unbind as an explicit op with group semantics**: `BIND_25`/`BIND_75` reference the
-  `BIND_50` vertex through `PrimVert`, so unbinding one of a group leaves the siblings
-  evaluating against a vertex that is no longer their anchor. Auto-unbind on drag was
-  considered and rejected: distance cannot discriminate "dragged off deliberately" from
-  "followed along in a multi-selection", the discriminator has to be whether the bind's target
-  edge is itself moving, and a silent unbind opens a crack in the surface.
+ `BIND_50` vertex through `PrimVert`, so unbinding one of a group leaves the siblings
+ evaluating against a vertex that is no longer their anchor. Auto-unbind on drag was
+ considered and rejected: distance cannot discriminate "dragged off deliberately" from
+ "followed along in a multi-selection", the discriminator has to be whether the bind's target
+ edge is itself moving, and a silent unbind opens a crack in the surface.
 - **Cursors**: the manifest above `zpSelectMode` lists what is needed; several need art rather
-  than code.
+ than code.
+
+**Open design question for the next session.** Welded-seam propagation currently reaches every
+editable partner, which means moving a vertex in one file can dirty another file the artist did
+not select. That is the only behaviour that keeps the exported zones agreeing, and it is
+visible (the partners' markers turn red before the move) and switchable, but whether the
+default should be per-session, per-file, or prompted is a workflow call rather than a
+correctness one.
