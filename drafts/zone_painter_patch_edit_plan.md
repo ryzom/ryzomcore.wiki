@@ -373,3 +373,87 @@ Sequencing note: the model change is done, so the sub-object levels are no longe
 **Cross-file seams are now the artist's job, deliberately.** With the zones drawn apart, an edit
 that breaks a border shows as a gap and both sides can be selected and moved together — every
 file's nodes are editable and selection is per-node. Nothing propagates on its own.
+
+---
+
+# Part 6 — Tier B research (2026-07-28, all three questions closed)
+
+Survey: 1231 ligo `.max` (all four ecosystems), 6943 RklPatch objects, 1539 modifier
+PatchMesh copies, 833 mappers. Tooling: `pipeline_max_dump` now prints a `Claimed:` line per
+RklPatch (id(size)=bytes for small raws, `C<sum>` for containers) and hex-dumps every claimed
+raw under `PMAX_DUMP_CLAIMED_HEX=1`.
+
+## 6.1 The PatchMesh chunk stream — every id accounted for
+
+The element streams (0x0BD6/0x0BE0 verts, 0x0BC2/0x0BCC vecs, 0x0BD1/0x0BD2 edges,
+0x0BEA/0x0BF4 patches) were already decoded. The rest:
+
+| id | size | is | encoder must |
+| --- | --- | --- | --- |
+| 0bb9 | 4 = 4 (all 6943) | PatchMesh version marker | preserve |
+| 0bb8 | 4 = 0 (all) | constant scalar | preserve |
+| 0c94 | 4 ∈ {0,2} | per-object scalar, topology-independent | preserve |
+| 0bfe | 4, low16 ≡ 0, high16 varies | garbage/high-half field | preserve |
+| 0c12 | 4, bitfield {0, 0x401, 0x20401, 0x800, …} | display flags | preserve |
+| 0c1c | 4 ∈ {1,2,4} | saved sub-object level | preserve |
+| 0c26 / 0c30 / 0c3a | 4+4·ceil(n/32) | vert / patch / edge selection BitArray (int32 count + dword-padded bits), n = the matching element count, **zero misfits over the corpus** | **regenerate** |
+| 0c44 / 0c6c / 0c76 | 8 = (5,0)/(1,1)/(0,0) (all) | constant pairs | preserve |
+| 0c4e / 0c58 / 0c62 | C, 16 children 0x300d–0x301e | the three TessApprox blocks (viewport/render/disp) | preserve |
+| 0d5c / 0d7a | 4 = 5 / 0 (all) | mesh steps / constant | preserve |
+| 0d66 | 4 ∈ {0,1} (30 ones) | boolean (showInterior-shaped) | preserve |
+| 3440 | 24, one fixed 6-int pattern (all) | soft-selection params | preserve |
+| 0d48 / 0d52 | count / count×52 | **HookPoint array — 13 ints, the HookPoint layout** (indices into points, vecs, patches, edges) | **remap** |
+| 0c80 | 4+64·patches | TVPatch array: int32 header + 16 ints per patch (4 corner tv + 8 handle + 4 interior, −1 unassigned) | **regenerate** |
+| 0c8a | 8+12·n | PatchTVert array: [int32 hdr][int32 count][count × UVW Point3] | **regenerate** |
+
+0c80/0c8a appear in exactly the same 2745 objects (the mapped/KeepMapping subset — the
+`zonematerial-converted-*` heritage class). The selection BitArrays are present in a subset
+(2458/1737/5654) — presence rules fall out of the identity gate, absence is preserved.
+
+So the encoder's job splits cleanly: **regenerate** the four element streams, three selection
+BitArrays, hooks, and map-channel arrays; **preserve** every remaining chunk verbatim.
+
+## 6.2 The cached Mesh stream — verbatim is safe, from source
+
+The Mesh chunks (0x0906…0x2398) are `RPatchMesh::mesh`, written by `RPO::Save` via
+`Mesh::Save`. `RPO::Load` reads them back — but both `RPatchMesh` constructors set every
+validity interval to NEVER and nothing in Load validates them, so the first Display /
+GetRenderMesh / SubObjectHitTest hits `BuildMesh`, sees invalid channels, and rebuilds from
+the patches. **The loaded content is never used.** Policy: keep the chunks byte-verbatim
+through any edit; they only have to remain parseable. (Confirmed off `rpo.cpp` /
+`nel_patch_mesh.cpp`.)
+
+## 6.3 Modifier-stack topology — the corpus already contains it
+
+**151 modifier PatchMesh copies have element counts matching no base object in their file** —
+in-corpus Edit Patch topology edits, both directions: deletions
+(`zonetransition-foret-plateau-1`: base 100v/78p → modifier 95v/71p) and additions
+(`zonematerial-converted-165_eg`: 68v/53p → 70v/54p). No reference files need authoring.
+
+Specimen decoded end-to-end (`zonematerial-foret-26_landmark_e_ring2`, base 200v/1552vec/181p,
+output 196v/1504vec/175p):
+
+- Each modifier's local data carries a **full OUTPUT PatchMesh** under 0x1140, same chunk
+  grammar as the base stream. Both stacked modifiers (NeL Painter over NeL Patch Edit) carry
+  their own copy.
+- The Edit Patch **mapper (0x1130) is INPUT-indexed**: one 32-byte record per input element
+  {OriginalStored=1, Vert = output index or −1 for deleted, Original[3], Delta[3]}, vec half
+  after the vert half. Ring2: 200 records, 8 deleted, outputs 192–195 unmapped = **added
+  elements exist only in the output 0x1140** — which is exactly why the write-target policy
+  already has the unmapped → stored-0x1140-position branch.
+- The **NeL Painter slot's 0x4001 blob is sized to the OUTPUT topology** (v9, 175 patches)
+  while the base 0x08FD still carries 181 — the topmost-carrier policy again, now confirmed
+  for topology and not just values.
+
+## 6.4 What this means for the Tier B sequence
+
+1. `encodePatchMesh` = one grammar serving the base stream and every 0x1140. First gate:
+   decode→encode byte-identity over all 6943 base + 1539 modifier instances (ctest #25
+   pattern) BEFORE any op exists.
+2. Topological ops rewrite: the affected PatchMesh stream(s), the three selection BitArrays,
+   hooks, map channels, the mapper (input records keep their slots; deleted outputs flip
+   `Vert`; added outputs stay unmapped), and the topmost 0x4001 via the existing `setRPatch`.
+   Tile/colour/bind reconciliation ports from `nel_patch_lib/nel_patch_mesh.cpp`.
+3. The 151 topology-edited files are the semantic reference corpus for op behaviour.
+4. Still open from the earlier gap list (design, not research): undo Kind 4 raw snapshots,
+   painted-state migration across shifted patch indices, and the display re-evaluation path.
