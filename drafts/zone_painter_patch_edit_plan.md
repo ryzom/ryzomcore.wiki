@@ -570,8 +570,41 @@ output 196v/1504vec/175p):
    (DONE — Kind 6, see the first-op entry above), ~~painted-state migration across shifted
    patch indices~~ (DONE — the per-patch records travel through the transform's remap),
    ~~the display re-evaluation path~~ (DONE — `rebuildWorkingSet` with the
-   skipWriteBack/keepUndo flags). Remaining ops: subdivide (paint quadrant inheritance),
-   add tri/quad, weld, detach/attach, ~~turn CCW/CW~~.
+   skipWriteBack/keepUndo flags). Remaining ops: ~~subdivide~~, add tri/quad, weld,
+   detach/attach, ~~turn CCW/CW~~.
+
+   **Subdivide LANDED 2026-07-29** (`topoSubdividePatches`, own TU
+   `nelpatch/patch_topo_subdiv.cpp`) — the paint-inheritance headline, delivered:
+   - **Exact bicubic split**: de Casteljau at 0.5 both directions over the 4×4 control
+     grid (long-double midpoint cascades), so the surface is unchanged — the screenshot
+     shows no seam and the split IS the geometry Max would derive.
+   - **Children keep the parent's ring orientation** (each child's ring starts at its
+     sub-domain origin corner), which is the load-bearing choice: every child's grid
+     aligns with the parent's, so the painted tiles copy by plain quadrant translation —
+     no rotation, no layer transform. Child NbTiles = parent − 1; colors copy with the
+     midlines duplicated; outer edge flags follow their parent edge. The m43 marker gate
+     pins all four quadrants: corner markers land exactly at the children's matching
+     corners, across save+reopen.
+   - **T-junctions by construction**: an edge shared with an UNSELECTED patch is not
+     split — the neighbor keeps the whole original edge, the children ride two new half
+     edges, and the midpoint binds BIND_SINGLE (primary = itself) onto the neighbor's
+     slot. The midpoint IS the curve's bindWhere 0.5 point, so the bind refresh derives
+     exactly it. An edge shared between two SELECTED patches truly splits — no bind.
+   - **Slot reuse discipline**: a split edge reuses its record for the first half and its
+     tangent slots for the outer controls, so vec owners never change; parent interior
+     slots go to child Q(0,0); the mapper needs NO rewrite (pure addition: input slots
+     keep, added outputs stay unmapped) — the m43 mapper scene shows vertex 0's eval
+     bit-stable.
+   - Refuses: Max 3 streams, hooks, map-channel meshes (child TVPatch assignment needs a
+     design pass), tile order 1 (cannot halve), bound corners, and patches that are bind
+     TARGETS (splitting the junction would strand its bound vertices) — the m43 refusal
+     scene subdivides ilot_croix patch 229 and asserts nothing changed.
+   - Gates `e2e/m43_topo_subdivide.sh`: quadrant markers, 3 exact T-binds with record
+     shape asserted, save+reopen persistence, encoder round-trip of the subdivided file,
+     subdivide→undo byte-identical, the adjacent-pair scene (+6 patches, 4 outer binds,
+     shared edge unbound), the modifier+mapper scene, and the refusal.
+   - `painter.subdividePatchSelection()` + `painter.rawTile` (the raw-record negative
+     control is now scriptable); panel Subdiv button at patch level.
 
    **Turn CCW/CW LANDED 2026-07-29** (`topoTurnPatches`, the legacy `TurnPatch` port
    through the shared topo-op skeleton — the second op cost a fraction of the first).
