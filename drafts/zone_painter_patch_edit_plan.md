@@ -542,8 +542,23 @@ output 196v/1504vec/175p):
      the storage mutation, then `rebuildWorkingSet(skipWriteBack=true)` — the rebuild's own
      write-back would re-encode the stale pre-op pristine over the transformed blob. The
      flag exists for exactly this caller.
-   - **Undo clears** with the working-set rebuild (stated in the op's status line). Raw
-     chunk-snapshot undo that survives the rebuild is the recorded next design step.
+   - **Topology undo (same day): Kind 6 raw snapshots.** The op captures the decoded
+     target-stream structs pre and post transform (post-writeBack, so flushed paint is
+     part of the restored state); the record lands AFTER a successful rebuild via
+     `opTopoStroke`, and `rebuildWorkingSet(keepUndo=true)` + `CPaintCore::init(keepUndo)`
+     preserve the stacks across the re-init — sound because the zone set is unchanged and
+     the Kind 6 record at the top restores older records' index space before they replay
+     (session open/close keeps clearing, their records reference zones that may vanish).
+     Undo/redo re-encode the matching side through the corpus-proven codecs and set
+     `topoRestorePending`; every undo surface (U/I keys, painterscript `undo`/`redo` op
+     lines) funnels through `zpHandleTopoRestorePending`, which rebuilds once with
+     skipWriteBack+keepUndo — the replay bypassing this was found the hard way (the lua
+     `painter.undo` goes through the op-line executor, not the key handler). **Proven:
+     delete → undo → redo → undo → save is BYTE-IDENTICAL to the null-edit baseline on
+     both the base-stream and the modifier+mapper fixtures.** The fix that made it exact:
+     fresh chunks created by the encoder inherit their surviving siblings' 64-bit header
+     width (`applyChunkWidth`/`findChunkWidth`) — a 32-bit default inside a 64-bit stream
+     shifted every later byte by 8 per chunk.
    - Gates: `e2e/m41_topo_delete.sh` — paint travels through the index shift (in-session
      and across save+reopen), mapper files keep eval positions bit-stable, bind targets
      release exactly their records, refusals leave topology alone, and every saved edited
@@ -551,8 +566,12 @@ output 196v/1504vec/175p):
    - Script surface: `painter.deletePatchSelection()` + read access `painter.patchCount` /
      `painter.tileAt`; panel Delete button at patch level.
 3. The 151 topology-edited files are the semantic reference corpus for op behaviour.
-4. Still open from the earlier gap list (design, not research): undo Kind 4 raw snapshots,
-   painted-state migration across shifted patch indices, and the display re-evaluation path.
+4. Still open from the earlier gap list (design, not research): ~~undo raw snapshots~~
+   (DONE — Kind 6, see the first-op entry above), ~~painted-state migration across shifted
+   patch indices~~ (DONE — the per-patch records travel through the transform's remap),
+   ~~the display re-evaluation path~~ (DONE — `rebuildWorkingSet` with the
+   skipWriteBack/keepUndo flags). Remaining ops: subdivide (paint quadrant inheritance),
+   add tri/quad, weld, detach/attach, turn CCW/CW.
 
 **Paint survives topology — a headline goal, not a chore** (Kaetemi, 2026-07-29). In the
 legacy editor any topological edit ruined the painted tiles: its reconciliation reset the
