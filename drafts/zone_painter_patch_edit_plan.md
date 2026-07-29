@@ -369,6 +369,10 @@ Sequencing note: the model change is done, so the sub-object levels are no longe
   edge is itself moving, and a silent unbind opens a crack in the surface.
 - **Cursors**: the manifest above `zpSelectMode` lists what is needed; several need art rather
   than code.
+- **Patch-mode rollout**: patch mode currently shows only the Session rollout; sub-object
+  level switching is keyboard/script-only and the pivot face is the sole toolbar presence.
+  The panel spec — rollout inventory, per-level enable rules, icon and cursor motifs — is
+  `zone_painter_legacy_rollout_spec.md`.
 
 **Cross-file seams are now the artist's job, deliberately.** With the zones drawn apart, an edit
 that breaks a border shows as a gap and both sides can be selected and moved together — every
