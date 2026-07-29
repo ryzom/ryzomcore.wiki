@@ -570,8 +570,43 @@ output 196v/1504vec/175p):
    (DONE — Kind 6, see the first-op entry above), ~~painted-state migration across shifted
    patch indices~~ (DONE — the per-patch records travel through the transform's remap),
    ~~the display re-evaluation path~~ (DONE — `rebuildWorkingSet` with the
-   skipWriteBack/keepUndo flags). Remaining ops: ~~subdivide~~, add tri/quad, weld,
-   detach/attach, ~~turn CCW/CW~~.
+   skipWriteBack/keepUndo flags). Remaining ops: ~~subdivide~~, ~~add quad~~ (add TRI
+   deferred — the zone corpus is all quads), ~~weld~~, detach/attach, ~~turn CCW/CW~~.
+
+   **Add Quad + Weld LANDED 2026-07-29** — together they close the practical authoring
+   loop, gated end to end as one story:
+   - **Add Quad** (`topoAddQuads`, edge level, open edges only): grows one quad per
+     selected open edge, mirroring the owner across it (far corners = point reflections
+     through the shared corners; far tangents = the shared curve translated) — a C1-ish
+     seed the artist then places. Shared side reuses the open edge record (it gains its
+     second patch); the new patch takes the owner's tile ORDERS with EMPTY tiles and
+     white colors — fresh paintable surface. Refuses shared edges and bind-target edges
+     (growing one would bury the T-junction — the m44 refusal scene proves both on the
+     ilot_croix fixtures).
+   - **Weld** (`topoWeldVerts`, vertex level, threshold): TARGET-WELD shape — clusters
+     within the threshold merge onto their lowest member, which KEEPS ITS OWN position.
+     No position is written at all, which makes the op mapper-safe by construction (a
+     mapper-driven vertex's stored position is dead bytes; writing it would silently not
+     show). When a merge makes two OPEN edges coincide they FUSE — the stitch: the
+     surviving edge keeps its tangents and the other side's patch rewires its edge AND
+     tangent slots to them, so both sides render one curve. Refuses bound cluster
+     members, three-patch edges, and patch-degenerating merges.
+   - **THE LOOP GATE** (`e2e/m44_topo_add_weld.sh`): delete a patch (hole) → add a quad
+     on a rim edge (the mirror seed lands roughly in the hole; on a regular grid one far
+     corner lands EXACTLY on the opposite rim) → move the two fresh corners onto the rim
+     corners → weld at 0.01 — the zone is whole again, patch AND vertex counts back to
+     the originals, the stitched file round-trips the encoder, and the five-stroke undo
+     chain (delete, add, move ×2, weld) restores the null-edit baseline byte for byte.
+   - **A real latent bug found and fixed on the way**: the RklPatch claimed list ALIASES
+     entries of the source chunk list; structural edits only touched `m_Claimed`, leaving
+     the source list with dangling pointers after deletions and missing containers after
+     additions (a later Tier A geometry write could not find a freshly added vertex).
+     `setPatchMesh` now rebuilds the aliased run in place — and the first fix attempt
+     taught the classic lesson again: an insert-position iterator captured at the first
+     list erase is invalidated by the later ones; track it after EVERY erase.
+   - `painter.addQuadPatchSelection()` / `painter.weldPatchSelection(threshold)` /
+     `painter.vertexCount(zone)`; panel Add (edge level) and Weld (vertex level, legacy
+     0.1 default) buttons. Topo-op refusal reasons now print to stdout for the gates.
 
    **Subdivide LANDED 2026-07-29** (`topoSubdividePatches`, own TU
    `nelpatch/patch_topo_subdiv.cpp`) — the paint-inheritance headline, delivered:
