@@ -503,7 +503,23 @@ output 196v/1504vec/175p):
 
 1. `encodePatchMesh` = one grammar serving the base stream and every 0x1140. First gate:
    decode→encode byte-identity over all 6943 base + 1539 modifier instances (ctest #25
-   pattern) BEFORE any op exists.
+   pattern) BEFORE any op exists. **DONE 2026-07-29**: `nelpatch/rpo_data`
+   `encodePatchMesh(pm, chunks, err)` rewrites the regenerate-class chunks IN PLACE
+   (element streams with count chunks, the three selection BitArrays as their
+   single-0x2700 wrappers, hooks 0x0D48/0x0D52, map channel 0x0C80/0x0C8A) and leaves
+   every preserved chunk untouched; chunk objects are reused so per-chunk header-width
+   flags survive, and element containers are inserted/erased as counts change (the ops
+   direction is already plumbed). The decode side now captures chunk PRESENCE per
+   optional child (an absent counted chunk and a present count-0 chunk are different
+   bytes), the BitArrays/hooks/map channel, and flags Max 3 streams as
+   `EdgesReconstructed` — reconstructed (derived) edge tables refuse to encode.
+   Observed child orders are load-bearing and differ per container: vectors store owner
+   0x0410 BEFORE patch list 0x0406, patches lead with Type 0x0424
+   (`PMAX_DUMP_CLAIMED_TREE=1` on `pipeline_max_dump` prints them). Gate: ctest #26
+   `pipeline_max_pm_encode_corpus` → `pm_encode_corpus.py` →
+   `pipeline_max_corpus_test --pm-modify-save-test` (whole-file null-edit proof, the
+   rpo-modify-save shape: every stream must stay byte-identical after every PatchMesh in
+   the file is decoded and re-encoded in place).
 2. Topological ops rewrite: the affected PatchMesh stream(s), the three selection BitArrays,
    hooks, map channels, the mapper (input records keep their slots; deleted outputs flip
    `Vert`; added outputs stay unmapped), and the topmost 0x4001 via the existing `setRPatch`.
