@@ -461,3 +461,7 @@ output 196v/1504vec/175p):
 3. The 151 topology-edited files are the semantic reference corpus for op behaviour.
 4. Still open from the earlier gap list (design, not research): undo Kind 4 raw snapshots,
    painted-state migration across shifted patch indices, and the display re-evaluation path.
+
+**NeL customizations:** tile/colour/bind reconciliation and RPatchMesh maintenance follow
+`nel_patch_lib` / `nel_patch_paint` (Nevrax). Structural topology ops follow the on-disk
+stream semantics in 6.1–6.3, the 151-file reference corpus, and standard Bezier-patch math.
