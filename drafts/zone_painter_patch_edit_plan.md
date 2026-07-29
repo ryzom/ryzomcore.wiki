@@ -462,6 +462,19 @@ output 196v/1504vec/175p):
 4. Still open from the earlier gap list (design, not research): undo Kind 4 raw snapshots,
    painted-state migration across shifted patch indices, and the display re-evaluation path.
 
+**Paint survives topology — a headline goal, not a chore** (Kaetemi, 2026-07-29). In the
+legacy editor any topological edit ruined the painted tiles: its reconciliation reset the
+painted arrays wholesale, with no index mapping. Our ops are *required* to compute an
+explicit old→new element mapping anyway (the mapper records, hook remap, and selection
+BitArrays all rewrite from it), and the paint blob's per-patch data (tiles, colors, edge
+flags) is indexed parallel to the patch array — so the same mapping carries the paint:
+surviving patches keep their tiles verbatim, deleted patches drop theirs, added patches get
+defaults. Subdivide can go further: a patch's tile grid is regular, so the four children
+inherit the parent's quadrants (halving per-patch U/V tess while it stays ≥ 1), preserving
+the painted appearance *through* the split. This is the concrete artist-facing payoff of
+Tier B beyond the ops themselves, and the acceptance bar for every topological op: a painted
+zone edited topologically must keep its paint everywhere the surface survived.
+
 **NeL customizations:** tile/colour/bind reconciliation and RPatchMesh maintenance follow
 `nel_patch_lib` / `nel_patch_paint` (Nevrax). Structural topology ops follow the on-disk
 stream semantics in 6.1–6.3, the 151-file reference corpus, and standard Bezier-patch math.
