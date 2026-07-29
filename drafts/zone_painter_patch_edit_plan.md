@@ -119,6 +119,49 @@ operations) and `patch_edit_ui.cpp` (drawing and picking), sharing the drag stat
 `patch_edit_internal.h` — `script_and_ui.cpp` had grown to 4.6k lines, past the 2.5k-per-TU
 refactor rule. Split verified lossless; full battery green both before and after.
 
+**Bind, unbind, edge no-smooth + the Patch rollout (2026-07-29, first Tier B milestone).**
+The three blob-only ops landed, with the panel as their op surface:
+
+- **Ops in the paint core** (`opEditBinds` / `opSetEdgeFlags`): the pristine-carrier
+  discipline extended beyond tile records to the per-vertex bind records and per-patch
+  `EdgeFlags` — the carrier blob is re-encoded by the existing save path, so no stream
+  encoder was needed, exactly as the Part 6 research predicted. Undo Kinds 4 (whole
+  on-disk bind record, caches included, so an unbind → undo → save is byte-identical) and
+  5 (one flag word, reusing the colour-record fields). A new `RpStateChanged` callback
+  fans the display update per OBJECT, like the geometry callback.
+- **Unbind** releases whole groups (the legacy `UnbindRelatedVertex` rule: everything
+  bound to the same target patch+edge goes together — a 25/50/75 trio references its
+  BIND_50 anchor through `PrimVert` and has no meaningful half-released state).
+- **Bind** validates with `CheckBind` (nel_patch_lib): single (vertex joined to both
+  target-edge ends by open edges) or
+  triple (a five-vertex chain; selecting the middle vertex is enough, the companions are
+  discovered). The panel button binds each selected free vertex onto the NEAREST valid
+  open edge — a bindable vertex sits on its target edge, so the nearest-valid rule is the
+  legacy drag gesture's answer without a drag. `painter.bindPatchVertex(zone, vert,
+  patch, edgeSlot)` is the explicit form the recorder emits.
+- **The bind snap**: new binds re-run the eval bind refresh (`updateBindingInfo` /
+  `updateBindingPos`) on a COPY and write what moved through the Tier A geometry path in
+  the same undo stroke — vertex onto its bindWhere point, rebuilt tangent caches, fed
+  auto interiors. Harvest is RESTRICTED to the new bind's own closure: the corpus refresh
+  is not bit-idempotent in this build (stored data carries the reference exporter's exact
+  x87 bits; ours lands within an ulp), and an unrestricted harvest overwrote ~266
+  Max-authored values per bind before the restriction. On already-snapped data the snap
+  writes exactly nothing.
+- **No-smooth** writes bit 0 of `EdgeFlags` on EVERY patch side of each selected edge
+  (legacy `setSmoothFlags`), with the legacy tri-state checkbox behaviour (mixed → clear).
+- **Display**: bind state and flags sync into every sibling node's eval mirror, BindEdges
+  and the smooth-flag bits re-derive IN PLACE (`zpRederiveBindEdges`, the two
+  `buildPatchInfo` passes rewritten to not touch geometry the display gates pin), and the
+  affected landscape zones rebuild through `zpLiveZoneInfo` — bind structure is invisible
+  to `refreshTesselationGeometry`.
+- **The Patch rollout** (`roll_patch`, from the rollout spec): sub-object level
+  toolbar with toggle-off-to-Object rule, selection readout, Bind/Unbind (vertex
+  level), No smooth (edge level), live status line. Buttons freeze outside their level.
+- Gates: `e2e/m40_bind_edge_ops.sh` — exact byte counts per op (21-byte unbind, 20-byte
+  cache-only rebind, 2-byte both-sides no-smooth), reload persistence, undo chains back
+  to byte-identity, snap-back of a deliberately moved vertex, and unbind-through-instance
+  == unbind-through-source.
+
 ---
 
 # Part 2 — Invariants discovered, not to be re-derived
@@ -360,19 +403,26 @@ Sequencing note: the model change is done, so the sub-object levels are no longe
 - **Tile sub-object level**: selects a level and draws the cage; does not edit. Unlike edge and
   patch it is not a geometry selection at all — the painter already addresses tiles through the
   paint modes, so what this level should *do* is an open question rather than missing work.
-- **Tier B** (`encodePatchMesh`) for anything topological. Everything so far is Tier A.
-- **Unbind as an explicit op with group semantics**: `BIND_25`/`BIND_75` reference the
-  `BIND_50` vertex through `PrimVert`, so unbinding one of a group leaves the siblings
-  evaluating against a vertex that is no longer their anchor. Auto-unbind on drag was
-  considered and rejected: distance cannot discriminate "dragged off deliberately" from
-  "followed along in a multi-selection", the discriminator has to be whether the bind's target
-  edge is itself moving, and a silent unbind opens a crack in the surface.
+- **Tier B** (`encodePatchMesh`) for anything topological. Everything geometric so far is
+  Tier A; the 2026-07-29 bind/unbind/no-smooth milestone is Tier B's blob-only first step
+  (no encoder involved — see Part 1).
+- ~~Unbind as an explicit op with group semantics~~ **DONE 2026-07-29** (whole-group
+  release; the design reasoning lives in Part 1). Auto-unbind on drag stays rejected:
+  distance cannot discriminate "dragged off deliberately" from "followed along in a
+  multi-selection", the discriminator has to be whether the bind's target edge is itself
+  moving, and a silent unbind opens a crack in the surface.
 - **Cursors**: the manifest above `zpSelectMode` lists what is needed; several need art rather
   than code.
-- **Patch-mode rollout**: patch mode currently shows only the Session rollout; sub-object
-  level switching is keyboard/script-only and the pivot face is the sole toolbar presence.
-  The panel spec — rollout inventory, per-level enable rules, icon and cursor motifs — is
-  `zone_painter_legacy_rollout_spec.md`.
+- **Patch-mode rollout**: STARTED 2026-07-29 — `roll_patch` carries the level toolbar
+  (toggle-off), selection readout, Bind/Unbind and No smooth. Still from the spec: the
+  Filter Vertices/Vectors pair, Lock Handles, named selections (deferred pending a design
+  pass against board sessions), the level-swapped properties block (smoothing groups,
+  U/V tess, tile properties), and the icon faces for the level toolbar (text until the
+  art pass). The panel spec — rollout inventory, per-level enable rules, icon and cursor
+  motifs — is `zone_painter_legacy_rollout_spec.md`.
+- **Bind command mode** (the legacy sticky drag-from-vertex-onto-edge): the current
+  nearest-valid-edge button covers the authoring cases; a drag gesture needs the bind
+  cursor art and a mouse-listener command mode, and waits for both.
 
 **Cross-file seams are now the artist's job, deliberately.** With the zones drawn apart, an edit
 that breaks a border shows as a gap and both sides can be selected and moved together — every
