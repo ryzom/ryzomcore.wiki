@@ -524,6 +524,32 @@ output 196v/1504vec/175p):
    hooks, map channels, the mapper (input records keep their slots; deleted outputs flip
    `Vert`; added outputs stay unmapped), and the topmost 0x4001 via the existing `setRPatch`.
    Tile/colour/bind reconciliation ports from `nel_patch_lib/nel_patch_mesh.cpp`.
+   **FIRST OP LANDED 2026-07-29: Delete Patches.** The machinery it established:
+   - **Write target settled**: the TOPMOST edit-class modifier slot carrying an RFINALPATCH
+     0x4001, else the base RklPatch — the same slot the tile-carrier and geometry policies
+     pick. Settled by reading the painter modifier's own eval (`PaintPatchData::Apply`,
+     Nevrax): with `EPD_HASDATA` it replaces the incoming mesh WHOLESALE from its stored
+     `finalPatch`/`rfinalPatch`, exactly like Edit Patch — so the topmost stored stream is
+     authoritative in the host too, whatever its class. Lower slots and the base stay untouched.
+   - **Pure transform layer** (`nelpatch/patch_topo`): `topoDeletePatches` mutates the
+     decoded pm+rp(+mapper) structs and reports old→new maps. Sweep rule: an element dies
+     iff it is used by a deleted patch and by no survivor; untouched elements are never
+     visited. The rp side is the `DeleteAndSweep` port (bind groups touching dead elements
+     release whole; per-patch paint records travel VERBATIM with their surviving patch —
+     the paint-survival contract at the data level). Refuses non-empty hook tables (no
+     corpus case exists to validate a remap against).
+   - **Sequencing invariant**: writeBack (flush pending paint into carrier bytes) BEFORE
+     the storage mutation, then `rebuildWorkingSet(skipWriteBack=true)` — the rebuild's own
+     write-back would re-encode the stale pre-op pristine over the transformed blob. The
+     flag exists for exactly this caller.
+   - **Undo clears** with the working-set rebuild (stated in the op's status line). Raw
+     chunk-snapshot undo that survives the rebuild is the recorded next design step.
+   - Gates: `e2e/m41_topo_delete.sh` — paint travels through the index shift (in-session
+     and across save+reopen), mapper files keep eval positions bit-stable, bind targets
+     release exactly their records, refusals leave topology alone, and every saved edited
+     file passes `--pm-modify-save-test` (our output is byte-round-trip encoder input).
+   - Script surface: `painter.deletePatchSelection()` + read access `painter.patchCount` /
+     `painter.tileAt`; panel Delete button at patch level.
 3. The 151 topology-edited files are the semantic reference corpus for op behaviour.
 4. Still open from the earlier gap list (design, not research): undo Kind 4 raw snapshots,
    painted-state migration across shifted patch indices, and the display re-evaluation path.
