@@ -571,7 +571,25 @@ output 196v/1504vec/175p):
    patch indices~~ (DONE — the per-patch records travel through the transform's remap),
    ~~the display re-evaluation path~~ (DONE — `rebuildWorkingSet` with the
    skipWriteBack/keepUndo flags). Remaining ops: subdivide (paint quadrant inheritance),
-   add tri/quad, weld, detach/attach, turn CCW/CW.
+   add tri/quad, weld, detach/attach, ~~turn CCW/CW~~.
+
+   **Turn CCW/CW LANDED 2026-07-29** (`topoTurnPatches`, the legacy `TurnPatch` port
+   through the shared topo-op skeleton — the second op cost a fraction of the first).
+   Per selected quad patch: the internal rings rotate (V/Interior/Edge by one, Vec by
+   two), the tile grid transposes with its tessellation orders swapped and every layer
+   rotated a quarter CCW, colors follow on the (+1) lattice, and bind records onto a
+   turned patch decrement their edge slot; CW is three CCW (the legacy rule — one code
+   path, provably its own inverse). Two deliberate corrections over legacy, both keeping
+   data attached to the same GEOMETRIC edge/corner: the no-smooth edge flags rotate with
+   the edge ring (legacy silently moved smoothing breaks to different edges on turn) and
+   the map-channel TVPatch entries rotate with their corner/handle/interior groups.
+   Gates `e2e/m42_topo_turn.sh`: paint follows the frame (the (u,v) tile lands at
+   (OrderT−1−v, u)), FOUR turns save byte-identical to the baseline (bijection proof, no
+   undo involved), the seven-stroke undo chain is byte-identical, binds follow the ring
+   (edge 0 → 3 → 0 on the ilot_croix fixture), the turned file round-trips the encoder,
+   and the modifier-stream target persists. Dev hook `ZP_TOPO_DEBUG_GRID=1` dumps the
+   pre/post tile grids around any topo transform — it is what caught the first test's
+   wrong assumption (patch 5 of bassin-1 is 16×16, not 8×8).
 
 **Paint survives topology — a headline goal, not a chore** (Kaetemi, 2026-07-29). In the
 legacy editor any topological edit ruined the painted tiles: its reconciliation reset the
