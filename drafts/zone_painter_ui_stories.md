@@ -25,10 +25,9 @@ One word, one meaning — in code identifiers, UI strings, and docs alike:
 - **patch** — one bezier quad of a zone; **vertex/edge/patch/tile** are the sub-object
   levels over it.
 
-Known collision to clean up when convenient: the zone browser's thumbnail cards are
-called "tiles" in internal ids and comments (`zp_zone_tile`, "large-tile" /
-"detail-tile" modes in `startup_ui.cpp` + `ui/main.xml` + a `workspace_discovery.h`
-comment). Rename to **card** on next touch; the term never reaches user-visible text.
+The one collision found by the audit is resolved: the zone browser's thumbnail cards
+are **cards** (`zp_zone_card` template; the generic flow group takes `item_w`/`item_h`),
+renamed from the "tile" naming they carried in internal ids and comments.
 
 ---
 
