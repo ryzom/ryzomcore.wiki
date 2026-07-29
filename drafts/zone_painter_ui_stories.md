@@ -6,6 +6,30 @@ Part 1 documents how the shipped interim tool (`nel/tools/3d/zone_painter`, keyb
 is used today. Part 2 reimagines the same work as the fully immersive in-engine editor
 flow. Part 3 grounds every new capability against what the paint core already proves.
 
+## Terminology (canonical; audited 2026-07-29)
+
+One word, one meaning — in code identifiers, UI strings, and docs alike:
+
+- **brick** — a ligo source piece: one `.max` file (zonematerial / zonetransition /
+  zoneligo / village…). Contains exactly one editable **zone**.
+- **zone** — the patch object being edited (`SPaintZone`; the tool's unit of selection,
+  paint, and save), and by extension the NeL landscape unit it builds into. Because a
+  brick holds one editable zone, "open/close a zone" and "open/close a file" coincide in
+  tool speech.
+- **cell** — a square of the board / world grid (the 160 m unit; "board cell"). This is
+  THE dedicated term for grid squares: a brick occupies one or more cells through its
+  **footprint** (the W×H occupancy mask; "fine cells" are its sub-squares). Docs should
+  not say "slot" or "square" for this — those words stay informal synonyms at most.
+- **tile** — a paint tile on a patch (the 2 m texture unit) and nothing else. Never a
+  grid square, never a browser thumbnail.
+- **patch** — one bezier quad of a zone; **vertex/edge/patch/tile** are the sub-object
+  levels over it.
+
+Known collision to clean up when convenient: the zone browser's thumbnail cards are
+called "tiles" in internal ids and comments (`zp_zone_tile`, "large-tile" /
+"detail-tile" modes in `startup_ui.cpp` + `ui/main.xml` + a `workspace_discovery.h`
+comment). Rename to **card** on next touch; the term never reaches user-visible text.
+
 ---
 
 # Part 1 — Current usage (interim keyboard+HUD tool)
