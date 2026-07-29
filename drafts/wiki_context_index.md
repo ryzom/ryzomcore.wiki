@@ -368,6 +368,7 @@ drafts/max2gltf_plan.md
 drafts/zone_painter_ui_stories.md
 drafts/zone_painter_patch_edit_plan.md
 drafts/zone_painter_legacy_rollout_spec.md
+drafts/zone_painter_icon_manifest.md
 drafts/defective_max_files.md
 drafts/poda_1985_notes.md
 drafts/nel_gltf_extras.md

@@ -199,6 +199,10 @@ skip.)
 
 ## Icon inventory (art to prepare)
 
+*(The complete tool-wide art list — toolbar, panel, board glyphs, all cursors — is
+`zone_painter_icon_manifest.md`; this section covers what the legacy modifier itself
+used.)*
+
 The only toolbar strip the patch-edit code actually loads is the **sub-object level strip**:
 eight cells of 24×23 px — four icons in normal state plus the same four in pressed state
 (legacy palette: red glyphs, black accents; grey background normal, yellow background
