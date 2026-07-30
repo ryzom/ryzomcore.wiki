@@ -122,27 +122,43 @@ the back of a cliff.
   fully-hidden vertex refuses while the rim vertex selects; a topology rebuild clears
   the set.
 
-## A4. Edge-level Subdivide + Propagate
+## A4. Edge-level Subdivide + Propagate — DONE 2026-07-30 (gate m57)
 
 The spec enables Subdivide at Edge level; Propagate carries the split across neighbours
-for continuity. This also lays the base for B4 (the directional loop split).
+for continuity. This is B4's engine (the directional loop split needs only the pick
+gesture on top).
 
-- **Edge subdivide** (no propagate): split the selected edges at 0.5 — each ADJACENT
-  patch splits ONCE, along the parameter that crosses the selected edge (a 1→2 split,
-  not our 1→4): the de Casteljau machinery from `patch_topo_subdiv.cpp` refactors into a
-  single-axis split helper (split rows only, not rows-then-columns). A patch with TWO
-  selected opposite edges splits once (both halves get split edges); with two ADJACENT
-  selected edges it splits both axes (degenerates to the existing 1→4). Tiles: the split
-  axis halves its order per child, corner-anchored copy per half (the m52 tess shape);
-  the other axis untouched.
-- **Propagate** (checkbox, panel + `painter.setSubdividePropagate(on)`): the 1→2 split
-  walks across the strip — each split edge's OPPOSITE edge in the adjacent patch joins
-  the set, until the walk closes (loop) or exits an open border. Without propagate,
-  non-split neighbours take the T-junction bind, exactly as the 1→4 op does today.
-- **Gate mA4**: single-axis counts (+1 patch per split patch), the split IS the curve
-  (sculpted fixture, midpoint checks), tiles corner-anchored per half, propagate walks a
-  full ring on the bassin fixture and stops at the open border, T-binds where propagate
-  is off, undo/round-trip/mapper.
+**As landed** (`topoSubdivideEdges` in `patch_topo_subdiv.cpp`; the TU refactored into
+shared machinery first — `splitEdgeOnce`, `buildChildren4`, the fresh `buildChildren2` —
+with m43 + m50 green before AND after, so the proven 1→4 is exactly the code it was):
+
+- **The general model is per-patch axis masks**: every patch adjacent to a listed edge
+  splits along the parameter CROSSING that edge (slots 0/2 = the a-cut halving the v
+  tile axis, slots 1/3 = the b-cut halving u). Two opposite listed edges = one cut; two
+  ADJACENT listed edges = both cuts = the proven 1→4 body. The cut necessarily splits
+  the patch's opposite edge too; an unsplit neighbour there takes the canonical
+  T-junction bind (BIND_SINGLE at the curve's 0.5 point). The single-axis body splits
+  rows ONLY — the children are the exact halves — and keeps the parent ring orientation
+  (lo child = parent slot + reused interiors, hi appended), so paint copies by plain
+  half translation with only the split axis's order halved, the colour midline
+  duplicated, outer edge flags inherited, the internal edge clear.
+- **Propagate** (`painter.setSubdividePropagate(on)`, panel Prop checkbox at edge
+  level): closure before splitting — each affected patch's opposite edge joins the set,
+  transitively, until the walk loops or exits an open border; the whole strip splits
+  with NO T-junctions along the walk.
+- **New refusal** beyond the 1→4 set: a crossed edge's neighbour that splits along the
+  PARALLEL axis (the T-bind would target a patch the same op is replacing) — "select
+  coherently". Order-1 refusal is now axis-specific.
+- The one Subdiv button serves both levels (patch selection → 1→4, edge selection →
+  1→2); `painter.subdivideEdgeSelection()`.
+- **Gate m57**: one interior edge → +2 patches/+3 verts, exactly the two opposite-edge
+  midpoints bind, split axis halves on the lo child, painted markers survive into the
+  right halves, undo byte-identity, encoder round-trip; the midpoint and reused outer
+  tangent asserted against an INDEPENDENT computation on an in-scene SCULPTED edge (the
+  m50 lesson); propagate walks the whole 5-patch bassin strip (+5/+6, zero binds) and
+  stops at the open borders; the adjacent pair degenerates to 1→4 (+5 with its two edge
+  neighbours); the mapper scene moves a corner first and the midpoint follows the
+  EVALUATED curve on the modifier target.
 
 ## A5. Bevel (extrude + outline)
 
