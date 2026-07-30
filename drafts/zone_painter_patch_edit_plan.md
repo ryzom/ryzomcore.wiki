@@ -317,11 +317,17 @@ from the tool's own proven pieces — `topoExtrudePatches` in its own TU:
 
 These cost real time to establish. Changing any of them needs a reason.
 
-**Overlays run after `editorUI->draw()`**, which leaves the driver in NLGUI's 2D setup. World
--space `CDRU` lines silently draw nothing there. Every patch overlay projects through the
-camera by hand and emits 2D lines, exactly as `zpDrawZoneOutline` already did. Also note
-`CDRU::drawLine`'s 2D overload takes the driver *before* the colour while the 3D one takes it
-after — the world-space version compiles fine and draws nothing.
+**Overlays are TWO phases now (2026-07-30 late).** The WIREFRAME — cage lines and frame
+arrows — draws in a depth-tested 3D pass BEFORE `editorUI->draw()` (`zpDrawPatchWire3DAll`):
+an x-ray faint pass with the depth test off (hidden parts stay readable), then the solid
+pass with a negative Z-bias (the landscape's own decal convention) and no depth write, so
+terrain in front occludes the cage instead of the cage painting over everything. The
+SCREEN-SPACE phase still runs after `editorUI->draw()` — markers, handles, gizmo, rubber
+lines, HUD — and the original constraint still applies there: the driver is in NLGUI's 2D
+setup, world-space `CDRU` lines silently draw nothing, everything projects by hand. Also
+note `CDRU::drawLine`'s 2D overload takes the driver *before* the colour while the 3D one
+takes it after — the world-space version compiles fine and draws nothing in the 2D phase.
+The `ZONE_PAINTER_GIZMO_DRAG` dev pin lives in the 3D pass (it runs first each frame).
 
 **There are two render paths**, the interactive loop and `--screenshot`, each with its own
 overlay pass. Anything new goes in one helper both call.
