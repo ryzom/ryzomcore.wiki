@@ -256,7 +256,13 @@ m53 new).**
   ADDITIVE `arrow` layer, so each painted tile shows its frame, rotation included; off
   restores the pristine bank and invalidates every patch), plus the patch editor's thin
   centred line arrow per patch on the overlay, drawn with the cage's style, pointing
-  along the tile frame's +v axis (ring edge 0 — the empirically pinned m43 mapping).
+  along MINUS v (ring edge 0's axis, reversed) — the direction a rot-0 tile's ADDITIVE
+  arrow renders, pinned empirically with a rot-0 fill legend against the ring axes, so
+  the two layers agree per tile instead of contradicting each other (Kaetemi caught the
+  sign from one screenshot; the additive pass is authoritative — it is the renderer's
+  own tile UV transform, shared with the diffuse; the same legend also proved the
+  additive arrows DO turn with a Turn, the far view had only hidden it among the
+  authored per-tile rotations).
   Panel Arrows checkbox, key C in PATCH scope (the legacy painter's C; paint scope owns
   C for ModeColor — the digit-row trick again), `painter.setShowArrows`. TRAP: the
   arrow tile lives at the `_texture_tiles` ROOT, which the bank resolve does not index,
