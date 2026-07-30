@@ -282,6 +282,35 @@ m53 new).**
   for byte), and m42-1 asserts the three shared rows wipe while the zone-border row
   keeps its paint.
 
+**Extrude (2026-07-30 late, Kaetemi's story; gate m54).** The legacy Extrude recomposed
+from the tool's own proven pieces — `topoExtrudePatches` in its own TU:
+
+- The selection's boundary splits EXACTLY as detach-to-element does it (the transform now
+  exports its boundary pairs via `STopoDetachBoundary`), WALLS bridge the two rings — one
+  quad per shared boundary edge, vertical edges shared between adjacent walls, the bottom
+  reusing the original edge record and the top the island's copy — and the island then
+  translates by the height. One Kind 6 stroke, one undo, through the shared runner.
+- **Wall tiling** (Kaetemi's requirement): the horizontal order matches the island
+  patch's order along that edge (tiles line up across the top seam), the VERTICAL order
+  comes from the height at the standard 2 m/tile density, clamped 1..4. Walls start with
+  empty tiles and white colors (the add-quad rule).
+- **Open zone-border edges rise WITHOUT a wall** — a ligo border profile is a cross-file
+  contract, and walling it would break the brick's edge. A self-touching selection
+  outline refuses (three walls would over-share a vertical edge).
+- The island translate is mapper-aware through the Tier A rule (mapped elements move
+  through their DELTAS, unmapped through stored; bound vertices skipped — derived).
+- **Two entry paths**: the panel Extrude button pops the height modal (weld-dialog
+  pattern, seeded with the last height), and SHIFT-drag at patch level runs a
+  Z-constrained drag through the ordinary gizmo machinery — same preview (the selection
+  lifts; walls land at release), same cancel paths — committing extrude instead of move.
+  `painter.extrudePatchSelection(h)` / `extrudeDragAt(x0,y0,x1,y1)` for scripts.
+- m54: wall count (3 on the bassin fixture — the open west border rises wall-less),
+  exact +h ring over the staying originals, wall tess 2x4 (8 m at 2 m/tile x the top
+  patch's 4), island paint survives, walls empty, persistence, encoder round-trip, ONE
+  undo to byte-identity, the drag path, mapper eval + undo, refusals. Visual: a negative
+  extrude digs a clean pit (all walls visible from inside — single-sided landscape).
+- Legacy Bevel (and Outlining/Normal-group/Bevel-smoothing) stays deferred.
+
 ---
 
 # Part 2 — Invariants discovered, not to be re-derived
