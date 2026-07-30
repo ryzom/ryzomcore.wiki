@@ -162,6 +162,59 @@ The three blob-only ops landed, with the panel as their op surface:
   to byte-identity, snap-back of a deliberately moved vertex, and unbind-through-instance
   == unbind-through-source.
 
+**Full-story review pass (2026-07-30, second half of the day).** A four-way review (input/UI,
+topo glue, transform layer, plus the ops/undo/write layer read directly) over everything
+above, all gates green before and after. What it found, grouped by theme:
+
+- **Preview/commit parity, again** (the m35 display gates cannot see interaction paths):
+  a handle did not ride a corner selected through a SIBLING node (the ride check keyed on
+  the displayed zone's id, so an instance's cage tore mid-drag and the live preview pushed
+  the torn surface; commit was right, so it snapped at release); and a handle of a BOUND
+  corner previewed a motion the commit refuses. Both fixed in `zpTanOffset`.
+- **Cancel reaches the innermost live thing**: the right-click/ESC chains disarmed an
+  armed-but-idle target weld BEFORE cancelling a live gizmo drag (reachable: arming only
+  claims presses that land on a vertex), so the "cancelled" drag committed on release.
+  Mode/level/W-E-R switches now cancel live drags too (the key table stays live mid-drag),
+  and the paint-stroke release uses a button MASK test (NeL folds modifiers into Button;
+  an exact compare left the stroke open when released with Ctrl held).
+- **Recorder preamble**: pivot state is recorded on change only, so the preamble now
+  emits `setUserPivot(x,y,z)` (new absolute op) + `setPivotMode` - a recorded rotate/scale
+  re-derives its pivot from the MODE at replay, and a recording started on a non-default
+  pivot replayed around the wrong anchor. Same gap class as the tangent-selection preamble
+  fix above.
+- **Attach's stale target id** (HIGH): the source close re-bases every zone id, and the
+  post-close `zpFindPaintZoneMut(targetZone)` could abort - or with three files open,
+  MERGE INTO THE WRONG FILE. The target is now re-resolved by NODE across the close.
+- **Anchor-cell fixup generalized**: delete / add quad / weld / target weld / the
+  detach-to-file source pass move the authored footprint origin exactly like attach/move
+  do, and got the same whole-cell `CellX/CellY` compensation (deleting the west row of a
+  multi-cell zone slid the survivors a cell on the next board rebuild). Instance-addressed
+  ops resolve the file through the object's in-file zone.
+- **Subdivide read a grid its own phase 1 had corrupted** (HIGH, transform layer): the
+  plain split halves the reused tangent records in place, and phase 2 built the parent
+  4x4 grid from those slots - EXACT on a uniform lattice (the gate fixtures), wrong on any
+  sculpted patch (dented centre, wrong interiors). The grid is now captured in a phase 0.
+  A worthwhile shape: a "byte-exact" fixture can be exactly the geometry on which an
+  arithmetic bug vanishes.
+- **Interior-vec identity**: authored interiors carry PVEC_INTERIOR (bit 0) and Vert = -1
+  (verified empirically over the corpus); add-quad and subdivide created them
+  tangent-shaped (Vert = corner, flags 0) and subdivide even rewrote reused interiors'
+  Vert. Fixed to match the convention Max and the detach ownership derivation key on.
+- **Mapper meshes: stored positions are stale caches.** Evaluation rebuilds a mapped
+  output as input + Delta, so any transform that READS geometry read pre-edit values on
+  mapper files, and subdivide's writes to reused (possibly mapped) slots silently did not
+  show. The transforms now take the session's EVAL MIRROR for effective reads
+  (`evalPm`), subdivide shifts mapped records' Deltas on write, detach copies duplicates
+  from eval (the invisible seam stayed invisible only on unmapped files), and weld
+  measures its threshold on what the artist sees. Weld's no-position-write rule was
+  already correct - it is the model the rest now follows.
+- Assorted: encode-failure mid-op now restores the pre-op stream from the snapshot it
+  already holds (a partial carrier state could otherwise reach a later save); every topo
+  refusal prints to stdout for the gates; a weld fused-edge remap chain now root-chases
+  (three-plus coincident edges, theoretical on this corpus); the stale `AllObjects` pivot
+  cache invalidates on any geometry change, not only drag end; dead `zpPatchVertDragOffset`
+  removed.
+
 ---
 
 # Part 2 — Invariants discovered, not to be re-derived
