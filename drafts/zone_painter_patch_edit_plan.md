@@ -553,6 +553,13 @@ interactive session with it set cannot drag normally.
 
 # Part 5 — Backlog
 
+**The forward plan for everything below (and the later-Max additions — sculpt ghost,
+soft selection, flatten, loop split, bridge, snap, noise) is now its own page:
+`zone_painter_editing_methods_plan.md`. Part A there (the missing legacy methods:
+Coplanar/Corner, Auto/Manual interior, Hide, edge subdivide + propagate, Bevel,
+extrude-along-normal, Detach Copy, Reset paint) is the NEXT SESSION'S work, in its
+stated order. This backlog stays as the historical record of what closed when.**
+
 Sequencing note: the model change is done, so the sub-object levels are no longer blocked.
 
 - **Detach REFRAMED (Kaetemi 2026-07-30): detach-to-element, not detach-to-file.** The
