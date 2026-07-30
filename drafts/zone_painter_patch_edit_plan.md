@@ -400,6 +400,31 @@ interactive session with it set cannot drag normally.
 
 Sequencing note: the model change is done, so the sub-object levels are no longer blocked.
 
+- ~~Move selection to the neighbor zone~~ **DONE 2026-07-30** (Kaetemi's cross-file op —
+  no legacy equivalent; re-stated same day after going missing from this doc; gate m47).
+  "Move" means detach/attach in ONE stroke, never a spatial shift: the patches change
+  which FILE owns them while keeping their world position. Patch level, scene right-click
+  menu "Move to zone" compass (N…NW, greyed where no editable board neighbor sits;
+  `zpMoveDirTarget` resolves block adjacency); the op is extract (complement-delete on a
+  copy, eval positions) → `topoAppendMesh` into the destination (display-transform
+  reorientation) → `topoDeletePatches` from the source. BOTH files stay open, zone set
+  unchanged → one Kind 6 stroke with TWO snapshots (each with its own anchor-cell delta)
+  — ONE undo restores both files byte-exactly. Paint travels, pending paint included.
+  `painter.movePatchSelectionToZone(dst)` / `moveDirTarget(dir)`.
+- ~~Weld distance popup~~ **DONE 2026-07-30**: the panel Weld button pops the distance
+  modal (seeded with the last-used threshold, Weld/Cancel); OK welds the vertex
+  selection at the confirmed distance and the value becomes the next seed. Scripted
+  `weldPatchSelection(threshold)` unchanged.
+- ~~Target-weld drag~~ **DONE 2026-07-30** (gate m48): `topoWeldVertInto` — the directed
+  variant of the weld plan (explicit target keeps position and identity; the fused-seam
+  survivor is now the edge whose endpoints did NOT move, cluster weld included). Panel
+  Target toggle arms the command mode; dragging a vertex onto another welds it INTO the
+  target — the drag is a SELECTION gesture, nothing is displaced; rubber line + candidate
+  diamond overlay; right-click/ESC cancel the drag, then disarm. After add-quad the
+  fresh corners weld straight onto the rim (the "snap loop" — no placement step at all).
+  `painter.weldVertexInto(zone,src,dst)` / `weldDragAt(x0,y0,x1,y1)` /
+  `vertexScreenPos(zone,vert)`; dev hook ZONE_PAINTER_WELD_DRAG for overlay shots.
+
 - **Tile sub-object level**: selects a level and draws the cage; does not edit. Unlike edge and
   patch it is not a geometry selection at all — the painter already addresses tiles through the
   paint modes, so what this level should *do* is an open question rather than missing work.
