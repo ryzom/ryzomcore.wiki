@@ -25,32 +25,54 @@ House rules that apply to every method below, stated once:
 
 # Part A — the missing legacy methods (next session)
 
-## A1. Coplanar / Corner vertex continuity
+## A1. Coplanar / Corner vertex continuity — DONE 2026-07-30 (gate m55)
 
 The per-vertex tangent-continuity type, the legacy viewport right-click pair at vertex
-level. The biggest editing-quality gap: with a Coplanar vertex, dragging one handle keeps
-the vertex's other handles coplanar (the surface stays smooth through the corner); a
-Corner vertex frees them. Today every handle moves independently (Lock Handles is the
-rigid-group gesture, a different thing).
+level. With a Coplanar vertex, dragging one handle keeps the vertex's other handles
+coplanar; a Corner vertex frees them.
 
-- **Data**: `SPmVert.Flags` carries the type. PIN THE BIT EMPIRICALLY first (corpus probe
-  against ring-derived behaviour + the Max patch.h convention), exactly as the
-  PVEC_INTERIOR probe did for vecs — do not guess. Expect authored zones to carry real
-  values.
-- **Write path**: a value op through the topo runner (the SmGroup shape — pm-stream field
-  write, no topology change). `painter.setVertexCoplanar(on)` over the vertex selection;
-  scene context menu gains the checked pair at vertex level (the menu is already the home
-  of the user pivot).
-- **Behaviour**: the constraint applies at HANDLE-move time, in `zpApplyPatchXform` and
-  the preview (one predicate, the zpTanSelectedEffective discipline): when the moved
-  handle's owner is Coplanar, the owner's other handles re-aim to keep all handles and
-  the corner coplanar — the legacy rule is re-aim DIRECTION onto the plane defined by the
-  moved handle and the corner, preserving each handle's own length. Port the exact rule
-  from `nel_patch_lib` if present; otherwise implement the Max-documented behaviour and
-  pin it in the gate with hand-computed positions.
-- **Gate mA1**: flag write bytes/undo/reload; a handle move on a Coplanar vertex moves the
-  sibling handles onto the common plane (hand-computed), on a Corner vertex moves only
-  itself; mapper + bound refusals unchanged.
+**The bit was pinned empirically before the op existed** — a temporary
+`--pm-flags-probe` mode on `pipeline_max_corpus_test` (kept in the tree) swept every
+PatchMesh of the graphics + snowballs corpora and histogrammed all three element Flags
+words, cross-tabbing the VERTEX flag against ring-derived tangent coplanarity (best
+pair-cross plane, max deviation):
+
+- Vertex `Flags` carries ONLY the values 0 and 1 corpus-wide. Of 172,115 flags=1
+  vertices with 3+ handles, 172,103 measure coplanar within 1e-6 (12 in the float-noise
+  tail at ~1e-5); flags=0 spreads to ~0.5 deviation. **Bit 0 = PVERT_COPLANAR, corner =
+  0** — matching the host convention.
+- Bonus pins for the sections below: vec Flags only {0,1} (the interior bit,
+  reconfirmed); patch Flags = 1 (`PATCH_AUTO`) on 645k patches, **0 (= MANUAL interior)
+  on 1,073 patches across 47 `converted-*` desert files** (real manual data for A2), and
+  bit 1 (`PATCH_HIDDEN`) on only 4 patches corpus-wide — the corpus is effectively clean
+  of hidden flags, which settles A3 session-only.
+
+**As landed:**
+
+- **Toggle**: value op through the shared runner (the SmGroup shape) —
+  `zpSetVertexCoplanar` / `painter.setVertexCoplanar(on)`, no-change refusal, Kind 6
+  undo. Toggling moves NO geometry (deliberate divergence from the host, which
+  planarizes on switch: the corpus flag is authored data, and the constraint does the
+  work at edit time). Scene context menu gains the checked Coplanar/Corner pair at
+  vertex level (`zp_vertex_type`; tri-state pushed = whole selection carries the type).
+- **Constraint**: at HANDLE-move time only (a moving corner takes its handles rigidly —
+  a rigid motion keeps the plane). One shared helper (`zpCoplanarSiblingReaim` +
+  `zpVertexTangents` in patch_edit_ops, exposed via patch_edit_internal.h) serves the
+  commit (zpApplyPatchXform appends re-aim writes to the same stroke) and the drag
+  preview (zpTanOffset's tail branch) — the parity discipline. The rule: new plane =
+  minimal tilt of the current best pair-cross plane that contains the moved handle's
+  direction (two+ moved dirs span it outright, sign-aligned); siblings re-aim into the
+  plane keeping their own length; negligible (<1e-5 m) or degenerate re-aims write
+  nothing. Bound owners are excluded wholesale (their handles refuse to move anyway).
+- **Reads**: `painter.patchVertFlags(zone, v)` and `painter.patchCornerVert(zone, p, c)`
+  (the RING corner as BaseVertices — the stored edge records' V1/V2 order is arbitrary,
+  a trap the first gate draft walked into).
+- **Gate m55**: toggle = exactly 1 byte, undo byte-identity, reopen persistence, encoder
+  round-trip, no-change refusal writes nothing; the constrained move asserted against an
+  INDEPENDENT Lua computation of the rule from pre-move positions (sibling re-aimed onto
+  the plane, perpendicular sibling held, lengths kept), one undo restores the whole
+  stroke; corner vertex frees the handles (exactly 1 element written); modifier-stream
+  target line asserted; bound refusal unchanged.
 
 ## A2. Auto / Manual interior
 
