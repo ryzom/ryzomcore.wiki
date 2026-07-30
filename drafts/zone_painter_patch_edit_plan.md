@@ -400,6 +400,25 @@ interactive session with it set cannot drag normally.
 
 Sequencing note: the model change is done, so the sub-object levels are no longer blocked.
 
+- **Detach REFRAMED (Kaetemi 2026-07-30): detach-to-element, not detach-to-file.** The
+  panel Detach (and `painter.detachPatchSelection()`) now means: split the selection's
+  boundary — duplicate every vertex and edge shared with the unselected rest — so the
+  selection becomes its own fully-connected ISLAND inside the same RklPatch. Nothing
+  moves (the seam is invisible until edited, the unwelded-display philosophy), the zone
+  still exports as ONE node — load-bearing, because the ligo brick export hard-refuses a
+  file with multiple unfrozen patch nodes ("multiple NelPatchMesh, can't export"), which
+  is also why detach-as-new-scene-node is the WRONG mapping here. Binds crossing the cut
+  release; paint is untouched (nothing dies, nothing renumbers).
+  **Element selection** lands with it: "object" within a zone = fully-connected patch
+  set; the Element button at patch level expands the face selection over shared-vertex
+  connectivity (`painter.expandSelectionToElement()`); a double-click gesture can join
+  later with the cursor/input pass.
+  **The detach-to-FILE story is SHELVED** (still correct and gated, script-only as
+  `painter.detachToFile(name)`): it makes sense for splitting a multi-cell zone into
+  bricks, but zones reference meshes and there is no fresh-zone-file-creation story yet —
+  a byte-clone of the source file is the wrong foundation for that. Revive it when file
+  creation is designed properly (what a new brick carries: hints, embeds, meshes, SI).
+
 - ~~Move selection to the neighbor zone~~ **DONE 2026-07-30** (Kaetemi's cross-file op —
   no legacy equivalent; re-stated same day after going missing from this doc; gate m47).
   "Move" means detach/attach in ONE stroke, never a spatial shift: the patches change
