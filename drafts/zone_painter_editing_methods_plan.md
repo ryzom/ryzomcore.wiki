@@ -74,22 +74,30 @@ pair-cross plane, max deviation):
   stroke; corner vertex frees the handles (exactly 1 element written); modifier-stream
   target line asserted; bound refusal unchanged.
 
-## A2. Auto / Manual interior
+## A2. Auto / Manual interior — DONE 2026-07-30 (gate m59)
 
-The second context-menu pair, patch level. Corpus patches are AUTO (`PM_PATCH_AUTO`);
-Manual makes the four interior controls real, editable points.
+The second context-menu pair, patch level. `PATCH_AUTO` = patch Flags bit 0 (the probe:
+645k auto, 1,073 authored manual patches across 47 converted desert files).
 
-- **Toggle**: pm-stream Flags bit write through the runner (value-op shape). Switching
-  auto → manual BAKES the current derived interiors into the stored vecs (they become
-  authored); manual → auto abandons them (re-derived at eval) — state both directions in
-  the op's status line.
-- **Editing**: interiors join the handle machinery — drawn (violet, to keep the
-  green/white/black/red language clean) and pickable ONLY for selected corners of MANUAL
-  patches, moved through the existing Tier A vec path (they are vecs; the write machinery
-  needs zero changes — the interior identity work from m52's review already gave them
-  their authored Vert=-1/PVEC_INTERIOR shape).
-- **Gate mA2**: toggle bytes/undo; bake-on-manual matches the auto derivation
-  bit-for-bit; a manual interior moves and persists; auto patches refuse interior picks.
+- **Toggle** (`painter.setPatchAuto(on)`, scene-menu Interior Auto/Manual pair at patch
+  level): value op through the runner. Auto → manual BAKES the derived interiors into
+  the stored vecs — the eval mirror's interior positions ARE the derived values
+  (patch_eval recomputes auto interiors in place), so the bake copies them; a MAPPED
+  interior takes the value through Delta against the record's Original. Manual → auto
+  abandons the stored values (evaluation re-derives; the bytes stay as the corpus
+  leaves them — dead-byte convention, exactly what the converted files show).
+- **Editing**: manual interiors join the handle machinery — drawn VIOLET for selected
+  corners only (the handle discipline), offered by the real tangent pick, moved through
+  the ordinary Tier A vec path. `zpPatchTangentWorld` resolves interior vec indices now
+  (display Interiors corner), which gave the whole downstream — preview, rotate/scale,
+  screen-pos, drag — interior support at once. AUTO interiors are never drawn, never
+  picked, and scripted selection refuses ("switch the patch to manual").
+- New reads: `painter.patchFlags(zone, p)`, `painter.patchInteriorIndex(zone, p, slot)`.
+- **Gate m59**: displayed interiors identical before/after the bake (bake ==
+  derivation); flag flips, persists across reopen, file round-trips; toggle undo
+  byte-identical; a manual interior selects through the REAL pick at its projected
+  position, moves +2 m, and the move survives reopen (manual eval honours the store);
+  auto interiors refuse; no-change refusal writes nothing.
 
 ## A3. Hide / Unhide All — DONE 2026-07-30 (gate m56)
 
