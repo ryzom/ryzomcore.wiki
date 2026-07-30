@@ -247,6 +247,35 @@ above, all gates green before and after. What it found, grouped by theme:
   old 300), and `zp_checkbox_row` grew a `labelw` param — its invisible full-width label
   hit-target overlapped any checkbox placed beside it.
 
+**Orientation arrows + turn seam wipe (2026-07-30 night, Kaetemi's stories; m42 reworked,
+m53 new).**
+
+- **Orientation arrows** — the display that makes Turn CW/CCW visible at all (a turn
+  moves no geometry, only the frame the tiles ride). One toggle, two layers, both from
+  the legacy: the painter's ToggleArrows recipe verbatim (every bank tile gains an
+  ADDITIVE `arrow` layer, so each painted tile shows its frame, rotation included; off
+  restores the pristine bank and invalidates every patch), plus the patch editor's thin
+  centred line arrow per patch on the overlay, drawn with the cage's style, pointing
+  along the tile frame's +v axis (ring edge 0 — the empirically pinned m43 mapping).
+  Panel Arrows checkbox, key C in PATCH scope (the legacy painter's C; paint scope owns
+  C for ModeColor — the digit-row trick again), `painter.setShowArrows`. TRAP: the
+  arrow tile lives at the `_texture_tiles` ROOT, which the bank resolve does not index,
+  and a MISSING additive texture whitewashes the whole terrain (NeL's missing-texture
+  fallback) — the toggle registers it by probing up from the bank path. m53 gates by
+  screenshot byte-diffs with a repeat-render determinism control (scene 0): arrows
+  change the patch frame, a turn is VISIBLE with arrows on, the additive layer renders
+  in tile mode.
+- **Turn seam wipe** (Kaetemi): a turn rotates the painted grid, so the tiles along any
+  edge the patch shares — neighbor patch or bind junction — no longer transition into
+  the neighbor's paint. Chosen fix: the invalid rows EMPTY on the turned patch's own
+  side (`wipeTurnedSeams` in the transform). The auto-fix alternative (recomputing
+  transitions) would repaint the NEIGHBOR inside the turn's undo stroke; the painter's
+  own transition pass is the repaint tool. Fully open edges keep their tiles, so an
+  isolated patch's turn stays a true bijection — m42's four-turns identity now runs on
+  a detached-element island (detach first, then four turns == the detach alone, byte
+  for byte), and m42-1 asserts the three shared rows wipe while the zone-border row
+  keeps its paint.
+
 ---
 
 # Part 2 — Invariants discovered, not to be re-derived
