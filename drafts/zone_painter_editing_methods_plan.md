@@ -199,22 +199,31 @@ One arc on `topoExtrudePatches`, as planned.
   sideways (|d| = h, |dz| small); and the whole m54 gate re-runs green (the Z path is
   untouched).
 
-## A7. Detach with Copy
+## A7. Detach with Copy — DONE 2026-07-30 (gate m60)
 
 The legacy Detach dialog's Copy checkbox: duplicate the selection as a new island (or a
 new brick file) WITHOUT removing it from the source.
 
-- **Element form**: `topoDetachElements` grows a copy mode — instead of rewiring the
-  selection onto duplicates, it clones the selection's patches (and their private
-  elements) as a coincident island; the original stays untouched. Paint copies verbatim.
-- **File form**: `detachToFile` with copy = skip pass 2 (the source keeps the selection)
-  — the new brick is written, nothing else changes; NOT undoable-needed (no session
-  mutation at all — the save is not undone anyway).
-- **Panel**: a Copy checkbox row beside Detach. `painter.detachPatchSelection([copy])` /
-  `detachToFile(name [, copy])`.
-- **Gate mA7**: copy-element leaves the source byte-identical except the appended island;
-  weld-back of the copy onto the original refuses (coincident non-boundary) or merges
-  cleanly (decide + pin); copy-to-file leaves the session byte-identical to null-edit.
+- **Element form**: `topoCopyElements` (its own function beside `topoDetachElements` —
+  copy shares no rewiring with the split): clones the selection's patches and every
+  element they reference as a COINCIDENT island appended to the mesh; the original is
+  untouched (nothing rewires, nothing renumbers). Positions copy from EVAL (clones are
+  unmapped); paint records copy verbatim; binds INTERNAL to the selection re-establish
+  on the clone with remapped targets and caches, crossing binds drop on the copy (a
+  second record onto the same outside edge would double-bind it). Rides the shared
+  runner: Kind 6 undo, refusals, encode round-trip.
+- **File form**: `detachToFile(name, true)` = pass 1 only (the brick is written, the
+  session changes NOTHING) — deliberately not undoable: no session mutation exists, and
+  a save is never undone.
+- **Panel**: the Detach Copy checkbox row (patch level); the Detach button reads it.
+  `painter.detachPatchSelection([copy])` / `detachToFile(name [, copy])`.
+- **Gate m60**: +1 patch/+4 verts, clone corners COINCIDE, marker copies while the
+  original keeps its own, the clone is its own Element, one undo removes it
+  byte-exactly, round-trip; **weld-back PINNED as refusal** — welding the stacked
+  clone's corners onto the originals refuses with "more than two patches on one edge"
+  and merges nothing; the ilot_croix island copy grows the bound count (internal binds
+  re-established) and undoes byte-exactly; copy-to-file writes a round-tripping brick
+  while the session saves byte-identical to null-edit.
 
 ## A8. Reset paint
 
