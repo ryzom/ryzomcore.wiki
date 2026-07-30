@@ -215,6 +215,38 @@ above, all gates green before and after. What it found, grouped by theme:
   cache invalidates on any geometry change, not only drag end; dead `zpPatchVertDragOffset`
   removed.
 
+**Ride-in-file + panel completion (2026-07-30 evening, gates m50/m51/m52).**
+
+- **A corner move now writes its tangent handles into the FILE.** Found by a save+reopen
+  probe while building the m50 fixtures: the display rode the handles, the stream did
+  not — the saved surface was pinched and nobody could see it until reload (the m34
+  "exactly 2 bytes" gate was pinning the bug). The write takes every vec slot the moving
+  corner owns, each through its own per-element delta (a rotate turns handles about the
+  pivot — and the preview now rides at the handle's own transform image, not the
+  corner's offset, so preview and commit agree for rotate/scale too). m34/m35/m36/m37/m39
+  updated to the element counts; m50-1 pins reopen persistence.
+- **m50, the fixtures arithmetic cannot hide on**: the sculpted pair-subdivide centre
+  check (computes the true bicubic centre AND the would-be corrupted one, asserts the
+  fixture discriminates — margin 0.027 on the bassin pair), and the mapper scenes (move
+  first so the caches go stale, then subdivide / detach and assert the results follow
+  the evaluated geometry). New read accessors: `patchInteriorPos`, `tangentScreenPos`.
+- **Selection block (m51)**: Filter Vertices / Vectors gate vertex-level PICKING only
+  (both-off refused; the panel freezes the other box), and Lock Handles expands a handle
+  move over the corner's owner group through ONE predicate
+  (`zpTanSelectedEffective`) consumed by preview, live push and commit alike.
+- **Surface Properties (m52)**: the smoothing-group grid (tri-state click: a bit on ALL
+  selected patches clears, off or mixed sets; Clear All), per-patch U/V tess with the
+  legacy corner-anchored keep (a painted marker survives shrink and grow-back), and
+  Balance onto the max per axis. Both are carrier-value ops riding the shared topo
+  runner — SmGroup in the PatchMesh stream, tile orders in the rp blob — so
+  writeBack/encode/rebuild sequencing and Kind 6 undo come for free. Tess refuses
+  patches touching binds (NeL derives bound-edge tessellation from the target's orders).
+  The legacy Material-ID group is deliberately skipped: zones do not consume Max
+  material ids.
+- Panel plumbing: the Painter column's height cap raised (the new blocks clipped at the
+  old 300), and `zp_checkbox_row` grew a `labelw` param — its invisible full-width label
+  hit-target overlapped any checkbox placed beside it.
+
 ---
 
 # Part 2 — Invariants discovered, not to be re-derived
@@ -511,12 +543,15 @@ Sequencing note: the model change is done, so the sub-object levels are no longe
 - **Cursors**: the manifest above `zpSelectMode` lists what is needed; several need art rather
   than code.
 - **Patch-mode rollout**: STARTED 2026-07-29 — `roll_patch` carries the level toolbar
-  (toggle-off), selection readout, Bind/Unbind and No smooth. Still from the spec: the
-  Filter Vertices/Vectors pair, Lock Handles, named selections (deferred pending a design
-  pass against board sessions), the level-swapped properties block (smoothing groups,
-  U/V tess, tile properties), and the icon faces for the level toolbar (text until the
-  art pass). The panel spec — rollout inventory, per-level enable rules, icon and cursor
-  motifs — is `zone_painter_legacy_rollout_spec.md`.
+  (toggle-off), selection readout, Bind/Unbind and No smooth. ~~The Filter
+  Vertices/Vectors pair, Lock Handles~~ (DONE 2026-07-30, m51), ~~the level-swapped
+  properties block: smoothing groups, U/V tess~~ (DONE 2026-07-30, m52 — with Balance;
+  tile properties still pending the Tile-level design question; the Material-ID group
+  deliberately skipped, zones do not consume Max material ids). Still from the spec:
+  named selections (deferred pending a design pass against board sessions) and the icon
+  faces for the level toolbar (text until the art pass). The panel spec — rollout
+  inventory, per-level enable rules, icon and cursor motifs — is
+  `zone_painter_legacy_rollout_spec.md`.
 - **Bind command mode** (the legacy sticky drag-from-vertex-onto-edge): the current
   nearest-valid-edge button covers the authoring cases; a drag gesture needs the bind
   cursor art and a mouse-listener command mode, and waits for both.
