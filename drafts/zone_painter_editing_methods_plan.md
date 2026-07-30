@@ -160,38 +160,36 @@ with m43 + m50 green before AND after, so the proven 1→4 is exactly the code i
   neighbours); the mapper scene moves a corner first and the midpoint follows the
   EVALUATED curve on the modifier target.
 
-## A5. Bevel (extrude + outline)
+## A5 + A6. Bevel (outline) + Extrude "Normal: Local" — DONE 2026-07-30 (gate m58)
 
-Sloped walls: extrude, then OUTLINE the top — scale the island's boundary ring in its
-plane about the island centroid (negative outline = the classic tapered cliff).
+One arc on `topoExtrudePatches`, as planned.
 
-- Composes on `topoExtrudePatches`: an `outline` parameter (world metres of in/out per
-  boundary vertex along the ring's outward direction in the island plane). The wall
-  quads' top edges follow the outlined ring; the island's boundary verts (and their
-  riding tangents, the ride-in-file rule) move inward/outward; interior island verts
-  stay. Outward direction per boundary vertex = the XY normal of the boundary chain at
-  that vertex (average of its two boundary edge normals) — pin with a gate fixture.
-- **UI**: the extrude dialog grows an Outline field (0 default); the legacy Bevel
-  smoothing radios (Start/End Smooth/Linear/None) are about spline-side smoothing —
-  SKIP for zones (walls are fresh paintable surface; smoothing is the no-smooth flag's
-  job), note the deliberate omission.
-- **Gate mA5**: outlined ring at the exact in-plane offset, walls still weld-clean to
-  both rings, tiling rules hold, undo/round-trip, the extrude gate's scenes re-run with
-  outline 0 (bevel with no outline == extrude, byte for byte).
-
-## A6. Extrude "Normal: Local"
-
-The legacy Group/Local radio: extrude along the selection's own normal instead of world
-Z. For slopes and walls (extruding a ledge out of a cliff face we just built).
-
-- The extrude vector becomes `height * n̂` where n̂ = area-weighted average normal of the
-  selected patches' eval surfaces (Group), or per-island once multi-island selections
-  exist (keep Group semantics now — one selection, one normal). Plumb through the
-  existing (dx, dy, dz) — the transform already takes a full vector; only the glue
-  changes (`painter.extrudePatchSelection(h [, mode])`, dialog radio, the shift-drag
-  stays Z-constrained — the drag gesture is vertical by design).
-- **Gate mA6**: extrude a wall patch (from an mA5/m54 fixture) along Local — the island
-  moves along the wall's normal, not Z; Z mode unchanged byte-for-byte on flat fixtures.
+- **Outline** (`outline` param, default 0): per boundary vertex, the outward direction
+  in the XY plane — the average of its adjacent boundary edges' XY normals, oriented
+  away from the island patch's centroid — scaled by the outline metres. Applied to the
+  island's boundary COPIES after the raise, their riding island tangents with them
+  (the ride-in-file rule); interior island verts stay; the wall tops follow for free
+  (they ARE those vertices); the vertical wall tangents sit at the thirds of the
+  OUTLINED per-vertex vector, so the wall sides lean smoothly bottom to top. Wall-less
+  open border edges are not in the boundary list, so a border-touching ring outlines
+  only its walled portion (and a border-only ring cannot be outlined at all).
+- **Normal Local** is glue-only, as planned: `zpExtrudePatchSelectionEx` computes the
+  area-weighted eval normal over the face selection in OBJECT space (the eval mirror;
+  the diagonal cross (V2−V0)×(V3−V1) is twice the quad's area vector, so the raw sum is
+  area-weighted for free; the ring's XY-CCW convention makes +h rise on flat ground —
+  probed before gating) and passes h·n̂ through the existing (dx, dy, dz). Group
+  semantics: one selection, one normal; refuses a degenerate normal.
+- **UI**: the extrude dialog gains the Outline field and the Z / Local radio pair
+  (dialog-local toggle state, seeded from the last use); the shift-drag stays
+  Z-constrained by design. The legacy Bevel smoothing radios are deliberately absent —
+  walls are fresh paintable surface, smoothing is the no-smooth flag's job.
+  `painter.extrudePatchSelection(h [, outline [, local]])` (the 1-arg form unchanged).
+- **Gate m58**: outline 0 == plain extrude byte-for-byte; the outlined ring asserted
+  against an INDEPENDENT in-scene computation of the outward rule (h=8, outline=−2 on
+  the interior bassin patch: 4 walls, 4 copies, exact in-plane offsets); one undo
+  restores; round-trips; a freshly built WALL extruded along Local moves its island
+  sideways (|d| = h, |dz| small); and the whole m54 gate re-runs green (the Z path is
+  untouched).
 
 ## A7. Detach with Copy
 
