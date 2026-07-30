@@ -565,13 +565,49 @@ output 196v/1504vec/175p):
      file passes `--pm-modify-save-test` (our output is byte-round-trip encoder input).
    - Script surface: `painter.deletePatchSelection()` + read access `painter.patchCount` /
      `painter.tileAt`; panel Delete button at patch level.
+   **Detach + Attach LANDED 2026-07-30** — the file-level pair; the topology op list is
+   closed:
+   - **Detach** (`zpDetachPatchSelection`, patch level, one zone at a time): one file
+     carries one editable zone and the FILE is the brick identity, so the legacy "detach
+     as a new object" maps to "detach as a new file". The new brick is the current file
+     with the complement deleted, written through the atomic copy-save; the source then
+     loses the selection through the normal delete flow — both passes are the
+     corpus-proven delete transform, so paint survives on BOTH sides. The new file is NOT
+     opened into the session (zone set unchanged → the source-side delete stays Kind 6
+     UNDOABLE; the brick stays on disk across undo — a save is not undone). Names
+     collision-bump `<source>-det`, `-det2`, …; `findWorldZone` re-lists on a miss so the
+     fresh brick opens from the board immediately. Gate m45: markers travel to compacted
+     indices, detach source == plain delete BYTE FOR BYTE, undo byte-identity on both
+     write targets, refusals create nothing.
+   - **Attach** (`zpAttachZone(target, src)`, script-level; a panel pick mode waits for
+     cursor art): the source zone's mesh appends onto the target's write-target stream
+     reoriented through the two DISPLAY transforms (world positions keep, mirrored
+     placements refuse — winding would flip); positions come from the source's EVAL
+     mirror (mapper-applied), paint/binds from its freshly-flushed STORED stream, and the
+     per-patch paint travels verbatim (tiles live in the patch frame). The source FILE is
+     saved and closed — the brick on disk keeps everything, nothing is lost. The close
+     clears undo (zone-set change); the attach lands as the fresh stack's first Kind 6
+     stroke, so undo rolls the TARGET back while the source just stays closed. The
+     ANCHOR-CELL fixup is load-bearing: board placement re-derives from the authored
+     footprint origin every rebuild, and the merged geometry extends that corner — the
+     op moves `CellX/CellY` by the whole-cell delta (and the snapshot replays it both
+     ways) so the zone stays put in the world. Gate m46: pending source paint travels,
+     both sides keep world positions, undo byte-identical, instance/self refusals.
+   - **Found by detach's mid-op copy-save, fixed first (own commit): editing after an
+     in-session save was BROKEN** — `saveWholeFile`'s clean/build/disown cycle left the
+     live scene disowned (RklPatch claimed runs cleared), so the next carrier write-back
+     failed ("setRPatch failed"). The save now re-parses the scene right after
+     serializing (typed instances are created at serial time and survive the cycle, so
+     session pointers stay valid). Gate m31-5: paint/save/paint/save == single-save
+     session byte for byte.
 3. The 151 topology-edited files are the semantic reference corpus for op behaviour.
 4. Still open from the earlier gap list (design, not research): ~~undo raw snapshots~~
    (DONE — Kind 6, see the first-op entry above), ~~painted-state migration across shifted
    patch indices~~ (DONE — the per-patch records travel through the transform's remap),
    ~~the display re-evaluation path~~ (DONE — `rebuildWorkingSet` with the
    skipWriteBack/keepUndo flags). Remaining ops: ~~subdivide~~, ~~add quad~~ (add TRI
-   deferred — the zone corpus is all quads), ~~weld~~, detach/attach, ~~turn CCW/CW~~.
+   deferred — the zone corpus is all quads), ~~weld~~, ~~detach/attach~~, ~~turn CCW/CW~~
+   — the op list is CLOSED (2026-07-30).
 
    **Add Quad + Weld LANDED 2026-07-29** — together they close the practical authoring
    loop, gated end to end as one story:
