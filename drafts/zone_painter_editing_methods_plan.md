@@ -225,24 +225,31 @@ new brick file) WITHOUT removing it from the source.
   re-established) and undoes byte-exactly; copy-to-file writes a round-tripping brick
   while the session saves byte-identical to null-edit.
 
-## A8. Reset paint
+## A8. Reset paint — DONE 2026-07-30 (gate m61)
 
-The painter's ResetPatch (paint.cpp): clear a zone's paint wholesale — default tiles,
-white colors, displace 0. One click on dense misuse beats scripting fillTile loops.
+The painter's ResetPatch: clear a zone's paint wholesale — default tiles, white colors,
+displace 0.
 
-- Pure paint-core op over every patch of the target zone (fillTile(-1) + fillColor white
-  + fillDisplace 0 through the existing ops, ONE stroke). Danger-guarded: the panel
-  button confirms through a modal (the save-dialog pattern); scripts call it bare.
-- **Gate mA8**: painted fixture resets to the empty state, one undo restores byte-exact,
-  reset+save == a never-painted null-edit save where the fixture authored no paint
-  (assert on a synthetic-painted workspace, not on authored zones).
+- **As landed**: `CPaintCore::opResetZone` sweeps every patch through the existing
+  fill ops (fillTile(-1) + fillColor white + fillDisplace 0) with the per-op
+  `endStroke` SUSPENDED for the sweep (`m_SuspendStroke`) — one reset, ONE undo
+  stroke. The panel button (Session rollout) confirms through the reset modal showing
+  the resolved target zone; scripts call `painter.resetZonePaint(zone)` bare. The
+  button's target: the Prop-selected zone when set, else the session's only editable
+  object — a multi-file session without a Prop selection refuses (wiping the wrong
+  brick is not a mistake to design around).
+- **Gate m61**: reset → ONE undo → save is byte-identical to the null-edit baseline on
+  the authored fixture (the richest paint the fixture has); every sampled tile empties
+  in-session; the never-painted equality asserted on a SYNTHETIC workspace per the
+  plan's rule — reset+save gives emptyA, painting markers over emptyA and resetting
+  again saves byte-identical to null-edit(emptyA); unknown-zone refusal writes nothing.
 
-**A-order**: A1 → A3 → A4 → A5+A6 (one arc) → A2 → A7 → A8. A1 first (touches every
-handle edit; smallest data risk once the bit is pinned), A3 second (pure ergonomics,
-independent), A4 before A5 (both refactor subdivision/extrusion internals). The deferred
+**PART A IS CLOSED (2026-07-30, one session): A1 m55 → A3 m56 → A4 m57 → A5+A6 m58 →
+A2 m59 → A7 m60 → A8 m61, every method gated and committed individually.** The deferred
 set (named selections, bind drag mode, attach pick mode, Tile level) stays deferred on
 its stated dependencies; Add Tri / View-Render Steps / Tiled-mode group / Keep Mapping /
-Material ID remain CLOSED as not-applicable.
+Material ID remain CLOSED as not-applicable. Part B is the queue: B3 (flatten) first,
+then B2 → B1 (the sculpt ghost) → B4 (on the m57 engine) → B5 → B6 → B7.
 
 ---
 
