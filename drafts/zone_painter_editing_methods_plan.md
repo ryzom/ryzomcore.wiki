@@ -91,26 +91,36 @@ Manual makes the four interior controls real, editable points.
 - **Gate mA2**: toggle bytes/undo; bake-on-manual matches the auto derivation
   bit-for-bit; a manual interior moves and persists; auto patches refuse interior picks.
 
-## A3. Hide / Unhide All
+## A3. Hide / Unhide All — DONE 2026-07-30 (gate m56)
 
 Vertex/edge/patch level in the legacy Geometry group. On dense zones, the way to work on
 the back of a cliff.
 
-- **Decide persistence FIRST with a probe**: Max stores hidden flags in the element Flags
-  words — check whether the corpus carries any and whether the loader honours them. If
-  the corpus is clean, prefer SESSION-ONLY hide (a per-zone std::set keyed like the
-  selections) — cheaper, no byte churn, and matches how the tool treats display state
-  (weld view, arrows). If corpus files carry hidden flags, honour and write them
-  (value-op shape).
-- **Behaviour**: hidden patches drop from the cage collector, the pick paths, and the
-  overlay arrows; hidden elements refuse selection; ops on a selection ignore hidden
-  members (they cannot be selected). The LANDSCAPE keeps rendering them — hiding is a
-  cage/editing concept, not a rendering hole (state this; it differs from Max and is
-  right for terrain).
-- **Panel**: Hide + Unhide All buttons (all levels except Tile), sub-object-scoped like
-  Delete. `painter.hideSelection()` / `unhideAll()`.
-- **Gate mA3**: hidden patch is unpickable (patchClick through the real path), ops skip
-  it, unhide restores, session-only = no byte change (or flag bytes + undo if persisted).
+- **SESSION-ONLY, by the A1 probe's verdict**: `PATCH_HIDDEN` (patch Flags bit 1) is
+  carried by exactly 4 patches over the whole corpus and no vertex ever carries
+  `PVERT_HIDDEN` — the on-disk bits are preserved verbatim and never interpreted; the
+  hide set is `g_PatchHidden`, patch-keyed like the selections. Cleared by every
+  working-set rebuild (topology ops shift indices, open/close re-bases zone ids — a
+  stale entry would hide the WRONG patch), surviving plain mode switches (those rebuild
+  the landscape, not the working set).
+- **As landed**: hide resolves the current level's selection to the PATCHES it touches
+  (vertex level = patches using a selected vertex, edge level = patches of selected
+  edges); the selection then clears — hidden elements cannot stay selected (the
+  orphaned-tangent rule wholesale). Hidden patches drop from the cage collector, the
+  markers, the handle draw, all four pick paths and the overlay arrows; selection
+  setters refuse hidden targets (a vertex is hidden iff ALL its patches are — a rim
+  vertex shared with a visible patch stays workable, which is exactly the
+  work-on-the-back-of-a-cliff case). The LANDSCAPE keeps rendering hidden patches —
+  hiding is a cage/editing concept, not a rendering hole. NOT undoable (display state,
+  like the weld view and the arrows).
+- **Panel**: Hide + Unhide All row in the Patch rollout (Hide frozen without a
+  level-scoped selection; Unhide All frozen while nothing is hidden).
+  `painter.hideSelection()` / `unhideAll()` / `patchHidden(zone, p)`.
+- **Gate m56**: the REAL pick path (patchClick at the patch's projected centre, with a
+  positive control before the hide) no longer finds a hidden patch; scripted select
+  refuses; unhide restores the pick; hide+save is byte-identical to null-edit; the
+  fully-hidden vertex refuses while the rim vertex selects; a topology rebuild clears
+  the set.
 
 ## A4. Edge-level Subdivide + Propagate
 
