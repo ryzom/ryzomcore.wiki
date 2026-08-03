@@ -365,6 +365,7 @@ drafts/tutorial_roadmap.md
 drafts/pipeline_max_design.md
 drafts/pipeline_max_coverage.md
 drafts/max2gltf_plan.md
+drafts/web_asset_delivery_plan.md
 drafts/zone_painter_ui_stories.md
 drafts/zone_painter_patch_edit_plan.md
 drafts/zone_painter_legacy_rollout_spec.md
