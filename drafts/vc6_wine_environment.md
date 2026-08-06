@@ -62,6 +62,7 @@ From `nel/INSTALL` (which documents the official build as **Visual C++ 6.0 SP4**
 | **OpenAL** | sound driver | openal.org 1.0 SDK | **1.1 SDK** headers + import lib (the API is plain C and frozen there); the *runtime* can be a modern `soft_oal.dll` — same ABI | compile-side effectively version-capped by the SDK, not the implementation |
 | **Python** | `ai/pyserver` only | 1.5 documented (1.5.2) | **2.3.5** (last Python officially built with VC6; 2.4 moved to VC7.1) | optional — NeL core, snowballs and nelns don't touch it |
 | (Mesa 3.3) | Linux GL note only | — | — | Windows uses system `opengl32` |
+| (DirectX SDK) | not needed at this tree state; Ryzom-era client only (D3D/DInput8) | 9.0b/9.0c (Ryzom shipped Sep 2004) | **DX9.0c SDK Update Summer 2004** — last with in-box VC6 libs (Oct 2004 works via the separate "Extras" D3DX9; Dec 2004+ links a symbol VC6's linker can't resolve) | era-authentic and max-compatible coincide |
 
 Compiler: SP4 documented, **SP6 recommended** for the package (final servicing; one SP level throughout, see the C1902-class trap).
 
