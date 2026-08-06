@@ -50,6 +50,23 @@ Prepared on the XP VM like the VS2008 toolchain — install VC6 + **Service Pack
 - Case sensitivity: the lowercase-alias farm (`tool/wine_vs2008/lowercase_alias.py`) will likely be needed over `VC98/INCLUDE` + STLport once real builds start.
 - `MSDEV.EXE` under Wine is the big unknown — it is the IDE binary in CLI mode. Fallback if it misbehaves: a small `.dsp` parser emitting ninja/make (the format is simple line-based), or hand-driven `cl`/`lib` scripts per project.
 
+### Dependencies: era-accurate vs latest VC6-compilable
+
+From `nel/INSTALL` (which documents the official build as **Visual C++ 6.0 SP4**) cross-checked against actual code usage in the final CVS state. The tree is lean: no zlib, no ogg/vorbis, no mysql/curl anywhere; `snowballs2/client.dsp` adds only `freetype.lib` beyond system libs.
+
+| Dependency | Used by | Era version | Latest VC6-compilable | Notes |
+|---|---|---|---|---|
+| **STLport** | everything (`types_nl.h` hard gate) | 4.0 documented; 4.5.3/4.6.2 era-practical | **5.2.1** (final release; its own docs list MSVC 6 SP5+) | NeL uses the SGI iostreams — the STLport *library* must be built, headers alone don't suffice. Era fidelity → 4.6.2; 5.x changes defaults, treat as experiment |
+| **FreeType** | nel3d `font_generator`/`texture_font`; snowballs client | 2.0.x documented | current **2.13.x plausible** — the codebase remains "industry-standard ANSI C"; bundled project files are modern-VS, build via custom makefile/nmake | era → 2.0.9–2.1.x |
+| **libxml2** | nelmisc `i_xml`/`o_xml` | ~2.4.x (2001–2003) | **2.9.14 known-safe** (last 2.9; win32 MSVC script era); 2.10/2.11 nominally C89 but drifting (flexible array members appear) — verify on VM; 2.12+ is C99 | |
+| **OpenAL** | sound driver | openal.org 1.0 SDK | **1.1 SDK** headers + import lib (the API is plain C and frozen there); the *runtime* can be a modern `soft_oal.dll` — same ABI | compile-side effectively version-capped by the SDK, not the implementation |
+| **Python** | `ai/pyserver` only | 1.5 documented (1.5.2) | **2.3.5** (last Python officially built with VC6; 2.4 moved to VC7.1) | optional — NeL core, snowballs and nelns don't touch it |
+| (Mesa 3.3) | Linux GL note only | — | — | Windows uses system `opengl32` |
+
+Compiler: SP4 documented, **SP6 recommended** for the package (final servicing; one SP level throughout, see the C1902-class trap).
+
+For the VM: era-authentic set = STLport 4.6.2 + FreeType 2.1.x + libxml2 2.4.x-era (or 2.9.14 for sanity) + OpenAL 1.1 SDK, all built with the same VC6 SP6. The "latest" column is the upgrade headroom to probe once the era build is green.
+
 ### First milestones once the package lands
 
 1. `validate_vc6.sh` green.
