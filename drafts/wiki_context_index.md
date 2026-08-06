@@ -182,6 +182,7 @@ nel/windows_compatibility_targets.md
 nel/plugin_max_compatibility.md
 nel/vs2008_linux_wine.md
 nel/vs2008_wine_pluginmax_build.md
+drafts/vc6_wine_environment.md - VC6/Wine environment plan for nel_cvs-era reference builds (scaffold staged, toolchain pending)
 nel/version_bump.md
 nel/repository_history.md
 nel/games.md
