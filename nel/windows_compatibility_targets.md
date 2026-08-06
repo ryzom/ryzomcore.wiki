@@ -16,6 +16,9 @@ This table lists the highest running versions available for platforms no longer 
 
 Underlined libraries require custom builds.
 
+> Compiler-side counterparts (building *with* the era toolchains, hosted on Linux/Wine): [VS2008 under Wine](./vs2008_linux_wine) and the [VC6 environment draft](/drafts/vc6_wine_environment), which tables the era-vs-latest dependency ceilings for the original `nel_cvs` tree (STLport, FreeType, libxml2, OpenAL, Python, DX SDK Summer 2004 = last VC6).
+{.is-info}
+
 | OS Version | Rollup | Visual Studio | VS Runtime | IE | Firefox | DirectX | OpenGL | Python | Qt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Windows 95 OSR 2.5 | | 6.0 | 7.1 (2003) (?) | 5.5 SP2 | | 8.0a | | |

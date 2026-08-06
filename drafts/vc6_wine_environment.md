@@ -8,7 +8,7 @@ editor: markdown
 dateCreated: 2026-08-06T00:00:00.000Z
 ---
 
-> **Status: scaffold staged, toolchain package pending.** The Wine prefix, wrapper scripts and validation battery exist locally (below); the VC6 toolchain itself gets prepared on the WinXP VM (install + SP6 + dependency builds) and packaged like the VS2008 flow. Companion pages: [VS2008 under Wine](/nel/vs2008_linux_wine) for the conventions this mirrors.
+> **Status: scaffold staged, toolchain package pending.** The Wine prefix, wrapper scripts and validation battery exist locally (below); the VC6 toolchain itself gets prepared on the WinXP VM (install + SP6 + dependency builds) and packaged like the VS2008 flow. Companion pages: [VS2008 under Wine](/nel/vs2008_linux_wine) for the conventions this mirrors, and [Windows Compatibility Targets](/nel/windows_compatibility_targets) for the runtime-side matrix (which OS each era's binaries run on — this page covers the compiler-side ceilings instead).
 {.is-warning}
 
 ### Why
