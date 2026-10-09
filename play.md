@@ -2,7 +2,7 @@
 title: Try Ryzom Core
 description: 
 published: true
-date: 2026-05-21T13:43:58.172Z
+date: 2026-10-09T19:46:52.437Z
 tags: 
 editor: markdown
 dateCreated: 2021-09-28T09:28:50.906Z
@@ -11,6 +11,8 @@ dateCreated: 2021-09-28T09:28:50.906Z
 # Ryzom Core 4
 
 The Ryzom Core 4 demo server, account management system, and client downloads on this page are provided and maintained by **[Polyverse](https://polyverse.dev)**.
+
+This release includes the Ryzom Ring expansion.
 
 ## Account Creation
 
