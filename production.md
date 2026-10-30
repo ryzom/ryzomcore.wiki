@@ -23,6 +23,7 @@ dateCreated: 2019-11-25T03:23:31.644Z
 ## Configure shards
 
 * [Configure Patchman](configure_patchman)
+* [Service Dashboard](/development/servdash#production-servers) *(run the patchman services and the domains under servdash_cli instead of screen)*
 
 ## Server patch deployment
 

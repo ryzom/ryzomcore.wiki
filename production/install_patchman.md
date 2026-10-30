@@ -69,7 +69,7 @@ cd bin
 Patchman services store their configuration data under `/home/nevrax/[domain]`, `/home/nevrax/[domain]_bridge` and `/home/nevrax/[domain]_spm`, depending on the configuration.
 
 The Patchman services can be stopped using `./admin stop`.
-You can use `screen -r` to monitor the Patchman services manually.
+You can use `screen -r` to monitor the Patchman services manually. With the file `/home/nevrax/use_servdash` present before `./startup`, the services run under a [servdash_cli dashboard](/development/servdash#production-servers) instead of screen: `./admin join` attaches to it, and `servdash_cli --list` names every dashboard of the user.
 
 > While you haven't added the server to the server park configuration yet, you may see the debug message `getHost failed for hostName`.
 > If this issue persists, ensure you've correctly [setup the DNS lookup](./server_preparation) of your servers.

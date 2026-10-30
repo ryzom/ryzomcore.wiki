@@ -13,6 +13,7 @@ This page documents the setup of localhost shards for C++ debugging as well as f
 # Getting Started
 
 * [Quick Start for Windows](quickstart_windows)
+* [Service Dashboard](servdash) *(servdash_gui and servdash_cli: run, watch and control a shard; MCP server for agents)*
 
 # Development
 

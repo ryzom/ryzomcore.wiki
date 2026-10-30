@@ -114,6 +114,8 @@ To give your account developer privileges, go to the **user** table in the **nel
 
 ## Launch a Development Shard
 
+The shard scripts open the [service dashboard](/development/servdash): servdash_gui in its own window, or, with `"Headless": true` in **.nel\config.json**, servdash_cli in the console for a box reached over SSH. Each process has a row with a state light and a start or stop button, and the pane of the selected process shows its console with a command line. The screenshots below are of the older Win32 dashboard; the layout is the same.
+
 ### Unifier
 
 Run the **shard_unifier.bat** script. This launches the Unifier which joins the mainland and Ring shards together, as well as the administrative services. Wait for all the services to launch, then switch to the **SU** tab.
@@ -196,4 +198,4 @@ Open the build pipeline console, and run **python b3_shard_dev.py** to reinitial
 
 # Stopping the shard
 
-Close the Ring dashboard. When that is finished, the Mainland window. Then the Unifier. After that, close the Web.
+Close the Ring dashboard. When that is finished, the Mainland window. Then the Unifier. After that, close the Web. In the console, **F12** twice does the same for one dashboard, and `servdash_cli --shutdown-all` stops every running dashboard with its services.
