@@ -116,6 +116,8 @@ To give your account developer privileges, go to the **user** table in the **nel
 
 The shard scripts open the [service dashboard](/development/servdash): servdash_gui in its own window, or, with `"Headless": true` in **.nel\config.json**, servdash_cli in the console for a box reached over SSH. Each process has a row with a state light and a start or stop button, and the pane of the selected process shows its console with a command line. The screenshots below are of the older Win32 dashboard; the layout is the same.
 
+The development domain binds every service port to localhost (`BindAddress = "127.0.0.1";` in **patchman\shard_ctrl_dev.txt** and in the AES config), so the naming services, the service ports, the admin ports and the backup service cannot be reached from other machines. The client ports of the FES (UDP and QUIC) and the web server on port 9042 are the only ports open to the network.
+
 ### Unifier
 
 Run the **shard_unifier.bat** script. This launches the Unifier which joins the mainland and Ring shards together, as well as the administrative services. Wait for all the services to launch, then switch to the **SU** tab.
