@@ -30,22 +30,23 @@ Package layout (single archive, ~235 MiB, built the same way as the VS2008 `tool
 | Path | What | From |
 |---|---|---|
 | `drive_c/Program Files/Microsoft Visual Studio` | VC6 SP5+PP (VC98, Common, incl. `MSPDB60.DLL` in `Common/MSDev98/Bin`) | working WinXP install, zipped |
-| `drive_c/DX90SDK` | DirectX 9.0 SDK Update (Summer 2003), trimmed to Include/Lib | SDK archive |
-| `drive_c/nevrax/extern/DX8` | relative symlinks → `DX90SDK` — the Nevrax `paths.reg` convention (DX before VC98 on the include path, under an `DX8`-era directory name) | package |
+| `drive_c/DX90SDK` | DirectX 9.0 SDK Update (Summer 2003), trimmed to Include/Lib — ships **un-pathed**; stage via `NL_VC6_DX` (below) | SDK archive |
 | `drive_c/…/VC98/Bin/CL.EXE`, `LINK.EXE` | injector wrappers, see below | source included |
 | `wine-vc6/winecl6-{env,cc,lib,link,rc}` | build wrapper scripts | source included |
 | `wine-vc6/src/{zmhook.c,cl_wrap.c}` | source of all custom executables | — |
 | `README.md` | full documentation of the above, including a rebuild-from-archives recipe | — |
 
+The prefix is **win32** (`WINEARCH=win32` at creation). **No extern folder structuring is imposed** — the Nevrax-convention `C:\NEVRAX\EXTERN\*` layout (a `DX8`-named shim over `DX90SDK`, per-library trees) is a per-project overlay, not baseline; where extern packages live is the consumer project's choice.
+
 Deliberately **excluded** from the baseline: Platform SDKs (the Feb 2001 and Feb 2003 PSDKs are available separately for experiments — see the trap below for why they must stay off the include path), the 3ds Max SDK, STLport (per-project: era NeL stages its own), and the link-identity probe hooks used during the Ryzom Beta 2 work.
 
-**Externals are per-project, not in the baseline**: STLport 4.x headers + VC6-built iostreams library (era-authentic 4.5.3; must be **first** on `INCLUDE` — the `NL_VC6_STLPORT` env var stages it, `/dev/null` disables), FreeType 2.1.x, libxml2 2.4.x/2.6.x, libjpeg 6b, zlib, GLEXT, EAX 2.x — all built with this same VC6 where needed. The DX row in the dependency survey below stands: at the final CVS tree state the core needs no DX SDK; the Ryzom-era client is where the Summer 2003 SDK enters (see the reversal's pinned setup).
+**Externals are per-project, not in the baseline**: STLport 4.x headers + VC6-built iostreams library (era-authentic 4.5.3 — upstream sourceforge tarball, md5 `cd4dd34b623a8704fbc800de79705171`, header-identical to the Nevrax-era `wpkg` package; must be **first** on `INCLUDE` — the `NL_VC6_STLPORT` env var stages it, `/dev/null` disables), FreeType 2.1.x, libxml2 2.4.x/2.6.x, libjpeg 6b, zlib, GLEXT, EAX 2.x — all built with this same VC6 where needed. The DX row in the dependency survey below stands: at the final CVS tree state the core needs no DX SDK; the Ryzom-era client is where the Summer 2003 SDK enters (see the reversal's pinned setup).
 
 ### Environment wrapper
 
-`winecl6-env` assembles the environment (INCLUDE/LIB/WINEPATH) and every `winecl6-*` script sources it, then runs the tool through Wine with Unix→Windows path translation (`translate_args` — same shape as the VS2008 layer, including the glued-`/FI` case; additionally **drops `/showIncludes`**, which cl 12.00 predates). Env knobs: `NL_VC6_PREFIX` (prefix location), `NL_VC6_STLPORT` (STLport staging; `/dev/null` for STLport-free builds such as modern ryzomcore), `WINEDEBUG` (default `-all`).
+`winecl6-env` assembles the environment (INCLUDE/LIB/WINEPATH) and every `winecl6-*` script sources it, then runs the tool through Wine with Unix→Windows path translation (`translate_args` — same shape as the VS2008 layer, including the glued-`/FI` case; additionally **drops `/showIncludes`**, which cl 12.00 predates). Env knobs: `NL_VC6_PREFIX` (prefix location), `NL_VC6_STLPORT` (STLport staging; `/dev/null` for STLport-free builds such as modern ryzomcore), `NL_VC6_DX` (DX SDK staging: any Windows path to an SDK root with `INCLUDE`/`LIB`, e.g. `'C:\DX90SDK'`; unset, the Nevrax `C:\NEVRAX\EXTERN\DX8` location is used *if it exists* — reversal overlay convention —, otherwise no DX at all), `WINEDEBUG` (default `-all`).
 
-Include order when STLport is staged: **STLport → DX → VC98** (+MFC/ATL). `windows.h` resolves to VC98 (the DX SDK has none); the only header collision is VC98 `windows.h` → `winnt.h` → DX `basetsd.h`, which is inert on `_MSC_VER` 1200 (`_W64` is empty, `INT_PTR` stays 32-bit). LIB: DX libs first, then VC98, then STLport.
+Default include order in the pristine baseline is **VC98 only**. Fully staged (era NeL): **STLport → DX → VC98** (+MFC/ATL). `windows.h` resolves to VC98 (the DX SDK has none); the only header collision is VC98 `windows.h` → `winnt.h` → DX `basetsd.h`, which is inert on `_MSC_VER` 1200 (`_W64` is empty, `INT_PTR` stays 32-bit). LIB: DX libs first, then VC98, then STLport.
 
 > **Never put a Platform SDK on this path for VC6.** PSDK 2003 `winbase.h` `Interlocked*` overloads are C2733 on cl 12.00, and a later PSDK in front of VC98 also breaks VC6 C++ via the newer `winnt.h` (`__w64`). The PSDK include order is a VS2008-era concern; for VC6 it is simply wrong.
 {.is-warning}
@@ -62,6 +63,7 @@ The VS2008 page's trap list mostly does not apply (VC6 has no manifests, no `mt.
 - **`/Fe:name.exe` colon form** — same as the VS2008 page: use the no-colon `/Fename.exe` form.
 - **Case sensitivity** has not needed the alias farm so far for VC98/STLport/DX headers (consistent internal casing); the dual-case farm trick exists in the externals tooling if a vendor tree ever needs it.
 - **`RC.EXE`** lives in `Common/MSDev98/Bin` in VC6 (not `VC98/Bin`) — the wrapper points there; `/nologo` is accepted at this vintage.
+- **`WINEARCH=win32` at prefix creation.** `wineboot -i` on a 64-bit host without it gives a win64 prefix (`Program Files (x86)`, `syswow64`). The 32-bit VC6 tools still run under WOW64 there — verified: a win64 prefix produced byte-identical object content against the win32 one — but the win32 convention is smaller, skips the WOW64 layer, and matches the VS2008 flow; verify `#arch=win32` in `system.reg` after init.
 
 ### Driving builds
 
