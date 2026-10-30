@@ -33,6 +33,8 @@ On Windows, the configuration script prefers toolchains which have the external 
 
 For Linux builds, the SteamRT Scout Docker build containers are prefered, using Hunter dependencies to create a self-contained static build that ideally runs on any Linux distro.
 
+Without a native Visual Studio 2008, the 32-bit Windows client is built with the Visual Studio 2008 toolchain under Wine, in the **ryzombuild_wine_amd64** Docker image. The **_configure_docker.bat** script downloads the packaged toolchain prefix (the same one the GitHub CI uses) into a Docker volume, and the quick start scans the Visual Studio installations in it like native ones; the build lands under **build_docker**.
+
 #### Release Server
 
 The default server target is Ubuntu 24.04 LTS. This may change as needed. You should select your own distribution in the **.nel/config.json** pipeline configuration file.
