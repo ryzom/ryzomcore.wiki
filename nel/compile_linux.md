@@ -8,14 +8,14 @@ editor: markdown
 dateCreated: 2022-03-10T07:08:48.686Z
 ---
 
-This guide covers the process of compiling the **NeL engine**  using **GCC**  and **Ninja**  on **Ubuntu 20.04 LTS** or later. The steps below will help you set up the environment, clone the repository, and build the project.
+This guide covers the process of compiling the **NeL engine**  using **GCC**  and **Ninja**  on **Ubuntu 22.04 LTS** or later. The steps below will help you set up the environment, clone the repository, and build the project.
 
 # Prerequisites
 ## Install Required Software and Libraries
 
 Make sure to have the following tools and libraries installed on your system. Open a command line terminal, and install the required packages.
 
-### Ubuntu 20.04 LTS or Ubuntu 22.04 LTS
+### Ubuntu 22.04 LTS or later
 
 <!-- Synchronize with azure-pipelines.yml, currently targeting Ubuntu 22.04 LTS -->
 

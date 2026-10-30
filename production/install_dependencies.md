@@ -10,6 +10,48 @@ dateCreated: 2020-02-15T06:20:09.830Z
 
 Have you finished [preparing your server](./server_preparation)? Great! This article lists the required dependencies that need to be installed.
 
+# Ubuntu 26.04 LTS
+
+```
+sudo apt update
+sudo apt install aria2
+aria2c https://packages.microsoft.com/config/ubuntu/26.04/packages-microsoft-prod.deb
+sudo dpkg -i packages-microsoft-prod.deb
+rm packages-microsoft-prod.deb
+sudo apt update
+sudo apt install cmake build-essential gdb bison autoconf automake \
+libpng-dev libjpeg-dev libgif-dev libfreetype-dev \
+liblua5.2-dev libluabind-dev libcpptest-dev \
+libogg-dev libvorbis-dev libopenal-dev \
+libavcodec-dev libavformat-dev libavdevice-dev libswscale-dev \
+libmysqlclient-dev libxml2-dev libcurl4-openssl-dev libssl-dev \
+libsquish-dev liblzma-dev libgsf-1-dev \
+7zip screen nano \
+libmsquic \
+-y
+```
+
+# Ubuntu 24.04 LTS
+
+```
+sudo apt update
+sudo apt install aria2
+aria2c https://packages.microsoft.com/config/ubuntu/24.04/packages-microsoft-prod.deb
+sudo dpkg -i packages-microsoft-prod.deb
+rm packages-microsoft-prod.deb
+sudo apt update
+sudo apt install cmake build-essential gdb bison autoconf automake \
+libpng-dev libjpeg-dev libgif-dev libfreetype-dev \
+liblua5.2-dev libluabind-dev libcpptest-dev \
+libogg-dev libvorbis-dev libopenal-dev \
+libavcodec-dev libavformat-dev libavdevice-dev libswscale-dev libpostproc-dev \
+libmysqlclient-dev libxml2-dev libcurl4-openssl-dev libssl-dev \
+libsquish-dev liblzma-dev libgsf-1-dev \
+7zip screen nano \
+libmsquic \
+-y
+```
+
 # Ubuntu 22.04 LTS
 
 ```
@@ -31,7 +73,9 @@ libmsquic \
 -y
 ```
 
-# Ubuntu 20.04 LTS
+<!--
+
+# Ubuntu 20.04 LTS *(EOL)*
 
 ```
 sudo apt update
@@ -51,8 +95,6 @@ p7zip-full screen nano \
 libmsquic \
 -y
 ```
-
-<!--
 
 # Ubuntu 18.04 LTS *(EOL)*
 ```

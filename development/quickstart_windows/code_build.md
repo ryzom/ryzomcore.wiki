@@ -35,7 +35,7 @@ For Linux builds, the SteamRT Scout Docker build containers are prefered, using 
 
 #### Release Server
 
-The default server target is Ubuntu 20.04 LTS. This may change as needed. You should select your own distribution in the **.nel/config.json** pipeline configuration file.
+The default server target is Ubuntu 24.04 LTS. This may change as needed. You should select your own distribution in the **.nel/config.json** pipeline configuration file.
 
 #### Development Client, Server, Tools, and Samples
 
