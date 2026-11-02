@@ -29,7 +29,7 @@ Download the following three archives, and extract as specified.
 <!-- Synchronize with https://wiki.ryzom.dev/e/en/nel/compile_windows -->
 
 ### Precompiled using Visual Studio 2022
-* **Source**: *(Optional)* https://cdn.ryzom.dev/core/2026q4_external_v143_x64_src.7z
+* **Source**: *(Optional)* https://cdn.ryzom.dev/core/2026q4_external_v143_x64_src.7z *(3.71 GiB)*
   * Extract to **C:\\2026q4_external_v143_x64_src**
 * **Binaries and Debug Symbols**: https://cdn.ryzom.dev/core/2026q4_external_v143_x64.7z *(2.03 GiB)*
   * Extract to **C:\\2026q4_external_v143_x64**

@@ -18,7 +18,7 @@ Download and extract the 3rd party external libraries package.
 
 <!-- Synchronize with https://wiki.ryzom.dev/e/en/development/quickstart_windows -->
 
-* **Source**: *(Optional)* https://cdn.ryzom.dev/core/2026q4_external_v143_x64_src.7z
+* **Source**: *(Optional)* https://cdn.ryzom.dev/core/2026q4_external_v143_x64_src.7z *(3.71 GiB)*
   * Extract to **C:\\2026q4_external_v143_x64_src**
 * **Binaries and Debug Symbols**: https://cdn.ryzom.dev/core/2026q4_external_v143_x64.7z *(2.03 GiB)*
   * Extract to **C:\\2026q4_external_v143_x64**
