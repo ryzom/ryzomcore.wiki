@@ -24,6 +24,8 @@ dateCreated: 2025-07-30T20:15:11.746Z
 
 # Working Drafts
 
+* [VS2022 Targets from Linux with clang-cl](clangcl_linux_sysroot): Windows x64 cross toolchain without Wine — clang-cl and lld against a packaged MSVC + Windows SDK sysroot, linking the stock `2026q4_external_v143_x64` externals
+* [Visual C++ 6.0 under Wine](vc6_wine_environment): Toolchain package for building the original CVS-era NeL with its original compiler, the counterpart of the VS2008 environment
 * [Pipeline Max Design](pipeline_max_design): Codified design of the headless `.max` parser/writer — storage lifecycle, roundtrip invariants, known defects, extension rules
 * [Max Geometry Formats](max_geometry_formats): NeL Patch Edit serialization format, etc
 * [Trivia — The Karavan Ship Is a Biped](trivia_biped_ship): The ship's hover-wobble is a Character Studio walk cycle, and its hover height is the biped balance solver
