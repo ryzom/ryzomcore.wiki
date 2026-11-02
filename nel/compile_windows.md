@@ -18,10 +18,10 @@ Download and extract the 3rd party external libraries package.
 
 <!-- Synchronize with https://wiki.ryzom.dev/e/en/development/quickstart_windows -->
 
-* **Source**: *(Optional)* https://cdn.ryzom.dev/core/2022q2_external_v143_x64_src.7z *(1.29 GiB)*
-  * Extract to **C:\\2022q2_external_v143_x64_src**
-* **Binaries and Debug Symbols**: https://cdn.ryzom.dev/core/2022q2_external_v143_x64.7z *(1.31 GiB)*
-  * Extract to **C:\\2022q2_external_v143_x64**
+* **Source**: *(Optional)* https://cdn.ryzom.dev/core/2026q4_external_v143_x64_src.7z
+  * Extract to **C:\\2026q4_external_v143_x64_src**
+* **Binaries and Debug Symbols**: https://cdn.ryzom.dev/core/2026q4_external_v143_x64.7z *(2.03 GiB)*
+  * Extract to **C:\\2026q4_external_v143_x64**
 
 ## Install Required Software
 
@@ -62,7 +62,7 @@ cd build
 Run CMake with the tools, samples, and Assimp set to ON, and MFC, Qt, Ryzom, NeLNS, and Snowballs set to OFF. Replace the paths in the CMAKE_PREFIX_PATH option with the appropriate paths for your system.
 
 ```bash
-cmake -G "Visual Studio 17 2022" -DWITH_NEL_TOOLS=ON -DWITH_NEL_SAMPLES=ON -DWITH_ASSIMP=ON -DWITH_NEL_TESTS=OFF -DWITH_MFC=OFF -DWITH_QT=OFF -DWITH_RYZOM=OFF -DWITH_NELNS=OFF -DWITH_SNOWBALLS=OFF -DWITH_EXTERNAL=OFF -DWITH_STATIC_LIBXML2=OFF -DWITH_STATIC_CURL=OFF -DWITH_LUA51=OFF -DWITH_LUA52=ON "-DCMAKE_PREFIX_PATH=C:\2022q2_external_v143_x64\zlib;C:\2022q2_external_v143_x64\openssl;C:\2022q2_external_v143_x64\curl;C:\2022q2_external_v143_x64\libjpeg;C:\2022q2_external_v143_x64\libpng;C:\2022q2_external_v143_x64\libxml2;C:\2022q2_external_v143_x64\freetype;C:\2022q2_external_v143_x64\squish;C:\2022q2_external_v143_x64\ogg;C:\2022q2_external_v143_x64\vorbis;C:\2022q2_external_v143_x64\ffmpeg;C:\2022q2_external_v143_x64\openal-soft;C:\2022q2_external_v143_x64\lua;C:\2022q2_external_v143_x64\luabind;C:\2022q2_external_v143_x64\ffmpeg;C:\2022q2_external_v143_x64\mariadb-connector-c;C:\2022q2_external_v143_x64\assimp;C:\2022q2_external_v143_x64\qt5;C:\2022q2_external_v143_x64\boost" ..
+cmake -G "Visual Studio 17 2022" -DWITH_NEL_TOOLS=ON -DWITH_NEL_SAMPLES=ON -DWITH_ASSIMP=ON -DWITH_NEL_TESTS=OFF -DWITH_MFC=OFF -DWITH_QT=OFF -DWITH_RYZOM=OFF -DWITH_NELNS=OFF -DWITH_SNOWBALLS=OFF -DWITH_EXTERNAL=OFF -DWITH_STATIC_LIBXML2=OFF -DWITH_STATIC_CURL=OFF -DWITH_LUA51=OFF -DWITH_LUA55=ON "-DCMAKE_PREFIX_PATH=C:\2026q4_external_v143_x64\zlib;C:\2026q4_external_v143_x64\openssl;C:\2026q4_external_v143_x64\curl;C:\2026q4_external_v143_x64\libjpeg;C:\2026q4_external_v143_x64\libpng;C:\2026q4_external_v143_x64\giflib;C:\2026q4_external_v143_x64\libxml2;C:\2026q4_external_v143_x64\libxslt;C:\2026q4_external_v143_x64\freetype;C:\2026q4_external_v143_x64\squish;C:\2026q4_external_v143_x64\ogg;C:\2026q4_external_v143_x64\vorbis;C:\2026q4_external_v143_x64\ffmpeg;C:\2026q4_external_v143_x64\openal-soft;C:\2026q4_external_v143_x64\lua;C:\2026q4_external_v143_x64\luabind;C:\2026q4_external_v143_x64\mariadb-connector-c;C:\2026q4_external_v143_x64\assimp;C:\2026q4_external_v143_x64\msquic;C:\2026q4_external_v143_x64\boost;C:\2026q4_external_v143_x64\qt5" ..
 ```
 
 ## Build the Project

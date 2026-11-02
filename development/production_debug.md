@@ -28,8 +28,8 @@ Change **Working Directory** to the folder where your production client is insta
 On **Environment**, hit the arrow down on the right, choose **Edit**, and enter the environment **PATH** for your extenal libraries. For example, the following environment.
 
 ```
-PATH=C:\2019q4_external_v142_x64\zlib\bin;C:\2019q4_external_v142_x64\curl\bin;C:\2019q4_external_v142_x64\openssl\bin;C:\2019q4_external_v142_x64\libjpeg\bin;C:\2019q4_external_v142_x64\libpng\bin;C:\2019q4_external_v142_x64\libiconv\bin;C:\2019q4_external_v142_x64\libxml2\bin;C:\2019q4_external_v142_x64\freetype\bin;C:\2019q4_external_v142_x64\squish\bin;C:\2019q4_external_v142_x64\ogg;C:\2019q4_external_v142_x64\vorbis\bin;C:\2019q4_external_v142_x64\openal-soft\bin;C:\2019q4_external_v142_x64\lua\bin;C:\2019q4_external_v142_x64\luabind\bin;C:\2019q4_external_v142_x64\mariadb-connector-c\bin;C:\2019q4_external_v142_x64\assimp\bin;C:\2019q4_external_v142_x64\qt5\bin;C:\2019q4_external_v142_x64\qt5\plugins;%PATH%
-QT_PLUGIN_PATH=C:\2019q4_external_v142_x64\qt5\plugins
+PATH=C:\2026q4_external_v143_x64\zlib\bin;C:\2026q4_external_v143_x64\curl\bin;C:\2026q4_external_v143_x64\openssl\bin;C:\2026q4_external_v143_x64\libjpeg\bin;C:\2026q4_external_v143_x64\giflib\bin;C:\2026q4_external_v143_x64\libpng\bin;C:\2026q4_external_v143_x64\libxml2\bin;C:\2026q4_external_v143_x64\freetype\bin;C:\2026q4_external_v143_x64\ogg\bin;C:\2026q4_external_v143_x64\vorbis\bin;C:\2026q4_external_v143_x64\openal-soft\bin;C:\2026q4_external_v143_x64\lua\bin;C:\2026q4_external_v143_x64\mariadb-connector-c\bin;C:\2026q4_external_v143_x64\assimp\bin;C:\2026q4_external_v143_x64\qt5\bin;C:\2026q4_external_v143_x64\qt5\plugins;%PATH%
+QT_PLUGIN_PATH=C:\2026q4_external_v143_x64\qt5\plugins
 ```
 
 Hit **Start Debugging**.

@@ -22,7 +22,7 @@ dateCreated: 2026-07-07T00:00:00.000Z
 Beyond the base VS2008 toolchain archive from the companion page, extracted into the *same* prefix's `drive_c`:
 
 - **Max 2010 SDK** → `Program Files/Autodesk/3ds Max 2010 SDK/` (top-level archive folder name matches). `Find3dsMaxSDK.cmake` looks for `maxsdk/include/maxversion.h` under `$ENV{PROGRAMFILES}/Autodesk/3ds Max <year> SDK/maxsdk`.
-- **Externals** (`2019q4_external_v90_x86`, matching `nel_plugin_max_9_x86.bat`/`_2010_x86.bat`/`_2012_x86.bat`'s redist paths) → `C:\2019q4_external_v90_x86` directly (not under `Program Files`) — one subfolder per library (`zlib/include`, `zlib/lib`, `boost/include`, ...), *not* a single unified tree.
+- **Externals** (`2026q4_external_v90_x86`, matching `nel_plugin_max_9_x86.bat`/`_2010_x86.bat`/`_2012_x86.bat`'s redist paths) → `C:\2026q4_external_v90_x86` directly (not under `Program Files`) — one subfolder per library (`zlib/include`, `zlib/lib`, `boost/include`, ...), *not* a single unified tree.
 - **DirectX SDK (June 2010)** → `Program Files/Microsoft DirectX SDK (June 2010)/` — required unconditionally for *any* MSVC configure of this repo (see "Genuine upstream bugs" below), regardless of whether a Direct3D driver is actually being built.
 
 With everything extracted, one script prepares the prefix (idempotent — safe to rerun after adding archives):
@@ -87,7 +87,7 @@ for d in \
   "$PFX/Program Files/Microsoft SDKs/Windows/v6.0A/Lib" \
   "$PFX/Program Files/Microsoft DirectX SDK (June 2010)/Include" \
   "$PFX/Program Files/Microsoft DirectX SDK (June 2010)/Lib" \
-  "$PFX/2019q4_external_v90_x86"
+  "$PFX/2026q4_external_v90_x86"
 do
   python3 lowercase_alias.py "$d"
 done
@@ -144,7 +144,7 @@ export DXSDK_DIR="$PROGRAMFILES/Microsoft DirectX SDK (June 2010)"
 - Compiler/linker/ar paths under the `VC_DIR` shadow; `CMAKE_MT`/`CMAKE_RC_COMPILER` at the plain wrappers.
 - All three `CMAKE_FIND_ROOT_PATH_MODE_*` = `NEVER` (the `ONLY`-with-empty-root trap — see the companion page).
 - Per-config compiler flags forced to `/Z7` + `/MD` (the `/Zi`-breaks-under-Wine and silent-`/MDd`-failure traps).
-- `CMAKE_PREFIX_PATH` from a glob over the per-library externals tree (`<prefix>/drive_c/2019q4_external_v90_x86/*` by default), with a fail-fast error when the glob is empty.
+- `CMAKE_PREFIX_PATH` from a glob over the per-library externals tree (`<prefix>/drive_c/2026q4_external_v90_x86/*` by default), with a fail-fast error when the glob is empty.
 - `NL_EMBED_SXS_MANIFEST_MT ON` — the traditional manifest flow (see the companion page's *Manifest embedding* section; on CMake 3.30+ CMake's own `vs_link` runs the mt pass, on older CMake a POST_BUILD step does).
 - `CMAKE_DISABLE_FIND_PACKAGE_MySQL` — the externals carry no mariadb client for VC9, and with find-root `NEVER` the stock `FindMySQL` happily finds the Linux host's own mariadb, putting a nonexistent `mariadb.lib` on MSVC link lines.
 
@@ -160,7 +160,7 @@ cmake -G Ninja \
   -DWITH_FFMPEG=OFF -DWITH_MSQUIC=OFF -DWITH_QT=OFF -DWITH_QT5=OFF -DWITH_QT6=OFF \
   -DWITH_STATIC_LIBXML2=OFF -DWITH_STATIC_CURL=OFF -DCURL_NO_CURL_CMAKE=ON \
   -DFINAL_VERSION=ON \
-  -DWITH_LUA51=OFF -DWITH_LUA53=ON \
+  -DWITH_LUA51=OFF -DWITH_LUA55=ON \
   -DWITH_MFC=ON \
   -DWITH_DRIVER_DIRECT3D=OFF -DWITH_DRIVER_DSOUND=OFF -DWITH_DRIVER_XAUDIO2=OFF \
   -DWITH_DRIVER_OPENGL=ON -DWITH_DRIVER_OPENGL3=ON -DWITH_DRIVER_OPENAL=OFF \
@@ -214,7 +214,7 @@ cmake -G Ninja \
   -DWITH_EXTERNAL=OFF -DWITH_STLPORT=OFF -DWITH_NEL_TESTS=OFF -DWITH_TESTING=OFF -DWITH_STATIC=ON \
   -DWITH_FFMPEG=OFF -DWITH_MSQUIC=OFF -DWITH_QT=OFF -DWITH_QT5=OFF -DWITH_QT6=OFF \
   -DWITH_STATIC_LIBXML2=OFF -DWITH_STATIC_CURL=OFF -DCURL_NO_CURL_CMAKE=ON \
-  -DFINAL_VERSION=ON -DWITH_LUA51=OFF -DWITH_LUA53=ON -DWITH_MFC=ON \
+  -DFINAL_VERSION=ON -DWITH_LUA51=OFF -DWITH_LUA55=ON -DWITH_MFC=ON \
   -DWITH_DRIVER_DIRECT3D=OFF -DWITH_DRIVER_DSOUND=OFF -DWITH_DRIVER_XAUDIO2=OFF \
   -DWITH_DRIVER_OPENGL=ON -DWITH_DRIVER_OPENGL3=ON -DWITH_DRIVER_OPENAL=OFF \
   -DWITH_RYZOM_CLIENT=OFF -DWITH_RYZOM_SERVER=OFF -DWITH_RYZOM_TOOLS=OFF -DWITH_ASSIMP=OFF \
@@ -224,7 +224,7 @@ cmake -G Ninja \
   /path/to/ryzomcore
 ```
 
-Targets are `.exe` (`ninja pipeline_max_export_zone.exe`, `…_export_shape.exe`, `pipeline_max_corpus_test.exe`, …). **Running** an exe needs the release external DLLs (libxml2/jpeg62/libpng16/zlib/freetype/…) from `2019q4_external_v90_x86/*/bin/` on its search path (copy them next to the exe) and Windows-form path arguments (`winepath -w`); a thin per-tool wrapper that does both lets the x64 corpus drivers (`zone_corpus.py`, etc.) drive the VS2008 binaries via `--bin`.
+Targets are `.exe` (`ninja pipeline_max_export_zone.exe`, `…_export_shape.exe`, `pipeline_max_corpus_test.exe`, …). **Running** an exe needs the release external DLLs (libxml2/jpeg62/gif/libpng16/z/freetype/…) from `2026q4_external_v90_x86/*/bin/` on its search path (copy them next to the exe) and Windows-form path arguments (`winepath -w`); a thin per-tool wrapper that does both lets the x64 corpus drivers (`zone_corpus.py`, etc.) drive the VS2008 binaries via `--bin`.
 
 ### See also
 

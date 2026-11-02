@@ -18,13 +18,13 @@ Add `AllowDebugLua = 1;` to the `client.cfg` file.
 
 Build **luasocket** from https://github.com/diegonehab/luasocket, edit `Lua.props` to match the paths of your **Lua** build, then just run the build project.
 
-A pre-built binary is available under `C:\2022q2_external_v143_x64\luasocket-master\x64\Release` in the [Quick Start package](./quickstart_windows).
+The pre-built binary that came with the 2022q2 externals targets their Lua 5.4; the 2026q4 externals ship Lua 5.5, so build luasocket against that.
 
 For example:
 
 ```
-    <LUAV>5.4</LUAV>
-    <LUAPREFIX>C:\2022q2_external_v143_x64\lua\</LUAPREFIX>
+    <LUAV>5.5</LUAV>
+    <LUAPREFIX>C:\2026q4_external_v143_x64\lua\</LUAPREFIX>
     <LUALIB>$(LUAPREFIX)\lib</LUALIB>
     <LUACDIR>$(LUAPREFIX)\bin</LUACDIR>
     <LUALDIR>$(LUAPREFIX)\bin\lua</LUALDIR>
