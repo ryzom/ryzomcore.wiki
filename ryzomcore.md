@@ -2,7 +2,7 @@
 title: Ryzom Core Archive
 description: 
 published: true
-date: 2023-03-26T20:25:22.218Z
+date: 2026-11-11T09:20:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:38:16.541Z
@@ -99,6 +99,8 @@ dateCreated: 2019-11-25T02:38:16.541Z
 [Chat-Sample_19365915](Chat-Sample_19365915) ➜ [Chat Sample](/nel/net/samples/chat)
 
 ## AMS
+*The AMS, the account management system that these archived pages describe, has since been removed from Ryzom Core. The account tool replaced it, see [Service Layout](/production/service_layout).*
+
 [Account-Management-System_13729793](Account-Management-System_13729793)
 [27197446](27197446) Account Management System:Achievements Plugin Hooks
 [AMS-Design-Info_13729795](AMS-Design-Info_13729795)

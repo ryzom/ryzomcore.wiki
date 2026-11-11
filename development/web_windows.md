@@ -2,7 +2,7 @@
 title: Development Web Server for Windows
 description: Manual setup and configuration of the web services for Windows
 published: true
-date: 2023-03-16T22:56:50.185Z
+date: 2026-11-11T09:20:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-03T23:52:46.381Z
@@ -140,11 +140,18 @@ Browse to http://localhost:9042/.
 
 Set the SQL Port to `9040`, domain name to `dev`, domain database to `ring_dev`, and the Users Directory to `Y:/ryzomcore/pipeline/shard_dev/www`.
 
+Choose a Setup Password and an Admin Password of at least 8 characters each, and fill in the Administrator Account panel with a login, an e-mail address and a password. The administrator account is the first game account, and it gets the `:DEV:` privilege.
+
 Configure. Check for errors.
 
-You can now access http://localhost:9042/admin/ and http://localhost:9042/ams/ using `admin` as user and password.
+You can now access http://localhost:9042/admin/ using `admin` as user with the Admin Password, and the account tool at http://localhost:9042/account/ using the administrator account.
 
 Accounts for the admin tool (`nel_tool`) are separate from game accounts in the `nel` database.
+
+Registration of game accounts is closed by default. To open it, sign in to the account tool with the administrator account, go to the Dev page, and set Account Registration to `1`. Players then register at http://localhost:9042/account/?page=register.
+
+> The account tool replaces the AMS, the old account management system, which was removed from the web services. On an installation that still has it, delete the `ams` folders from `public_php` and `private_php` if they are still there, and run the setup upgrade once at http://localhost:9042/setup/upgrade.php. See the [upgrade notes](https://github.com/ryzom/ryzomcore/blob/core4/web/README.md) for the rest.
+{.is-info}
 
 # Set up phpMyAdmin
 

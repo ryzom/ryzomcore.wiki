@@ -2,7 +2,7 @@
 title: Service Layout
 description: An overview of services used in a production system
 published: true
-date: 2023-03-16T22:53:59.056Z
+date: 2026-11-11T09:20:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-25T02:58:15.582Z
@@ -12,7 +12,7 @@ dateCreated: 2019-11-25T02:58:15.582Z
 
 * **MariaDB**: Database for the login system and in-game web service.
 * **Web Login**: Login system.
-* **Web AMS**: Account management system.
+* **Web Account**: Account tool, where players register, sign in, and manage their account.
 * **Web Admin**: Shard administration interface.
 * **Web IG**: In-game web services.
 * **Admin Service**: Service for administration of a domain.
@@ -29,7 +29,12 @@ For anything on the global level, you only need to run one instance of each serv
 
 * **MariaDB**: One MariaDB server.
 * **Web Admin**: One PHP server, this connects to the Admin Service of each domain.
-* **Web AMS**: One PHP server.
+* **Web Account**: One PHP server. The account tool works on the login database that the service role of the web setup installs.
+
+The installers create an administrator account, the first game account, with the `:DEV:` privilege: the web installer (`setup/install.php`) asks for it in a panel, and `php setup_cli.php install` takes `--admin-login=`, `--admin-password=` and `--admin-email=` (all three, or none for an install without a game account). Registration is closed by default. The administrator signs in to the account tool and opens it for everybody else on the Dev page.
+
+> The account tool replaces the AMS, the old account management system, which was removed from the web services. When upgrading an existing installation, delete the deployed `ams` folders (`public_php/ams` and `private_php/ams`), run the setup upgrade once (`setup/upgrade.php`, or `php setup_cli.php upgrade`), and point links at `/account/` instead of `/ams/`. See the [upgrade notes](https://github.com/ryzom/ryzomcore/blob/core4/web/README.md) for the rest.
+{.is-info}
 
 ## Domain
 
@@ -53,7 +58,7 @@ A shard could either be a mainland shard, or a ring shard. Shard composition is 
 As an example, two domains 'live' and 'beta', three shards on live named 'apple', 'orange', and 'banana', two shards on beta named 'tomato' and 'potato'.
 
 * **maria․example․com**: (_Virtual Machine_.) MariaDB server.
-* **core․example․com**: (_Virtual Machine_.) Account management and admin tools PHP server.
+* **core․example․com**: (_Virtual Machine_.) Account tool and admin tools PHP server.
 * **live․example․com**: (_Virtual Machine_.) Login and Web IG PHP server, Patchman Bridge, Patchman, Shard Unifier, and Admin Service for 'live' domain.
 * **apple1․example․com**: (_Dedicated_.) Patchman and Shard Services for 'apple' shard.
 * **apple2․example․com**: (_Dedicated_.) Patchman and Shard Services for 'apple' shard.

@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2023-03-24T09:19:19.595Z
+date: 2026-11-11T09:20:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -94,9 +94,11 @@ Run the **web_on.bat** script. This will launch MariaDB at port 9040, PHP-CGI at
 
 ![core4_web_dash.png](/development/core4_web_dash.png)
 
-Browse to **http://localhost:9042/setup/install.php?dev**. The default values should already be filled in correctly.
+Browse to **http://localhost:9042/setup/install.php?dev**. The paths, ports and database names should already be filled in correctly.
 
-Click on **Configure** to initialize the databases. The default user and password for the development setup is **admin**.
+Choose a **Setup Password** and an **Admin Password** of at least 8 characters each. Then fill in the **Administrator Account** panel with a login, an e-mail address and a password. This is your first game account, and it gets the **:DEV:** privilege.
+
+Click on **Configure** to initialize the databases. The user for the shard admin tool at **http://localhost:9042/admin/** is **admin**, with the Admin Password you chose.
 
 You can verify the configuration by checking the **shard** table in the **nel** database using phpMyAdmin, which is located at **http://localhost:9042/phpmyadmin/**. Log into the local development database with the default **root** username and no password. MariaDB only listens on localhost, and the **/phpmyadmin/**, **/admin/** and **/setup/** pages are only served to browsers on this machine.
 
@@ -106,9 +108,14 @@ There should be one shard. The value for **WsAddr** should match your local host
 
 ### Create a player account
 
-Browse to **http://localhost:9042/ams/?page=register**, and create your player account. You can make as many accounts as you need for testing.
+The administrator account you entered in the installer is ready to play with. It also signs in to the account tool at **http://localhost:9042/account/**, which the **localhost_account** shortcut in your installation folder opens.
 
-To give your account developer privileges, go to the **user** table in the **nel** database. Enter **:DEV:** as new value for **Privilege** on the user.
+Registration is closed by default. To make more accounts for testing, sign in to the account tool with the administrator account, go to the **Dev** page, set **Account Registration** to **1**, and save the settings. Then browse to **http://localhost:9042/account/?page=register**, and create as many accounts as you need.
+
+To give another account developer privileges, go to the **user** table in the **nel** database. Enter **:DEV:** as new value for **Privilege** on the user.
+
+> A quick start that was configured before the account tool replaced the AMS, the old account management system, needs the setup upgrade once after updating the code: browse to **http://localhost:9042/setup/upgrade.php**, which asks for your setup password. The accounts you have are kept. Run **\_configure.bat** again for the **localhost_account** shortcut, and delete the **localhost_ams** shortcut, which leads nowhere now. The [upgrade notes](https://github.com/ryzom/ryzomcore/blob/core4/web/README.md) of the web services have the details.
+{.is-info}
 
 # Play
 
