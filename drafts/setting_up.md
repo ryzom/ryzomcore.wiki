@@ -2,7 +2,7 @@
 title: Setting up
 description: 
 published: true
-date: 2023-03-16T22:42:30.967Z
+date: 2026-11-11T09:20:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T12:00:58.075Z
@@ -51,7 +51,7 @@ You can connect to the MariaDB server simply by `host`.
 
 ## Global
 - MariaDB (VM is okay)
-- PHP Service Login + PHP Support AMS + Admin Service (VM is okay)
+- PHP Service Login + Account tool + Admin Service (VM is okay)
 
 ## Domain (ex. Ryzom Live)
 - PHP Ring Domain + Shard Unifier (VM is okay) (can be on the shard box for dev domains) (can we make SUS optional?)
@@ -61,7 +61,7 @@ You can connect to the MariaDB server simply by `host`.
 
 # Global setup checklist
 - Install a MariaDB server
-- Install a PHP server with the NeL Web, including Services and Support (excluding Domain)
+- Install a PHP server with the NeL Web, including the Service role (excluding Domain)
 
 # Domain setup checklist
 - Install a PHP server with the NeL Web, including Domain only (this server will also house the SU and maybe AS?)

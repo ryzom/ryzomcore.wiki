@@ -2,7 +2,7 @@
 title: PHP Errors
 description: 
 published: true
-date: 2023-03-16T22:42:43.081Z
+date: 2026-11-11T09:20:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2019-11-24T12:04:36.962Z
@@ -17,6 +17,8 @@ Deprecated: Methods with the same name as their class will not be constructors i
 Deprecated: Methods with the same name as their class will not be constructors in a future version of PHP; CMemStream has a deprecated constructor in /var/www/core.ryzom.dev/public_php/admin/nel/nel_message.php on line 16
 
 Deprecated: Methods with the same name as their class will not be constructors in a future version of PHP; CMessage has a deprecated constructor in /var/www/core.ryzom.dev/public_php/admin/nel/nel_message.php on line 103
+
+*The two errors below come from the AMS, the old account management system, which has since been removed from the web services. They are kept as a record.*
 
 Deprecated: __autoload() is deprecated, use spl_autoload_register() instead in /var/www/core.ryzom.dev/private_php/ams/libinclude.php on line 6
 
