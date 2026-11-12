@@ -2,7 +2,7 @@
 title: Quick Start for Windows
 description: A preconfigured package to get a complete Ryzom Core development pipeline up and running on Windows
 published: true
-date: 2026-11-11T09:20:00.000Z
+date: 2026-11-12T12:00:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2021-06-10T07:35:06.304Z
@@ -114,6 +114,9 @@ Registration is closed by default. To make more accounts for testing, sign in to
 
 To give another account developer privileges, go to the **user** table in the **nel** database. Enter **:DEV:** as new value for **Privilege** on the user.
 
+> A quick start that was configured with the **4.0** package (Python 2.7 and the web servers in its own **external** folder) runs everything from the **C:\\2026q4_external_v143_x64** package after the upgrade: Python 3, MariaDB, PHP, nginx and phpMyAdmin. The **external** folder of the project is not used anymore, and **\_configure.bat** writes the configuration of the development web into **pipeline\\shard_dev\\web**. The database keeps its place in **pipeline\\shard_dev\\mysql**: after the first **web_on.bat** with the newer MariaDB, run `"%RC_MARIADB_DIR%\bin\mysql_upgrade" -u root --port=9040` from **cmd_tools.bat** once, then the setup upgrade below. The setup upgrade also points the development domain at its services on **127.0.0.1**, where the development shard listens.
+{.is-info}
+
 > A quick start that was configured before the account tool replaced the AMS, the old account management system, needs the setup upgrade once after updating the code: browse to **http://localhost:9042/setup/upgrade.php**, which asks for your setup password. The accounts you have are kept. Run **\_configure.bat** again for the **localhost_account** shortcut, and delete the **localhost_ams** shortcut, which leads nowhere now. The [upgrade notes](https://github.com/ryzom/ryzomcore/blob/core4/web/README.md) of the web services have the details.
 {.is-info}
 
@@ -183,11 +186,11 @@ When rebuilding for production, run the **executable_dev.bat** script from the g
 
 Make sure the shard, including the Web, is shut down.
 
-From the .\\**external** folder, run the **web_wipe.bat** script.
+Run the **web_wipe.bat** script from the main project directory. It removes the database, the web configuration of the project under .\\**pipeline\\shard_dev\\web**, and the configuration the web setup wrote into the code folder.
 
 Remove the **shard_dev** directory, located under .\\**pipeline**.
 
-Open the build pipeline console, and run **python b3_shard_dev.py** to reinitialize the shard.
+Run **\_configure.bat** again. It writes the web configuration, and reinitializes the shard.
 
 **Then follow the initial configuration steps again for reconfiguring the Web.**
 
