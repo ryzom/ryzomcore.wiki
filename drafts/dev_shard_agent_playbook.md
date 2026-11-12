@@ -1,6 +1,6 @@
 ---
 title: Development Shard Playbook for Agents
-description: How an agent brings the quick start development shard up and down through the service dashboard MCP server, checks a login without the client, finds a player, and spawns and names creatures in front of them.
+description: How an agent brings the quick start development shard up and down through the service dashboard MCP server, checks a login without the client, finds a player, and spawns, names and sets on creatures around them.
 published: true
 date: 2026-11-12T12:00:00.000Z
 tags:
@@ -145,6 +145,7 @@ run_command  { "dashboard": "Mainland", "process": "ais_zorai", "command": "list
 
 - The names of the creatures are in `leveldesign/translation/translated/creature_words_en.txt`: the second column is the sheet code, the third the name (`chdlb4  Sprightly Yubo`).
 - The sheets are in `leveldesign/game_elem/creature/fauna/<ecosystem>/<code>.creature`. Not every name of the translation file has a sheet in the core leveldesign.
+- The last two characters of the code are the tier and the level, `a1` the weakest. The weakest jungle creatures, for the Zorai newbie towns: `chdja1` Suckling Yubo, `chhja1` Suckling Mektoub, `cbbja1` Fledgling Izam, `cceja1` Weeny Ragus, `ccjja1` Fledgling Javing, `ckhja1` Weeny Kipee.
 - `3d data.Scale` in the sheet is the size. The largest yubo is `chdfb5` at 2.3; the common adults are 1.6 to 1.8.
 - The body texture comes from the ecosystem parent of the sheet (`_dag_lac.creature` for the lake yubos): `Lacustre/Low Quality/Young` 0, `Desert/Medium Quality/Normal` 1, `Jungle/High Quality/Old` 2, `PrimR` 3, `goo` 4 (`DFN/game_elem/_creature/_creature_texture_equipment.typ`). The textures are in `pipeline/install/fauna_maps` (`tr_`, `fy_`, `ju_`, `pr_mo_<skeleton>.dds`); the prime roots one (`PrimR`) is the pale, nearly white one.
 
@@ -158,6 +159,23 @@ run_command  { "dashboard": "Mainland", "process": "ais_zorai", "command": "scri
 ```
 
 `No bot correspond to name ...` in the AI service log means the filter did not match a whole bot name, or the bot is on another AI service; `do script on groups containing bot '...'` means it ran.
+
+## Making it attack
+
+**An event creature never attacks first**, whatever its sheet, a Ragus or a Kipee as much as a Yubo. It fights back when it is hit, nothing more. The AI service builds every event group as an NPC group (`CAIInstance::eventCreateNpcGroup` in `ai_instance.cpp`), not as a fauna group:
+
+- The group is made attackable by players and bots, so its bots defend themselves.
+- It gets only a movement profile, wandering within the dispersion radius. Looking for targets is the work of the group's activity profile (`bandit`, `guard`, `faction`, `squad` in `ai_profile_npc.cpp`), and an event group keeps the default `normal` activity, which looks for none.
+- The fauna behaviour of the creature sheet (aggro radius, hunger, predators hunting) runs only for fauna groups of the primitives, so an event creature has none of it.
+
+To have a group attack players, switch its activity to `bandit` with the AI script function `setActivity`, on the AI service that has it:
+
+```text
+run_command  { "dashboard": "Mainland", "process": "ais_zorai", "command": "script2",
+  "args": ["ring_cceja1_3", "()setActivity(\"bandit\");"] }
+```
+
+A bandit group attacks the players within its aggro range, `DefaultBanditAggroRange` of the AI service (15 m when the cfg does not set it). Give each group a bot name of its own when spawning, so that `script2` reaches only that group: the filter is an exact bot name, and a name shared with bots of the primitives would change those too. Switch only the predators to keep the area natural; the herbivores can keep wandering. Like every event group, these groups are gone when their AI service restarts.
 
 # Changing leveldesign
 
@@ -173,3 +191,5 @@ Primitives and translations can change on a running shard; see [Changing Levelde
 | Login answers `3007` | `clientApplication` is not the domain of the client (`dev`). |
 | A spawned creature shows another name | Creature sheet on an NPC bot: rename it with the AI script. |
 | `No bot correspond to name` | `script2` takes the whole bot name, on the AI service that has the bot. |
+| Spawned creatures never attack | Event groups are NPC groups with the `normal` activity: `setActivity("bandit")` on the group. |
+| `cbEntityTeleportation(): cell=... should be zero or negative` in the GPMS log, once per spawned bot | Reported for every event bot; the bots spawn anyway. Not investigated. |
