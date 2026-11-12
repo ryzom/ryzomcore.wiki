@@ -116,13 +116,15 @@ On a production server, `claude mcp add servdash -- /home/nevrax/bin/servdash_cl
 | Tool | What it does |
 | --- | --- |
 | `list_dashboards`, `start_dashboard`, `shutdown_dashboard` | The dashboards running; start one from an ini file; stop everything and exit one. |
-| `list_processes`, `get_process` | State, pid, uptime, launch control value, pending restart, log line range; the service's status labels and buttons. |
-| `start_process`, `stop_process`, `kill_process`, `restart_process`, `start_all`, `stop_all`, `wait_for_state` | The buttons, each with an optional wait for the resulting state. |
+| `list_processes`, `get_process` | State, pid, uptime, launch control value, pending restart, log line range, start count, time from start to ready and the last exit (code, killed, crashed); the service's status labels and buttons. |
+| `start_process`, `stop_process`, `kill_process`, `restart_process`, `start_all`, `stop_all`, `wait_for_state` | The buttons, each with an optional wait for the resulting state. `wait_for_state` without a process waits for every process of the dashboard, and returns early when one exits, crashes or is relaunched, with its last lines. |
 | `list_commands` | The command table of a service: commands, variables, handler instances and member commands with argument syntax and help, filtered by prefix or word. |
 | `run_command` | A NeL command with its arguments as a list, run over the console channel without parsing (a value with spaces, quotes or semicolons arrives intact); returns what the command logged, cut out between the request and its completion marker. |
 | `send_input` | A line on the stdin of a plain process, with the output that follows. |
-| `get_log` | Lines of a process, or of all processes merged by time: by index range, time range or last N, then optionally following for a while up to a line cap; filtered by log type or regex. |
+| `get_log` | Lines of a process, or of all processes merged by time: by index range, time range, last N or since the process started, then optionally following for a while up to a line cap; filtered by log type or regex. |
 | `clear_log` | Drops the held lines. |
+
+A new server holds a tool call until the dashboards it names have sent their whole state (protocol 3: a dashboard ends what it sends a new client with a `Synced` message), so even the first call of a one-shot client sees every process, its held lines and its command table. A dashboard that has not answered after 15 seconds is refused rather than shown half. Tasks for the development shard of the quick start: [Development Shard Playbook for Agents](/development/dev_shard_agent_playbook).
 
 Every log line carries an index, per process from 1 and never reused, and its arrival time in milliseconds, so a window of a log ("the 50 lines before the crash", "everything between these two indices", "the next 10 seconds") is named exactly and can be fetched again. `get_log` shows `idx time type message` by default, with the NeL prefix (thread, file, line, function) left out to keep the answer short; `prefix: compact` adds file, line and function, `prefix: full` keeps the line as logged. Plain output shows as type `out`, the dashboard's own notes (started, exited, restarting) as `dash`. The dashboards hold the last 10000 lines per process.
 

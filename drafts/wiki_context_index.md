@@ -198,6 +198,8 @@ development/quickstart_windows.md
 development/quickstart_windows/code_build.md
 development/quickstart_windows_pre.md
 development/create_quickstart_windows.md
+development/servdash.md
+development/dev_shard_agent_playbook.md
 development/web_windows.md
 development/lua_debug.md
 development/production_debug.md
