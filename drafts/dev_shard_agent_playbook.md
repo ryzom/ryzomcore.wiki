@@ -118,6 +118,29 @@ run_command  { "dashboard": "Mainland", "process": "gpms_mainland", "command": "
 
 # Spawning a creature
 
+## What event groups are for
+
+The `event*` commands of the EGS are the live event toolkit of the Event Managers, the `EM` privilege of `client_commands_privileges.txt` (`eventCreateNpcGroup :DEV:SGM:GM:EM:`). They are in the 2007 Nevrax/Gameforge tree. There, `eventCreateNpcGroup` had no position: it spawned the group where the Event Manager stood. The orientation, name, position, client sheet and place options came later from Winch Gate.
+
+The rest of the family shows how they were used:
+
+- `eventNpcSay`, `eventSetNpcGroupEmote` and `eventSetBotFacing` make the NPCs act.
+- `eventSetBotName`, `eventSetBotScale` and `eventSetBotSheet` dress them up.
+- `eventSetBotFaction`, `eventSetBotFameByKill` and `eventSetBotURL` give them a side, a fame reward and a web menu.
+- `eventGiveControl` and `eventLeaveControl` let the Event Manager move a bot like their own character.
+- `eventNpcGroupScript` runs an AI script on the group, which is how a group gets its behaviour.
+
+An event group is therefore a blank puppet, an NPC group with a creature sheet:
+
+- It wanders near its spawn point and can be attacked.
+- Its bots never respawn (it is not auto-spawn). When the last one is dead, the group removes itself.
+- It does not take part in the ecosystem: fauna groups live on the food and rest zones of the primitives.
+- It attacks no one until someone gives it an activity (see [Making it attack](#making-it-attack)).
+
+A carnivore sheet changes the look and the stats, not the behaviour. This is not a bug.
+
+## The command
+
 The EGS command `eventCreateNpcGroup` asks the AI service of the player's area for a group:
 
 ```text
@@ -175,7 +198,7 @@ run_command  { "dashboard": "Mainland", "process": "ais_zorai", "command": "scri
   "args": ["ring_cceja1_3", "()setActivity(\"bandit\");"] }
 ```
 
-A bandit group attacks the players within its aggro range, `DefaultBanditAggroRange` of the AI service (15 m when the cfg does not set it). Give each group a bot name of its own when spawning, so that `script2` reaches only that group: the filter is an exact bot name, and a name shared with bots of the primitives would change those too. Switch only the predators to keep the area natural; the herbivores can keep wandering. Like every event group, these groups are gone when their AI service restarts.
+A bandit group attacks the players within its aggro range, `DefaultBanditAggroRange` of the AI service (15 m when the cfg does not set it). `eventSetNpcGroupAggroRange` does not make a group attack: it sends `()setAggro(range, 0);`, the range that the `faction` activity reads. Give each group a bot name of its own when spawning, so that `script2` reaches only that group: the filter is an exact bot name, and a name shared with bots of the primitives would change those too. Switch only the predators to keep the area natural; the herbivores can keep wandering. Like every event group, these groups are gone when their AI service restarts.
 
 # Changing leveldesign
 
