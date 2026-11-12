@@ -154,6 +154,7 @@ Reference list of native AI script functions.
 | ()vpx(s) | [VPX](vpx) | Sets the VisualPropertyA, VisualPropertyB, or VisualPropertyC bitfield value for a bot NPC |
 | (f, f)getMidPos() | [Get Mid Pos](get_mid_pos) | Returns the position (x, y) of the current group |
 | ()setUrl(s, s) | [Set URL](set_url) | Sets the name and URL of an action in the bot's right-click context menu |
+| ()clearUrl() | [Clear URL](clear_url) | Removes the URL action from the bot's right-click context menu |
 | ()despawnBotByAlias(s) | [Despawn Bot by Alias](despawn_bot_by_alias) | Despawn a specific bot in the current NPC group by its alias |
 | ()setBotHPScaleByAlias(f, s) | [Set Bot HP Scale by Alias](set_bot_hp_scale_by_alias) | Sets the HP scale of a specific bot in the current group based on its alias |
 
