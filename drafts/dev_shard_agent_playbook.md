@@ -12,7 +12,7 @@ This page is for agents (Claude Code and others) working on the development shar
 
 # Ground rules
 
-- The development shard, its web server and its database listen on **127.0.0.1** only. Only the client ports of the frontend and the web root on port 9042 are open to the network.
+- The development shard, its web server and its database listen on **127.0.0.1** only. Only the client ports of the frontend (47911, 47912), the client ports of the session browser (TCP 48911, 48912) and the web root on port 9042 are open to the network.
 - The dashboards and the client open windows on the user's desktop. Start them when the user asks for the shard or the client, and do not start the client yourself.
 - Never run a built executable without the externals on PATH: a missing DLL opens an error dialog on the user's desktop. The root scripts (`client_dev.bat`, `shard_*.bat`, `cmd_*.bat`) set PATH from `.nel\path_config.bat`.
 - The quick start root is the folder holding `.nel`, `code`, `pipeline` (for example `Y:\ryzomcore`). Paths below are relative to it.

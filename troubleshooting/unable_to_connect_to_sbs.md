@@ -36,6 +36,8 @@ Attempt to make a TCP connection locally, from the server itself, if it's not re
 telnet localhost 48671
 ```
 
+If it answers locally but not from the outside, check the address it listens on. The SBS listens on all network interfaces whatever the `BindAddress` of the service is. Older builds opened it on the `BindAddress`, so on a domain that binds its services to `127.0.0.1` (the quick start development domain), clients could not reach it.
+
 If the TCP service is not available, the SBS service may not have been able to launch properly. Look for SQL errors in the log.
 
 ```
