@@ -159,6 +159,10 @@ run_command  { "dashboard": "Mainland", "process": "ais_zorai", "command": "scri
 
 `No bot correspond to name ...` in the AI service log means the filter did not match a whole bot name, or the bot is on another AI service; `do script on groups containing bot '...'` means it ran.
 
+# Changing leveldesign
+
+Primitives and translations can change on a running shard; see [Changing Leveldesign on a Running Development Shard](/drafts/dev_shard_leveldesign_reload). In short: a loaded primitive file is `unloadPrimitiveFile`, `loadPrimitiveFile`, then `spawnManagers <manager>` on its AI service; a new file needs its AI services restarted; a new sheet needs the pipeline and a shard restart.
+
 # Pitfalls
 
 | Symptom | Cause |
