@@ -17,7 +17,7 @@ At runtime the flag becomes the default content of the `UiFeatureFlags` string a
 
 ## Subfeature Flags
 
-In **login_config.xml**, **outgame_config.xml**, or **config.xml**, add subfeature flags as needed in the following format. Flags are sticky across parsing (a `<flag>` set in an early file is visible in every later file until changed), so reset them explicitly if a section must not leak:
+In **login_config.xml**, **out_v2_config.xml**, or **config.xml**, add subfeature flags as needed in the following format. Flags are sticky across parsing (a `<flag>` set in an early file is visible in every later file until changed), so reset them explicitly if a section must not leak:
 
 ```xml
 <if flags="ryzomforge" />
