@@ -148,7 +148,7 @@ eventCreateNpcGroup <player eid> <nbBots> <sheet> [<dispersionRadius=10>] [<spaw
 ```
 
 - The sheet is given without `.creature`. The EGS then warns `SHEETID: The sheet '<code>' is not in sheet_id.bin`, and retries with the extension: the warning is harmless.
-- A dispersion radius of 0 keeps the creature in place (the AI service logs `Stucked !`); a larger one lets it wander within that radius.
+- A dispersion radius of 0 keeps the creature in place (the AI service logs `Stucked !`): a stuck bot is not pushed by players or bots standing against it, so it neither slides away nor turns. A larger radius lets it wander within that radius; it turns toward where it walks, and a player pushing it only moves it aside.
 - The orientation is in degrees. To face the player, use the heading plus 180 degrees. `self` takes the player's own heading, so the creature looks the same way the player does.
 - `x` and `y` are in metres. In front of the player at a distance `d`: `x + d·cos(Theta)`, `y + d·sin(Theta)`.
 
