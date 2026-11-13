@@ -202,7 +202,7 @@ A bandit group attacks the players within its aggro range, `DefaultBanditAggroRa
 
 # Changing leveldesign
 
-Primitives and translations can change on a running shard; see [Changing Leveldesign on a Running Development Shard](/drafts/dev_shard_leveldesign_reload). In short: a loaded primitive file is `unloadPrimitiveFile`, `loadPrimitiveFile`, then `spawnManagers <manager>` on its AI service; a new file needs its AI services restarted; a new sheet needs the pipeline and a shard restart.
+Primitives and translations can change on a running shard; see [Changing Leveldesign on a Running Development Shard](/drafts/dev_shard_leveldesign_reload). In short: a loaded primitive file is `unloadPrimitiveFile`, `loadPrimitiveFile`, then `spawnManagers <manager>` on its AI service; a new file needs its AI services restarted; a new sheet needs the pipeline and a shard restart. New item and NPC sheets come from the generators of the leveldesign: [Adding Item and NPC Sheets to the Core Leveldesign](/drafts/leveldesign_item_npc_sheets).
 
 # Pitfalls
 
