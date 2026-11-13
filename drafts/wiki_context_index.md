@@ -366,6 +366,8 @@ These drafts contain useful technical notes or working designs.
 drafts/tutorial_roadmap.md
 drafts/dev_shard_agent_playbook.md
 drafts/dev_shard_leveldesign_reload.md
+drafts/leveldesign_item_npc_sheets.md
+drafts/manual_character_shape_export.md
 drafts/pipeline_max_design.md
 drafts/pipeline_max_coverage.md
 drafts/max2gltf_plan.md
