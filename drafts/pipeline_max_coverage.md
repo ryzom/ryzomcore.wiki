@@ -71,24 +71,24 @@ Cross-cutting infrastructure that is DONE and reusable: the storage/scene layer 
 7. **Lightmap-diff tail (282 files)** — the calc-lm-mask compare says these have structural divergence beyond just the lightmap-added fields. Candidates: multi-lod material merging (above), missing UV generation on parametric prims, Unwrap UVW modifier effects (§10y's `mod:02df2e3a`, 25 uses). Triage after (1)–(3) close.
 8. **Standalone lightmapper — IMPLEMENTED for the headless route (PMD §11-lm-bis, 2026-07-10)**: engine library `NL3D::CMeshLightmapper` (faithful calc_lm/calc_lm_plane/calc_lm_rt port) + `CLightmapScene` versioned-serial intermediate + versioned `serial()` on CMeshBuild/CMeshBaseBuild; producer `pipeline_max_export_shape --lm-scene` (light decode incl. the 0x2800/0x0a32 exclusion-list handles, MGF Part Q); consumer `nel/tools/3d/shape_lightmapper` (2_build tool); harness `lightmap_corpus.py` gated as `pipeline_max_lightmap_corpus`. Landing sweep: 108 scenes / 1012 single-mesh receivers — TGAs 445 byte-identical + 97 near + 615 repacked / 865 diff (median quantile 2.75 tail), logs 837/33, shapes 7+309 floateq + 93 repacked. First file validated byte-exact (TGA) / FLOATEQ (shape) vs Max 2010. DEFERRED: multi-lod receivers (~274, recipes already in the files), in-Max plugin + assimp producers. Previous architecture note:  calc_lm/calc_lm_rt as a library on pure NeL types (pre-build CMeshBuild receivers, occluders + transparency, Max-fidelity lights, UV2 unwrap inside); a NeL versioned-serial scene-graph intermediate written at 1_export by all three producers (headless shape exporter, the in-Max plugin route updated to STOP running calc_lm, assimp mesh_export); the lightmapper itself is a pure 2_build step reading scene files + project options, feeding the existing lightmap_optimizer. Scene data in the file, process.py options stay build config. New engine surface: versioned serial() for CMeshBuild/CMeshBaseBuild.
 8. **Modifier tail** — `UVW Map` (planar DONE §10z-douze; non-planar gated), `Unwrap UVW` (36 uses), `FFD(box)` (20 uses), ~~`Nel VertexTreePaint`~~ **DONE §10z-quat**, and ~~**Map Extender** (`mapext198m3.dlm`, 118 export nodes)~~ **FULLY CLOSED §10z-quatorze/quinze/seize** — cache decode (shared `MAPEXT` library), the 4 sky-dome "stale cache" refusals were our Sphere-hemisphere defect (fixed → **118/118 applies**), `--compare-mapext-mask` verification tier splits the bucket (113 verified + 3 diff; per-node matrix in defective_max_files §4.4 — 8 references even carry VALID UVs matching the cache), and the **drop-in Max plugin** (§10z-seize) makes legacy scenes view/collapse/export correctly in Max itself, validated 118/118 in live Max 2010. Also landed §10z-quinze: **Morpher bsList** (visage class-mismatch closed — non-empty bsList forces the CMeshMRM branch like the reference). Unwrap UVW / FFD(box) / UVW non-planar still open.
-   **Update 2026-11-13:** Bend, Twist and Taper are evaluated, on the sub-object selection below them (the selection the Editable Mesh was saved with, or the one an Edit Mesh hands up). Validated against the reference exports of `zo_hom_cheveux_lead`, `neutrecreature` (a Twist with a moved center) and `zo_cn_mairie` (`zo_mairie_globes`: a Bend, a Twist and three Tapers on Edit Mesh selections, now float-equal). A scan of all 2850 `.max` files of the projects' `ShapeSourceDirectories` gives the remaining tail (files / meshes with the warning):
+   **Update 2026-11-13:** the modifier tail of the shape batches is closed except for helpers and Noise. Each modifier was decoded from the stored data (specs checked against the corpus and the SDK samples), implemented, checked against the reference exports and, after every step, against a full export of all 2850 `.max` files of the projects' `ShapeSourceDirectories` (no shape got worse at any step). Now evaluated:
 
-   | Modifier | Files | Meshes | Where, what it changes |
-   | --- | --- | --- | --- |
-   | Extrude | 61 | 122 | only the spline helpers `Shape02`/`Shape03` of character, fauna and accessory scenes |
-   | UVW Map, non-planar | 39 | 70 | UVs; construction, objects, outgame, sfx, sky, continents, ecosystems |
-   | Unwrap UVW | 27 | 45 | UVs; sfx, characters, objects, jungle, desert |
-   | Morpher | 21 | 51 | the face meshes; their blend shapes are built separately (bsList), the mesh evaluation still warns |
-   | FFD(box) | 8 | 12 | geometry; sfx, jungle, lacustre |
-   | Copy Map | 7 | 7 | UVs; fyros, desert, lacustre, outgame |
-   | Edit Spline | 5 | 69 | text and rectangle helper splines in character scenes |
-   | Mirror | 3 | 3 | geometry; indoors, primes racines |
-   | Edit Poly | 2 | 2 | geometry; jungle |
-   | FFD 3x3x3, FFD Binding, Noise, Stretch | 1 each | 1–2 | geometry; sfx |
-   | Mesh Select, Skin | 1 each | 1 | characters |
-   | OldVertexPaint | 1 | 1 | vertex colors; fyros |
+   | Modifier | Corpus use | Validated on (reference exports) |
+   | --- | --- | --- |
+   | Bend, Twist, Taper | 4 shape-batch files | `zo_hom_cheveux_lead`, `neutrecreature` (moved center), `zo_mairie_globes` (Tapers on Edit Mesh selections) |
+   | Edit Mesh selections | handed up to the deformers | `zo_mairie_globes` |
+   | Morpher | 21 files (face meshes, variations) | `ge_bt_kami_destroyer`, `fy_hom_cheveux_artistic03` |
+   | switched-off modifiers | 7 instances | left out; two haircut scenes only match that way |
+   | FFD(box), FFD 3x3x3, FFD Binding | 10 files | `pr_fx_lombriqueC`, `sfx_glueweb02`-`04`, `bugballa02`/`03`, MeduseA |
+   | Mirror | 3 files | `tr_conseil_fond_marin`, `tr_hall_reu_vitrine_decors` |
+   | Edit Poly (no recorded operation) | 2 files | both jungle water shapes byte-identical |
+   | Mesh Select, OldVertexPaint | 1 file each | armor shapes unchanged; `entreporte` vertex colours |
+   | Skin | 1 file (the class id was wrong) | `fy_hof_underwear_gilet` skinned, weights equal |
+   | UVW Map, all types but ball | 77 maps | sky domes (two channels), bats (planar axis Y), `mag_impact_*` (face), palms and `tr_piece_npc` (cylindrical, cap) |
+   | Unwrap UVW | 27 files | Papillon, cattle stick, bucklers, pistol, gun01, cricket, FungusA01-06 (instance ownership), MeduseA |
+   | Stretch, Copy Map | 1 and 7 files | MeduseA unchanged (amount 0 at tick 0); Copy Map passed through, as the references show |
 
-   Partial decodes in the same scan: Edit Mesh appended faces get placeholder UVs (44 meshes in 24 files), and spline shapes with several closed curves are capped on the first curve only (18 files, helper splines and text).
+   Also fixed on the way: Position XYZ, Scale XYZ and Euler XYZ controllers at tick 0 (gizmos and node transforms), the water and multi-lod dist max. Still left out with a warning: Extrude (61 files) and Edit Spline (5 files), on helper splines only (`Shape02`/`Shape03`, text, rectangles), and Noise (1 file: its noise function is not in the stored data). Partial decodes: Edit Mesh appended faces get placeholder UVs (44 meshes in 24 files), and spline shapes with several closed curves are capped on the first curve only (18 files, helper splines and text).
 9. ~~**UV mapping-coord generation for parametric primitives**~~ DONE §10z-sept (Box/Plane) + **§10z-onze (Cylinder + Sphere)**. All four primitive UVs now emit per-corner UV verts through `PRIMMESH::buildParametricMesh`'s `uvVerts` output. Corpus-validated against `~/shape_export_dataset` primuv_{box,cyl,sphere,plane}. Cylinder/Sphere seam handling uses a within-tri shift rule: consecutive corner u values are kept within 0.5 by adding/subtracting 1 (reproduces Max's u=1.0 or u=-0.125 duplicate UV verts at cap-fan seam-crossing tris without special-casing). Cylinder uses u = fract(0.75 + k/N) (0.75 offset places seam at +Y direction). Sphere uses u = k/segs, v = 1 - i/rows (INDEX-based, not by latitude z — Max maps UV rows uniformly regardless of the actual cos-spaced z coord).
 
 ## C. Anim depth
