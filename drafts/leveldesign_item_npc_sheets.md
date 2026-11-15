@@ -66,6 +66,30 @@ fy_weapon_leader_dexton	icfm2ss	none	ge_mission_chef_wea_fy	ge_mission_chef_wea_
 - A weapon whose shape has a particle system of the same name (`pipeline/install/sfx/ge_mission_chef_wea_fy.ps`, listed in `sfx_ps_parsed.tsv`) gets it as its glow, as the classic leader weapons had it: `3d.fx.StaticFXs` on the bone `box_arme`, `3d.fx.AdvantageFX`, and `3d.has_fx` true. Without `has_fx` the client shows the bare mesh.
 - Values inherited from the base stay: the leader weapons have the bulk, equip time and strength requirement of an ordinary two-handed weapon, where the classic ones had none. That only matters once players can get them (classic `named_items.txt` has them at quality 250).
 
+## Items that are an icon: the Ring's plot items
+
+A Ring scenario can hold *plot items*: mission objects with a name, a description and a comment of the author's, shown with the icon of an item the author picks in the editor. The items to pick from are the sheets `r2_plot_item_0` to `r2_plot_item_184` in `game_element/sitem/scroll`, which differ in their icon only. Their table is `sitem_plot_items.tsv`:
+
+```text
+; item	icon	icon background
+r2_plot_item_0	ar_armpad.png	bk_mission.png
+r2_create_new_plot_item	curs_create.tga	bk_mission.png
+```
+
+`generate_sitem.py` writes each line as an item of the family `scroll R2, book R2, letter R2` (`SCROLL_R2` in the code), `stackable` 99, `Bulk` and `Weight` 1, `Saleable` false: no parent, no shape, no brick or phrase. What the table takes from the classic sheets is which icon item N has, and the background; what the generator takes is those five values, the same in all 186 classic sheets.
+
+| Who | Finds the sheets by | Needs |
+| --- | --- | --- |
+| The editor (`CEditor::initReferencePlotItems`) | every item sheet of the client with `r2_plot_item` in its name, 200 at most (`r2ed_max_num_plot_item_sheets`) | the packed sheets of the client; without them the item chooser is empty and the log has an `ASSET ERROR` |
+| The client, for the texts (`r2:setPlotItemInfos`) | the family `SCROLL_R2` | |
+| The scenario service, when a scenario starts (`CRingAccess::init`) | the names `r2_plot_item_0.sitem` to `r2_plot_item_184.sitem` | `sheet_id.bin` |
+| The EGS, to give one to a player (`CR2MissionItem::giveMissionItem`) | its own sheet of that id, of the family `SCROLL_R2` | the packed sheets of the services |
+
+- **A scenario holds the number of the sheet** (`SheetId = 8630062`), from the `sheet_id.bin` it was made with. The core4 `sheet_id.bin` had the 186 names before the sheets existed, with the numbers the classic one has, so a scenario file from any shard names the same items. That lasts as long as `sheet_id.bin` is extended and never made anew, and as long as item N keeps its icon: do not reorder the table. A new icon is a new line with the next number, and the scenario service must be told of it.
+- **Icons** are names of the interface atlas (`texture_interfaces_*.txt` in `interfaces.bnp`); the client ignores case and reads `.png` as `.tga`. The generator does not check them. `r2_plot_item_74` names a texture no data has (`Wood.tga`), as in classic: the client shows its default item icon. It was meant to be the dry wood icon, whose texture name has a space in it, which the atlas table cannot carry.
+- **Rebuilding** is as for any sheet (below): the client packed sheets and the packed sheets of the services, then a shard restart. `sheet_id.bin` stays as it is.
+- `r2_create_new_plot_item` carries the icon of the editor's "new item" slot. The line of `r2_plot_item.lua` that puts it there is commented out, so nothing uses it now; the sheet is there because the translation files and `sheet_id.bin` name it. It is not a plot item: its name does not have `r2_plot_item` in it, and the scenario service does not accept it.
+
 # NPCs
 
 An NPC is two sheets, as for the ring NPCs:
