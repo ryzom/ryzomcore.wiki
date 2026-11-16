@@ -284,6 +284,11 @@ sound/creating_sound_data.md
 
 ## Ring
 ```
+ring/session_management.md
+ring/session_editing.md
+ring/session_animation.md
+ring/session_joining.md
+ring/session_administration.md
 ring/sessions_scenarios_acts.md
 ring/entities_walkpaths_grouping.md
 ring/edit_test_animation_dm_play.md
