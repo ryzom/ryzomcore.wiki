@@ -58,6 +58,10 @@ The `code` action type executes blocks of **AI script**, a C-like bytecode langu
 * [AI Script Function Reference](/world_editor/ai_script/functions) — All native functions with signatures and descriptions
 * [Phrase System Guide](/world_editor/ai_script/phrase_system) — How to send parameterized translated messages from scripts
 
+## Examples
+
+* [Silan Sparring Fighters](silan_sparring_fighters) — Two NPC groups that fight each other forever, built from faction properties, HP triggers and user events
+
 # Creature Combat
 
 Creature AI actions define combat behaviour: damage, spells, healing, and casting parameters. These are Georges sheets under `leveldesign/game_elem/creature/.../aiaction`.
