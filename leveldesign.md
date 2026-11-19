@@ -61,6 +61,7 @@ The `code` action type executes blocks of **AI script**, a C-like bytecode langu
 ## Examples
 
 * [Silan Sparring Fighters](silan_sparring_fighters) — Two NPC groups that fight each other forever, built from faction properties, HP triggers and user events
+* [Barkdell Loria Rite](barkdell_loria_rite) — A complete encyclopedia theme: an introduction, three community tasks and a rite in which the mission directs AI bots through a short play
 
 # Creature Combat
 

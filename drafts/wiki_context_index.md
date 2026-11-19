@@ -256,6 +256,7 @@ landscape/water_create.md
 leveldesign/ai_action.md
 leveldesign/localization_system.md
 leveldesign/silan_sparring_fighters.md
+leveldesign/barkdell_loria_rite.md
 ```
 
 ## Live / Game Master
