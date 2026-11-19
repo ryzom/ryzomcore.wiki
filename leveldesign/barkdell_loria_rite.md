@@ -108,9 +108,11 @@ Each mission opens with a `linear_dyn_chat_fail`: the giver's offer, in pages, w
 | --- | --- | --- | --- | --- |
 | `TRYKER_STORY4_TASK_FORAGE` | The beachcomber | Refugee Foraging Tool, the extraction action `abhfepa01` | Forage 5 Fragments of Basic Horny Shell (`m0053dxacb01`) on the shore, then give them to her | Keeps the tool, 30 dappers |
 | `TRYKER_STORY4_TASK_LOOT` | The hunter | Refugee Dagger | Hunt Suckling Yubos and quarter them for 4 Basic Yubo Teeth (`m0692chdca01`), then give them to him | Keeps the dagger, 30 dappers |
-| `TRYKER_STORY4_TASK_CRAFT` | The wardrobe mistress | Refugee Crafting Tool for Armor, the boot plan `abctaea01_talb`, yubo skin and teeth, pilan oil, redhot sap | Craft Tissan Boots (`ictalb`), then give them to her | Keeps the tool and the plan, 30 dappers |
+| `TRYKER_STORY4_TASK_CRAFT` | The wardrobe mistress | Refugee Crafting Tool for Armor, the Tryker armor craft action `abctaca01` and the boots plan `abctaea01_talb`, yubo skin and teeth, pilan oil, redhot sap | Craft Tissan Boots (`ictalb`), then give them to her | Keeps the tool, the action and the plan, 30 dappers |
 
 Each task has two steps: the work (`forage`, `loot` or `craft`), then `give_item` to the giver, whose post-actions say the thanks and pay the reward. The items are declared as `var_item` with a `var_quantity` and a `var_quality`. The deposit on the shore uses `exact_mp_item` with `auto_spawn_sources` and `can_prospect = false`, so sources appear by themselves and the player only needs the extraction action.
+
+A craft action only offers the plans of its own civilisation, plus the common and refugee plans: its root brick lists the plan families. A Zorai crafter's armor action therefore does not show the Tryker boots. The craft task teaches the Tryker armor action along with the plan (one `learn_action` with both phrases), so a character of any civilisation can make the boots.
 
 ## The rite
 
