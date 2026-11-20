@@ -31,7 +31,7 @@ On Windows, clients driven by a tool can run on a second virtual desktop, so the
 ryzom_client_dev_r.exe --ctrl-listen=client_dev# --desktop=2
 ```
 
-`--desktop` takes the desktop's number, 1 for the first one in the task view, or the name it was given there. The desktop has to exist: make it once in the task view (Win+Ctrl+D). The window of the client goes there without taking the focus, and the desktop shown and the window in front stay as they are: activating a window on another desktop would switch the screen to that desktop. The system moves a window to another desktop only a moment after it is shown, so the client shows it off the screen until then, and it shows no splash screen. It stays in a window, as a full screen mode would take the monitor of the desktop shown. When the desktop cannot be had, the log says why, and the client shows on the desktop shown, still without taking the focus.
+`--desktop` takes the desktop's number, 1 for the first one in the task view, or the name it was given there. The desktop has to exist: make it once in the task view (Win+Ctrl+D). The window of the client goes there without taking the focus, and the desktop shown and the window in front stay as they are: activating a window on another desktop would switch the screen to that desktop. The system moves a window to another desktop only a moment after it is shown, so the client shows it off the screen until then, and it shows no splash screen. It stays in a window, as a full screen mode would take the monitor of the desktop shown. Nothing else of it opens on the desktop shown either: its message boxes and dialogs go to the log (a question is answered no), it starts no browser, configurator or bug report tool and logs what it did not start, and a crash leaves its report file without a report window. A client restarted after a patch keeps `--desktop` and `--ctrl-listen`. When the desktop cannot be had, the log says why, and the client shows on the desktop shown, still without taking the focus.
 
 The client renders on the desktop that is not shown at its normal pace, with OpenGL 3, legacy OpenGL and Direct3D alike, and the screen grabs read its frames. Input comes from the tool, which counts as the focus. **client.window** says which desktop the window is on, and **client.desktop** moves it to another one while the client runs, with the same rules from then on. `--desktop` is in the `args` of a program in the profile of nel_mcp, so the clients it launches go there.
 
@@ -43,7 +43,7 @@ The client renders on the desktop that is not shown at its normal pace, with Ope
 { "mcpServers": { "client": { "command": "nel_mcp", "args": ["--profile=C:/path/to/client_profile.json"] } } }
 ```
 
-The quick start does this already: its client launchers (`client_dev.bat`, `client_dev_live.bat` and the debug ones) start the client with `--ctrl-listen=client_dev#` or `--ctrl-listen=client_dev_live#`, and its `.mcp.json` registers nel_mcp through `_client_mcp.bat`, without a profile.
+The quick start does this already: the client debugged from Visual Studio listens as `client_dev`, its client launchers (`client_dev.bat`, `client_dev_live.bat` and the debug ones) start the client with `--ctrl-listen=client_dev#` or `--ctrl-listen=client_dev_live#`, and its `.mcp.json` registers nel_mcp through `_client_mcp.bat`, without a profile.
 
 The profile names the programs it may launch and the accounts they log in with. There is no default profile: without one, `launch` and `login` say so, and the other tools work on clients started by hand.
 
