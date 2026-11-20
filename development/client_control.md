@@ -19,7 +19,7 @@ ryzom_client_dev_r.exe --ctrl-listen=a
 ryzom_client_dev_r.exe <login> <password> <shard id> --ctrl-listen=b
 ```
 
-The client listens on a local pipe under the name given (`client`, `clientb`... after its log file when the name is left out). A `#` in the name stands for the same letter of the client in its directory, nothing for the first one: `--ctrl-listen=client_dev#` gives `client_dev`, then `client_devb` for a second client started the same way. The client writes a record of itself to a per-user registry: `%LOCALAPPDATA%\nel\ctrl` on Windows, `$XDG_RUNTIME_DIR/nel.ctrl` elsewhere. The record holds its process, its program, its log file, the account and character once known, and, when it exits, the reason. Its log says that the endpoint listens.
+The client listens on a local pipe under the name given, which is required and comes with `=`: an option that took the next argument would swallow the login. A name that is in use, or an endpoint that cannot start, stops the client with the reason. A `#` in the name stands for the same letter of the client in its directory, nothing for the first one: `--ctrl-listen=client_dev#` gives `client_dev`, then `client_devb` for a second client started the same way. The client writes a record of itself to a per-user registry: `%LOCALAPPDATA%\nel\ctrl` on Windows, `$XDG_RUNTIME_DIR/nel.ctrl` elsewhere. The record holds its process, its program, its log file, the account and character once known, and, when it exits, the reason. Its log says that the endpoint listens.
 
 The endpoint exists in every client that is not a final build. A final build has it only when compiled with the CMake option `WITH_RYZOM_CLIENT_CTRL`; without it, the option `--ctrl-listen` does not exist.
 
@@ -45,7 +45,7 @@ The client renders on the desktop that is not shown at its normal pace, with Ope
 
 The quick start does this already: the client debugged from Visual Studio listens as `client_dev`, its client launchers (`client_dev.bat`, `client_dev_live.bat` and the debug ones) start the client with `--ctrl-listen=client_dev#` or `--ctrl-listen=client_dev_live#`, and its `.mcp.json` registers nel_mcp through `_client_mcp.bat`, without a profile.
 
-The profile names the programs it may launch and the accounts they log in with. There is no default profile: without one, `launch` and `login` say so, and the other tools work on clients started by hand.
+The profile names the programs it may launch and the accounts they log in with. There is no default profile: without one, `launch` and `login` say so, and the other tools work on clients started by hand. A program needs an absolute `program` and `cwd`, a `${NAME}` must be set, and `slot` needs the shard of the account. `--log-dir=<folder>` puts the log and the crash reports of nel_mcp in that folder; the quick start uses `pipeline/client_dev`.
 
 ```json
 {
@@ -76,24 +76,24 @@ The profile names the programs it may launch and the accounts they log in with. 
 | `get_state`, `wait_for_state` | The state (`login`, `shard_list`, `connecting`, `character_selection`, `entering_game`, `loading` with its text, `in_game`, `far_tp`, `leaving_game`, `quitting`), its detail (the login state, the Ring mode, whether the characters arrived), the frame, and whether the main thread runs or has been busy for how long. A wait replaces sleeping, and does not run out its time when the state cannot come: it ends at once when a message box opens or the client exits, and when the client went to another settled state and stays there (a character back in the game instead of the editor). |
 | `get_log` | The client's log lines, indexed from 1 since it started, by index, time or count, by level and word; with `wait_seconds` it waits for the next matching line. |
 | `get_events` | The same for events: state changes, windows opened and closed and the modal window, message boxes (a login refused with its code shows here), system messages, chat lines, database changes being watched, the exit. With `wait_seconds` it waits for the next one: a window to open, a line in a channel. |
-| `list_commands`, `run_command` | The client's commands, run with their arguments as a list; the result has their output and the system messages they showed. |
+| `list_commands`, `run_command` | The client's commands, run with their arguments as a list (the command is its name only); the result has their output and the system messages they showed. |
 | `list_methods`, `call_method` | Everything else, below. Pictures come back as images. |
 
-Every answer carries the client's frame number and clock, so a result lines up with the log and the pictures. The `instance` parameter can be left out while one client runs.
+Arguments are checked against each tool's schema, and the methods check theirs: an unknown or mistyped argument is an error. `list_instances` removes the records of clients that are gone. Every answer carries the client's frame number and clock, so a result lines up with the log and the pictures. The `instance` parameter can be left out while one client runs.
 
 # Methods
 
 `list_methods` with a prefix lists a group with its descriptions; with `schemas` it gives their arguments.
 
-* **lua.run** runs a Lua chunk of any length in the interface's Lua state and returns what it returns, or the error with a traceback. **ah.run** runs an action handler by name, **ah.list** lists them.
+* **lua.run** runs a Lua chunk of any length in the interface's Lua state and returns what it returns, or the error with a traceback. A run stops with an error after `timeout_ms` (10 s by default). **ah.run** runs an action handler by name, **ah.list** lists them.
 * **input.key**, **input.text**, **input.mouse**: raw input, as the keyboard and mouse give it, with modifiers. Mouse coordinates are pixels of the client area from its top left. A key or button left held is released when the tool disconnects.
-* **login.login**, **chars.list**, **chars.play** (play, or enter the scenario editor), **client.reselect** (back to the character selection), **client.quit**.
+* **login.login** (the result says whether it went through, or the error and its code), **chars.list**, **chars.play** (play, or enter the scenario editor), **client.reselect** (back to the character selection), **client.quit**.
 * **screen.grab** (a region, a scale, with or without the interface, the depth), **screen.filmstrip** (several frames as one picture of thumbnails), **screen.diff** (where something moves over a series of frames, as a heat map and figures per region), **screen.stats** (mean colour and luminance). Image pixels divided by the scale given back are the pixels of `input.mouse`.
 * **ui.windows** (the open windows front to back, the modal window, the keyboard focus), **ui.tree** (the element tree with ids, rectangles, texts, tooltips, handlers), **ui.get**, **ui.at** (what the mouse would find at a point), **ui.click**, **ui.hover**, **ui.wheel**, **ui.drag**, **ui.set_text**. A click by id checks first that the mouse would reach the element at its centre, and fails with what covers it otherwise: a click that passes a modal window would test something a player cannot do.
 * **chat.send** (say, shout, region, universe, guild, team, a tell, a dynamic channel), **chat.channels**; the lines that arrive are `chat` events.
 * **world.self**, **world.entities**, **world.target**, **world.face**, **world.go_to**, **world.stop**, **camera.get**, **camera.set**. A move goes to an entity with the client's own move, or to a point by turning and walking in a straight line, sliding along what it meets: there is no path finding. It answers when it arrived, is blocked, or timed out.
 * **world.collision**: a top-down SVG picture, in world metres, of what Ctrl+Alt+O draws: walls, the boundaries between walkable surfaces, cell borders, water edges, exterior meshes and doors, the collision primitives, the entities and the character. It covers the collision data loaded around the character.
-* **db.get**, **db.list**, **db.set**, **db.watch**: the client database; the server branches are read-only, as they are for Lua. **strings.get** (a string id of the server), **strings.ui** (a text of the interface by key).
+* **db.get**, **db.list**, **db.set**, **db.watch**: the client database; the server branches are read-only, as they are for Lua. **strings.get** (a string id of the server, as far as the client has it), **strings.request** (asks the server for one), **strings.ui** (a text of the interface by key).
 * **web.list**, **web.page** (text with its links, or HTML), **web.browse**, **web.back**: the in-game browser views.
 * **inventory.list**, **missions.list** (with the journal index the CSR commands take).
 * **ring.state**, **ring.tree**, **ring.palette**, **ring.set**, **ring.create**, **ring.erase**, **ring.move**, **ring.undo**, **ring.select**: the scenario editor, through the editor's own requests, so the changes reach the server and the co-editors and can be undone. An NPC, a creature or an object is created from a palette element, as the palette makes it. The server applies each request a moment later and **ring.tree** shows it from then on, so a client that quits right after an edit can lose it.
