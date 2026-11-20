@@ -19,9 +19,21 @@ ryzom_client_dev_r.exe --ctrl-listen=a
 ryzom_client_dev_r.exe <login> <password> <shard id> --ctrl-listen=b
 ```
 
-The client listens on a local pipe under the name given (`client`, `clientb`... after its log file when the name is left out), and writes a record of itself to a per-user registry: `%LOCALAPPDATA%\nel\ctrl` on Windows, `$XDG_RUNTIME_DIR/nel.ctrl` elsewhere. The record holds its process, its program, its log file, the account and character once known, and, when it exits, the reason. Its log says that the endpoint listens.
+The client listens on a local pipe under the name given (`client`, `clientb`... after its log file when the name is left out). A `#` in the name stands for the same letter of the client in its directory, nothing for the first one: `--ctrl-listen=client_dev#` gives `client_dev`, then `client_devb` for a second client started the same way. The client writes a record of itself to a per-user registry: `%LOCALAPPDATA%\nel\ctrl` on Windows, `$XDG_RUNTIME_DIR/nel.ctrl` elsewhere. The record holds its process, its program, its log file, the account and character once known, and, when it exits, the reason. Its log says that the endpoint listens.
 
 The endpoint exists in every client that is not a final build. A final build has it only when compiled with the CMake option `WITH_RYZOM_CLIENT_CTRL`; without it, the option `--ctrl-listen` does not exist.
+
+## On a second desktop
+
+On Windows, clients driven by a tool can run on a second virtual desktop, so the desktop shown stays free for other work:
+
+```
+ryzom_client_dev_r.exe --ctrl-listen=client_dev# --desktop=2
+```
+
+`--desktop` takes the desktop's number, 1 for the first one in the task view, or the name it was given there. The desktop has to exist: make it once in the task view (Win+Ctrl+D). The window of the client goes there without taking the focus, and the desktop shown and the window in front stay as they are: activating a window on another desktop would switch the screen to that desktop. The system moves a window to another desktop only a moment after it is shown, so the client shows it off the screen until then, and it shows no splash screen. It stays in a window, as a full screen mode would take the monitor of the desktop shown. When the desktop cannot be had, the log says why, and the client shows on the desktop shown, still without taking the focus.
+
+The client renders on the desktop that is not shown at its normal pace, with OpenGL 3, legacy OpenGL and Direct3D alike, and the screen grabs read its frames. Input comes from the tool, which counts as the focus. **client.window** says which desktop the window is on, and **client.desktop** moves it to another one while the client runs, with the same rules from then on. `--desktop` is in the `args` of a program in the profile of nel_mcp, so the clients it launches go there.
 
 # Setting up nel_mcp
 
@@ -30,6 +42,8 @@ The endpoint exists in every client that is not a final build. A final build has
 ```json
 { "mcpServers": { "client": { "command": "nel_mcp", "args": ["--profile=C:/path/to/client_profile.json"] } } }
 ```
+
+The quick start does this already: its client launchers (`client_dev.bat`, `client_dev_live.bat` and the debug ones) start the client with `--ctrl-listen=client_dev#` or `--ctrl-listen=client_dev_live#`, and its `.mcp.json` registers nel_mcp through `_client_mcp.bat`, without a profile.
 
 The profile names the programs it may launch and the accounts they log in with. There is no default profile: without one, `launch` and `login` say so, and the other tools work on clients started by hand.
 
@@ -82,9 +96,9 @@ Every answer carries the client's frame number and clock, so a result lines up w
 * **db.get**, **db.list**, **db.set**, **db.watch**: the client database; the server branches are read-only, as they are for Lua. **strings.get** (a string id of the server), **strings.ui** (a text of the interface by key).
 * **web.list**, **web.page** (text with its links, or HTML), **web.browse**, **web.back**: the in-game browser views.
 * **inventory.list**, **missions.list** (with the journal index the CSR commands take).
-* **ring.state**, **ring.tree**, **ring.palette**, **ring.set**, **ring.create**, **ring.erase**, **ring.move**, **ring.undo**, **ring.select**: the scenario editor, through the editor's own requests, so the changes reach the server and the co-editors and can be undone. An NPC, a creature or an object is created from a palette element, as the palette makes it.
+* **ring.state**, **ring.tree**, **ring.palette**, **ring.set**, **ring.create**, **ring.erase**, **ring.move**, **ring.undo**, **ring.select**: the scenario editor, through the editor's own requests, so the changes reach the server and the co-editors and can be undone. An NPC, a creature or an object is created from a palette element, as the palette makes it. The server applies each request a moment later and **ring.tree** shows it from then on, so a client that quits right after an edit can lose it.
 * **net.record**, **net.stats**: the impulses of msg.xml received and sent (the position of the character among them), by name, size and server tick, and the connection's state and ping. The actions the connection sends by itself (targets, pickups), visual properties and acknowledgements are not impulses and are not in the record.
-* **client.window**, **client.perf**.
+* **client.window** (on Windows with the virtual desktops, the one shown and the one the window is on), **client.desktop** (moves the window to another desktop), **client.perf**.
 
 The methods that act as a button of a screen (logging in, playing a character, going back to the character selection) refuse while a modal window is open, as the button would: `ui.windows` names it and `ui.click` closes it.
 
