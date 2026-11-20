@@ -110,6 +110,7 @@ The Ring Scenario Editor in Ryzom Core is not just a feature; it is a gateway to
 
 ## Tutorials
 
+* [Designing and Building a Scenario](/ring/scenario_building): from the story to the shared file; the ground of the islands, building and testing from a script, translating
 * [Colored Broadcast](colored_broadcast)
 
 # Developer guides
