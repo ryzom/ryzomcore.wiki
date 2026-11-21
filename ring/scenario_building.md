@@ -51,11 +51,13 @@ Every palette element has a level and a Ring access package. The scenario's leve
 
 Choose the island in the editor's island chooser: each ecosystem lists its islands with a map and their entry points. The maps are rendered from above; the ground itself is best learned by walking it in the editor before deciding where anything goes.
 
-## Layered ground
+## Ground the AI can use
 
-Some islands, those of the Prime Roots most of all, are layered: roots arch over the floor, pillars and mounds rise out of it. The AI service places every Ring NPC, creature and scenery object on the **topmost** walkable surface at its position, whatever height it was placed at in the editor. On layered ground an NPC put on the floor under an arch stands on the arch in play, a prop at the foot of a pillar ends up on the pillar's top, and an NPC wandering in a region that reaches under an overhang climbs onto it.
+Not all the ground of an island is ground for the AI. The AI service has its own map of each island, made from its collision, and the tops of root mounds and pillars, cliffs and the rim of the island are not on it. The editor shows where that map has ground: an NPC or an object placed outside it is marked as misplaced, and a region or route with a point outside it is drawn as inaccessible. The AI service cannot place anything there. An NPC whose activity uses such a region or route does not appear, and an NPC or object placed there is shown by the client on whatever surface it finds at that spot, which on a root mound is its top.
 
-Keep NPCs, props and the regions and routes they use on open floor, away from the feet of pillars, mounds and overhangs, and check every placement in a test (below).
+The islands of the Prime Roots are layered, with roots arching over the floor, but the AI's map has two layers in a few places only, under some arches; there the AI service takes the upper one.
+
+Keep NPCs, props and the points of regions and routes on ground the editor accepts, and check every placement in a test (below).
 
 ## Room to reach
 
@@ -85,7 +87,7 @@ A client started with the control endpoint (see [Client Control Endpoint](/devel
 | `ring.erase`, `ring.move` | Deletes an instance, moves it in the world or below another parent |
 | `ring.undo`, `ring.select` | Undo and redo, the selection |
 
-`ring.create`, `ring.set`, `ring.erase` and `ring.move` change the scenario past the checks of the editor's windows, so they run only in a client started with `--ctrl-trusted`, the editor of one's own scenario on one's own shard. They work in edition mode; in a test or an animation the edited scenario is not loaded, and `ring.state` gives the mode and the index of the current act.
+`ring.create`, `ring.set`, `ring.erase` and `ring.move` change the scenario past the checks of the editor's windows, so they run only in a client started with `--ctrl-trusted`, the editor of one's own scenario on one's own shard. They work in edition mode; in a test or an animation the edited scenario is not loaded, and `ring.state` gives the mode and the index of the current act. They also place an instance wherever they are told, where the palette tools refuse a position off the AI's ground (see [Ground the AI can use](#ground-the-ai-can-use)): a script checks its positions itself, in the editor (the misplaced marks) or in a test.
 
 The `values` of `ring.create` set the new instance's properties, and can build a whole component in one request:
 
