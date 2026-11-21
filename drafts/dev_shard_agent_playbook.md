@@ -150,7 +150,8 @@ eventCreateNpcGroup <player eid> <nbBots> <sheet> [<dispersionRadius=10>] [<spaw
 - The sheet is given without `.creature`. The EGS then warns `SHEETID: The sheet '<code>' is not in sheet_id.bin`, and retries with the extension: the warning is harmless.
 - A dispersion radius of 0 keeps the creature in place (the AI service logs `Stucked !`): it stands, and players standing against it do not push it away or turn it. Several creatures with a radius of 0 each get their own spot on a small circle around the point, the first two side by side facing the given direction. A larger radius lets them wander within that radius; a creature turns toward where it walks, and a player pushing it only moves it aside.
 - The orientation is in degrees. To face the player, use the heading plus 180 degrees. `self` takes the player's own heading, so the creature looks the same way the player does.
-- `x` and `y` are in metres. In front of the player at a distance `d`: `x + d·cos(Theta)`, `y + d·sin(Theta)`.
+- `x`, `y` and `z` are in metres, `*` for the player's own. In front of the player at a distance `d`: `x + d·cos(Theta)`, `y + d·sin(Theta)`.
+- Where the ground has layers (under an arch, the floors of a building), the creatures stand on the layer nearest to the height: the player's when the group spawns where the player stands, or `z` when it is given. With `x` or `y` and no `z` the height is not known, and they stand on the upper layer. A `z` that is not a number is refused.
 
 ```text
 run_command  { "dashboard": "Mainland", "process": "egs_mainland", "command": "eventCreateNpcGroup",

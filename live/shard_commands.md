@@ -82,7 +82,7 @@ UPDATE USER SET Privilege=':DEV:' WHERE UId=1;
 
 | Command | Target | Arguments | Privileges | Description |
 | --- | --- | --- | --- | --- |
-|eventCreateNpcGroup | *N/A* | `<nbBots> <sheet>`<br>`[<dispersionRadius=10m>] [<spawnBots=true>]`<br>` [<orientation=random|self|-360..360>]`<br>`[<name>] [<x>] [<y>] [client_sheet]`<br>`[inVIllage?inOutpost?inStable?inAtys?]` |:DEV:SGM:GM:EM:|Create a group of non-playable characters (NPCs)|
+|eventCreateNpcGroup | *N/A* | `<nbBots> <sheet>`<br>`[<dispersionRadius=10m>] [<spawnBots=true>]`<br>` [<orientation=random|self|-360..360>]`<br>`[<name>] [<x>] [<y>] [<z>] [<client_sheet>]` |:DEV:SGM:GM:EM:|Create a group of non-playable characters (NPCs) where the player stands, or at x, y and z in metres (`*` for the player's). Under an arch or in a building with floors, the group stands on the floor nearest to z (the player's height when only `*` are given)|
 |eventNpcGroupScript | bot | `<script>` |:DEV:SGM:GM:EM:|Execute a script on an NPC group for an event|
 |eventSetBotName| bot | `<name>` |:DEV:SGM:GM:EM:|Set the name of a bot|
 |eventSetBotScale| bot | `<scale in %>` |:DEV:SGM:GM:EM:|Set the scale of a bot|
