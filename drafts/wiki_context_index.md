@@ -295,6 +295,7 @@ ring/sessions_scenarios_acts.md
 ring/entities_walkpaths_grouping.md
 ring/edit_test_animation_dm_play.md
 ring/sequences_events_dialogs.md
+ring/scenario_building.md
 ring/colored_broadcast.md
 ring/new_landscape.md
 ring/letters.md

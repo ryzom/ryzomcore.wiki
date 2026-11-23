@@ -30,7 +30,7 @@ Logic is written as event handlers: *source* : *event* (conditions) → *actions
 
 - **Joining parallel tasks.** There is no "all of these are done" event. When four tasks can finish in any order, give each one a handler on its own success with the other three as conditions (`is succeeded`): whichever finishes last opens the next step.
 - **Order through activation.** A component that must not happen yet starts inactive and is activated by the event before it.
-- **Zones fire once.** A zone trigger that is not cyclic fires at the first arrival only. A plain zone trigger that starts inactive is re-armed when it is activated, but the zone inside a proximity dialog, an ambush, a visit zone or a hidden chest stays armed while its component is inactive, and a player who passes early uses up its one firing. Make such a zone cyclic, or move the story on an NPC's arrival instead of a player's.
+- **Zones that fire once.** A zone trigger made not cyclic fires at the first arrival only (a new one is cyclic). A plain zone trigger that starts inactive is re-armed when it is activated, but the zone inside a proximity dialog, an ambush, a visit zone or a hidden chest, made not cyclic (a proximity dialog that plays once), stays armed while its component is inactive, and a player who passes early uses up its one firing. Make such a zone cyclic, or move the story on an NPC's arrival instead of a player's.
 - **Two orders, two handlers.** When two things must both have happened (an NPC at a place, a player at that place), write one handler for each order, each testing the other with a condition.
 - **Spawn on acceptance.** A hunt counts only the kills made after it is accepted, so its quarry should appear on the task's `mission asked` event.
 - **One dialog for every greeting.** A dialog whose steps end with *Then pause* can be jumped into with `starts chat`: each NPC's `targeted by player` starts the step with that NPC's greeting, one component for the whole cast.
@@ -87,7 +87,7 @@ A client started with the control endpoint (see [Client Control Endpoint](/devel
 | `ring.erase`, `ring.move` | Deletes an instance, moves it in the world or below another parent |
 | `ring.undo`, `ring.select` | Undo and redo, the selection |
 
-`ring.create`, `ring.set`, `ring.erase` and `ring.move` change the scenario past the checks of the editor's windows, so they run only in a client started with `--ctrl-trusted`, the editor of one's own scenario on one's own shard. They work in edition mode; in a test or an animation the edited scenario is not loaded, and `ring.state` gives the mode and the index of the current act. Like the palette, drawing and move tools, they refuse a position off the AI's ground (see [Ground the AI can use](#ground-the-ai-can-use)), naming each position refused: what stands in the world, a feature, a dialog, every point of a region or route, and the zones of a trigger zone, a bandit camp or a herd. In Lua the same tests are `r2:isValidPos(x, y)` and `r2:isValidPoly(polygon)`.
+`ring.create`, `ring.set`, `ring.erase` and `ring.move` change the scenario past the checks of the editor's windows, so they run only in a client started with `--ctrl-trusted`, the editor of one's own scenario on one's own shard. They work in edition mode; in a test or an animation the edited scenario is not loaded, and `ring.state` gives the mode and the index of the current act. Like the palette, drawing and move tools, they refuse a position off the AI's ground (see [Ground the AI can use](#ground-the-ai-can-use)), naming each position refused. `ring.create` tests what stands in the world, a feature, a dialog, every point of a region or route, and the zones of a trigger zone, a bandit camp or a herd; like the tools, it also refuses a region of fewer than 3 points, a route without a point, either of more than 16, and a group whose members stand more than 20 m apart. `ring.move` tests the new place of what stands in the world, and the points of a region or route and the members of a group, as the move tool does; it also refuses a group member moved more than 20 m from the others. Neither tests whether a region's outline crosses itself, as the drawing and move tools do. `ring.set` replaces no sub-object, so it cannot write a whole `Position`, but it writes the `x` or `y` of a `Position` given by its own id without any test: move things with `ring.move`. In Lua the same tests are `r2:isValidPos(x, y)` and `r2:isValidPoly(polygon)`.
 
 The `values` of `ring.create` set the new instance's properties, and can build a whole component in one request:
 
@@ -97,14 +97,14 @@ The `values` of `ring.create` set the new instance's properties, and can build a
 - an object without `Class` fills the sub-object of that name (`Position`, an event handler's `Event`, an action step's `Action`);
 - an array appends its items to the list of that name (a dialog's `Components`, a handler's `Actions`).
 
-An entity is made from a palette element (`base`), as the palette makes it: a civilian, whose look is random in the palette tool, gets the editor's random look for its people, and the script sets the look properties it wants. A feature is made by its own creation function at `values.Position`, with the parts it needs (the zone of a zone trigger, the chest of a loot spawner); `args` passes the extra arguments some take (a timer's seconds, minutes and cycle). A position without a height gets the ground's height from the editor.
+An entity is made from a palette element (`base`), as the palette makes it: a civilian, whose look is random in the palette tool, gets the editor's random look for its people, and the script sets the look properties it wants. A feature is made by its own creation function at `values.Position`, with the parts it needs (the zone of a zone trigger, the chest of a loot spawner); `args` passes the extra arguments some take (a timer's seconds, minutes and cycle). A position without a height, the instance's own as well as those of the points and members it holds, gets the ground's height from the editor, and `ring.move` sets the height of the new place.
 
 A dialog with a step spoken by an NPC, in one request:
 
 ```json
 {"class": "ChatSequence", "parent": "<act id>", "property": "Features",
  "values": {"Name": "Welcome", "Base": "palette.entities.botobjects.dialog", "AutoStart": 1,
-            "Position": {"x": 31360, "y": -21992},
+            "Position": {"x": 24200, "y": -1500},
             "Components": [{"Class": "ChatStep", "Time": 12,
                             "Actions": [{"Class": "ChatAction", "Who": {"ref": "<npc id>"}, "Says": "<text entry id>", "Emote": "Wise"}]}]}}
 ```
@@ -120,7 +120,7 @@ The line itself is a text entry of the scenario's text manager: `ring.create` wi
 
 The event, action and condition names are those of the component classes (`r2_features_*.lua` and `r2_logic.lua` in `ryzom/common/data_common/r2`: their `Events`, `ApplicableActions` and `Conditions`). The server applies each request a moment later; a script that refers to an instance it just created waits until `ring.tree` finds it. The scenario is saved as the editor saves it, with `r2.Version.save(filename)` through `lua.run`, which writes the file's header and its checksums.
 
-On a connection at protocol level 4.2 (`ryzomcore/4.2`, QUIC streams) the editor's requests and the scenario service's answers travel on the stream of the module gateway, and NPC lines and other texts on the chat and strings streams, so a script that sends hundreds of requests does not hold up the game's own traffic.
+On a connection at protocol level 4.2 (`ryzomcore/4.2`, QUIC streams) the scenario service's answers and updates travel on the stream of the module gateway, and NPC lines and other texts on the chat and strings streams, so the answers to a script that sends hundreds of requests do not hold up the game's own traffic. The streams go from the server to the client only: the editor's requests go in the client's datagrams, as at every level.
 
 # Testing
 
@@ -137,7 +137,7 @@ What to check in each act:
 
 ## Testing from a script
 
-The control endpoint drives a test as well: `world.go_to` walks the character, `world.target` targets an NPC or an object (a target in reach is needed to choose an option), and the target's Ring options are in the database under `LOCAL:TARGET:CONTEXT_MENU:MISSION_RING:<n>:TITLE` (a string id) and are chosen with the action `mission_ring` (`ah.run`, `id=<n>`). NPC lines arrive as chat events, `_System` lines and act notes as `system_info` events of category `BC`. A chest the scenario hides is opened by attacking it. In the master's view, `r2:dssTarget('KILL_NPC')` and `r2:dssTarget('GRP_KILL')` through `lua.run` kill the target or its group, and `r2.ui.AnimActs:chooseAct(n)` starts an act (1 is the permanent act).
+The control endpoint drives a test as well: `world.go_to` walks the character, `world.target` targets an NPC or an object (a target in reach is needed to choose an option), and the target's Ring options are in the database under `LOCAL:TARGET:CONTEXT_MENU:MISSION_RING:<n>:TITLE` (a string id) and are chosen with the action `mission_ring` (`ah.run`, `id=<n>`). NPC lines arrive as chat events, `_System` lines and act notes as `system_info` events of category `BC`. A chest the scenario hides is opened by attacking it. In the master's view, `r2:dssTarget('KILL_NPC')` and `r2:dssTarget('GRP_KILL')` through `lua.run` kill the target or its group, and `r2.ui.AnimActs:chooseAct(n)` starts an act. Its count starts at the permanent act, which it does not start: 2 is the first act. `ring.state` counts from 0, so its act `i` is `chooseAct(i + 1)`.
 
 # Translating
 
@@ -147,7 +147,7 @@ The scenario languages are listed in `ScenarioLanguages` of the client configura
 
 # Sharing
 
-A scenario is a file in the folder the editor saves in (`ScenarioSavePath` of the client configuration). Copy it to another player's folder, or launch it from a Ring terminal. The examples that ship with the client are in its `examples` folder, listed by `r2_leveldesign_scenarios.lua`.
+A scenario is a file in the folder the editor saves in (`ScenarioSavePath` of the client configuration). Copy it to another player's folder, or launch it from a Ring terminal. The examples that ship with the client are in its `examples` folder, listed by `r2_leveldesign_scenarios.lua`, `r2_event_team_scenarios.lua` and `r2_newbieland_scenarios.lua`.
 
 # See also
 
