@@ -37,7 +37,7 @@ Day and night environment maps are cross-faded by the game's day/night factor. T
 
 Historically, the alpha channel of the environment maps encodes the water's **reflectivity** per texel: where alpha is high the reflection is opaque, where it is low the water shows what is underneath. Analysis of the original Ryzom assets shows the artists painted this as a function of the sky's brightness — bright clouds and the sun fully opaque, dark plain sky more transparent, with an overall floor around 40–70% depending on the region (the Fyros maps derive alpha linearly from each map's own luminance; the Tryker maps use a flat base with bright highlights pinned opaque).
 
-The **calculated reflectivity** option (below) reproduces this rule in the shader instead — when it is active, the environment map's alpha channel is ignored, so new maps authored for calculated-reflectivity surfaces only need meaningful color.
+The **calculated reflectivity** option (below) follows this rule in the shader instead, with the brightness squared: the painted maps rise about linearly, and the same rule over a live reflection came out too opaque. When it is active, the environment map's alpha channel is ignored, so new maps authored for calculated-reflectivity surfaces only need meaningful color.
 
 # Water parameters
 
@@ -60,7 +60,7 @@ These settings exist since NeL Material version 15; older materials export with 
   - Reflectivity rises toward **bias + scale** at grazing angles (defaults 0.15 + 0.85 = a perfect mirror at the horizon).
   - **Power** shapes the falloff (2 default; higher keeps the water transparent over a wider angle before the mirror kicks in).
 
-  On top of this curve, bright spots in the reflection (the sun, bright sky) are always pushed toward fully opaque, matching how the original environment map alphas were painted. Tune bias/scale/power per region the way the original assets varied — e.g. murkier jungle water wants a higher bias and lower scale than a clear oasis.
+  On top of this curve, bright spots in the reflection (the sun, bright sky) are pushed toward fully opaque by the square of their brightness, which follows how the original environment map alphas were painted (there about linearly). Tune bias/scale/power per region the way the original assets varied — e.g. murkier jungle water wants a higher bias and lower scale than a clear oasis.
 
 The defaults (0.15 / 0.85 / 2.0) were tuned in-game against the original Ryzom water and are a good starting point for any lake or sea surface.
 
