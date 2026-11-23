@@ -22,13 +22,13 @@ Each frame, at most a configured number of water planes are rendered with a real
 
 Which surfaces are *eligible* is an artist decision: a per-shape flag exported from the [NeL Material](/landscape/water_create). Shapes exported before the flag existed can be made eligible by name: `UScene::setRealtimeWaterReflectionShapes()` takes a list of shape file names (case-insensitive, `*` and `?` wildcards, though not `**` nor `*?`), and applies to the surfaces already in the scene as well as later ones. `UScene::setForceRealtimeWaterReflections(true)` makes every surface eligible, for tools and testing.
 
-`UScene::setRealtimeWaterReflectionsEnabled(false)` turns the system off as a whole: no surface is eligible, whatever its flag or the lists say, the render targets are freed, and every surface draws the original environment map look. Shapes that opted into calculated reflectivity over their environment map (see below) keep it, as their map's alpha may not be authored for the original look. Applications use it to offer the original look of their water as a choice.
+`UScene::setRealtimeWaterReflectionsEnabled(false)` turns the system off as a whole: no surface is eligible, whatever its flag or the lists say, and every surface draws the original environment map look. Shapes that opted into calculated reflectivity over their environment map (see below) keep it, as their map's alpha may not be authored for the original look. Applications use it to offer the original look of their water as a choice.
 
 # Frame flow
 
 ## Plane selection
 
-Water models report their plane height and projected screen coverage while the scene traverses them. The manager groups surfaces by plane, ranks planes by on-screen area, and admits up to the budget set by `UScene::setMaxRealtimeWaterReflections()` (−1 unlimited, 0 none, in which case eligible surfaces keep the calculated reflectivity over their environment map — the Ryzom client defaults to 3). Planes admitted the previous frame get a sticky area bonus (1.25×) so two similarly-sized lakes don't flip-flop the budget between them every frame. One reflection serves all surfaces on the same plane.
+Water models report their plane height and projected screen coverage while the scene traverses them. The manager groups surfaces by plane, ranks planes by on-screen area, and admits up to the budget set by `UScene::setMaxRealtimeWaterReflections()` (−1 unlimited, 0 none, in which case eligible surfaces keep the calculated reflectivity over their environment map — the Ryzom client defaults to 3, with the system as a whole off by default). Planes admitted the previous frame get a sticky area bonus (1.25×) so two similarly-sized lakes don't flip-flop the budget between them every frame. One reflection serves all surfaces on the same plane.
 
 ## The pass API
 
@@ -117,7 +117,7 @@ The gating philosophy: hardware too old to clip vertex-programmed geometry again
 
 Engine (`UScene`): `setRealtimeWaterReflectionsEnabled`, `setMaxRealtimeWaterReflections`, `setWaterReflectionMaxTextures`, `setRealtimeWaterReflectionShapes`, `setForceRealtimeWaterReflections`, `setWaterReflectionHalfRes`, `setWaterReflectionPow2`, `setWaterReflectionFixedSize`, `setWaterReflectionView`, plus `getNumActiveWaterReflections`/`getActiveWaterReflectionInfo` for debug overlays.
 
-Ryzom client ([configuration variables](/client/config)): `WaterReflections` (default on; the "Enable Water Reflections" box of the game configuration FX tab, which gives the player the original look of the water when off), `WaterReflectionShapes` (the water shapes of the game data that may reflect until they are exported with the flag), `MaxWaterReflections` (default 3; a 0–4 slider below the box; quality presets map to 0/1/1/2), `MaxWaterReflectionTextures` (render target textures per eye, default 1) and `ForceWaterReflections` (development builds only).
+Ryzom client ([configuration variables](/client/config)): `WaterReflections` (a feature preview, default off; the "Enable Water Reflections" box of the game configuration FX tab, which gives the player the original look of the water when off), `WaterReflectionShapes` (the water shapes of the game data that may reflect until they are exported with the flag), `MaxWaterReflections` (default 3; a 0–4 slider below the box; quality presets map to 0/1/1/2), `MaxWaterReflectionTextures` (render target textures per eye, default 1) and `ForceWaterReflections` (development builds only).
 
 # Samples
 
