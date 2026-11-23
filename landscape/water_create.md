@@ -53,8 +53,8 @@ In the material's **Water** group:
 
 These settings exist since NeL Material version 15; older materials export with everything off and behave exactly as before.
 
-- **Realtime planar reflection** — marks the surface as wanting a realtime reflection of the scene. Whether it actually gets one each frame depends on the player's setting (a 0–4 budget in the client's FX options, default 1) and on the surface's on-screen size: the largest visible flagged planes win the budget. Surfaces that don't win a reflection this frame fall back to their environment map seamlessly.
-- **Calc reflectivity on envmap** — applies the calculated reflectivity (below) over the painted environment map, ignoring the envmap's alpha channel. Use this for surfaces that should match the look of reflection-enabled water without ever reflecting in realtime. Surfaces flagged for realtime reflection use this automatically whenever they fall back to the envmap, so the look stays continuous.
+- **Realtime planar reflection** — marks the surface as wanting a realtime reflection of the scene. Whether it actually gets one each frame depends on the player's settings (the "Enable Water Reflections" box and a 0–4 budget in the client's FX options, default on and 3) and on the surface's on-screen size: the largest visible flagged planes win the budget. Surfaces that don't win a reflection this frame fall back to their environment map seamlessly. With the box off, flagged surfaces draw the original look of their environment map, so the painted envmap alpha still matters.
+- **Calc reflectivity on envmap** — applies the calculated reflectivity (below) over the painted environment map, ignoring the envmap's alpha channel. Use this for surfaces that should match the look of reflection-enabled water without ever reflecting in realtime. Surfaces flagged for realtime reflection use this automatically whenever they fall back to the envmap while the player's water reflections are on, so the look stays continuous.
 - **Reflectivity fresnel (bias / scale / power)** — the view-angle reflectivity curve used by both the realtime reflection and the calculated-reflectivity envmap mode:
   - **Bias** is the reflectivity when looking straight down at the water (0.15 default — mostly transparent).
   - Reflectivity rises toward **bias + scale** at grazing angles (defaults 0.15 + 0.85 = a perfect mirror at the horizon).
@@ -67,7 +67,7 @@ The defaults (0.15 / 0.85 / 2.0) were tuned in-game against the original Ryzom w
 # Previewing
 
 - The **Object Viewer** renders realtime reflections for flagged shapes with an unlimited budget, plus the calculated-reflectivity envmap path. *View → Force water reflections* treats every water surface as flagged, for checking shapes exported before the reflection settings existed. Note that a water shape viewed alone mostly reflects the background color — load it together with surrounding scenery shapes for a meaningful preview.
-- The **Ryzom client** renders the feature under real conditions. `MaxWaterReflections` in the client config (or the FX options slider) sets the budget; development builds can also set `ForceWaterReflections = 1;` to treat every water surface as flagged, which is the quickest way to evaluate a zone before re-exporting shapes.
+- The **Ryzom client** renders the feature under real conditions. `MaxWaterReflections` in the client config (or the FX options slider) sets the budget; development builds can also set `ForceWaterReflections = 1;` to treat every water surface as flagged, which is the quickest way to evaluate a zone before re-exporting shapes. Until the game's water shapes are re-exported with the flag, `WaterReflectionShapes` in `client_default.cfg` lists the ones that may reflect (all the water except the coloured sap flows); a newly flagged shape needs no entry there.
 
 # Export notes
 
