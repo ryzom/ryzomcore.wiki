@@ -146,6 +146,11 @@ representation rule as animation tracks).
 Materials are never lightmapped at this stage (1_export is unmapped; the standalone lightmapper
 adds `_LightMaps` downstream) — the codec refuses materials carrying lightmaps.
 
+A UserColor material holds the same texture in stages 0 and 1: NL3D sets the stage 0 texture into both stages and
+refuses a stage 1 texture of its own. The writer therefore emits the `nel_tex1_*` texture keys as a copy of the
+`nel_tex0_*` ones, and the reader requires them to be identical and sets the texture once; texture keys of stage 1
+that differ fail the reconstruction.
+
 ### Materials sidecar (assimp route, `mesh_export --materials`)
 
 The same per-material extras also travel in a **materials-only .gltf sidecar** (valid glTF:
@@ -160,12 +165,259 @@ positionally** (aiProcess stays zero, so assimp preserves source names). Semanti
   (flag-dword-verified by the codec), overriding scene-meta materials with a warning;
 - named scene material without an entry → warning + fallback to `assimp_material` conversion;
 - unnamed materials → warning + fallback (they can never bind);
-- sidecar entries without `nel_*` extras or without a name → warned and ignored; a codec
+- sidecar entries without a name, or whose extras have no `nel_flags` (an entry that has only a `nel_material_script` object counts as having none) → warned and ignored; a codec
   reconstruction failure (missing keys, `nel_flags` mismatch) fails the export — a corrupt or
   outdated sidecar never silently ships different materials;
 - unused sidecar entries are fine (shared material libraries are expected to over-cover);
 - a nel-extras (max2gltf) input ignores `--materials` with a warning — its materials ride
   in-file and are byte-gated.
+
+#### What the Material Editor writes (`nl_material_editor`)
+
+The [NeL Material Editor](./material_editor_design) is the writer of this sidecar for artist-provided models. It edits the materials of a model file that assimp reads and saves them here; the model file itself is never changed. What follows is what its code reads and writes. The parameters themselves, with their names, defaults and effects, are on [NeL Material Parameters](./nel_material_parameters).
+
+**File name.** `<model file name>.materials.gltf` beside the model: for `tree.obj` the sidecar is `tree.obj.materials.gltf`. This is the editor's current default and awaits the maintainer's confirmation. `mesh_export` does not look for the file by itself: it takes the sidecar with `--materials`. A file named `*.materials.gltf` is not a model, and the editor's model list leaves it out. Teaching the shape process to skip sidecars as models, to pass a model's sidecar to `mesh_export --materials`, and to count the sidecar's modification time toward the model's, is designed and not implemented yet.
+
+**Layout of the file.** A materials-only glTF with two members, `asset` (`version` `"2.0"`, `generator` `"NeL Material Editor"`) and `materials`: no nodes, meshes, images or textures. There is one entry for each named material of the model, in the model's order, then the entries of the file that match no material of the model, kept exactly as they were. The text is written the same way every time: two spaces of indentation, one key per line, arrays of plain values on one line, floats as `%.9g` with a forced decimal marker, LF line ends, UTF-8 without a byte order mark (the shape process's loader does not read one). Other top-level members of an existing sidecar, such as a `nodes` section of the node-properties sidecar or `asset.extras`, are not read and are therefore not written back: saving from the editor drops them.
+
+An entry holds, in this order: `name`; `pbrMetallicRoughness`; `alphaMode` and `alphaCutoff` when they apply; `doubleSided` when true; `extras`. `extras` holds the built `nel_*` keys of the entry's material (the keys of the paragraph above, in its order), followed by one more key, `nel_material_script`.
+
+**The PBR interop view** is what a glTF viewer shows: `baseColorFactor` is the diffuse colour of the built material with its opacity as alpha (the colour of an unlit material); `metallicFactor` is 0 and `roughnessFactor` is 1; `alphaMode` is `BLEND` when the material blends, else `MASK` with `alphaCutoff` (the alpha test threshold) when it alpha tests, else absent; `doubleSided` is `true` for a two-sided material. It is the view the `.max` converter writes, without `baseColorTexture`. The sidecar has no `images` and no `textures`, because an image URI has to be relative to the glTF file, while the project finds textures by its own path rules (not by a file layout a glTF viewer knows). A viewer shows the colours and the blend mode, and no textures.
+
+**The built `nel_*` keys** are the output of the codec for the material that the exporters' build makes from the script object, with the texture names reduced to bare file names and the lightmap shader off: a script object with the LightMap shader gives a built Normal material. They are derived on save and are never edited. The shape process's loader reads them, and verifies the reconstructed material with `nel_flags`.
+
+**The `nel_material_script` object** is the authoring truth: the script-level parameters of the NeL Material as the artist set them. The built keys cannot hold them, because the build loses information (a water material builds a water shape, not a material; the combiner is built only under the Normal shader; the derived flags, the names of texmaps, the directories of texture files, the crop and angles baked into the mesh UVs, and the drop-down choices that the build collapses are not in the material). Nothing outside the editor and the `nel_material` library reads this object today: the shape process reads the built keys only. A hand edit of the object has no effect on an export until the editor saves the file again.
+
+The object is a JSON object whose members are, in this order, `version`, then every parameter of the catalogue under its script name: the ten of the `nlbp` block, the `main` block, the `bEnableSlot_1` to `bEnableSlot_8`, the `bTexGen_1` to `bTexGen_8` and the `tTexture_1` to `tTexture_8` of the `textures` block, then the nineteen parameters of each of the four slot blocks with their `_1` to `_4` suffix, 153 members in all (see the lists on [NeL Material Parameters](./nel_material_parameters)). The material's name is the entry's `name` and is not part of the object.
+
+| Parameter type | JSON value written | What the reader accepts |
+|---|---|---|
+| `boolean` | `true` or `false` | A JSON boolean only. A number is an error. |
+| `integer` | An integer | Any number with a whole value within the 32-bit range (`2.0` is read as 2); anything else is an error. |
+| drop-down (an `integer` parameter) | The stored 1-based index of the item | As an integer. The range of the list is not checked when reading; a value outside it fails the build when the material is used. |
+| `float` | A number with `%.9g` digits and a forced decimal marker: `0.01` is written `0.00999999978`, `1` is written `1.0` | Any number. |
+| `percent` | The stored fraction, as a float: 10 % is `0.100000001`, 100 % is `1.0` | Any number, as a fraction. |
+| `color` | A string of six lower-case hex digits, `rrggbb`, 8 bits per channel; there is no alpha | Exactly six hex digits, either case, no `#`. The writer takes the 8-bit value with the build's rounding (value x 255 + 0.5) and refuses to save a colour that is not a whole number of 255ths per channel; the user picks the colour again. |
+| `tTexture_N` | An object, the texmap (below) | An object, or `null` for an empty slot. |
+| `version` | `14` or `15`, the script version of the material | `14` or `15`; another value is an error. A missing `version` reads as 15, with a warning. |
+
+The **texmap object** has these members, in this order, whatever the kind:
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `kind` | string | `"none"` | `"none"`, `"bitmap"`, `"multi_bitmap"`, `"cube"` or `"unsupported"`. A texmap object without a `kind` reads as `"none"`, whatever else it holds. |
+| `className` | string | `""` | The class of an unsupported texmap. Read-only information. |
+| `name` | string | `""` | The texmap's name. |
+| `file` | string | `""` | The bitmap's file as authored (see below). For a multi bitmap, the preview file, which is not exported. |
+| `multiFile1` to `multiFile8` | string | `""` | The files of a multi bitmap, one per texture set. |
+| `cubeFilePosX`, `cubeFileNegX`, `cubeFilePosY`, `cubeFileNegY`, `cubeFilePosZ`, `cubeFileNegZ` | string | `""` | The six files of a cube map. |
+| `uOffset`, `vOffset`, `uTiling`, `vTiling` | number | 0, 0, 1, 1 | The placement. |
+| `uAngle`, `vAngle`, `wAngle` | number | 0 | The angles, in radians. |
+| `wrapU`, `wrapV` | boolean | `true` | The tiling flags; off clamps. |
+| `mapChannel` | integer | 1 | The map channel of the mesh. |
+| `cropApply`, `cropU`, `cropV`, `cropW`, `cropH` | boolean, then numbers | `false`, 0, 0, 1, 1 | The bitmap's crop. |
+| `tracks` | object | absent | The animation of the placement, only when the texmap has any (below). |
+
+The strings of `file`, `multiFile*` and `cubeFile*` are the authored strings: for a texture chosen in the editor `R:\graphics\<path relative to the graphics folder>`, with its backslashes escaped in JSON, in the case of the file on disk. The built keys carry the bare file name (`nel_tex0_file`). Reading resolves an authored string by the project's path rules and, for a bare name or a path that does not resolve, through the model's own folder and the texture folders of `graphics/nel.cfg`; a string that does not resolve is an error value on the slot, never a silent substitution.
+
+**Animation keys** (`tracks`) hold the keys of the five texture matrix coordinates of the slot. The members are named by the texmap field they animate: `uOffset`, `vOffset`, `uTiling`, `vTiling`, `wAngle`; a coordinate with no animation has no member. Each member is an object with, in this order: `interpolation` (`"linear"`, `"bezier"` or `"other"`), `range` (`[begin, end]` in ticks, only when the controller has one), `controllerClass` (a string, only for `"other"`) and `keys`, an array of `[ticks, value]` pairs with the time as an integer in ticks (4800 per second) and the value as a number. Only linear tracks are editable; the keys of a Bezier controller are the values at the key times, and the tangents are not represented. The runtime track names these coordinates become are on [NeL Material Parameters](./nel_material_parameters). No tool of the pipeline turns these tracks into an `.anim` yet.
+
+**What the reader does with a problem.** A value of the wrong type, a malformed colour, an unknown `kind` or interpolation keyword, a `version` other than 14 or 15, and a malformed `range` or key are errors: the entry then opens read-only in the editor, with the place and the remedy ("repair the entry"), and the editor does not write over the file. A key that is not a parameter name is a warning: it is not read and is not written back. A parameter without a key keeps the catalogue default, with a warning that lists the keys. The derived flags (`bNormalShader`, `bWater` and the others) are read as stored and not recomputed from `iShaderType`; the editor writes them consistent with it.
+
+**An entry as the editor writes it.** For a material `Bark`, as a new material (script version 15, the Normal shader, the "Single Texture" preset), with one bitmap in slot 1. Lines that start with `// ...` stand for lines left out of this page, and are not JSON: the real file has no comments and no left-out lines.
+
+```json
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "NeL Material Editor"
+  },
+  "materials": [
+    {
+      "name": "Bark",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [0.498039216, 0.498039216, 0.498039216, 1.0],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0
+      },
+      "extras": {
+        "nel_mtl": 1,
+        "nel_flags": 20,
+        "nel_lighted": true,
+        "nel_shader": 0,
+        "nel_blend": false,
+        "nel_src_blend": 0,
+        "nel_dst_blend": 0,
+        "nel_alpha_test": false,
+        "nel_alpha_test_thr": 0.5,
+        "nel_zwrite": true,
+        "nel_zfunc": 5,
+        "nel_zbias": 0.0,
+        "nel_color": "ffffffff",
+        "nel_emissive": "000000ff",
+        "nel_ambient": "3f3f3fff",
+        "nel_diffuse": "7f7f7fff",
+        "nel_specular": "00000000",
+        "nel_shininess": 8.0,
+        "nel_double_sided": false,
+        "nel_lighted_vcolor": false,
+        "nel_stained_glass": false,
+        "nel_tex0_class": "file",
+        "nel_tex0_file": "bark.tga",
+        "nel_tex0_degrade": true,
+        "nel_tex0_upload": 0,
+        "nel_tex0_wrap_s": 0,
+        "nel_tex0_wrap_t": 0,
+        "nel_tex0_min_filter": 5,
+        "nel_tex0_mag_filter": 1,
+        "nel_tex0_gray_alpha": true,
+        "nel_tex0_env": 2592150017,
+        "nel_tex0_env_color": "ffffffff",
+        "nel_tex1_env": 2575307008,
+        "nel_tex1_env_color": "ffffffff",
+        "nel_tex2_env": 2575307008,
+        "nel_tex2_env_color": "ffffffff",
+        "nel_tex3_env": 2575307008,
+        "nel_tex3_env_color": "ffffffff",
+        "nel_material_script": {
+          "version": 15,
+          "bTwoSided": false,
+          "cAmbient": "3f3f3f",
+          "cDiffuse": "7f7f7f",
+          "pOpacity": 1.0,
+          "cSpecular": "ffffff",
+          "pSpecularLevel": 0.0,
+          "pGlossiness": 0.100000001,
+          // ... cSelfIllumColor to bExportTextureMatrix: the 42 members of the main block, each at its
+          // catalogue default, with iShaderType 1 and bNormalShader true, for example:
+          "iShaderType": 1,
+          "bUserColor": false,
+          "bSpecular": false,
+          "bNormalShader": true,
+          "bPerPixelLightingShader": false,
+          "cUserColor": "ff00ff",
+          "bExportTextureMatrix": false,
+          "bEnableSlot_1": true,
+          "bEnableSlot_2": false,
+          // ... bEnableSlot_3 to bEnableSlot_8, then bTexGen_1 to bTexGen_8, all false
+          "tTexture_1": {
+            "kind": "bitmap",
+            "className": "",
+            "name": "",
+            "file": "R:\\graphics\\stuff\\generic\\bark.tga",
+            "multiFile1": "",
+            // ... multiFile2 to multiFile8 and the six cubeFile members, all ""
+            "uOffset": 0.0,
+            "vOffset": 0.0,
+            "uTiling": 1.0,
+            "vTiling": 1.0,
+            "uAngle": 0.0,
+            "vAngle": 0.0,
+            "wAngle": 0.0,
+            "wrapU": true,
+            "wrapV": true,
+            "mapChannel": 1,
+            "cropApply": false,
+            "cropU": 0.0,
+            "cropV": 0.0,
+            "cropW": 1.0,
+            "cropH": 1.0
+          },
+          "tTexture_2": {
+            "kind": "none",
+            // ... the same members at their defaults
+          },
+          // ... tTexture_3 to tTexture_8 likewise, then the four slot blocks
+          "cConstant_1": "ffffff",
+          "iRgbOperation_1": 2,
+          "iRgbBlendSource_1": 1,
+          "iRgbArg0_1": 1,
+          "iRgbArg1_1": 2,
+          "iRgbArg2_1": 1,
+          "iRgbArg0Operand_1": 1,
+          "iRgbArg1Operand_1": 1,
+          "iRgbArg2Operand_1": 1,
+          "iAlphaOperation_1": 2,
+          "iAlphaBlendSource_1": 1,
+          "iAlphaArg0_1": 1,
+          "iAlphaArg1_1": 2,
+          "iAlphaArg2_1": 1,
+          "iAlphaArg0Operand_1": 3,
+          "iAlphaArg1Operand_1": 3,
+          "iAlphaArg2Operand_1": 3,
+          "iTextureShader_1": 1,
+          "iConstantAlpha_1": 255
+          // ... the slot blocks 2 to 4 (cConstant_2 to iConstantAlpha_4), every member at its default
+        }
+      }
+    }
+  ]
+}
+```
+
+How the built keys follow from the script object: the Normal shader is `nel_shader` 0, the material is lit, the glossiness 10 % gives a shininess of 2^(10 x 0.1) x 4 = 8, the specular colour is the colour times the level 0 (alpha included, hence `00000000`), the blend factors are the stored values minus 1 (the default 1 is `one`), and `nel_zfunc` 5 is `lessequal`. `nel_flags` 20 is the Z write flag (4) plus the lighting flag (16). `nel_tex0_env` and the three following `env` values are the combiner of the four stages in the canonical 32-bit packing of the codec: stage 1 of the "Single Texture" preset is Modulate of the texture and the diffuse colour for RGB and alpha, and the untouched stages 2 to 4 are Replace, which is not the default environment, so they have keys too. The `nel_tex0_*` texture keys are those of a bitmap texture with NeL's defaults.
+
+**A minimal entry that the editor reads.** A hand-written entry needs only the members it sets; everything else takes the catalogue default, and the editor lists the missing keys in a warning. This file is complete and valid:
+
+```json
+{
+  "asset": { "version": "2.0" },
+  "materials": [
+    {
+      "name": "Bark",
+      "extras": {
+        "nel_material_script": {
+          "version": 15,
+          "cDiffuse": "808080",
+          "pOpacity": 1.0,
+          "iShaderType": 1,
+          "bNormalShader": true,
+          "bEnableSlot_1": true,
+          "tTexture_1": {
+            "kind": "bitmap",
+            "file": "R:\\graphics\\stuff\\generic\\bark.tga",
+            "tracks": {
+              "vOffset": {
+                "interpolation": "linear",
+                "range": [0, 4800],
+                "keys": [
+                  [0, 0.0],
+                  [4800, 1.0]
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
+```
+
+The editor reads this as a lit Normal material, grey diffuse (128), one bitmap in slot 1 with its V offset animated from 0 to 1 over one second (the `tracks` member, a track of the `vOffset` coordinate), and the stage combiner at its catalogue default (Replace). It has no `nel_flags`, so the shape process's loader warns that it has no built keys and ignores it; it builds the material from the model. Saving from the editor writes the full entry, with its built keys.
+
+**A sidecar that has only built keys.** A sidecar written by the `.max` converter (or by hand) holds the `nel_*` keys and no `nel_material_script` object.
+
+- The shape process's loader reconstructs the material from the built keys, verified with `nel_flags`, as before. It never reads `nel_material_script`.
+- The editor imports the parameters from the built material as far as the build determines them and marks the material "imported" until it is saved; saving writes the full record. What the built material does not determine has the values of a new material, and the editor lists it:
+
+| Parameters | From the built material |
+|---|---|
+| the shader type and its derived flags | `nel_shader`. A built Normal material may have been a water sub-material, or a LightMap material built without lighting; the LightMap shader forces `bUnlighted` and the blend factors |
+| `bUnlighted`, `bStainedGlassWindow`, `bTwoSided`, `bColorVertex` | `nel_lighted`, `nel_stained_glass`, `nel_double_sided`, `nel_lighted_vcolor` (an unlit material keeps no colour vertex flag) |
+| `bAlphaBlend`, `bAlphaTest`, the blend factors, `fZBias` | `nel_blend`, `nel_alpha_test`, `nel_src_blend` and `nel_dst_blend` plus 1, `nel_zbias` |
+| `bForceZWrite`, `bForceNoZWrite` | `nel_zwrite`: only the one that the blend state makes meaningful (a blended material stores `bForceZWrite`, an opaque one stores `bForceNoZWrite`) |
+| the colours and the opacity | `nel_diffuse` (`nel_color` when unlit) and `nel_ambient`, 8 bits per channel. The emissive colour becomes `cSelfIllumColor` with `bUseSelfIllumColor`, and the specular colour becomes `cSpecular` at a level of 100 %: only their products are stored |
+| `pGlossiness` | from `nel_shininess`: log2(shininess / 4) / 10 |
+| `cUserColor` | only for the UserColor shader |
+| the texture slots | bitmap, multi bitmap and cube classes with their bare file names; the enable flag from the presence of the texture; the wrap flags from the wrap modes; `bTexGen_N` from `nel_tex<i>_gen`; under the Specular shader the cube of stage 2 turns back into its 2D texture |
+| the placement | from `nel_tex<i>_usermat` when present: tiling, W angle and offset; the U and V angles come out 0 and a negative tiling positive. `bExportTextureMatrix` is set when a stage has a user matrix |
+| the combiner (Normal shader only) | from `nel_tex<i>_env`, `env_color` and `addr`: the operations, the argument sources and operands, the constant colour and alpha, the texture shader. A blend source is read only for the Alpha Blend operation. A stage on "Disable" reads as TextureOff once another stage has a texture shader |
+| not determined | the map channels, the crop and the U and V angles (baked into the mesh UVs), the texmap names and directories, `bAlphaVertex`, `iAlphaVertexChannel`, `iLightMapChannel`, `iShader`, the water parameters, and under a shader other than Normal the combiner |
+
+A legacy `.nelmeta` file of the model is imported the same way, from the materials it holds. Where an entry has both a `nel_material_script` object and built keys, the editor builds the material from the object; when that differs from the built keys (the file was changed by hand or by another tool) it says so, and saving writes the built keys again from the object.
+
+**Matching.** Entries are bound to the materials of the model by name, ASCII case-insensitively, because the loader's map is keyed by case-insensitive strings. Two entries whose names differ only in case, or are equal, make the editor treat the file as damaged and open the model read-only; the loader itself accepts the former, and the later entry wins. A material without a name, or whose name another material of the model repeats, gets no entry. A glTF that carries `asset.extras.nel_source` was written by the `.max` converter: its materials belong to the `.max` file, and the editor opens it read-only.
 
 ### Node-properties sidecar (assimp route — design, 2026-07-15)
 
@@ -409,3 +661,5 @@ Under consideration but not implemented:
 - **Deprecation path** if the standard glTF `KHR_*` extensions ever cover our needs (e.g., a glTF extension for non-uniform bone scale semantics). Extras are cheap to add and remove; extensions are conservative.
 
 See also: [Pipeline Max Design](./pipeline_max_design) for the .max-side context, and `mesh_utils/scene_meta.h` for the JSON sidecar format currently used for non-transform NeL flags.
+
+The writer of the materials sidecar is the NeL Material Editor: see [NeL Material Editor: Design](./material_editor_design) and [NeL Material Parameters](./nel_material_parameters).
