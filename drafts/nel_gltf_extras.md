@@ -12,7 +12,7 @@ The NeL pipeline uses glTF 2.0 as a lossless intermediate between authoring tool
 
 To make the intermediate byte-lossless where it matters, tools that generate glTF for the NeL runtime write **duplicate values in `extras`**, and NeL's assimp-based readers **prefer the extras when present, falling back to standard glTF properties otherwise**. This preserves interop — Blender, three.js, and every other glTF consumer sees the standard fields and works correctly — while our roundtrip through the pipeline stays bit-exact.
 
-The extras are scoped: **per-node** (`aiNode::mMetaData` after assimp import), **per-mesh**, etc. Extras on other structures are not currently used; if a future asset class needs them (e.g. per-primitive material flags), add a new section here and note the type mapping.
+The extras are scoped: **per-node** (`aiNode::mMetaData` after assimp import), **per-mesh**, **per-primitive**, **per-material** and **`asset.extras`** for the whole file. If a future asset class needs extras on another structure, add a new section here and note the type mapping.
 
 The extras represent **the source truth as the writer saw it**, not a suggestion. A reader that respects the extras must not renormalise, quantise, or re-decompose the values behind them — that's the whole point. If a reader wants to normalise (e.g., a runtime that requires unit quaternions), it should either normalise the standard `rotation` field or normalise a copy, keeping the extras semantics unchanged for downstream tools.
 
@@ -151,36 +151,80 @@ refuses a stage 1 texture of its own. The writer therefore emits the `nel_tex1_*
 `nel_tex0_*` ones, and the reader requires them to be identical and sets the texture once; texture keys of stage 1
 that differ fail the reconstruction.
 
-### Materials sidecar (assimp route, `mesh_export --materials`)
+### The NeL sidecar of a model and NeL data in a glTF model (assimp route)
 
-The same per-material extras also travel in a **materials-only .gltf sidecar** (valid glTF:
-`asset` + `materials` array, no nodes/meshes needed — decision 2026-07-14, no new metadata
-format) for artist-provided model files on the assimp route. `mesh_export --materials
-<sidecar.gltf>` (repeatable: shared library first, per-asset second; later files override
-earlier ones by name) binds sidecar entries to scene materials **by material NAME, never
-positionally** (aiProcess stays zero, so assimp preserves source names). Semantics
-(`mesh_utils/material_sidecar.cpp`, tested by ctest `pipeline_max_materials_sidecar`):
+For artist-provided model files on the assimp route, the per-material extras above and the
+per-node keys of this page travel in two places (no new metadata format):
 
-- named scene material with a sidecar entry → the exact reconstructed `CMaterial`
-  (flag-dword-verified by the codec), overriding scene-meta materials with a warning;
-- named scene material without an entry → warning + fallback to `assimp_material` conversion;
-- unnamed materials → warning + fallback (they can never bind);
-- sidecar entries without a name, or whose extras have no `nel_flags` (an entry that has only a `nel_material_script` object counts as having none) → warned and ignored; a codec
-  reconstruction failure (missing keys, `nel_flags` mismatch) fails the export — a corrupt or
-  outdated sidecar never silently ships different materials;
-- unused sidecar entries are fine (shared material libraries are expected to over-cover);
-- a nel-extras (max2gltf) input ignores `--materials` with a warning — its materials ride
-  in-file and are byte-gated.
+- **The NeL sidecar of the model**, a glTF file beside it that holds all the NeL metadata of the
+  model: `materials` matched to the scene materials by name, `nodes` matched to the scene nodes
+  by name (see Node properties below), and `asset.extras`. It is valid glTF (`asset` and the
+  arrays it has, no meshes needed). **File name**: the model's full file name plus `.nel.gltf`,
+  except that a model whose name ends in `.gltf` drops that extension first (matched ignoring
+  ASCII case): `tree.obj` → `tree.obj.nel.gltf`, `tree.glb` → `tree.glb.nel.gltf`, `tree.gltf` →
+  `tree.nel.gltf` (`nel_gltf/nel_sidecar_name.*`; the shape process has a copy of the rule). A
+  file whose name ends in `.nel.gltf` is a sidecar and never a model. There is no other metadata
+  file beside a model.
+- **The glTF model itself**: a `.gltf` or `.glb` may carry the same keys in the `extras` of its
+  own materials and nodes, and `nel_*` keys in `asset.extras` (`mesh_utils/model_extras.*`), read
+  from the glTF JSON directly, never through assimp's metadata. They are bound **by their place in
+  the file**, so no name is needed: the nodes of the assimp scene are paired with the nodes of the
+  file along the tree, and each scene material with the material of the file through the
+  primitives of the paired nodes, because assimp makes a scene material only of a material that a
+  primitive uses (and adds a default material for a primitive without one), so a scene material
+  index is not a file material index. Both pairings check the names and the counts; a file whose
+  NeL data cannot be bound to the scene assimp reads stops the export.
+
+**Where a material comes from** (`meshUtilsMaterialSource` in `mesh_utils/mesh_utils.h`, the one
+rule of precedence, which the material editor follows): the entry of its name in the model's own
+sidecar; else its own extras in the glTF model file; else the entry of its name in a materials
+library given with `mesh_export --materials <file.gltf>` (repeatable: of several, the last given
+wins); else the scene material converted (`assimp_material`). `mesh_export` reads the model's own
+sidecar by itself and writes it to the depend log; the shape process skips `*.nel.gltf` files as
+models and exports a model again when its sidecar is newer than the model's tag.
+`--no-nel-extras` turns off reading the NeL data of the model file (the validation route of
+artist files without our data); the sidecar is still read.
+
+The semantics of material entries, in the sidecar and in a library
+(`mesh_utils/material_sidecar.cpp`, tested by ctest `pipeline_max_materials_sidecar`), bound
+**by material NAME, never positionally** (aiProcess stays zero, so assimp preserves source names):
+
+- named scene material with an entry → the exact reconstructed `CMaterial` (flag-dword-verified
+  by the codec);
+- named scene material without NeL data in any place → fallback to `assimp_material`
+  conversion, with a warning when a sidecar or a library holds materials;
+- named scene material with NeL data both in the model's sidecar and in the model file → the
+  sidecar's entry, with a warning;
+- unnamed materials (reported as errors of the log) → they can never bind by name: their own
+  extras in a glTF model file give them their material, otherwise they are converted;
+- a name used by several scene materials (reported as an error of the log) → a later material of
+  that name takes its own extras in the glTF model file when it has some, otherwise it shares the
+  material of the first one;
+- entries without a name, or whose extras have no `nel_flags` (an entry that has only a
+  `nel_material_script` object counts as having none) → warned and ignored; two entries of one
+  name in one file, and a codec reconstruction failure (missing keys, `nel_flags` mismatch), fail
+  the export — a corrupt or outdated sidecar never silently ships different materials;
+- unused entries are fine (shared material libraries are expected to over-cover);
+- a sidecar without materials is fine: the NeL sidecar of a model may hold only nodes;
+- a nel-extras (max2gltf) input ignores `--materials` and the model's sidecar with a warning — its
+  materials and nodes ride in-file and are byte-gated.
+
+The material extras of a glTF model file follow the same rules: an `extras` with `nel_*` keys
+and no `nel_flags` is warned and gives nothing; built keys that do not reconstruct, or a
+`nel_flags` that is not an integer, stop the export with the place and the remedy; an `extras`
+that is not an object is data of another tool and carries no NeL key.
 
 #### What the Material Editor writes (`nl_material_editor`)
 
-The [NeL Material Editor](./material_editor_design) is the writer of this sidecar for artist-provided models. It edits the materials of a model file that assimp reads and saves them here; the model file itself is never changed. What follows is what its code reads and writes. The parameters themselves, with their names, defaults and effects, are on [NeL Material Parameters](./nel_material_parameters).
+The [NeL Material Editor](./material_editor_design) is the writer of the materials of the NeL sidecar for artist-provided models, and of the same data in the extras of a glTF model. It edits the materials of a model file that assimp reads and saves them in the sidecar; a model file of another format is never changed. A glTF model keeps its data where it is, in its own material extras or in the sidecar (the sidecar when both hold data), and one without data yet keeps it where the editor's setting says, the sidecar by default; a glTF of the `.max` converter keeps it in the file. What follows is what its code reads and writes. The parameters themselves, with their names, defaults and effects, are on [NeL Material Parameters](./nel_material_parameters).
 
-**File name.** `<model file name>.materials.gltf` beside the model: for `tree.obj` the sidecar is `tree.obj.materials.gltf`. This is the editor's current default and awaits the maintainer's confirmation. `mesh_export` does not look for the file by itself: it takes the sidecar with `--materials`. A file named `*.materials.gltf` is not a model, and the editor's model list leaves it out. Teaching the shape process to skip sidecars as models, to pass a model's sidecar to `mesh_export --materials`, and to count the sidecar's modification time toward the model's, is designed and not implemented yet.
+**File name.** The NeL sidecar of the model, named by the rule above (`tree.obj.nel.gltf` for `tree.obj`). A file whose name ends in `.nel.gltf` is not a model, and the editor's model list leaves it out.
 
-**Layout of the file.** A materials-only glTF with two members, `asset` (`version` `"2.0"`, `generator` `"NeL Material Editor"`) and `materials`: no nodes, meshes, images or textures. There is one entry for each named material of the model, in the model's order, then the entries of the file that match no material of the model, kept exactly as they were. The text is written the same way every time: two spaces of indentation, one key per line, arrays of plain values on one line, floats as `%.9g` with a forced decimal marker, LF line ends, UTF-8 without a byte order mark (the shape process's loader does not read one). Other top-level members of an existing sidecar, such as a `nodes` section of the node-properties sidecar or `asset.extras`, are not read and are therefore not written back: saving from the editor drops them.
+**Layout of the file.** A sidecar the editor makes has two members, `asset` (`version` `"2.0"`, `generator` `"NeL Material Editor"`) and `materials`: no nodes, meshes, images or textures. The editor owns the `materials` array and the `version` and `generator` of `asset`; everything else of an existing sidecar is kept with its value and in its place: the other top-level members (the `nodes` with the node properties, the members of other tools), the other members of `asset` (its `extras` among them). The `materials` array holds the entries the editor writes, in the model's order, then the entries of the file that match no material of the model, kept exactly as they were. The editor writes an entry for a material that was edited, and again for one whose entry has a `nel_material_script` object already; an entry with built keys only that nobody edited is written back as it was, and a material without NeL data that nobody edited gets no entry. The text is written the same way every time: two spaces of indentation, one key per line, arrays of plain values on one line, floats as `%.9g` with a forced decimal marker, LF line ends, UTF-8 without a byte order mark (the shape process's loader does not read one). A second save of what a save wrote gives the same bytes.
 
-An entry holds, in this order: `name`; `pbrMetallicRoughness`; `alphaMode` and `alphaCutoff` when they apply; `doubleSided` when true; `extras`. `extras` holds the built `nel_*` keys of the entry's material (the keys listed under Per-material above, in the order the example below shows), followed by one more key, `nel_material_script`.
+An entry holds, in this order: `name`; the members of other tools that the entry had, in their order; `pbrMetallicRoughness`; `alphaMode` and `alphaCutoff` when they apply; `doubleSided` when true; `extras`. The editor writes `name`, `alphaMode`, `alphaCutoff`, `doubleSided`, the three factors of `pbrMetallicRoughness` (followed by the other members that `pbrMetallicRoughness` had) and every key of `extras` that starts with `nel_`. `extras` holds the keys of other tools that it had, then the built `nel_*` keys of the entry's material (the keys listed under Per-material above, in the order the example below shows), followed by one more key, `nel_material_script`.
+
+**In a glTF model file** the editor writes the same `nel_*` keys, the built keys and `nel_material_script`, into the `extras` of the material itself, after its other keys, which stay byte for byte; a material without `extras` gets one. The file is edited in place (`nel_gltf/gltf_json_patch.*`): only the `extras` of the written materials change, the standard members of the materials (their PBR view) are not touched, every other byte stays, and what is inserted follows the layout of the text. A `.glb` gets its JSON chunk written again, padded with spaces to a multiple of four bytes, with the chunk length and the total length fixed, and every byte after the JSON chunk copied as it was. When the data of a material moves to the sidecar, its `nel_*` keys leave the file, and an `extras` left empty goes with them. In a file of the `.max` converter the built keys keep the LightMap shader, as its exact route replays the shape exporter's build, and the materials of its lightmapped nodes are not edited.
 
 **The PBR interop view** is what a glTF viewer shows: `baseColorFactor` is the diffuse colour of the built material with its opacity as alpha (the colour of an unlit material); `metallicFactor` is 0 and `roughnessFactor` is 1; `alphaMode` is `BLEND` when the material blends, else `MASK` with `alphaCutoff` (the alpha test threshold) when it alpha tests, else absent; `doubleSided` is `true` for a two-sided material. It is the view the `.max` converter writes, without `baseColorTexture`. The sidecar has no `images` and no `textures`, because an image URI has to be relative to the glTF file, while the project finds textures by its own path rules (not by a file layout a glTF viewer knows). A viewer shows the colours and the blend mode, and no textures.
 
@@ -396,7 +440,7 @@ How the built keys follow from the script object: the Normal shader is `nel_shad
 
 The editor reads this as a lit Normal material, grey diffuse (128), one bitmap in slot 1 with its V offset animated from 0 to 1 over one second (the `tracks` member, a track of the `vOffset` coordinate), and the stage combiner at its catalogue default (Replace). It has no `nel_flags`, so the shape process's loader warns that it has no built keys and ignores it; it builds the material from the model. Saving from the editor writes the full entry, with its built keys.
 
-**A sidecar that has only built keys.** A sidecar written by the `.max` converter (or by hand) holds the `nel_*` keys and no `nel_material_script` object.
+**NeL data that has only built keys.** A material of a glTF written by the `.max` converter, or a sidecar entry or a material written by another tool or by hand, holds the `nel_*` keys and no `nel_material_script` object.
 
 - The shape process's loader reconstructs the material from the built keys, verified with `nel_flags`, as before. It never reads `nel_material_script`.
 - The editor imports the parameters from the built material as far as the build determines them and marks the material "imported" until it is saved; saving writes the full record. What the built material does not determine has the values of a new material, and the editor lists it:
@@ -415,46 +459,58 @@ The editor reads this as a lit Normal material, grey diffuse (128), one bitmap i
 | the combiner (Normal shader only) | from `nel_tex<i>_env`, `env_color` and `addr`: the operations, the argument sources and operands, the constant colour and alpha, the texture shader. A blend source is read only for the Alpha Blend operation. A stage on "Disable" reads as TextureOff once another stage has a texture shader |
 | not determined | the map channels, the crop and the U and V angles (baked into the mesh UVs), the texmap names and directories, `bAlphaVertex`, `iAlphaVertexChannel`, `iLightMapChannel`, `iShader`, the water parameters, and under a shader other than Normal the combiner |
 
-A legacy `.nelmeta` file of the model is imported the same way, from the materials it holds. Where an entry has both a `nel_material_script` object and built keys, the editor builds the material from the object; when that differs from the built keys (the file was changed by hand or by another tool) it says so, and saving writes the built keys again from the object.
+Where NeL data has both a `nel_material_script` object and built keys, the editor builds the material from the object; when that differs from the built keys (the file was changed by hand or by another tool) it says so, and a save of the material writes the built keys again from the object.
 
-**Matching.** Entries are bound to the materials of the model by name, ASCII case-insensitively, because the loader's map is keyed by case-insensitive strings. Two entries whose names differ only in case, or are equal, make the editor treat the file as damaged and open the model read-only; the loader itself accepts the former, and the later entry wins. A material without a name, or whose name another material of the model repeats, gets no entry. A glTF that carries `asset.extras.nel_source` was written by the `.max` converter: its materials belong to the `.max` file, and the editor opens it read-only.
+**Matching.** Sidecar entries are bound to the materials of the model by name, ASCII case-insensitively, because the loader's map is keyed by case-insensitive strings. Two entries whose names differ only in case, or are equal, make the editor treat the file as damaged and open the model read-only; the loader itself accepts the former, and the later entry wins. The NeL data in a glTF model file is bound by the place of the material (see above), so two materials of one name are no error of the file. The editor edits only materials with a name of their own: a material without a name, or whose name another material of the model repeats, is read-only and gets no entry. A glTF that carries `asset.extras.nel_source` was written by the `.max` converter: its exact route reads the data in the file and no sidecar, so the editor writes its materials into the file; the materials of its lightmapped nodes (`nel_lightmap`) are read-only, since the lightmapper builds those shapes from the lightmap scene stored in the file (`asset.extras.nel_lmscene`).
 
-### Node-properties sidecar (assimp route — design, 2026-07-15)
+### Node properties (assimp route)
 
-The NeL export properties (the Max plugin's per-node appdata: export gates, collision
-flags, LOD/MRM configuration, lightmap lumel-size and LMC colors, shadow flags, instance
-naming, accelerator type, ...) travel the same way for artist-provided scenes: a
-**glTF sidecar whose `nodes` array holds empty dummy nodes matched to the scene's nodes by
-NAME**, each dummy node carrying the standard per-node `nel_*` extras vocabulary from this
-document. Decision points:
+The NeL export properties of a node (the per-node appdata of the reference exporter plugin:
+export gates, collision flags, LOD/MRM configuration, lightmap lumel-size and LMC colors, shadow
+flags, instance naming, accelerator type, ...) travel for artist-provided scenes in the `nodes`
+array of the model's NeL sidecar: **empty dummy nodes matched to the scene's nodes by exact
+NAME**, each carrying the standard per-node `nel_*` extras vocabulary of this document
+(`mesh_utils/nel_sidecar.*`). A glTF model may carry the same keys in the `extras` of its own
+nodes, bound by the place of the node (`mesh_utils/model_extras.*`). Dummy nodes are legal glTF:
+nodes need not be referenced by any scene and carry no mesh, children or TRS — they exist purely
+as named extras anchors.
 
-- Same container, same parser (`nel_gltf`), same name-binding discipline as the materials
-  sidecar — never positional, names preserved because aiProcess stays zero. One vocabulary:
-  the sidecar uses the SAME `nel_*` node-extras keys the max2gltf writer emits, so any
-  max2gltf output is automatically a valid node-properties sidecar for a re-export of the
-  same scene, and the schema needs no second definition.
-- Dummy nodes are legal glTF: nodes need not be referenced by any scene, carry no
-  mesh/children/TRS — they exist purely as named extras anchors.
-- Authoring tool: a dedicated NeL scene-properties editor loads the artist file **visually
-  through assimp** (the same route `mesh_export` uses), presents the node tree, and saves
-  ONLY the sidecar — it never rewrites the artist's source file. This is a separate tool
-  from the material editor (different editing scope), but both write the same file format;
-  a single sidecar .gltf MAY carry both `materials` and `nodes` sections.
-- Loader precedence mirrors materials: sidecar > in-file node extras > defaults; unmatched
-  sidecar nodes warn (over-coverage tolerated), scene nodes without an entry use defaults;
-  binding is by exact node name with the `_Second` duplicate-name convention.
+The node keys the assimp route reads:
+
+| Key | Type | Default when absent | Meaning |
+|---|---|---|---|
+| `nel_shape` | bool | `true` | The meshes of the node build a shape; `false` builds none. |
+| `nel_instance_name` | string | absent | The node is an instance placed by that name, not a shape of its own: its meshes build no shape. |
+| `nel_skeleton_root` | bool | `false` | The skeleton is this node and every node under it. Without one, the skeleton starts at the node named `Bip01` (any case). Two skeleton roots, in the sidecar or in the file or between them, are an error. |
+| `nel_unheritScale` | bool | `false` | The bone's `UnheritScale`, as under Skeleton-related keys above. |
+| `nel_lodDisableDistance` | float | `0.0` | The bone's `LodDisableDistance`, as under Skeleton-related keys above. |
+
+- Precedence mirrors materials: every key the sidecar entry of a node gives replaces that key of
+  the node's own extras in the model file; a key neither gives has its default.
+- A sidecar node without a name is warned and ignored. Two sidecar nodes of one name, a key of
+  the wrong type and a second skeleton root are errors: the export stops, and an ambiguous or
+  malformed sidecar never builds silently. A sidecar node that matches no node of the scene is
+  warned (over-coverage is tolerated: a sidecar may serve versions of a model); scene nodes
+  without an entry use the defaults. When the scene has several nodes of one name, only the first
+  one is built, and the import says so.
+- One vocabulary: the keys are the SAME `nel_*` node-extras keys the max2gltf writer emits. The
+  other node keys of that vocabulary are not read by the assimp route yet; a sidecar or a model
+  file that has them gets a warning that lists them, and they are left as they are.
 - Scene-level export properties (default instance-group name, skeleton mode, tag-protocol
-  fields) ride `asset.extras` of the sidecar under the same rule.
-- Supersedes the binary `.nelmeta` sidecar (`mesh_utils/scene_meta.h`) — CSceneMeta's
-  fields map onto the extras vocabulary; scene_meta stays as the legacy fallback until the
-  editor exists.
+  fields) are designed to ride `asset.extras` of the sidecar under the same rule; the assimp
+  route reads none yet, and warns about the `nel_*` keys it finds there.
+- Authoring tool (designed, not implemented): a dedicated NeL scene-properties editor that loads
+  the artist file **visually through assimp** (the same route `mesh_export` uses), presents the
+  node tree, and saves ONLY the sidecar — it never rewrites the artist's source file. It is a
+  separate tool from the material editor (different editing scope); both write the same file,
+  and the material editor keeps the `nodes` of a sidecar as they are when it saves.
 
 This closes the assimp-route parity story structurally: geometry from the artist file,
-materials from the materials sidecar, NeL export semantics from the node-properties
-sidecar — everything `1_export` needs (including the `.lmscene` producer for artist
-scenes: receivers/occluders from assimp geometry + sidecar flags, lights from
-`KHR_lights_punctual` + `nel_*` light extras) without any information living in a format
-only Max can read.
+materials and NeL export semantics from the model's NeL sidecar (or from the glTF model itself) —
+everything `1_export` needs (including the `.lmscene` producer for artist scenes:
+receivers/occluders from assimp geometry + sidecar flags, lights from `KHR_lights_punctual` +
+`nel_*` light extras) without any information living in a format only the modelling program can
+read.
 
 ## Instance groups (max2gltf)
 
@@ -626,7 +682,7 @@ if (haveTrans && haveRot && haveScl) {
 
 # Validation flag: `--no-nel-extras`
 
-`mesh_export` exposes a `--no-nel-extras` flag that makes the reader ignore every `nel_*` per-node key and reconstruct transforms via `Decompose(mTransformation)` even when the extras are present. This is the same code path an artist-authored glTF without our extras hits, so with the flag we can:
+`mesh_export` exposes a `--no-nel-extras` flag that makes the reader ignore every `nel_*` per-node key and reconstruct transforms via `Decompose(mTransformation)` even when the extras are present. It also turns off the exact route of a max2gltf file and the reading of the NeL data a glTF model carries in its own materials and nodes; the model's NeL sidecar is still read. This is the same code path an artist-authored glTF without our extras hits, so with the flag we can:
 
 - confirm the fallback is functionally correct (semantic content preserved end-to-end),
 - measure the fallback's byte-accuracy floor against our extras-based path,
@@ -655,11 +711,11 @@ When adding a new extras key:
 
 Under consideration but not implemented:
 
-- **Mesh/shape extras** for `nel_material_flags`, `nel_lightmap_group`, etc. Would move NeL-specific material data out of `scene_meta` sidecar files and into the glTF itself.
+- **Mesh/shape extras** for `nel_material_flags`, `nel_lightmap_group`, etc. Would carry more NeL-specific material data in the glTF itself.
 - **Animation extras** for `nel_track_default`, `nel_loop_mode` etc.
 - **Scene extras** for `nel_scene_version`, `nel_tag_time` — for the tag-file roundtrip protocol from `build_gamedata`.
 - **Deprecation path** if the standard glTF `KHR_*` extensions ever cover our needs (e.g., a glTF extension for non-uniform bone scale semantics). Extras are cheap to add and remove; extensions are conservative.
 
-See also: [Pipeline Max Design](./pipeline_max_design) for the .max-side context, and `mesh_utils/scene_meta.h` for the JSON sidecar format currently used for non-transform NeL flags.
+See also: [Pipeline Max Design](./pipeline_max_design) for the .max-side context, and `mesh_utils/nel_sidecar.h` and `mesh_utils/model_extras.h` for the readers of the NeL sidecar of a model and of the NeL data in a glTF model.
 
-The writer of the materials sidecar is the NeL Material Editor: see [NeL Material Editor: Design](./material_editor_design) and [NeL Material Parameters](./nel_material_parameters).
+The writer of the materials of the NeL sidecar, and of the NeL data in a glTF model, is the NeL Material Editor: see [NeL Material Editor: Design](./material_editor_design) and [NeL Material Parameters](./nel_material_parameters).
