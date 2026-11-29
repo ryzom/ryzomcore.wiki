@@ -389,6 +389,8 @@ drafts/zone_painter_editing_methods_plan.md
 drafts/defective_max_files.md
 drafts/poda_1985_notes.md
 drafts/nel_gltf_extras.md
+drafts/material_editor_design.md
+drafts/nel_material_parameters.md
 drafts/max_geometry_formats.md
 drafts/trivia_biped_ship.md
 drafts/create_world_leveldesign.md

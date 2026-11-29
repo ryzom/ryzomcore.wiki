@@ -79,6 +79,10 @@ For every corpus file and every asset class: export via the direct route AND via
   exact-route-ignores; schema section in [NeL-Specific glTF Extras](./nel_gltf_extras)). The
   writer side stays with the future material editor (any max2gltf .gltf's materials array
   already IS a valid sidecar).
+- **Writer, 2026-11-29**: the material editor named above exists as a design and a first implementation, the NeL Material
+  Editor ([NeL Material Editor: Design](./material_editor_design)). It edits the NeL materials of a model file and
+  writes the sidecar `<model file name>.materials.gltf` ([NeL-Specific glTF Extras](./nel_gltf_extras)); saving
+  `.max` files, and the shape process passing the sidecar to `mesh_export --materials`, are not implemented yet.
 
 # Decision 2026-07-15 (Kaetemi): node-properties sidecar for the assimp route
 
