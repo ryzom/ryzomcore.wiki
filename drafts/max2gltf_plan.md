@@ -79,10 +79,14 @@ For every corpus file and every asset class: export via the direct route AND via
   exact-route-ignores; schema section in [NeL-Specific glTF Extras](./nel_gltf_extras)). The
   writer side stays with the future material editor (any max2gltf .gltf's materials array
   already IS a valid sidecar).
-- **Writer, 2026-11-29**: the material editor named above exists as a design and a first implementation, the NeL Material
-  Editor ([NeL Material Editor: Design](./material_editor_design)). It edits the NeL materials of a model file and
-  writes the sidecar `<model file name>.materials.gltf` ([NeL-Specific glTF Extras](./nel_gltf_extras)); saving
-  `.max` files, and the shape process passing the sidecar to `mesh_export --materials`, are not implemented yet.
+- **Writer**: the material editor named above is the NeL Material Editor
+  ([NeL Material Editor: Design](./material_editor_design)). It edits the NeL materials of a model file and writes
+  them into the model's NeL sidecar `<model file name>.nel.gltf` (a `.gltf` model drops its extension first:
+  `tree.nel.gltf`), or into the material extras of a glTF model itself; it also saves the materials of `.max` files
+  in place ([NeL-Specific glTF Extras](./nel_gltf_extras)). `mesh_export` reads the model's own sidecar without
+  `--materials`, which stays for shared libraries; a material comes from the model's sidecar, then the model file,
+  then a library, then conversion. The shape process skips `*.nel.gltf` as models and exports a model again when
+  its sidecar is newer.
 
 # Decision 2026-07-15 (Kaetemi): node-properties sidecar for the assimp route
 
@@ -91,9 +95,12 @@ For every corpus file and every asset class: export via the direct route AND via
   name**, carrying the same per-node `nel_*` extras vocabulary the max2gltf writer emits
   (scene-level properties on the sidecar's `asset.extras`). Authored by a future dedicated
   NeL scene-properties editor that loads the artist file visually through assimp and saves
-  only the sidecar — a separate tool from the material editor, same file format. Supersedes
-  the binary `.nelmeta`/`CSceneMeta` sidecar. Design details in
-  [NeL-Specific glTF Extras](./nel_gltf_extras) § Node-properties sidecar. This is the last
+  only the sidecar — a separate tool from the material editor, same file. — **Reader DONE**:
+  the node properties are the `nodes` of the model's NeL sidecar `<model file name>.nel.gltf`,
+  the same file as its materials, and a glTF model may carry them in its own nodes; the
+  assimp route reads `nel_shape`, `nel_instance_name`, `nel_skeleton_root`, `nel_unheritScale`
+  and `nel_lodDisableDistance` and warns about the other keys. There is no other metadata file
+  beside a model. Details in [NeL-Specific glTF Extras](./nel_gltf_extras) § Node properties. This is the last
   piece the assimp-route `.lmscene` producer (item 4) needs designed: geometry from the
   artist file, lights from `KHR_lights_punctual` + `nel_*` light extras, per-node lightmap
   appdata from this sidecar.
