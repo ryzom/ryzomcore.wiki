@@ -182,6 +182,23 @@ The Visual Studio project for client development can be found under Y:\\ryzomcor
 
 When rebuilding for production, run the **executable_dev.bat** script from the gamedata build terminal to update the client and server installation layouts with the newly built binaries.
 
+## Run the tools
+
+The NeL and Ryzom Core tools are built with the rest by **code_configure_rebuild_all.bat** (later builds: **code_build_game_dev.bat**), into Y:\\ryzomcore\\**build_win32\\tools\\bin\\Release** (and **Debug**). The tools that use Qt are built with one Qt: the first of the list of the configuration (**qt5**, then **qt4**, then **qt6**) that the 3rd party libraries have, Qt 5.15 with the **2026q4** package.
+
+Run **cmd_tools.bat** from the main project directory to open the tools terminal. Its path has the tools build, the 3rd party libraries and their Qt, and it sets **QT_PLUGIN_PATH** to the plugins of that Qt, so the tools start where they are built, by their name: nothing needs to be copied or configured. **cmd_tools_debug.bat** does the same with the Debug build.
+
+To edit the NeL materials of the models in the graphics folder, type `nl_material_editor` in the tools terminal. The **NeL Material Editor** opens on the project, and the graphics folder appears in its **Browse** panel. It finds the project by going up to the nearest folder that holds **.nel**, from the file or folder it is given, else from the folder it was started in, so it works the same below **R:\\**.
+
+* Give it a file or a folder to open, as a path from where you are or as **R:\\graphics\\...**.
+* `--root <folder>` picks another project.
+* **View > Driver** chooses OpenGL, OpenGL 3 or Direct3D.
+* `nl_material_editor --ctrl-listen` makes the editor available to the nel_mcp of the quick start, for an agent: see [Material Editor Control Endpoint](material_editor_control).
+
+To check the tools build and its terminal, run `"%RC_PYTHON3_DIR%\python" "%RC_CODE_DIR%\tool\quick_start\check_tools.py"` from the tools terminal, and again with `--debug` for the Debug build and **cmd_tools_debug.bat**. It checks that the tools are configured with one Qt and build the NeL Material Editor, and that the terminal finds every module the Qt tools load (the Qt libraries and their plugins, the NeL drivers of the editor), without starting them.
+
+For artists, **redist\\nel_tools_win_x64.bat** (which **redist\\all.bat** runs) puts the tools, the NeL Material Editor among them, with their Qt runtime and drivers into **redist\\nel_tools_win_x64**.
+
 ## Reset the development shard
 
 Make sure the shard, including the Web, is shut down.
