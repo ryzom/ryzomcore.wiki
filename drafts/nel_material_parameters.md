@@ -121,7 +121,7 @@ Who reads the water parameters:
 
 - The reference exporter plugin reads all of them, by name, when it builds a water shape.
 - The headless exporter's water builder (`water_build.cpp`) reads the bump and displace scales and speeds, `fWaterHeightFactor` and `iWaterPoolID`, by the version 14 parameter ids (these ids are the same in version 15). It sets both scene environment map flags to false, leaves the splash flag at the shape's default (on), and does not read `bWaterRealtimeReflection`, `bWaterEnvMapCalcReflectivity` or the three fresnel values: the shape keeps its defaults, 0.15, 0.85 and 2.0, with both reflection flags off. Its source notes that the corpus is version 14, which has none of these parameters.
-- A water shape is built from the values stored in the file. The Material Editor shows no preview of an edited water material for a `.max` file, and its Material panel says so.
+- A water shape is built from the values stored in the file. The Material Editor derives the water shape its view shows from that build with the current parameters, by the rules of the headless water builder, so the edits of the parameters that builder reads show in the view; with the unedited parameters the derived shape is the built one byte for byte.
 - `bCalcWaterLightmap` is read by no exporter. `CWaterShape` has a lightmapping switch and the zone lighter reads it, but nothing writes it from the material.
 
 ## Extended
@@ -374,11 +374,11 @@ NeL Textures:
 
 NeL Slot N: every control is enabled when slot N is enabled and the shader is Normal; in addition the blend source needs operation 5 (Alpha Blend) in its channel, and the Arg2 and Oper2 controls need operation 6 (`Arg0*Arg1+Arg2`) in their channel.
 
-A parameter the material's script version does not have is not editable (a file keeps its script version on save), and a parameter that the file stores as an animation controller is shown read-only with a note.
+A parameter the material's script version does not have is not editable (a file keeps its script version on save). A parameter that the file drives with an On/Off controller, or with a Linear or Bezier Float controller, is edited as its value at tick 0, with a note (for a float controller, when tick 0 is on a key or outside its keys; see the `.max` save on [NeL Material Editor: Design](./material_editor_design)); a parameter behind another controller is shown read-only with a note (see Export fallbacks).
 
 # Texture slot model
 
-A texture slot is the triple `bEnableSlot_N`, `bTexGen_N` and `tTexture_N`. The texmap in `tTexture_N` is a texture map object of the modelling program, and its fields are what the catalogue calls the texmap fields. In the sidecar the texmap is one JSON object (see [NeL-Specific glTF Extras](./nel_gltf_extras)). A slot is built only when it is enabled, holds a texmap, and lies within the number of slots the shader builds.
+A texture slot is the triple `bEnableSlot_N`, `bTexGen_N` and `tTexture_N`. The texmap in `tTexture_N` is a texture map object of the modelling program, and its fields are what the catalogue calls the texmap fields. In the NeL data of a model (its sidecar, or the extras of a glTF model) the texmap is one JSON object (see [NeL-Specific glTF Extras](./nel_gltf_extras)). A slot is built only when it is enabled, holds a texmap, and lies within the number of slots the shader builds.
 
 ## Texmap kinds
 
@@ -421,7 +421,7 @@ The placement matrix, in the modelling program's convention (row vectors), is sc
 
 # Export fallbacks
 
-The headless exporter reads a parameter that is not a stored constant (animated, or missing) with a fallback. These differ from the defaults for the parameters below; every other parameter's fallback is its default. The editor shows such a parameter read-only, with the fallback as its value.
+The headless exporter reads a parameter driven by an On/Off controller, or by a Linear or Bezier Float controller, at its value at tick 0, as the reference exporter plugin reads every controlled parameter. A parameter behind another controller, or missing from the file, takes a fallback. These differ from the defaults for the parameters below; every other parameter's fallback is its default. The editor shows such a parameter read-only, with the fallback as its value.
 
 | Parameter | Fallback |
 |---|---|
@@ -491,8 +491,8 @@ How the tools handle it:
 - The catalogue is checked against the scripts by unit tests. `EveryScriptParameterOnceWithTypeAndDefault` reads the text of `nel_material.ms`: every parameter it declares (152 in version 15) appears once in the catalogue with the same block, type, declared default and declaration order. `Version14IdsFollowTheV14Script` does the same with `nel_material.ms.v14` (147 parameters) for the version 14 ids.
 - Materials of script version 14 and 15 are read, in the exporters and in the editor. A NeL Material of an older version is not decoded; the headless exporter builds it as the Standard material it holds, and the editor shows it read-only with that reason. The whole graphics corpus of the project is version 14.
 - A file keeps its material's script version on save. The parameters of version 15 are editable only in version 15 materials. A new material is version 15.
-- The script version is the `version` key of the sidecar's `nel_material_script` object, 14 or 15. For a version 14 material the object still lists every catalogue parameter; the five version 15 parameters carry their defaults and are not editable.
-- *Designed, not implemented*: cross-checking the parameter ids against the parameter schema that a `.max` file stores in its configuration stream (the stream lists every block and parameter name in order for the scripted class), so that a file whose schema disagrees with the catalogue is refused with a message instead of being written with wrong ids.
+- The script version is the `version` key of the `nel_material_script` object, in the sidecar entry or in the extras of a material of a glTF model, 14 or 15. For a version 14 material the object still lists every catalogue parameter; the five version 15 parameters carry their defaults and are not editable.
+- The exporters read the parameters by these ids. The editor's `.max` writer finds each parameter by its name in the definition of the script that the file stores in its configuration stream (the stream lists every block and parameter name in order for the scripted class), and checks that this definition gives the blocks and the ids the catalogue gives for the material's script version: a material whose stored definition disagrees is not edited, and the reason says where.
 
 # See also
 
