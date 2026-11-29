@@ -318,7 +318,7 @@ The preset 6 values of slot 1 differ from the script (see the next section). A n
 
 # Differences between the script and the editor
 
-The Material Editor reproduces what the exporters depend on and does not reproduce defects of the script's user interface. These differences are decisions of the implementation that the maintainer may overrule (open point 9 of [NeL Material Editor: Design](./material_editor_design)); the first column is what the script does.
+The Material Editor reproduces what the exporters depend on and does not reproduce defects of the script's user interface. These differences are decisions of the implementation that the maintainer may overrule (open point 8 of [NeL Material Editor: Design](./material_editor_design)); the first column is what the script does.
 
 | Script behaviour | Editor |
 |---|---|
