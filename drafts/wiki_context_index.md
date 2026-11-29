@@ -225,6 +225,7 @@ server/pdss.md
 ## Graphics
 ```
 graphics/plugin_max.md
+graphics/material_editor.md
 graphics/object_viewer.md
 graphics/particle_system.md
 graphics/ovqt.md

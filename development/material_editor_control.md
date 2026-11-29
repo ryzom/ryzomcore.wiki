@@ -12,7 +12,7 @@ A test of the NeL Material Editor means opening models, selecting materials, cha
 
 Nothing goes through the window system: the input goes to the editor's own widgets as Qt events, and the pictures come from the frame the view renders and from the widgets themselves. So it works while the window is covered or does not have the focus, without any window shown, and several editors can run side by side, each addressed by name.
 
-The editor itself is described on [NeL Material Editor: Design](/drafts/material_editor_design).
+How to use the editor is on [NeL Material Editor](/graphics/material_editor), how it is built on [NeL Material Editor: Design](/drafts/material_editor_design).
 
 # Starting the editor with it
 

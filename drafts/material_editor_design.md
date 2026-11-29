@@ -12,7 +12,7 @@ The NeL Material Editor (`nl_material_editor`, `nel/tools/3d/material_editor`) i
 
 This page records the design and says, for each part, whether it exists. **Implemented** means the code is there (the test programs are listed under Tests); **designed, not implemented yet** means the design is settled and the code is not. Where the design leaves a decision to the maintainer, the point is listed under Open points with the default the code uses.
 
-The parameters the editor edits, their defaults, ranges and effect at export are on [NeL Material Parameters](./nel_material_parameters). The artists' user guide is not written yet; the interface is still changing. How a tool on the same machine drives the editor (`--ctrl-listen`, `nel_mcp`) is on [Material Editor Control Endpoint](/development/material_editor_control).
+The parameters the editor edits, their defaults, ranges and effect at export are on [NeL Material Parameters](./nel_material_parameters). How an artist uses the editor is on [NeL Material Editor](/graphics/material_editor), the user guide. How a tool on the same machine drives the editor (`--ctrl-listen`, `nel_mcp`) is on [Material Editor Control Endpoint](/development/material_editor_control).
 
 # Purpose and place in the pipeline
 
@@ -333,6 +333,7 @@ Gaps of the existing exporters, recorded here because they decide what an edit i
 
 # See also
 
+- [NeL Material Editor](/graphics/material_editor), the artists' user guide
 - [NeL Material Parameters](./nel_material_parameters), the parameter reference
 - [NeL-Specific glTF Extras](./nel_gltf_extras), the `nel_*` keys, the NeL sidecar of a model and the NeL data in a glTF model
 - [Material Editor Control Endpoint](/development/material_editor_control), driving the editor from `nel_mcp` or a test
