@@ -200,6 +200,7 @@ development/quickstart_windows_pre.md
 development/create_quickstart_windows.md
 development/servdash.md
 development/client_control.md
+development/material_editor_control.md
 development/web_windows.md
 development/lua_debug.md
 development/production_debug.md
