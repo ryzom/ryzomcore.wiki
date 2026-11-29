@@ -15,6 +15,7 @@ This page documents the setup of localhost shards for C++ debugging as well as f
 * [Quick Start for Windows](quickstart_windows)
 * [Service Dashboard](servdash) *(servdash_gui and servdash_cli: run, watch and control a shard; MCP server for agents)*
 * [Client Control Endpoint](client_control) *(drive and inspect clients from an agent or a script: --ctrl-listen and nel_mcp)*
+* [Material Editor Control Endpoint](material_editor_control) *(drive and inspect the NeL Material Editor from an agent or a script: --ctrl-listen and nel_mcp)*
 
 # Development
 
