@@ -68,7 +68,8 @@ For every corpus file and every asset class: export via the direct route AND via
   visualizable-but-broken.
 - **Materials for the assimp route use a glTF SIDECAR, not a new metadata format**: a
   materials-only .gltf (valid glTF — no nodes needed) carrying the same `nel_*` material extras
-  + PBR interop view, edited by the future material editor, resolved by material NAME against
+  + PBR interop view, edited by the future material editor, resolved by material NAME (exactly as written; two
+  names that differ only by letter case are refused as ambiguous) against
   whatever model file the artist provided (aiProcess zero preserves source names; unnamed
   materials warn + fall back to `assimp_material` conversion — never positional binding). Same
   codec as the whole-file route (flag-dword verified), previewable in any glTF viewer; support
@@ -86,13 +87,16 @@ For every corpus file and every asset class: export via the direct route AND via
   in place ([NeL-Specific glTF Extras](./nel_gltf_extras)). `mesh_export` reads the model's own sidecar without
   `--materials`, which stays for shared libraries; a material comes from the model's sidecar, then the model file,
   then a library, then conversion. The shape process skips `*.nel.gltf` as models and exports a model again when
-  its sidecar is newer.
+  its sidecar is newer. A model `mesh_export` cannot export (a node it cannot build or whose name
+  cannot name a file, a glTF nested deeper than 20 levels, a sidecar it refuses) makes it exit with
+  a non-zero code; the shape process logs it, writes no tag and tries it again on the next run
+  (rules in [NeL-Specific glTF Extras](./nel_gltf_extras)).
 
 # Decision 2026-07-15 (Kaetemi): node-properties sidecar for the assimp route
 
 - **NeL export properties (the Max appdata) for artist-provided scenes ride a glTF sidecar
   too**: empty dummy nodes in the sidecar's `nodes` array, matched to the scene's nodes **by
-  name**, carrying the same per-node `nel_*` extras vocabulary the max2gltf writer emits
+  name**, exactly as written, carrying the same per-node `nel_*` extras vocabulary the max2gltf writer emits
   (scene-level properties on the sidecar's `asset.extras`). Authored by a future dedicated
   NeL scene-properties editor that loads the artist file visually through assimp and saves
   only the sidecar — a separate tool from the material editor, same file. — **Reader DONE**:

@@ -185,6 +185,46 @@ models and exports a model again when its sidecar is newer than the model's tag.
 `--no-nel-extras` turns off reading the NeL data of the model file (the validation route of
 artist files without our data); the sidecar is still read.
 
+**Names** bind exactly as written, as glTF names are case-sensitive: the entry `Wood` binds to the
+material `Wood` only, and scene materials `Wood` and `wood` are two materials. Two entries whose
+names differ only by letter case are refused as ambiguous, in one sidecar and across the materials
+libraries of one import, as two entries of one name in one sidecar are. The nodes of a sidecar
+follow the same rule (`mesh_utils/nel_sidecar.h`, `mesh_utils/material_sidecar.h`).
+
+**Reading the JSON.** A sidecar and the NeL data of a glTF model are read by a parser strict to
+RFC 8259 (`NLGLTF::CJsonValue::parse`, `nel_gltf/json_value.*`): it refuses an object that has a
+key twice (which of the two counts would be left to the reader), an unescaped control character
+in a string, a string that is not valid UTF-8, a `\u` escape of a surrogate that is not the pair
+of one character, a number that does not fit a finite double, nesting deeper than 128, a UTF-8 byte
+order mark before the value, and anything but white space after it, with the reason and the place
+(line, column and byte).
+
+**How deep a glTF model nests.** Before assimp reads a `.gltf` or `.glb`, the import counts how deep
+its JSON nests arrays and objects (`NLGLTF::jsonNestingDepth`) and refuses a file deeper than 20
+levels (`MeshUtilsMaxGltfNesting` in `mesh_utils/mesh_utils.h`), with the place: assimp's reader of
+glTF extras takes a time that doubles with each level of nesting. A file whose JSON text cannot be
+found (a damaged `.glb` container, a byte order mark) is refused the same way, as its depth cannot
+be counted. The deepest file of the sample of the `.max` converter (297 files) nests 7.
+
+**The scene root node** (the one node at the top of a file's scene, or the node assimp makes above
+several) is a node for every node rule: the entries of the sidecar, the skeleton root and its
+one-root check, the keys of a bone. It goes by its own name, or by the model's file stem when it
+has none and holds meshes (its shape is named so); when nothing names it, only its own extras in the
+model file bind to it, by their place.
+
+**A node that gives no shape fails the export.** A node with meshes gives no shape when its name
+cannot name its shape file (empty, not valid UTF-8, a control character, one of
+`/ \ : * ? " < > |`, or a device name of Windows such as `CON` or `COM1`, with any extension), when
+an earlier node has its name or one that differs from it only by letter case, or when its meshes
+are not ones a NeL mesh can hold (more vertex colour or texture coordinate sets than it holds, no
+normals). The build goes on without it, so that a viewer shows the rest, but the export writes
+nothing of the model: `mesh_export` prints the reasons as ERROR lines and exits with a non-zero
+code. The skeleton, `<file stem>.skel`, follows the same rule of file names. Each file `mesh_export`
+writes goes through a temporary file beside it that takes its place once all of it is written; a
+file that cannot be written is left as it was. The shape process logs a model that `mesh_export`
+fails on, writes no tag for it (a tag left from an earlier run is removed) and exports it again on
+the next run.
+
 The semantics of material entries, in the sidecar and in a library
 (`mesh_utils/material_sidecar.cpp`, tested by ctest `pipeline_max_materials_sidecar`), bound
 **by material NAME, never positionally** (aiProcess stays zero, so assimp preserves source names):
@@ -197,12 +237,14 @@ The semantics of material entries, in the sidecar and in a library
   sidecar's entry, with a warning;
 - unnamed materials (reported as errors of the log) → they can never bind by name: their own
   extras in a glTF model file give them their material, otherwise they are converted;
-- a name used by several scene materials (reported as an error of the log) → a later material of
-  that name takes its own extras in the glTF model file when it has some, otherwise it shares the
-  material of the first one;
+- a name used by several scene materials, exactly as written (reported as an error of the log) → a
+  later material of that name takes its own extras in the glTF model file when it has some,
+  otherwise it shares the material of the first one; scene materials whose names differ only by
+  letter case are different materials;
 - entries without a name, or whose extras have no `nel_flags` (an entry that has only a
   `nel_material_script` object counts as having none) → warned and ignored; two entries of one
-  name in one file, and a codec reconstruction failure (missing keys, `nel_flags` mismatch), fail
+  name in one file, two whose names differ only by letter case in one file or across the libraries
+  of one import, and a codec reconstruction failure (missing keys, `nel_flags` mismatch), fail
   the export — a corrupt or outdated sidecar never silently ships different materials;
 - unused entries are fine (shared material libraries are expected to over-cover);
 - a sidecar without materials is fine: the NeL sidecar of a model may hold only nodes;
@@ -463,7 +505,7 @@ The editor reads this as a lit Normal material, grey diffuse (128), one bitmap i
 
 Where NeL data has both a `nel_material_script` object and built keys, the editor builds the material from the object; when that differs from the built keys (the file was changed by hand or by another tool) it says so, and a save of the material writes the built keys again from the object.
 
-**Matching.** Sidecar entries are bound to the materials of the model by name, ASCII case-insensitively, because the loader's map is keyed by case-insensitive strings. Two entries whose names differ only in case, or are equal, make the editor treat the file as damaged and open the model read-only; the loader itself accepts the former, and the later entry wins. The NeL data in a glTF model file is bound by the place of the material (see above), so two materials of one name are no error of the file. The editor edits only materials with a name of their own: a material without a name, or whose name another material of the model repeats, is read-only and gets no entry. A glTF that carries `asset.extras.nel_source` was written by the `.max` converter: its exact route reads the data in the file and no sidecar, so the editor writes its materials into the file; the materials of its lightmapped nodes (`nel_lightmap`) are read-only, since the lightmapper builds those shapes from the lightmap scene stored in the file (`asset.extras.nel_lmscene`).
+**Matching.** Sidecar entries are bound to the materials of the model by name, exactly as written, as the loader binds them. Two entries of one name, or whose names differ only by letter case, make the editor treat the file as damaged and open the model read-only, as the loader refuses them. Two materials of the model whose names differ only by letter case are two materials, but a sidecar cannot hold the NeL data of both: the editor says so at the load and refuses a save of both into the sidecar; a glTF can keep their data in the file. An entry whose name differs from a material's only by letter case binds to nothing: the editor warns, keeps the entry as it is, and refuses a save of that material into the sidecar while both are there. The NeL data in a glTF model file is bound by the place of the material (see above), so two materials of one name are no error of the file. The editor edits only materials with a name of their own: a material without a name, or whose name another material of the model repeats exactly, is read-only and gets no entry. A glTF that carries `asset.extras.nel_source` was written by the `.max` converter: its exact route reads the data in the file and no sidecar, so the editor writes its materials into the file; the materials of its lightmapped nodes (`nel_lightmap`) are read-only, since the lightmapper builds those shapes from the lightmap scene stored in the file (`asset.extras.nel_lmscene`).
 
 ### Node properties (assimp route)
 
@@ -489,12 +531,15 @@ The node keys the assimp route reads:
 
 - Precedence mirrors materials: every key the sidecar entry of a node gives replaces that key of
   the node's own extras in the model file; a key neither gives has its default.
-- A sidecar node without a name is warned and ignored. Two sidecar nodes of one name, a key of
-  the wrong type and a second skeleton root are errors: the export stops, and an ambiguous or
-  malformed sidecar never builds silently. A sidecar node that matches no node of the scene is
-  warned (over-coverage is tolerated: a sidecar may serve versions of a model); scene nodes
-  without an entry use the defaults. When the scene has several nodes of one name, only the first
-  one is built, and the import says so.
+- A sidecar node without a name is warned and ignored. Two sidecar nodes of one name or whose
+  names differ only by letter case, a key of the wrong type and a second skeleton root are errors:
+  the export stops, and an ambiguous or malformed sidecar never builds silently. A sidecar node
+  binds to the scene node of its name exactly as written, the scene root node included (see The
+  scene root node above); one that matches no node of the scene is warned (over-coverage is
+  tolerated: a sidecar may serve versions of a model); scene nodes without an entry use the
+  defaults. When the scene has several nodes of one name, or whose names differ only by letter
+  case, only the first one is built, and the export of the model fails (see A node that gives no
+  shape fails the export above).
 - One vocabulary: the keys are the SAME `nel_*` node-extras keys the max2gltf writer emits. The
   other node keys of that vocabulary are not read by the assimp route yet; a sidecar or a model
   file that has them gets a warning that lists them, and they are left as they are.
@@ -630,7 +675,11 @@ the cmb `--ligo` XRef path, selected by the zone filename protocol; `mesh_export
 `asset.extras.nel_lmscene` (`{name, data}`): the standalone lightmapper's 1_export
 intermediate (`.lmscene`, design doc §11-lm — receivers as pre-build CMeshBuild/
 CMeshBaseBuild + shape-build recipe, occluder meshes, source-fidelity lights), bytes
-verbatim as a direct `pipeline_max_export_shape --lm-scene` run writes them. The flow IS
+verbatim as a direct `pipeline_max_export_shape --lm-scene` run writes them. The stream is version
+1 (`NL3D::CLightmapScene::serial`): after the receivers, the state of the materials of each
+occluder and receiver that `CMaterial::serial` does not store (the stained glass flag), in a block
+of its own version; version 0 streams still read. A stream that holds anything after the scene is
+refused, as a damaged file or a later version read with an earlier header. The flow IS
 the shape exporter's whole per-file flow (`PMB_SHAPE_NO_MAIN` guards its main; the writer's
 own node loop keeps feeding the glTF encoder) run in lightmap-scene-only mode: nodes that
 can't collect as receivers skip the mesh build, receiver nodes take the full build path so
