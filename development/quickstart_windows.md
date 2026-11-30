@@ -184,7 +184,9 @@ When rebuilding for production, run the **executable_dev.bat** script from the g
 
 ## Run the tools
 
-The NeL and Ryzom Core tools are built with the rest by **code_configure_rebuild_all.bat** (later builds: **code_build_game_dev.bat**), into Y:\\ryzomcore\\**build_win32\\tools\\bin\\Release** (and **Debug**). The tools that use Qt are built with one Qt: the first of the list of the configuration (**qt5**, then **qt4**, then **qt6**) that the 3rd party libraries have, Qt 5.15 with the **2026q4** package.
+The NeL and Ryzom Core tools are built with the rest by **code_configure_rebuild_all.bat** (later builds: **code_build_game_dev.bat**), into Y:\\ryzomcore\\**build_win32\\tools\\bin\\Release** (and **Debug**). The tools that use Qt are built with one Qt: the first of the list of the configuration (**qt6**, then **qt5**, then **qt4**) that the 3rd party libraries have, Qt 6.12 with the **2026q4** package and Qt 5.15 with a package that has no Qt 6. Built with Qt 6, the tools need Windows 10 or later. The development client and server keep Qt 5.15 (the list **GameQt** of the configuration).
+
+When a project that was set up with other 3rd party libraries, or before the tools moved to Qt 6, is configured again (**_configure.bat**, **_upgrade.bat**), the tools build that was made with another Qt is emptied and configured anew, and the next build rebuilds it. The configure step says so when it does; the other builds are left as they are. Close the tools before you run it.
 
 Run **cmd_tools.bat** from the main project directory to open the tools terminal. Its path has the tools build, the 3rd party libraries and their Qt, and it sets **QT_PLUGIN_PATH** to the plugins of that Qt, so the tools start where they are built, by their name: nothing needs to be copied or configured. **cmd_tools_debug.bat** does the same with the Debug build.
 
@@ -195,9 +197,9 @@ To edit the NeL materials of the models in the graphics folder, type `nl_materia
 * **View > Driver** chooses OpenGL, OpenGL 3 or Direct3D.
 * `nl_material_editor --ctrl-listen` makes the editor available to the nel_mcp of the quick start, for an agent: see [Material Editor Control Endpoint](material_editor_control).
 
-To check the tools build and its terminal, run `"%RC_PYTHON3_DIR%\python" "%RC_CODE_DIR%\tool\quick_start\check_tools.py"` from the tools terminal, and again with `--debug` for the Debug build and **cmd_tools_debug.bat**. It checks that the tools are configured with one Qt and build the NeL Material Editor, and that the terminal finds every module the Qt tools load (the Qt libraries and their plugins, the NeL drivers of the editor), without starting them.
+To check the tools build and its terminal, run `"%RC_PYTHON3_DIR%\python" "%RC_CODE_DIR%\tool\quick_start\check_tools.py"` from the tools terminal, and again with `--debug` for the Debug build and **cmd_tools_debug.bat**. It checks that the tools are configured with one Qt, the one the configuration chooses, and build the NeL Material Editor with it, and that the terminal finds every module the Qt tools load (the libraries of that Qt and its plugins, the NeL drivers of the editor), without starting them. A program or a plugin folder of another Qt is reported.
 
-For artists, **redist\\nel_tools_win_x64.bat** (which **redist\\all.bat** runs) puts the tools, the NeL Material Editor among them, with their Qt runtime and drivers into **redist\\nel_tools_win_x64**.
+For artists, **redist\\nel_tools_win_x64.bat** (which **redist\\all.bat** runs) puts the tools, the NeL Material Editor among them, with the runtime of the Qt they are built with and their drivers into **redist\\nel_tools_win_x64**. It stops with an error, and leaves the previous package as it was, when the tools were built with another Qt than the configuration now chooses.
 
 ## Reset the development shard
 
