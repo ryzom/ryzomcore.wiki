@@ -35,7 +35,7 @@ A path from the current folder works too. Only one file can be given. The other 
 | `--graphics <folder>` | States the graphics folder for the whole run, such as a bare graphics checkout without a project. |
 | `--help` | Lists the options. |
 
-Artists who do not build the code get the editor in the tools package: **redist\\all.bat** (or **redist\\nel_tools_win_x64.bat** alone) puts it, with its Qt runtime and drivers, into **redist\\nel_tools_win_x64**. Start `nl_material_editor.exe` from there. It needs nothing beside it and no configuration: its settings, its log and its caches are in your user profile.
+Artists who do not build the code get the editor in the tools package: **redist\\all.bat** (or **redist\\nel_tools_win_x64.bat** alone) puts it, with its Qt runtime and drivers, into **redist\\nel_tools_win_x64**. Start `nl_material_editor.exe` from there. It needs nothing beside it and no configuration: its settings, its log and its caches are in your own folders (see [Where the editor keeps its files](#where-the-editor-keeps-its-files)).
 
 ## The project of a file
 
@@ -48,6 +48,23 @@ A file in no project is refused, and the scene that is open stays: "'...' is in 
 Likewise, a file of a project that lies outside its graphics folder is refused. For a layout without `.nel`, start the editor with `--root` or `--graphics`: every file of that run must then lie in that graphics folder, and a file elsewhere is refused with "is outside the graphics folder '...' that --root or --graphics state for this run".
 
 The texture folders of a project are the `DatabaseTextureSearchPaths` of `graphics\nel.cfg`, as for the exporters. Without that file the editor says so once and finds textures only by the paths the materials store. The Select Texture dialog also lists the texture folders of the build workspace (see [The Select Texture dialog](#the-select-texture-dialog)).
+
+## Where the editor keeps its files
+
+| What | Where |
+| --- | --- |
+| The log, `nl_material_editor.log` | The NeL folder of your local application data: `%LOCALAPPDATA%\NeL` on Windows (it does not roam with your profile), `~/.local/share/NeL` on Linux, `~/Library/Application Support/NeL` on macOS. |
+| The caches: the results of the loading process (`cache/probe`) and the thumbnails of Select Texture (`cache/thumbnails`) | The same folder. |
+| The folder the loading processes run in, `nl_material_editor_probe` | The same folder. |
+| The settings | Your settings store (on Windows, the registry). |
+
+The log grows to 5 MB, then moves to `nl_material_editor000.log` (then `001`, and so on); those older logs are removed at the next start. At each start the caches are trimmed: their files older than 90 days go, then the oldest until the loading results take at most 64 MiB and the thumbnails 512 MiB. Only the caches' own files are touched, and the log says what went.
+
+To keep all of these in one folder of your choice, the settings included (as `nl_material_editor.ini` there), set the environment variable `NL_MTLED_USER_DIR` to an absolute folder before you start the editor. A value that is not an absolute folder stops the start with the reason.
+
+## On Linux
+
+The view needs the native windows of X11. In a Wayland session with XWayland, the editor starts on X11 by itself, unless you chose the platform (`QT_QPA_PLATFORM`, or `-platform`), and the log says so. Started on the Wayland platform alone, the view says that it needs XWayland and how to start the editor with it (`QT_QPA_PLATFORM=xcb`).
 
 ## The 3D driver
 
@@ -95,6 +112,8 @@ One scene is open at a time. The file you open replaces the scene; when the scen
 
 The file loads in the background, and the window stays usable meanwhile: the start page and the status bar show the stage ("Loading in a child process", then "Reading the scene and building its shapes"). When it is open, the view shows the whole scene from three quarters above, the Scene and Materials panels list its nodes and materials, and the status bar says "*file* open". What is wrong with the model as a whole is said once in the status bar, for example how many textures were not found and the first of them; the details are with each material, in the Material panel.
 
+**Files a model names.** A model can name other files: a glTF its buffers, an OBJ its material library, other formats their parts. The editor reads them only from the folder of the model and the folders below it, or from the graphics folder of the project; a network or device path is never read. A file outside these is not read, and the messages of the load name it, for example: "'tree.gltf' names the file '...', which is not read: it lies outside the folder of the model and the graphics folder of the project ('...'), and only files in these are read". The model then opens without that file, or does not open when it cannot do without it. Keep the files of a model beside it, or in the graphics folder.
+
 A file is first loaded by a separate process of the editor, so that a file the libraries cannot read does not take the editor down. When it does not open, the start page says why under "*file* did not open", and so does the status bar. Open it again to try again from the start: **Open Recent** still lists it.
 
 ## Read-only materials and models
@@ -109,7 +128,7 @@ A material, or the whole scene, can be read-only. The Material panel then says w
 | A material of another class, such as a Standard material: "A material of another class than the NeL Material, shown as the exporter builds it: it cannot be edited here." The panel adds what to do: "To edit this material here, make it a NeL Material in 3ds Max: ..." | Make it a NeL Material in 3ds Max. |
 | A NeL Material saved with an old version of the NeL Material script: "A NeL Material of script version *n* is built as the Standard material it holds ..." | Open the file in 3ds Max with the current NeL Material script and save it. |
 | A Multi/Sub-Object inside a Multi/Sub-Object, which the exporter builds as one material. | Change it in 3ds Max. |
-| A material of a model without a name, or whose name another material of the model repeats (ignoring case). The NeL data of a material is bound to it by its name. | Give the materials names of their own in the source file and export it again. |
+| A material of a model without a name, or whose name another material of the model repeats exactly. The NeL data of a material is bound to it by its name, exactly as written (see [The sidecar](#the-sidecar)). | Give the materials names of their own in the source file and export it again. |
 | The sidecar of the model, or the NeL data in a glTF file, has errors: "... has errors (see the messages): the editor does not write over it." | Repair the file, or move the sidecar away, then load the model again with **Revert to Saved**, or **Reload** on the bar that appears. |
 | A lightmapped material of a glTF written by the `.max` converter. | Edit it in the `.max` file and convert it again. |
 | "The file is being loaded again: it takes edits when the load is done." | Wait for the load. |
@@ -123,7 +142,7 @@ When the window gets the focus back and when a scene opens, the editor checks wh
 ![The bar of a file changed on disk, with Reload and Overwrite](/graphics/material_editor_disk_changed.png)
 
 - **Reload** loads the file again. The edits made here are dropped.
-- **Overwrite** saves the edits made here over the file on disk. A `.max` file gets the edits applied to the file as it was loaded, so what the other program wrote is lost. Overwrite is greyed when there are no edits.
+- **Overwrite** saves the edits made here over the file on disk. A `.max` file gets the edits applied to the file as it was loaded, so what the other program wrote is lost. Without a `<file>.max.bak`, or with one that is not a complete file, the version on disk is copied to the `.bak` first; while a complete `.bak` holds an older version, the version on disk is replaced without a copy, so copy the file yourself first to keep it. Overwrite is greyed when there are no edits.
 
 A Save in this state is refused with the same choice. A glTF model whose NeL data is kept in the file itself is not overwritten this way: reload it, then edit again.
 
@@ -142,6 +161,8 @@ The Scene panel lists every node of the file in its hierarchy: meshes, NeL patch
 | The eye | Whether the view shows the node. Click it to hide or show the node: this is the editor's own view of the scene, never saved into the file. |
 
 The tooltip of a row gives the kind and class of the node, what the NeL export makes of it, its materials, and why a node takes no material (a light, a bone, an XRef).
+
+A node of an imported model that has meshes but gives no shape has a red light on its icon, and its tooltip and the load messages say why: its name cannot name its shape file ("The node '...' gives no shape: its name cannot name the shape file, as it holds '/', which a file name cannot hold on every system. Rename the node in the source file."), an earlier node has the same name or one that differs only by letter case, or its meshes are not ones a NeL mesh can hold (for example more texture coordinate sets than it holds). The view shows the rest of the model, but the build does not export the model until the node is fixed in the source file.
 
 ![The Scene panel with a name filter, the nodes that use the selected material in bold](/graphics/material_editor_scene_filter.png)
 
@@ -281,7 +302,7 @@ Other refusals give their reason in the tooltip or the status bar. Among them: a
 
 The Material panel edits the current material: the one selected in the Materials panel, else the material of the selected node. At its top:
 
-- **The name.** Type another name and press Enter to rename the material (one undo step); Esc puts the name back. Where the material cannot be renamed, the field is read-only and its tooltip says why: a material of a model other than `.max` is bound to its NeL data by its name, so it is renamed in the source file.
+- **The name.** Type another name and press Enter to rename the material (one undo step); Esc puts the name back. A material of a `.max` file takes any name the file can store, the name of another material included. A material of another model is bound to its NeL data by its name, so the field is read-only, and its tooltip says "A material of a model file is bound to its sidecar entry by its name: rename it in the source file."
 - **Where it is used**, for example "On 'Crate'", "On 3 nodes", "Sub-material 1 of 'exterieur'", or "Not on a node: held by the material editor's sample slots".
 - The reason it cannot be edited (amber), what is wrong with it (red), information (plain), and the notes of the last save.
 
@@ -401,7 +422,7 @@ When an edit is refused, the control goes back to the stored value, the reason p
 - The names of NeL Materials and Multi/Sub-Objects.
 - The material of each node you assigned one to.
 - In the texture slots: **Enabled**, **EnvMap**, and clearing a slot. For a texture map that only this slot uses: the bitmap file, the eight files of a Multi Bitmap (ASCII names only), the placement (offset, tiling, angles, **U Tile** and **V Tile**, map channel) and the crop with its Apply switch.
-- The Standard material inside each NeL Material, which 3ds Max shows in its viewports and sample slots, is kept in step: two-sided, opacity, ambient, diffuse, specular, level, glossiness, self-illumination, and the diffuse map, which follows texture slot 1.
+- The Standard material inside each NeL Material, which 3ds Max shows in its viewports and sample slots, is kept in step: two-sided, opacity, ambient, diffuse, specular, level, glossiness, self-illumination, and its maps, as the NeL Material script keeps them: the diffuse and ambient maps show texture slot 1 and the specular map slot 2, with their **Enabled** switches.
 
 Everything else in the file stays as it was: the objects, their geometry and modifiers, the node properties, the other materials, and the animation apart from the values you edited. Nothing is added to or removed from the scene. The file keeps the 3ds Max version it was saved in.
 
@@ -411,7 +432,7 @@ A texture map that another slot, material or modifier also uses is not changed i
 
 1. The file on disk must still be the one that was loaded or last saved. Otherwise the save is refused and the changed-on-disk bar appears.
 2. Every edit must be one the file can take. Otherwise nothing is written, and the error lists the edits that cannot be: "Nothing was written: *n* change(s) of '...' cannot be written into the file".
-3. The new file is written beside the old one, read back and checked, then put in its place in one step.
+3. The new file is written beside the old one, read back and checked, then put in its place in one step. If the editor or the system stops in the middle, the temporary file stays beside the file; the next load says so: "'...' is left from a save of '...' that did not end, and the editor does not read it: compare it with the file, then remove it." The editor never removes it itself.
 4. The saved file is read again the way the exporter reads it, and every material and every node's material is compared with what the editor shows. If anything differs, the save fails and the file is put back: "The file was put back as it was before the save."
 
 ## The backup
@@ -420,6 +441,8 @@ The first save of a file copies the file as it was to `<file>.max.bak` beside it
 
 1. In the file manager, copy `<file>.max.bak` over `<file>.max`.
 2. In the editor, the Material panel shows that the file changed on disk: press **Reload**.
+
+**Overwrite** on the changed-on-disk bar follows the same rule: the version on disk goes to the `.bak` only when there is no complete `.bak` yet (see [Files changed on disk](#files-changed-on-disk)).
 
 When you are happy with the saved file, delete the `.bak`: the next save makes a new one. The `.bak` is not part of the model; do not commit it.
 
@@ -439,7 +462,9 @@ What a save did that you may want to check is listed under the material's name a
 
 - a value driven by a controller, whose animation changed around frame 0;
 - a value of the Standard material inside a NeL Material that is animated or shared and so was not kept in step: 3ds Max shows the old value there, and the export reads the NeL values;
-- a `.bak` that was not a complete file and now holds the file as it was before this save.
+- a Standard material under a NeL Material whose maps did not follow its texture slots before, which older versions of the script did not keep: "... the Standard material under the NeL Material now shows texture slot 1 in its diffuse and ambient maps, as 3ds Max does when the material's rollout is opened; the maps it showed before stay in the file". 3ds Max does the same when the rollout of that material is opened;
+- after an assignment, the scene material library, which the editor does not change: "material '...': the material is on the node; the scene's material library was not changed (it does not list this material)", or "material '...': it is on no node now; the scene's material library was not changed and still lists it, so the file keeps it";
+- what the backup holds: "The backup '...' holds the file as it was before this save.", "The backup '...' (...) was kept as it was: it holds the file as it was before an earlier save.", or after an **Overwrite**, "... it holds an older version of the file. The version another program had written, which this save replaced, has no copy." A `.bak` that was not a complete file: "The backup '...' was not a complete file: it holds the file as it was before this save now."
 
 ## Checking a saved file in 3ds Max
 
@@ -480,6 +505,12 @@ The NeL data of a model that is not a `.max` file is kept beside it in its **sid
 | `tree.gltf` | `tree.nel.gltf` |
 
 Commit the sidecar together with the model: the build reads it.
+
+**Names.** An entry of the sidecar belongs to the material of its name, exactly as written: the entry "Wood" is for the material "Wood" only. So:
+
+- Two materials of a model named "Wood" and "wood" are two materials, but a sidecar cannot hold the NeL data of both. The load says so: "The materials 'Wood' and 'wood' have names that differ only by letter case: they are two materials, but a sidecar cannot hold the NeL data of both ...", and a save of both into the sidecar is refused: "The materials 'Wood' and 'wood' have names that differ only by letter case, which the loader refuses in a sidecar as ambiguous". For a glTF, keep their NeL data in the model file; otherwise rename one in the source file.
+- An entry whose name differs from a material's only by letter case is not used, and the load warns: "The sidecar entry 'wood' matches no material of the model, which has 'Wood': names bind exactly as written, so it is not used ...". Write the name with the same letter case in both.
+- A sidecar with two entries of one name, or whose names differ only by letter case, has errors, and the model opens read-only: "... the name differs only by letter case from the earlier entry '...', which the loader refuses as ambiguous: remove or rename one of them".
 
 A save writes the full NeL data of the materials you edited. The other materials keep what they had, and a material that had no NeL data and was not edited gets none, so the build converts it as before. Everything else in an existing sidecar stays: the entries of other materials and the node properties among it. Before a new sidecar takes the place of the old one, it is read back the way the build reads it; if anything differs, nothing is saved. A read-only sidecar is refused: "The sidecar '...' is read-only: make it writable (or check it out), then save again." No backup copy of a sidecar is made.
 
@@ -647,6 +678,7 @@ To see a lightmapped interior as a player sees it at night: Lightmaps on, the la
 - Objects with several levels of detail keep their Normal stand-in.
 - Objects with no face of a LightMap material, or whose lightmap UVs are missing or out of range, are drawn without lightmaps: black but for the Camera light, as in the game.
 - Skinned meshes are never lightmapped.
+- An object whose calculation fails keeps its Normal stand-in, and the line under the switch counts it ("... *n* failed"); the other objects are lit.
 
 The line under the Lightmaps switch mentions problems of the scene; its tooltip lists them.
 
@@ -664,6 +696,12 @@ The line under the Lightmaps switch mentions problems of the scene; its tooltip 
 | "'...' is in the project '...' (the folder above it that holds '.nel'), but not in its graphics folder '...'" | The file is in a project but not among its models. | Open a file of the graphics folder. |
 | "'...' is outside the graphics folder '...' that --root or --graphics state for this run" | The command line states another project. | Start the editor without `--root` and `--graphics` to open files of other projects. |
 | "'...' is not a model file: the editor opens max, 3ds, ... files." | The file is no model. | Open a `.max` file or a model. |
+| "'*model*' names the file '...', which is not read: ..." | A file the model names lies outside the folder of the model and the graphics folder, or is a network or device path. | Put the file beside the model or in the graphics folder, point the model to it, and export the model again. |
+| "the glTF '...' nests *n* arrays and objects deep (at ...), more than the 20 the import takes ..." | The JSON of the glTF nests too deep for the importer. | Flatten the extras of the file. |
+| "The node '...' gives no shape: ..." | A node with meshes cannot be built, or its name cannot name its shape file. | Fix the node in the source file, as the message says, and export again. |
+| "The materials '...' and '...' have names that differ only by letter case ..." | A sidecar cannot hold the NeL data of both. | For a glTF, keep the NeL data in the file; else rename one in the source file. |
+| "The sidecar entry '...' matches no material of the model, which has '...': names bind exactly as written ..." | The letter case of the entry and of the material differ. | Write the name the same way in both. |
+| "'...' is left from a save of '...' that did not end ..." | A save was stopped in the middle; its temporary file stayed. | Compare it with the file, then remove it. |
 | "'...nel.cfg' does not exist: textures are found by their paths only, not by their names in the texture folders." | The graphics folder has no `nel.cfg`. | Check the graphics folder; without the file, textures stored by name only are not found. |
 | "*file* cannot be opened: Loading '...' stopped the probe process (...): the editor does not open it." | The libraries cannot read this file. | Open it in 3ds Max or the modelling tool; save it again from there. |
 | "Loading '...' did not finish within 300 s: the probe was stopped." | The file takes too long to load. | Open it again to retry. |
