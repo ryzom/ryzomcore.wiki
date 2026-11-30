@@ -1,55 +1,49 @@
 ---
 title: NeL Material Editor
-description: Artists' guide to the NeL Material Editor: editing the NeL materials of the .max files and other models of the graphics folder, previewing them with the lights and lightmaps of the game, and saving them
+description: Artists' guide to the NeL Material Editor: opening a .max file or another model of a project, its scene and its materials, assigning materials to nodes, editing the NeL materials with the lights and lightmaps of the game, and saving them
 published: true
-date: 2026-11-30T00:00:00.000Z
+date: 2026-12-01T00:00:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2026-11-30T00:00:00.000Z
 ---
 
-The **NeL Material Editor** (`nl_material_editor`) edits the NeL materials of the models in the graphics folder of a Ryzom Core project without 3ds Max. It shows a material in the rollouts of the NeL Material you know from 3ds Max, draws the model with the NeL engine as the game draws it, and saves the materials back into the model's own files:
+The **NeL Material Editor** (`nl_material_editor`) edits the NeL materials of the models of a Ryzom Core project without 3ds Max. You open one file at a time, a `.max` file or another model, and the editor shows its whole scene: every node of the file in the **Scene** panel, every material of the file in the **Materials** panel, and the model drawn by the NeL engine as the game draws it. You select nodes, assign materials to them, edit a material in the rollouts of the NeL Material you know from 3ds Max, and save the file:
 
 | Model | What a save writes |
 | --- | --- |
-| `.max` file | The same `.max` file, in place: the values of its existing NeL materials. |
-| glTF model (`.gltf`, `.glb`) | The NeL data of its materials, in the file itself or in its sidecar beside it, as you choose (see [Saving other models](#saving-other-models)). |
+| `.max` file | The same `.max` file, in place: the values of its NeL materials, their names, and the materials of its nodes. |
+| glTF model (`.gltf`, `.glb`) | The NeL data of its materials, in the file itself or in its sidecar beside it, as you choose (see [Saving other models](#saving-other-models)); the material of each primitive, in the file. |
 | Any other model the editor reads (`.3ds`, `.ase`, `.blend`, `.dae`, `.fbx`, `.lwo`, `.obj`, `.ply`, `.stl`, `.x`) | Its sidecar beside it, `<model file name>.nel.gltf`. The model file is not changed. |
 
-The editor works in the graphics folder only. It reads the source files there, exports nothing, reads no export or build output, and the only project files it writes are the ones you save. The build turns the saved files into shapes as usual.
-
-What each parameter does at export, with its default and range, is on [NeL Material Parameters](/drafts/nel_material_parameters). This page is about the tool.
+The editor exports nothing and reads no export or build output: the build turns the saved files into shapes as usual. What each parameter does at export, with its default and range, is on [NeL Material Parameters](/drafts/nel_material_parameters). This page is about the tool.
 
 # Starting the editor
 
-## From the quick start
-
-The editor is built with the other tools of the quick start (see Run the tools on [Quick Start for Windows](/development/quickstart_windows)). Open the tools terminal with **cmd_tools.bat** in the project folder and type:
+The editor is built with the other tools of the quick start (see Run the tools on [Quick Start for Windows](/development/quickstart_windows)). Open the tools terminal with **cmd_tools.bat** in the project folder and type `nl_material_editor`. It opens with no scene; open a file with **File > Open**. To open a file at once, name it:
 
 ```
-nl_material_editor
+nl_material_editor R:\graphics\stuff\fyros\decors\constructions\fy_cn_sheriff.max
 ```
 
-It opens on the project, with the graphics folder in **Browse**. It can also be given one file or folder to open, and a few options:
+A path from the current folder works too. Only one file can be given. The other options:
 
-| Command | What it does |
+| Option | What it does |
 | --- | --- |
-| `nl_material_editor R:\graphics\stuff\tryker\decors\constructions\lod\tr_embarquadere.max` | Opens that model. A path from the current folder works too. |
-| `nl_material_editor R:\graphics\stuff\tryker` | Opens with that folder selected in Browse. |
-| `nl_material_editor --root <project folder>` | Works on another project. |
-| `nl_material_editor --graphics <folder>` | Works on a graphics folder that is not inside a project, such as a bare graphics checkout. |
-| `nl_material_editor --driver direct3d` | Uses that 3D driver for this run: `opengl`, `opengl3` or `direct3d`. |
-| `nl_material_editor --help` | Lists the options. |
+| `--driver opengl`, `opengl3` or `direct3d` | Uses that 3D driver for this run. |
+| `--root <project folder>` | States the project for the whole run, for a layout where the files do not say it (no `.nel` folder): the nearest folder from there upward that holds `.nel`. |
+| `--graphics <folder>` | States the graphics folder for the whole run, such as a bare graphics checkout without a project. |
+| `--help` | Lists the options. |
 
 Artists who do not build the code get the editor in the tools package: **redist\\all.bat** (or **redist\\nel_tools_win_x64.bat** alone) puts it, with its Qt runtime and drivers, into **redist\\nel_tools_win_x64**. Start `nl_material_editor.exe` from there. It needs nothing beside it and no configuration: its settings, its log and its caches are in your user profile.
 
-## How it finds the project
+## The project of a file
 
-The project root is the nearest folder, going up, that contains a `.nel` folder: from `--root` when it is given, else from the file or folder you open, else from the folder the editor starts in. The graphics folder is `graphics` inside the root. Starting below **R:\\** works as well.
+The editor finds the project from the file you open: the project root is the nearest folder above the file that holds a `.nel` folder, and the models of the project lie in its `graphics` folder. When you open a file of another project, the editor switches to that project, with its texture folders. It never creates a `.nel` folder.
 
-The editor never creates a `.nel` folder. Started outside a project, it says that no project root was found, in Browse and in the status bar, and offers nothing to browse: start it inside the project, or give `--root` or `--graphics`. **File > Recent Roots** switches to a project opened before; the open models are closed first, and you are asked about unsaved edits.
+A file in no project is refused, and the scene that is open stays: "'...' is in no project: no folder above it holds a '.nel' folder." A file of a project that lies outside its graphics folder is refused as well. For a layout without `.nel`, start the editor with `--root` or `--graphics`: every file of that run must then lie in that graphics folder, and a file elsewhere is refused with "is outside the graphics folder '...' that --root or --graphics state for this run".
 
-The texture folders are the `DatabaseTextureSearchPaths` of `graphics\nel.cfg`, as for the exporters. Without that file the editor says so once and finds textures only by the paths the materials store.
+The texture folders of a project are the `DatabaseTextureSearchPaths` of `graphics\nel.cfg`, as for the exporters. Without that file the editor says so once and finds textures only by the paths the materials store. The Select Texture dialog also lists the texture folders of the build workspace (see [The Select Texture dialog](#the-select-texture-dialog)).
 
 ## The 3D driver
 
@@ -57,62 +51,62 @@ The texture folders are the `DatabaseTextureSearchPaths` of `graphics\nel.cfg`, 
 
 # The window
 
-![The NeL Material Editor with a .max file open: Browse, Models and Materials on the left, the view with the Multi/Sub-Object panel under it in the centre, the Material panel on the right](/graphics/material_editor_window.png)
+![The NeL Material Editor with a building open: the Scene panel with the selected node and the nodes that use its material, the Materials panel with a Multi/Sub-Object group, the view with the Multi/Sub-Object panel under it, and the Material panel](/graphics/material_editor_window.png)
 
 | Place | Panel | What it is for |
 | --- | --- | --- |
-| Left, top | **Browse** | The folders of the graphics folder. Folders whose name starts with a dot are left out. |
-| Left, middle | **Models** | The models of the selected folder. Sidecars (`*.nel.gltf`) are not listed. A model with unsaved edits has a star; one that did not open has its own icon and the reason in its tooltip. |
-| Left, bottom | **Materials** | A sample slot for each material of the shown model (see [Materials and sub-materials](#materials-and-sub-materials)). |
-| Centre | The view | The model, drawn by NeL. Until a model is shown it draws a sphere. |
-| Centre, bottom | **Multi/Sub-Object** | The slots of the selected Multi/Sub-Object. Hidden for other materials. |
-| Right | **Material** | The rollouts of the selected material or sub-material, with **Revert** and **Save** at the bottom. |
+| Left, top | **Scene** | Every node of the open file, in its hierarchy, with its kind and its material. Nodes are selected here and in the view. |
+| Left, bottom | **Materials** | Every material of the file: the materials on nodes, each sub-material of a Multi/Sub-Object in a slot of its own, and the materials the file holds that no node uses. **Assign to Selection** gives the selected material to the selected nodes. |
+| Centre | The view | The scene, drawn by NeL. Without a scene, the start page. |
+| Centre, bottom | **Multi/Sub-Object** | The slots of the Multi/Sub-Object of the current material; hidden for other materials. |
+| Right | **Material** | The material being edited: its name, where it is used, what is wrong with it, and the rollouts of the NeL Material. |
 
-The panels are separated by splitters you can drag; their sizes are remembered, and **View > Reset Layout** puts them back. **View > Theme** chooses **System**, **Light** or **Dark**.
+Edits apply at once and are undone with **Edit > Undo**; saving the file and loading it again are in the **File** menu and the toolbar. The panels are separated by splitters you can drag; their sizes are remembered, and **View > Reset Layout** puts them back. **View > Theme** chooses **System**, **Light** or **Dark**.
 
-The toolbar has, from the left: undo and redo; save, save all and revert; frame all and the background colour; the light bulb, **Lighting**, which drops down the Lighting panel; play; and the **Texture set** selector. The menus:
+The toolbar has, from the left: open; undo and redo; save and revert; frame all, frame selection, the grid and the background color; the light bulb, **Lighting**, which drops down the Lighting panel; play; and the **Texture set** selector. The menus:
 
 | Menu | Entries |
 | --- | --- |
-| **File** | **Save** (Ctrl+S), **Save All** (Ctrl+Shift+S), **Revert**, **Recent Roots**, **Exit** |
-| **Edit** | **Undo** (Ctrl+Z), **Redo** (Ctrl+Y) |
-| **View** | **Frame All**, **Previous View**, **Next View**, **Highlight Selection**, **Play Animation**, **Background Colour...**, **Lighting**, **Driver**, **Theme**, **Reset Layout** |
+| **File** | **Open...** (Ctrl+O), **Open Recent**, **Close Scene**, **Save** (Ctrl+S), **Revert to Saved**, **Exit** |
+| **Edit** | **Undo** (Ctrl+Z), **Redo** (Ctrl+Y), **Assign to Selection** (Ctrl+Shift+A), **Remove Material** |
+| **View** | **Frame All**, **Frame Selection**, **Previous View**, **Next View**, **Grid**, **Highlight Selection**, **Play Animation**, **Background Color...**, **Lighting**, **Driver**, **Theme**, **Reset Layout** |
 | **Help** | **About NeL Material Editor** |
 
-The title bar names the shown model, with a star when it has unsaved edits, and the project.
+The title bar names the scene with its folder, with a star when it has unsaved edits, and the project.
 
-The status bar shows passing hints on the left: what opens, what was saved, why an edit was refused. On the right it shows the state of the lightmaps when they are on, and the last error with a red light. An error stays until you press **Dismiss**; when it is long, its tooltip has the whole text. Errors also go to the editor's log, `%LOCALAPPDATA%\NeL\nl_material_editor.log`.
+The status bar shows passing hints on the left: what opens, what is selected, what a drop would do, why an edit was refused. On the right it shows the state of the lightmaps when they are on, and the last error with a red light. An error stays until you press **Dismiss**; when it is long, its tooltip has the whole text. Errors also go to the editor's log, `%LOCALAPPDATA%\NeL\nl_material_editor.log`.
 
-# Opening models
+# Opening a scene
 
-1. Select a folder in **Browse**. **Models** lists its `.max` files and the other models the editor reads. The editor remembers the last folder of each project.
-2. Select a model. It opens in the background, and the window stays usable meanwhile: Models and the status bar show the stage ("Loading in a child process", then "Reading the scene and building its shapes").
-3. When it is open, the view shows the whole model from three quarters above, **Materials** lists its materials, and the status bar says "*file* open".
+![The start page of the window without a scene: what to open, the Open button and the recent files](/graphics/material_editor_start_page.png)
 
-What is wrong with the model as a whole is said once in the status bar, for example how many textures were not found. The details are with each material, in the Material panel.
+Open a file with any of these:
 
-## A model that does not open
+- **File > Open...** (Ctrl+O, the toolbar, or **Open...** on the start page). The dialog lists the `.max` files and the models the editor reads. It starts in the folder of the scene, else in the folder you last opened from.
+- **File > Open Recent**, the most recent first; a file that is gone is listed as "(not found)". **Clear Recent Files** empties the list. The start page lists the recent files too.
+- Drop a model file on the window.
+- Name it on the command line.
 
-A model is first loaded by a separate process of the editor, so that a file the libraries cannot read does not take the editor down. When the model does not open, Models marks it, and its tooltip and the status bar say why: "*file* cannot be opened: *reason*". [Messages and problems](#messages-and-problems) lists the common reasons. Click the model again in Models to try again from the start.
+One scene is open at a time. The file you open replaces the scene; when the scene has unsaved edits, the editor asks first: "Save the edits of *file* before closing it?" with **Save**, **Discard** and **Cancel**. **File > Close Scene** closes the scene and asks the same.
 
-## Several models
+The file loads in the background, and the window stays usable meanwhile: the start page and the status bar show the stage ("Loading in a child process", then "Reading the scene and building its shapes"). When it is open, the view shows the whole scene from three quarters above, the Scene and Materials panels list its nodes and materials, and the status bar says "*file* open". What is wrong with the model as a whole is said once in the status bar, for example how many textures were not found and the first of them; the details are with each material, in the Material panel.
 
-Selecting another model keeps the ones opened before, with their edits and their undo history; selecting one of them again shows it at once. **Save All** saves every model with unsaved edits. Models stay open until you close the editor or switch to another project. When you close the editor with unsaved edits, it asks once for all of them: **Save All**, **Discard** or **Cancel**.
+A file is first loaded by a separate process of the editor, so that a file the libraries cannot read does not take the editor down. When it does not open, the start page says why under "*file* did not open", and so does the status bar. Open it again to try again from the start: **Open Recent** still lists it.
 
 ## Read-only materials and models
 
-A material, or a whole model, can be read-only. The Material panel then says why in amber under the title and greys the controls, and the slot in Materials gets an orange corner. For a whole model, the tooltip of Save gives the reason too.
+A material, or the whole scene, can be read-only. The Material panel then says why in amber under the name and greys the controls, and the slot in the Materials panel gets an orange corner. For the whole scene, the tooltip of Save gives the reason too.
 
 | Reason | What to do |
 | --- | --- |
-| The `.max` file is read-only on disk: "... is read-only (not checked out?): it is opened read-only ..." | Make it writable (check it out), then open it again: start the editor again, or open the project again from **File > Recent Roots**. |
-| The file was last saved by a 3ds Max other than 3ds Max 9 or 3ds Max 2010. Its NeL materials say "the edits were checked on files of the Scene versions 0x200e and 0x2012, this file is ..." (0x200e is 3ds Max 9, 0x2012 is 3ds Max 2010). | Edit the file in 3ds Max, or save it once from 3ds Max 9 or 2010 to edit it here. |
+| The `.max` file is read-only on disk: "'...' is read-only on disk (not checked out?): it is opened read-only. Make it writable (check it out): the Material panel then offers Reload, which opens it for editing." | Make it writable. When the window gets the focus back, a bar offers **Reload** (see [Files changed on disk](#files-changed-on-disk)). |
+| The file was last saved by a 3ds Max other than 3ds Max 9 or 3ds Max 2010: "This file was last saved by 3ds Max 3 (Scene version 0x2004), and this version of the editor edits the materials of files last saved by 3ds Max 9 or 3ds Max 2010 only. To edit them here, open the file in 3ds Max 9 or 3ds Max 2010 and save it there ..." | Save the file once from 3ds Max 9 or 2010, or edit it in 3ds Max. |
 | The editor cannot write the file back exactly: "Saving '...' is not available: a save would not give this file's Scene stream back ..." | Edit the file in 3ds Max. |
-| A material of another class, such as a Standard material: "A material of another class than the NeL Material, shown as the exporter builds it: it cannot be edited here." The panel shows **Convert to NeL Material**, greyed with its reason. | Make it a NeL Material in 3ds Max. |
+| A material of another class, such as a Standard material: "A material of another class than the NeL Material, shown as the exporter builds it: it cannot be edited here." The panel adds what to do: "To edit this material here, make it a NeL Material in 3ds Max: ..." | Make it a NeL Material in 3ds Max. |
 | A NeL Material saved with an old version of the NeL Material script: "A NeL Material of script version *n* is built as the Standard material it holds ..." | Open the file in 3ds Max with the current NeL Material script and save it. |
 | A Multi/Sub-Object inside a Multi/Sub-Object, which the exporter builds as one material. | Change it in 3ds Max. |
 | A material of a model without a name, or whose name another material of the model repeats (ignoring case). The NeL data of a material is bound to it by its name. | Give the materials names of their own in the source file and export it again. |
-| The sidecar of the model, or the NeL data in a glTF file, has errors: "... has errors (see the messages): the editor does not write over it." | Repair the file, or move the sidecar away, then load the model again with **Revert**, or **Reload** on the bar that appears. |
+| The sidecar of the model, or the NeL data in a glTF file, has errors: "... has errors (see the messages): the editor does not write over it." | Repair the file, or move the sidecar away, then load the model again with **Revert to Saved**, or **Reload** on the bar that appears. |
 | A lightmapped material of a glTF written by the `.max` converter. | Edit it in the `.max` file and convert it again. |
 | "The file is being loaded again: it takes edits when the load is done." | Wait for the load. |
 
@@ -120,12 +114,44 @@ Single parameters can be greyed too, each with its reason: see [Greyed controls]
 
 ## Files changed on disk
 
-When the window gets the focus back and when it shows a model, the editor checks whether the model's files changed on disk, for example because 3ds Max or version control wrote them. If so, a bar at the top of the Material panel says "*file* changed on disk since it was loaded." with two buttons:
+When the window gets the focus back and when a scene opens, the editor checks whether the scene's files changed on disk, for example because 3ds Max or version control wrote them. If so, a bar at the top of the Material panel says "*file* changed on disk since it was loaded." with two buttons:
+
+![The bar of a file changed on disk, with Reload and Overwrite](/graphics/material_editor_disk_changed.png)
 
 - **Reload** loads the file again. The edits made here are dropped.
 - **Overwrite** saves the edits made here over the file on disk. A `.max` file gets the edits applied to the file as it was loaded, so what the other program wrote is lost. Overwrite is greyed when there are no edits.
 
 A Save in this state is refused with the same choice. A glTF model whose NeL data is kept in the file itself is not overwritten this way: reload it, then edit again.
+
+A file that was read-only on disk when it was loaded, and has been made writable since, shows its own bar: "*file* can be written now: it was read-only on disk when it was loaded. Reload it to edit its materials." **Reload** opens it for editing.
+
+![The bar of a file that can be written now, with Reload](/graphics/material_editor_writable_again.png)
+
+# The Scene panel
+
+The Scene panel lists every node of the file in its hierarchy: meshes, NeL patches, shapes, lights, cameras, helpers, bones, particle systems, targets, XRefs and NeL objects, each with the icon of its kind. Its columns:
+
+| Column | What it shows |
+| --- | --- |
+| **Node** | The name of the node. A node of an imported model whose mesh has several primitives has a row for each, "Primitive 1", "Primitive 2", and so on. |
+| **Material** | The material of the node, or of the primitive: "(no material)" for a node without one, "(default material)" for a primitive the importer gave its own, "*n* materials" for a node whose primitives have several. |
+| The eye | Whether the view shows the node. Click it to hide or show the node: this is the editor's own view of the scene, never saved into the file. |
+
+The tooltip of a row gives the kind and class of the node, what the NeL export makes of it, its materials, and why a node takes no material (a light, a bone, an XRef).
+
+![The Scene panel with a name filter, the nodes that use the selected material in bold](/graphics/material_editor_scene_filter.png)
+
+- **Filter by name** keeps the nodes whose name holds the text, with the nodes above them, greyed.
+- **Kinds** hides kinds of nodes ("Meshes and patches", "Lights", "Bones", "Helpers" and the others; **Show All Kinds**): the children of a hidden node show under the node above it. The button says how many kinds are hidden.
+- **Meshes Only** lists only the nodes that draw something, as a flat list in the order of the file.
+
+The kinds and Meshes Only are kept for the next start. The line at the bottom counts the nodes, the rows the filters show and the selected nodes.
+
+![A character: the lights, and the bone hierarchy folded under Bip01](/graphics/material_editor_scene_bones.png)
+
+Bones and helpers with nothing that draws under them start folded, so that a character shows its meshes and not its skeleton. Nodes that use the material selected in the Materials panel are shown in bold on an orange background (for a sub-material, the nodes of its Multi/Sub-Object).
+
+Select nodes with a click, Ctrl and Shift as in any list. The right-click menu has **Assign to Selection**, **Remove Material** and **Frame Selection**, then **Hide Selected in the View**, **Show Selected in the View**, **Show All in the View**, **Unfold All** and **Fold Bones and Helpers**.
 
 # The view
 
@@ -139,52 +165,123 @@ The navigation is the one of the Zone Painter:
 | Alt + middle drag | Orbit |
 | Ctrl + Alt + middle drag | Dolly |
 | Wheel | Zoom toward the point the view turns around |
-| **Z** | Frame the whole model (also **View > Frame All** and the toolbar) |
+| **Z** | Frame the whole scene (also **View > Frame All**) |
+| **F** | Frame the selected nodes (also **View > Frame Selection**) |
+| **G** | Show or hide the grid (also **View > Grid**) |
 | **Shift+Z**, **Shift+Y** | Previous and next view (also in the View menu) |
-| Left click | Select the material under the cursor |
+| Left click | Select the node under the cursor |
+| Ctrl + left click | Add the node to the selection, or take it out |
 
-The keys work while the view has the focus: click in it first. The left and right buttons never move the view.
+The keys work while the view has the focus: click in it first. The right button does nothing in the view.
 
-**Picking.** A left click on a surface selects its material: in Materials, and for a sub-material also its slot in Multi/Sub-Object. The Material panel shows it, and the status bar names it. With **View > Highlight Selection** on, which is the default, the selected material glows orange in the view for a moment whenever the selection changes.
+**Selecting.** A left click on a surface selects its node and makes the material of that face current: for a node with a Multi/Sub-Object, the sub-material of the face. The Scene panel, the Materials panel and the Material panel follow, and the status bar names the node and the material. A click on nothing clears the selection. With **View > Highlight Selection** on, which is the default, the selected nodes glow orange in the view for a moment whenever the selection changes; a material selected in the Materials panel glows the same way.
+
+![The grid in the plane z = 0 under two models](/graphics/material_editor_grid.png)
+
+**The grid.** **View > Grid** (G in the view) draws a grid in the plane z = 0, its step a power of ten that fits the size of the scene, every tenth line and the axes brighter. The choice is kept.
 
 **Animation.** **Play Animation** (toolbar and View menu) plays the animations the game plays on the model by itself, such as the moving texture of a waterfall. Without such an animation it is greyed with "The model has no animation to play".
 
-**Texture sets.** The **Texture set** selector, 0 to 7, switches every Multi Bitmap in the view to that set, as the game switches the seasons of vegetation. Set 0 shows the file of **ID 1** of the **Additionnal bitmaps** rollout, set 1 the file of ID 2, and so on; a set without a file shows ID 1, as the game does.
+**Texture sets.** The **Texture set** selector, 1 to 8, switches every Multi Bitmap in the view to that set, as the game switches the seasons of vegetation: set 1 shows the file of **ID 1** of the **Additionnal bitmaps** rollout, set 2 the file of ID 2, and so on; a set without a file shows ID 1, as in the game.
 
 **Water.** The view builds the water shape from the material as you edit it: its maps, the bump and displace scales and speeds, the height factor and the pool. For the reflections, see Previewing on [Creating Water Surfaces](/landscape/water_create).
 
-The view draws every model at its finest level of detail, and a skinned mesh in the pose it was skinned in, without its skeleton. **View > Background Colour...** sets the colour behind the model; the lights are under [Lighting the view](#lighting-the-view).
+The view draws every model at its finest level of detail, and a skinned mesh in the pose it was skinned in, without its skeleton. **View > Background Color...** sets the color behind the scene; the lights are under [Lighting the view](#lighting-the-view).
 
-# Materials and sub-materials
+# The Materials panel
 
-**Materials** has a slot for each material of the model: for a `.max` file, the materials of the objects the export builds. Each slot shows a sphere drawn by NeL with the material, under a light of its own, and the name under it. A water material shows its day environment map. The marks in the corners of a slot:
+The Materials panel shows every material of the file, as sample slots: a sphere drawn by NeL with the material, under a light of its own, with the name under it. A water material shows its day environment map. The line at the top has **Assign to Selection**, **Remove Material** and the count of materials.
+
+![The Materials panel: plain materials of the nodes, and the group of a Multi/Sub-Object with its sub-materials, each with the ID of its slot](/graphics/material_editor_materials_groups.png)
+
+The materials come in two sections:
+
+- **On Nodes**: the materials the nodes of the scene use.
+- **Not on a Node**: the materials the file holds that no node uses. In a `.max` file these are the materials of the material editor's sample slots, of the scene material library, or of an object such as a modifier; in a glTF, the materials no primitive uses. This section starts folded and stays as you leave it.
+
+Each Multi/Sub-Object is a group of its own, with an orange bar on its left: its name and number of slots, the Multi/Sub-Object itself, then each sub-material in a slot of its own, with the **ID** of its slot on the sample. A sub-material is the same material wherever it is listed: an edit of it is an edit at every place it is used. Click the arrow or the title of a group to fold it to its title. A group of more than 40 slots, and every group of a file whose groups hold more than 400 slots in all, starts folded; selecting a material that only a folded group shows opens that group.
+
+![The Materials panel of a large file: every Multi/Sub-Object group folded to its title](/graphics/material_editor_materials_folded.png)
+
+The marks on a slot:
 
 | Mark | Meaning |
 | --- | --- |
 | Three small stacked squares, top right | A Multi/Sub-Object. |
-| Orange triangle, bottom right | The material cannot be edited; its tooltip says why. |
+| An orange number, top left | The ID of the slot of a sub-material in its Multi/Sub-Object. |
+| A red circle with "!", bottom left | The material has a problem, such as a texture not found (the view shows its magenta checks), or its sample cannot be drawn. The tooltip says what. |
+| An orange triangle, bottom right | The material cannot be edited; the Material panel says why. |
+| A dimmed sample and name | A slot of a Multi/Sub-Object that is switched off. |
+| A dashed circle with three dots | The sample is still being drawn. |
 
-The tooltip of a slot gives the name, the kind (**NeL Material**, **Standard** or **Multi/Sub-Object**) and the first problem of the material.
+![Sample slots whose samples are still being drawn](/graphics/material_editor_materials_pending.png)
 
-Selecting a slot shows the material in the Material panel. Selecting a Multi/Sub-Object opens the **Multi/Sub-Object** panel under the view and selects its first sub-material. The panel lists the slots in the order the exporter uses: a sample, the **ID** of the slot, a button with the name and kind of the sub-material, and the **On/Off** switch where the slot has one. Click a button to edit that sub-material; the Material panel title then reads "*sub-material* (*Multi/Sub-Object*, ID *n*)", with the names of both. **Number of Materials** and the switches are shown but not edited: they are changed in 3ds Max.
+The tooltip of a slot gives the name, the kind (**NeL Material**, **Standard** or **Multi/Sub-Object**), the ID of its slot, where it is used, its problem, and the reminder that it can be dragged onto a node.
 
-**Multi Bitmap textures.** A texture slot that holds a NeL Multi Bitmap shows "Nel Multi Bitmap" on its map button. Clicking the button opens the **Additionnal bitmaps** rollout (spelled as in the NeL Material script) under **NeL Textures**, with the files of **ID 1** to **ID 8**:
+Selecting a slot makes its material current: the Material panel shows it, and the Scene panel marks the nodes that use it. The selection of nodes stays as it was.
+
+![A material of the sample slots selected under Not on a Node: the Material panel says where it is held and why it cannot be edited](/graphics/material_editor_not_on_a_node.png)
+
+## The Multi/Sub-Object panel
+
+When the current material is a Multi/Sub-Object, or one of its sub-materials, the **Multi/Sub-Object** panel under the view lists its slots in the order the exporter uses: a sample, the **ID** of the slot, a button with the name and kind of the sub-material, and the **On/Off** switch where the slot has one. Click a button to edit that sub-material; the Material panel then shows "(*Multi/Sub-Object*, ID *n*)" beside its name. **Number of Materials** and the switches are shown but not edited: they are changed in 3ds Max.
+
+## Multi Bitmap textures
+
+A texture slot that holds a NeL Multi Bitmap shows "Nel Multi Bitmap" on its map button. Clicking the button opens the **Additionnal bitmaps** rollout (spelled as in the NeL Material script) under **NeL Textures**, with the files of **ID 1** to **ID 8**:
 
 ![The NeL Textures rollout with a Multi Bitmap in Texture 1, and the Additionnal bitmaps rollout with the files of its IDs](/graphics/material_editor_multi_bitmap.png)
 
 - **Get** chooses the file of that ID in the Select Texture dialog.
+- Drop a texture file from the file manager on the field of an ID to set it.
 - **View** shows the file in the file manager.
 - A right click on a file gives **Clear**.
 
 Use the **Texture set** selector of the toolbar to see each set in the view.
 
-**Missing textures.** A texture file that is not found is drawn with a placeholder in the view. Its map button gets a red frame, and the tooltip says what was looked for and where. The Material panel lists the problem under the title, with what to do. For a Multi Bitmap, the missing ID is written in red, and the tooltip of the map button says, for each missing ID, that the view shows ID 1 for that set, as the game does, or NeL's dummy texture when ID 1 is missing too.
+## Missing textures
+
+A texture file that is not found is drawn with magenta checks in the view, and its sample gets the red mark. Its map button gets a red frame, and the tooltip says what was looked for and where. The Material panel lists the problem in plain words, for example "Texture 1 of 'Wood': 'wood.png' is not found: the material stores its name only, and no file of that name is in the 2 texture folders of graphics/nel.cfg or beside the model.", with what to do; the tooltip of the message has the full detail of the path rules. For a Multi Bitmap, the missing ID is written in red, and the tooltip of the map button says, for each missing ID, that the view shows ID 1 for that set, as the game does, or NeL's dummy texture when ID 1 is missing too.
+
+# Assigning materials
+
+To give a material to nodes:
+
+1. Select the nodes, in the Scene panel or in the view. Selecting a node makes its own material current.
+2. Then click the material in the Materials panel. The selection of nodes stays.
+3. Press **Assign '*material*' to Selection** above the Materials panel, or use **Edit > Assign to Selection** (Ctrl+Shift+A) or the right-click menu of the Scene panel.
+
+Select the nodes first and the material second: a node selected after the material makes its own material current again. The button and the menu entry name the material they give; when they are greyed, their tooltip says why, for example "No node is selected: select nodes in the Scene panel or in the view." **Remove Material** takes the material away from the selected nodes.
+
+You can also drag a sample of the Materials panel onto a row of the Scene panel, or onto a surface in the view. The row, or the node under the cursor, is highlighted while the drag is over it, and the status bar says what a drop would do ("Drop to assign 'warschool' to 'Fy_bt_sheriff_ok_ascen'") or why the node cannot take it.
+
+![A material dragged over the view: the status bar says which node a drop gives it to](/graphics/material_editor_drag_over_node.png)
+
+![After the drop: the node shows its new material in the Scene panel and in the view](/graphics/material_editor_after_drop.png)
+
+Each assignment is one undo step, named after the material and the nodes ("Assign 'warschool' to 'Fy_bt_sheriff_ok_ascen'"). The view builds the nodes again at once.
+
+| File | What an assignment writes on save |
+| --- | --- |
+| `.max` | The material of the node. A node takes one material; a Multi/Sub-Object gives its faces theirs. Nothing is added to or removed from the scene: a material no node uses any more stays in the sample slots and the scene material library, and a node without a material exports with the exporter's default material. |
+| glTF (`.gltf`, `.glb`) | The material of the primitive, in the glTF file itself (its plain glTF material index), wherever the NeL data is kept. A material assigned to a node goes to each of its primitives; to give one primitive its own, drop on its "Primitive *n*" row, or on its surface in the view. Nodes that show the same mesh take it together, and the undo step names them. |
+| Other formats (OBJ, FBX, ...) | Refused for now: "The materials of the primitives of a model of this format are a part of the model file, which the editor writes only for glTF models: assign the material in the modelling tool and export again." |
+
+Other refusals give their reason in the tooltip or the status bar. Among them: a node that takes no material (a light, a bone, a helper), a node that shows an object of another file (an XRef), a glTF written by the `.max` converter ("assign it in the .max file and convert it again"), taking the material away from a glTF primitive ("Taking the material away from a primitive is not available ... Give it another material."), and a material that no primitive of the glTF uses.
+
+![A glTF model with one row per primitive, each with its material](/graphics/material_editor_gltf_primitives.png)
 
 # Editing a material
 
-The Material panel shows the rollouts of the NeL Material in the order of 3ds Max. Click the title of a rollout to open or close it; the editor remembers which are open.
+The Material panel edits the current material: the one selected in the Materials panel, else the material of the selected node. At its top:
 
-![The NeL Material rollout of a LightMap material, with the Light, Alpha, Z buffer, Water and Extended groups](/graphics/material_editor_nel_material_rollout.png)
+- **The name.** Type another name and press Enter to rename the material (one undo step); Esc puts the name back. Where the material cannot be renamed, the field is read-only and its tooltip says why: a material of a model other than `.max` is bound to its NeL data by its name, so it is renamed in the source file.
+- **Where it is used**, for example "On 'Crate'", "On 3 nodes", "Sub-material 1 of 'exterieur'", or "Not on a node: held by the material editor's sample slots".
+- The reason it cannot be edited (amber), what is wrong with it (red), information (plain), and the notes of the last save.
+
+![The NeL Material rollout with the Light, Alpha, Z buffer, Water and Extended groups](/graphics/material_editor_nel_material_rollout.png)
+
+The rollouts come in the order of 3ds Max. Click the title of a rollout to open or close it; the editor remembers which are open.
 
 | Rollout | What it holds |
 | --- | --- |
@@ -208,10 +305,10 @@ Controls are greyed by the same rules as in 3ds Max, for example **Blend Source*
 
 **Check boxes and drop-downs** take effect at once. Choosing a **Shaders Type** sets the hidden flags that follow it as well. The preset buttons (**Setup Blend**, **Setup Additive**, **Setup Alpha Additive**, and **Setup Texture Slots** with the preset chosen under **Setup Stage**) set their values in one step.
 
-**Colour swatches**:
+**Color swatches**:
 
 - Click a swatch to open the Color Selector on it.
-- Drag a swatch onto another one to copy its colour there. Hold Shift when you drop to swap the two colours.
+- Drag a swatch onto another one to copy its color there. Hold Shift when you drop to swap the two colors.
 
 **Map buttons** show the name of the texture map and its file, or **None**:
 
@@ -220,15 +317,28 @@ Controls are greyed by the same rules as in 3ds Max, for example **Blend Source*
 - Right click for **Clear**, **Copy** (the path of the file), **Paste** (a path from the clipboard), **Show in Folder**, and **Bitmap** or **Multi Bitmap** to change the kind of texture map.
 - The triangle at the left of the button opens the placement of the slot under it: **Offset**, **Tiling** and **Angle** for U and V, the W angle, **U Tile** and **V Tile**, **Map Channel**, and **Crop** with its U, V, W and H. The angles are in degrees.
 
+![The right-click menu of a map button](/graphics/material_editor_map_button_menu.png)
+
+![The placement of a texture slot, opened under its map button](/graphics/material_editor_placement.png)
+
 A chosen texture is stored as `R:\graphics\<path in the graphics folder>`, in the case of the file on disk, whichever drive letter the graphics folder has on your machine. The file has to be inside the graphics folder: a file from elsewhere is refused with "is not inside the graphics folder"; copy it into the graphics folder and choose it from there. The NeL Textures rollout reminds you that the game takes TGA or DDS files.
+
+An empty slot of a `.max` file takes no new texture map yet: "Texture *n* has no map yet. For now a map is added to the slot in 3ds Max: the editor does not add maps to .max files yet. Once the slot has a map, its file can be chosen here." In the slot of another model, choosing a file makes a bitmap.
 
 ## The Select Texture dialog
 
-![The Select Texture dialog: the texture folders on the left, the thumbnails of the selected folder on the right with the file of the slot selected](/graphics/material_editor_select_texture.png)
+![The Select Texture dialog: the texture folders of the build workspace grouped by project, this model's project first with the marks of its lists, and the thumbnails of the selected folder](/graphics/material_editor_select_texture.png)
 
-- On the left, the folders: the texture folders of `graphics\nel.cfg`, the folder of the model ("(folder of the model)"), and **Browse folders...**, which shows a tree of the graphics folder to pick any folder of it.
-- On the right, the textures of the folder, with **Filter by file name** above them. The line at the bottom counts them, and the thumbnails still being made.
-- **Select**, Enter or a double click takes the texture; **Cancel** leaves the slot as it was.
+On the left, the texture folders, grouped:
+
+- The projects of the build workspace, each with the texture folders it lists. The projects that export the model come first, open and marked "this model's project"; the others are folded. Each folder carries the marks of its lists: **map**, **uncompressed**, **panoply**, **water**. A folder that is not on disk is greyed and marked **missing**; its tooltip says why.
+- **Texture search paths of nel.cfg**: the folders of `graphics\nel.cfg` that no project names.
+- The folder of the model, marked "folder of the model".
+- **Browse folders...**, which shows a tree of the graphics folder to pick any folder of it.
+
+The folders of the build workspace come from the `directories.py` files of `<project>\leveldesign\workspace`, the same lists the build reads. The editor reads them as text and runs nothing; an entry it does not understand is left out, and the dialog says how many were left out, with **Show them** for the list. **Filter folders and projects** narrows the list, and **Refresh** reads the workspace and the folders again. Without a workspace the dialog says so and lists the folders of `nel.cfg`.
+
+On the right, the textures of the folder, with **Filter by file name** above them. The line at the bottom counts them, and the thumbnails still being made. **Select**, Enter or a double click takes the texture; **Cancel** leaves the slot as it was.
 
 The title names the slot: "Select Texture: Texture 1", or "Select Texture: Texture 1, ID 2" for an ID of a Multi Bitmap. The dialog opens on the folder of the slot's file with the file selected, or else on the folder you used last, and keeps its size. Thumbnails are made in the background and kept in a cache in your user profile, so a folder opens fast the next time.
 
@@ -236,14 +346,14 @@ The title names the slot: "Select Texture: Texture 1", or "Select Texture: Textu
 
 ![The Color Selector: the hue and blackness field with the whiteness strip, the Red, Green, Blue, Hue, Sat and Value sliders, the New and Original swatches, Reset and Close](/graphics/material_editor_color_selector.png)
 
-The **Color Selector** is the colour selector of the older versions of 3ds Max: the hue and blackness field with the whiteness strip beside it, the **Red**, **Green**, **Blue**, **Hue**, **Sat** and **Value** sliders with their spinners (0 to 255), the **New** and **Original** swatches, **Reset** and **Close**. Its title names the swatch, for example "Color Selector: Diffuse".
+The **Color Selector** is the color selector of the older versions of 3ds Max: the hue and blackness field with the whiteness strip beside it, the **Red**, **Green**, **Blue**, **Hue**, **Sat** and **Value** sliders with their spinners (0 to 255), the **New** and **Original** swatches, **Reset** and **Close**. Its title names the swatch, for example "Color Selector: Diffuse".
 
-- The material and the view follow the colour while you move it.
-- **Reset**, or a click on **Original**, returns to the colour the swatch had when the dialog opened on it.
+- The material and the view follow the color while you move it.
+- **Reset**, or a click on **Original**, returns to the color the swatch had when the dialog opened on it.
 - The dialog stays open beside the window, and there is only one: clicking another swatch moves it there.
 - Everything you do in it, until you close it or move it to another swatch or another material, is one undo step.
 
-The Lighting panel uses the same dialog for the colours of the lights.
+The Lighting panel uses the same dialog for the colors of the lights, and stays open while you use it.
 
 ## Values animated in the file
 
@@ -254,7 +364,7 @@ In a `.max` file, a parameter can be driven by an animation controller instead o
 
 The save lists what it did as a note (see [Notes after a save](#notes-after-a-save)). A parameter driven by another kind of controller is greyed: the exporter does not read it, so an edit would not reach the game.
 
-The texture placement of a slot can be animated too (offset, tiling and W angle with keys, as for a waterfall). Its spinners are greyed with "is animated (*n* keys)": **Play Animation** shows the animation, and the keys are edited in 3ds Max.
+The texture placement of a slot can be animated too (offset, tiling and W angle with keys, as for a waterfall). Its spinners are greyed with "is animated in the file (*n* keys): the editor shows it and plays it (Play Animation), but does not edit its keys yet."
 
 ## Greyed controls
 
@@ -268,25 +378,26 @@ When an edit is refused, the control goes back to the stored value, the reason p
 
 # Undo, redo and revert
 
-- Every edit of a material can be undone: **Edit > Undo** (Ctrl+Z), **Edit > Redo** (Ctrl+Y), or the toolbar. The menu names the edit, for example "Undo Diffuse colour".
-- A spinner drag, holding an arrow, everything done in the Color Selector before it closes, a colour drop or swap, a preset, a shader type, a texture choice and a switch of where the NeL data is kept are one step each. A typed value, a wheel step and a key press on a spinner are a step each.
-- Each open model has its own history. Undo acts on the shown model; the histories of the others stay as they are.
-- Undoing past a save marks the model as having unsaved edits again.
-- **Revert** (File menu, toolbar, or the button of the Material panel) loads the model again from disk and clears its history. With unsaved edits it asks first: "Drop the unsaved edits of *file* (*n* steps) and load the file again? This cannot be undone." Answer **Drop the Edits** or **Cancel**. Revert is greyed when there are no edits and the file did not change on disk. While the model loads again, its last state stays shown, read-only.
-- The lighting, the background colour, the texture set and the camera are settings of the view, not edits of a model: they are not undone and are never saved into a model.
+- Every edit can be undone: **Edit > Undo** (Ctrl+Z), **Edit > Redo** (Ctrl+Y), or the toolbar. The menu names the edit, for example "Undo Diffuse color" or "Undo Assign 'Wood' to 'Crate'".
+- One action is one step: a spinner drag, holding an arrow, a burst of wheel notches or arrow keys on one spinner (it ends after a short pause, or when you use another control), a typed value, everything done in the Color Selector before it closes, a color drop or swap, a preset, a shader type, a texture choice, a rename, an assignment, and a switch of where the NeL data is kept.
+- Undoing past a save marks the scene as having unsaved edits again. A file opened in place of the scene starts with a history of its own.
+- **File > Revert to Saved** (also on the toolbar) loads the scene again from disk and clears its history. With unsaved edits it asks first: "Drop the unsaved edits of *file* (*n* steps) and load the file again? This cannot be undone." Answer **Drop the Edits** or **Cancel**. It is greyed when there are no edits and the file did not change on disk. While the scene loads again, it stays shown, read-only.
+- The selection, the nodes hidden in the view, the lighting, the background color, the texture set and the camera are not edits of the file: they are not undone and are never saved into it.
 
 # Saving a .max file
 
-**Save** (Ctrl+S, the toolbar, or the button of the Material panel) saves the shown model; **Save All** saves every model with unsaved edits. Save is greyed when there is nothing to save or when the model cannot be saved, and its tooltip says which.
+**File > Save** (Ctrl+S, or the toolbar) saves the scene. Save is greyed when there is nothing to save or when the scene cannot be saved, and its tooltip says which.
 
 ## What a save writes
 
 - Every parameter of the rollouts of an existing NeL Material, in the NeL Material script version the material has (14 or 15).
 - The shader type, with the hidden flags that follow it.
+- The names of NeL Materials and Multi/Sub-Objects.
+- The material of each node you assigned one to.
 - In the texture slots: **Enabled**, **EnvMap**, and clearing a slot. For a texture map that only this slot uses: the bitmap file, the eight files of a Multi Bitmap (ASCII names only), the placement (offset, tiling, angles, **U Tile** and **V Tile**, map channel) and the crop with its Apply switch.
 - The Standard material inside each NeL Material, which 3ds Max shows in its viewports and sample slots, is kept in step: two-sided, opacity, ambient, diffuse, specular, level, glossiness, self-illumination, and the diffuse map, which follows texture slot 1.
 
-Everything else in the file stays as it was: the objects, their geometry and modifiers, the node properties, the other materials, and the animation apart from the values you edited. The file keeps the 3ds Max version it was saved in.
+Everything else in the file stays as it was: the objects, their geometry and modifiers, the node properties, the other materials, and the animation apart from the values you edited. Nothing is added to or removed from the scene. The file keeps the 3ds Max version it was saved in.
 
 A texture map that another slot, material or modifier also uses is not changed in place, as that would change the others as well. The edit is taken only when the file holds another texture map with exactly the new values: the slot then points to that one. Otherwise it is refused, and the reason names what else uses the map.
 
@@ -295,11 +406,11 @@ A texture map that another slot, material or modifier also uses is not changed i
 1. The file on disk must still be the one that was loaded or last saved. Otherwise the save is refused and the changed-on-disk bar appears.
 2. Every edit must be one the file can take. Otherwise nothing is written, and the error lists the edits that cannot be: "Nothing was written: *n* change(s) of '...' cannot be written into the file".
 3. The new file is written beside the old one, read back and checked, then put in its place in one step.
-4. The saved file is read again the way the exporter reads it, and every material is compared with what the editor shows. If anything differs, the save fails and the file is put back: "The file was put back as it was before the save."
+4. The saved file is read again the way the exporter reads it, and every material and every node's material is compared with what the editor shows. If anything differs, the save fails and the file is put back: "The file was put back as it was before the save."
 
 ## The backup
 
-The first save of a file copies the file as it was to `<file>.max.bak` beside it, for example `tr_embarquadere.max.bak`. While that copy is a complete file, later saves keep it, so it holds the file as it was before the editor first changed it. To go back to it:
+The first save of a file copies the file as it was to `<file>.max.bak` beside it, for example `fy_cn_sheriff.max.bak`. While that copy is a complete file, later saves keep it, so it holds the file as it was before the editor first changed it. To go back to it:
 
 1. In the file manager, copy `<file>.max.bak` over `<file>.max`.
 2. In the editor, the Material panel shows that the file changed on disk: press **Reload**.
@@ -310,15 +421,15 @@ When you are happy with the saved file, delete the `.bak`: the next save makes a
 
 | Case | What you see | What to do |
 | --- | --- | --- |
-| The file is read-only on disk | The model opens read-only (see [Read-only materials and models](#read-only-materials-and-models)). | Make it writable, then open it again. |
+| The file is read-only on disk | The scene opens read-only (see [Read-only materials and models](#read-only-materials-and-models)). | Make it writable, then **Reload** on the bar that appears. |
 | The file was last saved by a 3ds Max other than 9 or 2010 | Its NeL materials are read-only. | Save it from 3ds Max 9 or 2010, or edit it in 3ds Max. |
-| The editor cannot write the file back exactly | The model opens read-only: "Saving '...' is not available: ...". | Edit it in 3ds Max. |
+| The editor cannot write the file back exactly | The scene opens read-only: "Saving '...' is not available: ...". | Edit it in 3ds Max. |
 | The file changed on disk | The changed-on-disk bar. | **Reload**, or **Overwrite**. |
-| Another model is being loaded, or the lightmap preview is reading a scene | "'...' was not saved: a model loads in the background, or the lightmap preview reads a scene, ... Save again when it is done (the status bar says when)." | Wait until the status bar says it is done, and save again. |
+| A load still runs in the background (of a file you replaced while it loaded), or the lightmap preview is reading a scene | "'...' was not saved: a model loads in the background, or the lightmap preview reads a scene, ... Save again when it is done (the status bar says when)." | Wait until the status bar says it is done, and save again. |
 
 ## Notes after a save
 
-What a save did that you may want to check is listed under the material's title as "Last save: ..." lines, and in the status bar, until the next save or a revert. For example:
+What a save did that you may want to check is listed under the material's name as "Last save: ..." lines, and in the status bar, until the next save or a revert. For example:
 
 - a value driven by a controller, whose animation changed around frame 0;
 - a value of the Standard material inside a NeL Material that is animated or shared and so was not kept in step: 3ds Max shows the old value there, and the export reads the NeL values;
@@ -345,6 +456,8 @@ Then, for each kind of edit you made:
 | Crop | View Image and Apply in the bitmap's cropping settings. |
 | A cleared slot | The map button shows None. The texture map it held stays in the file without users, and 3ds Max drops it the next time it saves the file. |
 | A slot that now points to another texture map of the file | The map button shows an instance, and the diffuse map of the Standard material matches. |
+| A renamed material | The material shows its new name in the Material Editor and in Track View. |
+| An assigned material | The node shows the material in the viewport, and the Material Editor gets it from the selected node; its export uses it. |
 
 File Properties may list the old paths until 3ds Max saves the file.
 
@@ -366,24 +479,26 @@ A save writes the full NeL data of the materials you edited. The other materials
 
 ## Materials without NeL data
 
-A material that has no NeL data yet starts as a new NeL Material with the colours, the opacity, the two-sided setting and the diffuse texture of the model's material. Its Material panel says so: "No NeL data: a new NeL Material with the colours, the opacity and the diffuse texture of the model's material. Saving an edit writes its NeL data." Until you edit and save it, the build converts the model's own material, which can look different from the view.
+A material that has no NeL data yet starts as a new NeL Material with the colors, the opacity, the two-sided setting and the diffuse texture of the model's material. Its Material panel says so: "No NeL data: a new NeL Material with the colors, the opacity and the diffuse texture of the model's material. Saving an edit writes its NeL data." Until you edit and save it, the build converts the model's own material, which can look different from the view.
 
 A material whose NeL data was written by another tool, without the parameters of the rollouts, is imported from what that data determines, and the panel lists what it could not determine. Saving an edit writes the full data.
 
 ## NeL data in a glTF file
+
+![The Material panel of a glTF model: the NeL data selector on "in file" and the note of what a save writes](/graphics/material_editor_nel_data_selector.png)
 
 A glTF model can also keep the NeL data in its own materials. For a model that is not a `.max` file, the Material panel has the selector **NeL data:** at the top, with **in file** and **sidecar**:
 
 - A glTF keeps its data where it is: in the file, in the sidecar, or, when both hold data, in the sidecar, which overrides the file. A note under the selector says so.
 - A glTF that holds no NeL data yet takes your last choice; until you choose, that is the sidecar.
 - Switching is one undo step. The note under the selector says what the next save does, for example "Saving moves the NeL data of the materials into the model file and takes it out of the sidecar." A sidecar left with nothing else is removed; one that holds other things keeps them.
-- A save into the file changes only the NeL data of the written materials. Every other byte of the file stays, the buffers and the binary part of a `.glb` included.
+- A save into the file changes only the NeL data of the written materials and the materials of the primitives you assigned. Every other byte of the file stays, the buffers and the binary part of a `.glb` included.
 
 For models of other formats the selector shows **sidecar**, greyed with the reason.
 
 ## glTF files of the .max converter
 
-A glTF written by the `.max` converter is the file the build reads instead of the `.max` file, and it keeps its NeL data in the file: the editor edits its materials there, and the selector is greyed with "This glTF was written by the .max converter ...". The build does not read a sidecar beside such a file, and the editor warns about one. The materials of its lightmapped objects and its animation keys are edited in the `.max` file, which is then converted again.
+A glTF written by the `.max` converter is the file the build reads instead of the `.max` file, and it keeps its NeL data in the file: the editor edits its materials there, and the selector is greyed with "This glTF was written by the .max converter ...". The build does not read a sidecar beside such a file, and the editor warns about one. Its assignments, the materials of its lightmapped objects and its animation keys are changed in the `.max` file, which is then converted again.
 
 ## Parameters that are part of the mesh
 
@@ -409,9 +524,9 @@ The shape process exports the model with the NeL data of its sidecar or of its g
 
 The view is lit the way the game lights models: one sun for the scene, point lights, and a limit of lights per model (3 in the game) beyond which the light of the others is merged into the model's ambient. The lights come in three sets, and every light is switched on its own, in any combination.
 
-The light bulb of the toolbar, **Lighting**, drops down the Lighting panel; it closes when you click elsewhere. **View > Lighting** has the same switches (the **View Lights**, **Scene Lights** and **File Lights** menus, each with **All On** and **All Off**), **Lightmaps**, the presets, **Reset Lighting** and **Lighting Panel...**.
+The light bulb of the toolbar, **Lighting**, drops down the Lighting panel; it closes when you click elsewhere or press Escape, and stays open while the Color Selector edits one of its colors. **View > Lighting** has the same switches (the **View Lights**, **Scene Lights** and **File Lights** menus, each with **All On** and **All Off**), **Lightmaps**, the presets, **Reset Lighting** and **Lighting Panel...**.
 
-![The Lighting panel with Lightmaps on: the preset, Ambient and Lights per model; the View, Scene and File lights with their switches, colours, roles and directions; the Lightmap layers; the summary line](/graphics/material_editor_lighting_panel.png)
+![The Lighting panel with Lightmaps off: the preset, Ambient and Lights per model; the View, Scene and File lights with their switches, colors, roles and directions; the summary line](/graphics/material_editor_lighting_panel_off.png)
 
 | Set | Lights | Where they are |
 | --- | --- | --- |
@@ -419,17 +534,17 @@ The light bulb of the toolbar, **Lighting**, drops down the Lighting panel; it c
 | **Scene lights** | **Sun** (directional), **Fill** and **Back** (point) | They stay in place around the model. **Az°** turns from +X toward +Y, **El°** rises above the horizontal. |
 | **File lights** | The lights stored in the model | Where the file places them. They are all switched on whenever a model opens. |
 
-Each light has a row: its switch; a colour swatch (the diffuse colour, or the ambient one for an ambient light) that opens the Color Selector; an arrow with **Diffuse Colour...**, **Ambient Colour...**, **Specular Colour...** and, for the built-in lights, **Reset This Light**; its role; and its direction, the Camera light's distances, or what the light of the file is (for example "point 2–5 m"). The check box of a set switches all its lights, and shows a partial state when some are on. A light of the file that could not be read is greyed.
+Each light has a row: its switch; a color swatch (the diffuse color, or the ambient one for an ambient light) that opens the Color Selector; an arrow with **Diffuse Color...**, **Ambient Color...**, **Specular Color...** and, for the built-in lights, **Reset This Light**; its role; and its direction, the Camera light's distances, or what the light of the file is (for example "point 2–5 m"). The check box of a set switches all its lights, and shows a partial state when some are on. A light of the file that could not be read is greyed.
 
 At the top of the panel are **Preset** and **Reset**, the **Lightmaps** switch (see [Lightmaps](#lightmaps)), **Ambient**, and **Lights per model** (1 to 6).
 
 | Preset | Lights |
 | --- | --- |
 | **Neutral Studio** | The Key and Fill of the View set, with a neutral ambient. This is the lighting of a first start. |
-| **Day**, **Dusk**, **Night** | The Sun of the Scene set, with the colours of the sun of the game's continents at that time. |
+| **Day**, **Dusk**, **Night** | The Sun of the Scene set, with the colors of the sun of the game's continents at that time. |
 | **Flat** | No light and a white ambient, for unlit and self-illuminated materials. |
 
-A preset sets the switches and colours of all the built-in lights (the Camera light goes off too) and the ambient. It leaves their directions and the lights of the file alone. The preset shows **Custom** when the lights match none. **Reset** puts the built-in lights back in their places with Neutral Studio and switches the lights of the file on.
+A preset sets the switches and colors of the built-in lights and the ambient. It leaves their directions, the Camera light and the lights of the file alone. The preset shows **Custom** when the lights match none. **Reset** puts the built-in lights back in their places with Neutral Studio (the Camera light off) and switches the lights of the file on.
 
 The role of a light says what the engine made of it in the last frame:
 
@@ -451,10 +566,10 @@ The editor keeps the built-in lights, the ambient, the lights per model and the 
 **Tips.**
 
 - To judge a material as it will look in the game, use **Day**, **Dusk** or **Night** with the lights of the file and 3 lights per model, and orbit around the model: the Scene lights stay where they are.
-- **Neutral Studio** follows the camera, so the side you look at is always lit: good for working on colours and textures.
+- **Neutral Studio** follows the camera, so the side you look at is always lit: good for working on colors and textures.
 - Use **Flat** for unlit and self-illuminated materials, and to see a texture without shading.
 - For **Specular** and **Glossiness**, turn the Key light with **Az°** and **El°** until the highlight sits where you want it.
-- For screenshots of your work, switch on exactly the lights you want, set **View > Background Colour...**, turn **View > Highlight Selection** off so that no selection glows, and close the Lighting panel. The setup stays for the next start.
+- For screenshots of your work, switch on exactly the lights you want, hide the nodes you do not want with the eye of the Scene panel, set **View > Background Color...**, turn **View > Highlight Selection** off so that no selection glows, and close the Lighting panel. The lighting stays for the next start.
 
 # Lightmaps
 
@@ -464,11 +579,13 @@ Materials with the LightMap shader get their lightmaps from the lightmapper of t
 
 ![The same building with Lightmaps on: its lightmaps calculated by the editor](/graphics/material_editor_lightmaps_on.png)
 
-- With **Lightmaps** off, which is the default, a LightMap material is drawn as a Normal material lit by the lights switched on. Its Material panel says so.
-- Switch **Lightmaps** on in the Lighting panel or in **View > Lighting**. The editor calculates the lightmaps of the shown model in the background, and each object shows its lightmaps as soon as they are ready. The Lighting panel and the status bar show the progress ("Lightmaps: 12 of 24 receivers (50%).") and the end ("Lightmaps: 24 of 24 receivers lit, in 0.2 s.").
+- With **Lightmaps** off, which is the default, a LightMap material is drawn as a Normal material lit by the lights switched on. Its Material panel says so: "Lightmaps is off: the view shows this material without its lightmaps, ..."
+- Switch **Lightmaps** on in the Lighting panel or in **View > Lighting**. The editor calculates the lightmaps of the scene in the background, and each object shows its lightmaps as soon as they are finished, one after the other. The Lighting panel and the status bar show the progress ("Lightmaps: 12 of 24 receivers (50%).") and the end ("Lightmaps: 24 of 24 receivers lit, in 0.2 s."). Animations go on playing meanwhile.
 - Nothing is written to disk. The result is a preview of what the build's lightmapper calculates with its default settings, from the materials as you edited them, unsaved edits included.
 - Switching Lightmaps off shows the Normal stand-ins again. The switch is kept for the next start.
 - A LightMap material without a texture in its first stage is drawn with a white texture while Lightmaps is on.
+
+![The Lighting panel with Lightmaps on: the role of each light in the lightmaps, and the Lightmap layers](/graphics/material_editor_lighting_panel.png)
 
 ## Layers
 
@@ -482,23 +599,23 @@ The lightmapper makes one layer of lightmaps per light group of the lights, and 
 
 | Change | Effect |
 | --- | --- |
-| The check box or colour of a layer | At once |
+| The check box or color of a layer | At once |
 | The switch of a light of the file that is alone in its layer | At once: it switches its layer |
-| The switch of a light of the file that shares its layer | Calculates the lightmaps again |
-| A Scene light in a layer of its own: its switch and diffuse colour | At once; its ambient and specular colours do not reach lightmaps |
+| The switch of a light of the file that shares its layer | Calculates again the objects that light reaches; the others keep their lightmaps |
+| A Scene light in a layer of its own: its switch and diffuse color | At once; its ambient and specular colors do not reach lightmaps |
 | A Scene light: its direction or distance | Calculates again |
-| Scene lights that share one layer: their switches and colours | Calculates again |
-| A material edit that changes what the lightmapper reads (shader, blend, alpha test, opacity, diffuse, two-sided, stained glass, the texture of the first stage), Revert, Reload | Calculates again |
+| Scene lights that share one layer: their switches and colors | Calculates again |
+| A material edit that changes what the lightmapper reads (shader, blend, alpha test, opacity, diffuse, two-sided, stained glass, the texture of the first stage), an assignment, Revert, Reload | Calculates again |
 | Other material edits | At once |
 
-A calculation starts when the changes settle ("Lightmaps: calculating again when the changes settle."). A calculation that is running when a new one is needed is cancelled, so an outdated result is never shown. When you show another model, the calculation of the first one pauses, and it goes on when you show that model again.
+A calculation starts when the changes settle ("Lightmaps: calculating again when the changes settle."). A calculation that is running when a new one is needed is cancelled, so an outdated result is never shown.
 
 ## The Scene lights in the lightmaps
 
 The Scene lights that are switched on are baked into the lightmaps too:
 
 - each in a layer of its own, when the layers of the file leave room for three more;
-- all in one shared layer, with their colours, when there is room for one;
+- all in one shared layer, with their colors, when there is room for one;
 - not at all otherwise; their role then says "no room".
 
 The room depends on the driver: Direct3D draws at most 4 lightmaps of a material, OpenGL and OpenGL 3 up to 256. The line under the Lightmaps switch says which case applies.
@@ -516,7 +633,7 @@ In the game, a lightmapped surface takes its lightmaps and one dynamic light, th
 | not used | It lights nothing in this mode. |
 | no room | A Scene light for which the lightmaps have no layer left. |
 
-To see a lightmapped interior as a player sees it at night: Lightmaps on, the layers as you want them, and the Camera light on.
+To see a lightmapped interior as a player sees it at night: Lightmaps on, the layers as you want them, and the Camera light on. The presets leave the Camera light as it is.
 
 ## What is not lightmapped
 
@@ -536,29 +653,31 @@ The line under the Lightmaps switch mentions problems of the scene; its tooltip 
 
 | Message (shortened) | What it means | What to do |
 | --- | --- | --- |
-| "No project root above '...': no folder from there upward contains a '.nel' folder." | The editor was started outside a project. | Start it inside the project, or give `--root` or `--graphics`. |
-| "The project root '...' has no graphics folder" | The project has no `graphics` folder. | Check the graphics out into the project, or give `--graphics`. |
+| "'...' is in no project: no folder above it holds a '.nel' folder." | The file lies outside every project. | Open a file of a project's graphics folder, or start the editor with `--root` or `--graphics`. |
+| "'...' is in the project '...' (the folder above it that holds '.nel'), but not in its graphics folder '...'" | The file is in a project but not among its models. | Open a file of the graphics folder. |
+| "'...' is outside the graphics folder '...' that --root or --graphics state for this run" | The command line states another project. | Start the editor without `--root` and `--graphics` to open files of other projects. |
+| "'...' is not a model file: the editor opens max, 3ds, ... files." | The file is no model. | Open a `.max` file or a model. |
 | "'...nel.cfg' does not exist: textures are found by their paths only, not by their names in the texture folders." | The graphics folder has no `nel.cfg`. | Check the graphics folder; without the file, textures stored by name only are not found. |
-| "'...' is outside the graphics folder '...': the editor works in the graphics folder only." | A file or folder outside the graphics folder was given to open. | Open a model of the graphics folder. |
 | "*file* cannot be opened: Loading '...' stopped the probe process (...): the editor does not open it." | The libraries cannot read this file. | Open it in 3ds Max or the modelling tool; save it again from there. |
-| "Loading '...' did not finish within 300 s: the probe was stopped." | The file takes too long to load. | Click the model again to retry. |
+| "Loading '...' did not finish within 300 s: the probe was stopped." | The file takes too long to load. | Open it again to retry. |
 | "'...' cannot be read as a .max file: the .max library finds no scene in it" | The file is not a `.max` file, or it is damaged. | Check the file. |
-| "*n* textures of *m* materials are not found: the view shows the placeholder for them ..." | Textures of the model are not found. | Look at the Material panel of each material: it says what was looked for. |
-| "Texture slot *n*, '*path*': ... not found in '...'" | The file of the slot is not where the material says. | Update the graphics folder, or choose the texture again. |
-| "... is in none of the *n* texture folders" | The material stores only the file name, and none of the texture folders has the file. | Add the texture to a texture folder of `graphics\nel.cfg`, or choose it again. |
-| "... is found as *n* different files" | Several texture folders have different files of that name. | Remove or rename the duplicates, or choose the texture by its path. |
-| "Texture slot *n* has a bitmap without a file." | The slot holds a bitmap with no file. | Choose its texture. |
+| "*n* textures of *m* materials are not found: the view shows placeholders for them, the Material panel lists them. The first: ..." | Textures of the model are not found. | Look at the Material panel of each material: it says what was looked for and what to do. |
+| "Texture *n* of '*material*': '*file*' is not found: ..." | The file of the slot is not where the material says, nor in the texture folders. | Choose the texture again, or add the file to a texture folder. |
+| "'*file*' is found as different files in several texture folders of graphics/nel.cfg." | Several texture folders have different files of that name. | Remove or rename the duplicates, or choose the texture by its path. |
+| "Texture *n* of '*material*' has a bitmap without a file." | The slot holds a bitmap with no file. | Choose its texture. |
 | "... is not inside the graphics folder" | You chose or dropped a texture from outside the graphics folder. | Copy it into the graphics folder and choose it from there. |
-| "the slot holds no texmap: a texmap of another kind is a structural edit" | A `.max` file does not take a new texture map in an empty slot (see [Not yet](#not-yet)). | Put a texture map into the slot in 3ds Max; then its file can be changed here. |
+| "Texture *n* has no map yet. For now a map is added to the slot in 3ds Max ..." | A `.max` file does not take a new texture map in an empty slot. | Put a texture map into the slot in 3ds Max; then its file can be chosen here. |
+| "No node is selected: select nodes in the Scene panel or in the view." | An assignment or a framing without selected nodes. | Select nodes first. |
+| "'*node*' cannot take it: ..." | The node cannot take the material, with the reason. | See [Assigning materials](#assigning-materials). |
 | "*file* changed on disk since it was loaded." | Another program wrote the file. | **Reload**, or **Overwrite**. |
-| "This model cannot be saved: *reason*" (tooltip of Save) | The model is read-only. | See [Read-only materials and models](#read-only-materials-and-models). |
+| "*file* can be written now: it was read-only on disk when it was loaded." | The file was made writable. | **Reload** to edit it. |
+| "This scene cannot be saved: *reason*" (tooltip of Save) | The scene is read-only. | See [Read-only materials and models](#read-only-materials-and-models). |
 | "Nothing was written: *n* change(s) of '...' cannot be written into the file" | Some edits cannot be saved into this `.max` file; the list says which. | Undo those edits, or make them in 3ds Max. |
 | "Saving '...' failed: the saved file does not read back as the document ... The file was put back as it was before the save." | The check after the save found a difference; the file is unchanged. | Report the file and the message. |
 | "'...' was not saved: a model loads in the background, or the lightmap preview reads a scene ..." | Another job holds the build the save needs. | Save again when the status bar says it is done. |
 | "The sidecar '...' is read-only: make it writable (or check it out), then save again." | The sidecar file is read-only. | Make it writable, then save. |
-| "The sidecar '...' has errors (see the messages): the editor does not write over it." | The sidecar cannot be read. | Repair it or move it away, then load the model again with **Revert** or **Reload**. |
+| "The sidecar '...' has errors (see the messages): the editor does not write over it." | The sidecar cannot be read. | Repair it or move it away, then load the model again with **Revert to Saved** or **Reload**. |
 | "The *driver* driver cannot be loaded: ... Choose another driver in View > Driver, or start with --driver." | The 3D driver does not start on this machine. | Choose another driver and start again. |
-| "The other project was not opened: the models of this one have unsaved edits." | You answered Cancel when switching projects. | Save or discard the edits first. |
 | Errors about a cache folder or a cache file | The thumbnail or probe cache in your user profile cannot be written. | Check the rights of the NeL folder of your profile; the editor keeps working without the cache. |
 
 # Driving the editor from a program
@@ -572,11 +691,11 @@ The editor does not do these yet:
 - put a new texture map into an empty slot of a `.max` file, or turn a Bitmap of a `.max` file into a Multi Bitmap or back, unless the file holds a texture map with the same values;
 - make cube maps;
 - add, remove or reorder sub-materials, or switch their slots on and off;
-- create a material, or convert a Standard material (**Convert to NeL Material** stays greyed);
-- rename a material or a texture map;
+- create a material, or convert a Standard material;
+- rename a texture map;
+- assign materials in models of formats other than glTF, or in a glTF of the `.max` converter; take the material away from a glTF primitive;
 - make a value animated or constant, or edit animation keys: the timeline editor;
-- preview lightmaps of models read through assimp, other than the glTF files of the `.max` converter;
-- close a single model.
+- preview lightmaps of models read through assimp, other than the glTF files of the `.max` converter.
 
 # See also
 
