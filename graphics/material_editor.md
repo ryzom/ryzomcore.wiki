@@ -41,7 +41,11 @@ Artists who do not build the code get the editor in the tools package: **redist\
 
 The editor finds the project from the file you open: the project root is the nearest folder above the file that holds a `.nel` folder, and the models of the project lie in its `graphics` folder. When you open a file of another project, the editor switches to that project, with its texture folders. It never creates a `.nel` folder.
 
-A file in no project is refused, and the scene that is open stays: "'...' is in no project: no folder above it holds a '.nel' folder." A file of a project that lies outside its graphics folder is refused as well. For a layout without `.nel`, start the editor with `--root` or `--graphics`: every file of that run must then lie in that graphics folder, and a file elsewhere is refused with "is outside the graphics folder '...' that --root or --graphics state for this run".
+A file in no project is refused, and the scene that is open stays: "'...' is in no project: no folder above it holds a '.nel' folder." The message goes on with the rule and what to do, in the status bar, and on the start page when no scene is open.
+
+![The start page after a file in no project was refused: the file, the whole message with its remedy, and the Open button](/graphics/material_editor_file_in_no_project.png)
+
+Likewise, a file of a project that lies outside its graphics folder is refused. For a layout without `.nel`, start the editor with `--root` or `--graphics`: every file of that run must then lie in that graphics folder, and a file elsewhere is refused with "is outside the graphics folder '...' that --root or --graphics state for this run".
 
 The texture folders of a project are the `DatabaseTextureSearchPaths` of `graphics\nel.cfg`, as for the exporters. Without that file the editor says so once and finds textures only by the paths the materials store. The Select Texture dialog also lists the texture folders of the build workspace (see [The Select Texture dialog](#the-select-texture-dialog)).
 
@@ -82,7 +86,7 @@ The status bar shows passing hints on the left: what opens, what is selected, wh
 
 Open a file with any of these:
 
-- **File > Open...** (Ctrl+O, the toolbar, or **Open...** on the start page). The dialog lists the `.max` files and the models the editor reads. It starts in the folder of the scene, else in the folder you last opened from.
+- **File > Open...** (Ctrl+O, the toolbar, or **Open...** on the start page). The dialog lists the `.max` files and the models the editor reads. It starts in the folder of the scene; else in the folder you last chose a file in; else in the graphics folder of the project in use; else in the graphics folder of the project of the folder the editor was started from (so the tools terminal of the quick start, which is in the project, opens on its graphics folder); else in that folder.
 - **File > Open Recent**, the most recent first; a file that is gone is listed as "(not found)". **Clear Recent Files** empties the list. The start page lists the recent files too.
 - Drop a model file on the window.
 - Name it on the command line.
@@ -151,7 +155,9 @@ The kinds and Meshes Only are kept for the next start. The line at the bottom co
 
 Bones and helpers with nothing that draws under them start folded, so that a character shows its meshes and not its skeleton. Nodes that use the material selected in the Materials panel are shown in bold on an orange background (for a sub-material, the nodes of its Multi/Sub-Object).
 
-Select nodes with a click, Ctrl and Shift as in any list. The right-click menu has **Assign to Selection**, **Remove Material** and **Frame Selection**, then **Hide Selected in the View**, **Show Selected in the View**, **Show All in the View**, **Unfold All** and **Fold Bones and Helpers**.
+Select nodes with a click, Ctrl and Shift as in any list. The right-click menu has **Assign '*material*' to Selection**, **Remove Material** and **Frame Selection**, then **Hide Selected in the View**, **Show Selected in the View**, **Show All in the View**, **Unfold All** and **Fold Bones and Helpers**.
+
+![The right-click menu of the Scene panel on a selected node: Assign 'exterieur' to Selection, Remove Material, Frame Selection, the entries that show and hide nodes in the view, and the folding](/graphics/material_editor_scene_context_menu.png)
 
 # The view
 
@@ -176,9 +182,9 @@ The keys work while the view has the focus: click in it first. The right button 
 
 **Selecting.** A left click on a surface selects its node and makes the material of that face current: for a node with a Multi/Sub-Object, the sub-material of the face. The Scene panel, the Materials panel and the Material panel follow, and the status bar names the node and the material. A click on nothing clears the selection. With **View > Highlight Selection** on, which is the default, the selected nodes glow orange in the view for a moment whenever the selection changes; a material selected in the Materials panel glows the same way.
 
-![The grid in the plane z = 0 under two models](/graphics/material_editor_grid.png)
+![A building standing on the grid in the plane z = 0, the grid fading into the background beyond it](/graphics/material_editor_grid.png)
 
-**The grid.** **View > Grid** (G in the view) draws a grid in the plane z = 0, its step a power of ten that fits the size of the scene, every tenth line and the axes brighter. The choice is kept.
+**The grid.** **View > Grid** (G in the view) draws a grid in the plane z = 0 under the scene, its step a power of ten that fits the size of the scene. Its lines are a little lighter than the background color (darker on a light background), every tenth line and the axes more so, and they fade into the background beyond the scene. The choice is kept.
 
 **Animation.** **Play Animation** (toolbar and View menu) plays the animations the game plays on the model by itself, such as the moving texture of a waterfall. Without such an animation it is greyed with "The model has no animation to play".
 
@@ -264,7 +270,7 @@ Each assignment is one undo step, named after the material and the nodes ("Assig
 | File | What an assignment writes on save |
 | --- | --- |
 | `.max` | The material of the node. A node takes one material; a Multi/Sub-Object gives its faces theirs. Nothing is added to or removed from the scene: a material no node uses any more stays in the sample slots and the scene material library, and a node without a material exports with the exporter's default material. |
-| glTF (`.gltf`, `.glb`) | The material of the primitive, in the glTF file itself (its plain glTF material index), wherever the NeL data is kept. A material assigned to a node goes to each of its primitives; to give one primitive its own, drop on its "Primitive *n*" row, or on its surface in the view. Nodes that show the same mesh take it together, and the undo step names them. |
+| glTF (`.gltf`, `.glb`) | The material of the primitive, in the glTF file itself (its plain glTF material index), wherever the NeL data is kept: with the NeL data in the sidecar, a save writes both files (see [NeL data in a glTF file](#nel-data-in-a-gltf-file)). A material assigned to a node goes to each of its primitives; to give one primitive its own, drop on its "Primitive *n*" row, or on its surface in the view. Nodes that show the same mesh take it together, and the undo step names them. A read-only glTF file refuses the assignment at once: "'*file*' is read-only, and a material assignment is always written into the model file (the material of a primitive is a part of the glTF, wherever its NeL data is kept): make it writable (or check it out) first." |
 | Other formats (OBJ, FBX, ...) | Refused for now: "The materials of the primitives of a model of this format are a part of the model file, which the editor writes only for glTF models: assign the material in the modelling tool and export again." |
 
 Other refusals give their reason in the tooltip or the status bar. Among them: a node that takes no material (a light, a bone, a helper), a node that shows an object of another file (an XRef), a glTF written by the `.max` converter ("assign it in the .max file and convert it again"), taking the material away from a glTF primitive ("Taking the material away from a primitive is not available ... Give it another material."), and a material that no primitive of the glTF uses.
@@ -485,7 +491,7 @@ A material whose NeL data was written by another tool, without the parameters of
 
 ## NeL data in a glTF file
 
-![The Material panel of a glTF model: the NeL data selector on "in file" and the note of what a save writes](/graphics/material_editor_nel_data_selector.png)
+![The Material panel of a glTF model: the NeL data selector on "in file", and the note of what a save writes and where the material assignments go](/graphics/material_editor_nel_data_selector.png)
 
 A glTF model can also keep the NeL data in its own materials. For a model that is not a `.max` file, the Material panel has the selector **NeL data:** at the top, with **in file** and **sidecar**:
 
@@ -493,6 +499,7 @@ A glTF model can also keep the NeL data in its own materials. For a model that i
 - A glTF that holds no NeL data yet takes your last choice; until you choose, that is the sidecar.
 - Switching is one undo step. The note under the selector says what the next save does, for example "Saving moves the NeL data of the materials into the model file and takes it out of the sidecar." A sidecar left with nothing else is removed; one that holds other things keeps them.
 - A save into the file changes only the NeL data of the written materials and the materials of the primitives you assigned. Every other byte of the file stays, the buffers and the binary part of a `.glb` included.
+- The material of a primitive is always written into the glTF file, wherever the NeL data is kept, and the note says so: "Material assignments are always written into the model file '*file*'." While the data is in the sidecar, the tooltip of **Save** names both files ("Saving writes the NeL data of the materials into the sidecar '...' and the material assignments into the model file '...'."), and the "Last save:" lines under the material's name say which files were written, for example "Two files were written: the material assignments into the model file '...' (an assignment always goes into the model file), the NeL data of the materials into the sidecar '...'." A save with assignments and no edited material writes the model file alone.
 
 For models of other formats the selector shows **sidecar**, greyed with the reason.
 
@@ -669,6 +676,7 @@ The line under the Lightmaps switch mentions problems of the scene; its tooltip 
 | "Texture *n* has no map yet. For now a map is added to the slot in 3ds Max ..." | A `.max` file does not take a new texture map in an empty slot. | Put a texture map into the slot in 3ds Max; then its file can be chosen here. |
 | "No node is selected: select nodes in the Scene panel or in the view." | An assignment or a framing without selected nodes. | Select nodes first. |
 | "'*node*' cannot take it: ..." | The node cannot take the material, with the reason. | See [Assigning materials](#assigning-materials). |
+| "'...' is read-only, and a material assignment is always written into the model file ..." | The glTF file is read-only, and an assignment goes into it. | Make the file writable (check it out), then assign again. |
 | "*file* changed on disk since it was loaded." | Another program wrote the file. | **Reload**, or **Overwrite**. |
 | "*file* can be written now: it was read-only on disk when it was loaded." | The file was made writable. | **Reload** to edit it. |
 | "This scene cannot be saved: *reason*" (tooltip of Save) | The scene is read-only. | See [Read-only materials and models](#read-only-materials-and-models). |
