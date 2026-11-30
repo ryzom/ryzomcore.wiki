@@ -188,7 +188,7 @@ The NeL and Ryzom Core tools are built with the rest by **code_configure_rebuild
 
 Run **cmd_tools.bat** from the main project directory to open the tools terminal. Its path has the tools build, the 3rd party libraries and their Qt, and it sets **QT_PLUGIN_PATH** to the plugins of that Qt, so the tools start where they are built, by their name: nothing needs to be copied or configured. **cmd_tools_debug.bat** does the same with the Debug build.
 
-To edit the NeL materials of the models in the graphics folder, type `nl_material_editor` in the tools terminal. The **NeL Material Editor** opens without a scene: open a `.max` file or another model with **File > Open**. It finds the project from the file it opens, by going up to the nearest folder that holds **.nel**, so it works the same below **R:\\**, and a file of another project switches it to that project. How to use it is on [NeL Material Editor](/graphics/material_editor).
+To edit the NeL materials of the models in the graphics folder, type `nl_material_editor` in the tools terminal. The **NeL Material Editor** opens without a scene: open a `.max` file or another model with **File > Open**, which starts in the graphics folder of the project, as the tools terminal is in the project. It finds the project from the file it opens, by going up to the nearest folder that holds **.nel**, so it works the same below **R:\\**, and a file of another project switches it to that project. How to use it is on [NeL Material Editor](/graphics/material_editor).
 
 * Give it a file to open, as a path from where you are or as **R:\\graphics\\...**.
 * `--root <folder>` or `--graphics <folder>` states the project for the whole run, for a layout without **.nel**.
