@@ -142,7 +142,12 @@ When the window gets the focus back and when a scene opens, the editor checks wh
 ![The bar of a file changed on disk, with Reload and Overwrite](/graphics/material_editor_disk_changed.png)
 
 - **Reload** loads the file again. The edits made here are dropped.
-- **Overwrite** saves the edits made here over the file on disk. A `.max` file gets the edits applied to the file as it was loaded, so what the other program wrote is lost. Without a `<file>.max.bak`, or with one that is not a complete file, the version on disk is copied to the `.bak` first; while a complete `.bak` holds an older version, the version on disk is replaced without a copy, so copy the file yourself first to keep it. Overwrite is greyed when there are no edits.
+- **Overwrite** saves the edits made here over the file on disk. A `.max` file gets the edits applied to the file as it was loaded, so what the other program wrote is lost. What becomes of the version on disk depends on the backup, and the tooltip of **Overwrite** says which:
+  - without a `.bak`: "The version on disk now is copied to the backup '*file*.max.bak' before it is replaced."
+  - with a `.bak` that is not a complete file: "The backup '*file*.max.bak' is not a complete file: the version on disk now is copied there before it is replaced."
+  - with a complete `.bak`, which holds an older version and is kept: "The version on disk now is replaced without a copy: the backup '*file*.max.bak' (*date*) holds an older version of the file and is kept as it is. Copy the file first to keep the version on disk now." The bar says this one too, under its first line. Copy the file yourself before you press **Overwrite** if you want to keep that version.
+
+  Overwrite is greyed when there are no edits.
 
 A Save in this state is refused with the same choice. A glTF model whose NeL data is kept in the file itself is not overwritten this way: reload it, then edit again.
 
@@ -422,7 +427,7 @@ When an edit is refused, the control goes back to the stored value, the reason p
 - The names of NeL Materials and Multi/Sub-Objects.
 - The material of each node you assigned one to.
 - In the texture slots: **Enabled**, **EnvMap**, and clearing a slot. For a texture map that only this slot uses: the bitmap file, the eight files of a Multi Bitmap (ASCII names only), the placement (offset, tiling, angles, **U Tile** and **V Tile**, map channel) and the crop with its Apply switch.
-- The Standard material inside each NeL Material, which 3ds Max shows in its viewports and sample slots, is kept in step: two-sided, opacity, ambient, diffuse, specular, level, glossiness, self-illumination, and its maps, as the NeL Material script keeps them: the diffuse and ambient maps show texture slot 1 and the specular map slot 2, with their **Enabled** switches.
+- The Standard material inside each NeL Material, which 3ds Max shows in its viewports and sample slots, is kept in step: two-sided, opacity, ambient, diffuse, specular, level, glossiness, self-illumination, and its maps, as the NeL Material script keeps them: the diffuse and ambient maps show texture slot 1 and the specular map slot 2, with their **Enabled** switches. The commonest edit, a new texture file in a slot, changes the texture map the slot holds, which the Standard material shows already: nothing changes in the Standard material, and the save gives no note.
 
 Everything else in the file stays as it was: the objects, their geometry and modifiers, the node properties, the other materials, and the animation apart from the values you edited. Nothing is added to or removed from the scene. The file keeps the 3ds Max version it was saved in.
 
@@ -463,6 +468,7 @@ What a save did that you may want to check is listed under the material's name a
 - a value driven by a controller, whose animation changed around frame 0;
 - a value of the Standard material inside a NeL Material that is animated or shared and so was not kept in step: 3ds Max shows the old value there, and the export reads the NeL values;
 - a Standard material under a NeL Material whose maps did not follow its texture slots before, which older versions of the script did not keep: "... the Standard material under the NeL Material now shows texture slot 1 in its diffuse and ambient maps, as 3ds Max does when the material's rollout is opened; the maps it showed before stay in the file". 3ds Max does the same when the rollout of that material is opened;
+- a map of that Standard material that followed its texture slot, and that the save could not keep in step with the slot you changed (a Standard material shared with another material, for example): "... the Standard material under the NeL Material no longer matches texture slot 1 in its diffuse map; 3ds Max brings it in line when the material's rollout is opened". A map that did not follow its slot before gets no note;
 - after an assignment, the scene material library, which the editor does not change: "material '...': the material is on the node; the scene's material library was not changed (it does not list this material)", or "material '...': it is on no node now; the scene's material library was not changed and still lists it, so the file keeps it";
 - what the backup holds: "The backup '...' holds the file as it was before this save.", "The backup '...' (...) was kept as it was: it holds the file as it was before an earlier save.", or after an **Overwrite**, "... it holds an older version of the file. The version another program had written, which this save replaced, has no copy." A `.bak` that was not a complete file: "The backup '...' was not a complete file: it holds the file as it was before this save now."
 
@@ -678,7 +684,7 @@ To see a lightmapped interior as a player sees it at night: Lightmaps on, the la
 - Objects with several levels of detail keep their Normal stand-in.
 - Objects with no face of a LightMap material, or whose lightmap UVs are missing or out of range, are drawn without lightmaps: black but for the Camera light, as in the game.
 - Skinned meshes are never lightmapped.
-- An object whose calculation fails keeps its Normal stand-in, and the line under the switch counts it ("... *n* failed"); the other objects are lit.
+- An object whose calculation fails keeps its Normal stand-in, and the line under the switch counts it ("... *n* failed"); the other objects are lit. The tooltip of that line lists each object that failed with its reason ("Receivers that failed:"), and its link **Show them** lists them in the panel (**Hide them** folds the list). While Lightmaps is on, the Scene panel marks the nodes of those objects with the red light, and their tooltip says "Its lightmaps failed: ...".
 
 The line under the Lightmaps switch mentions problems of the scene; its tooltip lists them.
 
@@ -716,6 +722,8 @@ The line under the Lightmaps switch mentions problems of the scene; its tooltip 
 | "'*node*' cannot take it: ..." | The node cannot take the material, with the reason. | See [Assigning materials](#assigning-materials). |
 | "'...' is read-only, and a material assignment is always written into the model file ..." | The glTF file is read-only, and an assignment goes into it. | Make the file writable (check it out), then assign again. |
 | "*file* changed on disk since it was loaded." | Another program wrote the file. | **Reload**, or **Overwrite**. |
+| "The version on disk now is replaced without a copy: the backup '...' (...) holds an older version of the file and is kept as it is. Copy the file first to keep the version on disk now." (on the bar and in the tooltip of Overwrite) | An **Overwrite** would replace what the other program wrote, and the complete `.bak` keeps an older version. | Copy the file first if you want to keep that version, then **Overwrite**; or **Reload**. |
+| "The version on disk now is copied to the backup '...' before it is replaced.", "The backup '...' is not a complete file: the version on disk now is copied there before it is replaced." (tooltip of Overwrite) | An **Overwrite** copies what the other program wrote to the `.bak` first. | Nothing; the `.bak` holds that version afterwards. |
 | "*file* can be written now: it was read-only on disk when it was loaded." | The file was made writable. | **Reload** to edit it. |
 | "This scene cannot be saved: *reason*" (tooltip of Save) | The scene is read-only. | See [Read-only materials and models](#read-only-materials-and-models). |
 | "Nothing was written: *n* change(s) of '...' cannot be written into the file" | Some edits cannot be saved into this `.max` file; the list says which. | Undo those edits, or make them in 3ds Max. |
