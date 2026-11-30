@@ -44,7 +44,7 @@ Some people converted the assets to [iqm](https://bitbucket.org/ccxvii/ryzom-ass
 <!-- Todo: Link to NeL 3D tool documentation -->
 
 ## NeL Material Editor
-* [NeL Material Editor](material_editor): edit the NeL materials of .max files and other models of the graphics folder without 3ds Max, and preview them with the lights and lightmaps of the game
+* [NeL Material Editor](material_editor): open a .max file or another model of the graphics folder without 3ds Max, assign materials to its nodes, edit its NeL materials, and preview them with the lights and lightmaps of the game
 
 ## NeL Object Viewer
 * [Basic operation of Object Viewer](object_viewer)
