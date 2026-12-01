@@ -136,7 +136,11 @@ Everything opening a scene says, its errors, warnings and notes, is listed in th
 
 ![The line of the status bar after a load with warnings: a click on it opens the Messages tab](/graphics/material_editor_status_messages.png)
 
-The **Log** tab shows the editor's log. Every message of a load is written there too, as "Load of *file*, *level* (*what it is about*): *text*", and so into the log file.
+The **Log** tab is the editor's console. It shows the log of the editor since the window opened, each line with its time, in the color of its level; it keeps the last 5000 lines, and the log file has every line. Every message of a load is written there too, as "Load of *file*, *level* (*what it is about*): *text*".
+
+Below the log is a command line. Type a command of the editor there and press Enter: the line and what the command answers appear in the log. `help` lists the commands and `help` followed by a name says what one does; while you type a name, the first command that fits is shown in grey with its help, **Tab** takes it and **Shift+Tab** goes to the next one; **Up** and **Down** bring back the commands you entered. A right click on the log copies, clears it (**Clear**), and switches **Wrap Lines**, **Show Times** and **Show Where Each Line Was Logged**.
+
+Most of these commands are for looking: they show a value or filter what the log shows. A few change how the editor runs until you undo them: a filter on the log (`resetFilters` removes them all) also hides lines from the log file, and `sleep` holds the whole window for the seconds you give it.
 
 ## What the editor tells you about a scene
 
