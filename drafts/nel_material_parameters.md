@@ -195,7 +195,7 @@ Notes on the table:
 - The label of `iRgbArg1Operand_N` is "Oper1 Operand" in slot 1 and "Oper1" in the others.
 - The script's NeL Slot 4 rollout shows the Arg1 values in its Arg2 drop-downs and writes them to the Arg2 parameters when a control changes. The editor's Arg2 controls edit the Arg2 parameters (see Differences between the script and the editor).
 - The combiner of all four stages is built whenever the shader is Normal, enabled or not; a stage is active at run time only when it has a texture. At stage 0 `Previous` is the same as `Diffuse`.
-- The alpha arguments accept only the operands Alpha and Inverse Alpha. NeL stops on RGB and Inverse RGB there; the editor refuses such a value before building.
+- The alpha arguments accept only the operands Alpha and Inverse Alpha. NeL stops on RGB and Inverse RGB there; the editor refuses such a value before building. A material whose stored values NeL would stop on (such a value, or an item outside the list of a drop-down) is built by the editor as the default material and marked with the value and the remedy, where the exporters stop.
 
 # Drop-down lists
 
@@ -493,6 +493,7 @@ How the tools handle it:
 - A file keeps its material's script version on save. The parameters of version 15 are editable only in version 15 materials. A new material is version 15.
 - The script version is the `version` key of the `nel_material_script` object, in the sidecar entry or in the extras of a material of a glTF model, 14 or 15. For a version 14 material the object still lists every catalogue parameter; the five version 15 parameters carry their defaults and are not editable.
 - The exporters read the parameters by these ids. The editor's `.max` writer finds each parameter by its name in the definition of the script that the file stores in its configuration stream (the stream lists every block and parameter name in order for the scripted class), and checks that this definition gives the blocks and the ids the catalogue gives for the material's script version: a material whose stored definition disagrees is not edited, and the reason says where.
+- The extraction checks the blocks of each NeL Material against that definition too, wherever the definitions of the file are loaded: in the editor, in the headless shape exporter and in the glTF converter. A material whose stored blocks do not match it (a block missing, which a reading by position would decode into other values than 3ds Max shows) is not read. The editor marks it, shows no values and draws the default material in its place, with the remedy: open the file in 3ds Max and save it. The exporters write nothing of a node with such a material, nor of a LOD of it, name the node, the material and the remedy in an error line, write everything else, and end with exit code 1.
 
 # See also
 
