@@ -199,7 +199,7 @@ To edit the NeL materials of the models in the graphics folder, type `nl_materia
 
 To check the tools build and its terminal, run `"%RC_PYTHON3_DIR%\python" "%RC_CODE_DIR%\tool\quick_start\check_tools.py"` from the tools terminal, and again with `--debug` for the Debug build and **cmd_tools_debug.bat**. It checks that the tools are configured with one Qt, the one the configuration chooses, and build the NeL Material Editor with it, and that the terminal finds every module the Qt tools load (the libraries of that Qt and its plugins, the NeL drivers of the editor), without starting them. A program or a plugin folder of another Qt is reported.
 
-For artists, **redist\\nel_tools_win_x64.bat** (which **redist\\all.bat** runs) puts the tools, the NeL Material Editor among them, with the runtime of the Qt they are built with and their drivers into **redist\\nel_tools_win_x64**. It stops with an error, and leaves the previous package as it was, when the tools were built with another Qt than the configuration now chooses.
+For artists, **redist\\nel_tools_win_x64.bat** (which **redist\\all.bat** runs) puts the tools, the NeL Material Editor among them with the export tools it runs for **File > Export Scene** and **Save As glTF**, with the runtime of the Qt they are built with and their drivers into **redist\\nel_tools_win_x64**. It stops with an error, and leaves the previous package as it was, when the tools were built with another Qt than the configuration now chooses.
 
 ## Reset the development shard
 
