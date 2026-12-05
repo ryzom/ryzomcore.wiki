@@ -168,7 +168,8 @@ run_command  { "dashboard": "Mainland", "process": "ais_zorai", "command": "list
 The filter of `listBots`, `displayBots`, `listGroups`, `displayGroups` and the other list, display and spawn commands of
 an AI service is a wildcard matched against the whole id, entity id, alias or name, so a part of a name needs stars:
 `listBots *hawker*` finds `fyros_hawker_f3$fct_hawker$`, `listBots hawker` finds nothing. Bot names carry a `$fct_...$`
-suffix. A command that matches nothing prints nothing, so an empty answer means no match, not lost output.
+suffix. A command that matches nothing says so (`listBots: nothing matches 'hawker' ...`); the help of each
+command (list_commands) names what its filter is matched against.
 `displayBots <filter>` gives a bot's position, state and profile.
 
 ## Choosing the sheet
