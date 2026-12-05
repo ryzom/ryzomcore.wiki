@@ -165,6 +165,12 @@ run_command  { "dashboard": "Mainland", "process": "ais_zorai", "command": "list
 -> AIS_138:i2:m1:g0:b0 NPC bot 'Vince the Ninja Yubo'
 ```
 
+The filter of `listBots`, `displayBots`, `listGroups`, `displayGroups` and the other list, display and spawn commands of
+an AI service is a wildcard matched against the whole id, entity id, alias or name, so a part of a name needs stars:
+`listBots *hawker*` finds `fyros_hawker_f3$fct_hawker$`, `listBots hawker` finds nothing. Bot names carry a `$fct_...$`
+suffix. A command that matches nothing prints nothing, so an empty answer means no match, not lost output.
+`displayBots <filter>` gives a bot's position, state and profile.
+
 ## Choosing the sheet
 
 - The names of the creatures are in `leveldesign/translation/translated/creature_words_en.txt`: the second column is the sheet code, the third the name (`chdlb4  Sprightly Yubo`).
