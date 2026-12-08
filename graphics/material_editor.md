@@ -1,8 +1,8 @@
 ---
 title: NeL Material Editor
-description: Artists' guide to the NeL Material Editor: opening a .max file, a landscape zone or another model of a project, its scene and its materials, assigning materials to nodes, editing the NeL materials and the Standard materials with the lights and lightmaps of the game, the NeL properties and the names of the nodes, the view filter and the navigation cube, checking the mapping in the view modes, the panoply colors, saving and exporting
+description: Artists' guide to the NeL Material Editor: opening a .max file, a landscape zone or another model of a project, its scene and its materials, assigning materials to nodes, editing the NeL materials and the Standard materials with the lights and lightmaps of the game, the placement of their maps in the export, the NeL properties and the names of the nodes, the view filter and the navigation cube, checking the mapping in the view modes, the panoply colors, saving and exporting
 published: true
-date: 2026-12-08T00:00:00.000Z
+date: 2026-12-09T00:00:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2026-11-30T00:00:00.000Z
@@ -152,6 +152,7 @@ Some parts of a `.max` file are shown, or exported, otherwise than 3ds Max shows
 | --- | --- | --- |
 | A value of a NeL Material that the game would stop on, such as an item outside the list of its drop-down. | A red line in the Material panel: "... is *value*, outside its list (1 to *n*): choose one of the items of "*label*"", and "The view shows the default material in its place until the value is corrected." | Choose an item of that drop-down. |
 | A texture slot that holds a map the editor does not read, such as a Reflect/Refract cube map or a Mix map. | A line in the Material panel: "Texture slot *n* holds a Reflect/Refract cube map, which the editor does not read: the view shows no texture for this slot." A Mix map gives no texture in the game either: "Put a Bitmap or a NeL Multi Bitmap in the slot in 3ds Max." | Put a Bitmap or a NeL Multi Bitmap in the slot in 3ds Max, to see its texture here. |
+| The placement of a map that does not reach the game as the file has it: a setting of its coordinates the export leaves out (a mirror, an Environ mapping, real-world scale, ...), an animated coordinate in a material that does not export its texture matrix, a controller the export does not read, or a texture on the map channel of an earlier texture with another placement or crop. | The tooltip of the placement rows of the slot, and for a NeL Material, but for a shared map channel, a line in the Material panel: information where the export does what the NeL plug-in of 3ds Max does, a warning otherwise (see [The placement of a map](#the-placement-of-a-map)). | Nothing, for information. Otherwise what the line says: **Export texture matrix**, with **Export animated materials** on the node, for an animation, a map channel of its own for the texture, the setting changed in 3ds Max. |
 | A Water material whose water switch is animated in the file. | A line in the Material panel: "The shader type is Water, but its water switch (bWater) is driven by a controller, which the export does not read: ...". The node exports as an ordinary mesh, and the view shows it so. | Make the switch constant in 3ds Max. |
 | A file last saved by a version of 3ds Max other than 3ds Max 9 and 3ds Max 2010. | A warning in the Messages tab: "This file was last saved by a version of 3ds Max the editor does not support (Scene version 0x...). It is read the way a file of 3ds Max 9 or 3ds Max 2010 is read: what its version stores in another way is shown wrongly or not at all, ...". Its materials are read-only (see [Read-only materials and models](#read-only-materials-and-models)). | Compare the scene with what 3ds Max shows before relying on it; save the file from 3ds Max 9 or 2010 to edit it here. |
 | A node with a modifier or a spline the editor does not evaluate (an Edit Spline modifier, a Circle spline, the targets of a Morpher), or a map channel of an Editable Poly that cannot be read. | The tooltip of the node in the Scene panel: "built without its Edit Spline modifier, which the editor does not evaluate ...", and a warning in the Messages tab: "Node '...': the view shows its shape without its Edit Spline modifier, which the editor does not evaluate; ...". The view shows the shape without it, as the export of the tools writes it; 3ds Max, and an export from 3ds Max, show it with it. | Collapse the modifier into the mesh in 3ds Max when the shape must be the same everywhere. |
@@ -270,7 +271,7 @@ The keys work while the view has the focus: click in it first. The right button 
 
 **Texture sets.** The **Texture set** selector, 1 to 8, switches every Multi Bitmap in the view to that set, as the game switches the seasons of vegetation: set 1 shows the file of **ID 1** of the **Additionnal bitmaps** rollout, set 2 the file of ID 2, and so on; a set without a file shows ID 1, as in the game.
 
-**Water.** The view builds the water shape from the material as you edit it: its maps, the bump and displace scales and speeds, the height factor and the pool. For the reflections, see Previewing on [Creating Water Surfaces](/landscape/water_create).
+**Water.** The view builds the water shape from the material as you edit it: its maps, the bump and displace scales and speeds, the height factor and the pool. The export of the tools gives the color map of a water shape (texture slot 7, ColorAlpha) no mapping of its own: the shape keeps the default mapping of its color map, where the NeL plug-in of 3ds Max maps it as the UVs of the mesh, the crop and the placement of the map give it. The view shows the color map with the default mapping too. For the reflections, see Previewing on [Creating Water Surfaces](/landscape/water_create).
 
 The view draws every model at its finest level of detail, at any distance (the distance beyond which the game skips a model is not applied, so a village framed from afar shows all of it), and a skinned mesh in the pose it was skinned in, without its skeleton. It takes the size of its place at once, when the window or a splitter changes size and when the Multi/Sub-Object panel under it appears or goes. **View > Background Color...** sets the color behind the scene; the lights are under [Lighting the view](#lighting-the-view).
 
@@ -404,7 +405,7 @@ The drop-down is greyed when the scene has no texture a panoply takes, and its t
 
 # The Materials panel
 
-The Materials panel shows every material of the file, as sample slots: a sphere drawn by NeL with the material, under a light of its own, with the name under it. A water material shows its day environment map. The line at the top has **Assign to Selection**, **Remove Material** and the count of materials.
+The Materials panel shows every material of the file, as sample slots: a sphere drawn by NeL with the material, under a light of its own, with the name under it. A water material shows its day environment map. The sample of a NeL Material, and of a Standard material edited in place, shows its maps as the objects of the file show them, with what their meshes carry in their UVs: in a `.max` file, the crop of each map and, where the material does not export its texture matrix, its placement (see [The placement of a map](#the-placement-of-a-map)); in a glTF saved from a `.max` file, the same as the conversion baked it (the crop alone in a glTF of an older layout, see [glTF files saved from a .max file](#gltf-files-saved-from-a-max-file)). The meshes of any other model have the UVs of the model file, and its samples show the materials as they are. The line at the top has **Assign to Selection**, **Remove Material** and the count of materials.
 
 ![The Materials panel: plain materials of the nodes, and the group of a Multi/Sub-Object with its sub-materials, each with the ID of its slot](/graphics/material_editor_materials_groups.png)
 
@@ -423,7 +424,7 @@ The marks on a slot:
 | --- | --- |
 | Three small stacked squares, top right | A Multi/Sub-Object. |
 | An orange number, top left | The ID of the slot of a sub-material in its Multi/Sub-Object. |
-| A red circle with "!", bottom left | The material has a problem, such as a texture not found (the view shows its magenta checks), or its sample cannot be drawn. The tooltip says what. |
+| A red circle with "!", bottom left | The material has a problem, such as a texture not found (the view shows its magenta checks), or its sample cannot be drawn. The tooltip says what. Information alone gives no mark, such as a setting of a placement that the export leaves out as the NeL plug-in of 3ds Max does. |
 | An orange triangle, bottom right | The material cannot be edited; the Material panel says why. |
 | A dimmed sample and name | A slot of a Multi/Sub-Object that is switched off. |
 | A dashed circle with three dots | The sample is still being drawn. |
@@ -529,7 +530,7 @@ Controls are greyed by the same rules as in 3ds Max, for example **Blend Source*
 - Click to choose a file in the Select Texture dialog. For a Multi Bitmap, the click opens its **Additionnal bitmaps** rollout instead.
 - Drop one texture file (`.tga`, `.png`, `.dds`, `.jpg` or `.jpeg`) from the file manager onto the button.
 - Right click for **Clear**, **Copy** (the path of the file), **Paste** (a path from the clipboard), **Show in Folder**, and **Bitmap** or **Multi Bitmap** to change the kind of texture map.
-- The triangle at the left of the button opens the placement of the slot under it: **Offset**, **Tiling** and **Angle** for U and V, the W angle, **U Tile** and **V Tile**, **Map Channel**, and **Crop** with its U, V, W and H. The angles are in degrees.
+- The triangle at the left of the button opens the placement of the slot under it: **Offset**, **Tiling** and **Angle** for U and V, the W angle, **U Tile** and **V Tile**, **Map Channel**, and **Crop** with its U, V, W and H. The angles are in degrees. What the export makes of the placement is under [The placement of a map](#the-placement-of-a-map).
 
 ![The right-click menu of a map button](/graphics/material_editor_map_button_menu.png)
 
@@ -588,7 +589,35 @@ In a `.max` file, a parameter can be driven by an animation controller instead o
 
 The save lists what it did as a note (see [Notes after a save](#notes-after-a-save)). A parameter driven by another kind of controller is greyed: the exporter does not read it, so an edit would not reach the game.
 
-The texture placement of a slot can be animated too (offset, tiling and W angle with keys, as for a waterfall). Its spinners are greyed with "... is animated in the file (*n* keys): View > Play Animation plays it; its keys cannot be edited here."
+The texture placement of a slot can be animated too (offset, tiling and W angle with keys, as for a waterfall). Its spinners are greyed with "... is animated in the file (*n* keys): View > Play Animation plays it; its keys cannot be edited here." The export takes such a coordinate at frame 0 (see [The placement of a map](#the-placement-of-a-map)). In a material that does not export its texture matrix, that value is baked into the UVs of the mesh and the texture does not move in the game: the tooltip of the spinners says so after the reason, and the Material panel of a NeL Material has a warning (see [The placement of a map](#the-placement-of-a-map)).
+
+## The placement of a map
+
+The placement of a texture slot, its offset, tiling and angles, goes into the shapes in one of two ways, as the NeL plug-in of 3ds Max exports it:
+
+- With **Export texture matrix** on, it is the texture matrix of the stage, which the game applies to the texture; an animation of the placement moves it on a node with **Export animated materials**, in the **Animation** rollout of the Node page (the shape process writes the animation of a node with **Allow automatic animation**). The UVs of the mesh carry the crop alone.
+- Otherwise, in every Standard material and in a NeL Material with **Export texture matrix** off, the export bakes it into the UVs of the mesh, and the crop after it. A placement at its defaults leaves the coordinates of the map channel as the file stores them, before the crop.
+
+In a `.max` file, an edit of the offset, the tiling or an angle of a map whose placement is in the UVs builds the shapes that show the material again, as an edit of the crop does, and so does switching **Export texture matrix**: the view shows the map as the shapes of the export have it, and its sample shows it the same way (see [The Materials panel](#the-materials-panel)). In other models the placement in the UVs is part of the mesh (see [Parameters that are part of the mesh](#parameters-that-are-part-of-the-mesh)).
+
+Every map of a mesh is exported with its placement, including a map that a texture slot of a NeL Material holds alone, which the Standard material under the NeL Material does not show. The NeL plug-in of 3ds Max exports it too; shapes of the game data that were exported from 3ds Max can lack the placement of such a map, and differ there from the shapes the export tools write. The color map of a water shape is the exception: see Water under [The view](#the-view).
+
+A coordinate driven by a Linear Float or Bezier Float controller is taken at frame 0: between two keys, at the value between them for a Linear Float controller and at the earlier key for a Bezier Float one (see [Values animated in the file](#values-animated-in-the-file)). A coordinate driven by another controller has its default: 0 for an offset or an angle, 1 for a tiling.
+
+**What does not reach the game as the file has it.** Where the export does not give a map the placement its rows show, the tooltip of those rows (the offsets, tilings and angles, and the map channel) says so after their own text, for a texture slot of a NeL Material and for the Diffuse map of a Standard material. The Material panel of a NeL Material lists the same under its name, as information or as a warning, except a shared map channel, which only the rows say:
+
+| In the file | What the export does | In the Material panel |
+| --- | --- | --- |
+| A mirror, an Environ mapping with its UVW axes, or a Texture mapping other than the map channel (planar from object XYZ or world XYZ, the vertex color channel) | Puts the map on its map channel with its offset, tiling and angles alone, as the NeL plug-in of 3ds Max does: a mirrored map is not mirrored. | Information: there is nothing to put right, and the material gets no mark in the Materials panel. |
+| Real-world scale, or UVW axes other than UV on a Texture map | Leaves it out. The NeL plug-in of 3ds Max puts it into the UVs, so its shapes differ. | A warning. |
+| Noise, **Show Map on Back** off, or a bit of the placement that no setting is known to set | Leaves it out. What the NeL plug-in of 3ds Max makes of it is not known. | A warning. |
+| An animated coordinate, in a material that does not export its texture matrix | Bakes its value at frame 0 into the UVs: the animation is not exported. | A warning. |
+| A coordinate driven by a controller the export does not read: any but a Linear Float or Bezier Float controller | Uses its default. | A warning. |
+| A texture on the map channel of an earlier texture of the material, with another placement or crop | The object stores the coordinates of that map channel once, placed as the earlier texture: the placement and crop of this one are not exported. An object whose other materials use the two textures on different map channels stores both, and the placement is exported there. | Nothing: the tooltip of the rows says it. |
+
+The lines of the Material panel name the slot and the map, for example the information "texture slot 1 '*map*' (*file*): its placement stores UVW axes WU, Environ mapping (screen), which is not exported, as in the shapes written by the reference exporter plugin: in the texture coordinates of the mesh the map is on its map channel with its offset, its tiling and its angles alone (offset 0 0, tiling 1 1, angles 0 0 0)", or the warning "texture slot 1 '*map*' (*file*): V offset (Bezier Float, 0.25 at frame 0) is animated in the file and the material does not export its texture matrix: the value at frame 0 is baked into the texture coordinates of the mesh, the animation is not exported". The tooltip of the rows says it in its own words, for example "The file sets UVW axes WU, Environ mapping (screen) for this map, which is not exported: the texture is exported on its map channel with its offset, tiling and angles alone, as the 3ds Max plugin exports it.", or for a shared map channel "The placement and crop of this texture are not exported: it uses map channel 1, as Texture 1 before it does, so the object stores those texture coordinates once, placed as Texture 1. Give this texture a map channel of its own, or turn on Export texture matrix. ..."
+
+The export tools say the same once per map and file, with the file, the material, the texture slot (or the Diffuse map of a Standard material) and the map: information as a `NOTE:` line, the rest as `WARNING:` lines, the shared map channel with the first node it concerns: "WARNING: material '...' in ..., on node '...': texture slot 2 '...' (...): it has the map channel of an earlier texture (map channel 1), so the mesh stores those texture coordinates once, with the placement and crop of that texture; its own placement (...) and crop are not exported. ...". **Export Scene** lists the warnings among what the tools said, in amber, and leaves the notes out of its result window (see [Exporting the scene](#exporting-the-scene)).
 
 ## Greyed controls
 
@@ -614,7 +643,7 @@ What the export does with them (the first three as the tooltips of the switches 
 - The Diffuse map, switched on, is the texture of the material when it is a Bitmap or a NeL Multi Bitmap.
 - An Opacity map, switched on, makes the export alpha test the material when its Diffuse map is the texture; the alpha tested is that of the diffuse texture. An opacity below 99 alpha tests it too. The Opacity map itself is not exported.
 - A Specular map, switched on, gives the material the Specular shader. The Specular map itself is not exported.
-- The export of a Standard material writes no texture matrix, and takes the crop of the Diffuse map into the UVs of the mesh but not its offset, tiling and angles: an edit of these is saved into the file, but neither the view nor the shapes of the build show it.
+- The export of a Standard material writes no texture matrix: it bakes the placement of the Diffuse map, its offset, tiling and angles, and its crop into the UVs of the mesh, as the NeL plug-in of 3ds Max does. An edit of them builds the shapes that show the material again, and the view shows it as the export writes it (see [The placement of a map](#the-placement-of-a-map)).
 
 Each edit is an undo step, and the view, the sample and the shapes show the material as the export builds it. A save writes the values, the switches, the Diffuse map and the name into the Standard material, and reads them back; the file keeps a plain Standard material.
 
@@ -848,7 +877,7 @@ A sidecar is written with its numbers at the precision of a float, the precision
 
 A material that has no NeL data yet starts as a new NeL Material with the colors, the opacity, the two-sided setting and the diffuse texture of the model's material. Its Material panel says so: "No NeL data: a new NeL Material with the colors, the opacity and the diffuse texture of the model's material. Saving an edit writes its NeL data." Until you edit and save it, the build converts the model's own material, which can look different from the view.
 
-A material whose NeL data was written by another tool, without the parameters of the rollouts, is imported from what that data determines, and the panel lists what it could not determine. Saving an edit writes the full data.
+A material whose NeL data was written by another tool, without the parameters of the rollouts, is imported from what that data determines, and the panel lists what it could not determine. Saving an edit writes the full data. The placement of a slot is read from the texture matrix of its stage, where the material has one. A matrix that has no inverse, for example with a tiling of 0, gives no offset, and the panel says so: "Texture 1 placement: the stored texture matrix has no inverse (its U tiling is 0): its offset and W angle cannot be read from it and are shown as 0, so the material built from these values has another texture matrix".
 
 ## NeL data in a glTF file
 
@@ -878,19 +907,21 @@ Every node of the `.max` file is a node of the glTF, with its name, its place in
 
 What you edit in such a glTF is its materials, but for those of its lightmapped objects, and the NeL properties of its nodes, with what its export does not follow said on the Node page. Its lights, PACS primitives, particle systems, flares, water surfaces and remanences, the names of its nodes, its assignments and its animation keys are changed in the `.max` file, which is then saved as glTF again.
 
+The conversion bakes the placement and the crop of the maps into the UVs of the meshes where the material does not export its texture matrix, as the shape export does (see [The placement of a map](#the-placement-of-a-map)). A glTF that an earlier version of the tools saved from a `.max` file has an older layout of its NeL data, whose UVs carry the crop of the maps but not their placement, and nothing in it says which maps had one. The editor and the build use such a file as it is: a placed map of a material that does not export its texture matrix shows and exports without its placement. The Messages tab warns of it, as the shape process does: "The model '...' has the layout 3 of the NeL data, from before the placement of a map (its offset, tiling and angles) went into the texture coordinates of a mesh (the layout 4): a placed map of a material that does not export its texture matrix is unplaced in what is built from this file, and the file does not say whether it has such a map. Convert the .max file to glTF again". Save the `.max` file as glTF again to have the placements.
+
 ## Parameters that are part of the mesh
 
-For a model other than a `.max` file, the build makes the mesh from the model file, not from the NeL data. The parameters that are baked into the mesh are greyed:
+For a model other than a `.max` file, the build makes the mesh from the model file, not from the NeL data. The parameters that are part of the mesh are greyed:
 
 | Parameter | Why |
 | --- | --- |
 | **Map Channel** of a slot | It chooses the UVs of the mesh the stage reads. |
-| **Crop** of a slot | It is baked into the UVs. |
-| Offset, tiling and angles of a slot, when **Export texture matrix** is off | They are baked into the UVs. |
+| **Crop** of a slot | In a glTF saved from a `.max` file, it is baked into the UVs. Another model has the UVs of its file: the export applies no crop to them. |
+| Offset, tiling and angles of a slot, when **Export texture matrix** is off | In a glTF saved from a `.max` file, they are baked into the UVs, but in a glTF of an older layout (see [glTF files saved from a .max file](#gltf-files-saved-from-a-max-file)). Another model has the UVs of its file: without a texture matrix the export applies no placement to them. |
 | **Color Vertex** | It is decided when the mesh is built. |
 | **Alpha Vertex**, **Alpha Vertex Channel** | They are baked into the vertices. |
 | **Lightmap Texture Channel** | It chooses the UVs the lightmap reads. |
-| **Export texture matrix**, in a glTF saved from a `.max` file | It decided whether the placements were baked into the UVs when the glTF was saved. |
+| **Export texture matrix**, in a glTF saved from a `.max` file | When the glTF was saved, it decided whether the placements went into the texture matrix or into the UVs; in a glTF of an older layout, into the texture matrix or nowhere. |
 
 The tooltip ends with what to do: "This is part of the mesh, which the export builds from the model file and not from its NeL data: change it in the modelling tool and export again." For a glTF saved from a `.max` file: "This is part of the mesh stored in this glTF when it was saved from its .max file: change it in the .max file and save it as glTF again." Turning **Export texture matrix** off while a slot has an offset, tiling or angle other than the default is refused for the same reason: set the placement back first.
 
@@ -1166,6 +1197,10 @@ The preview is the file alone, and the status line says what it leaves out: "Thi
 | "Texture *n* of '*material*' has a bitmap without a file." | The slot holds a bitmap with no file. | Choose its texture. |
 | "... is not inside the graphics folder" | You chose or dropped a texture from outside the graphics folder. | Copy it into the graphics folder and choose it from there. |
 | "Texture *n* has no map: add a Bitmap to the slot in 3ds Max, then choose its file here." | A `.max` file does not take a new texture map in an empty slot. | Put a Bitmap into the slot in 3ds Max; then its file can be chosen here. |
+| "texture slot *n* '...' (...): its placement stores ..., which ..." | The export leaves out a setting of the placement of the map: information where the NeL plug-in of 3ds Max leaves it out too, a warning otherwise. | Nothing, for information; see [The placement of a map](#the-placement-of-a-map). |
+| "texture slot *n* '...' (...): ... is animated in the file and the material does not export its texture matrix: the value at frame 0 is baked into the texture coordinates of the mesh, the animation is not exported" | The texture does not move in the game. | Turn on **Export texture matrix**, and **Export animated materials** in the **Animation** rollout of the Node page of the nodes that show the material, to export the animation. |
+| "The model '...' has the layout *n* of the NeL data, from before the placement of a map (its offset, tiling and angles) went into the texture coordinates of a mesh ..." | A glTF that an earlier version of the tools saved from a `.max` file: its placed maps show and export without their placement. | Save the `.max` file as glTF again. |
+| "Texture *n* placement: the stored texture matrix has no inverse ..." | The NeL data of the material holds a texture matrix that gives no offset: the offset is shown as 0, and the W angle too where a tiling is 0. | Set the placement the slot should have before you save an edit of the material. |
 | "No node is selected: select nodes in the Scene panel or in the view." | An assignment or a framing without selected nodes. | Select nodes first. |
 | "'*node*' cannot take it: ..." | The node cannot take the material, with the reason. | See [Assigning materials](#assigning-materials). |
 | "Rename '...' to '...'? The export changes with the name: ..." | The rename of a node changes more for the export than its name. | Read the list, then **Rename** or **Cancel** (see [Renaming a node](#renaming-a-node)). |
