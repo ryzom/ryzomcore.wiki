@@ -1,20 +1,20 @@
 ---
 title: NeL Material Editor
-description: Artists' guide to the NeL Material Editor: opening a .max file, a landscape zone or another model of a project, its scene and its materials, assigning materials to nodes, editing the NeL materials with the lights and lightmaps of the game, checking the mapping in the view modes, the panoply colors, saving and exporting
+description: Artists' guide to the NeL Material Editor: opening a .max file, a landscape zone or another model of a project, its scene and its materials, assigning materials to nodes, editing the NeL materials and the Standard materials with the lights and lightmaps of the game, the NeL properties and the names of the nodes, the view filter and the navigation cube, checking the mapping in the view modes, the panoply colors, saving and exporting
 published: true
-date: 2026-12-01T00:00:00.000Z
+date: 2026-12-08T00:00:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2026-11-30T00:00:00.000Z
 ---
 
-The **NeL Material Editor** (`nl_material_editor`) edits the NeL materials of the models of a Ryzom Core project without 3ds Max. You open one file at a time, a `.max` file or another model, and the editor shows its whole scene: every node of the file in the **Scene** panel, every material of the file in the **Materials** panel, and the model drawn by the NeL engine as the game draws it. You select nodes, assign materials to them, edit a material in the rollouts of the NeL Material you know from 3ds Max, and save the file:
+The **NeL Material Editor** (`nl_material_editor`) edits the NeL materials of the models of a Ryzom Core project without 3ds Max. You open one file at a time, a `.max` file or another model, and the editor shows its whole scene: every node of the file in the **Scene** panel, every material of the file in the **Materials** panel, and the model drawn by the NeL engine as the game draws it. You select nodes, assign materials to them, edit a material in the rollouts of the NeL Material you know from 3ds Max, edit the NeL properties of the nodes on the Node page, and save the file:
 
 | Model | What a save writes |
 | --- | --- |
-| `.max` file | The same `.max` file, in place: the values of its NeL materials, their names, and the materials of its nodes. |
-| glTF model (`.gltf`, `.glb`) | The NeL data of its materials, in the file itself or in its sidecar beside it, as you choose (see [Saving other models](#saving-other-models)); the material of each primitive, in the file. |
-| Any other model the editor reads (`.3ds`, `.ase`, `.blend`, `.dae`, `.fbx`, `.lwo`, `.obj`, `.ply`, `.stl`, `.x`) | Its sidecar beside it, `<model file name>.nel.gltf`. The model file is not changed. |
+| `.max` file | The same `.max` file, in place: the values of its NeL materials and of its Standard materials, their names, the materials of its nodes, the NeL properties of its nodes and their names. |
+| glTF model (`.gltf`, `.glb`) | The NeL data of its materials, in the file itself or in its sidecar beside it, as you choose (see [Saving other models](#saving-other-models)); the material of each primitive, in the file; the NeL properties of its nodes, where each node keeps them. |
+| Any other model the editor reads (`.3ds`, `.ase`, `.blend`, `.dae`, `.fbx`, `.lwo`, `.obj`, `.ply`, `.stl`, `.x`) | Its sidecar beside it, `<model file name>.nel.gltf`, with the NeL data of its materials and the NeL properties of its nodes. The model file is not changed. |
 
 The build turns the saved files into shapes as usual. To see what the export tools of the build make of the scene without running the build, **File > Export Scene** runs them into a folder you choose (see [Exporting the scene](#exporting-the-scene)). The editor reads no export or build output. What each parameter does at export, with its default and range, is on [NeL Material Parameters](/drafts/nel_material_parameters). This page is about the tool.
 
@@ -69,7 +69,7 @@ The view needs the native windows of X11. In a Wayland session with XWayland, th
 
 ## The 3D driver
 
-**View > Driver** chooses **OpenGL**, **OpenGL 3** or **Direct3D**. The choice is kept and applies from the next start; `--driver` chooses for one run. When a driver cannot start, the view says why: choose another one.
+**View > Driver** chooses **OpenGL**, **OpenGL 3** or **Direct3D**. The choice is kept and applies from the next start; `--driver` chooses for one run. When a driver cannot start, the view says why: choose another one. On Windows, on a computer with two graphics cards, the editor asks for the faster one, as the game client does: large scenes are heavy to draw.
 
 # The window
 
@@ -82,17 +82,19 @@ The view needs the native windows of X11. In a Wayland session with XWayland, th
 | Centre | The view | The scene, drawn by NeL. Without a scene, the start page. |
 | Centre, bottom | **Multi/Sub-Object** | The slots of the Multi/Sub-Object of the current material; hidden for other materials. |
 | Centre, at the foot | **Messages**, **Log** | Two tabs, always there: what opening the scene said, its errors, warnings and notes (see [The Messages tab](#the-messages-tab)); and the editor's log. A click on a tab opens it. |
-| Right | **Material** | The material being edited: its name, where it is used, what is wrong with it, and the rollouts of the NeL Material. |
+| Right | **Node** and **Material** | Two pages of one panel, with a switch in its header. **Node**: the NeL properties and the name of the selected nodes (see [The Node page](#the-node-page)). **Material**: the material being edited: its name, where it is used, what is wrong with it, and the rollouts of the NeL Material. |
+
+The panel at the right shows the page of the list you used last: selecting nodes in the Scene panel shows **Node**, choosing a material in the Materials panel shows **Material**, and a click in the view leaves the page as it is. **View > Node Properties** (Ctrl+Shift+N), **View > Material** (Ctrl+Shift+M) and the switch in the header of the panel show a page too. The page that is not shown keeps following the selection.
 
 Edits apply at once and are undone with **Edit > Undo**; saving the file and loading it again are in the **File** menu and the toolbar. The panels are separated by splitters you can drag; their sizes are remembered, and **View > Reset Layout** puts them back. **View > Theme** chooses **System**, **Light** or **Dark**.
 
-The toolbar has, from the left: open; undo and redo; save and revert; frame all, frame selection and the grid; the **Surfaces** and **Textures** buttons, each showing its choice (see [Display modes](#display-modes)); the background color; the light bulb, **Lighting**, which drops down the Lighting panel; **Play Animation**, whose arrow drops down **While Playing**; the **Texture set** selector; and the **Panoply** drop-down (see [Panoply colors](#panoply-colors)). The menus:
+The toolbar has, from the left: open; undo and redo; save and revert; frame all, frame selection and the grid; the **Surfaces** and **Textures** buttons, each showing its choice (see [Display modes](#display-modes)); the **Show** button, which says what of the scene the view shows (see [The view filter](#the-view-filter)); the background color; the light bulb, **Lighting**, which drops down the Lighting panel; **Play Animation**, whose arrow drops down **While Playing**; the **Texture set** selector; and the **Panoply** drop-down (see [Panoply colors](#panoply-colors)). The menus:
 
 | Menu | Entries |
 | --- | --- |
 | **File** | **Open...** (Ctrl+O), **Open Recent**, **Close Scene**, **Save** (Ctrl+S), **Revert to Saved**, **Save As glTF...**, **Save NeL Data in Sidecar**, **Save NeL Data in Model File**, **Export Scene...**, **Export Scene and Lightmaps...**, **Exit** |
 | **Edit** | **Undo** (Ctrl+Z), **Redo** (Ctrl+Y), **Assign to Selection** (Ctrl+Shift+A), **Remove Material** |
-| **View** | **Frame All**, **Frame Selection** (F), **Previous View**, **Next View**, **Grid** (G), **Highlight Selection**, **Selection Outline**, **Surfaces**, **Textures**, **Play Animation**, **While Playing**, **Background Color...**, **Lighting**, **Driver**, **Theme**, **Reset Layout** |
+| **View** | **Frame All**, **Frame Selection** (F), **Previous View**, **Next View**, **Orientation**, **Node Properties** (Ctrl+Shift+N), **Material** (Ctrl+Shift+M), **Grid** (G), **Highlight Selection**, **Selection Outline**, **Navigation Cube**, **Show**, **Surfaces**, **Textures**, **Play Animation**, **While Playing**, **Background Color...**, **Lighting**, **Driver**, **Theme**, **Reset Layout** |
 | **Help** | **About NeL Material Editor** |
 
 The title bar names the scene with its folder, with a star when it has unsaved edits, and the project.
@@ -127,10 +129,10 @@ Everything opening a scene says, its errors, warnings and notes, is listed in th
 - The tab bar is always there, under the view: **Messages** and **Log**. A click on a tab opens its panel above the bar; a click on the open tab, or on the arrow at the right end of the bar, closes it. The editor keeps whether it is open, which tab and its height for the next start; **View > Reset Layout** forgets the height.
 - Nothing opens it by itself. After a load the tab shows the number of messages, "Messages (*n*)", with a dot in the color of the most serious level: red for errors, amber for warnings, the color of the text for notes. The editor gives its errors and warnings this red and this amber wherever it shows them (the groups of the Messages tab, the status bar, the Material panel, a texture not found, the result of an export), chosen so that they also read apart for eyes that do not tell red from green; the Log tab keeps the colors of the log's own levels. Its tooltip counts them, for example "What opening testzone.max said: 6 warnings."
 - A load that left warnings or notes also says so in the status bar, for example "testzone.max opened with 6 warnings". A click on that line opens the Messages tab. The errors also stay in the error line of the status bar, as before; when there are several, it ends with "(*n* more errors in the Messages tab)".
-- The panel starts with a line on the load: "Opening *file* said 6 warnings. The Material panel shows the messages of a material as they are now.", or "Opening *file* said nothing: no error, warning or note.".
+- The panel starts with a line on the load: "Opening *file* said 6 warnings. These lines stay as it said them: the Material panel shows the messages of a material as they are now, the Node page the problems of the NeL properties of the selected nodes.", or "Opening *file* said nothing: no error, warning or note. The Node page shows the problems of the NeL properties of the selected nodes as they are now.".
 - The messages come in groups, **Errors (*n*)**, **Warnings (*n*)** and **Notes (*n*)**; in each, those about the scene as a whole come before those of its materials. The **About** column says what a message is about, "Scene", "Node '...'" or "Material '...'", and the **Message** column has its text, wrapped whole. The tooltip of a line adds the full detail, such as what the path rules said of a texture.
 - A click on a message about a node selects the nodes of that name in the scene; a click on one about a material selects the material. The tooltip says so, for example "A click selects the node 'Ecume04' in the scene."
-- The list is replaced at each load, **Revert to Saved** and **Reload** included; a load that fails lists why. Closing the scene empties it. The tab keeps what the load said; the Material panel shows the messages of a material as they are now, after your edits.
+- The list is replaced at each load, **Revert to Saved** and **Reload** included; a load that fails lists why. Closing the scene empties it. The tab keeps what the load said; the Material panel shows the messages of a material as they are now, after your edits, and the Node page the problems of the NeL properties of the selected nodes.
 
 ![The tabs at the foot of the middle column, closed: Messages (6) with the dot of a warning, Log, and the arrow that opens the panel](/graphics/material_editor_bottom_tabs.png)
 
@@ -151,10 +153,13 @@ Some parts of a `.max` file are shown, or exported, otherwise than 3ds Max shows
 | A value of a NeL Material that the game would stop on, such as an item outside the list of its drop-down. | A red line in the Material panel: "... is *value*, outside its list (1 to *n*): choose one of the items of "*label*"", and "The view shows the default material in its place until the value is corrected." | Choose an item of that drop-down. |
 | A texture slot that holds a map the editor does not read, such as a Reflect/Refract cube map or a Mix map. | A line in the Material panel: "Texture slot *n* holds a Reflect/Refract cube map, which the editor does not read: the view shows no texture for this slot." A Mix map gives no texture in the game either: "Put a Bitmap or a NeL Multi Bitmap in the slot in 3ds Max." | Put a Bitmap or a NeL Multi Bitmap in the slot in 3ds Max, to see its texture here. |
 | A Water material whose water switch is animated in the file. | A line in the Material panel: "The shader type is Water, but its water switch (bWater) is driven by a controller, which the export does not read: ...". The node exports as an ordinary mesh, and the view shows it so. | Make the switch constant in 3ds Max. |
-| A node with a modifier or a spline the editor does not evaluate (an Edit Spline modifier, a Circle spline, the targets of a Morpher). | The tooltip of the node in the Scene panel: "built without its Edit Spline modifier, which the editor does not evaluate ...", and a warning in the Messages tab: "Node '...': the view shows its shape without its Edit Spline modifier, which the editor does not evaluate; ...". The view shows the shape without it, as the export of the tools writes it; 3ds Max, and an export from 3ds Max, show it with it. | Collapse the modifier into the mesh in 3ds Max when the shape must be the same everywhere. |
+| A file last saved by a version of 3ds Max other than 3ds Max 9 and 3ds Max 2010. | A warning in the Messages tab: "This file was last saved by a version of 3ds Max the editor does not support (Scene version 0x...). It is read the way a file of 3ds Max 9 or 3ds Max 2010 is read: what its version stores in another way is shown wrongly or not at all, ...". Its materials are read-only (see [Read-only materials and models](#read-only-materials-and-models)). | Compare the scene with what 3ds Max shows before relying on it; save the file from 3ds Max 9 or 2010 to edit it here. |
+| A node with a modifier or a spline the editor does not evaluate (an Edit Spline modifier, a Circle spline, the targets of a Morpher), or a map channel of an Editable Poly that cannot be read. | The tooltip of the node in the Scene panel: "built without its Edit Spline modifier, which the editor does not evaluate ...", and a warning in the Messages tab: "Node '...': the view shows its shape without its Edit Spline modifier, which the editor does not evaluate; ...". The view shows the shape without it, as the export of the tools writes it; 3ds Max, and an export from 3ds Max, show it with it. | Collapse the modifier into the mesh in 3ds Max when the shape must be the same everywhere. |
 | A node whose shape has no vertex, such as an open spline. | The tooltip of the node: "without a vertex: an open spline gives no surface, the view draws nothing of it". | Nothing, unless the node should draw something. |
 | A texture of a flare that is not found. | The status bar, as for the texture of a material: "Texture *n* of the flare '...': '...' is not found: ...". | Choose the file again in 3ds Max, or add it to a texture folder. |
 | A texture slot whose map is shared with another material or object. | The edit is refused with the reason (see [Saving a .max file](#saving-a-max-file)). | Make the map unique in 3ds Max, then edit it here. |
+| A NeL property that names another node by a name several nodes of the scene have: a name of a LOD list, the pivot of a radial normal group, the node a bone takes its scale from. | An error in the Messages tab and on the Node page: "the node '...' names the node '...' (LOD: LOD meshes (from near to far), lod.names), and 2 nodes of the scene have that name (...). Which of them is meant is in nothing the file stores, and no export follows the reference: give each of these nodes a name of its own". The shape of a node whose LOD list names such a name is not built. | Give each of these nodes a name of its own, in 3ds Max or with [Renaming a node](#renaming-a-node). |
+| A PACS primitive the export does not write: one under a modifier, or one the export cannot place. | The Export line of the Node page, the place of its eye in the Scene panel and a warning in the Messages tab: "The PACS primitive of this node is under a modifier. The PACS primitive export takes a node whose object is the primitive itself, so it writes nothing for this node, and the view draws nothing for it. Remove the modifiers of the node in 3ds Max." | Remove the modifiers of the node, or make the primitive again, in 3ds Max. |
 
 ## Read-only materials and models
 
@@ -165,7 +170,7 @@ A material, or the whole scene, can be read-only. The Material panel then says w
 | The `.max` file is read-only on disk: "'...' is read-only on disk (not checked out?): it is opened read-only. Make it writable (check it out): the Material panel then offers Reload, which opens it for editing." | Make it writable. When the window gets the focus back, a bar offers **Reload** (see [Files changed on disk](#files-changed-on-disk)). |
 | The file was last saved by a 3ds Max other than 3ds Max 9 or 3ds Max 2010: "This file was last saved by 3ds Max 3 (Scene version 0x2004), and this version of the editor edits the materials of files last saved by 3ds Max 9 or 3ds Max 2010 only. To edit them here, open the file in 3ds Max 9 or 3ds Max 2010 and save it there ..." | Save the file once from 3ds Max 9 or 2010, or edit it in 3ds Max. |
 | The editor cannot write the file back exactly: "Saving '...' is not available: a save would not give this file's Scene stream back ..." | Edit the file in 3ds Max. |
-| A material of another class, such as a Standard material: "This material is not a NeL Material: the view shows it as it exports, and it cannot be edited here." The panel adds what to do: "To edit this material here, make it a NeL Material in 3ds Max: ..." | Make it a NeL Material in 3ds Max. |
+| A material of another class than NeL Material, Standard and Multi/Sub-Object: "This material is not a NeL Material: the view shows it as it exports, and it cannot be edited here." A Standard material that cannot be edited in place says the same, with the reason after it, for example "(it is the Standard material under the NeL Material '...', which sets its values)". The panel adds what to do: "A Standard material of a .max file is made a NeL Material in 3ds Max: in its Material Editor, change the type from Standard to NeL Material and keep the old material as sub-material. ..." | Make it a NeL Material in 3ds Max. A Standard material is otherwise edited in place: see [Standard materials](#standard-materials). |
 | A NeL Material saved with an old version of the NeL Material script: "A NeL Material of script version *n* exports as the Standard material it holds: open the file in 3ds Max with the current NeL Material script and save it to edit the material here." | Open the file in 3ds Max with the current NeL Material script and save it. |
 | A NeL Material whose stored data does not match the definition of the NeL Material that the file stores: "The material is not read (its stored data does not match the NeL Material definition stored in the file), so it cannot be edited here." A red line under it, also in the Messages tab, says "The stored data of this NeL Material does not match the NeL Material definition stored in the file (...): its values are not read, and the view shows the default material in its place." | Open the file in 3ds Max and save it, which rewrites the material. |
 | A Multi/Sub-Object inside a Multi/Sub-Object, which the exporter builds as one material. | Change it in 3ds Max. |
@@ -202,9 +207,9 @@ The Scene panel lists every node of the file in its hierarchy: meshes, NeL patch
 
 | Column | What it shows |
 | --- | --- |
-| **Node** | The name of the node. A node of an imported model whose mesh has several primitives has a row for each, "Primitive 1", "Primitive 2", and so on. |
+| **Node** | The name of the node. A node of an imported model whose mesh has several primitives has a row for each, "Primitive 1", "Primitive 2", and so on. A star after the name, "Crate *", marks a node whose NeL properties or name have unsaved edits, until a save; its tooltip says which. |
 | **Material** | The material of the node, or of the primitive: "(no material)" for a node without one, "(default material)" for a primitive the importer gave its own, "*n* materials" for a node whose primitives have several. |
-| The eye | Whether the view shows the node. Click it to hide or show the node: this is the editor's own view of the scene, never saved into the file. |
+| The eye | Whether the view shows the node. Click it to hide or show the node: this is the editor's own view of the scene, never saved into the file. A node the view filter leaves out has no eye, and the tooltip of its place says why, for example "Not shown: Lights is unchecked under Show, in the toolbar or in View > Show." (see [The view filter](#the-view-filter)). |
 
 The tooltip of a row gives the kind and class of the node, what the NeL export makes of it, its materials, and why a node takes no material (a light, a bone, an XRef, a landscape patch). What the export makes of a node also says what the view leaves out of it (see [What the editor tells you about a scene](#what-the-editor-tells-you-about-a-scene)).
 
@@ -214,7 +219,7 @@ A node of an imported model that has meshes but gives no shape has a red light o
 
 - **Filter by name** keeps the nodes whose name holds the text, with the nodes above them, greyed.
 - **Kinds** hides kinds of nodes ("Meshes and patches", "Lights", "Bones", "Helpers" and the others; **Show All Kinds**): the children of a hidden node show under the node above it. The button says how many kinds are hidden.
-- **Meshes Only** lists only the nodes that draw something, as a flat list in the order of the file.
+- **Meshes Only** lists only the nodes the view draws with the view filter as it is, as a flat list in the order of the file.
 
 The kinds and Meshes Only are kept for the next start. The line at the bottom counts the nodes, the rows the filters show and the selected nodes.
 
@@ -222,7 +227,7 @@ The kinds and Meshes Only are kept for the next start. The line at the bottom co
 
 Bones and helpers with nothing that draws under them start folded, so that a character shows its meshes and not its skeleton. Nodes that use the material selected in the Materials panel are shown in bold on an orange background (for a sub-material, the nodes of its Multi/Sub-Object).
 
-Select nodes with a click, Ctrl and Shift as in any list. The right-click menu has **Assign '*material*' to Selection**, **Remove Material** and **Frame Selection**, then **Hide Selected in the View**, **Show Selected in the View**, **Show All in the View**, **Unfold All** and **Fold Bones and Helpers**.
+Select nodes with a click, Ctrl and Shift as in any list; the Node page then shows their NeL properties (see [The Node page](#the-node-page)). The right-click menu has **Assign '*material*' to Selection**, **Remove Material** and **Frame Selection**, then **Hide Selected in the View**, **Show Selected in the View**, **Show All in the View**, **Unfold All** and **Fold Bones and Helpers**.
 
 ![The right-click menu of the Scene panel on a selected node: Assign 'exterieur' to Selection, Remove Material, Frame Selection, the entries that show and hide nodes in the view, and the folding](/graphics/material_editor_scene_context_menu.png)
 
@@ -245,16 +250,19 @@ The navigation is the one of the Zone Painter:
 | Shift + left click | Add the node to the selection |
 | Alt + left click | Take the node out of the selection |
 | **Escape** | Clear the selection |
-| **Z** | Frame the selected nodes, or the whole scene when none is selected (**View > Frame All** always frames the whole scene) |
+| Left click or drag on the navigation cube | Turn the view, or orbit (see [The navigation cube](#the-navigation-cube)) |
+| **Z** | Frame the selected nodes, or the whole scene when none is selected (**View > Frame All** always frames the whole scene, as the view shows it) |
 | **F** | Frame the selected nodes (also **View > Frame Selection**) |
 | **G** | Show or hide the grid (also **View > Grid**) |
 | **F3** | Wireframe, and back to the shaded mode it came from (see [Display modes](#display-modes)) |
 | **F4** | Shaded + Wireframe on and off |
 | **Shift+Z**, **Shift+Y** | Previous and next view (also in the View menu) |
+| **Home** | The home view: the whole scene from above the front left (also **View > Orientation**) |
+| **1**, **3**, **7** | The front, right and top view; with Ctrl, the back, left and bottom view (also **View > Orientation**) |
 
 The keys work while the view has the focus: click in it first. The right button does nothing in the view.
 
-**Selecting.** A left click on a surface selects its node at once and makes the material of that face current: for a node with a Multi/Sub-Object, the sub-material of the face. Dragging on from a node does nothing more. The Scene panel, the Materials panel and the Material panel follow, and the status bar names the node and the material. A press on empty space pans when you drag, and clears the selection when you let go without moving. A hidden node, the grid and the ground of landscape zones count as empty space: a click on the ground selects its zone when you let go. With Ctrl, Shift or Alt held, a click on empty space keeps the selection, and a drag does not pan. With **View > Highlight Selection** on, which is the default, the selected nodes glow orange in the view for a moment whenever the selection changes; a material selected in the Materials panel glows the same way.
+**Selecting.** A left click on a surface selects its node at once and makes the material of that face current: for a node with a Multi/Sub-Object, the sub-material of the face. Dragging on from a node does nothing more. The Scene panel, the Materials panel and the Material panel follow, and the status bar names the node and the material. A press on empty space pans when you drag, and clears the selection when you let go without moving. A hidden node, the grid and the ground of landscape zones count as empty space: a click on the ground selects its zone when you let go. A click on the icon or a line of a light, or on a line of a PACS primitive, selects its node (see [The view filter](#the-view-filter)). With Ctrl, Shift or Alt held, a click on empty space keeps the selection, and a drag does not pan. With **View > Highlight Selection** on, which is the default, the selected nodes glow orange in the view for a moment whenever the selection changes; a material selected in the Materials panel glows the same way.
 
 ![A building standing on the grid in the plane z = 0, the grid fading into the background beyond it](/graphics/material_editor_grid.png)
 
@@ -265,6 +273,20 @@ The keys work while the view has the focus: click in it first. The right button 
 **Water.** The view builds the water shape from the material as you edit it: its maps, the bump and displace scales and speeds, the height factor and the pool. For the reflections, see Previewing on [Creating Water Surfaces](/landscape/water_create).
 
 The view draws every model at its finest level of detail, at any distance (the distance beyond which the game skips a model is not applied, so a village framed from afar shows all of it), and a skinned mesh in the pose it was skinned in, without its skeleton. It takes the size of its place at once, when the window or a splitter changes size and when the Multi/Sub-Object panel under it appears or goes. **View > Background Color...** sets the color behind the scene; the lights are under [Lighting the view](#lighting-the-view).
+
+## The navigation cube
+
+The cube at the top right of the view turns with the camera and shows from where you look at the scene. Its faces are labelled **FRONT** (the -Y side of the scene), **BACK**, **LEFT** (the -X side), **RIGHT**, **TOP** and **BOTTOM**. The button at its top left is the home view, and the axes at its bottom left show X in red, Y in green and Z in blue.
+
+- A click on the middle of a face turns the view to look straight at that side. A click on the band along an edge, or on the square at a corner, turns it to the view between the faces they join: 26 views in all. The part a click would turn to lights up under the pointer, and its tooltip names the view, for example "Turn to the top front view; drag to orbit".
+- A click on the home button turns back to the first view of a scene: the whole scene, framed from above the front left.
+- A left drag on the cube orbits around the point the view turns around.
+- A turn keeps that point and the distance to it, and is one step of the view history: **Shift+Z** goes back to the view before it.
+- Only a left press on the cube or its home button is the cube's: it neither selects nor pans, and leaves the keyboard focus where it is. The other buttons and the wheel over the cube work as anywhere in the view.
+
+The top view has +Y up the screen and the bottom view -Y, so +X is to the right in the front, top and bottom views. **View > Orientation** has the home view and the six straight views, with keys of the view laid out as the numeric keypad: **Home View** (Home), **Front** (1), **Back** (Ctrl+1), **Left** (Ctrl+3), **Right** (3), **Top** (7) and **Bottom** (Ctrl+7).
+
+**View > Navigation Cube** shows or hides the cube. It is on by default, and the choice is kept for the next start. In a narrow view the cube is smaller, and in a very narrow one it is not shown.
 
 ## Display modes
 
@@ -304,6 +326,47 @@ The display modes leave alone: water, which keeps its own textures; the lightmap
 
 ![The window with a pier selected, in Shaded + Wireframe and Checker: the Surfaces and Textures buttons of the toolbar show the modes](/graphics/material_editor_display_window.png)
 
+## The view filter
+
+The **Show** button of the toolbar, also **View > Show**, chooses what of the scene the view draws. Its menu has a check for each category of node, by what the export makes of the node, and two presets at its foot:
+
+| Entry | What the view draws |
+| --- | --- |
+| **Exported Shapes** | What the game draws: the shapes the export writes. This category alone is the default. |
+| **Other Shapes** | Geometry the export writes no shape of: the nodes set not to export, and the nodes of a kind no export takes. |
+| **Lights** | The lights of the file: an icon on every light, with its direction, its target, its cone and its range. |
+| **Collision Exteriors** | The collision meshes of the exterior, in blue. |
+| **Collision Interiors** | The collision meshes of the interiors, in green. |
+| **PACS Primitives** | The PACS boxes and cylinders as the game collides with them, in magenta. |
+| **Portals and Clusters** | The portals and the clusters. |
+| **Show Everything** | Every category: the scene as 3ds Max shows it, with the lights and the collision. |
+| **Show Exported Shapes Only** | What the game draws and nothing else. |
+
+The button says what is in force: "Show: Exported", "Show: Everything", or how many categories are checked, for example "Show: 3 of 7"; its tooltip names them and those left out. Each entry counts the nodes of the scene of its category and, where the file hides some of them, how many, for example "Collision Interiors (12, 9 hidden in the file)". No entry is ever greyed. The filter is a setting of the view: it holds for every file you open and is kept for the next start. It is no edit of the file and makes no undo step.
+
+What the filter leaves out is not drawn, picked, outlined or framed: **Frame All** frames what the view shows. In the Scene panel such a node has no eye, and **Meshes Only** leaves it out.
+
+A node that the file hides and that the export writes no shape of starts hidden in the view, as 3ds Max shows the scene: its eye is off, so a checked category can show fewer nodes than it counts. Its eye shows it, and **Show All in the View**, in the right-click menu of the Scene panel, shows all of them. A node the export writes is shown whether the file hides it or not, as the export writes it either way.
+
+- **Collision meshes** are drawn in the look of their kind, not with their materials: one flat color, blue for the exterior and green for the interiors, translucent, both sides, lit by the lights of the view so that their form reads. A click on one selects the node alone: it shows no material.
+- **Lights** are drawn over the scene: an icon of their kind (directional, point, spot, ambient) in the color of the light, at one size on the screen at any distance, with the handles the export reads of the light. A point light shows its range as a ring where its attenuation ends (10 m for a light without attenuation, as in the game); a spot its cone, with the circles of its hotspot and falloff; a directional light an arrow; a light with a target the line to it. The selected light is drawn brighter, and a point light then also shows its range upright and where its attenuation begins. A light no export reads has its icon dimmed. What a surface covers is drawn faintly, so that a light inside a lamp is found.
+- **PACS primitives** are drawn as the game collides with them: upright whatever their node is turned by, a box turned about the vertical axis only, with a cross on its floor. A primitive the export does not write, because it is under a modifier or because the export cannot place it, is not drawn: the Export line of the Node page, the place of its eye in the Scene panel and the Messages tab say why.
+- A click on the icon or a line of a light, or on a line of a PACS primitive, selects its node, and **F** frames it, a light with its range. The icons and lines of the lights and of the PACS primitives are drawn over the scene only: no export writes them, and they cast nothing in the lightmap preview.
+- The nodes set not to export, the portals and the clusters are drawn with their materials, like any mesh.
+
+For a model other than a `.max` file, the categories show:
+
+| Category | A glTF saved from a `.max` file | Any other model |
+| --- | --- | --- |
+| **Exported Shapes** | The shapes the export writes. | The shapes the export writes. |
+| **Other Shapes** | The nodes set not to export. | The nodes its NeL properties set not to export. |
+| **Collision Exteriors**, **Collision Interiors** | The collision meshes of the `.max` file. | The nodes its NeL properties make collision meshes. |
+| **Portals and Clusters** | The portals and clusters of the `.max` file. | The nodes its NeL properties make portals or clusters. |
+| **Lights** | Nothing: the glTF holds its lights only in the data the conversion built (see [glTF files saved from a .max file](#gltf-files-saved-from-a-max-file)). | The lights its import reads. |
+| **PACS Primitives** | Nothing, for the same reason. | Nothing. |
+
+A glTF saved from a `.max` file draws neither its water shapes, flares and remanences, which it holds without a mesh, nor its multi-LOD shapes as one: each LOD node is drawn as a shape of its own.
+
 ## Playing
 
 **View > Play Animation**, or Play on the toolbar, plays the animations of the scene: those of its nodes and of its texture placements, as the game plays them, such as the moving texture of a waterfall.
@@ -314,7 +377,7 @@ The display modes leave alone: water, which keeps its own textures; the lightmap
 | --- | --- |
 | **Water** (on by default) | The bump and displace maps of the water scroll at the speeds of its material. |
 
-The choice is kept for the next start. Play is there in a scene without animation too when something in it would move while playing, such as water; its tooltip then says "The scene has no animation: Play moves what moves by itself in it (View > While Playing: Water)". When nothing would move, Play is greyed, and its tooltip says why, for example "The scene has no animation to play, and nothing in it moves by itself".
+The choice is kept for the next start. Play is there in a scene without animation too when something in it would move while playing, such as water; its tooltip then says "The scene has no animation: Play moves what moves by itself in it (View > While Playing: Water)". When nothing would move, Play is greyed, and its tooltip says why, for example "The scene has no animation to play, and nothing in it moves by itself". While the scene has an animation, or shows something a check of **While Playing** would move, the arrow beside Play stays usable even when Play is greyed: in a scene with water and no animation, taking the **Water** check off greys Play, and the same menu puts the check back. When nothing in the scene could move, the whole button is greyed.
 
 Some things move in a still view, as in the game, whether anything plays or not: a flare fades in and out, and so do the shadows. The view draws a flare with its own textures; a texture of a flare that is not found is said in the status bar and the Messages tab when the scene opens, as for a material.
 
@@ -347,7 +410,7 @@ The Materials panel shows every material of the file, as sample slots: a sphere 
 
 The materials come in two sections:
 
-- **On Nodes**: the materials the nodes of the scene use.
+- **On Nodes**: the materials the nodes of the scene use. The LOD nodes of a multi-LOD shape are among them: each level takes the materials of its own node, as the export builds the shape.
 - **Not on a Node**: the materials the file holds that no node uses. In a `.max` file these are the materials of the material editor's sample slots, of the scene material library, or of an object such as a modifier; in a glTF, the materials no primitive uses. This section starts folded and stays as you leave it.
 
 Each Multi/Sub-Object is a group of its own, with an orange bar on its left: its name and number of slots, the Multi/Sub-Object itself, then each sub-material in a slot of its own, with the **ID** of its slot on the sample. A sub-material is the same material wherever it is listed: an edit of it is an edit at every place it is used. Click the arrow or the title of a group to fold it to its title. A group of more than 40 slots, and every group of a file whose groups hold more than 400 slots in all, starts folded; selecting a material that only a folded group shows opens that group.
@@ -402,7 +465,7 @@ To give a material to nodes:
 2. Then click the material in the Materials panel. The selection of nodes stays.
 3. Press **Assign '*material*' to Selection** above the Materials panel, or use **Edit > Assign to Selection** (Ctrl+Shift+A) or the right-click menu of the Scene panel.
 
-Select the nodes first and the material second: a node selected after the material makes its own material current again. The button and the menu entry name the material they give; when they are greyed, their tooltip says why, for example "No node is selected: select nodes in the Scene panel or in the view." **Remove Material** takes the material away from the selected nodes.
+Select the nodes first and the material second: a node selected after the material makes its own material current again. The panel at the right shows the Node page while you select the nodes, and the Material page once you click the material. The button and the menu entry name the material they give; when they are greyed, their tooltip says why, for example "No node is selected: select nodes in the Scene panel or in the view." **Remove Material** takes the material away from the selected nodes.
 
 You can also drag a sample of the Materials panel onto a row of the Scene panel, or onto a surface in the view. The row, or the node under the cursor, is highlighted while the drag is over it, and the status bar says what a drop would do ("Drop to assign 'warschool' to 'Fy_bt_sheriff_ok_ascen'") or why the node cannot take it.
 
@@ -537,13 +600,128 @@ A greyed control says why in its tooltip. Besides the rules of the NeL Material 
 
 When an edit is refused, the control goes back to the stored value, the reason pops up beside it, and the status bar shows it for a few seconds.
 
+## Standard materials
+
+A Standard material of a `.max` file is edited in place, for what the export reads of it: the values a NeL Material shares with it, its Diffuse map, and whether it has an Opacity and a Specular map that are switched on. The Material page says so under the name: "A Standard material. The export reads the values below, its Diffuse map, and whether it has an Opacity and a Specular map that are switched on.", followed by what the export makes of the material as it is now, for example "The export makes of it: the Normal shader, not alpha tested (...), the texture '...' from its Diffuse map." It has two rollouts:
+
+| Rollout | What it holds |
+| --- | --- |
+| **Standard Material** | The controls of **NeL Basic Parameters**: **2-Sided**, **Ambient**, **Diffuse**, **Opacity**, **Specular**, **Level**, **Glossiness**, **Self Illum** and **Use Color**, with the ranges 3ds Max gives a Standard material (a **Level** up to 999, a **Glossiness** up to 100). |
+| **Maps** | **Diffuse**: its switch, its map button and the placement under it, which work as for a texture slot of a NeL Material (Select Texture, a dropped file, the right-click menu, the placement and the crop); the files of a Diffuse map that is a NeL Multi Bitmap are in **Additionnal bitmaps**. **Opacity** and **Specular**: their switches, and what the slot holds, or "No map". |
+
+What the export does with them (the first three as the tooltips of the switches say):
+
+- The Diffuse map, switched on, is the texture of the material when it is a Bitmap or a NeL Multi Bitmap.
+- An Opacity map, switched on, makes the export alpha test the material when its Diffuse map is the texture; the alpha tested is that of the diffuse texture. An opacity below 99 alpha tests it too. The Opacity map itself is not exported.
+- A Specular map, switched on, gives the material the Specular shader. The Specular map itself is not exported.
+- The export of a Standard material writes no texture matrix, and takes the crop of the Diffuse map into the UVs of the mesh but not its offset, tiling and angles: an edit of these is saved into the file, but neither the view nor the shapes of the build show it.
+
+Each edit is an undo step, and the view, the sample and the shapes show the material as the export builds it. A save writes the values, the switches, the Diffuse map and the name into the Standard material, and reads them back; the file keeps a plain Standard material.
+
+Refused, with the reason:
+
+- the switch of a slot that holds no map: "the Opacity map slot holds no map, so there is nothing to switch on or off";
+- a map put into an empty slot, taken out of a slot or replaced by one of another kind: "the editor does not put a map into a slot of a Standard material of a .max file, take it out or replace it: change it in 3ds Max";
+- an edit of the Diffuse map while the Specular map shows the same map: "... give the Specular map a map of its own in 3ds Max";
+- a Diffuse map that another material or object also uses, as for a texture slot of a NeL Material (see [What a save writes](#what-a-save-writes)); the other map slots of the same Standard material may show it, as the bump map of some zone materials does, and show the edit too;
+- a value driven by an animation controller: the control shows the value the export uses for it, greyed;
+- any setting a Standard material does not have: "... is a setting of a NeL Material, which a Standard material does not have. To use it, make the material a NeL Material in 3ds Max."
+
+A Standard material is read-only, with the reason in amber under its name, when it is the Standard material under a NeL Material (it follows that material, see [What a save writes](#what-a-save-writes)), when another object uses its parts, and in a file that cannot be saved. The Ambient map is neither shown nor written: the export does not read it. To make a Standard material a NeL Material, use 3ds Max, as the panel says: "A Standard material of a .max file is made a NeL Material in 3ds Max: in its Material Editor, change the type from Standard to NeL Material and keep the old material as sub-material. ..."
+
+# The Node page
+
+The **Node** page of the panel at the right edits the NeL properties of the selected nodes: the settings the export reads on a node, which 3ds Max shows in the **Node Properties** of the NeL plug-in (see [Introduction to the NeL Plugins for 3ds Max](/graphics/plugin_max)), such as the LOD list, the instance group, the collision switches, the settings of a light or of a vegetable. Selecting nodes in the Scene panel shows the page, and so do **View > Node Properties** (Ctrl+Shift+N) and **Node** in the header of the panel. Without a selection, the page says "Select nodes in the Scene panel or in the view to edit their NeL properties."
+
+At its top:
+
+- **The name** of the node, or how many nodes are selected with the first names. The name of one node of a `.max` file is a field: see [Renaming a node](#renaming-a-node).
+- **The class** of the node, as the file names it.
+- **Export**: what the export makes of the node, as the tooltip of the Scene panel says it, or "Export: differs between the *n* nodes".
+- In red or amber, what is wrong with the properties (see [Problems of the properties](#problems-of-the-properties)), why the nodes take no edit, and for a model file how many rows its export does not wholly follow (see [Node properties of other models](#node-properties-of-other-models)). For a landscape patch, the page adds "A landscape patch: edit it in the Zone Painter."
+
+Then come the rollouts of the Node Properties, in their order, with their groups and captions: **LOD & MRM**, **Accelerator**, **Instance**, **Lighting**, **LMC**, **Vegetable**, **VertexProgram**, **Misc** and **Animation**. Only what the export reads on the selected nodes is shown: a light shows the rows of a light, a mesh those of a mesh. A rollout that is about some of the selected nodes only says so in its first line, for example "Read on 2 of the 5 selected nodes." **LOD & MRM** and **Instance** start open; the editor remembers which rollouts are open.
+
+## Editing the properties
+
+- An edit applies at once and is one undo step, as on the Material page: a spinner drag, a session of the Color Selector, a typed value, a check box. The Scene panel, the Export line and the view follow it: a node set not to export, or put into a LOD list, is built again as the export makes it.
+- **Several nodes** are edited at once: a value goes to every selected node the export reads the row on. A control whose nodes hold different values shows it, as a partly checked box, an empty field with "(several values)" or a hatched swatch, and its tooltip lists the values with the number of nodes of each. A mixed spinner starts from the value of the first node.
+- **Defaults.** A value the file does not store is the default the export uses: its caption is in italics, and its tooltip says "Not stored in the file: the export uses this default." **Reset to Default**, in the right-click menu of the caption (of the box of a switch), takes a stored value out of the nodes, so that the export uses the default again. It is greyed where it changes nothing: "Nothing is stored: the export uses the default already." A `.max` file stores eight rows of the **Accelerator** rollout together in one entry (**Accelerator** and its switches): Reset sets such a row to its default instead, as its tooltip says.
+- **The rules of the dialog** grey a row the export does not read with the values of the others, with the reason in its tooltip, for example "Read when Active MRM is on and Coarse mesh is off." A row that holds another value than its default stays in reach, so that it can be put right.
+- **The LOD list**, **LOD meshes (from near to far)**, has **Add Selected** (select the node first and its LOD meshes after it, with Ctrl in the Scene panel), **Remove**, **Up** and **Down**; a double click on a name selects the node of that name. A LOD list holds 10 names at most: when it is full, **Add Selected** is greyed and says so. When the selected nodes hold different lists, the list of the first is shown, with **Make the Same as '...'**, which gives that list to all of them.
+- **The three levels of a Wind Tree value** share one row under the name of the value, for example "Frequency (levels 0, 1, 2)"; the menu of that name resets the three together.
+- The rows of the **Wind Tree** group and of **Radial Normals** are kept in the file without the export of this project using them; their tooltip says so.
+- **Skeleton root** and **Unherit scale** are greyed for a `.max` file, which does not store them: the export finds the skeleton of a `.max` file by the name of its root, Bip01, and takes the scale rule of a bone from its transform.
+- **Stored properties without effect.** The last line of the page counts what the nodes store of rows the export does not read on them, for example "2 stored properties have no effect on a light." **Show** lists them, each with **Remove**, which takes it out of the file.
+
+A refused edit is said in the status bar and beside the control, which goes back to what the nodes hold: a value outside its range, a name of an instance group that cannot name its file, a LOD list that would name its own node or close a ring of LOD lists, or a value the file cannot hold. After every edit, the control shows what the nodes hold: a text as the file stores it, a number as it reads back.
+
+An edit of any NeL property of a light of a `.max` file, such as **RealTime light**, **LightMap light** or **Light group**, and the rename of a light, read the lights of the file again: the **File lights** of the Lighting panel then list them as they are now, with their new names.
+
+## Problems of the properties
+
+The page shows, in red for an error and amber for a warning, what is wrong with the properties of the selected nodes as they are now, and the LOD list marks the names a problem is about, with the problem in their tooltip:
+
+- a name that several nodes of the scene have, in a LOD list, as the pivot of a radial normal group or as the node a bone takes its scale from: no export follows such a reference, and the shape of a node whose LOD list names a shared name is not built. Give each node a name of its own.
+- a name in a LOD list that no node has;
+- a LOD list that names its own node, or LOD lists that name each other in a ring: a node in a LOD list gives no shape of its own, so the export writes no shape of any of them;
+- the LOD list of a node that is itself in a LOD list, which no build reads: the problem says what to move where.
+
+The Messages tab keeps what the opening said; the Node page shows the problems after your edits.
+
+## Renaming a node
+
+The name of one selected node of a `.max` file is a field at the top of the Node page. Type another name and press Enter, or leave the field, to rename the node; Esc gives the name back. A rename is one undo step, named after it, for example "Rename 'RenLod1' to 'tree_lod1' (and in 1 LOD list)".
+
+What names the node by its name follows it in the same step: the names in LOD lists, the pivots of radial normal groups and the bone scale references that named this node and no other. A bone names the node it takes its scale from by its own name and the **Bone reference name extension**: when you rename the bone, or the node it names, the extension changes so that the bone keeps naming that node. Nothing else of the file changes: the other objects of the file hold a node by reference.
+
+When the rename changes more for the export than the name of the node, the editor asks first, with a sentence for each change: "Rename '...' to '...'? The export changes with the name:", with **Rename** and **Cancel**. **Cancel** leaves the node as it is. The changes it names:
+
+- a reference by name that names other nodes after the rename: a name in a LOD list that named no node and now names this one makes it a LOD, so the export writes no shape of its own of it; a name several nodes shared now names the one left;
+- an **Instance shape** that names the shape of the old name (the Node page keeps saying so while the name differs);
+- the skeleton: the node named Bip01 at the top of the scene, in any case of its letters, is the root of the skeleton and of its animation, and a name that starts with Bip makes a node a part of a skeleton;
+- a mesh the node is a morph target of: the track of the blend shape is named after the target, and the animations of other files name the old one;
+- the files the export writes under the name of the node: its shape, vegetable, character LOD and default animation. The files of an earlier export stay, and what names them in other files does not follow;
+- the names an instance group takes from the node: that of its instance when it has no **Instance name**, of a cluster, of a dynamic portal;
+- other files: an XRef object of another file finds the node by its name, and the editor opens no other file to look.
+
+Refused, with the reason in the status bar and beside the field:
+
+- no name, or a name another node of the scene has, whatever the case of its letters: "Another node of the scene is named '...' (...): the export names the files of a node after it, and two names that differ only by the case of their letters name one file and are one name to a LOD list. Choose a name no other node has.";
+- a name that cannot name a file, for a node the export names a file after;
+- a rename that a reference cannot follow, for example a bone scale reference that no extension would make name its node;
+- a name that would make a LOD list name its own node, or close a ring of LOD lists;
+- Bip01, in any case, for a node at the top of the scene while another node there has that name.
+
+The LOD lists, the pivots and the bone scale extensions of a `.max` file are 8-bit text in the Windows-1252 code page. A name with a character outside it is taken as typed for the node, but the references that follow hold `_` for that character and so name no node: the rename says so, and is refused where such a reference would name another node.
+
+The Scene panel, the LOD lists of the page, the Export line and the view follow the new name at once; with a name filter set in the Scene panel, a node renamed out of the filter leaves the list, and one renamed into it is listed. The File lights of the Lighting panel show the new name of a light (see [Editing the properties](#editing-the-properties)). The Messages tab keeps the old name until the file is loaded again. A rename does not change the labels the file once made from the name of a node, such as the names of the bulge angles of a Physique modifier or the channels of a Morpher; no export reads them.
+
+The field is read-only for several nodes, with their names in its tooltip, and for a node of a model file: a model binds its nodes to their NeL data by their names, so the editor does not rename them. Rename the node in the tool the model is made with (for a glTF saved from a `.max` file, in the `.max` file), and export again.
+
+## Node properties of other models
+
+A model other than a `.max` file keeps the NeL properties of its nodes beside the NeL data of its materials: a glTF in the extras of each node, any model in its sidecar, in an entry of the node's name (see [The sidecar](#the-sidecar)). A node keeps its properties where they are; a node without any gets them where the NeL data of the model is kept, as the **NeL data:** selector of the Material page says. A glTF saved from a `.max` file keeps them in the file. The selector moves the NeL data of the materials only: the properties of the nodes stay where they are.
+
+The page shows the same rows as for a `.max` file, by the kinds of the nodes. The export of a model file does not follow every row as the export of a `.max` file does: such a row has its caption in amber, its tooltip says what the export leaves out (for example that the export of a model file writes no collision mesh, or that a glTF saved from a `.max` file holds its instance groups as they were built from that file), and the header of the page counts these rows. The view follows an edit of the rows the import reads, such as the switches that keep a node out of the shapes, without a save.
+
+Refused, with the reason:
+
+- a node whose properties are in both the model file and the sidecar: keep them in one of the two;
+- in a sidecar, a node without a name, a name several nodes have, or two nodes whose names differ only by letter case, which the export refuses as ambiguous: "... Give one of the two nodes another name in the source file, or set the property on one of them alone.";
+- a node the editor cannot match to a node of the glTF file;
+- a second **Skeleton root**: the export takes one, from the model file and its sidecar alike;
+- in a glTF saved from a `.max` file, **Skeleton root** and **Unherit scale**, which a `.max` file does not store; and every row of a glTF that an earlier version of the tools saved from a `.max` file: "This glTF was saved from a .max file by an earlier version of the tools: its export does not read the NeL properties of its nodes, so a change of them would change nothing. Save the .max file as glTF again, then edit the properties in the new file."
+
+A save writes the properties of the nodes you edited, into the glTF file, where it changes the extras of those nodes and keeps every other byte, or into the sidecar, where it keeps the other entries; every node is read back as the export reads it before the files are replaced. Properties that earlier tools stored under older keys of a node, such as `nel_instance_name`, are written as properties, and a note of the save names them. **Save As glTF...** takes the unsaved properties of the nodes into the copy.
+
 # Undo, redo and revert
 
 - Every edit can be undone: **Edit > Undo** (Ctrl+Z), **Edit > Redo** (Ctrl+Y), or the toolbar. The menu names the edit, for example "Undo Diffuse color" or "Undo Assign 'Wood' to 'Crate'".
-- One action is one step: a spinner drag, holding an arrow, a burst of wheel notches or arrow keys on one spinner (it ends after a short pause, or when you use another control), a typed value, everything done in the Color Selector before it closes, a color drop or swap, a preset, a shader type, a texture choice, a rename, an assignment, and a switch of where the NeL data is kept.
+- One action is one step: a spinner drag, holding an arrow, a burst of wheel notches or arrow keys on one spinner (it ends after a short pause, or when you use another control), a typed value, everything done in the Color Selector before it closes, a color drop or swap, a preset, a shader type, a texture choice, a rename, an assignment, a switch of where the NeL data is kept, an edit on the Node page, a Reset or a Remove there, and the rename of a node with the references that follow it.
 - Undoing past a save marks the scene as having unsaved edits again. A file opened in place of the scene starts with a history of its own.
 - **File > Revert to Saved** (also on the toolbar) loads the scene again from disk and clears its history. With unsaved edits it asks first: "Drop the unsaved edits of *file* (*n* steps) and load the file again? This cannot be undone." Answer **Drop the Edits** or **Cancel**. It is greyed when there are no edits and the file did not change on disk. While the scene loads again, it stays shown, read-only.
-- The selection, the nodes hidden in the view, the lighting, the background color, the texture set and the camera are not edits of the file: they are not undone and are never saved into it.
+- The selection, the nodes hidden in the view, the view filter, the lighting, the background color, the texture set and the camera, with the turns of the navigation cube, are not edits of the file: they are not undone and are never saved into it.
 
 # Saving a .max file
 
@@ -553,23 +731,27 @@ When an edit is refused, the control goes back to the stored value, the reason p
 
 - Every parameter of the rollouts of an existing NeL Material, in the NeL Material script version the material has (14 or 15).
 - The shader type, with the hidden flags that follow it.
-- The names of NeL Materials and Multi/Sub-Objects.
+- The names of NeL Materials, Standard materials and Multi/Sub-Objects.
+- The values, the map switches and the Diffuse map of a Standard material you edited (see [Standard materials](#standard-materials)).
 - The material of each node you assigned one to.
-- In the texture slots: **Enabled**, **EnvMap**, and clearing a slot. For a texture map that only this slot uses: the bitmap file, the eight files of a Multi Bitmap (ASCII names only), the placement (offset, tiling, angles, **U Tile** and **V Tile**, map channel) and the crop with its Apply switch.
+- The NeL properties of the nodes you edited on the Node page, and the name of each node you renamed, with the references by name that followed it (see [The Node page](#the-node-page)).
+- In the texture slots: **Enabled**, **EnvMap**, and clearing a slot. For a texture map that only this slot uses: the bitmap file, the eight files of a Multi Bitmap, the placement (offset, tiling, angles, **U Tile** and **V Tile**, map channel) and the crop with its Apply switch.
 - The Standard material inside each NeL Material, which 3ds Max shows in its viewports and sample slots, is kept in step: two-sided, opacity, ambient, diffuse, specular, level, glossiness, self-illumination, and its maps, as the NeL Material script keeps them: the diffuse and ambient maps show texture slot 1 and the specular map slot 2, with their **Enabled** switches. The commonest edit, a new texture file in a slot, changes the texture map the slot holds, which the Standard material shows already: nothing changes in the Standard material, and the save gives no note.
 
-Everything else in the file stays as it was: the objects, their geometry and modifiers, the node properties, the other materials, and the animation apart from the values you edited. Nothing is added to or removed from the scene. The file keeps the 3ds Max version it was saved in.
+Everything else in the file stays as it was: the objects, their geometry and modifiers, the properties and names of the nodes you did not edit, the other materials, and the animation apart from the values you edited. Nothing is added to or removed from the scene. The file keeps the 3ds Max version it was saved in.
+
+**Text of 8 bits.** A `.max` file keeps some of its text as 8-bit characters, in the Windows-1252 code page: the file names of a NeL Multi Bitmap, and the texts of the NeL properties of the nodes (the LOD lists, the instance group and the other names). A character this code page does not have is stored as `_`: the field shows the text as stored right after the edit, the undo step says "(a character the file cannot store was replaced by '_')", and the notes of the next save name the text as stored. The path of a Bitmap and the names of materials and nodes hold every character and are written as typed; a Bitmap also keeps an older 8-bit copy of its path, which a note of the save names when it cannot hold the path.
 
 A texture map that another slot, material or modifier also uses is not changed in place, as that would change the others as well. The edit is taken only when the file holds another texture map with exactly the new values: the slot then points to that one. Otherwise it is refused, and the reason names what else uses the map: "the texmap '...' is also used by ...: editing it here would change that too", or "the texmap '...': a part of it is also used by ...: editing it here would change that too". The file and the placement of a map are checked apart: a placement that another slot uses refuses an edit of the placement only. When the file holds objects the editor does not read, it cannot tell who else uses a map, and the edit is refused: "the file holds ..., which the editor does not read: the texmap may be used there too, so it is not edited here".
 
-Older versions of the NeL Material script gave the Standard material under a NeL Material a copy of the map of texture slot 1 (and of slot 2 for the specular map). Such a copy belongs to the material: a new file in the slot is written into it too, so that 3ds Max shows the new texture, and a note of the save says so.
+Older versions of the NeL Material script gave the Standard material under a NeL Material a copy of the map of texture slot 1 (and of slot 2 for the specular map). Such a copy belongs to the material: a new file or crop in the slot is written into it too, so that 3ds Max shows the new texture, and a note of the save says so.
 
 ## Checks around a save
 
 1. The file on disk must still be the one that was loaded or last saved. Otherwise the save is refused and the changed-on-disk bar appears.
 2. Every edit must be one the file can take. Otherwise nothing is written, and the error lists the edits that cannot be: "Nothing was written: *n* change(s) of '...' cannot be written into the file".
 3. The new file is written beside the old one, read back and checked, then put in its place in one step. If the editor or the system stops in the middle, the temporary file stays beside the file; the next load says so in the Messages tab: "'...' is left from a save of '...' that did not end, and the editor does not read it: compare it with the file, then remove it." The editor never removes it itself.
-4. The saved file is read again the way the exporter reads it, and every material and every node's material is compared with what the editor shows. If anything differs, the save fails and the file is put back: "The file was put back as it was before the save."
+4. The saved file is read again the way the exporter reads it, and every material, every node's material, and the NeL properties and the name of every node are compared with what the editor shows. If anything differs, the save fails and the file is put back: "The file was put back as it was before the save."
 
 ## The backup
 
@@ -601,7 +783,9 @@ What a save did that you may want to check is listed under the material's name a
 - a value of the Standard material inside a NeL Material that is animated or shared and so was not kept in step: 3ds Max shows the old value there, and the export reads the NeL values;
 - a Standard material under a NeL Material whose maps did not follow its texture slots before, which older versions of the script did not keep: "... the Standard material under the NeL Material now shows texture slot 1 in its diffuse and ambient maps, as 3ds Max does when the material's rollout is opened; the maps it showed before stay in the file". 3ds Max does the same when the rollout of that material is opened;
 - a map of that Standard material that followed its texture slot, and that the save could not keep in step with the slot you changed (a Standard material shared with another material, for example): "... the Standard material under the NeL Material no longer matches texture slot 1 in its diffuse map; 3ds Max brings it in line when the material's rollout is opened". A map that did not follow its slot before gets no note;
-- a copy of the slot's map in that Standard material that showed another file: "...: the Standard material under the NeL Material showed '...' for this slot, not the slot's file; it now shows '...' too";
+- a copy of the slot's map in that Standard material that showed another file or crop: "...: the Standard material under the NeL Material showed '...' for this slot, not the slot's file; it now shows '...' too", or "...: the Standard material under the NeL Material showed another crop for this slot than the slot's; it now shows the slot's crop too";
+- a text stored with `_` for characters the file cannot hold: "Texture 1, file 2: '...' is stored as '...' (the file keeps this text in the Windows-1252 code page; what it cannot hold is replaced by '_').", or for a NeL property "'...': ... is stored as ...: a .max file keeps this text in the Windows-1252 code page, and 1 of its characters that this code page does not have was replaced by '_'.";
+- a bitmap path that its older 8-bit copy cannot hold: "...: the path '...' is stored in full. The file also keeps an older copy of it as 8-bit text, which cannot hold every character of this path: there '_' stands for each of them. Should 3ds Max not find the texture, give it a path of Western European characters";
 - a new file for ID 1 of a NeL Multi Bitmap: "...: 3ds Max shows the previous image of ID 1 of the NeL Multi Bitmap until Get or a texture set is used there; the export takes the new file". In 3ds Max, click **Get** in the **Additionnal bitmaps** rollout, or choose a texture set, to see the new file;
 - after an assignment, the scene material library, which the editor does not change: "material '...': the material is on the node; the scene's material library was not changed (it does not list this material)", or "material '...': it is on no node now; the scene's material library was not changed and still lists it, so the file keeps it";
 - what the backup holds: "The backup '...' holds the file as it was before this save.", "The backup '...' (...) was kept as it was: it holds the file as it was before an earlier save.", or after an **Overwrite**, "... it holds an older version of the file. The version another program had written, which this save replaced, has no copy." A `.bak` that was not a complete file: "The backup '...' was not a complete file: it holds the file as it was before this save now."
@@ -629,6 +813,9 @@ Then, for each kind of edit you made:
 | A slot that now points to another texture map of the file | The map button shows an instance, and the diffuse map of the Standard material matches. |
 | A renamed material | The material shows its new name in the Material Editor and in Track View. |
 | An assigned material | The node shows the material in the viewport, and the Material Editor gets it from the selected node; its export uses it. |
+| A Standard material | Its Basic Parameters show the new values, and its Maps rollout the switches and the Diffuse map. |
+| A NeL property of a node | The **Node Properties** of the NeL plug-in show the new value for the node; a property you reset shows its default. |
+| A renamed node | The node has its new name, and the LOD lists, radial normal groups and bone scales that named it show the new name. |
 
 File Properties may list the old paths until 3ds Max saves the file.
 
@@ -651,8 +838,11 @@ Commit the sidecar together with the model: the build reads it.
 - Two materials of a model named "Wood" and "wood" are two materials, but a sidecar cannot hold the NeL data of both. A note in the Messages tab says so when the model opens: "The materials 'Wood' and 'wood' have names that differ only by letter case: they are two materials, but a sidecar cannot hold the NeL data of both ...", and a save of both into the sidecar is refused: "The materials 'Wood' and 'wood' have names that differ only by letter case, which the export refuses in a sidecar as ambiguous: rename one of them". For a glTF, keep their NeL data in the model file; otherwise rename one in the source file.
 - An entry whose name differs from a material's only by letter case is not used, and a warning in the Messages tab says so: "The sidecar entry 'wood' matches no material of the model, which has 'Wood': names bind exactly as written, so it is not used ...". Write the name with the same letter case in both.
 - A sidecar with two entries of one name, or whose names differ only by letter case, has errors, and the model opens read-only: "... the name differs only by letter case from the earlier entry '...', which the export refuses as ambiguous: remove or rename one of them".
+- The NeL properties of the nodes are bound the same way: two nodes whose names differ only by letter case cannot both have an entry, and an edit of the properties of both is refused with the two names (see [Node properties of other models](#node-properties-of-other-models)).
 
-A save writes the full NeL data of the materials you edited. The other materials keep what they had, and a material that had no NeL data and was not edited gets none, so the build converts it as before. Everything else in an existing sidecar stays: the entries of other materials and the node properties among it. Before a new sidecar takes the place of the old one, it is read back the way the build reads it; if anything differs, nothing is saved. A read-only sidecar is refused: "The sidecar '...' is read-only: make it writable (or check it out), then save again." No backup copy of a sidecar is made.
+A save writes the full NeL data of the materials you edited, and the NeL properties of the nodes you edited. The other materials keep what they had, and a material that had no NeL data and was not edited gets none, so the build converts it as before. Everything else in an existing sidecar stays: the entries of other materials and nodes, and what other tools keep in an entry. Before a new sidecar takes the place of the old one, it is read back the way the build reads it; if anything differs, nothing is saved. A read-only sidecar is refused: "The sidecar '...' is read-only: make it writable (or check it out), then save again." No backup copy of a sidecar is made.
+
+A sidecar is written with its numbers at the precision of a float, the precision the export reads them at. A save that would change a number the sidecar holds, such as one another tool wrote that a float cannot hold, is refused with the number, its place and what it would become: "The sidecar was not saved: the sidecar '...' holds ... in ... of the entry of the node '...', which the save would write as ...: the editor writes the numbers of a sidecar as floats, the precision the export reads them at. Change that number in the sidecar to one a float holds, or take it out, then save again. '...' is as before."
 
 ## Materials without NeL data
 
@@ -678,7 +868,15 @@ For models of other formats the selector shows **sidecar**, greyed with the reas
 
 ## glTF files saved from a .max file
 
-A glTF saved from a `.max` file, by the `.max` converter of the build or by **Save As glTF...**, keeps its NeL data in the file: the editor edits its materials there, and the selector is greyed with "This glTF was saved from a .max file: its export reads the NeL data in the file itself, never a sidecar." The export does not read a sidecar beside such a file, and the editor warns about one. Its assignments, the materials of its lightmapped objects and its animation keys are changed in the `.max` file, which is then saved as glTF again.
+A glTF saved from a `.max` file, by the `.max` converter of the build or by **Save As glTF...**, keeps its NeL data in the file: the editor edits its materials there, and the selector is greyed with "This glTF was saved from a .max file: its export reads the NeL data in the file itself, never a sidecar." The export does not read a sidecar beside such a file, and the editor warns about one.
+
+Every node of the `.max` file is a node of the glTF, with its name, its place in the hierarchy, its transform, the kind of its object and the NeL properties it stores. The Scene panel shows the nodes as the `.max` file has them (a node the conversion wrote under another name, because a node before it has the same name, is shown by its name in the `.max` file), and the Node page edits their properties in the glTF (see [Node properties of other models](#node-properties-of-other-models)). Only the meshes come with their geometry:
+
+- A light, a PACS primitive or a particle system is a node without its object. The lights are in the instance groups and the lightmap scene the conversion built, the PACS primitives in the PACS data it built, the particle systems in its instance groups. None of these follows a change of the glTF, and the view of such a glTF draws no light and no PACS primitive.
+- A flare, a water surface or a remanence is in it as the shape the conversion built.
+- A camera, a helper or a bone is a node with its transform; the skeleton is the one the conversion built.
+
+What you edit in such a glTF is its materials, but for those of its lightmapped objects, and the NeL properties of its nodes, with what its export does not follow said on the Node page. Its lights, PACS primitives, particle systems, flares, water surfaces and remanences, the names of its nodes, its assignments and its animation keys are changed in the `.max` file, which is then saved as glTF again.
 
 ## Parameters that are part of the mesh
 
@@ -698,7 +896,7 @@ The tooltip ends with what to do: "This is part of the mesh, which the export bu
 
 ## What the build does with it
 
-The shape process exports the model with the NeL data of its sidecar or of its glTF file, and exports it again when the sidecar is newer than its last export. The format is described under The NeL sidecar of a model on [NeL-Specific glTF Extras](/drafts/nel_gltf_extras).
+The shape process exports the model with the NeL data of its sidecar or of its glTF file, the properties of its nodes among it, and exports it again when the sidecar is newer than its last export. The format is described under The NeL sidecar of a model on [NeL-Specific glTF Extras](/drafts/nel_gltf_extras).
 
 # Save As glTF and exporting
 
@@ -706,8 +904,8 @@ The shape process exports the model with the NeL data of its sidecar or of its g
 
 **File > Save As glTF...** writes the scene as a glTF model with the NeL data of its materials inside, and the editor then continues on the new file.
 
-- **A `.max` file** is converted by the `.max` converter of the build, from the file as saved, with the options the build gives it for that file. Its glTF is written at the name you choose, with its buffer `<name>.bin` beside it. When the scene has unsaved edits, the editor asks first: "*file* has unsaved edits. Save As glTF reads the file on disk: save it first?", with **Save and Save As glTF** and **Cancel**. The conversion runs in the background: the status bar shows "Saving *file* as glTF..." with **Cancel**, and you can go on working.
-- **A glTF model** (`.gltf` or `.glb`) is copied with your edits: the NeL data of its materials goes inside, also what its sidecar held, and the materials of its primitives are as you assigned them. Its buffers are copied beside it and named after it: `<name>.bin`, or `<name>_<n>.bin` when there are several. A `.glb` stays a `.glb`. The model and its sidecar stay as they were last saved. The images keep their names; when they lie beside the model, a note says "The images the glTF names beside the model (...) are not copied: the editor and the NeL tools find the textures in the project's texture folders; a glTF viewer looks for them beside the file."
+- **A `.max` file** is converted by the `.max` converter of the build, from the file as saved, with the options the build gives it for that file. Its glTF is written at the name you choose, with its buffer `<name>.bin` beside it. What it holds of the `.max` file, and what you can edit in it, is under [glTF files saved from a .max file](#gltf-files-saved-from-a-max-file). When the scene has unsaved edits, the editor asks first: "*file* has unsaved edits. Save As glTF reads the file on disk: save it first?", with **Save and Save As glTF** and **Cancel**. The conversion runs in the background: the status bar shows "Saving *file* as glTF..." with **Cancel**, and you can go on working.
+- **A glTF model** (`.gltf` or `.glb`) is copied with your edits: the NeL data of its materials goes inside, also what its sidecar held, the materials of its primitives are as you assigned them, and the NeL properties of its nodes as you edited them. Its buffers are copied beside it and named after it: `<name>.bin`, or `<name>_<n>.bin` when there are several. A `.glb` stays a `.glb`. The model and its sidecar stay as they were last saved. The images keep their names; when they lie beside the model, a note says "The images the glTF names beside the model (...) are not copied: the editor and the NeL tools find the textures in the project's texture folders; a glTF viewer looks for them beside the file."
 - **Other formats** are refused: "*file* is not a glTF. Export it as glTF from the modelling tool, then open that file."
 
 The file dialog proposes the name of the scene in its folder, and asks before it replaces a file. When the glTF is written, it opens in place of the scene, with an undo history of its own: the steps of the old scene are not kept, and the tooltip of the entry says so before. The status bar says "Saved as *name* (*n* files written): the editor continues on it with an undo history of its own; *file* on disk is as it was last saved." What the converter said of a `.max` file, such as a part it left out, is shown with the new scene as an error to dismiss: "Save As glTF of *file* said: ...".
@@ -783,7 +981,7 @@ The light bulb of the toolbar, **Lighting**, drops down the Lighting panel; it c
 | --- | --- | --- |
 | **View lights** | **Key** (directional), **Fill** (point), **Camera** (point, off by default) | They follow the camera. **Az°** turns from behind the camera toward its left, **El°** rises above the view direction. The Camera light sits at the camera; its two spinners are where its light starts to fade and where it ends, in metres (12 and 20, as the player's light in the game). |
 | **Scene lights** | **Sun** (directional), **Fill** and **Back** (point) | They stay in place around the model. **Az°** turns from +X toward +Y, **El°** rises above the horizontal. |
-| **File lights** | The lights stored in the model | Where the file places them. They are all switched on whenever a model opens. |
+| **File lights** | The lights stored in the model | Where the file places them. They are all switched on when a model first opens in a run; opened again in the same run, a model keeps the lights you switched off. |
 
 Each light has a row: its switch; a color swatch (the diffuse color, or the ambient one for an ambient light) that opens the Color Selector; an arrow with **Diffuse Color...**, **Ambient Color...**, **Specular Color...** and, for the built-in lights, **Reset This Light**; its role; and its direction, the Camera light's distances, or what the light of the file is (for example "point 2–5 m"). The check box of a set switches all its lights, and shows a partial state when some are on. A light of the file that could not be read is greyed.
 
@@ -950,8 +1148,13 @@ The preview is the file alone, and the status line says what it leaves out: "Thi
 | "'*model*' names the file '...', which is not read: ..." | A file the model names lies outside the folder of the model and the graphics folder, or is a network or device path. | Put the file beside the model or in the graphics folder, point the model to it, and export the model again. |
 | "the glTF '...' nests *n* arrays and objects deep (at ...), more than the 20 the import takes ..." | The JSON of the glTF nests too deep for the importer. | Flatten the extras of the file. |
 | "The node '...' gives no shape: ..." | A node with meshes cannot be built, or its name cannot name its shape file. | Fix the node in the source file, as the message says, and export again. |
+| "the node '...' names the node '...' (...), and *n* nodes of the scene have that name (...). Which of them is meant is in nothing the file stores, ..." | A LOD list, the pivot of a radial normal group or a bone scale reference names a name several nodes have. | Give each of these nodes a name of its own. |
+| "The PACS primitive of this node is under a modifier. ..." | The PACS primitive export writes nothing for this node, and the view draws nothing for it. | Remove the modifiers of the node in 3ds Max. |
+| "This file was last saved by a version of 3ds Max the editor does not support (Scene version 0x...). ..." | The file is read as a file of 3ds Max 9 or 2010; what its version stores otherwise may be shown wrongly. | Compare the scene with 3ds Max; save it from 3ds Max 9 or 2010 to edit it here. |
 | "The materials '...' and '...' have names that differ only by letter case ..." | A sidecar cannot hold the NeL data of both. | For a glTF, keep the NeL data in the file; else rename one in the source file. |
 | "The sidecar entry '...' matches no material of the model, which has '...': names bind exactly as written ..." | The letter case of the entry and of the material differ. | Write the name the same way in both. |
+| "The names of the nodes '...' and '...' differ only by letter case, and the sidecar '...' would hold an entry for each: ..." | An edit of the NeL properties would give the sidecar two entries the export refuses as ambiguous. | Set the property on one of the two nodes alone, or rename one in the source file. |
+| "The sidecar was not saved: the sidecar '...' holds ... which the save would write as ..." | A number of the sidecar does not hold in a float, the precision the editor writes. | Change that number in the sidecar, or take it out, then save again. |
 | "'...' is left from a save of '...' that did not end ..." | A save was stopped in the middle; its temporary file stayed. | Compare it with the file, then remove it. |
 | "'...nel.cfg' does not exist: textures are found by their paths only, not by their names in the texture folders." | The graphics folder has no `nel.cfg`. | Check the graphics folder; without the file, textures stored by name only are not found. |
 | "*file* cannot be opened: Loading '...' would stop the editor (...), so it is not opened." | The libraries cannot read this file. | Open it in 3ds Max or the modelling tool; save it again from there. |
@@ -965,6 +1168,9 @@ The preview is the file alone, and the status line says what it leaves out: "Thi
 | "Texture *n* has no map: add a Bitmap to the slot in 3ds Max, then choose its file here." | A `.max` file does not take a new texture map in an empty slot. | Put a Bitmap into the slot in 3ds Max; then its file can be chosen here. |
 | "No node is selected: select nodes in the Scene panel or in the view." | An assignment or a framing without selected nodes. | Select nodes first. |
 | "'*node*' cannot take it: ..." | The node cannot take the material, with the reason. | See [Assigning materials](#assigning-materials). |
+| "Rename '...' to '...'? The export changes with the name: ..." | The rename of a node changes more for the export than its name. | Read the list, then **Rename** or **Cancel** (see [Renaming a node](#renaming-a-node)). |
+| "Another node of the scene is named '...' (...): ..." | Two nodes cannot share a name, whatever the case of its letters. | Choose a name no other node has. |
+| "A model file binds its nodes to their NeL data, in the sidecar or in the file, by their names, so the editor does not rename them: ..." | The node of a model file is not renamed here. | Rename it in the tool the model is made with, and export again. |
 | "'...' is read-only, and a material assignment is always written into the model file ..." | The glTF file is read-only, and an assignment goes into it. | Make the file writable (check it out), then assign again. |
 | "*file* changed on disk since it was loaded." | Another program wrote the file. | **Reload**, or **Overwrite**. |
 | "The version on disk now is replaced without a copy: the backup '...' (...) holds an older version of the file and is kept as it is. Copy the file first to keep the version on disk now." (on the bar and in the tooltip of Overwrite) | An **Overwrite** would replace what the other program wrote, and the complete `.bak` keeps an older version. | Copy the file first if you want to keep that version, then **Overwrite**; or **Reload**. |
