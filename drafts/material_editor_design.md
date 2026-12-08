@@ -439,8 +439,9 @@ The defaults below are what the code does today, so that work can proceed.
 Gaps of the existing exporters, recorded here because they decide what an edit in the editor can reach:
 
 - The headless water builder reads the bump and displace parameters, the height factor and the pool id, and none of the splash, scene environment map, realtime reflection or fresnel parameters (see [NeL Material Parameters](./nel_material_parameters)).
-- The mesh build of the headless shape exporter does not apply the placement matrix of a texmap to the UVs; only the texture matrix export (`bExportTextureMatrix`) carries a placement to a shape.
 - The headless mesh build does not make the per-pixel-lighting vertex program that the shaders 7 and 8 ask for; it leaves the mesh's vertex program empty.
+
+What an edit of a placement reaches: the mesh build of the headless shape exporter bakes the placement of a texmap (its offset, tiling and angles) into the UVs, before the crop, where the material does not export its texture matrix: every Standard material, and a NeL Material without `bExportTextureMatrix`. With `bExportTextureMatrix` the placement reaches a shape as the texture matrix of the stage, and the UVs carry the crop alone.
 
 # See also
 
