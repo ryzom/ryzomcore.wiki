@@ -66,7 +66,22 @@ by `mesh_utils/gltf_nel_scene.cpp` — **directly from the glTF JSON, never thro
 and reconstruct the exact pre-build state (`CMeshBuild`/`CMeshBaseBuild`/`CMaterial`), so the
 replayed NL3D build yields a **byte-identical .shape** on the same host (gated by ctest
 `pipeline_max_gltf_corpus`). The exact-tier import triggers on `asset.extras.nel_source`
-(the source `.max` basename); `--no-nel-extras` forces the generic assimp route.
+(the source `.max` basename); `--no-nel-extras` forces the generic assimp route. A `.glb` takes this route as a `.gltf` does, told by its bytes (a `.glb` starts with its magic), not by its name: the converter's `.gltf` and its `.bin` packed into one file work, the `.bin` being the binary chunk, the buffer without a `uri`. The buffers a view names are read as the format gives them (a file beside the glTF, a base64 data URI, or the binary chunk of a `.glb`); a buffer no view names is not read.
+
+## Layout of the NeL data (`asset.extras.nel_layout`)
+
+The converter numbers the layout of its data in `asset.extras.nel_layout` (a file without the member is layout 1), so that a reader can tell a file it cannot build from as it would build from a file of its own time:
+
+| Layout | What the file holds |
+|---|---|
+| 2 | The mesh of a LOD node names the materials of its own node. |
+| 3 | The properties the nodes store are what a build reads, and a node its own switches keep out of the export has the data of a shape. |
+| 4 | The texture coordinates of a mesh carry the placement of the maps of its materials (offset, tiling, angles) wherever the material does not export its texture matrix, as the shape export bakes it; before, they carry the crop alone. |
+| 5 | The mesh of a LOD node is in the space of the node with the LOD list, as the level of the multi-LOD shape is built, with its normals in `nel_normals` of each primitive where they differ from the ones a viewer draws; a glTF viewer draws the mesh where its node is. |
+
+A build from a file of a layout before 5 writes no multi-LOD shape with a level of a LOD node: the level may stand elsewhere than in the game, and the file cannot say whether one of its levels is placed otherwise than its node. It says an error that names the LOD node and asks to convert the `.max` file again; a multi-LOD shape whose LOD nodes give no level, and every other shape of the file, are built as before. A build from a file of a layout above the one it reads refuses it.
+
+**The checks of the reader.** `mesh_export` reads such a glTF only through checks of what the file says: every member it takes has the type the converter writes, every index is below what it names, every count fits what it counts, a number that must be a value of an enumeration of the engine is one of its values, and the values the engine builds take without a check of their own (a weight of a skinned vertex, the textures of a LightMap or UserColor material, a remanence of 2 slices or more, and the like) are checked before the build. A buffer view is held to the bytes of its buffer, and an accessor is read as the component type and the type it says. A file that fails a check is refused whole: `ERROR: <file>: <the place of the value in the file, the value and its limit>. Nothing of the file is written: write the file again with the converter`, exit code 1, and no output is written: each output is made in a temporary file beside its place, `<file>.tmp<n>`, and takes its place once the whole file is read. What the route says of one node stays an error of that node, with the other outputs written: a name that cannot name its file, a property changed since the conversion, a LOD list that names a name several nodes have, the numbers of an MRM its builder does not take, a remanence whose trail is longer than its render draws (the corners times the slices plus one above 65536). A pivot of a radial normal group that names a name several nodes have is no error: the mesh the converter carried has the normals of the nearest of them, as the shape export builds them, and the converter said so.
 
 ## Per-node (max2gltf)
 
