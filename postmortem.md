@@ -2,7 +2,7 @@
 title: Nevrax Postmortems
 description: 
 published: true
-date: 2026-03-15T04:31:53.408Z
+date: 2026-12-10T22:19:38.214Z
 tags: 
 editor: markdown
 dateCreated: 2025-07-30T20:15:52.477Z
@@ -58,3 +58,7 @@ dateCreated: 2025-07-30T20:15:52.477Z
 * [Sound Design for Cluster Systems (2003)](nel/sound_clusters)
 * [NeL Sound Postmortem (2001)](nel/sound_postmortem)
 * [NeL Sound Specification (2001)](nel/sound_specification)
+
+# Press Kit (2004)
+
+* [Frequently Asked Questions](pk2004/faq)
