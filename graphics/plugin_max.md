@@ -61,7 +61,7 @@ TODO
 ## Node Properties: Misc  
 ![img/wiki_up//image013.jpg](/nel/plugin_max/image013.jpg)  
   
-We are currently only using the \[Mesh interfaces\] section in the \[Misc\] Tab. In the \[Mesh Interfaces\] section there is a field for \[Interface .max file\]. This field is filled out with the path name where the .max file is located. The \[Interface weld threshold\] field is where you set the distance the weld operation will look for vertices to weld. The \[Get interface normals from scene objects\] check box will tell how to compute the normals at the boundary vertices during export.  
+We are currently only using the \[Mesh interfaces\] section in the \[Misc\] Tab. In the \[Mesh Interfaces\] section there is a field for \[Interface .max file\]. This field is filled out with the path name where the .max file is located. The \[Interface weld threshold\] field is where you set the distance the weld operation will look for vertices to weld. The \[Get interface normals from scene objects\] check box will tell how to compute the normals at the boundary vertices during export. With it, the normals come from the faces of the other objects of the scene taken without their skin (a Physique or Skin modifier is disabled while their faces are read), in their bind pose as the exported mesh is, so the pose of the scene at the export frame does not change them; the headless exporters take them the same way.  
   
 TODO: More info on MRM  
   
