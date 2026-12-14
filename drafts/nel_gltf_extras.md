@@ -695,7 +695,9 @@ CMeshBaseBuild + shape-build recipe, occluder meshes, source-fidelity lights), b
 verbatim as a direct `pipeline_max_export_shape --lm-scene` run writes them. The stream is version
 1 (`NL3D::CLightmapScene::serial`): after the receivers, the state of the materials of each
 occluder and receiver that `CMaterial::serial` does not store (the stained glass flag), in a block
-of its own version; version 0 streams still read. A stream that holds anything after the scene is
+of its own version; version 0 streams still read. The receiver record is version 1: each geometry
+of a receiver carries the shadow flags of its node (a record of version 0 gives its geometries the
+flags of its base). A stream that holds anything after the scene is
 refused, as a damaged file or a later version read with an earlier header. The flow IS
 the shape exporter's whole per-file flow (`PMB_SHAPE_NO_MAIN` guards its main; the writer's
 own node loop keeps feeding the glTF encoder) run in lightmap-scene-only mode: nodes that

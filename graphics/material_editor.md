@@ -1063,7 +1063,7 @@ Each kind of output goes into a folder of its own inside the folder you chose:
 | `shape` | One shape per exported object, named after it in lower case. With the lightmaps, the lightmapped shapes replace the plain ones. |
 | `shape_coarse` | The shapes of the objects whose LODs hold a coarse mesh. |
 | `shape_anim` | The default animations of the objects flagged for automatic animation. |
-| `lightmap` | The lightmaps (**Export Scene and Lightmaps...** only). |
+| `lightmap` | The lightmaps (**Export Scene and Lightmaps...** only); an object with several levels of detail gets the lightmaps of each level, named after the node of that level. |
 | `skel`, `anim`, `swt` | The skeleton of the node named Bip01 (the one, wherever it is in the scene), the animation of the file and the skeleton weight template, when the scene has them. With several nodes named Bip01 the skeleton and the animation are not exported (see below). |
 | `clod`, `veget` | Character LODs and vegetables, when the scene has them. |
 | `ig`, `cmb`, `pacs_prim` | Instance groups, collision meshes and PACS primitives, when the scene has them. |
@@ -1168,6 +1168,7 @@ Materials with the LightMap shader get their lightmaps from the lightmapper of t
 The lightmapper makes one layer of lightmaps per light group of the lights, and one per animated light. The game switches and tints these groups, for day and night. The Lighting panel lists the layers under **Lightmap layers**: their names are "Group 0", "Group 0, *animated light*", "Scene Sun" for a Scene light in a layer of its own, or "Scene lights" when the Scene lights share one. The check box of a layer switches it, and the swatch of a layer of the file tints it, both at once, without a calculation.
 
 ![The workshop with all its lightmap layers on](/graphics/material_editor_layers_all.png)
+- An object with several levels of detail is lightmapped level by level, as the NeL plug-in of 3ds Max lightmapped each level of such a shape: each level with the lightmaps of its own node, so that the level selector (see **Levels of detail** under [The view](#the-view)) shows each level with its own lightmaps.
 
 ![The same workshop with the layer of group 1 switched off](/graphics/material_editor_layer_off.png)
 
@@ -1190,6 +1191,7 @@ A calculation starts when the changes settle ("Lightmaps: calculating again when
 
 The Scene lights that are switched on are baked into the lightmaps too:
 
+| The texture file of the first stage of a blended or alpha tested material that casts shadows, changed on disk (its alpha makes the shadow) | Calculates again |
 - each in a layer of its own, when the layers of the file leave room for three more;
 - all in one shared layer, with their colors, when there is room for one;
 - not at all otherwise; their role then says "no room".
@@ -1213,9 +1215,9 @@ To see a lightmapped interior as a player sees it at night: Lightmaps on, the la
 
 ## What is not lightmapped
 
-- Objects with several levels of detail keep their Normal stand-in.
+- A level of detail that is a coarse mesh has no lightmap UVs, and the game draws it without lightmaps; where its materials take lightmaps, the note of the object says that the view's picture of its lightmaps is not the game's.
 - Objects with no face of a LightMap material, or whose lightmap UVs are missing or out of range, are drawn without lightmaps: black but for the Camera light, as in the game.
-- Skinned meshes are never lightmapped.
+- Skinned meshes are never lightmapped, nor an object with several levels of detail one of which is skinned.
 - An object whose calculation fails keeps its Normal stand-in, and the line under the switch counts it ("... *n* failed"); the other objects are lit. The tooltip of that line lists each object that failed with its reason ("Receivers that failed:"), and its link **Show them** lists them in the panel (**Hide them** folds the list). While Lightmaps is on, the Scene panel marks the nodes of those objects with the red light, and their tooltip says "Its lightmaps failed: ...".
 
 The line under the Lightmaps switch mentions problems of the scene; its tooltip lists them.
