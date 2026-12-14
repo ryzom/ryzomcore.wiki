@@ -12,7 +12,7 @@ Water surfaces are authored in 3ds Max as flat meshes carrying a [NeL Material](
 
 # Geometry
 
-A water surface must be a **flat, convex** polygon (a single planar shape — lakes with complex shorelines are built from several convex surfaces on the same plane). The object must carry exactly one NeL Material with the shader type set to *Water (shiny water shader)*; sub-materials are not supported. If you use the ColorAlpha map (see below), the mesh needs a UV mapping applied.
+A water surface must be a **flat, convex** polygon (a single planar shape — lakes with complex shorelines are built from several convex surfaces on the same plane). The object must carry exactly one NeL Material with the shader type set to *Water (shiny water shader)*; sub-materials are not supported. If you use the ColorAlpha map (see below), the mesh needs a UV mapping applied in map channel 1: without it the export writes no water shape.
 
 Surfaces on the same plane at the same height behave as one body of water in the engine — they share waves and, when enabled, share one realtime reflection.
 
@@ -30,6 +30,8 @@ With the Water shader selected, the material's texture slots take on water-speci
 | 6 | **Displace** — large-wave height map (perturbs the small waves) | yes |
 | 7 | **ColorAlpha** — large-scale color modulation; its alpha is the shore fade | optional |
 | 8 | Unused | — |
+
+The ColorAlpha map is the bitmap slot 7 holds, whether the slot is switched on or off: the export maps it onto the plane of the water through the UVs of map channel 1, with the offset, tiling, angles and crop of the map. With the slot switched on, a map that is not a bitmap (or a NeL Multi Bitmap) gives no water shape; switched off, it gives no ColorAlpha map. To have no ColorAlpha map, leave the slot empty.
 
 Day and night environment maps are cross-faded by the game's day/night factor. The *Use scene envmap above/under water* checkboxes switch the surface to a dynamically generated sky environment map instead of the painted one; this mode was never used in Ryzom production (the painted maps always won on quality).
 
