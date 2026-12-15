@@ -32,7 +32,7 @@ Now that you have the NeL Export added to the \[Utilities\] tab, click on it and
 * **View The Scene**: launch the ObjectViewer with the selected meshes.
 * **Options**: displays options that are available for the scene.
 * **Node Properties**: Displays properties for objects being exported to the game engine. These properties are important to allow the content to be viewed correctly in game.
-* **Test Interface Mesh**: Tests the interface mesh scene file specified in the node properties. This scene file is a .max file that specifies how MRM will handle the different parts in a multi part mesh.  
+* **Test Interface Mesh**: Tests the interface mesh scene file specified in the node properties. This scene file is a .max file that specifies how MRM will handle the different parts in a multi part mesh.   When the interface of a mesh cannot be bound, the message names the mesh, and the log has the reason (no interface file, a negative threshold, an interface file that does not merge).
 
 The exports evaluate the scene at frame 0, whatever the time slider shows, so a file exports the same from these buttons, from the build pipeline and from the headless exporters; the animation exports sample their own range. This covers shapes, skeletons, vegetables, character LODs, collisions, PACS primitives (their place and their size, without changing the selection), instance groups and zones, and the exports and checks of the Ligoscape utility with their error markers and the zone snapshots (`NeLLigoMakeSnapShot` and the picture `NeLLigoExportZone` writes). **View The Scene**, **Test Interface Mesh**, the physique mirror and the patch editing functions of the script work at the frame of the time slider.
 

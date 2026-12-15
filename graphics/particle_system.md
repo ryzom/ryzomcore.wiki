@@ -61,7 +61,7 @@ A particle system file is checked as it is read. A file that fails a check is no
 - What an emitter, a force, a zone, a light, a sound or a particle keeps for each particle holds the particles of its located, and an attribute memory has the attribute maker of its values.
 - The global color of a system is not made by an attribute maker with memory.
 
-Copy and Paste of a located keeps its extern ids (a pasted emitter is found by its trigger) and its parametric motion.
+Copy and Paste of a located keeps its extern ids (a pasted emitter is found by its trigger) and its parametric motion. A merge that cannot be done (a system that must end, because it bypasses the limit of its integration steps, would take particles that last forever) is refused and leaves the edited system exactly as it was. For tool authors: `CPSLocated::unbind` takes the extern id of the unbound object out of its system, as detaching a located does.
 
 Animation files are checked the same way: a damaged `.anim`, skeleton weight or animation set file is said with an `ASSET ERROR` warning and not added. The client says such an animation is refused, once, and does not read the file again in that run.
 
