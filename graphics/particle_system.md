@@ -52,6 +52,19 @@ Forces should be tagged to be in "world" coordinate system, as shown in the scre
 
 ![force.jpg](/nel/3d/particle_system/force.jpg)
 
+## Files the engine refuses
+
+A particle system file is checked as it is read. A file that fails a check is not used: the load stops with a warning (`ASSET ERROR`) that names the file and what is wrong, and the editors show the message and keep the system that was loaded before. The checks concern damaged files; the particle editors do not write a file that fails one.
+
+- The time threshold of the accurate integration is at least 0.0001 s, the lower bound of the editors' field. Whatever the threshold, one step of a system makes at most 4,096 integration passes.
+- A constant emission count is at most 65,535, the upper bound of the editors' field.
+- What an emitter, a force, a zone, a light, a sound or a particle keeps for each particle holds the particles of its located, and an attribute memory has the attribute maker of its values.
+- The global color of a system is not made by an attribute maker with memory.
+
+Copy and Paste of a located keeps its extern ids (a pasted emitter is found by its trigger) and its parametric motion.
+
+Animation files are checked the same way: a damaged `.anim`, skeleton weight or animation set file is said with an `ASSET ERROR` warning and not added. The client says such an animation is refused, once, and does not read the file again in that run.
+
 ## Some samples
 
 You will find some examples (.max and .shape) of material here: https://web.archive.org/web/20050428012503/http://hulud.planet-d.net/?item=19&lang=en
