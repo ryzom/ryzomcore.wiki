@@ -1228,7 +1228,7 @@ To see a lightmapped interior as a player sees it at night: Lightmaps on, the la
 - Skinned meshes are never lightmapped, nor an object with several levels of detail one of which is skinned.
 - An object whose calculation fails keeps its Normal stand-in, and the line under the switch counts it ("... *n* failed"); the other objects are lit. The tooltip of that line lists each object that failed with its reason ("Receivers that failed:"), and its link **Show them** lists them in the panel (**Hide them** folds the list). While Lightmaps is on, the Scene panel marks the nodes of those objects with the red light, and their tooltip says "Its lightmaps failed: ...".
 
-The line under the Lightmaps switch mentions problems of the scene; its tooltip lists them.
+The line under the Lightmaps switch mentions problems of the scene; its tooltip lists them. One of them is a set of levels or objects whose lightmaps the export names alike, as their files are named after their nodes: "In the export, the lightmaps of '...' (level 1 of '...') and '...' (level 2 of '...') are named alike (..._<n>.tga), and so are their logs: the files written last replace the others, and the removal of the older lightmaps of a shape may remove layers another of them uses. Give each level a node of its own. The view shows each with the lightmaps calculated for it."
 
 ## Which models
 
