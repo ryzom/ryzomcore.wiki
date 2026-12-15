@@ -33,6 +33,9 @@ Now that you have the NeL Export added to the \[Utilities\] tab, click on it and
 * **Options**: displays options that are available for the scene.
 * **Node Properties**: Displays properties for objects being exported to the game engine. These properties are important to allow the content to be viewed correctly in game.
 * **Test Interface Mesh**: Tests the interface mesh scene file specified in the node properties. This scene file is a .max file that specifies how MRM will handle the different parts in a multi part mesh.  
+
+The exports evaluate the scene at frame 0, whatever the time slider shows, so a file exports the same from these buttons, from the build pipeline and from the headless exporters; the animation exports sample their own range. The same holds for the exports and checks of the Ligoscape utility. **View The Scene**, **Test Interface Mesh** and the zone snapshot show the scene at the frame of the time slider.
+
 Each of these buttons has criteria important to make the exported file work properly. Most of these important criteria are located in the \[Node Properties\]. Click \[Node Properties\] and continue to the next section for an overview.  
   
 
