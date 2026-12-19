@@ -2,7 +2,7 @@
 title: NeL Material Editor
 description: Artists' guide to the NeL Material Editor: opening a .max file, a landscape zone or another model of a project, its scene and its materials, assigning materials to nodes, editing the NeL materials and the Standard materials with the lights and lightmaps of the game, the placement of their maps in the export, the NeL properties and the names of the nodes, the view filter with its categories and the navigation cube, checking the mapping in the view modes, the panoply colors, converting a Standard material to a NeL Material, saving and exporting
 published: true
-date: 2026-12-14T00:00:00.000Z
+date: 2026-12-19T00:00:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2026-11-30T00:00:00.000Z
@@ -74,28 +74,32 @@ The view needs the native windows of X11. In a Wayland session with XWayland, th
 
 # The window
 
-![The NeL Material Editor with a building open: the Scene panel with the selected node and the nodes that use its material, the Materials panel with a Multi/Sub-Object group, the view with the selected node outlined and the Multi/Sub-Object panel under it, and the Material panel](/graphics/material_editor_window.png)
+![The NeL Material Editor with a building open: the Scene tab at the left with the selected node and the nodes that use its material, the view with the selected node outlined and the navigation cube, the Materials tab at the bottom with a Multi/Sub-Object group and the slots of that Multi/Sub-Object beside the samples, and the Material tab at the right](/graphics/material_editor_window.png)
 
-| Place | Panel | What it is for |
+The panels of the window are behind tabs at its edges, each tab with an icon and a name. A click on a tab shows its panel and does not take the keyboard focus, so the keys of the view go on working.
+
+| Place | Tabs | What they are for |
 | --- | --- | --- |
-| Left, top | **Scene** | Every node of the open file, in its hierarchy, with its kind and its material. Nodes are selected here and in the view. |
-| Left, bottom | **Materials** | Every material of the file: the materials on nodes, each sub-material of a Multi/Sub-Object in a slot of its own, and the materials the file holds that no node uses. **Assign to Selection** gives the selected material to the selected nodes. |
+| Right, at the whole height of the window | **Material** and **Node** | **Material**: the material being edited: its name, where it is used, what is wrong with it, and the rollouts of the NeL Material. **Node**: the NeL properties and the name of the selected nodes (see [The Node page](#the-node-page)). |
+| Bottom, from the left edge of the window to the panel at the right | **Materials**, **Messages** and **Console** | **Materials**: every material of the file: the materials on nodes, each sub-material of a Multi/Sub-Object in a slot of its own, and the materials the file holds that no node uses; **Assign to Selection** gives the selected material to the selected nodes. At the right of the samples, the slots of the Multi/Sub-Object of the current material; they are not shown for other materials (see [The Multi/Sub-Object panel](#the-multisub-object-panel)). **Messages**: what opening the scene said, its errors, warnings and notes (see [The Messages tab](#the-messages-tab)). **Console**: the editor's log and its command line. A click on the open tab closes the panel to its tab bar. |
+| Left, above the tabs at the bottom | **Scene** and **Lights** | **Scene**: every node of the open file, in its hierarchy, with its kind and its material; nodes are selected here and in the view. **Lights**: the lights of the view, the lightmaps and their layers (see [Lighting the view](#lighting-the-view)). |
 | Centre | The view | The scene, drawn by NeL. Without a scene, the start page. |
-| Centre, bottom | **Multi/Sub-Object** | The slots of the Multi/Sub-Object of the current material; hidden for other materials. |
-| Centre, at the foot | **Messages**, **Log** | Two tabs, always there: what opening the scene said, its errors, warnings and notes (see [The Messages tab](#the-messages-tab)); and the editor's log. A click on a tab opens it. |
-| Right | **Node** and **Material** | Two pages of one panel, with a switch in its header. **Node**: the NeL properties and the name of the selected nodes (see [The Node page](#the-node-page)). **Material**: the material being edited: its name, where it is used, what is wrong with it, and the rollouts of the NeL Material. |
 
-The panel at the right shows the page of the list you used last: selecting nodes in the Scene panel shows **Node**, choosing a material in the Materials panel shows **Material**, and a click in the view leaves the page as it is. **View > Node Properties** (Ctrl+Shift+N), **View > Material** (Ctrl+Shift+M) and the switch in the header of the panel show a page too. The page that is not shown keeps following the selection.
+The panel at the right shows the tab of the list you used last: selecting nodes in the Scene panel shows **Node**, choosing a material in the Materials panel shows **Material**, and a click in the view leaves the tab as it is. **View > Node Properties** (Ctrl+Shift+N), **View > Material** (Ctrl+Shift+M) and the tabs at the right edge of the window show a page too. The page that is not shown keeps following the selection.
 
-Edits apply at once and are undone with **Edit > Undo**; saving the file and loading it again are in the **File** menu and the toolbar. The panels are separated by splitters you can drag; their sizes are remembered, and **View > Reset Layout** puts them back. **View > Theme** chooses **System**, **Light** or **Dark**.
+Edits apply at once and are undone with **Edit > Undo**; saving the file and loading it again are in the **File** menu and the toolbar. The panels are separated by splitters you can drag. Their sizes, the tab the left panel and the bottom panel show, and whether the bottom panel is open are remembered, and **View > Reset Layout** puts the sizes back to those of a first start: the panel at the right at 30 percent of the width of the window, the left panel at a quarter of it, and the bottom panel at 36 percent of the height, or high enough for two whole rows of samples where that is more and the window has the room. A larger window gives its room to the view. A splitter does not make a panel too narrow for what it shows: the left panel stays as wide as the Lights tab needs with each light on two lines, and the panel at the right as wide as its rollouts with the scroll bar beside them, so that neither scrolls sideways. The window is therefore at least about 870 pixels wide.
 
-The toolbar has, from the left: open; undo and redo; save and revert; frame all, frame selection and the grid; the **Surfaces** and **Textures** buttons, each showing its choice (see [Display modes](#display-modes)); the **Show** button, which says what of the scene the view shows (see [The view filter](#the-view-filter)); the **LOD** button, which says the level of detail the view draws of the shapes that have several (see **Levels of detail** under [The view](#the-view)); the background color; the light bulb, **Lighting**, which drops down the Lighting panel; **Play Animation**, whose arrow drops down **While Playing**; the **Texture set** selector; and the **Panoply** drop-down (see [Panoply colors](#panoply-colors)). The menus:
+**View > Theme** chooses **System**, **Light** or **Dark**. **System** takes the light or dark mode of the system, and follows it when it changes while the editor runs. The panels, the colors of the messages and the Console follow a change of the theme at once. The choice is kept for the next start.
+
+![The same window in the Dark theme](/graphics/material_editor_dark_theme.png)
+
+The toolbar has, from the left: open; undo and redo; save and revert; frame all, frame selection and the grid; the **Surfaces** and **Textures** buttons, each showing its choice (see [Display modes](#display-modes)); the **Show** button, which says what of the scene the view shows (see [The view filter](#the-view-filter)); the **LOD** button, which says the level of detail the view draws of the shapes that have several (see **Levels of detail** under [The view](#the-view)); the background color; the light bulb, **Lighting**, whose menu switches the sets of lights, the lightmaps and the presets and shows the Lights tab (see [Lighting the view](#lighting-the-view)); **Play Animation**, whose arrow drops down **While Playing**; the **Texture set** selector; and the **Panoply** drop-down (see [Panoply colors](#panoply-colors)). The menus:
 
 | Menu | Entries |
 | --- | --- |
 | **File** | **Open...** (Ctrl+O), **Open Recent**, **Close Scene**, **Save** (Ctrl+S), **Revert to Saved**, **Save As glTF...**, **Save NeL Data in Sidecar**, **Save NeL Data in Model File**, **Export Scene...**, **Export Scene and Lightmaps...**, **Exit** |
 | **Edit** | **Undo** (Ctrl+Z), **Redo** (Ctrl+Y), **Assign to Selection** (Ctrl+Shift+A), **Remove Material** |
-| **View** | **Frame All**, **Frame Selection** (F), **Previous View**, **Next View**, **Orientation**, **Node Properties** (Ctrl+Shift+N), **Material** (Ctrl+Shift+M), **Grid** (G), **Highlight Selection**, **Selection Outline**, **Navigation Cube**, **Show**, **LOD Level**, **Surfaces**, **Textures**, **Play Animation**, **While Playing**, **Background Color...**, **Lighting**, **Driver**, **Theme**, **Reset Layout** |
+| **View** | **Frame All**, **Frame Selection** (F), **Previous View**, **Next View**, **Orientation**, **Node Properties** (Ctrl+Shift+N), **Material** (Ctrl+Shift+M), **Grid** (G), **Highlight Selection**, **Selection Outline**, **Navigation Cube**, **Show**, **LOD Level**, **Show Frame 0**, **Surfaces**, **Textures**, **Play Animation**, **While Playing**, **Background Color...**, **Lighting**, **Driver**, **Theme**, **Reset Layout** |
 | **Help** | **About NeL Material Editor** |
 
 The title bar names the scene with its folder, with a star when it has unsaved edits, and the project.
@@ -115,7 +119,7 @@ Open a file with any of these:
 
 One scene is open at a time. The file you open replaces the scene; when the scene has unsaved edits, the editor asks first: "Save the edits of *file* before closing it?" with **Save**, **Discard** and **Cancel**. **File > Close Scene** closes the scene and asks the same.
 
-The file loads in the background, and the window stays usable meanwhile: the start page and the status bar show the stage ("Checking the file", then "Reading the scene and building its shapes"). A `.max` file with landscape zones (NeL patch meshes) opens like any other: see [Landscape zones](#landscape-zones). When it is open, the view shows the whole scene from three quarters above, the Scene and Materials panels list its nodes and materials, and the status bar says "*file* open". What is wrong with the model as a whole is said once in the status bar, for example how many textures were not found and the first of them; the details are with each material, in the Material panel. Everything the load said, its errors, warnings and notes, is in the **Messages** tab under the view (see [The Messages tab](#the-messages-tab)).
+The file loads in the background, and the window stays usable meanwhile: the start page and the status bar show the stage ("Checking the file", then "Reading the scene and building its shapes"). A `.max` file with landscape zones (NeL patch meshes) opens like any other: see [Landscape zones](#landscape-zones). When it is open, the view shows the whole scene from three quarters above, the Scene and Materials panels list its nodes and materials, and the status bar says "*file* open". What is wrong with the model as a whole is said once in the status bar, for example how many textures were not found and the first of them; the details are with each material, in the Material panel. Everything the load said, its errors, warnings and notes, is in the **Messages** tab at the bottom of the window (see [The Messages tab](#the-messages-tab)).
 
 **Files a model names.** A model can name other files: a glTF its buffers, an OBJ its material library, other formats their parts. The editor reads them only from the folder of the model and the folders below it, or from the graphics folder of the project; a network or device path is never read. A file outside these is not read, and the Messages tab names it, for example: "'tree.gltf' names the file '...', which is not read: it lies outside the folder of the model and the graphics folder of the project ('...'), and only files in these are read". The model then opens without that file, or does not open when it cannot do without it. Keep the files of a model beside it, or in the graphics folder.
 
@@ -123,23 +127,23 @@ A file is first checked by a separate process of the editor, so that a file the 
 
 ## The Messages tab
 
-![The Messages tab after a load: the warnings of the scene in their group, each with the node it is about, and the tabs Messages and Log under it](/graphics/material_editor_messages_tab.png)
+![The Messages tab after a load: the warnings of the scene in their group, each with the node it is about, and the tabs Materials, Messages and Console under it](/graphics/material_editor_messages_tab.png)
 
-Everything opening a scene says, its errors, warnings and notes, is listed in the **Messages** tab at the foot of the middle column, and written into the editor's log too.
+Everything opening a scene says, its errors, warnings and notes, is listed in the **Messages** tab at the bottom of the window, and written into the editor's log too.
 
-- The tab bar is always there, under the view: **Messages** and **Log**. A click on a tab opens its panel above the bar; a click on the open tab, or on the arrow at the right end of the bar, closes it. The editor keeps whether it is open, which tab and its height for the next start; **View > Reset Layout** forgets the height.
-- Nothing opens it by itself. After a load the tab shows the number of messages, "Messages (*n*)", with a dot in the color of the most serious level: red for errors, amber for warnings, the color of the text for notes. The editor gives its errors and warnings this red and this amber wherever it shows them (the groups of the Messages tab, the status bar, the Material panel, a texture not found, the result of an export), chosen so that they also read apart for eyes that do not tell red from green; the Log tab keeps the colors of the log's own levels. Its tooltip counts them, for example "What opening testzone.max said: 6 warnings."
+- The tab bar is always there, at the bottom of the window: **Materials**, **Messages** and **Console**. A click on a tab opens its panel above the bar; a click on the open tab, or on the arrow at the right end of the bar, closes it, and the left panel and the view take its height. The editor keeps whether it is open, which tab and its height for the next start; **View > Reset Layout** forgets the height.
+- Nothing opens it or changes its tab by itself. After a load the tab shows the number of messages, "Messages (*n*)", with a dot in the color of the most serious level in place of its icon: red for errors, amber for warnings, the color of the text for notes. The editor gives its errors and warnings this red and this amber wherever it shows them (the groups of the Messages tab, the status bar, the Material panel, a texture not found, the result of an export), chosen so that they also read apart for eyes that do not tell red from green, in the Light and in the Dark theme; the Console tab keeps the colors of the log's own levels. Its tooltip counts them, for example "What opening testzone.max said: 6 warnings."
 - A load that left warnings or notes also says so in the status bar, for example "testzone.max opened with 6 warnings". A click on that line opens the Messages tab. The errors also stay in the error line of the status bar, as before; when there are several, it ends with "(*n* more errors in the Messages tab)".
 - The panel starts with a line on the load: "Opening *file* said 6 warnings. These lines stay as it said them, but for those about the skeleton, which follow a rename of the node named Bip01, and those about the textures and particle systems the view reads, which follow a change of their files on disk: the Material panel shows the messages of a material as they are now, the Node page the problems of the NeL properties of the selected nodes.", or "Opening *file* said nothing: no error, warning or note. The Node page shows the problems of the NeL properties of the selected nodes as they are now.".
 - The messages come in groups, **Errors (*n*)**, **Warnings (*n*)** and **Notes (*n*)**; in each, those about the scene as a whole come before those of its materials. The **About** column says what a message is about, "Scene", "Node '...'" or "Material '...'", and the **Message** column has its text, wrapped whole. The tooltip of a line adds the full detail, such as what the path rules said of a texture.
 - A click on a message about a node selects the nodes of that name in the scene; a click on one about a material selects the material. The tooltip says so, for example "A click selects the node 'Ecume04' in the scene."
 - The list is replaced at each load, **Revert to Saved** and **Reload** included; a load that fails lists why. Closing the scene empties it. The tab keeps what the load said, but for the lines about the skeleton (no node or several nodes named Bip01), which follow a rename of Bip01 at once, and those about the textures and particle systems the view reads, which follow a change of their files on disk (see [Textures and particle systems changed on disk](#textures-and-particle-systems-changed-on-disk)); the Material panel shows the messages of a material as they are now, after your edits, and the Node page the problems of the NeL properties of the selected nodes.
 
-![The tabs at the foot of the middle column, closed: Messages (6) with the dot of a warning, Log, and the arrow that opens the panel](/graphics/material_editor_bottom_tabs.png)
+![The tabs at the bottom of the window, the panel closed: Materials, Messages (6) with the dot of a warning in place of its icon, Console, and the arrow that opens the panel](/graphics/material_editor_bottom_tabs.png)
 
 ![The line of the status bar after a load with warnings: a click on it opens the Messages tab](/graphics/material_editor_status_messages.png)
 
-The **Log** tab is the editor's console. It shows the log of the editor since the window opened, each line with its time, in the color of its level; it keeps the last 5000 lines, and the log file has every line. Every message of a load is written there too, as "Load of *file*, *level* (*what it is about*): *text*".
+The **Console** tab is the editor's console. It shows the log of the editor since the window opened, each line with its time, in the color of its level; it keeps the last 5000 lines, and the log file has every line. Every message of a load is written there too, as "Load of *file*, *level* (*what it is about*): *text*".
 
 Below the log is a command line. Type a command of the editor there and press Enter: the line and what the command answers appear in the log. `help` lists the commands and `help` followed by a name says what one does; while you type a name, the first command that fits is shown in grey with its help, **Tab** takes it and **Shift+Tab** goes to the next one; **Up** and **Down** bring back the commands you entered. A right click on the log copies, clears it (**Clear**), and switches **Wrap Lines**, **Show Times** and **Show Where Each Line Was Logged**.
 
@@ -288,21 +292,23 @@ A level that the shape holds as a coarse mesh is drawn as a mesh with the materi
 
 **Water.** The view builds the water shape from the material as you edit it: its maps, the bump and displace scales and speeds, the height factor and the pool. The color map of a water shape (texture slot 7, ColorAlpha) is the bitmap the slot holds, whether its switch is on or off, as the NeL plug-in of 3ds Max builds it: the export gives it the matrix that takes the plane of the water to the coordinates of the map, those of the map channel 1 of the mesh through the placement and the crop of the map. With the switch on, a map that is not a bitmap gives no water shape; and a water mesh without coordinates in the map channel 1 gives none while the slot holds a bitmap. The export says either with the remedy, and the view shows the water as the export builds it. For the reflections, see Previewing on [Creating Water Surfaces](/landscape/water_create).
 
-The view draws every model at its finest level of detail, unless the level selector says **By Distance**, at any distance (the distance beyond which the game skips a model is not applied, so a village framed from afar shows all of it), and a skinned mesh in the pose it was skinned in, without its skeleton. A multi-LOD shape is drawn at one level alone, without a blend, at any distance: its first level, or the one the level selector chooses (see **Levels of detail** above); with **By Distance** its levels and their blends follow the distance of the camera. The mesh of a LOD node is built in the space of the node with the LOD list, as the reference exporter plugin builds it and as the game places the shape (it draws every level through the default transform of that node): the level of a LOD node that is placed, turned or scaled otherwise than the node with the list stands where the game has it, for a skinned node with the list too. More generally, the matrix of a node is composed as 3ds Max composes it, in the export and in the view: the scale along its axis system first, then the rotation, then the position. A mesh through an object offset or a modifier gizmo (XForm, UVW Map, the deformers), a collision mesh, the child of such a node and a mirrored node that is also turned are placed where 3ds Max has them wherever the rotation and the non-uniform scale of a node do not commute; the lightmaps of a scene with such nodes can differ from those of earlier versions. It takes the size of its place at once, when the window or a splitter changes size and when the Multi/Sub-Object panel under it appears or goes. **View > Background Color...** sets the color behind the scene; the lights are under [Lighting the view](#lighting-the-view).
+The view draws every model at its finest level of detail, unless the level selector says **By Distance**, at any distance (the distance beyond which the game skips a model is not applied, so a village framed from afar shows all of it), and a skinned mesh in the pose it was skinned in, without its skeleton. A multi-LOD shape is drawn at one level alone, without a blend, at any distance: its first level, or the one the level selector chooses (see **Levels of detail** above); with **By Distance** its levels and their blends follow the distance of the camera. The mesh of a LOD node is built in the space of the node with the LOD list, as the reference exporter plugin builds it and as the game places the shape (it draws every level through the default transform of that node): the level of a LOD node that is placed, turned or scaled otherwise than the node with the list stands where the game has it, for a skinned node with the list too. More generally, the matrix of a node is composed as 3ds Max composes it, in the export and in the view: the scale along its axis system first, then the rotation, then the position. A mesh through an object offset or a modifier gizmo (XForm, UVW Map, the deformers), a collision mesh, the child of such a node and a mirrored node that is also turned are placed where 3ds Max has them wherever the rotation and the non-uniform scale of a node do not commute; the lightmaps of a scene with such nodes can differ from those of earlier versions. It takes the size of its place at once, when the window or a splitter changes size and when the panel of the tabs at the bottom opens or closes. **View > Background Color...** sets the color behind the scene; the lights are under [Lighting the view](#lighting-the-view).
 
 ## The navigation cube
 
-The cube at the top right of the view turns with the camera and shows from where you look at the scene. Its faces are labelled **FRONT** (the -Y side of the scene), **BACK**, **LEFT** (the -X side), **RIGHT**, **TOP** and **BOTTOM**. The button at its top left is the home view, and the axes at its bottom left show X in red, Y in green and Z in blue.
+![The view with the navigation cube at its top right, the home button at the corner above the cube, and the axes at the bottom left of the view](/graphics/material_editor_nav_cube.png)
+
+The cube at the top right of the view turns with the camera and shows from where you look at the scene. Its faces are labelled **FRONT** (the -Y side of the scene), **BACK**, **LEFT** (the -X side), **RIGHT**, **TOP** and **BOTTOM**. The round button at the top right corner of its box, which the cube never reaches however it is turned, is the home view. The axes in the bottom left corner of the view turn with the cube and show X in red, Y in green and Z in blue.
 
 - A click on the middle of a face turns the view to look straight at that side. A click on the band along an edge, or on the square at a corner, turns it to the view between the faces they join: 26 views in all. The part a click would turn to lights up under the pointer, and its tooltip names the view, for example "Turn to the top front view; drag to orbit".
 - A click on the home button turns back to the first view of a scene: the whole scene, framed from above the front left.
 - A left drag on the cube orbits around the point the view turns around.
 - A turn keeps that point and the distance to it, and is one step of the view history: **Shift+Z** goes back to the view before it.
-- Only a left press on the cube or its home button is the cube's: it neither selects nor pans, and leaves the keyboard focus where it is. The other buttons and the wheel over the cube work as anywhere in the view.
+- Only a left press on the cube or its home button is the cube's: it neither selects nor pans, and leaves the keyboard focus where it is. The other buttons and the wheel over the cube work as anywhere in the view, and the axes take no clicks.
 
 The top view has +Y up the screen and the bottom view -Y, so +X is to the right in the front, top and bottom views. **View > Orientation** has the home view and the six straight views, with keys of the view laid out as the numeric keypad: **Home View** (Home), **Front** (1), **Back** (Ctrl+1), **Left** (Ctrl+3), **Right** (3), **Top** (7) and **Bottom** (Ctrl+7).
 
-**View > Navigation Cube** shows or hides the cube. It is on by default, and the choice is kept for the next start. In a narrow view the cube is smaller, and in a very narrow one it is not shown.
+**View > Navigation Cube** shows or hides the cube, its home button and the axes together. It is on by default, and the choice is kept for the next start. In a small view the three are smaller, and in a very small one none of them is shown.
 
 ## Display modes
 
@@ -460,9 +466,9 @@ The drop-down is greyed when the scene has no texture a panoply takes, and its t
 
 # The Materials panel
 
-The Materials panel shows every material of the file, as sample slots: a sphere drawn by NeL with the material, under a light of its own, with the name under it. A water material shows its day environment map. The sample of a NeL Material or of a Standard material, edited in place or read-only, shows its maps as the objects of the file show them, with what their meshes carry in their UVs: in a `.max` file, the crop of each map and, where the material does not export its texture matrix, its placement (see [The placement of a map](#the-placement-of-a-map)); in a glTF saved from a `.max` file, the same as the conversion baked it (the crop alone in a glTF of an older layout, see [glTF files saved from a .max file](#gltf-files-saved-from-a-max-file)). The meshes of any other model have the UVs of the model file, and its samples show the materials as they are. The line at the top has **Assign to Selection**, **Remove Material** and the count of materials.
+The Materials panel, in the **Materials** tab at the bottom of the window, shows every material of the file, as sample slots: a sphere drawn by NeL with the material, under a light of its own, with the name under it. A water material shows its day environment map. The sample of a NeL Material or of a Standard material, edited in place or read-only, shows its maps as the objects of the file show them, with what their meshes carry in their UVs: in a `.max` file, the crop of each map and, where the material does not export its texture matrix, its placement (see [The placement of a map](#the-placement-of-a-map)); in a glTF saved from a `.max` file, the same as the conversion baked it (the crop alone in a glTF of an older layout, see [glTF files saved from a .max file](#gltf-files-saved-from-a-max-file)). The meshes of any other model have the UVs of the model file, and its samples show the materials as they are. The line at the top has **Assign to Selection**, **Remove Material** and the count of materials.
 
-![The Materials panel: plain materials of the nodes, and the group of a Multi/Sub-Object with its sub-materials, each with the ID of its slot](/graphics/material_editor_materials_groups.png)
+![The Materials tab: plain materials of the nodes, the group of a Multi/Sub-Object with its sub-materials, each with the ID of its slot, and the slots of that Multi/Sub-Object beside the samples](/graphics/material_editor_materials_groups.png)
 
 The materials come in two sections:
 
@@ -471,7 +477,7 @@ The materials come in two sections:
 
 Each Multi/Sub-Object is a group of its own, with an orange bar on its left: its name and number of slots, the Multi/Sub-Object itself, then each sub-material in a slot of its own, with the **ID** of its slot on the sample. A sub-material is the same material wherever it is listed: an edit of it is an edit at every place it is used. Click the arrow or the title of a group to fold it to its title. A group of more than 40 slots, and every group of a file whose groups hold more than 400 slots in all, starts folded; selecting a material that only a folded group shows opens that group.
 
-![The Materials panel of a large file: every Multi/Sub-Object group folded to its title](/graphics/material_editor_materials_folded.png)
+![The Materials panel of a large file: the plain materials of the nodes, then every Multi/Sub-Object group folded to its title](/graphics/material_editor_materials_folded.png)
 
 The marks on a slot:
 
@@ -490,11 +496,11 @@ The tooltip of a slot gives the name, the kind (**NeL Material**, **Standard** o
 
 Selecting a slot makes its material current: the Material panel shows it, and the Scene panel marks the nodes that use it. The selection of nodes stays as it was.
 
-![A material of the sample slots selected under Not on a Node: the Material panel says where it is held and why it cannot be edited](/graphics/material_editor_not_on_a_node.png)
+![A Standard material of the sample slots selected under Not on a Node: the Material panel says where it is held and why Convert to NeL Material is greyed for it](/graphics/material_editor_not_on_a_node.png)
 
 ## The Multi/Sub-Object panel
 
-When the current material is a Multi/Sub-Object, or one of its sub-materials, the **Multi/Sub-Object** panel under the view lists its slots in the order the exporter uses: a sample, the **ID** of the slot, a button with the name and kind of the sub-material, and the **On/Off** switch where the slot has one. Click a button to edit that sub-material; the Material panel then shows "(*Multi/Sub-Object*, ID *n*)" beside its name. **Number of Materials** and the switches are shown but not edited: they are changed in 3ds Max.
+When the current material is a Multi/Sub-Object, or one of its sub-materials, the **Multi/Sub-Object** panel at the right of the samples, in the Materials tab, lists its slots in the order the exporter uses: a sample, the **ID** of the slot, a button with the name and kind of the sub-material, and the **On/Off** switch where the slot has one. Click a button to edit that sub-material; the Material panel then shows "(*Multi/Sub-Object*, ID *n*)" beside its name. **Number of Materials** and the switches are shown but not edited: they are changed in 3ds Max. The splitter between the samples and the panel sets their widths, which the editor keeps; for other materials the panel is not shown and the samples take the whole tab, and the selected sample stays in sight when their width changes.
 
 ## Multi Bitmap textures
 
@@ -531,7 +537,7 @@ To give a material to nodes:
 
 1. Select the nodes, in the Scene panel or in the view. Selecting a node makes its own material current.
 2. Then click the material in the Materials panel. The selection of nodes stays.
-3. Press **Assign '*material*' to Selection** above the Materials panel, or use **Edit > Assign to Selection** (Ctrl+Shift+A) or the right-click menu of the Scene panel.
+3. Press **Assign '*material*' to Selection** at the top of the Materials tab, or use **Edit > Assign to Selection** (Ctrl+Shift+A) or the right-click menu of the Scene panel.
 
 Select the nodes first and the material second: a node selected after the material makes its own material current again. The panel at the right shows the Node page while you select the nodes, and the Material page once you click the material. The button and the menu entry name the material they give; when they are greyed, their tooltip says why, for example "No node is selected: select nodes in the Scene panel or in the view." **Remove Material** takes the material away from the selected nodes.
 
@@ -645,7 +651,7 @@ The **Color Selector** is the color selector of the older versions of 3ds Max: t
 - The dialog stays open beside the window, and there is only one: clicking another swatch moves it there.
 - Everything you do in it, until you close it or move it to another swatch or another material, is one undo step.
 
-The Lighting panel uses the same dialog for the colors of the lights, and stays open while you use it.
+The Lights tab uses the same dialog for the colors of the lights.
 
 ## Values animated in the file
 
@@ -749,7 +755,7 @@ A save writes the conversion, with its notes under the material's name: a sample
 
 # The Node page
 
-The **Node** page of the panel at the right edits the NeL properties of the selected nodes: the settings the export reads on a node, which 3ds Max shows in the **Node Properties** of the NeL plug-in (see [Introduction to the NeL Plugins for 3ds Max](/graphics/plugin_max)), such as the LOD list, the instance group, the collision switches, the settings of a light or of a vegetable. Selecting nodes in the Scene panel shows the page, and so do **View > Node Properties** (Ctrl+Shift+N) and **Node** in the header of the panel. Without a selection, the page says "Select nodes in the Scene panel or in the view to edit their NeL properties."
+The **Node** page of the panel at the right edits the NeL properties of the selected nodes: the settings the export reads on a node, which 3ds Max shows in the **Node Properties** of the NeL plug-in (see [Introduction to the NeL Plugins for 3ds Max](/graphics/plugin_max)), such as the LOD list, the instance group, the collision switches, the settings of a light or of a vegetable. Selecting nodes in the Scene panel shows the page, and so do **View > Node Properties** (Ctrl+Shift+N) and the **Node** tab at the right edge of the window. Without a selection, the page says "Select nodes in the Scene panel or in the view to edit their NeL properties."
 
 At its top:
 
@@ -776,7 +782,7 @@ Then come the rollouts of the Node Properties, in their order, with their groups
 
 A refused edit is said in the status bar and beside the control, which goes back to what the nodes hold: a value outside its range, a name of an instance group that cannot name its file, a LOD list that would name its own node or close a ring of LOD lists, or a value the file cannot hold. After every edit, the control shows what the nodes hold: a text as the file stores it, a number as it reads back.
 
-An edit of any NeL property of a light of a `.max` file, such as **RealTime light**, **LightMap light** or **Light group**, and the rename of a light, read the lights of the file again: the **File lights** of the Lighting panel then list them as they are now, with their new names. A light switched off there stays off through the rename of its node, its undo and its redo.
+An edit of any NeL property of a light of a `.max` file, such as **RealTime light**, **LightMap light** or **Light group**, and the rename of a light, read the lights of the file again: the **File lights** of the Lights tab then list them as they are now, with their new names. A light switched off there stays off through the rename of its node, its undo and its redo.
 
 ## Problems of the properties
 
@@ -820,7 +826,7 @@ Refused, with the reason in the status bar and beside the field:
 
 The LOD lists, the pivots and the bone scale extensions of a `.max` file are 8-bit text in the Windows-1252 code page. A name with a character outside it is taken as typed for the node, but the references that follow hold `_` for that character and so name no node: the rename says so, and is refused where such a reference would name another node.
 
-The Scene panel, the LOD lists of the page, the Export line and the view follow the new name at once; with a name filter set in the Scene panel, a node renamed out of the filter leaves the list, and one renamed into it is listed. The File lights of the Lighting panel show the new name of a light (see [Editing the properties](#editing-the-properties)). The Messages tab keeps the old name until the file is loaded again. A rename does not change the labels the file once made from the name of a node, such as the names of the bulge angles of a Physique modifier or the channels of a Morpher; no export reads them.
+The Scene panel, the LOD lists of the page, the Export line and the view follow the new name at once; with a name filter set in the Scene panel, a node renamed out of the filter leaves the list, and one renamed into it is listed. The File lights of the Lights tab show the new name of a light (see [Editing the properties](#editing-the-properties)). The Messages tab keeps the old name until the file is loaded again. A rename does not change the labels the file once made from the name of a node, such as the names of the bulge angles of a Physique modifier or the channels of a Morpher; no export reads them.
 
 The field is read-only for several nodes, with their names in its tooltip, and for a node of a model file: a model binds its nodes to their NeL data by their names, so the editor does not rename them. Rename the node in the tool the model is made with (for a glTF saved from a `.max` file, in the `.max` file), and export again.
 
@@ -1122,9 +1128,11 @@ Lines of the tools that start with WARNING are listed under what the tools said.
 
 The view is lit the way the game lights models: one sun for the scene, point lights, and a limit of lights per model (3 in the game) beyond which the light of the others is merged into the model's ambient. The lights come in three sets, and every light is switched on its own, in any combination.
 
-The light bulb of the toolbar, **Lighting**, drops down the Lighting panel; it closes when you click elsewhere or press Escape, and stays open while the Color Selector edits one of its colors. **View > Lighting** has the same switches (the **View Lights**, **Scene Lights** and **File Lights** menus, each with **All On** and **All Off**), **Lightmaps**, the presets, **Reset Lighting** and **Lighting Panel...**.
+Every light is in the **Lights** tab of the panel at the left. The light bulb of the toolbar, **Lighting**, opens a menu of what is switched often: **View Lights**, **Scene Lights** and **File Lights**, each checked while every light of its set is on (a click switches the whole set on, or off when all of it is on; a set without a light is greyed, with the reason as its tooltip, for example "This file has no lights."), **Lightmaps**, the presets, with the one the lighting matches marked, **Reset Lighting**, and **Lights Panel**, which shows the Lights tab. **View > Lighting** has a switch for each light (the **View Lights**, **Scene Lights** and **File Lights** menus, each with **All On** and **All Off**), **Lightmaps**, **Lightmap Settings**, the presets, **Reset Lighting** and **Lights Panel**.
 
-![The Lighting panel with Lightmaps off: the preset, Ambient and Lights per model; the View, Scene and File lights with their switches, colors, roles and directions; the summary line](/graphics/material_editor_lighting_panel_off.png)
+![The menu of the light bulb of the toolbar: the three sets of lights, Lightmaps, the presets, Reset Lighting and Lights Panel](/graphics/material_editor_lights_menu.png)
+
+![The Lights tab at the width a window 1280 pixels wide gives it at first, with Lightmaps off: the preset, Ambient and Lights per model; the View, Scene and File lights, each on two lines with its switch, color, role and direction; the summary line](/graphics/material_editor_lighting_panel_off.png)
 
 | Set | Lights | Where they are |
 | --- | --- | --- |
@@ -1134,7 +1142,9 @@ The light bulb of the toolbar, **Lighting**, drops down the Lighting panel; it c
 
 Each light has a row: its switch; a color swatch (the diffuse color, or the ambient one for an ambient light) that opens the Color Selector; an arrow with **Diffuse Color...**, **Ambient Color...**, **Specular Color...** and, for the built-in lights, **Reset This Light**; its role; and its direction, the Camera light's distances, or what the light of the file is (for example "point 2–5 m"). The check box of a set switches all its lights, and shows a partial state when some are on. A light of the file that could not be read is greyed.
 
-At the top of the panel are **Preset** and **Reset**, the **Lightmaps** switch (see [Lightmaps](#lightmaps)), **Ambient**, and **Lights per model** (1 to 6).
+The tab takes the width of the panel and never scrolls sideways. Where the tab is as wide as the columns of the lights, a light is one line. In a narrower tab, such as the one a window 1280 pixels wide gives the panel at first, every light is two lines: its switch, its name, its color and its arrow, and under them, further in, its role and its direction or what the light of the file is. All the lights wrap together, so the columns of the sets stay in line. In a tab narrower still, the names, the roles and the items of the two drop-downs are cut short, a name in its middle so that names that differ at their end stay apart, each whole in its tooltip, and **Lights per model** goes under **Ambient**. The lights of the file are listed in a box of their own, which scrolls up and down when they take more room than it has, and the tab scrolls up and down when it is higher than the panel.
+
+At the top of the tab are **Preset** and **Reset**, the **Lightmaps** switch with the settings of its calculation (see [Lightmaps](#lightmaps)), **Ambient**, and **Lights per model** (1 to 6).
 
 | Preset | Lights |
 | --- | --- |
@@ -1157,7 +1167,7 @@ The role of a light says what the engine made of it in the last frame:
 | lightmap only | A light of a `.max` file that is not exported as a realtime light, or a directional one not marked as the sun: in the game it lights nothing dynamically, and here neither. |
 | not read | Its settings could not be read. |
 
-The line at the bottom of the panel names the sun and counts the models on which lights were merged.
+The line at the bottom of the tab names the sun and counts the models on which lights were merged.
 
 The editor keeps the built-in lights, the ambient, the lights per model and the Lightmaps switch for the next start, never the lights of a file.
 
@@ -1167,7 +1177,7 @@ The editor keeps the built-in lights, the ambient, the lights per model and the 
 - **Neutral Studio** follows the camera, so the side you look at is always lit: good for working on colors and textures.
 - Use **Flat** for unlit and self-illuminated materials, and to see a texture without shading.
 - For **Specular** and **Glossiness**, turn the Key light with **Az°** and **El°** until the highlight sits where you want it.
-- For screenshots of your work, switch on exactly the lights you want, hide the nodes you do not want with the eye of the Scene panel, set **View > Background Color...**, turn **View > Highlight Selection** off so that no selection glows, and close the Lighting panel. The lighting stays for the next start.
+- For screenshots of your work, switch on exactly the lights you want, hide the nodes you do not want with the eye of the Scene panel, set **View > Background Color...**, turn **View > Highlight Selection** off so that no selection glows, and turn **View > Navigation Cube** off to hide the cube, its home button and the axes. The lighting stays for the next start.
 
 # Lightmaps
 
@@ -1178,7 +1188,7 @@ Materials with the LightMap shader get their lightmaps from the lightmapper of t
 ![The same building with Lightmaps on: its lightmaps calculated by the editor](/graphics/material_editor_lightmaps_on.png)
 
 - With **Lightmaps** off, which is the default, a LightMap material is drawn as a Normal material lit by the lights switched on. Its Material panel says so: "Lightmaps is off: the view shows this material without its lightmaps, ..."
-- Switch **Lightmaps** on in the Lighting panel or in **View > Lighting**. The editor calculates the lightmaps of the scene in the background, and each object shows its lightmaps as soon as they are finished, one after the other. The Lighting panel and the status bar show the progress ("Lightmaps (fast): 12 of 24 receivers (50%).") and the end ("Lightmaps (fast): 24 of 24 receivers lit, in 0.2 s, with the lightmapper's defaults: shadows, lumels of 0.25 m, no oversampling, lighting limit 0."). Animations go on playing meanwhile.
+- Switch **Lightmaps** on in the Lights tab, in the menu of the light bulb of the toolbar or in **View > Lighting**. The editor calculates the lightmaps of the scene in the background, and each object shows its lightmaps as soon as they are finished, one after the other. The Lights tab and the status bar show the progress ("Lightmaps (fast): 12 of 24 receivers (50%).") and the end ("Lightmaps (fast): 24 of 24 receivers lit, in 0.2 s, with the lightmapper's defaults: shadows, lumels of 0.25 m, no oversampling, lighting limit 0."). Animations go on playing meanwhile.
 - Nothing is written to disk. The result is a preview of what the build's lightmapper calculates, from the materials as you edited them, unsaved edits included.
 - Beside **Lightmaps**, a drop-down chooses the settings of the calculation, and so does **View > Lighting > Lightmap Settings**. The editor keeps the choice for the next start.
   - **As the project builds them** (the default): the lightmap settings the build gives the project that exports the file, from the `process.py` of that project in the build workspace (shadows, lumel size, oversampling, lighting limit), so that the view shows the lightmaps the export writes. Oversampling and the soft shadows of the sun (lighting limit 1) cost time outdoors: a jungle village brick took 9.6 s where Fast took 0.7 s, and a lacustre brick with oversampling 8 took 27.5 s where Fast took 2.5 s. An interior lit by its lamps takes about as long with either.
@@ -1189,11 +1199,11 @@ Materials with the LightMap shader get their lightmaps from the lightmapper of t
 - A LightMap material without a texture in its first stage is drawn with a white texture while Lightmaps is on.
 - An object with several levels of detail is lightmapped level by level, as the NeL plug-in of 3ds Max lightmapped each level of such a shape: each level with the lightmaps of its own node, so that the level selector (see **Levels of detail** under [The view](#the-view)) shows each level with its own lightmaps.
 
-![The Lighting panel with Lightmaps on: the role of each light in the lightmaps, and the Lightmap layers](/graphics/material_editor_lighting_panel.png)
+![The Lights tab dragged wider, each light on one line, with Lightmaps on and the Sun of the Scene lights switched on: the role of each light in the lightmaps, and the Lightmap layers](/graphics/material_editor_lighting_panel.png)
 
 ## Layers
 
-The lightmapper makes one layer of lightmaps per light group of the lights, and one per animated light. The game switches and tints these groups, for day and night. The Lighting panel lists the layers under **Lightmap layers**: their names are "Group 0", "Group 0, *animated light*", "Scene Sun" for a Scene light in a layer of its own, or "Scene lights" when the Scene lights share one. The check box of a layer switches it, and the swatch of a layer of the file tints it, both at once, without a calculation.
+The lightmapper makes one layer of lightmaps per light group of the lights, and one per animated light. The game switches and tints these groups, for day and night. The Lights tab lists the layers under **Lightmap layers**: their names are "Group 0", "Group 0, *animated light*", "Scene Sun" for a Scene light in a layer of its own, or "Scene lights" when the Scene lights share one. The check box of a layer switches it, and the swatch of a layer of the file tints it, both at once, without a calculation.
 
 ![The workshop with all its lightmap layers on](/graphics/material_editor_layers_all.png)
 
@@ -1245,7 +1255,7 @@ To see a lightmapped interior as a player sees it at night: Lightmaps on, the la
 - A level of detail that is a coarse mesh has no lightmap UVs, and the game draws it without lightmaps; where its materials take lightmaps, the note of the object says that the view's picture of its lightmaps is not the game's.
 - Objects with no face of a LightMap material, or whose lightmap UVs are missing or out of range, are drawn without lightmaps: black but for the Camera light, as in the game.
 - Skinned meshes are never lightmapped, nor an object with several levels of detail one of which is skinned.
-- An object whose calculation fails keeps its Normal stand-in, and the line under the switch counts it ("... *n* failed"); the other objects are lit. The tooltip of that line lists each object that failed with its reason ("Receivers that failed:"), and its link **Show them** lists them in the panel (**Hide them** folds the list). While Lightmaps is on, the Scene panel marks the nodes of those objects with the red light, and their tooltip says "Its lightmaps failed: ...".
+- An object whose calculation fails keeps its Normal stand-in, and the line under the switch counts it ("... *n* failed"); the other objects are lit. The tooltip of that line lists each object that failed with its reason ("Receivers that failed:"), and its link **Show them** lists them in the Lights tab (**Hide them** folds the list). While Lightmaps is on, the Scene panel marks the nodes of those objects with the red light, and their tooltip says "Its lightmaps failed: ...".
 
 The line under the Lightmaps switch mentions problems of the scene; its tooltip lists them. One of them is a set of levels or objects whose lightmaps the export names alike, as their files are named after their nodes: "In the export, the lightmaps of '...' (level 1 of '...') and '...' (level 2 of '...') are named alike (..._<n>.tga), and so are their logs: the files written last replace the others, and the removal of the older lightmaps of a shape may remove layers another of them uses. Give each level a node of its own. The view shows each with the lightmaps calculated for it."
 
@@ -1259,7 +1269,7 @@ The same switch also lights the landscape zones of a scene that has their tile b
 
 # Landscape zones
 
-![A ligo brick of the Matis capital: the ground of its zone with its tiles, and the buildings of the file standing on it](/graphics/material_editor_zones_window.png)
+![A ligo brick of the Matis capital: the ground of its zone with its tiles, and the buildings of the file standing on it, with Particle Systems unchecked under Show](/graphics/material_editor_zones_window.png)
 
 A `.max` file with NeL patch meshes opens like any other scene: a zone, or a ligo brick with the buildings, trees and props that stand on it, such as the tree arch at the entrance of the Matis capital. The view draws the ground as the Zone Painter does, with its tiles and their colors, as the zone export writes it, and the meshes of the file stand on it. The meshes are shown, selected and edited as in any scene. **Landscape Zones** is a category of the view filter (see [The view filter](#the-view-filter)), checked by default and by **Show Exported Shapes Only**: uncheck it to see what stands on the ground without it. A model file has no zones, and its entry says so.
 
@@ -1285,7 +1295,7 @@ A `.max` file with NeL patch meshes opens like any other scene: a zone, or a lig
 
 The ground is lit by the sun of the view that stands in the world: the sun of the Scene or File lights when one is on, else the **Sun** of the Scene lights, on or off. A light that turns with the camera never lights the ground, so orbiting does not change it; the meshes take the lights as usual. The point lights, the Camera light among them, light the ground within their reach. With **Lightmaps** off, the ground is lit from the sun on its slopes, without shadows; when the direction or the colors of the sun change, it is lit again.
 
-With **Lightmaps** on, the editor lights the zones as the zone lighting step of the build does, with the shadows of the ground itself and of the meshes that the instance groups of the file place on it (those that cast shadows). It works in a separate process and shows each zone as soon as it is lit; moving the sun lights the zones again. The status bar and the line under the Lightmaps switch of the Lighting panel say what runs, under the line of the shapes' lightmaps when the scene has those too: "Landscape: lighting zone 1 of *n*, *m* meshes casting shadows. ...", then the end, "Landscape: *n* of *n* zones lit in ... s, *m* meshes casting shadows. ...".
+With **Lightmaps** on, the editor lights the zones as the zone lighting step of the build does, with the shadows of the ground itself and of the meshes that the instance groups of the file place on it (those that cast shadows). It works in a separate process and shows each zone as soon as it is lit; moving the sun lights the zones again. The status bar and the line under the Lightmaps switch of the Lights tab say what runs, under the line of the shapes' lightmaps when the scene has those too: "Landscape: lighting zone 1 of *n*, *m* meshes casting shadows. ...", then the end, "Landscape: *n* of *n* zones lit in ... s, *m* meshes casting shadows. ...".
 
 ![The ground of a ligo brick with Lightmaps off; with Lightmaps on and the meshes hidden, their shadows on the ground; and with the meshes](/graphics/material_editor_zone_lightmaps.png)
 
